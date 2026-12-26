@@ -201,7 +201,7 @@ input:focus-visible + .place-card { outline: 3px solid var(--wall-ink); outline-
   .mode-card .pic { width: 76px; }
   .mode-text b { font-size: 17px; }
   .mode-text small { font-size: 13px; }
-  .places { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 6px; }
+  .places { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 6px; }
   .f-kind .seg i { display: none; }
   .playbar { position: static; padding: 0; border: 0; background: none; }
 }
