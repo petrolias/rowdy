@@ -89,6 +89,9 @@ h1 {
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 legend { padding: 0; margin-bottom: 6px; font-weight: 700; font-size: 16px; }
 .note { font-size: 14px; margin-top: 8px; }
+.about { order: 8; font-size: 14px; margin-top: 18px; }
+.cpu-tag { font-size: 14px; font-weight: 700; text-align: center; }
+.mod.cpu button, .mod.cpu .hints { visibility: hidden; }
 .seg { display: flex; gap: 8px; }
 .seg label { flex: 1; position: relative; display: flex; }
 .seg input, .easy input, .mode input, .place input {

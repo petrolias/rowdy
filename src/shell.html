@@ -31,13 +31,14 @@
       <fieldset class="f-players">
         <legend>Players</legend>
         <div class="seg">
+          <label><input type="radio" name="players" value="1"><span>1</span></label>
           <label><input type="radio" name="players" value="2"><span>2</span></label>
           <label><input type="radio" name="players" value="3"><span>3</span></label>
           <label><input type="radio" name="players" value="4"><span>4</span></label>
         </div>
         <p class="note strong" id="crowdNote" role="status" hidden></p>
         <div class="seats" id="seats"></div>
-        <p class="note">Tap a character to change it. Easy means slower blocks and gentler attacks.</p>
+        <p class="note" id="seatNote"></p>
       </fieldset>
       <fieldset class="f-mode">
         <legend>Mode</legend>
@@ -118,6 +119,7 @@
         <button type="button" class="btn wide" id="openKeys"><i data-icon="swapkeys"></i>Keys</button>
         <button type="button" class="btn wide" id="openPads" hidden><i data-icon="swapkeys"></i>Touch buttons</button>
       </details>
+      <p class="about" id="about">Version <!--VERSION-->. Made by <!--AUTHOR-->.</p>
     </div>
   </form>
 </main>

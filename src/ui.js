@@ -6,7 +6,8 @@
 
   var FRAME = 3;                 // ink outline around a window
   var MIN_CELL = 10;
-  var COLS = window.RowdyEngine.W, ROWS = window.RowdyEngine.H - window.RowdyEngine.HIDDEN;
+  var Rules = typeof window !== 'undefined' ? window.RowdyEngine : require('./engine.js'); // the layout test runs in node
+  var COLS = Rules.W, ROWS = Rules.H - Rules.HIDDEN;
   var ARRS = ['row', 'facing', 'grid'];
 
   function rect(x, y, w, h) { return { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) }; }
@@ -424,7 +425,7 @@
   /* ---------- settings ---------- */
 
   var settings = {
-    v: 2, players: 2, kind: 'keys', mode: 'junk', blocks: 'all', rounds: 3, easy: [false, false, false, false], arr: null, muted: false,
+    v: 2, players: 2, solo: false, kind: 'keys', mode: 'junk', blocks: 'all', rounds: 3, easy: [false, false, false, false], arr: null, muted: false,
     theme: 'city', ghost: true, nexts: 2, goodies: true, lives: 1, cast: CAST_IDS.slice(0, 4), keys: null, pads: null
   };
   var chosen = { kind: false, rounds: false };
@@ -439,6 +440,7 @@
   function takeSettings(data) {
     if (!data || typeof data !== 'object') return;
     if ([2, 3, 4].indexOf(data.players) >= 0) settings.players = data.players;
+    if (typeof data.solo === 'boolean') settings.solo = data.solo && settings.players === 2;
     if (data.kind === 'keys' || data.kind === 'touch') { settings.kind = data.kind; chosen.kind = true; }
     if (Engine.MODES.indexOf(data.mode) >= 0) settings.mode = data.mode;
     if (data.blocks === 'plain' || data.blocks === 'all') settings.blocks = data.blocks;
@@ -615,7 +617,8 @@
   function onOption(e) {
     var t = e.target;
     if (t.name === 'players') {
-      settings.players = Number(t.value);
+      settings.solo = t.value === '1'; // one person plays against the computer in the second window
+      settings.players = Math.max(2, Number(t.value));
       if (!chosen.rounds) settings.rounds = settings.players === 2 ? 3 : 2;
     } else if (t.name === 'kind') { settings.kind = t.value; chosen.kind = true; }
     else if (t.name === 'mode') settings.mode = t.value;
@@ -647,6 +650,7 @@
       var name = el('span', 'who-name', card);
       svg(name, Art.symbol(p, 14));
       el('b', '', name, who(p));
+      if (settings.solo && p === 1) el('small', 'cpu-tag', seat, 'Computer');
       card.addEventListener('click', function () { openPicker(Number(this.getAttribute('data-seat')), this); });
       var label = el('label', 'easy', seat);
       var input = el('input', '', label);
@@ -669,7 +673,8 @@
     }
     var want = { w: size.w, h: size.h, players: settings.players, kind: settings.kind, arr: settings.arr, safe: safeArea(), item: settings.goodies, long: longSide() };
     var solved = solveLayout(want);
-    check('players', settings.players);
+    check('players', settings.solo ? 1 : settings.players);
+    setText($('seatNote'), 'Tap a character to change it. ' + (settings.solo ? 'Easy means slower blocks and gentler attacks. An easy computer also plays worse.' : 'Easy means slower blocks and gentler attacks.'));
     check('kind', settings.kind);
     check('mode', settings.mode);
     check('blocks', settings.blocks);
@@ -701,7 +706,7 @@
     show($('kindNote'), !!note);
 
     var look = shownPlace + '|' + shownCast;
-    if (changed('seats', look + '|' + settings.players + '|' + settings.easy.join(','))) renderSeats();
+    if (changed('seats', look + '|' + settings.players + '|' + settings.solo + '|' + settings.easy.join(','))) renderSeats();
     if (changed('facade', look + '|' + settings.players)) {
       $('facade').innerHTML = Art.facade(settings.players);
     }
@@ -1098,7 +1103,7 @@
 
   function buildModule(p) {
     var s = session.settings;
-    var root = el('div', 'mod p' + p, $('mods'));
+    var root = el('div', 'mod p' + p + (s.solo && p === 1 ? ' cpu' : ''), $('mods'));
     var mod = { p: p, root: root, cache: {}, chips: [], buttons: {}, ready: false, resets: [] };
 
     mod.head = el('div', 'head', root);
@@ -1301,6 +1306,7 @@
   function goHome() {
     if (ui.screen === 'ready') return quit();
     if (ui.screen === 'matchEnd') return;
+    ui.backToPlay = !ui.paused;
     if (!ui.paused) pause('user');
     ui.pauseReason = 'user';
     ui.confirm = 'quit';
@@ -1348,7 +1354,7 @@
   function openStage(s) {
     closeStage();
     session = {
-      settings: s, input: null, wins: [], scores: [], mods: [], match: null, flights: [], ready: [], round: 0, place: null,
+      settings: s, input: null, wins: [], scores: [], mods: [], match: null, flights: [], ready: [], brain: {}, round: 0, place: null,
       best: readBest(s.mode), newBest: false, message: null, lastSaid: -10000
     };
     session.bestBefore = session.best;
@@ -1489,7 +1495,7 @@
     releaseEverything();
     if (m.winner !== null) session.wins[m.winner]++;
     m.players.forEach(function (pl, p) { session.scores[p] += pl.score || 0; });
-    var top = Math.max.apply(null, session.scores);
+    var top = Math.max.apply(null, session.settings.solo ? [session.scores[0]] : session.scores);
     if (top > session.best) { session.best = top; writeBest(session.settings.mode, top); }
     session.newBest = session.best > session.bestBefore;
     var champion = m.winner !== null && session.wins[m.winner] >= session.settings.rounds;
@@ -1541,7 +1547,7 @@
         var roomy = (mod.cell || 0) >= 15;
         var lines = [mode.name, ruleOf(mode, s.blocks)];
         if (s.goodies && roomy) lines.push(['howto', 'Clear rows with goodies in them. Use item when you are under attack.']);
-        lines.push(['go', session.ready[p] ? 'Ready' : verb + ' Turn when you’re ready']);
+        lines.push(['go', s.solo && p === 1 ? 'Computer' : session.ready[p] ? 'Ready' : verb + ' Turn when you’re ready']);
         shutterLines(mod, (session.ready[p] ? 'half ready' : 'half'), lines);
       } else if (ui.screen === 'roundEnd') {
         var left = Math.max(1, Math.ceil((3000 - ui.phaseT) / 1000));
@@ -1620,20 +1626,24 @@
       el('p', '', panel, 'Round wins will be lost.');
       panelButtons(panel, [
         { label: restart ? 'Restart match' : 'Go home', act: 'yes', cls: 'ink', fn: restart ? restartMatch : quit },
-        { label: 'Keep playing', act: 'no', fn: function () { ui.confirm = null; renderChrome(); } }]);
+        { label: 'Keep playing', act: 'no', fn: function () {
+          var play = ui.backToPlay;
+          ui.confirm = null; ui.backToPlay = false;
+          if (play) resume(); else renderChrome();
+        } }]);
     } else if (ui.pauseReason === 'focus' || ui.pauseReason === 'blur') {
       var atStart = ui.screen === 'ready';
       panel.className = 'card focus';
       veil.className = 'clickable';
       title = el('h2', '', panel, atStart ? 'Click here to use the keyboard' : 'Paused. Click here to carry on.');
       var acts = [{ label: atStart ? 'Use the keyboard' : 'Carry on', act: 'resume', cls: 'ink', fn: resume }];
-      if (!atStart) acts.push({ label: 'Home', act: 'quit', fn: function () { ui.confirm = 'quit'; renderChrome(); } });
+      if (!atStart) acts.push({ label: 'Home', act: 'quit', fn: function () { ui.confirm = 'quit'; ui.backToPlay = false; renderChrome(); } });
       panelButtons(panel, acts);
     } else {
       title = el('h2', '', panel, 'Paused');
       var list = [{ label: 'Resume', act: 'resume', cls: 'ink', fn: resume },
-        { label: 'Restart match', act: 'restart', fn: function () { ui.confirm = 'restart'; renderChrome(); } },
-        { label: 'Home', act: 'quit', fn: function () { ui.confirm = 'quit'; renderChrome(); } },
+        { label: 'Restart match', act: 'restart', fn: function () { ui.confirm = 'restart'; ui.backToPlay = false; renderChrome(); } },
+        { label: 'Home', act: 'quit', fn: function () { ui.confirm = 'quit'; ui.backToPlay = false; renderChrome(); } },
         { label: 'Landing shadow: ' + (settings.ghost ? 'on' : 'off'), act: 'ghost', cls: 'small', fn: toggleGhost }];
       if (session.settings.kind === 'keys') list.push({ label: 'Keys', act: 'keys', cls: 'small', fn: function () { openKeysSheet(null); } });
       else list.push({ label: 'Buttons', act: 'pads', cls: 'small', fn: function () { openPadsSheet(null); } });
@@ -1724,7 +1734,7 @@
     layout.modules.forEach(function (m) {
       var mod = session.mods[m.p], parts = m.parts;
       place(mod.root, m);
-      setClass(mod.root, 'flip', m.flip);
+      setClass(mod.root, 'flip', m.flip && !session.settings.solo); // nobody sits behind the computer
       ['keys', 'flank', 'under', 'split'].forEach(function (a) { setClass(mod.root, 'arr-' + a, m.arr === a); });
       mod.arr = m.arr;
       mod.cell = m.cell;
@@ -2157,6 +2167,10 @@
   function tickOnce(now) {
     var inputs = [], m = session.match;
     for (var i = 0; i < m.players.length; i++) inputs.push(session.input.take(i));
+    if (session.settings.solo) {
+      inputs[0] = { held: inputs[0].held | inputs[1].held, pressed: inputs[0].pressed | inputs[1].pressed }; // both key sets are yours
+      inputs[1] = window.RowdyBot.think(m, 1, session.brain);
+    }
     var events = Engine.step(m, inputs);
     handle(events, now);
     if (m.mode === 'thief' && m.tick % 60 === 0 && m.players.some(function (pl) { return pl.alive && pl.clock < 600; })) Sound.play('tick');
@@ -2182,6 +2196,12 @@
       var changed = false;
       for (var p = 0; p < session.ready.length; p++) {
         var got = session.input.take(p);
+        if (session.settings.solo && p === 1) { // your other key set; the computer is ready when you are
+          if (!session.ready[0] && (got.pressed & (ACT.TURN | ACT.TURNL))) { session.ready[0] = true; Sound.play('ready'); }
+          changed = changed || session.ready[0] !== session.ready[1];
+          session.ready[1] = session.ready[0];
+          continue;
+        }
         if (!session.ready[p] && (got.pressed & (ACT.TURN | ACT.TURNL))) { session.ready[p] = true; changed = true; Sound.play('ready'); }
       }
       if (changed) {
