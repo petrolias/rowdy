@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
-const E = createRequire(import.meta.url)('../src/engine.js');
+import { E } from './board.mjs';
 
 const { W, H, ACTION: A, GOODS: G } = E;
 const CELLS = W * H, ROUNDS = Math.max(1, +(process.env.FUZZ || 10));
@@ -137,7 +137,7 @@ test('goods move with inserted and removed rows', () => {
   step(m, { 0: press(A.SLAM) });
   run(m, 18); // one row removed below
   assert.strictEqual(pl.goods[at(5, H - 2)], G.HEART);
-  pl.queue = [{ rows: 2, from: 1, ready: 0, hole: 0 }];
+  pl.solidOwed = 2;
   run(m, 8);
   put(m, 0, O, 0, 7);
   step(m, { 0: press(A.SLAM) });
@@ -189,7 +189,7 @@ test('tnt: blasts touched rows and two below, not solid rows; no junk; streak ke
   setRow(pl, H - 1, [], 10);
   for (let y = H - 6; y < H - 1; y++) setRow(pl, y, [9]);
   pl.goods[at(2, H - 4)] = G.CHERRY;
-  pl.queue = [{ rows: 1, from: 1, ready: 0, hole: 0 }];
+  pl.queue = [{ rows: 1, from: 1, ready: 0 }];
   pl.streak = 2;
   give(m, 0, G.TNT, G.TNT);
   put(m, 0, O, 0, 3);
@@ -251,7 +251,7 @@ test('umbrella against junk, same tick as the attack, from any seat', () => {
   for (const victim of [0, 1]) {
     const m = mk();
     const pl = m.players[victim];
-    pl.queue = [{ rows: 3, from: 1 - victim, ready: 0, hole: 0 }];
+    pl.queue = [{ rows: 3, from: 1 - victim, ready: 0 }];
     pl.stats.created = 3;
     give(m, victim, G.UMBRELLA);
     const ev = clear(m, { [1 - victim]: 4 }, { [victim]: press(A.USE) });
@@ -264,7 +264,7 @@ test('umbrella against junk, same tick as the attack, from any seat', () => {
 test('boomerang returns junk, with fallbacks for missing senders, and accounting balances', () => {
   const m = mk('junk', 3, { easy: [2] });
   const [a, b, c] = m.players;
-  a.queue = [{ rows: 3, from: 2, ready: 0, hole: 0 }, { rows: 2, from: null, ready: 0, hole: 1 }, { rows: 1, from: 1, ready: 0, hole: 2 }];
+  a.queue = [{ rows: 3, from: 2, ready: 0 }, { rows: 2, from: null, ready: 0 }, { rows: 1, from: 1, ready: 0 }];
   a.stats.created = 6;
   b.alive = false; b.state = 'out'; b.piece = null; b.place = 3;
   a.target = 2;
@@ -280,8 +280,8 @@ test('boomerang returns junk, with fallbacks for missing senders, and accounting
 test('two boomerangs on the same tick swap loads and do not bounce', () => {
   const m = mk();
   const [a, b] = m.players;
-  a.queue = [{ rows: 3, from: 1, ready: 0, hole: 0 }]; a.stats.created = 3;
-  b.queue = [{ rows: 1, from: 0, ready: 0, hole: 0 }]; b.stats.created = 1;
+  a.queue = [{ rows: 3, from: 1, ready: 0 }]; a.stats.created = 3;
+  b.queue = [{ rows: 1, from: 0, ready: 0 }]; b.stats.created = 1;
   give(m, 0, G.BOOMERANG); give(m, 1, G.BOOMERANG);
   step(m, [press(A.USE), press(A.USE)]);
   assert.deepStrictEqual([rowsOf(a.queue), rowsOf(b.queue)], [1, 3]);
@@ -347,7 +347,7 @@ test('shields stop steals and the potato', () => {
 test('a life instead of going out: keeps solid rows and the 4 above them', () => {
   const m = mk('junk', 2, { lives: 1 });
   const pl = m.players[0];
-  pl.queue = [{ rows: 2, from: 1, ready: 1e9, hole: 0 }]; pl.stats.created = 2;
+  pl.queue = [{ rows: 2, from: 1, ready: 1e9 }]; pl.stats.created = 2;
   pl.board.fill(0); pl.links.fill(0);
   setRow(pl, H - 1, [], 10);
   for (let y = 3; y < H - 1; y++) setRow(pl, y, [0]);

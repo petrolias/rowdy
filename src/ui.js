@@ -6,6 +6,7 @@
 
   var FRAME = 3;                 // ink outline around a window
   var MIN_CELL = 10;
+  var COLS = window.RowdyEngine.W, ROWS = window.RowdyEngine.H - window.RowdyEngine.HIDDEN;
   var ARRS = ['row', 'facing', 'grid'];
 
   function rect(x, y, w, h) { return { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) }; }
@@ -33,7 +34,7 @@
 
   // one module for keyboard play
   function keysParts(mw, cell, hintsH, headH, awnH, sillH) {
-    var bw = 10 * cell + 2 * FRAME, bh = 18 * cell + 2 * FRAME;
+    var bw = COLS * cell + 2 * FRAME, bh = ROWS * cell + 2 * FRAME;
     var bx = Math.floor((mw - bw) / 2);
     var nw = Math.min(72, Math.floor(mw * 0.3)), top = headH + awnH;
     var parts = {
@@ -56,7 +57,7 @@
     var cols = arr === 'row' ? n : (n === 2 ? 1 : 2), rows = arr === 'row' ? 1 : 2;
     var mwMax = Math.max(1, Math.min(340, Math.floor((availW - gap * (cols - 1)) / cols)));
     var rowH = Math.floor((availH - gap * (rows - 1)) / rows);
-    var byW = Math.floor((mwMax - 12) / 10);
+    var byW = Math.floor((mwMax - 12) / COLS);
 
     // roomy first, then thinner head, awning and sill for short windows
     function fit(headH, awnH, sillH) {
@@ -65,7 +66,7 @@
         var hints = variants[i];
         if (hints === 96 && mwMax < 132) continue;
         if (hints === 52 && mwMax < 216) continue;
-        var byH = Math.floor((rowH - headH - awnH - sillH - 2 * FRAME - hints) / 18);
+        var byH = Math.floor((rowH - headH - awnH - sillH - 2 * FRAME - hints) / ROWS);
         var cand = { cell: Math.min(byH, byW, 36), hints: hints, headH: headH, awnH: awnH, sillH: sillH };
         if (cand.cell >= 13) return cand;
         if (!best || cand.cell > best.cell) best = cand;
@@ -77,8 +78,8 @@
     if (f.cell < MIN_CELL) f = fit(36, 18, 6);
 
     var cell = Math.max(1, f.cell);
-    var mw = Math.min(mwMax, Math.max(cell * 10 + 12, 260));
-    var mh = f.headH + f.awnH + 18 * cell + 2 * FRAME + f.sillH + f.hints;
+    var mw = Math.min(mwMax, Math.max(cell * COLS + 12, 260));
+    var mh = f.headH + f.awnH + ROWS * cell + 2 * FRAME + f.sillH + f.hints;
     var totalH = rows * mh + gap * (rows - 1);
     var y0 = top + Math.max(0, Math.floor((availH - totalH) / 2));
     var modules = where.map(function (s, p) {
@@ -111,9 +112,9 @@
   function flankParts(w, h, tablet, item, pad) {
     var colMin = tablet && w >= 420 ? 124 : 94;
     if (tablet && w < 420) colMin = 98;
-    var cell = Math.min(Math.floor((h - 44) / 18), Math.floor((w - 2 * colMin - 8) / 10), 40);
+    var cell = Math.min(Math.floor((h - 44) / ROWS), Math.floor((w - 2 * colMin - 8) / COLS), 40);
     if (cell < 1 || h < (item ? 242 : 184)) return { cell: 0 };
-    var bw = 10 * cell + 2 * FRAME, bh = 18 * cell + 2 * FRAME;
+    var bw = COLS * cell + 2 * FRAME, bh = ROWS * cell + 2 * FRAME;
     var col = Math.min(180, Math.floor((w - bw) / 2) - 3);
     var lx, rx, bx = Math.floor((w - bw) / 2);
     if (tablet) {
@@ -165,9 +166,9 @@
     }
     var rowH = two ? (tablet ? 64 : 56) : (tablet ? 90 : 72);
     var keysH = two ? 2 * rowH + 8 : rowH;
-    var cell = Math.min(Math.floor((h - 44 - 44 - keysH - 8) / 18), Math.floor((w - 8) / 10), 40);
+    var cell = Math.min(Math.floor((h - 44 - 44 - keysH - 8) / ROWS), Math.floor((w - 8) / COLS), 40);
     if (cell < 1) return { cell: 0 };
-    var bw = 10 * cell + 2 * FRAME, bh = 18 * cell + 2 * FRAME;
+    var bw = COLS * cell + 2 * FRAME, bh = ROWS * cell + 2 * FRAME;
     var bx = Math.floor((w - bw) / 2);
     var stack = 44 + 28 + bh + 10;
     var y = Math.max(0, Math.floor((h - keysH - 8 - stack) / 2));
@@ -211,10 +212,10 @@
   // narrow boards: three keys under the arrows' thumb, four under the other one, and one slim line on top
   function splitParts(w, h, item, pad) {
     var headH = 26, awnH = 22, sillH = 6, tallyH = 44, colMin = 48, side = w < 230 ? 2 : 4;
-    var cell = Math.min(Math.floor((h - headH - awnH - sillH - 2 * FRAME) / 18),
-      Math.floor((w - 2 * (colMin + side) - 2 * FRAME) / 10), 40);
+    var cell = Math.min(Math.floor((h - headH - awnH - sillH - 2 * FRAME) / ROWS),
+      Math.floor((w - 2 * (colMin + side) - 2 * FRAME) / COLS), 40);
     if (cell < 1) return { cell: 0 };
-    var bw = 10 * cell + 2 * FRAME, bh = 18 * cell + 2 * FRAME;
+    var bw = COLS * cell + 2 * FRAME, bh = ROWS * cell + 2 * FRAME;
     var col = Math.min(96, Math.floor((w - bw) / 2) - side);
     var bx = Math.floor((w - bw) / 2), lx = 0, rx = w - col;
     var by = headH + Math.max(0, Math.floor((h - headH - awnH - bh - sillH) / 2));
@@ -1732,8 +1733,8 @@
       // whole device pixels per cell
       var cell = Math.max(1, Math.floor(m.cell * dpr)) / dpr;
       mod.board.resize(cell, dpr);
-      mod.canvas.style.width = 10 * cell + 'px';
-      mod.canvas.style.height = 18 * cell + 'px';
+      mod.canvas.style.width = COLS * cell + 'px';
+      mod.canvas.style.height = ROWS * cell + 'px';
       mod.awnSize = { w: parts.awning.w, h: parts.awning.h };
       paintAwning(mod);
       var box = Math.max(8, Math.min(18, Math.floor((parts.awning.w - 30) / 9) - 2));
@@ -2058,7 +2059,7 @@
     var mod = session.mods[ev.p];
     if (!mod || !layout || !layout.ok || !fx) return;
     var sr = $('stage').getBoundingClientRect(), box = mod.canvas.getBoundingClientRect();
-    var cell = box.width / 10, flip = mod.root.classList.contains('flip');
+    var cell = box.width / COLS, flip = mod.root.classList.contains('flip');
     var name = GOODS[ev.kind];
     var home = name === 'cherry' ? mod.cherries : name === 'heart' ? mod.lives : mod.buttons.item || mod.head;
     var to = home && home.offsetWidth ? home.getBoundingClientRect() : mod.head.getBoundingClientRect();
@@ -2299,7 +2300,7 @@
     return !!m && m.v === 1 && Array.isArray(m.players) && m.players.length === players &&
       Engine.MODES.indexOf(m.mode) >= 0 && typeof m.tick === 'number' &&
       m.players.every(function (p) {
-        return p && Array.isArray(p.board) && p.board.length === 220 && Array.isArray(p.links) && p.links.length === 220 &&
+        return p && Array.isArray(p.board) && p.board.length === Engine.W * Engine.H && Array.isArray(p.links) && p.links.length === Engine.W * Engine.H &&
           Array.isArray(p.queue) && Array.isArray(p.next) && p.stats && Array.isArray(p.pocket) && Array.isArray(p.goods);
       });
   }
