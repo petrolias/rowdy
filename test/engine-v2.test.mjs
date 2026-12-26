@@ -663,10 +663,10 @@ test('a left turn pressed before the spawn is applied on the first tick', () => 
   assert.equal(m.players[0].piece.rot, 3);
 });
 
-test('classic blocks: never type 8 or 9, in any mode', () => {
+test('plain blocks: never type 8 or 9, in any mode', () => {
   for (const mode of E.MODES) for (let n = 2; n <= 4; n++) for (let r = 0; r < ROUNDS; r++) {
-    const m = E.createMatch({ mode, seed: 7000 + r, blocks: 'classic', goodies: true, players: Array(n).fill({}) });
-    assert.equal(m.blocks, 'classic');
+    const m = E.createMatch({ mode, seed: 7000 + r, blocks: 'plain', goodies: true, players: Array(n).fill({}) });
+    assert.equal(m.blocks, 'plain');
     let s = r + n;
     const rnd = k => (s = (s * 48271) % 2147483647) % k;
     for (let t = 0; t < 4000 && !m.over; t++) {
@@ -680,8 +680,8 @@ test('classic blocks: never type 8 or 9, in any mode', () => {
   }
 });
 
-test('classic pranks: four rows send a long flip', () => {
-  for (const [blocks, id, bonus] of [['classic', 'flip', 180], ['all', 'clunkers', 0]]) {
+test('plain pranks: four rows send a long flip', () => {
+  for (const [blocks, id, bonus] of [['plain', 'flip', 180], ['all', 'clunkers', 0]]) {
     const m = E.createMatch({ mode: 'pranks', seed: 5, blocks, players: [{}, {}] });
     run(m, 8);
     clear(m, { 0: 4 });

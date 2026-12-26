@@ -21,15 +21,15 @@ RowdyEngine = {
   collides(player, type, rot, x, y) -> bool,
   hash(match) -> string                                  // stable hash of the JSON
 }
-config = { mode, players:[{easy:bool}, ...2-4 of them], seed:uint32, handling:{das:10, arr:2} /* optional */, blocks:'all'|'classic' /* optional, default 'all' */ }
-// blocks 'classic': bags of types 1-7 only, never 8 or 9; a pranks clear of 4 rows sends flip with +180 ticks instead of clunkers
+config = { mode, players:[{easy:bool}, ...2-4 of them], seed:uint32, handling:{das:10, arr:2} /* optional */, blocks:'all'|'plain' /* optional, default 'all' */ }
+// blocks 'plain': bags of types 1-7 only, never 8 or 9; a pranks clear of 4 rows sends flip with +180 ticks instead of clunkers
 inputs = array with one {held:int, pressed:int} per player (bit masks of ACTION). Missing entry = no input.
 ```
 `pressed` = went down since the previous step (even if already released). `held` = down now. DAS/ARR (auto-repeat) lives ONLY in the engine.
 
 ```js
 match = { v:1, mode, seed, tick, level, over:bool, winner:int|null, squeeze:bool, nextSqueezeTick,
-  handling:{das,arr}, blocks:'all'|'classic', rngMode:uint32, bomb:null|{live:bool, holder:int|null, fuse:int, booms:int, nextTick:int}, players:[player] }
+  handling:{das,arr}, blocks:'all'|'plain', rngMode:uint32, bomb:null|{live:bool, holder:int|null, fuse:int, booms:int, nextTick:int}, players:[player] }
 player = { id, alive, place:int|null, easy,
   board:int[220],   // row-major W*H. 0 empty, 1-9 piece type, 10 solid squeeze row, 11-14 junk sent by player 0-3, 15 junk from the bomb
   links:int[220],   // for drawing: bit1 up, bit2 right, bit4 down, bit8 left = joined to a cell of the same piece; bit16 = this cell carries the face

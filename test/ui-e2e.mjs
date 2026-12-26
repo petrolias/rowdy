@@ -592,16 +592,16 @@ for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touc
   const { ctx, page, errs } = await open(b, 390, 700, { touch: true });
   ok((await R(page, () => document.querySelector('input[name=blocks]:checked').value)) === 'all', 'blocks default');
   await page.locator('input[name=mode][value=pranks]').evaluate((e) => e.click());
-  await page.locator('input[name=blocks][value=classic]').evaluate((e) => e.click());
-  ok((await page.locator('#blocksNote').textContent()) === 'The seven classic shapes.' && (await page.locator('#modes').textContent()).includes('two bring fog, three or more'), 'classic note and rule');
+  await page.locator('input[name=blocks][value=plain]').evaluate((e) => e.click());
+  ok((await page.locator('#blocksNote').textContent()) === 'The seven simple shapes.' && (await page.locator('#modes').textContent()).includes('two bring fog, three or more'), 'plain note and rule');
   await page.locator('.f-blocks').scrollIntoViewIfNeeded();
   await page.screenshot({ path: root + 'shots/v3-setup-390x700.png' });
   await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('rowdy.v1')); d.pads = Array(4).fill({ side: 'right', near: 'item', top: 'slam', mid: 'down', big: 'turn' }); localStorage.setItem('rowdy.v1', JSON.stringify(d)); });
   await page.reload();
   let s = await st(page);
-  ok(s.settings.blocks === 'classic' && s.settings.pads[0].side === 'right' && s.settings.pads[0].inL === 'turnl' && s.settings.pads[0].inR === 'turn', 'blocks and old pads after reload ' + JSON.stringify(s.settings.pads[0]));
+  ok(s.settings.blocks === 'plain' && s.settings.pads[0].side === 'right' && s.settings.pads[0].inL === 'turnl' && s.settings.pads[0].inR === 'turn', 'blocks and old pads after reload ' + JSON.stringify(s.settings.pads[0]));
   await R(page, () => { window.__rowdy.manual(true); window.__rowdy.start({ players: 2, kind: 'touch', rounds: 1 }); });
-  ok((await st(page)).match.blocks === 'classic' && (await page.locator('.shutter').first().textContent()).includes('two bring fog'), 'classic reaches the match');
+  ok((await st(page)).match.blocks === 'plain' && (await page.locator('.shutter').first().textContent()).includes('two bring fog'), 'plain reaches the match');
   await noErr(page, errs, 'blocks');
   await ctx.close();
 }

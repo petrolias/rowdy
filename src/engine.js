@@ -129,7 +129,7 @@
 
   function newBag(player) {
     var types = [1, 2, 3, 4, 5, 6, 7, 8];
-    if (player.motion.classic) types.pop(); // no three-cell corner
+    if (player.motion.plain) types.pop(); // no three-cell corner
     return shuffle(types, player, 'rngPiece');
   }
 
@@ -909,7 +909,7 @@
     if (sender.target === null) return;
     var id = PRANK_IDS[clear.n];
     var bonus = id === 'clunkers' ? 0 : Math.min(180, 60 * (clear.streak - 1));
-    if (id === 'clunkers' && match.blocks === 'classic') { id = 'flip'; bonus = 180; }
+    if (id === 'clunkers' && match.blocks === 'plain') { id = 'flip'; bonus = 180; }
     deliverPrank(match, sender, match.players[sender.target], id, clear.n, bonus, events, false);
     moveTargetOn(match, sender);
   }
@@ -1206,7 +1206,7 @@
     return { das: das, arr: arr };
   }
 
-  function newPlayer(id, count, easy, seed, lives, goodies, classic) {
+  function newPlayer(id, count, easy, seed, lives, goodies, plain) {
     var board = [], links = [], goods = [];
     for (var i = 0; i < CELLS; i++) { board.push(0); links.push(0); goods.push(0); }
     var player = {
@@ -1221,7 +1221,7 @@
         fall: 0, lock: 0, resets: LOCK_RESETS, lowest: 0, spawnTick: 0, lockTick: 0,
         softArmed: false, down: 0, dir: 0, charge: 0, buffer: 0,
         doomed: false, overflow: false, reserve: [], reserveGoods: [], prankBonus: 0,
-        goodies: goodies, classic: classic, drawn: 0, rngGood: (seed ^ 0x2545F491) >>> 0
+        goodies: goodies, plain: plain, drawn: 0, rngGood: (seed ^ 0x2545F491) >>> 0
       },
       bag: [], rngPiece: seed >>> 0, rngHole: (seed ^ 0x9E3779B9) >>> 0, lastHole: null,
       stats: {
@@ -1247,13 +1247,13 @@
       v: 1, mode: config.mode, seed: config.seed, tick: 0, level: 0, over: false, winner: null,
       squeeze: false, nextSqueezeTick: rules.squeezeAt || -1,
       handling: readHandling(config.handling), goodies: !!config.goodies,
-      blocks: config.blocks === 'classic' ? 'classic' : 'all',
+      blocks: config.blocks === 'plain' ? 'plain' : 'all',
       rngMode: (config.seed ^ 0x5851F42D) >>> 0,
       bomb: null, players: []
     };
     for (var i = 0; i < list.length; i++) {
       if (!list[i] || typeof list[i] !== 'object') fail('bad player');
-      match.players.push(newPlayer(i, list.length, !!list[i].easy, config.seed, lives, match.goodies, match.blocks === 'classic'));
+      match.players.push(newPlayer(i, list.length, !!list[i].easy, config.seed, lives, match.goodies, match.blocks === 'plain'));
     }
     rules.init(match);
     match.players.forEach(function (player) { spawn(match, player, []); });

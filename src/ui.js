@@ -440,7 +440,7 @@
     if ([2, 3, 4].indexOf(data.players) >= 0) settings.players = data.players;
     if (data.kind === 'keys' || data.kind === 'touch') { settings.kind = data.kind; chosen.kind = true; }
     if (Engine.MODES.indexOf(data.mode) >= 0) settings.mode = data.mode;
-    if (data.blocks === 'classic' || data.blocks === 'all') settings.blocks = data.blocks;
+    if (data.blocks === 'plain' || data.blocks === 'all') settings.blocks = data.blocks;
     if ([1, 2, 3, 5].indexOf(data.rounds) >= 0) { settings.rounds = data.rounds; chosen.rounds = true; }
     if (Array.isArray(data.easy)) settings.easy = [0, 1, 2, 3].map(function (i) { return data.easy[i] === true; });
     if (data.arr === null || data.arr === 'row' || data.arr === 'facing' || data.arr === 'grid') settings.arr = data.arr;
@@ -556,10 +556,10 @@
     return true;
   }
 
-  var BLOCK_NOTES = { classic: 'The seven classic shapes.', all: 'The classic shapes plus a small corner and other odd ones.' };
-  // with the classic shapes only, pranks are won a little differently
+  var BLOCK_NOTES = { plain: 'The seven simple shapes.', all: 'The simple shapes plus a small corner and other odd ones.' };
+  // with the plain shapes only, pranks are won a little differently
   function ruleOf(mode, blocks) {
-    return mode.id === 'pranks' && blocks === 'classic' ? 'One row speeds them up, two bring fog, three or more swap left and right.' : mode.rule;
+    return mode.id === 'pranks' && blocks === 'plain' ? 'One row speeds them up, two bring fog, three or more swap left and right.' : mode.rule;
   }
 
   function buildSetup() {
