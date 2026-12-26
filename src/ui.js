@@ -426,7 +426,7 @@
 
   var settings = {
     v: 2, players: 2, solo: false, kind: 'keys', mode: 'junk', blocks: 'all', rounds: 3, easy: [false, false, false, false], arr: null, muted: false,
-    theme: 'city', ghost: true, nexts: 2, goodies: true, lives: 1, cast: CAST_IDS.slice(0, 4), keys: null, pads: null
+    theme: 'city', ghost: true, nexts: 2, skits: true, padMaps: null, padSeats: null, goodies: true, lives: 1, cast: CAST_IDS.slice(0, 4), keys: null, pads: null
   };
   var chosen = { kind: false, rounds: false };
 
@@ -453,6 +453,9 @@
     if (typeof data.muted === 'boolean') settings.muted = data.muted;
     if (validTheme(data.theme)) settings.theme = data.theme;
     if (typeof data.ghost === 'boolean') settings.ghost = data.ghost;
+    if (typeof data.skits === 'boolean') settings.skits = data.skits;
+    if (data.padMaps) settings.padMaps = Input.cleanPadMaps(data.padMaps);
+    if (data.padSeats) settings.padSeats = Input.cleanPadSeats(data.padSeats);
     if ([0, 1, 2].indexOf(data.nexts) >= 0) settings.nexts = data.nexts;
     if (typeof data.goodies === 'boolean') settings.goodies = data.goodies;
     if ([0, 1, 2, 3].indexOf(data.lives) >= 0) settings.lives = data.lives;
@@ -604,6 +607,7 @@
       if (ui.screen === 'setup') startStage();
     });
     $('openKeys').addEventListener('click', function () { openKeysSheet(this); });
+    $('openControllers').addEventListener('click', function () { openControllers(this); });
     $('openPads').addEventListener('click', function () { openPadsSheet(this); });
     $('setupSound').addEventListener('click', toggleSound);
     var full = $('setupFull');
@@ -627,7 +631,11 @@
     else if (t.name === 'arr') settings.arr = t.value;
     else if (t.name === 'theme') settings.theme = t.value;
     else if (t.name === 'ghost') settings.ghost = t.value === 'on';
-    else if (t.name === 'nexts') settings.nexts = Number(t.value);
+    else if (t.name === 'skits') settings.skits = t.value === 'on';
+    else if (t.name === 'lefty') {
+      settings.pads = [0, 1, 2, 3].map(function (i) { return cleanPad(settings.pads && settings.pads[i]); });
+      settings.pads[Number(t.value)].side = t.checked ? 'right' : 'left';
+    } else if (t.name === 'nexts') settings.nexts = Number(t.value);
     else if (t.name === 'goodies') settings.goodies = t.value === 'on';
     else if (t.name === 'lives') settings.lives = Number(t.value);
     else if (t.name === 'easy') settings.easy[Number(t.value)] = t.checked;
@@ -658,6 +666,15 @@
       input.checked = settings.easy[p];
       input.setAttribute('aria-label', 'Easy for ' + who(p));
       el('span', '', label, 'Easy');
+      // a right-handed player turns with the right thumb: arrows on the left. Left-handed is the mirror of that
+      if (settings.kind === 'touch' && !(settings.solo && p === 1)) {
+        var hand = el('label', 'easy lefty', seat);
+        var box2 = el('input', '', hand);
+        box2.type = 'checkbox'; box2.name = 'lefty'; box2.value = String(p);
+        box2.checked = cleanPad(settings.pads && settings.pads[p]).side === 'right';
+        box2.setAttribute('aria-label', who(p) + ' is left-handed');
+        el('span', '', hand, 'Left-handed');
+      }
     }
   }
 
@@ -684,6 +701,8 @@
     check('rounds', settings.rounds);
     check('arr', solved.wanted);
     check('ghost', settings.ghost ? 'on' : 'off');
+    check('skits', settings.skits ? 'on' : 'off');
+    renderPadNote();
     check('nexts', settings.nexts);
     check('goodies', settings.goodies ? 'on' : 'off');
     check('lives', settings.lives);
@@ -706,7 +725,7 @@
     show($('kindNote'), !!note);
 
     var look = shownPlace + '|' + shownCast;
-    if (changed('seats', look + '|' + settings.players + '|' + settings.solo + '|' + settings.easy.join(','))) renderSeats();
+    if (changed('seats', look + '|' + settings.players + '|' + settings.solo + '|' + settings.easy.join(',') + '|' + settings.kind + '|' + JSON.stringify(settings.pads))) renderSeats();
     if (changed('facade', look + '|' + settings.players)) {
       $('facade').innerHTML = Art.facade(settings.players);
     }
@@ -843,6 +862,178 @@
     (focus || done).focus({ preventScroll: !!sheet.wait });
   }
 
+  /* ---------- game controllers ---------- */
+
+  var pads = { list: [], down: {}, masks: {} };   // what each connected controller was doing at the last look
+
+  function connected() {
+    var all = [];
+    try { all = navigator.getGamepads ? navigator.getGamepads() : []; } catch (e) { /* not allowed in this frame */ }
+    return Array.prototype.filter.call(all, function (gp) { return gp && gp.connected !== false; });
+  }
+
+  // the player holding the n-th controller, or -1
+  function padPlayer(n) {
+    var p = Input.cleanPadSeats(settings.padSeats).indexOf(n);
+    if (session && session.settings.solo && p === 1) p = 0;
+    return session && p >= session.settings.players ? -1 : p;
+  }
+
+  function pollPads() {
+    var list = connected(), ids = list.map(function (gp) { return gp.index; });
+    if (ids.join() !== pads.list.join()) {
+      var lost = pads.list.some(function (id, n) {
+        if (ids.indexOf(id) >= 0) return false;
+        if (session) for (var b = 1; b <= 64; b *= 2) session.input.release('pad' + id + ':' + b);
+        delete pads.down[id]; delete pads.masks[id];
+        return padPlayer(n) >= 0;
+      });
+      pads.list = ids;
+      if (lost && session && !ui.paused && (ui.screen === 'play' || ui.screen === 'countdown')) pause('user');
+      if (ui.screen === 'setup') renderPadNote();
+      if (sheet && sheet.type === 'controllers') { sheet.wait = null; renderControllers(); }
+    }
+    var maps = list.length ? Input.cleanPadMaps(settings.padMaps) : null;
+    list.forEach(function (gp, n) {
+      var id = gp.index, now = Input.padButtons(gp), was = pads.down[id] || [];
+      var fresh = [];
+      now.forEach(function (d, b) { if (d && !was[b]) fresh.push(b); });
+      pads.down[id] = now;
+      var p = padPlayer(n), mask = p < 0 ? 0 : Input.padMask(gp, maps[p]), before = pads.masks[id] || 0;
+      pads.masks[id] = mask;
+      if (sheet) {
+        if (sheet.type === 'controllers' && sheet.wait && sheet.wait.p === p && fresh.length) bindPad(fresh[0]);
+        return;
+      }
+      if (fresh.indexOf(Input.PAD_START) >= 0) { padStart(); return; }
+      if (!session) return;
+      if (ui.paused) return;
+      for (var b = 1; b <= 64; b *= 2) {
+        if ((mask & b) && !(before & b)) session.input.press(p, b, 'pad' + id + ':' + b);
+        else if (!(mask & b) && (before & b)) session.input.release('pad' + id + ':' + b);
+      }
+    });
+  }
+
+  function padStart() {
+    if (ui.screen === 'setup') startStage();
+    else if (ui.screen === 'matchEnd') rematch();
+    else if (ui.paused) resume();
+    else pause('user');
+  }
+
+  function renderPadNote() {
+    var n = pads.list.length;
+    setText($('padNote'), n ? (n === 1 ? '1 controller is' : n + ' controllers are') + ' connected. Start begins the game and pauses it.' :
+      'Controllers work too. Plug one in or pair it, then press any button on it.');
+  }
+
+  function openControllers(opener) {
+    openSheet({ type: 'controllers', opener: opener, count: session ? session.settings.players : settings.players, wait: null, note: '' });
+    renderControllers();
+  }
+
+  function renderControllers(focusAt) {
+    var card = $('sheetCard'), top = card.scrollTop, focus = null;
+    var maps = Input.cleanPadMaps(settings.padMaps), seats = Input.cleanPadSeats(settings.padSeats), n = pads.list.length;
+    card.textContent = '';
+    card.className = 'card keys controllers';
+    el('h2', '', card, 'Controllers').id = 'sheetTitle';
+    el('p', 'keys-note', card, sheet.note || (n ? 'Click an action, then press the button you want for it. The left stick moves too.' :
+      'No controller yet. Plug one in or pair it, then press any button on it.')).setAttribute('role', 'status');
+    var blocks = el('div', 'blocks', card), solo = (session ? session.settings : settings).solo;
+    for (var i = 0; i < (solo ? 1 : sheet.count); i++) (function (p) {
+      var block = el('div', 'block p' + p, blocks), h = el('h3', '', block);
+      svg(h, Art.symbol(p, 18)).classList.add('badge');
+      el('span', '', h, who(p));
+      var pick = button('btn small padpick', block, 'Controller ' + (seats[p] + 1) + (seats[p] < n ? '' : ' (not connected)'));
+      pick.setAttribute('data-pad', p);
+      pick.setAttribute('aria-label', who(p) + ' holds controller ' + (seats[p] + 1) + '. Change it');
+      pick.addEventListener('click', function () { // take the next one; whoever had it gets this one
+        var want = (seats[p] + 1) % Math.max(2, n, sheet.count), other = seats.indexOf(want);
+        seats[other] = seats[p]; seats[p] = want;
+        settings.padSeats = seats; sheet.wait = null; sheet.note = '';
+        saveSettings(); renderControllers('pad' + p);
+      });
+      if (focusAt === 'pad' + p) focus = pick;
+      var grid = el('div', 'keygrid', block);
+      ACTION_ORDER.forEach(function (action) {
+        var waiting = sheet.wait && sheet.wait.p === p && sheet.wait.action === action;
+        var b = button('bind' + (waiting ? ' waiting' : ''), grid);
+        b.setAttribute('data-padbind', p + action);
+        el('small', '', b, ACTION_WORDS[action]);
+        el('b', '', b, waiting ? 'Press a button' : Input.PAD_NAMES[maps[p][action]] || 'Button ' + (maps[p][action] + 1));
+        b.addEventListener('click', function () {
+          sheet.wait = waiting ? null : { p: p, action: action };
+          sheet.note = waiting ? '' : seats[p] < n ? 'Press the new button for ' + who(p) + ': ' + ACTION_WORDS[action] + '.' : who(p) + ' has no controller connected yet.';
+          renderControllers(p + action);
+        });
+        if (focusAt === p + action) focus = b;
+      });
+    })(i);
+    var row = el('div', 'actions row', card);
+    var reset = button('btn', row, 'Reset');
+    reset.setAttribute('data-act', 'resetControllers');
+    reset.addEventListener('click', function () {
+      settings.padMaps = settings.padSeats = null;
+      sheet.wait = null; sheet.note = 'The controllers are back to how they were.';
+      saveSettings(); renderControllers();
+    });
+    var done = button('btn ink', row, 'Done');
+    done.setAttribute('data-act', 'controllersDone');
+    done.addEventListener('click', closeSheet);
+    card.scrollTop = top;
+    (focus || done).focus({ preventScroll: true });
+  }
+
+  // the new button goes to this action; the action that had it gets the old one
+  function bindPad(button) {
+    var wait = sheet.wait, maps = Input.cleanPadMaps(settings.padMaps), map = maps[wait.p], old = map[wait.action];
+    if (button === Input.PAD_START || button > 31) { sheet.note = 'Start always pauses. Pick another button.'; return renderControllers(wait.p + wait.action); }
+    Object.keys(map).forEach(function (a) { if (map[a] === button) map[a] = old; });
+    map[wait.action] = button;
+    settings.padMaps = maps;
+    sheet.wait = null;
+    sheet.note = 'Saved.';
+    saveSettings();
+    renderControllers(wait.p + wait.action);
+  }
+
+  /* ---------- funny scenes ---------- */
+
+  var SKITS = [['bed', 'Bonk!', 1500], ['kick', 'Off you go!', 1500], ['pot', 'Plop!', 1500], ['balloon', 'Pffft!', 1700]];
+
+  // the winner does something silly to the loser in the middle of the screen, and the game waits
+  function playSkit(winner, loser) {
+    if (!settings.skits || !Cast || !session || winner === null || loser === null || winner === loser) return;
+    var pick = SKITS[session.skits++ % SKITS.length], box = $('skit'), cast = session.settings.cast;
+    function body(p, cls, mood) {
+      return '<div class="doll ' + cls + '"><svg viewBox="-6 -6 132 132">' + Cast.figure(cast[p], mood) + '</svg></div>';
+    }
+    box.innerHTML = '<div class="scene ' + pick[0] + (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? ' still' : '') + '"><b class="shout">' + pick[1] + '</b>' +
+      body(winner, 'hero', 'happy') + body(loser, 'goof', 'sad') + '<i class="prop"></i></div>';
+    show(box, true);
+    session.skitUntil = ui.wall + pick[2];
+    session.input.flush();
+  }
+
+  function stopSkit() {
+    if (!session || !session.skitUntil) return;
+    session.skitUntil = 0;
+    show($('skit'), false);
+    $('skit').textContent = '';
+    session.input.flush();
+    if (ui.screen === 'matchEnd') { ui.matchEndAt = ui.wall; renderChrome(); }
+  }
+
+  // who to thank for a lost life: the last one to attack, else somebody still in the game
+  function culprit(p) {
+    var by = session.lastHit[p], alive = session.match.players;
+    if (by !== undefined && by !== p && alive[by].alive) return by;
+    for (var k = 1; k < alive.length; k++) if (alive[(p + k) % alive.length].alive) return (p + k) % alive.length;
+    return null;
+  }
+
   /* where the touch buttons go: tap two to swap them, tap the arrows to change their side */
   var PAD_WORDS = { slam: 'Slam', down: 'Down', turnl: 'Turn left', turn: 'Turn right', item: 'Item' };
 
@@ -936,6 +1127,10 @@
   function sheetKeyDown(e) {
     if (!sheet) return;
     e.stopImmediatePropagation();
+    if (sheet.type === 'controllers' && sheet.wait) { // a controller button is wanted, not a key
+      if (e.code === 'Escape') { e.preventDefault(); sheet.wait = null; sheet.note = ''; renderControllers(); }
+      return;
+    }
     if (!sheet.wait) {
       if (e.code === 'Escape') { e.preventDefault(); if (!e.repeat) closeSheet(); }
       return;
@@ -1354,7 +1549,7 @@
   function openStage(s) {
     closeStage();
     session = {
-      settings: s, input: null, wins: [], scores: [], mods: [], match: null, flights: [], ready: [], brain: {}, round: 0, place: null,
+      settings: s, input: null, wins: [], scores: [], mods: [], match: null, flights: [], ready: [], skits: Math.floor(Math.random() * 4), skitUntil: 0, lastHit: {}, brain: {}, round: 0, place: null,
       best: readBest(s.mode), newBest: false, message: null, lastSaid: -10000
     };
     session.bestBefore = session.best;
@@ -1375,6 +1570,8 @@
   function closeStage() {
     if (!session) return;
     session.input.detach();
+    session.skitUntil = 0;
+    show($('skit'), false);
     $('mods').textContent = '';
     $('bar').textContent = '';
     $('backdrop').textContent = '';
@@ -1499,6 +1696,7 @@
     if (top > session.best) { session.best = top; writeBest(session.settings.mode, top); }
     session.newBest = session.best > session.bestBefore;
     var champion = m.winner !== null && session.wins[m.winner] >= session.settings.rounds;
+    winSkit();
     if (champion) {
       ui.matchEndAt = ui.wall;
       count('/finished/' + session.settings.mode);
@@ -1509,6 +1707,13 @@
       say(m.winner === null ? 'Nobody wins this round' : who(m.winner) + ' wins the round', true);
     }
     Sound.play('win');
+  }
+
+  // the one who went out last meets the winner
+  function winSkit() {
+    var m = session.match, loser = null;
+    m.players.forEach(function (pl, p) { if (p !== m.winner && (loser === null || pl.place < m.players[loser].place)) loser = p; });
+    playSkit(m.winner, loser);
   }
 
   function rematch() {
@@ -1587,7 +1792,7 @@
     var veil = $('veil'), panel = $('panel');
     var small = !!(layout && !layout.ok);
     var key = '';
-    if (!small && ui.screen === 'matchEnd') key = 'match|' + session.match.winner + '|' + session.wins.join(',');
+    if (!small && ui.screen === 'matchEnd' && !session.skitUntil) key = 'match|' + session.match.winner + '|' + session.wins.join(',');
     else if (!small && ui.paused) key = 'pause|' + ui.pauseReason + '|' + ui.confirm + '|' + ui.screen + '|' + settings.ghost;
     if (small) renderSmall();
     show($('tooSmall'), small);
@@ -1645,6 +1850,7 @@
         { label: 'Restart match', act: 'restart', fn: function () { ui.confirm = 'restart'; ui.backToPlay = false; renderChrome(); } },
         { label: 'Home', act: 'quit', fn: function () { ui.confirm = 'quit'; ui.backToPlay = false; renderChrome(); } },
         { label: 'Landing shadow: ' + (settings.ghost ? 'on' : 'off'), act: 'ghost', cls: 'small', fn: toggleGhost }];
+      list.push({ label: 'Controllers', act: 'controllers', cls: 'small', fn: function () { openControllers(null); } });
       if (session.settings.kind === 'keys') list.push({ label: 'Keys', act: 'keys', cls: 'small', fn: function () { openKeysSheet(null); } });
       else list.push({ label: 'Buttons', act: 'pads', cls: 'small', fn: function () { openPadsSheet(null); } });
       panelButtons(panel, list);
@@ -2113,6 +2319,7 @@
         case 'slam': Sound.play('slam'); break;
         case 'clear': Sound.play('clear', ev.n); break;
         case 'attack':
+          if (ev.p !== null && ev.to !== undefined) session.lastHit[ev.to] = ev.p;
           if (ev.kind === 'junk') {
             Sound.play('throw');
             fly(p, ev.to, 'junk', ev.amount, undefined, now);
@@ -2147,7 +2354,7 @@
         case 'blocked': Sound.play('shield'); break;
         case 'blast': Sound.play('blast'); break;
         case 'lifeUp': Sound.play('lifeUp'); say(who(p) + ' gets a life.'); break;
-        case 'lifeLost': Sound.play('lifeLost'); say(who(p) + ' lost a life.'); break;
+        case 'lifeLost': playSkit(culprit(p), p); Sound.play('lifeLost'); say(who(p) + ' lost a life.'); break;
         case 'levelUp': session.fasterUntil = ui.clock + 1200; say('Faster! Level ' + (ev.level + 1) + '.'); break;
         case 'junkLand': Sound.play('drop'); break;
         case 'boom': Sound.play('boom'); say('Boom! ' + who(p) + ' gets ' + ev.rows + ' rows.'); break;
@@ -2184,6 +2391,10 @@
     flushSpeech();
     if (session.toastUntil && ui.wall > session.toastUntil) { session.toastUntil = 0; show($('toast'), false); }
     if (ui.paused) return;
+    if (session.skitUntil) {
+      if (ui.wall < session.skitUntil) return;
+      stopSkit();
+    }
     ui.clock += dt;
     session.flights = session.flights.filter(function (f) {
       if (f.until > ui.clock) return true;
@@ -2238,6 +2449,7 @@
     window.requestAnimationFrame(frame);
     var dt = lastFrame === null ? 0 : Math.max(0, Math.min(now - lastFrame, 100));
     lastFrame = now;
+    pollPads();
     if (!session) { ui.wall += dt; return; }
     if (!ui.manual) advance(dt, now);
     render(now);
@@ -2439,7 +2651,7 @@
     wireWindow();
     renderSetup();
     readLayoutMap();
-    if (TESTING) installTestHook();
+    if (TESTING) { installTestHook(); settings.skits = window.__ROWDY_SKITS__ === true; }
     count('/');
     restore(data);
     window.requestAnimationFrame(frame);

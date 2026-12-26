@@ -72,6 +72,7 @@
           <label><input type="radio" name="kind" value="touch"><span><i data-icon="touch"></i>Touch screen</span></label>
         </div>
         <p class="note" id="kindNote" hidden></p>
+        <p class="note" id="padNote" role="status"></p>
       </fieldset>
       <fieldset class="f-rounds">
         <legend>Rounds needed to win</legend>
@@ -116,6 +117,15 @@
             <label><input type="radio" name="lives" value="3"><span>3</span></label>
           </div>
         </fieldset>
+        <fieldset>
+          <legend>Funny scenes</legend>
+          <div class="seg">
+            <label><input type="radio" name="skits" value="on"><span>On</span></label>
+            <label><input type="radio" name="skits" value="off"><span>Off</span></label>
+          </div>
+          <p class="note">When somebody loses a life or a round, the game stops for a moment to enjoy it.</p>
+        </fieldset>
+        <button type="button" class="btn wide" id="openControllers"><i data-icon="swapkeys"></i>Controllers</button>
         <button type="button" class="btn wide" id="openKeys"><i data-icon="swapkeys"></i>Keys</button>
         <button type="button" class="btn wide" id="openPads" hidden><i data-icon="swapkeys"></i>Touch buttons</button>
       </details>
@@ -129,6 +139,7 @@
   <div id="bar"></div>
   <div id="mods"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="skit" aria-hidden="true" hidden></div>
   <div id="tooSmall" class="card" role="status" hidden>
     <div class="turnpic" id="turnPic" aria-hidden="true"><svg viewBox="0 0 120 80" width="120" height="80"><rect x="8" y="8" width="36" height="64" rx="7" fill="none" stroke="currentColor" stroke-width="5"/><path d="M50 34h16m-7-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="72" y="22" width="42" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="5"/></svg></div>
     <p id="smallText"></p>

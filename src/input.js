@@ -108,6 +108,45 @@
     return map;
   }
 
+  /* game controllers, in the browser's standard layout. The left stick always moves too. */
+  var PAD_DEFAULT = { LEFT: 14, RIGHT: 15, SOFT: 13, SLAM: 2, TURN: 0, USE: 3, TURNL: 1 };
+  var PAD_NAMES = ['Bottom', 'Right', 'Left', 'Top', 'L1', 'R1', 'L2', 'R2', 'Select', 'Start', 'L3', 'R3', 'Pad up', 'Pad down', 'Pad left', 'Pad right', 'Home'];
+  var PAD_START = 9;
+
+  // saved controller buttons for four players: whole numbers, never Start, none twice
+  function cleanPadMaps(list) {
+    return [0, 1, 2, 3].map(function (p) {
+      var from = Array.isArray(list) && list[p], seen = {};
+      var fine = from && typeof from === 'object' && ACTIONS.every(function (a) {
+        var b = from[a], good = typeof b === 'number' && b >= 0 && b < 32 && Math.floor(b) === b && b !== PAD_START && !seen[b];
+        seen[b] = true;
+        return good;
+      });
+      var out = {};
+      ACTIONS.forEach(function (a) { out[a] = (fine ? from : PAD_DEFAULT)[a]; });
+      return out;
+    });
+  }
+
+  // which controller each player holds: a mix of 0 to 3
+  function cleanPadSeats(list) {
+    return Array.isArray(list) && list.slice().sort().join() === '0,1,2,3' ? list.slice() : [0, 1, 2, 3];
+  }
+
+  function padButtons(gp) {
+    return Array.prototype.map.call(gp.buttons || [], function (b) { return !!b && (b.pressed || b.value > 0.5); });
+  }
+
+  // the actions a controller is asking for right now
+  function padMask(gp, map) {
+    var down = padButtons(gp), ax = gp.axes || [], mask = 0;
+    ACTIONS.forEach(function (a) { if (down[map[a]]) mask |= ACTION[a]; });
+    if (ax[0] < -0.55) mask |= ACTION.LEFT;
+    if (ax[0] > 0.55) mask |= ACTION.RIGHT;
+    if (ax[1] > 0.65) mask |= ACTION.SOFT;
+    return mask;
+  }
+
   function create(opts) {
     var count = (opts && opts.players) || 2;
     var map = keyMap(count, opts && opts.keys);
@@ -203,6 +242,7 @@
   }
 
   var RowdyInput = {
+    PAD_NAMES: PAD_NAMES, PAD_START: PAD_START, cleanPadMaps: cleanPadMaps, cleanPadSeats: cleanPadSeats, padButtons: padButtons, padMask: padMask,
     ACTION: ACTION, create: create, KEYSETS: KEYSETS, SETS: SETS, ACTIONS: ACTIONS,
     keysFor: keysFor, setNames: setNames, keyMap: keyMap, copySets: copySets, cleanSets: cleanSets, assign: assign, refused: refused
   };
