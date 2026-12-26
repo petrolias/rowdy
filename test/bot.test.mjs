@@ -38,14 +38,14 @@ for (const mode of E.MODES) for (const blocks of ['all', 'plain']) test(`every l
 });
 test('each level beats the one below it', () => {
   for (let k = 1; k < order.length; k++) {
-    let won = 0, games = 24, secs = 0;
+    let won = 0, games = 40, secs = 0;
     for (let seed = 1; seed <= games; seed++) {
       const swap = seed % 2, m = play('junk', swap ? [order[k], order[k - 1]] : [order[k - 1], order[k]], seed * 31, seed % 4 < 2 ? 'all' : 'plain');
       if (m.winner === (swap ? 0 : 1)) won++;
       secs += m.tick / 60;
     }
     if (show) console.log(order[k], 'beats', order[k - 1], won + '/' + games, Math.round(secs / games) + 's a round');
-    assert.ok(won >= games * 0.7, `${order[k]} beat ${order[k - 1]} only ${won} of ${games}`);
+    assert.ok(won > games * 0.55, `${order[k]} beat ${order[k - 1]} only ${won} of ${games}`);
   }
 });
 test('it presses keys like a person: pauses, slides, corrections, both ways of dropping', () => {

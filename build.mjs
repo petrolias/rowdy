@@ -14,7 +14,7 @@ const optional = ['cast.js', 'scenes.js'];
 // each extra place is one file; the number in front of its name is its order
 const places = readdirSync(new URL('src/places/', import.meta.url)).filter(f => f.endsWith('.js')).sort().map(f => 'places/' + f);
 const langs = readdirSync(new URL('src/lang/', import.meta.url)).filter(f => f.endsWith('.js')).sort().map(f => 'lang/' + f);
-const js = ['lang.js', ...langs, 'engine.js', 'cast.js', 'scenes.js', ...places, 'art.js', 'sound.js', 'input.js', 'bot.js', 'ui.js']
+const js = ['lang.js', ...langs, 'balance.js', 'engine.js', 'cast.js', 'scenes.js', ...places, 'art.js', 'sound.js', 'input.js', 'bot.js', 'ui.js']
   .filter(f => !optional.includes(f) || existsSync(new URL('src/' + f, import.meta.url))).map(f => {
   const s = read(f);
   if (/<\/script/i.test(s)) throw new Error(f + ' contains a closing script tag');
@@ -24,7 +24,10 @@ for (const mark of ['/*STYLE*/', '/*SCRIPT*/']) if (html.split(mark).length !== 
 html = html.replace('/*STYLE*/', () => css).replace('/*SCRIPT*/', () => js);
 // version and maker, as written in package.json
 const about = JSON.parse(readFileSync(new URL('package.json', import.meta.url), 'utf8'));
-html = html.replace('<!--VERSION-->', () => about.version).replace('<!--AUTHOR-->', () => about.author);
+// a build of any branch but main says which one it is
+const branch = process.env.VERCEL_GIT_COMMIT_REF;
+const version = about.version + (branch && branch !== 'main' ? ` (${branch.replace(/[^\w./-]/g, '')})` : '');
+html = html.replace('<!--VERSION-->', () => version).replace('<!--AUTHOR-->', () => about.author);
 // visit counts, only on the hosted build: every other build makes no request at all
 if (process.env.VERCEL) {
   const va = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>' +

@@ -24,7 +24,12 @@
     awkward: [] // never the very first piece
   };
 
-  function build(game) {
+  var BALANCE = (typeof globalThis !== 'undefined' && globalThis.RowdyBalance) || require('./balance.js');
+
+  // B: the numbers of src/balance.js, or another set shaped like it
+  function build(game, B) {
+  B = B || BALANCE;
+  function sec(s) { return Math.round(s * 60); } // seconds to ticks
 
   // ---------- constants ----------
 
@@ -36,15 +41,15 @@
   var SOLID = 10, JUNK_BASE = 11, BOMB_JUNK = 15, CLUNKER = 9;
   var UP = 1, RIGHT_LINK = 2, DOWN = 4, LEFT_LINK = 8, FACE = 16;
 
-  var LEVEL_TICKS = 1200, SOFT_TICKS = 2, SLAM_GUARD = 6, WAIT_TICKS = 6, CLEAR_TICKS = 18;
-  var LOCK_DELAY = 30, LOCK_DELAY_EASY = 48, LOCK_RESETS = 12;
-  var SQUEEZE_EVERY = 480;
+  var LEVEL_TICKS = sec(B.fall.levelEvery), SOFT_TICKS = 2, SLAM_GUARD = 6, WAIT_TICKS = 6, CLEAR_TICKS = 18;
+  var LOCK_DELAY = sec(B.fall.lock), LOCK_DELAY_EASY = sec(B.easy.lock), LOCK_RESETS = B.fall.lockMoves;
+  var SQUEEZE_EVERY = sec(B.squeezeEvery), WARNING = { junk: sec(B.junk.warning), pranks: sec(B.pranks.warning) };
 
-  var GOODIE_EVERY = 4, CHERRIES_PER_LIFE = 5, MAX_LIVES = 3, POCKET_SIZE = 2;
-  var SHIELD_TICKS = 300, LIFE_SHIELD_TICKS = 180, LIFE_WAIT_TICKS = 30, LIFE_KEEP_ROWS = 4;
-  var CLEAR_SCORE = [0, 100, 250, 450, 700];
-  var CHERRY_SCORE = 100, FULL_POCKET_SCORE = 200, FULL_LIVES_SCORE = 500, BLAST_ROW_SCORE = 20;
-  var RIVAL_OUT_SCORE = 500, WIN_SCORE = 1000;
+  var GOODIE_EVERY = B.goodies.every, CHERRIES_PER_LIFE = B.goodies.cherriesPerLife, MAX_LIVES = B.lives.most, POCKET_SIZE = B.goodies.pocket;
+  var SHIELD_TICKS = sec(B.goodies.umbrella), LIFE_SHIELD_TICKS = sec(B.lives.shield), LIFE_WAIT_TICKS = sec(B.lives.pause), LIFE_KEEP_ROWS = B.lives.keepRows;
+  var CLEAR_SCORE = B.score.rows;
+  var CHERRY_SCORE = B.score.cherry, FULL_POCKET_SCORE = B.score.fullPocket, FULL_LIVES_SCORE = B.score.fullLives, BLAST_ROW_SCORE = B.score.blastRow;
+  var RIVAL_OUT_SCORE = B.score.rivalOut, WIN_SCORE = B.score.win;
 
   var SHAPES = game.shapes;
   // Turn offsets (x, up), tried in order.
@@ -171,9 +176,11 @@
     var type = drawFromBag(player), m = player.motion, good = null;
     m.drawn++;
     if (m.goodies && m.drawn % GOODIE_EVERY === 0) {
-      var roll = randomInt(m, 'rngGood', 100); // cherry 55, tnt 17, umbrella 14, boomerang 10, heart 4
-      var kind = roll < 55 ? GOODS.CHERRY : roll < 72 ? GOODS.TNT : roll < 86 ? GOODS.UMBRELLA :
-        roll < 96 ? GOODS.BOOMERANG : GOODS.HEART;
+      var roll = randomInt(m, 'rngGood', 100), odds = B.goodies.chance, kind = GOODS.HEART;
+      if (roll < odds.cherry) kind = GOODS.CHERRY;
+      else if (roll < odds.cherry + odds.dynamite) kind = GOODS.TNT;
+      else if (roll < odds.cherry + odds.dynamite + odds.umbrella) kind = GOODS.UMBRELLA;
+      else if (roll < odds.cherry + odds.dynamite + odds.umbrella + odds.boomerang) kind = GOODS.BOOMERANG;
       good = { kind: kind, cell: randomInt(m, 'rngGood', cellsRef(type, 0).length) };
     }
     return { type: type, good: good };
@@ -383,7 +390,7 @@
   // Ready junk falls, oldest first, 4 loads at most. A load is a mattress, a trunk and a box.
   // Bomb loads (from null) ignore that limit.
   function dropJunk(match, player, events) {
-    var budget = 4, waiting = [];
+    var budget = B.junk.atOnce, waiting = [];
     for (var i = 0; i < player.queue.length; i++) {
       var entry = player.queue[i];
       var fromBomb = entry.from === null;
@@ -391,7 +398,7 @@
       if (rows > 0) {
         var cells = [];
         for (var k = 0; k < rows; k++) {
-          shuffle([1, 2, 3], player, 'rngHole').forEach(function (width) {
+          shuffle(B.junk.load.slice().reverse(), player, 'rngHole').forEach(function (width) {
             if (!player.motion.doomed) throwThing(player, fromBomb ? BOMB_JUNK : JUNK_BASE + entry.from, width, cells);
           });
         }
@@ -645,11 +652,11 @@
   }
 
   function gravityTicks(match, player) {
-    var speed = 48;
-    for (var i = 0; i < match.level && speed > 1; i++) speed *= 0.85;
-    var ticks = Math.max(6, Math.round(speed));
-    if (player.easy) ticks = Math.round(ticks * 1.5);
-    if (hasPrank(player, 'rush')) ticks = Math.max(5, Math.round(ticks / 2));
+    var speed = B.fall.row * 60;
+    for (var i = 0; i < match.level && speed > 1; i++) speed *= B.fall.faster;
+    var ticks = Math.max(sec(B.fall.fastest), Math.round(speed));
+    if (player.easy) ticks = Math.round(ticks * B.easy.fall);
+    if (hasPrank(player, 'rush')) ticks = Math.max(5, Math.round(ticks * B.pranks.rushSpeed));
     return ticks;
   }
 
@@ -830,10 +837,11 @@
 
   // junk ------------------------------------------------
 
-  var JUNK_ROWS = [0, 1, 2, 3, 5];
+  var JUNK_ROWS = B.junk.rows;
 
   function junkPower(clear) {
-    var bonus = clear.streak >= 5 ? 2 : clear.streak >= 3 ? 1 : 0;
+    var bonus = 0;
+    B.junk.streak.forEach(function (step) { if (clear.streak >= step[0]) bonus = step[1]; });
     return JUNK_ROWS[clear.n] + bonus;
   }
 
@@ -855,7 +863,7 @@
   }
 
   function deliverJunk(match, sender, victim, rows, events, back) {
-    var aimed = victim.easy ? Math.ceil(rows / 2) : rows;
+    var aimed = victim.easy ? Math.ceil(rows * B.easy.attacks) : rows;
     sender.stats.sent += rows;
     victim.stats.created += rows;
     if (isShielded(match, victim)) {
@@ -864,10 +872,10 @@
       events.push({ type: 'blocked', p: victim.id, kind: 'junk', amount: aimed });
       return;
     }
-    var accepted = Math.max(0, Math.min(aimed, 12 - queuedRows(victim)));
+    var accepted = Math.max(0, Math.min(aimed, B.junk.waiting - queuedRows(victim)));
     victim.stats.voided += rows - accepted;
     if (accepted > 0) {
-      queueJunk(victim, accepted, sender.id, match.tick + 120);
+      queueJunk(victim, accepted, sender.id, match.tick + WARNING.junk);
       var event = { type: 'attack', p: sender.id, to: victim.id, kind: 'junk', amount: accepted };
       if (back) event.back = true;
       events.push(event);
@@ -881,7 +889,7 @@
   }
 
   var junkRules = {
-    squeezeAt: 10800,
+    squeezeAt: sec(B.junk.squeezeAfter),
     init: nothing,
     onClears: function (match, clears, events, boomers) {
       var sends = [];
@@ -889,7 +897,7 @@
         var left = cancelJunk(match.players[clear.p], junkPower(clear), events);
         if (left > 0) sends.push({ p: clear.p, rows: left });
       });
-      boomers.forEach(function (p) { sends.push({ p: p, rows: 1 }); });
+      boomers.forEach(function (p) { sends.push({ p: p, rows: B.junk.boomerang }); });
       // Simultaneous attacks arrive in random order so no seat is favoured.
       if (sends.length > 1) shuffle(sends, match, 'rngMode');
       sends.forEach(function (send) { sendJunk(match, match.players[send.p], send.rows, events); });
@@ -902,13 +910,13 @@
   // pranks ----------------------------------------------
 
   var PRANK_IDS = [null, 'rush', 'fog', 'flip', 'clunkers'];
-  var PRANK_TICKS = { rush: 300, fog: 360, flip: 360, clunkers: 0 };
+  var PRANK_TICKS = { rush: sec(B.pranks.rush), fog: sec(B.pranks.fog), flip: sec(B.pranks.flip), clunkers: 0 };
 
-  function clunkerCount(player) { return player.easy ? 2 : 3; }
+  function clunkerCount(player) { return player.easy ? B.easy.clunkers : B.pranks.clunkers; }
 
   function prankDuration(player, id, bonus) {
     var ticks = PRANK_TICKS[id] + bonus;
-    return player.easy ? Math.round(ticks / 2) : ticks;
+    return player.easy ? Math.round(ticks * B.easy.pranks) : ticks;
   }
 
   function refreshPrank(match, victim, bonus) {
@@ -937,7 +945,7 @@
     if (victim.prank && victim.prank.id === id) {
       refreshPrank(match, victim, bonus);
     } else if (!victim.prankNext || n > victim.prankNext.n) {
-      victim.prankNext = { id: id, from: sender.id, n: n, ready: match.tick + 120 };
+      victim.prankNext = { id: id, from: sender.id, n: n, ready: match.tick + WARNING.pranks };
       victim.motion.prankBonus = bonus;
     }
     var event = { type: 'attack', p: sender.id, to: victim.id, kind: 'prank', amount: n, id: id };
@@ -948,8 +956,8 @@
   function sendPrank(match, sender, clear, events) {
     if (sender.target === null) return;
     var id = PRANK_IDS[clear.n];
-    var bonus = id === 'clunkers' ? 0 : Math.min(180, 60 * (clear.streak - 1));
-    if (id === 'clunkers' && match.blocks === 'plain') { id = 'flip'; bonus = 180; }
+    var bonus = id === 'clunkers' ? 0 : Math.min(sec(B.pranks.streakMost), sec(B.pranks.streak) * (clear.streak - 1));
+    if (id === 'clunkers' && match.blocks === 'plain') { id = 'flip'; bonus = sec(B.pranks.bigFlip); }
     deliverPrank(match, sender, match.players[sender.target], id, clear.n, bonus, events, false);
     moveTargetOn(match, sender);
   }
@@ -957,7 +965,7 @@
   function endPrank(match, player, events) {
     var id = player.prank.id;
     player.prank = null;
-    player.prankGapUntil = match.tick + 180;
+    player.prankGapUntil = match.tick + sec(B.pranks.rest);
     if (id === 'flip') forgetDirections(player);
     events.push({ type: 'prankEnd', p: player.id, id: id });
   }
@@ -980,7 +988,7 @@
   }
 
   var prankRules = {
-    squeezeAt: 7200,
+    squeezeAt: sec(B.pranks.squeezeAfter),
     init: nothing,
     onClears: function (match, clears, events, boomers) {
       var sends = [];
@@ -1018,10 +1026,10 @@
 
   // thief -----------------------------------------------
 
-  var STEAL_SECONDS = [0, 3, 7, 12, 18];
-  var CLOCK_FLOOR = 5 * TICK_HZ, TOPOUT_COST = 15 * TICK_HZ;
-  var BOOMERANG_STEAL = 5 * TICK_HZ, LIFE_CLOCK = 15 * TICK_HZ;
-  var SUDDEN_DEATH = 240 * TICK_HZ, SUDDEN_STEP = 60 * TICK_HZ;
+  var STEAL_SECONDS = B.thief.steal;
+  var CLOCK_FLOOR = sec(B.thief.safe), TOPOUT_COST = sec(B.thief.topOut);
+  var BOOMERANG_STEAL = sec(B.thief.boomerang), LIFE_CLOCK = sec(B.thief.life);
+  var SUDDEN_DEATH = sec(B.thief.suddenDeath), SUDDEN_STEP = sec(B.thief.suddenStep);
 
   // The living rival with the most time; ties go to the next seat after `self`.
   function richestRival(match, self, clocks) {
@@ -1055,7 +1063,7 @@
   var thiefRules = {
     squeezeAt: 0,
     init: function (match) {
-      match.players.forEach(function (p) { p.clock = (p.easy ? 120 : 90) * TICK_HZ; });
+      match.players.forEach(function (p) { p.clock = sec(p.easy ? B.easy.clock : B.thief.clock); });
     },
     onClears: function (match, clears, events, boomers) {
       var clocks = clocksOf(match); // everything is judged on the clocks before any steal
@@ -1072,7 +1080,7 @@
         steals.push({ p: p, victim: victim, ticks: ticks });
       }
       clears.forEach(function (clear) {
-        ask(clear.p, (STEAL_SECONDS[clear.n] + Math.min(5, clear.streak - 1)) * TICK_HZ);
+        ask(clear.p, (STEAL_SECONDS[clear.n] + Math.min(B.thief.streakMost, clear.streak - 1)) * TICK_HZ);
       });
       boomers.forEach(function (p) { ask(p, BOOMERANG_STEAL); });
       steals.forEach(function (s) {
@@ -1119,8 +1127,8 @@
 
   // potato ----------------------------------------------
 
-  var FIRST_BOMB = 600, BOMB_GAP = 180, FUSE_START = 15 * TICK_HZ, FUSE_MIN = 5 * TICK_HZ;
-  var BOOMERANG_CUT = 3 * TICK_HZ;
+  var FIRST_BOMB = sec(B.potato.first), BOMB_GAP = sec(B.potato.gap), FUSE_START = sec(B.potato.fuse), FUSE_MIN = sec(B.potato.fuseLeast);
+  var BOOMERANG_CUT = sec(B.potato.boomerang);
 
   function stackHeight(player) {
     for (var i = 0; i < CELLS; i++) if (player.board[i] !== 0) return H - Math.floor(i / W);
@@ -1148,8 +1156,8 @@
 
   function explode(match, events) {
     var bomb = match.bomb, player = match.players[bomb.holder];
-    var rows = Math.min(8, 4 + bomb.booms);
-    var accepted = player.easy ? Math.ceil(rows / 2) : rows;
+    var rows = Math.min(B.potato.loadsMost, B.potato.loads + B.potato.loadsMore * bomb.booms);
+    var accepted = player.easy ? Math.ceil(rows * B.easy.attacks) : rows;
     player.stats.created += rows;
     player.stats.voided += rows - accepted;
     bomb.booms++;
@@ -1183,7 +1191,7 @@
   }
 
   var potatoRules = {
-    squeezeAt: 10800,
+    squeezeAt: sec(B.potato.squeezeAfter),
     init: function (match) {
       match.bomb = { live: false, holder: null, fuse: 0, booms: 0, nextTick: FIRST_BOMB };
     },
@@ -1202,7 +1210,7 @@
         passBomb(match, holder, events);
       }
       clears.forEach(function (clear) {
-        if (clear.p !== holder) cutFuse(clear.n * TICK_HZ);
+        if (clear.p !== holder) cutFuse(clear.n * sec(B.potato.cut));
       });
       boomers.forEach(function (p) {
         if (p !== holder) cutFuse(BOOMERANG_CUT);

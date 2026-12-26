@@ -5,17 +5,19 @@
   'use strict';
 
   var root = typeof globalThis !== 'undefined' ? globalThis : window;
-  // All times are in ticks (60 a second), as [shortest, longest]; every piece draws its own.
-  // look: before the first move. press: between two presses. check: a last look before letting go.
-  // wobble: how far off its judgement may be. slip: chance to go one column too far and come back.
-  // miss: chance to drop it one column off. slam: chance to slam, else it holds Down.
-  // notice: how long it takes to see trouble. next: also thinks about the piece after this one.
-  var LEVELS = {
-    easy: { look: [30, 62], press: [13, 22], check: [14, 34], wobble: 6, slip: 0.16, miss: 0.06, slam: 0.1, dream: 0.12, notice: 110, next: false, hold: false, greed: 0 },
-    normal: { look: [15, 34], press: [8, 13], check: [7, 18], wobble: 2.4, slip: 0.07, miss: 0.012, slam: 0.55, dream: 0.05, notice: 55, next: false, hold: true, greed: 0 },
-    hard: { look: [8, 19], press: [5, 9], check: [3, 9], wobble: 0.7, slip: 0.025, miss: 0, slam: 0.85, dream: 0.015, notice: 26, next: true, hold: true, greed: 2 },
-    expert: { look: [3, 8], press: [3, 5], check: [1, 4], wobble: 0, slip: 0, miss: 0, slam: 1, dream: 0, notice: 10, next: true, hold: true, greed: 3 }
-  };
+  // the four levels come from src/balance.js, where every number is explained; here they are in ticks
+  function levelsOf(balance) {
+    var out = {};
+    Object.keys(balance.computer).forEach(function (name) {
+      var from = balance.computer[name], to = {};
+      Object.keys(from).forEach(function (k) {
+        to[k] = Array.isArray(from[k]) ? from[k].map(function (s) { return Math.max(1, Math.round(s * 60)); }) : k === 'notice' ? Math.round(from[k] * 60) : from[k];
+      });
+      out[name] = to;
+    });
+    return out;
+  }
+  var LEVELS = levelsOf(root.RowdyBalance || require('./balance.js'));
 
   // cheap noise that repeats for the same match, so a round can be replayed
   function noise(a, b, c) {
@@ -197,7 +199,7 @@
     return out;
   }
 
-  var RowdyBot = { think: think, LEVELS: ['easy', 'normal', 'hard', 'expert'] };
+  var RowdyBot = { think: think, LEVELS: Object.keys(LEVELS), use: function (balance) { LEVELS = levelsOf(balance); } };
   root.RowdyBot = RowdyBot;
   if (typeof module !== 'undefined' && module.exports) module.exports = RowdyBot;
 })();
