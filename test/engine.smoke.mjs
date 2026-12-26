@@ -1,7 +1,7 @@
 // Builder A's quick checks: node test/engine.smoke.mjs [rounds]
 import { createRequire } from 'node:module';
 import assert from 'node:assert';
-const E = createRequire(import.meta.url)('../src/engine.js');
+const E = createRequire(import.meta.url)('../src/core/engine.js');
 const { W, H, ACTION: A } = E;
 const ROUNDS = +(process.argv[2] || 60);
 const MAX = 60 * 60 * 20;

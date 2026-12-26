@@ -1,0 +1,78 @@
+/* touch controls */
+.pad { display: flex; gap: 6px; touch-action: none; }
+.arr-flank .pad { gap: 0; }
+.ctl {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 0; padding: 0; margin: 0;
+  background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 5px 0 var(--ink);
+  font-size: 13px; font-weight: 700; line-height: 1; touch-action: none; cursor: pointer;
+}
+.mod > .ctl { position: absolute; }
+.pad .ctl { flex: 1; height: 100%; }
+.arr-flank .pad .left { border-radius: 14px 0 0 14px; border-right-width: 2px; }
+.arr-flank .pad .right { border-radius: 0 14px 14px 0; border-left-width: 1px; }
+.ctl.turn, .ctl.turnl { background: var(--c); color: var(--on); }
+.ctl .svg { pointer-events: none; }
+.ctl .lbl { pointer-events: none; }
+.ctl.turn .svg svg, .ctl.turnl .svg svg { width: 40px; height: 40px; max-width: 100%; }
+.ctl.down { background: var(--chosen); color: var(--chosen-ink); transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.is-out .ctl, .is-out .hints { opacity: 0.35; }
+/* narrow boards: Left and Right stand on their own, the pad is only a frame around the module */
+.arr-split .pad { display: block; pointer-events: none; }
+.arr-split .pad .ctl { position: absolute; flex: none; pointer-events: auto; border-radius: 12px; border-width: 3px; }
+.arr-split .ctl .lbl { display: none; }
+.arr-split .ctl .svg svg { width: 28px; height: 28px; }
+.arr-split .ctl.turn .svg svg, .arr-split .ctl.turnl .svg svg { width: 34px; height: 34px; }
+.arr-under .ctl .svg svg { max-width: 100%; }
+.arr-under .ctl .lbl { font-size: 13px; white-space: nowrap; }
+.ctl.item { overflow: hidden; }
+.ctl.item.empty { background: var(--day); border-style: dashed; box-shadow: none; }
+.pocket { display: flex; align-items: flex-end; justify-content: center; gap: 2px; min-height: 28px; pointer-events: none; }
+.ctl.item.none .pocket::before { content: ""; width: 22px; height: 22px; border: 3px dashed var(--button-ink); border-radius: 50%; opacity: 0.45; }
+.ctl.item .pocket .big svg { width: 28px; height: 28px; }
+.ctl.item .pocket .small svg { width: 16px; height: 16px; }
+.arr-split .ctl.item .lbl { display: none; }
+.arr-split .ctl.item.ready .lbl { display: block; line-height: 1.1; }
+.arr-split .ctl.item.ready .pocket { min-height: 0; }
+.arr-split .ctl.item.ready .pocket::before { display: none; }
+
+/* keycaps laid out like the keys themselves */
+.hints { display: grid; grid-template-columns: repeat(4, minmax(0, 68px)); grid-template-rows: 42px 42px; gap: 6px 4px; justify-content: center; align-content: start; padding-top: 4px; }
+.cap {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0;
+  background: var(--button); color: var(--button-ink); border: 2px solid var(--ink); border-radius: 7px; box-shadow: 0 3px 0 var(--ink); line-height: 1; overflow: hidden;
+}
+.cap.on { background: var(--c); color: var(--on); transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.key { display: flex; align-items: center; justify-content: center; gap: 4px; height: 19px; font-size: 16px; white-space: nowrap; }
+.key b.long { font-size: 13px; }
+.cap.empty .what { opacity: 0.65; }
+.key small { font-size: 13px; }
+.what { display: flex; align-items: center; justify-content: center; gap: 2px; font-size: 13px; }
+.k-turnl { grid-area: 1 / 1; }
+.k-slam { grid-area: 1 / 2; }
+.k-turn { grid-area: 1 / 3; }
+.k-use { grid-area: 1 / 4; }
+.k-left { grid-area: 2 / 1; }
+.k-soft { grid-area: 2 / 2; }
+.k-right { grid-area: 2 / 3; }
+/* little room: the turn keys keep their arrows, the others their words */
+.hints.narrow .what .svg, .hints.narrow .k-turn .word, .hints.narrow .k-turnl .word { display: none; }
+.hints.narrow .k-turn .what .svg, .hints.narrow .k-turnl .what .svg, .hints.narrow .k-use .what .svg { display: flex; }
+.hints.narrow .k-use .word { display: none; }
+.hints.oneline { grid-template-columns: repeat(7, minmax(0, 52px)); grid-template-rows: 42px; gap: 3px; }
+.hints.oneline .k-left { grid-area: 1 / 1; }
+.hints.oneline .k-soft { grid-area: 1 / 2; }
+.hints.oneline .k-right { grid-area: 1 / 3; }
+.hints.oneline .k-turnl { grid-area: 1 / 4; }
+.hints.oneline .k-turn { grid-area: 1 / 5; }
+.hints.oneline .k-slam { grid-area: 1 / 6; }
+.hints.oneline .k-use { grid-area: 1 / 7; }
+.hints.oneline.noitem { grid-template-columns: repeat(6, minmax(0, 52px)); }
+.hints.oneline .word { display: none; }
+.hints.oneline .key small { display: none; }
+
+#toast {
+  position: absolute; left: 50%; top: 2px; transform: translateX(-50%); z-index: 9; width: max-content; max-width: calc(100% - 16px);
+  padding: 4px 10px; font-size: 13px; font-weight: 700; text-align: center; pointer-events: none;
+  background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 8px;
+}

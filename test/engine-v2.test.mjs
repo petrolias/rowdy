@@ -608,7 +608,7 @@ test('every new event occurred', () => {
 
 // ---------- left turn and block sets ----------
 
-const Input = createRequire(import.meta.url)('../src/input.js');
+const Input = createRequire(import.meta.url)('../src/core/input.js');
 const tap = bits => ({ held: bits, pressed: bits });
 const pos = m => { const p = m.players[0].piece; return [p.rot, p.x, p.y]; };
 // run one tick with `bits` pressed on a given piece, board cleared first

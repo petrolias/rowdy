@@ -4,7 +4,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 import { readdirSync, readFileSync } from 'node:fs';
 const need = createRequire(import.meta.url), dir = new URL('../src/lang/', import.meta.url);
-const L = need('../src/lang.js'), keys = JSON.parse(readFileSync(new URL('keys.json', dir), 'utf8'));
+const L = need('../src/core/lang.js'), keys = JSON.parse(readFileSync(new URL('keys.json', dir), 'utf8'));
 const gaps = s => (s.match(/\{\d\}/g) || []).sort().join('');
 for (const f of readdirSync(dir).filter(f => f.endsWith('.js'))) test(f, () => {
   let pack = null;

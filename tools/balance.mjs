@@ -6,14 +6,14 @@
 import { createRequire } from 'node:module';
 const need = createRequire(import.meta.url), args = process.argv.slice(2);
 const all = k => args.flatMap((a, i) => a === '--' + k ? [args[i + 1]] : []), one = (k, d) => all(k)[0] ?? d;
-const B = need('../src/balance.js');
+const B = need('../src/gameplay/balance.js');
 for (const s of all('set')) {
   const [path, v] = s.split('='), keys = path.split('.'), last = keys.pop();
   const at = keys.reduce((o, k) => o[k], B);
   if (!(last in at)) throw new Error('no such number: ' + path);
   at[last] = Array.isArray(at[last]) ? v.split(',').map(Number) : Number(v);
 }
-const E = need('../src/engine.js'), Bot = need('../src/bot.js');
+const E = need('../src/core/engine.js'), Bot = need('../src/gameplay/bot.js');
 const rounds = Number(one('rounds', 80)), levels = Bot.LEVELS;
 const mid = (a, q = 0.5) => a.slice().sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * q))];
 const height = b => { const i = b.findIndex(v => v); return i < 0 ? 0 : E.H - Math.floor(i / E.W); };

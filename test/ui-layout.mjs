@@ -1,7 +1,7 @@
 // Layout solver over many screens: every arrangement, 2/3/4 players, keys and touch. node test/ui-layout.mjs
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { solveLayout, fitState } = require('../src/ui.js');
+const { solveLayout, fitState } = require('../src/ui/layout.js');
 
 const sizes = [[1280,720],[1440,900],[700,720],[1024,768],[768,1024],[820,1180],[390,700],[390,600],[360,640],[844,340],[932,380],[667,320]];
 const inside = (r, W, H) => r.x >= 0 && r.y >= 0 && r.x + r.w <= W && r.y + r.h <= H && r.w > 0 && r.h > 0;
@@ -72,7 +72,7 @@ for (const [w, h] of sizes) for (const kind of ['keys', 'touch']) for (const pla
   console.log(`${w}x${h}`.padEnd(10) + kind.padEnd(6) + players + '  ' + cells.slice(0, 3).map((c) => c.padEnd(11)).join('') + cells[3]);
 }
 // saved pads of the old four-slot form become the default, keeping the side
-const old = require('../src/ui.js').cleanPad({ side: 'right', near: 'item', top: 'slam', mid: 'down', big: 'turn' });
+const old = require('../src/ui/layout.js').cleanPad({ side: 'right', near: 'item', top: 'slam', mid: 'down', big: 'turn' });
 if (JSON.stringify(old) !== JSON.stringify({ side: 'right', near: 'item', top: 'slam', mid: 'down', inL: 'turnl', inR: 'turn' })) bad('old pads ' + JSON.stringify(old));
 // choosing 3 or 4 on a phone always has an answer
 for (const [w, h] of [[390, 700], [390, 600], [360, 640]]) for (const players of [3, 4]) {

@@ -1,0 +1,32 @@
+/* start */
+
+  /* ================= start ================= */
+
+  function start(data) {
+    loadSettings();
+    if (!chosen.kind) {
+      settings.kind = window.matchMedia && window.matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys';
+    }
+    if (!chosen.rounds) settings.rounds = settings.players === 2 ? 3 : 2;
+    applyLook();
+    Sound.setMuted(settings.muted);
+    buildSetup();
+    speak();
+    wireWindow();
+    renderSetup();
+    readLayoutMap();
+    if (TESTING) { installTestHook(); settings.skits = window.__ROWDY_SKITS__ === true; }
+    count('/');
+    restore(data);
+    window.requestAnimationFrame(frame);
+  }
+
+  try {
+    var hot = window.claude && window.claude.hot;
+    if (hot && hot.snapshot) hot.snapshot(snapshot);
+    if (hot && hot.ready) hot.ready(start);
+    else start((hot && hot.data) || {});
+  } catch (e) {
+    errors.push(String(e && e.message));
+    throw e;
+  }

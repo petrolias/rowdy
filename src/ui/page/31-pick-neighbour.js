@@ -1,0 +1,95 @@
+/* choosing a character, and the little show they give */
+
+  function calm() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  // small copies of the character's sign that fly out from behind it
+  function burst(id) {
+    var c = Cast.get(id), s = '<svg class="burst" viewBox="0 0 120 120" aria-hidden="true">';
+    for (var k = 0; k < 8; k++) {
+      s += '<g style="--a:' + (k * 45 + 12) + 'deg"><path transform="translate(49.200 49.200) scale(.9)" d="' + Cast.symbol(id).d + '" fill="' + (k % 2 ? c.light : c.color) +
+        '" fill-rule="evenodd" stroke="#0E3B32" stroke-width="2.4" stroke-linejoin="round"/></g>';
+    }
+    return s + '</svg>';
+  }
+
+  // the chosen neighbour does its own move, then `done` runs
+  function perform(face, id, done) {
+    if (calm()) { done(); return; }
+    face.innerHTML = burst(id) + Cast.portrait(id, 'happy');
+    face.classList.remove('peek');
+    face.classList.add('perform');
+    face.setAttribute('data-move', id);
+    setTimeout(done, 1250);
+  }
+
+  // somebody in the street on the first page was tapped
+  function wake(e) {
+    var who = e.target.closest ? e.target.closest('.lodger') : null;
+    if (!who || who.classList.contains('perform')) return;
+    Sound.unlock(); Sound.play('ready');
+    if (calm()) return;
+    who.classList.add('perform');
+    setTimeout(function () { who.classList.remove('perform'); }, 1250);
+  }
+
+  // back on the first page it drops into its window
+  function land(seat) {
+    var face = $('seats').querySelector('.p' + seat + ' .face');
+    if (!face || calm()) return;
+    face.classList.add('land');
+    setTimeout(function () { face.classList.remove('land'); }, 700);
+  }
+
+  function openPicker(seat, opener) {
+    if (!Cast) return;
+    openSheet({ type: 'picker', seat: seat, opener: opener });
+    var card = $('sheetCard');
+    card.textContent = '';
+    card.className = 'card picker p' + seat;
+    el('h2', '', card, 'Player ' + (seat + 1) + ', who are you?').id = 'sheetTitle';
+    var grid = el('div', 'faces live', card), chosen = null;
+    var focus = null;
+    Cast.LIST.forEach(function (c, i) {
+      var b = button('face-pick', grid);
+      b.setAttribute('data-id', c.id);
+      var pic = el('span', 'face', b);
+      pic.innerHTML = Cast.portrait(c.id, c.id === settings.cast[seat] ? 'happy' : 'idle');
+      b.style.setProperty('--i', i);
+      // it perks up when you point at it
+      b.addEventListener('pointerenter', function (e) {
+        if (chosen || e.pointerType !== 'mouse') return;
+        pic.innerHTML = Cast.portrait(c.id, 'happy');
+        pic.classList.add('peek');
+      });
+      b.addEventListener('pointerleave', function () {
+        if (chosen || !pic.classList.contains('peek')) return;
+        pic.classList.remove('peek');
+        pic.innerHTML = Cast.portrait(c.id, c.id === settings.cast[seat] ? 'happy' : 'idle');
+      });
+      el('b', '', b, c.name);
+      var other = settings.cast.indexOf(c.id);
+      if (other === seat) { b.classList.add('mine'); b.setAttribute('aria-pressed', 'true'); focus = b; }
+      else if (other >= 0 && other < settings.players) el('small', '', b, 'Player ' + (other + 1));
+      b.addEventListener('click', function () {
+        if (chosen) { chosen(); return; }               // a second tap does not wait for the show
+        var mine = settings.cast[seat], at = settings.cast.indexOf(c.id);
+        if (at >= 0) settings.cast[at] = mine;          // somebody has it: swap
+        settings.cast[seat] = c.id;
+        saveSettings();
+        Sound.unlock(); Sound.play('ready');
+        var here = sheet;
+        chosen = function () {
+          if (sheet !== here) return;
+          closeSheet();
+          land(seat);
+        };
+        grid.classList.add('chosen');
+        b.classList.add('star', 'mine');
+        if (focus && focus !== b) focus.classList.remove('mine');
+        perform(pic, c.id, chosen);
+      });
+    });
+    var done = button('btn wide', card, 'Close');
+    done.addEventListener('click', closeSheet);
+    (focus || done).focus();
+  }

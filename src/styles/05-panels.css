@@ -1,0 +1,129 @@
+/* panels */
+#veil { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; }
+#veil.clickable { cursor: pointer; }
+.card {
+  width: 100%; max-width: 330px; max-height: 100%; overflow: auto; padding: 16px 16px 20px; text-align: center;
+  background: var(--button); color: var(--button-ink); border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 8px 0 var(--ink);
+}
+.card h2 { font: 400 26px/1.15 var(--display); }
+.card p { margin-top: 8px; }
+.actions { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.card.match { padding-top: 10px; border-color: var(--ink); }
+.card.match .hero { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.card.match .hero .badge { width: 64px; height: 64px; border-width: 4px; }
+.card.match .hero .badge svg { width: 40px; height: 40px; }
+.card.match .tenant { width: 150px; height: 188px; }
+.card.match .tenant > svg { display: block; width: 100%; height: 100%; }
+.card.match h2 { margin-top: 6px; font-size: 23px; }
+.score { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 8px; }
+.score .row { display: flex; align-items: center; gap: 8px; }
+.score .row .badge { width: 26px; height: 26px; }
+.score .row .pots { margin-left: auto; }
+.score .row .points { min-width: 3.5em; text-align: right; }
+.card .best { font-weight: 700; }
+.actions.row { flex-direction: row; justify-content: center; }
+.btn.small { font-size: 14px; }
+.turnpic { line-height: 0; margin-bottom: 8px; }
+.turnpic svg { display: inline-block; }
+#smallText { font: 400 22px/1.2 var(--display); margin: 0; }
+
+/* the sheet over everything: character picker and keys */
+#sheet {
+  position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+  padding: max(10px, env(safe-area-inset-top, 0px)) 10px max(14px, env(safe-area-inset-bottom, 0px));
+  background: var(--wall); background-image: var(--brick);
+}
+#sheetCard { touch-action: pan-y; overscroll-behavior: contain; }
+.card.picker { max-width: 720px; }
+.faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 8px; margin-top: 12px; }
+@media (max-width: 640px) { .faces { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.face-pick {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 4px; cursor: pointer; line-height: 1.15; font-size: 14px;
+  background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 4px 0 var(--ink);
+}
+.face-pick small { font-size: 13px; }
+.face-pick.mine { background: var(--chosen); color: var(--chosen-ink); }
+.card.keys { max-width: 720px; }
+.keys-note { min-height: 2.6em; font-weight: 700; font-size: 14px; }
+.blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin-top: 6px; }
+.block h3 { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 6px; font-size: 16px; }
+.block h3 .badge { width: 28px; height: 28px; }
+.keygrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.bind {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; min-width: 0; padding: 3px; cursor: pointer;
+  background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 8px;
+}
+.bind small { font-size: 13px; }
+.bind b { font-size: 14px; line-height: 1.1; }
+.bind.waiting { background: #FFDD55; color: #0E3B32; }
+/* the button screen: a small drawing of the two sides, thumb row at the bottom */
+.padgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 10px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(3, 56px); gap: 6px; max-width: 320px; margin: 0 auto; }
+.padgrid .bind { flex-direction: row; gap: 7px; }
+.padgrid .svg { display: flex; }
+.arrows-left .s-arrows, .arrows-left .s-near, .arrows-right .s-top, .arrows-right .s-mid { grid-column: 1 / 3; }
+.arrows-right .s-arrows, .arrows-right .s-near, .arrows-left .s-top, .arrows-left .s-mid { grid-column: 4 / 6; }
+.arrows-left .s-inL { grid-column: 4; }
+.arrows-left .s-inR { grid-column: 5; }
+.arrows-right .s-inL { grid-column: 1; }
+.arrows-right .s-inR { grid-column: 2; }
+.padgrid .s-inL, .padgrid .s-inR { flex-direction: column; gap: 0; }
+.padgrid .s-inL b, .padgrid .s-inR b { font-size: 13px; }
+.s-top { grid-row: 1; }
+.s-near, .s-mid { grid-row: 2; }
+.s-arrows, .s-inL, .s-inR { grid-row: 3; }
+.padgrid .s-arrows { background: var(--c); color: var(--on); }
+.card.match .actions { margin-top: 12px; }
+#tooSmall { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(100% - 32px); z-index: 11; }
+#tooSmall .btn { margin-top: 14px; }
+
+@media (max-height: 520px) {
+  .card { padding: 10px 14px 14px; max-width: 420px; }
+  .card h2 { font-size: 21px; }
+  .actions { flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .card.match .hero .badge { width: 52px; height: 52px; }
+  .card.match .hero .badge svg { width: 32px; height: 32px; }
+  .card.match .tenant { width: 72px; height: 90px; }
+  .score { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+}
+@media (max-width: 420px) {
+  .faces { gap: 8px 6px; }
+  .card.picker { padding: 10px 8px 14px; }
+  .card.picker h2, .card.keys h2 { font-size: 20px; }
+}
+@media (max-height: 600px) {
+  .card.picker, .card.keys { max-width: 100%; }
+  .card.picker .faces { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+}
+@media (max-width: 420px), (max-height: 700px) and (min-height: 521px) {
+  .card.match .tenant { width: 104px; height: 130px; }
+  .card.match .hero .badge { width: 52px; height: 52px; }
+  .card.match .hero .badge svg { width: 32px; height: 32px; }
+}
+@media (max-height: 760px) {
+  .card.faceoff { padding: 8px 12px 14px; }
+  .card.faceoff .tenant { width: 72px; height: 90px; }
+  .card.faceoff .hero .badge { width: 44px; height: 44px; border-width: 3px; }
+  .card.faceoff .hero .badge svg { width: 28px; height: 28px; }
+  .card.faceoff h2 { font-size: 19px; margin-top: 4px; }
+  .card.faceoff .score { grid-template-columns: 1fr 1fr; column-gap: 10px; margin-top: 4px; }
+  .card.faceoff .score .row { flex-wrap: wrap; column-gap: 5px; row-gap: 0; }
+  .card.faceoff .score .row .pots { margin-left: 0; width: 100%; justify-content: center; }
+  .card.faceoff .actions { flex-direction: row; gap: 8px; margin-top: 8px; }
+  .card.faceoff .actions .btn { flex: 1; padding: 4px 6px; white-space: normal; line-height: 1.1; }
+}
+
+/* a phone on its side: the result card keeps to the badge, the scores and the two buttons */
+@media (max-height: 420px) {
+  #veil { padding: 6px; }
+  .card.match { max-width: 560px; padding: 6px 12px 10px; }
+  .card.match .hero .tenant { display: none; }
+  .card.match .hero .badge { width: 40px; height: 40px; border-width: 3px; }
+  .card.match .hero .badge svg { width: 24px; height: 24px; }
+  .card.match h2 { font-size: 18px; margin-top: 2px; }
+  .card.match p { margin-top: 2px; }
+  .card.match .score { margin-top: 2px; gap: 2px 14px; }
+  .card.match .actions { margin-top: 6px; }
+}
+
+/* a phone on its side: the two-word title stays on one line, so the choices show above Play */
+@media (max-height: 500px) and (min-width: 560px) { .title h1 { font-size: 52px; white-space: nowrap; } }

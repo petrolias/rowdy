@@ -1,0 +1,281 @@
+/* which screen is up: ready, countdown, play, round end, match end; shutters, panel, bar */
+
+  /* ================= the one place that changes screens ================= */
+
+  function setScreen(name) {
+    ui.screen = name;
+    ui.acc = 0;
+    ui.phaseT = 0;
+    $('stage').setAttribute('data-screen', name);
+    renderChrome();
+  }
+
+  function releaseEverything() {
+    if (!session) return;
+    session.input.releaseAll();
+    session.mods.forEach(function (mod) { (mod.resets || []).forEach(function (f) { f(); }); });
+  }
+
+  function startCountdown() {
+    show($('toast'), false);
+    releaseEverything();
+    ui.countStep = 0;
+    setScreen('countdown');
+    blurFocus();
+    Sound.play('tick');
+  }
+
+  function startPlay() {
+    session.input.flush();         // a Turn tapped before the start must not turn the first piece
+    setScreen('play');
+    blurFocus();
+  }
+
+  function pause(reason) {
+    if (!session || ui.screen === 'setup') return;
+    if (ui.screen === 'matchEnd') return;
+    if (ui.screen === 'ready' && reason !== 'focus') { releaseEverything(); return; }
+    if (ui.paused) return;
+    ui.paused = true;
+    ui.pauseReason = reason;
+    ui.confirm = null;
+    releaseEverything();
+    blurFocus();
+    renderChrome();
+  }
+
+  function resume() {
+    if (!ui.paused || !session) return;
+    if (layout && !layout.ok) return;
+    ui.paused = false;
+    ui.confirm = null;
+    releaseEverything();
+    blurFocus();
+    if (ui.screen === 'play' || ui.screen === 'countdown') startCountdown();
+    else renderChrome();
+  }
+
+  function endRound() {
+    var m = session.match;
+    releaseEverything();
+    if (m.winner !== null) session.wins[m.winner]++;
+    m.players.forEach(function (pl, p) { session.scores[p] += pl.score || 0; });
+    var top = Math.max.apply(null, session.settings.solo ? [session.scores[0]] : session.scores);
+    if (top > session.best) { session.best = top; writeBest(session.settings.mode, top); }
+    session.newBest = session.best > session.bestBefore;
+    var champion = m.winner !== null && session.wins[m.winner] >= session.settings.rounds;
+    winSkit();
+    if (champion) {
+      ui.matchEndAt = ui.wall;
+      count('/finished/' + session.settings.mode);
+      setScreen('matchEnd');
+      say(who(m.winner) + ' wins the match', true);
+    } else {
+      setScreen('roundEnd');
+      say(m.winner === null ? 'Nobody wins this round' : who(m.winner) + ' wins the round', true);
+    }
+    Sound.play('win');
+  }
+
+  // the one who went out last meets the winner
+  function winSkit() {
+    var m = session.match, loser = null;
+    m.players.forEach(function (pl, p) { if (p !== m.winner && (loser === null || pl.place < m.players[loser].place)) loser = p; });
+    playSkit(m.winner, loser);
+  }
+
+  function rematch() {
+    if (ui.screen !== 'matchEnd' || session.skitUntil || ui.wall - ui.matchEndAt < 600) return;
+    count('/rematch');
+    restartMatch();
+  }
+
+  /* ---------- shutters, panel, bar ---------- */
+
+  function shutterLines(mod, cls, lines) {
+    var key = cls + '|' + lines.join('|');
+    if (mod.cache.shutter !== key) {
+      mod.cache.shutter = key;
+      mod.shutter.className = 'shutter ' + cls;
+      if (lines.length) {
+        mod.shutterText.textContent = '';
+        lines.forEach(function (line, i) {
+          var more = Array.isArray(line);
+          el(i === 0 ? 'strong' : 'span', 'line' + i + (more ? ' ' + line[0] : ''), mod.shutterText, more ? line[1] : line);
+        });
+      }
+    }
+  }
+
+  function renderShutters() {
+    var m = session.match, s = session.settings;
+    var mode = MODES[Engine.MODES.indexOf(s.mode)];
+    session.mods.forEach(function (mod) {
+      var p = mod.p, pl = m.players[p];
+      var verb = s.kind === 'touch' ? 'Tap' : 'Press';
+      var sums = [['sum', 'Points: ' + points(session.scores[p])], ['sum', 'Best on this device: ' + points(session.best)]];
+      if (ui.paused && ui.screen !== 'ready') shutterLines(mod, 'full', ['Paused']);
+      else if (ui.screen === 'ready') {
+        // small windows keep to the rule; the goodies line is also on the setup page
+        var roomy = (mod.cell || 0) >= 15;
+        var lines = [mode.name, ruleOf(mode, s.blocks)];
+        if (s.goodies && roomy) lines.push(['howto', 'Clear rows with goodies in them. Use item when you are under attack.']);
+        lines.push(['go', s.solo && p === 1 ? 'Computer' : session.ready[p] ? 'Ready' : verb + ' Turn when you’re ready']);
+        shutterLines(mod, (session.ready[p] ? 'half ready' : 'half'), lines);
+      } else if (ui.screen === 'roundEnd') {
+        var left = Math.max(1, Math.ceil((3000 - ui.phaseT) / 1000));
+        shutterLines(mod, 'full result', [m.winner === null ? 'Nobody wins this round' : who(m.winner) + ' wins the round',
+          'Next round in ' + left].concat(sums));
+      } else if (ui.screen === 'matchEnd') {
+        shutterLines(mod, 'full result', [who(m.winner) + ' wins the match', m.winner === p ? 'That’s you!' : 'Good game'].concat(sums));
+      } else if (!pl.alive) {
+        shutterLines(mod, 'full out', ['Out', pl.place ? ordinal(pl.place) + ' place' : '']);
+      } else shutterLines(mod, 'up', []);
+      setClass(mod.root, 'is-out', !pl.alive && ui.screen === 'play');
+    });
+  }
+
+  function renderBar() {
+    var ready = ui.screen === 'ready';
+    show(session.backButton, ui.screen !== 'matchEnd');
+    setClass(session.backButton, 'icon', !ready);
+    show(session.startButton, ready);
+    show(session.pauseButton, !ready && ui.screen !== 'matchEnd');
+    if (session.fullButton) show(session.fullButton, !(layout && layout.kind === 'touch' && (ready || layout.barVertical)));
+    setClass(session.startButton, 'waiting', ready);
+  }
+
+  function panelButtons(panel, list) {
+    var row = el('div', 'actions', panel);
+    list.forEach(function (it) {
+      var b = button('btn ' + (it.cls || ''), row, it.label);
+      b.setAttribute('data-act', it.act);
+      onPress(b, it.fn);
+    });
+  }
+
+  var panelKey = '';
+
+  function renderPanel() {
+    var veil = $('veil'), panel = $('panel');
+    var small = !!(layout && !layout.ok);
+    var key = '';
+    if (!small && ui.screen === 'matchEnd' && !session.skitUntil) key = 'match|' + session.match.winner + '|' + session.wins.join(',');
+    else if (!small && ui.paused) key = 'pause|' + ui.pauseReason + '|' + ui.confirm + '|' + ui.screen + '|' + settings.ghost;
+    if (small) renderSmall();
+    show($('tooSmall'), small);
+    show(veil, !!key);
+    if (key === panelKey) return;
+    panelKey = key;
+    panel.textContent = '';
+    panel.className = 'card';
+    veil.className = '';
+    if (!key) return;
+    var title;
+    if (ui.screen === 'matchEnd') {
+      var w = session.match.winner;
+      // face to face: keep it short, so both players can read their own shutter above and below it
+      panel.className = 'card match p' + w + (layout && layout.seating === 'face' ? ' faceoff' : '');
+      var hero = el('div', 'hero', panel);
+      svg(hero, Art.symbol(w, 56)).classList.add('badge');
+      if (typeof Art.tenant === 'function') svg(hero, Art.tenant(w)).classList.add('tenant');
+      title = el('h2', '', panel, who(w) + ' wins the match');
+      var score = el('div', 'score', panel);
+      session.wins.forEach(function (n, p) {
+        var row = el('div', 'row p' + p, score);
+        svg(row, Art.symbol(p, 18)).classList.add('badge');
+        el('b', '', row, who(p));
+        var pots = el('span', 'pots', row);
+        for (var i = 0; i < session.settings.rounds; i++) svg(pots, Art.icon(i < n ? 'bloom' : 'pot', 17));
+        ariaLabel(pots, n + ' rounds won');
+        el('span', 'points', row, points(session.scores[p]));
+      });
+      el('p', 'best', panel, 'Level reached: ' + ((session.match.level || 0) + 1) + '. Best on this device: ' + points(session.best) + (session.newBest ? ' (new!)' : ''));
+      panelButtons(panel, [{ label: 'Rematch', act: 'rematch', cls: 'ink', fn: rematch },
+        { label: 'Home', act: 'setup', fn: function () { if (ui.wall - ui.matchEndAt >= 600) quit(); } }]);
+    } else if (ui.confirm) {
+      var restart = ui.confirm === 'restart';
+      title = el('h2', '', panel, (restart ? 'Restart this match?' : 'Leave this match?'));
+      el('p', '', panel, 'Round wins will be lost.');
+      panelButtons(panel, [
+        { label: restart ? 'Restart match' : 'Go home', act: 'yes', cls: 'ink', fn: restart ? restartMatch : quit },
+        { label: 'Keep playing', act: 'no', fn: function () {
+          var play = ui.backToPlay;
+          ui.confirm = null; ui.backToPlay = false;
+          if (play) resume(); else renderChrome();
+        } }]);
+    } else if (ui.pauseReason === 'focus' || ui.pauseReason === 'blur') {
+      var atStart = ui.screen === 'ready';
+      panel.className = 'card focus';
+      veil.className = 'clickable';
+      title = el('h2', '', panel, atStart ? 'Click here to use the keyboard' : 'Paused. Click here to carry on.');
+      var acts = [{ label: atStart ? 'Use the keyboard' : 'Carry on', act: 'resume', cls: 'ink', fn: resume }];
+      if (!atStart) acts.push({ label: 'Home', act: 'quit', fn: function () { ui.confirm = 'quit'; ui.backToPlay = false; renderChrome(); } });
+      panelButtons(panel, acts);
+    } else {
+      title = el('h2', '', panel, 'Paused');
+      var list = [{ label: 'Resume', act: 'resume', cls: 'ink', fn: resume },
+        { label: 'Restart match', act: 'restart', fn: function () { ui.confirm = 'restart'; ui.backToPlay = false; renderChrome(); } },
+        { label: 'Home', act: 'quit', fn: function () { ui.confirm = 'quit'; ui.backToPlay = false; renderChrome(); } },
+        { label: 'Landing shadow: ' + (settings.ghost ? 'on' : 'off'), act: 'ghost', cls: 'small', fn: toggleGhost }];
+      list.push({ label: 'Controllers', act: 'controllers', cls: 'small', fn: function () { openControllers(null); } });
+      if (session.settings.kind === 'keys') list.push({ label: 'Keys', act: 'keys', cls: 'small', fn: function () { openKeysSheet(null); } });
+      else list.push({ label: 'Buttons', act: 'pads', cls: 'small', fn: function () { openPadsSheet(null); } });
+      panelButtons(panel, list);
+    }
+    title.id = 'panelTitle';
+  }
+
+  function toggleGhost() {
+    settings.ghost = !settings.ghost;
+    saveSettings();
+    session.mods.forEach(function (mod) { mod.dirty = true; });
+    renderChrome();
+    render(performance.now());
+    var b = $('panel').querySelector('[data-act=ghost]');
+    if (b) b.focus();
+  }
+
+  function fitArgs(w, h) {
+    var s = session.settings;
+    return { w: w, h: h, players: s.players, kind: s.kind, arr: s.arr, safe: safeArea(), item: s.goodies, long: longSide(), pads: settings.pads };
+  }
+
+  function renderSmall() {
+    var w = layout.w, h = layout.h, n = session.settings.players;
+    var turn = fitState(fitArgs(w, h)) === 'rotate';
+    show($('turnPic'), turn);
+    setText($('smallText'), turn ? 'Turn your phone ' + (h >= w ? 'sideways' : 'upright') :
+      n > 2 ? COUNT_WORDS[n] + ' boards need a bigger screen. Use a tablet or a computer.' : 'Make this window bigger or turn the screen.');
+  }
+
+  // worked out from layout positions, so a shutter that is still sliding does not matter
+  function clearUnderPanel() {
+    var open = !$('veil').hidden;
+    var pr = open ? $('panel').getBoundingClientRect() : null;
+    session.mods.forEach(function (mod) {
+      var text = mod.shutterText, hidden = false;
+      if (open && layout) {
+        var wr = mod.win.getBoundingClientRect(), flip = mod.root.classList.contains('flip');
+        var y = text.offsetTop + FRAME, h = text.offsetHeight;
+        var top = flip ? wr.bottom - y - h : wr.top + y;
+        hidden = h > 0 && wr.left < pr.right && wr.right > pr.left && top < pr.bottom + 8 && top + h > pr.top;
+      }
+      var want = hidden ? 'hidden' : '';
+      if (text.style.visibility !== want) text.style.visibility = want;
+    });
+  }
+
+  function renderChrome() {
+    if (!session || !session.match) return;
+    renderBar();
+    renderShutters();
+    renderPanel();
+    session.mods.forEach(function (mod) {
+      show(mod.count, ui.screen === 'countdown' && !ui.paused);
+      if (ui.screen === 'countdown') setText(mod.count, COUNT[ui.countStep][0]);
+      setClass(mod.count, 'word', ui.screen === 'countdown' && ui.countStep === 3);
+    });
+    setClass($('stage'), 'is-paused', ui.paused);
+    clearUnderPanel();
+  }

@@ -5,7 +5,7 @@
   'use strict';
 
   var root = typeof globalThis !== 'undefined' ? globalThis : window;
-  // the four levels come from src/balance.js, where every number is explained; here they are in ticks
+  // the four levels come from src/gameplay/balance.js, where every number is explained; here they are in ticks
   function levelsOf(balance) {
     var out = {};
     Object.keys(balance.computer).forEach(function (name) {

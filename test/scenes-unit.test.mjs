@@ -1,4 +1,5 @@
 /* RowdyScenes contract: node --test test/scenes-unit.test.mjs */
+import { characters, themes } from '../src/files.mjs';
 import test from 'node:test';
 import assert from 'node:assert';
 import fs from 'fs';
@@ -6,8 +7,7 @@ import vm from 'vm';
 
 const win = vm.createContext({});
 win.window = win;
-const places = fs.readdirSync(new URL('../src/places/', import.meta.url)).filter(f => f.endsWith('.js')).sort().map(f => '../src/places/' + f);
-for (const f of ['../src/cast.js', '../src/scenes.js', ...places]) vm.runInContext(fs.readFileSync(new URL(f, import.meta.url), 'utf8'), win);
+for (const f of [...characters, ...themes]) vm.runInContext(fs.readFileSync(new URL('../src/' + f, import.meta.url), 'utf8'), win);
 const S = win.RowdyScenes, C = win.RowdyCast;
 
 test('every place draws every picture, without ids or broken numbers', () => {

@@ -1,11 +1,11 @@
-// node test/place-shot.mjs <id> <out.png>: every picture of one place on one sheet
+// node test/theme-shot.mjs <id> <out.png>: every picture of one place on one sheet
 import { chromium, root } from './ui-lib.mjs';
-import { readdirSync } from 'node:fs';
+import { characters, themes } from '../src/files.mjs';
 const [id, out] = process.argv.slice(2);
 const b = await chromium.launch(), page = await b.newPage({ viewport: { width: 1500, height: 1100 } });
 page.on('pageerror', e => console.log('ERROR', e.message));
 await page.setContent('<style>body{margin:0;padding:8px;background:#888;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.b svg{display:block;width:100%;height:100%}</style>');
-for (const f of ['cast.js', 'scenes.js', ...readdirSync(root + 'src/places').filter(f => f.endsWith('.js')).sort().map(f => 'places/' + f)]) await page.addScriptTag({ path: root + 'src/' + f });
+for (const f of [...characters, ...themes]) await page.addScriptTag({ path: root + 'src/' + f });
 await page.evaluate(id => {
   const S = RowdyScenes, put = (w, h, x) => document.body.insertAdjacentHTML('beforeend', `<div class="b" style="width:${w}px;height:${h}px;overflow:hidden">${x}</div>`);
   put(900, 375, S.facade(id, ['moon', 'yeti', 'donut']));

@@ -1,8 +1,8 @@
-// src/balance.js can be tuned freely; this only catches numbers that cannot work.
+// src/gameplay/balance.js can be tuned freely; this only catches numbers that cannot work.
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
-const B = createRequire(import.meta.url)('../src/balance.js');
+const B = createRequire(import.meta.url)('../src/gameplay/balance.js');
 test('goodie chances add up to 100', () => assert.strictEqual(Object.values(B.goodies.chance).reduce((a, b) => a + b, 0), 100));
 test('clearing more rows is never worth less', () => {
   for (const list of [B.junk.rows, B.thief.steal, B.score.rows]) {

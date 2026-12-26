@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
 const need = createRequire(import.meta.url);
-const E = need('../src/engine.js'), Bot = need('../src/bot.js');
+const E = need('../src/core/engine.js'), Bot = need('../src/gameplay/bot.js');
 
 function play(mode, levels, seed, blocks, max = 60 * 60 * 12) {
   const m = E.createMatch({ mode, seed, blocks, goodies: true, lives: 1, players: levels.map(() => ({ easy: false })) });

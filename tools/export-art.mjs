@@ -1,10 +1,11 @@
 // Saves the drawings of the game as plain pictures, so the look is never lost: node tools/export-art.mjs -> art/
-// The source of truth stays src/cast.js, src/scenes.js, src/places/ and src/art.js.
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+// The source of truth stays src/characters/, src/themes/ and src/drawing/art.js.
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { characters, themes } from '../src/files.mjs';
 import { runInThisContext } from 'node:vm';
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8');
 globalThis.window = globalThis;
-for (const f of ['src/engine.js', 'src/cast.js', 'src/scenes.js', ...readdirSync(new URL('src/places/', root)).filter(f => f.endsWith('.js')).sort().map(f => 'src/places/' + f)]) runInThisContext(read(f), f);
+for (const f of [...characters, ...themes]) runInThisContext(read('src/' + f), f);
 const C = globalThis.RowdyCast, S = globalThis.RowdyScenes;
 rmSync(new URL('art/', root), { recursive: true, force: true });
 const save = (path, svg, w, h) => {

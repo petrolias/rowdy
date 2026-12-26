@@ -2,7 +2,7 @@
  * Times are in seconds. After a change run
  *     node tools/balance.mjs          how long rounds last, who wins, how each computer level does
  *     node --test test/*.test.mjs     nothing broke
- * The rules themselves live in src/engine.js, the thinking of the computer in src/bot.js. */
+ * The rules themselves live in src/core/engine.js, the thinking of the computer in src/gameplay/bot.js. */
 (function () {
   'use strict';
 
