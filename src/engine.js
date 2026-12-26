@@ -4,13 +4,35 @@
 (function () {
   'use strict';
 
+  // The board and the pieces of the game. Everything below works for any set like this one,
+  // so the rule tests can run on a board of their own (test/board.mjs).
+  var GAME = {
+    w: 9, h: 21, // the top 4 rows are hidden, 17 show
+    pieces: ['MAT', 'CRATE', 'BATH', 'SOFA', 'BROOM', 'BOOT', 'LAMP', 'SHELF', 'CLUNKER'],
+    shapes: [
+      ['...', 'XXX', '...'],
+      ['XX', 'XX'],
+      ['X.X', 'XXX', '...'],
+      ['XX.', 'XXX', '...'],
+      ['X...', 'XXXX', '....', '....'],
+      ['X..', 'XXX', '...'],
+      ['..X', 'XXX', '...'],
+      ['X.', 'XX'],
+      ['.X.', 'XXX', '.X.']
+    ],
+    bags: { all: [1, 2, 3, 4, 5, 6, 7, 8], plain: [1, 2, 4, 6, 7, 8] }, // type ids; 9 only comes from pranks
+    awkward: [] // never the very first piece
+  };
+
+  function build(game) {
+
   // ---------- constants ----------
 
-  var TICK_HZ = 60, W = 10, H = 22, HIDDEN = 4, CELLS = W * H;
+  var TICK_HZ = 60, W = game.w, H = game.h, HIDDEN = 4, CELLS = W * H;
   var ACTION = { LEFT: 1, RIGHT: 2, SOFT: 4, SLAM: 8, TURN: 16, USE: 32, TURNL: 64 };
   var GOODS = { CHERRY: 1, TNT: 2, UMBRELLA: 3, BOOMERANG: 4, HEART: 5 };
   var MODES = ['junk', 'pranks', 'thief', 'potato'];
-  var PIECES = ['I', 'O', 'T', 'S', 'Z', 'J', 'L', 'C', 'P'];
+  var PIECES = game.pieces.slice();
   var SOLID = 10, JUNK_BASE = 11, BOMB_JUNK = 15, CLUNKER = 9;
   var UP = 1, RIGHT_LINK = 2, DOWN = 4, LEFT_LINK = 8, FACE = 16;
 
@@ -24,17 +46,7 @@
   var CHERRY_SCORE = 100, FULL_POCKET_SCORE = 200, FULL_LIVES_SCORE = 500, BLAST_ROW_SCORE = 20;
   var RIVAL_OUT_SCORE = 500, WIN_SCORE = 1000;
 
-  var SHAPES = [
-    ['....', 'XXXX', '....', '....'],
-    ['XX', 'XX'],
-    ['.X.', 'XXX', '...'],
-    ['.XX', 'XX.', '...'],
-    ['XX.', '.XX', '...'],
-    ['X..', 'XXX', '...'],
-    ['..X', 'XXX', '...'],
-    ['X.', 'XX'],
-    ['.X.', 'XXX', '.X.']
-  ];
+  var SHAPES = game.shapes;
   // Turn offsets (x, up), tried in order.
   var KICKS = [[0, 0], [-1, 0], [1, 0], [0, -1], [-1, -1], [1, -1], [0, 1], [-1, 1], [1, 1], [-2, 0], [2, 0]];
 
@@ -128,12 +140,10 @@
   // ---------- piece sequence ----------
 
   function newBag(player) {
-    var types = [1, 2, 3, 4, 5, 6, 7, 8];
-    if (player.motion.plain) types.pop(); // no three-cell corner
-    return shuffle(types, player, 'rngPiece');
+    return shuffle(game.bags[player.motion.plain ? 'plain' : 'all'].slice(), player, 'rngPiece');
   }
 
-  function isAwkwardOpener(type) { return type === 2 || type === 4 || type === 5; } // O, S, Z
+  function isAwkwardOpener(type) { return game.awkward.indexOf(type) >= 0; }
 
   function firstBag(player) {
     var bag = newBag(player);
@@ -297,7 +307,7 @@
     player.board.splice(0, W);
     player.links.splice(0, W);
     player.goods.splice(0, W);
-    var blank = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    var blank = values.map(function () { return 0; });
     Array.prototype.splice.apply(player.board, [(at - 1) * W, 0].concat(values));
     Array.prototype.splice.apply(player.links, [(at - 1) * W, 0].concat(blank));
     Array.prototype.splice.apply(player.goods, [(at - 1) * W, 0].concat(blank));
@@ -328,37 +338,67 @@
     return n;
   }
 
-  function pickHole(player) {
-    var hole;
-    if (player.lastHole === null) {
-      hole = randomInt(player, 'rngHole', W);
-    } else {
-      hole = randomInt(player, 'rngHole', W - 1);
-      if (hole >= player.lastHole) hole++;
-    }
-    player.lastHole = hole;
-    return hole;
-  }
-
   function queueJunk(player, rows, from, ready) {
-    player.queue.push({ rows: rows, from: from, ready: ready, hole: pickHole(player) });
+    player.queue.push({ rows: rows, from: from, ready: ready });
   }
 
-  // Ready junk rises, oldest first, 4 rows at most. Bomb rows (from null) ignore that limit.
-  function riseJunk(match, player, events) {
+  // Where a thing of this width comes to rest when it falls from the top with its left end in column x.
+  function restRow(player, x, width) {
+    for (var y = 0; y < H; y++) {
+      for (var i = 0; i < width; i++) if (player.board[y * W + x + i] !== 0) return y - 1;
+    }
+    return H - 1;
+  }
+
+  function wouldFill(player, x, y, width) {
+    for (var i = 0; i < W; i++) if ((i < x || i >= x + width) && player.board[y * W + i] === 0) return false;
+    return true;
+  }
+
+  // One thing falls on the pile: it never completes a row and never stops above the window.
+  // Two spots are drawn and the lower one is taken. With no spot left the pile is over the top.
+  function throwThing(player, code, width, cells) {
+    var spots = [], x, y;
+    for (x = 0; x + width <= W; x++) {
+      y = restRow(player, x, width);
+      if (y >= HIDDEN && !wouldFill(player, x, y, width)) spots.push([x, y]);
+    }
+    if (!spots.length) {
+      overflow(player);
+      return;
+    }
+    var a = spots[randomInt(player, 'rngHole', spots.length)], b = spots[randomInt(player, 'rngHole', spots.length)];
+    var spot = b[1] > a[1] ? b : a;
+    for (var i = 0; i < width; i++) {
+      var c = spot[1] * W + spot[0] + i;
+      player.board[c] = code;
+      player.links[c] = (i > 0 ? LEFT_LINK : 0) | (i < width - 1 ? RIGHT_LINK : 0);
+      player.goods[c] = 0;
+      cells.push([spot[0] + i, spot[1]]);
+    }
+    player.stats.cellsAdded += width;
+    player.boardRev++;
+  }
+
+  // Ready junk falls, oldest first, 4 loads at most. A load is a mattress, a trunk and a box.
+  // Bomb loads (from null) ignore that limit.
+  function dropJunk(match, player, events) {
     var budget = 4, waiting = [];
     for (var i = 0; i < player.queue.length; i++) {
       var entry = player.queue[i];
       var fromBomb = entry.from === null;
       var rows = entry.ready > match.tick ? 0 : fromBomb ? entry.rows : Math.min(entry.rows, budget);
       if (rows > 0) {
-        var row = [];
-        for (var x = 0; x < W; x++) row.push(x === entry.hole ? 0 : fromBomb ? BOMB_JUNK : JUNK_BASE + entry.from);
-        for (var k = 0; k < rows; k++) insertRow(player, H - solidRowCount(player.board), row.slice());
+        var cells = [];
+        for (var k = 0; k < rows; k++) {
+          shuffle([1, 2, 3], player, 'rngHole').forEach(function (width) {
+            if (!player.motion.doomed) throwThing(player, fromBomb ? BOMB_JUNK : JUNK_BASE + entry.from, width, cells);
+          });
+        }
         if (!fromBomb) budget -= rows;
         entry.rows -= rows;
         player.stats.landed += rows;
-        events.push({ type: 'junkLand', p: player.id, rows: rows, from: entry.from });
+        events.push({ type: 'junkLand', p: player.id, rows: rows, from: entry.from, cells: cells });
       }
       if (entry.rows > 0) waiting.push(entry);
     }
@@ -757,7 +797,7 @@
     var m = player.motion;
     var type = player.next[0]; // only taken from the sequence once it actually fits
     var size = SHAPES[type - 1].length;
-    var x = size === 2 ? 4 : 3;
+    var x = Math.floor((W - size) / 2);
     var y = 3 - bottomRow(type, 0, 0);
     player.timer = 0;
     if (collides(player, type, 0, x, y)) {
@@ -1223,7 +1263,7 @@
         doomed: false, overflow: false, reserve: [], reserveGoods: [], prankBonus: 0,
         goodies: goodies, plain: plain, drawn: 0, rngGood: (seed ^ 0x2545F491) >>> 0
       },
-      bag: [], rngPiece: seed >>> 0, rngHole: (seed ^ 0x9E3779B9) >>> 0, lastHole: null,
+      bag: [], rngPiece: seed >>> 0, rngHole: (seed ^ 0x9E3779B9) >>> 0,
       stats: {
         pieces: 0, lines: 0, sent: 0, blocked: 0, landed: 0, voided: 0, created: 0,
         bestStreak: 0, wipes: 0, cellsLocked: 0, cellsAdded: 0, cellsRemoved: 0
@@ -1284,15 +1324,14 @@
     return locks;
   }
 
-  // Rows rise only under players who just locked without clearing, so never into a falling piece.
-  function riseRows(match, plain, events) {
+  // Solid rows rise and junk falls only for players who just locked without clearing, so never into a falling piece.
+  function settleRows(match, plain, events) {
     plain.forEach(function (lock) {
       var player = match.players[lock.p];
-      var before = player.solidOwed + queuedRows(player);
+      var risen = player.solidOwed;
       addSolidRows(match, player, events);
-      riseJunk(match, player, events);
-      var risen = before - player.solidOwed - queuedRows(player);
       if (lock.lowest - risen < HIDDEN) overflow(player); // the whole piece ended up above the window
+      if (!player.motion.doomed) dropJunk(match, player, events);
     });
   }
 
@@ -1396,7 +1435,7 @@
       rules.onClears(match, locks.clears, events, caught.empty);
       deliverParcels(match, caught.parcels, events); // after the cancelling: returns get their warning
     }
-    riseRows(match, locks.plain, events);       // 4
+    settleRows(match, locks.plain, events);       // 4
     rules.onTick(match, events);                // 5
     squeezeTimer(match, events);
     finishTimers(match, events);                // 6
@@ -1418,7 +1457,7 @@
     return ('0000000' + (a >>> 0).toString(16)).slice(-8) + ('0000000' + (b >>> 0).toString(16)).slice(-8);
   }
 
-  var RowdyEngine = {
+  return {
     TICK_HZ: TICK_HZ, W: W, H: H, HIDDEN: HIDDEN,
     ACTION: ACTION,
     MODES: MODES,
@@ -1433,6 +1472,10 @@
     SHIELD_TICKS: SHIELD_TICKS,
     CHERRIES_PER_LIFE: CHERRIES_PER_LIFE
   };
+  }
+
+  var RowdyEngine = build(GAME);
+  RowdyEngine.build = build;
 
   if (typeof window !== 'undefined') window.RowdyEngine = RowdyEngine;
   else if (typeof globalThis !== 'undefined') globalThis.RowdyEngine = RowdyEngine;

@@ -29,6 +29,9 @@
       solidB: '#8C99B0', fog: '#F8FBFD', button: '#EDF3FB', buttonInk: '#111A33', chosen: '#7FE3F0', chosenInk: '#111A33', dark: true }
   };
 
+  // places that live in files of their own (src/places/*.js), put in by add() at the end of this file
+  var MORE = {};
+
   function theme(id) { return TOKENS.hasOwnProperty(id) ? id : 'city'; }
   function tokens(id) {
     var t = TOKENS[theme(id)], out = {}, k;
@@ -101,7 +104,7 @@
     var s = R(m, top, w - ol, bh - top, col) + clip(m, top, w - ol, bh - top, pat);
     var k, x, a, b;
 
-    if (id === 'city') {
+    if (id === 'city' || MORE[id]) {
       for (k = 0; k < count; k++) {
         s += P('M' + n(m + k * sw) + ' ' + bh + 'h' + n(sw) + 'a' + n(sw / 2) + ' ' + n(sd - m) + ' 0 0 1 ' + n(-sw) + ' 0Z', col, ol);
       }
@@ -134,7 +137,9 @@
     s += L('M' + m + ' ' + bh + 'H' + n(w - m), K, 2);
     s += L('M' + m + ' ' + bh + 'V' + n(top) + 'H' + n(w - m) + 'V' + bh, K, ol);
 
-    if (id === 'xmas') {
+    if (MORE[id]) {
+      if (MORE[id].awningTop) s += MORE[id].awningTop(w, h, ol);
+    } else if (id === 'xmas') {
       // snow lying on top, dripping over the edge
       var bumps = 5, bw = (w - ol) / bumps;
       var d2 = 'M' + m + ' ' + n(top + h * 0.1) + 'Q' + m + ' ' + m + ' ' + n(w * 0.18) + ' ' + n(h * 0.05) + 'Q' + n(w * 0.34) + ' ' + m + ' ' + n(w * 0.5) + ' ' + n(h * 0.06) +
@@ -370,6 +375,7 @@
 
   function closed(id, x, y, w, h) {
     var s = '', k, half = w / 2, sx;
+    if (MORE[id]) return MORE[id].closed(x, y, w, h);
     if (id === 'city' || id === 'xmas' || id === 'haunted') {
       var a = id === 'haunted' ? '#4A3A6E' : TOKENS[id].shutterA;
       var b = id === 'haunted' ? '#2E2250' : id === 'xmas' ? '#8C1F2C' : '#1F6B57';
@@ -608,6 +614,7 @@
     id = theme(id); ink(id);
     var t = TOKENS[id], s = R(0, 0, 160, 200, t.wall, 0, 4), k, x, y;
     var cols = ['#D93A2B', '#3E7BF0', '#FFDD55', '#F78FC4', '#7FE0C0', '#F2882E'];
+    if (MORE[id]) s += MORE[id].winnerBack();
     if (id === 'beach') s += R(1, 120, 158, 40, '#2397AE') + R(1, 150, 158, 49, '#F6D78F') + sun(22, 20, 9);
     if (id === 'xmas') s += R(8, 40, 144, 142, '#9A6640', 3) + flakes([[14, 16], [40, 8], [146, 24], [120, 6], [6, 90], [154, 120]], 2);
     if (id === 'haunted') s += moon(136, 24, 16) + web(3, 3, 40, 1, 1);
@@ -617,13 +624,14 @@
     var bits = [[14, 42, 20], [148, 70, -30], [10, 108, -15], [150, 128, 35], [40, 12, 40], [118, 14, -20], [152, 172, 15], [8, 160, -25], [78, 8, 30], [56, 192, -12], [104, 192, 25]];
     for (k = 0; k < bits.length; k++) {
       x = bits[k][0]; y = bits[k][1];
-      if (id === 'city') s += G(x, y, 1, R(-5, -2.8, 10, 5.6, cols[k % 6], 1.8, 1), bits[k][2]);
+      if (id === 'city' || MORE[id]) s += G(x, y, 1, R(-5, -2.8, 10, 5.6, cols[k % 6], 1.8, 1), bits[k][2]);
       else if (id === 'beach') s += k % 3 === 0 ? starfish(x, y, 0.45) : G(x, y, 1, C(0, 0, 4, cols[k % 6], 1.8), bits[k][2]);
       else if (id === 'xmas') s += k % 2 ? G(x, y, 1, R(-4, -4, 8, 8, cols[k % 6], 1.8, 1) + L('M0 -4v8', W, 1.6), bits[k][2]) : star(x, y, 7, '#FFDD55');
       else if (id === 'haunted') s += k % 3 === 0 ? bat(x, y, 0.3, bits[k][2]) : G(x, y, 1, E(0, 0, 4.5, 6, k % 2 ? '#F2882E' : '#B6E03A', 1.8) + L('M0 6q3 4 0 8', W, 1), bits[k][2]);
       else s += k % 2 ? star(x, y, 7, cols[k % 6]) : C(x, y, 3.5, cols[k % 6], 1.8);
     }
-    if (id === 'city') s += pot(24, 172, 0.9, '#D93A2B') + pot(136, 172, 0.9, W);
+    if (MORE[id]) s += MORE[id].winnerFront();
+    else if (id === 'city') s += pot(24, 172, 0.9, '#D93A2B') + pot(136, 172, 0.9, W);
     else if (id === 'beach') s += crab(28, 196, 0.7) + iceCream(128, 195, 0.7);
     else if (id === 'xmas') s += pine(18, 198, 0.42, true) + snowman(146, 202, 0.5, -14);
     else if (id === 'haunted') s += pumpkin(22, 198, 0.62, 'grin') + ghost(142, 176, 0.48, 14);
@@ -636,7 +644,8 @@
   function picture(id) {
     id = theme(id); ink(id);
     var s = R(0, 0, 160, 96, TOKENS[id].wall, 0, 4);
-    if (id === 'city') {
+    if (MORE[id]) s += MORE[id].picture();
+    else if (id === 'city') {
       s += R(1, 1, 158, 12, '#2F8F74') + R(1, 12, 158, 6, W, 2) + R(8, 84, 144, 11, '#2F8F74', 2.6);
       var k, x, cols = ['#1D4FB8', '#FFC928'];
       for (k = 0; k < 2; k++) {
@@ -677,7 +686,8 @@
 
   function backdropBody(id) {
     var t = TOKENS[id], s = R(-10, -10, 1220, 820, t.wall), k, x, y, list;
-    if (id === 'city') {
+    if (MORE[id]) s += MORE[id].backdrop();
+    else if (id === 'city') {
       var b = [[80, 140], [104, 160], [1060, 240], [1088, 260], [150, 560], [1010, 600], [420, 120], [448, 138], [740, 700], [300, 300], [880, 380], [280, 690]];
       for (k = 0; k < b.length; k++) s += R(b[k][0], b[k][1], 36, 13, t.wallLine, 0, 3);
       s += R(-10, -10, 1220, 56, '#2F8F74') + R(-10, 46, 1220, 24, W, 3);
@@ -812,7 +822,8 @@
     function u(v) { return Math.round(s * v); }
     g.save();
     g.lineJoin = 'round'; g.lineCap = 'round';
-    if (id === 'city') {
+    if (MORE[id]) MORE[id].junk(g, x, y, s, color, symbolPath, u, lw);
+    else if (id === 'city') {
       // cardboard box with a wide tape
       box2(g, x + p, y + p, w, w, s * 0.1, t.junk, 0);
       rect(g, x + lw, y + lw, s - 2 * lw, Math.max(1, u(0.1)), t.junkEdge);
@@ -871,7 +882,8 @@
     g.save();
     g.lineJoin = 'round'; g.lineCap = 'round';
     rect(g, x, y, s, s, t.solidA);
-    if (id === 'city') {
+    if (MORE[id]) MORE[id].solid(g, x, y, s, col, u, lw);
+    else if (id === 'city') {
       var h = u(0.5), m = Math.max(1, u(0.09));
       rect(g, x, y + m, u(0.5) - m, h - m, t.solidB);
       rect(g, x + u(0.5), y + m, s - u(0.5), h - m, t.solidB);
@@ -915,7 +927,24 @@
     g.restore();
   }
 
+  // what a place in its own file draws with. ink() is the outline colour of the place
+  var KIT = { P: P, L: L, R: R, C: C, E: E, G: G, star: star, wave: wave, CX: CX, box2: box2, rect: rect, dot: dot, poly: poly, mark: mark,
+    ink: function () { return K; } };
+
+  // def(KIT) returns { id, name, tokens, look, awningHeight, and the drawing functions }
+  function add(def) {
+    var d = def(KIT);
+    LIST.push({ id: d.id, name: d.name });
+    TOKENS[d.id] = d.tokens;
+    LOOK[d.id] = d.look;
+    AH[d.id] = d.awningHeight || 50;
+    BACK[d.id] = d.back;
+    FRONT[d.id] = d.front;
+    MORE[d.id] = d;
+  }
+
   root.RowdyScenes = {
+    add: add,
     LIST: LIST, tokens: tokens, facade: facade, winner: winner, picture: picture, backdrop: backdrop,
     awning: awning, paintJunk: paintJunk, paintSolid: paintSolid
   };

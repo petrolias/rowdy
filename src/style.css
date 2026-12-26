@@ -89,6 +89,9 @@ h1 {
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 legend { padding: 0; margin-bottom: 6px; font-weight: 700; font-size: 16px; }
 .note { font-size: 14px; margin-top: 8px; }
+.about { order: 8; font-size: 14px; margin-top: 18px; }
+.cpu-tag { font-size: 14px; font-weight: 700; text-align: center; }
+.mod.cpu button, .mod.cpu .hints { visibility: hidden; }
 .seg { display: flex; gap: 8px; }
 .seg label { flex: 1; position: relative; display: flex; }
 .seg input, .easy input, .mode input, .place input {
@@ -198,7 +201,7 @@ input:focus-visible + .place-card { outline: 3px solid var(--wall-ink); outline-
   .mode-card .pic { width: 76px; }
   .mode-text b { font-size: 17px; }
   .mode-text small { font-size: 13px; }
-  .places { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 6px; }
+  .places { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 6px; }
   .f-kind .seg i { display: none; }
   .playbar { position: static; padding: 0; border: 0; background: none; }
 }
@@ -221,7 +224,7 @@ input:focus-visible + .place-card { outline: 3px solid var(--wall-ink); outline-
 #bar .spacer { display: none; }
 #bar.vertical { flex-direction: column; gap: 14px; }
 #bar.vertical .btn { width: 44px; height: 44px; min-width: 44px; padding: 0; }
-#bar.vertical .label { display: none; }
+#bar.vertical .label, #bar .back.icon .label { display: none; }
 #bar.top { border-bottom: 4px solid var(--ink); background: var(--button); color: var(--button-ink); }
 #bar.top .btn { min-height: 36px; height: 36px; box-shadow: 0 3px 0 var(--ink); }
 #bar.top .btn.icon { width: 44px; }
@@ -625,3 +628,70 @@ input:focus-visible + .place-card { outline: 3px solid var(--wall-ink); outline-
 
 /* a phone on its side: the two-word title stays on one line, so the choices show above Play */
 @media (max-height: 500px) and (min-width: 560px) { .title h1 { font-size: 52px; white-space: nowrap; } }
+
+/* ---------- funny scenes: the winner and the loser meet in the middle ---------- */
+#skit { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
+#skit[hidden] { display: none; }
+.scene { --u: min(150px, 30vw, 34vh); position: relative; width: calc(var(--u) * 2.5); height: calc(var(--u) * 1.75); background: #E4F3EC; border: 4px solid #0E3B32;
+  border-radius: 14px; box-shadow: 0 6px 0 #0E3B32; overflow: hidden; animation: scene-in .18s ease-out both; }
+.scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--u) * .16); background: #2F8F74; border-top: 4px solid #0E3B32; }
+.shout { position: absolute; top: 6%; left: 0; right: 0; text-align: center; color: #0E3B32; font: 400 calc(var(--u) * .24)/1 var(--display); animation: shout .3s .55s cubic-bezier(.2, 1.7, .5, 1) both; }
+.doll { position: absolute; z-index: 1; bottom: calc(var(--u) * .1); width: var(--u); height: var(--u); transform-origin: 50% 100%; }
+.doll svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.hero { left: 6%; animation: hop .3s .6s 3 ease-in-out; }
+.goof { right: 6%; }
+.prop { position: absolute; z-index: 2; box-sizing: border-box; border: 4px solid #0E3B32; visibility: hidden; }
+/* a mattress drops on the loser */
+.bed .prop { visibility: visible; right: 2%; bottom: calc(var(--u) * .42); width: calc(var(--u) * 1.15); height: calc(var(--u) * .3); border-radius: 12px;
+  background: repeating-linear-gradient(90deg, #fff 0 14px, #F28B7D 14px 26px); animation: drop .45s .15s cubic-bezier(.6, 0, 1, 1) both; }
+.bed .goof { animation: squash 1.2s .5s both; }
+/* one good kick */
+.kick .hero { animation: kick .7s .1s both; }
+.kick .goof { transform-origin: 50% 50%; animation: fly 1s .45s cubic-bezier(.3, 0, .7, 1) both; }
+/* a flower pot on the head */
+.pot .prop { visibility: visible; right: calc(6% + var(--u) * .28); bottom: calc(var(--u) * .86); width: calc(var(--u) * .46); height: calc(var(--u) * .36); border-radius: 4px 4px 14px 14px; background: #D9713F;
+  animation: drop .4s .15s cubic-bezier(.6, 0, 1, 1) both; }
+.pot .goof { animation: dizzy .9s .52s both; }
+/* pumped up, then off like a balloon */
+.balloon .goof { transform-origin: 50% 60%; animation: balloon 1.5s .1s both; }
+.scene.still *, .scene.still { animation: none; }
+.still .goof { transform: rotate(12deg); }
+@keyframes scene-in { from { transform: scale(.6); } }
+@keyframes shout { from { transform: scale(0) rotate(-12deg); } }
+@keyframes hop { 50% { transform: translateY(-14%) rotate(-5deg); } }
+@keyframes drop { from { transform: translateY(-420%) rotate(-14deg); } }
+@keyframes squash { 0% { transform: none; } 12% { transform: scale(1.3, .34); } 55% { transform: scale(1.3, .34); } 72% { transform: scale(.86, .56); } 100% { transform: scale(1.24, .4); } }
+@keyframes kick { 0% { transform: none; } 45% { transform: translateX(-14%) rotate(-24deg); } 65% { transform: translateX(46%) rotate(20deg); } 100% { transform: none; } }
+@keyframes fly { to { transform: translate(70%, -190%) rotate(760deg) scale(.45); } }
+@keyframes dizzy { 0% { transform: scaleY(.7); } 20% { transform: rotate(-16deg); } 45% { transform: rotate(15deg); } 70% { transform: rotate(-10deg); } 100% { transform: rotate(6deg); } }
+@keyframes balloon { 40% { transform: scale(1.4, 1.3); } 48% { transform: scale(1.45, 1.35) rotate(-6deg); } 62% { transform: translate(-90%, -60%) scale(.8) rotate(-200deg); } 78% { transform: translate(30%, -90%) scale(.55) rotate(-420deg); } 100% { transform: translate(-60%, -260%) scale(.3) rotate(-760deg); } }
+.controllers .padpick { width: 100%; margin-bottom: 8px; }
+
+/* ---------- languages ---------- */
+#setupLang { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; }
+#setupLang .tongue { font-size: 15px; }
+.tongues { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 14px 0; }
+.tongues .btn { font-family: inherit; font-weight: 700; font-size: 16px; padding: 8px 6px; }
+.note, .btn, legend, .strong, .card p, .card h2 { unicode-bidi: plaintext; }
+
+/* ---------- hello: a move of its own for each neighbour ---------- */
+.face.greet svg { transform-origin: 50% 100%; animation: hi-hop .8s ease-in-out both; }
+.face.greet { overflow: hidden; }
+.greet[data-move=bolt] svg, .greet[data-move=spike] svg { animation-name: hi-stretch; }
+.greet[data-move=clover] svg, .greet[data-move=donut] svg { animation-name: hi-roll; }
+.greet[data-move=fish] svg, .greet[data-move=inky] svg { animation-name: hi-wiggle; }
+.greet[data-move=yiayia] svg { animation-name: hi-nod; }
+.greet[data-move=robo] svg { animation-name: hi-robot; animation-timing-function: steps(1, end); }
+.greet[data-move=yeti] svg { animation-name: hi-stomp; }
+.greet[data-move=zog] svg { animation-name: hi-float; }
+@keyframes hi-hop { 25%, 70% { transform: translateY(-14%) rotate(-5deg); } 48% { transform: scale(1.08, .9); } }
+@keyframes hi-stretch { 25% { transform: scale(1.12, .78); } 55% { transform: scale(.88, 1.16); } 78% { transform: scale(1.05, .95); } }
+@keyframes hi-roll { 50% { transform: translateY(-12%) rotate(190deg); } 100% { transform: rotate(360deg); } }
+.greet[data-move=clover] svg, .greet[data-move=donut] svg { transform-origin: 50% 50%; }
+@keyframes hi-wiggle { 15%, 55% { transform: rotate(-11deg) translateX(-4%); } 35%, 78% { transform: rotate(11deg) translateX(4%); } }
+@keyframes hi-nod { 20%, 60% { transform: translateY(6%) rotate(6deg); } 40%, 80% { transform: rotate(-3deg); } }
+@keyframes hi-robot { 0% { transform: rotate(-12deg); } 25% { transform: rotate(12deg); } 50% { transform: scaleX(-1); } 75% { transform: rotate(-12deg); } }
+@keyframes hi-stomp { 15%, 45%, 75% { transform: translateY(-9%) rotate(4deg); } 30%, 60%, 90% { transform: scale(1.07, .92); } }
+@keyframes hi-float { 50% { transform: translateY(-20%) rotate(12deg); } 75% { transform: translateY(-14%) rotate(-10deg); } }
+@media (prefers-reduced-motion: reduce) { .face.greet svg { animation-duration: .01s; } }
+.place span { overflow-wrap: anywhere; hyphens: auto; }

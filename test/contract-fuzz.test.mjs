@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
-const E = createRequire(import.meta.url)('../src/engine.js');
+import { E } from './board.mjs';
 
 const ROUNDS = Math.max(1, +(process.env.FUZZ || 40));
 const L = 1, R = 2, SOFT = 4, SLAM = 8, TURN = 16;
@@ -173,7 +173,7 @@ function check(m, ev, prev) {
     const s = pl.stats;
     for (const k in s) assert.ok(Number.isInteger(s[k]) && s[k] >= 0, `stats.${k} = ${s[k]}`);
     const queued = pl.queue.reduce((a, q) => a + q.rows, 0);
-    for (const q of pl.queue) assert.ok(q.rows > 0 && q.hole >= 0 && q.hole < 10 && (q.from === null || isP(q.from, n)), 'queue entry ' + JSON.stringify(q));
+    for (const q of pl.queue) assert.ok(q.rows > 0 && (q.from === null || isP(q.from, n)), 'queue entry ' + JSON.stringify(q));
     if (m.mode !== 'pranks') assert.strictEqual(s.created, s.landed + s.blocked + s.voided + queued, `junk accounting of ${i}: ${JSON.stringify(s)} queued ${queued}`);
     else assert.strictEqual(queued, 0);
     if (m.mode === 'junk') assert.ok(queued <= 12, 'queue over cap');

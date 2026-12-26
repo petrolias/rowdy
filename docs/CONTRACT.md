@@ -4,6 +4,13 @@ Rowdy is a falling-block battle for 2-4 people on one device. The name, art, cha
 Plain JS, no libraries, no bundler, no TypeScript, readable, unminified. Files in `src/`, joined by `node build.mjs` into `build/index.html`.
 Each JS file is an IIFE that sets ONE global and, if `module` exists, `module.exports`: `RowdyEngine`, `RowdyArt`, `RowdySound`, `RowdyInput`. `ui.js` boots the page.
 
+## 0. Version 3 (branch `v3`): what replaces the text below
+- Board: W 9, H 21, HIDDEN 4, so 17 rows show. Piece names and shapes: `GAME` at the top of `src/engine.js` (nobody else's set). `blocks 'plain'` deals types 1, 2, 4, 6, 7, 8.
+- `RowdyEngine.build(game)` makes the same rules for another board and piece set. The rule tests use it (`test/board.mjs`, 10 by 22), so every number below that names a column, a row or a shape is about that test board.
+- Junk does not rise any more. One "row" of junk is one load: a mattress (3 cells), a trunk (2) and a box (1). At a lock without a clear, up to 4 ready loads (bomb loads: all) fall on the pile, each thing on the lower of two random spots. A thing never completes a row and never stops above the window; with no spot left the player tops out. Owed solid rows rise first. Queue entries have no `hole`, players have no `lastHole`, `junkLand` also has `cells: [[x, y], ...]`.
+- `src/bot.js`: `RowdyBot.think(match, p, brain) -> {held, pressed}`, called once a tick before `step`. It never changes the match.
+- Places: `RowdyScenes.add(def)`, one file each in `src/places/`.
+
 ## 1. Engine basics (`src/engine.js`)
 Pure and deterministic: no DOM, Date, performance, Math.random. All state is plain JSON (no typed arrays, functions, class instances, undefined).
 60 ticks per second. All durations below are ticks unless "s".

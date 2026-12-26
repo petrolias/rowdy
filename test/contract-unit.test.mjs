@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
-const E = createRequire(import.meta.url)('../src/engine.js');
+import { E } from './board.mjs';
 
 const L = 1, R = 2, SOFT = 4, SLAM = 8, TURN = 16;
 const I = 1, O = 2, T = 3, S = 4, Z = 5, J = 6, Lp = 7, C = 8, P = 9;
@@ -176,7 +176,7 @@ test('spawn position of every type, including the immediate one-row drop', () =>
 test('blocked spawn tops out; out player is cleared', () => {
   const m = mk('junk', 3);
   const pl = m.players[1];
-  pl.queue = [{ rows: 2, from: 0, ready: m.tick + 999, hole: 1 }];
+  pl.queue = [{ rows: 2, from: 0, ready: m.tick + 999 }];
   pl.stats.created += 2;
   kill(pl);
   const board = pl.board.slice();
@@ -195,14 +195,15 @@ test('a lock without clears entirely above y=4 tops out', () => {
   assert.strictEqual(m.over, true);
   assert.strictEqual(m.winner, 1);
 });
-test('junk pushing a cell above y=0 tops out', () => {
+test('junk with nowhere left to land tops out', () => {
   const m = mk();
   const pl = m.players[0];
   clearBoard(pl);
-  pl.board[at(0, 2)] = 1;
-  for (let y = 3; y < 22; y++) pl.board[at(0, y)] = 1;
-  pl.queue = [{ rows: 3, from: 1, ready: 0, hole: 0 }]; pl.stats.created += 3;
-  const ev = slam(m, { 0: PLAIN });
+  // full to the top but for a shaft two wide: boxes fit in it, a mattress does not
+  for (let x = 0; x < 10; x++) if (x < 4 || x > 5) for (let y = 4; y < 22; y++) pl.board[at(x, y)] = 1;
+  pl.board[at(0, 20)] = pl.board[at(0, 21)] = 0;
+  pl.queue = [{ rows: 3, from: 1, ready: 0 }]; pl.stats.created += 3;
+  const ev = slam(m, { 0: { type: O, rot: 0, x: 4, y: 0 } });
   assert.strictEqual(ofType(ev, 'out', 0).length, 1);
 });
 
@@ -473,10 +474,10 @@ test('junk table with streak bonus', () => {
 test('cancel: own queue first, oldest first, ready or not; remainder is sent', () => {
   const m = mk();
   const a = m.players[0], b = m.players[1];
-  a.queue = [{ rows: 1, from: 1, ready: m.tick + 100000, hole: 1 }, { rows: 2, from: 1, ready: 0, hole: 3 }];
+  a.queue = [{ rows: 1, from: 1, ready: m.tick + 100000 }, { rows: 2, from: 1, ready: 0 }];
   a.stats.created += 3;
   const ev = clearLines(m, 0, 2);
-  assert.deepStrictEqual(a.queue.map(e => [e.rows, e.hole]), [[1, 3]]);
+  assert.deepStrictEqual(a.queue.map(e => [e.rows, e.ready]), [[1, 0]]);
   assert.strictEqual(a.stats.blocked, 2);
   assert.strictEqual(ofType(ev, 'blocked', 0).reduce((s, e) => s + e.amount, 0), 2);
   assert.strictEqual(qrows(b), 0);
@@ -485,11 +486,11 @@ test('cancel: own queue first, oldest first, ready or not; remainder is sent', (
   assert.deepStrictEqual(a.queue, []);
   assert.strictEqual(qrows(b), 4 + 0, 'sends 5 (streak 2) minus 1 cancelled');
 });
-test('two seconds warning: junk only rises once ready', () => {
+test('two seconds warning: junk only falls once ready', () => {
   const m = mk();
   clearLines(m, 0, 2);
   const b = m.players[1];
-  const ready = b.queue[0].ready, hole = b.queue[0].hole;
+  const ready = b.queue[0].ready;
   slam(m, { 1: PLAIN });
   assert.strictEqual(qrows(b), 2);
   while (m.tick < ready - 1) step(m);
@@ -498,30 +499,31 @@ test('two seconds warning: junk only rises once ready', () => {
   const ev = slam(m, { 1: PLAIN });
   assert.deepStrictEqual(b.queue, []);
   assert.deepStrictEqual(ofType(ev, 'junkLand', 1).map(e => [e.rows, e.from]), [[2, 0]]);
-  for (const y of [20, 21]) for (let x = 0; x < 10; x++) assert.strictEqual(b.board[at(x, y)], x === hole ? 0 : 11, `${x},${y}`);
-  assert.strictEqual(b.board[at(4, 19)], O);
+  assert.strictEqual(b.board.filter(v => v === 11).length, 12, 'a load is six cells');
+  assert.strictEqual(b.board[at(4, 21)], O, 'the piece stays where it locked');
+  linksOk(b);
 });
-test('junk rises the tick it is exactly ready', () => {
+test('junk falls the tick it is exactly ready', () => {
   const m = mk();
   const b = m.players[1];
-  b.queue = [{ rows: 1, from: 0, ready: m.tick + 1, hole: 2 }]; b.stats.created++;
+  b.queue = [{ rows: 1, from: 0, ready: m.tick + 1 }]; b.stats.created++;
   slam(m, { 1: PLAIN });
   assert.deepStrictEqual(b.queue, []);
 });
-test('at most 4 rows per lock, an entry is split and keeps its hole', () => {
+test('at most 4 loads per lock, and an entry is split', () => {
   const m = mk();
   const b = m.players[1];
-  b.queue = [{ rows: 3, from: 0, ready: 0, hole: 2 }, { rows: 3, from: 0, ready: 0, hole: 7 }];
+  b.queue = [{ rows: 3, from: 0, ready: 0 }, { rows: 3, from: 0, ready: 0 }];
   b.stats.created += 6;
-  slam(m, { 1: PLAIN });
-  assert.deepStrictEqual(b.queue.map(e => [e.rows, e.hole]), [[2, 7]]);
-  const holes = [18, 19, 20, 21].map(y => [...Array(10).keys()].find(x => !b.board[at(x, y)]));
-  assert.deepStrictEqual(holes, [2, 2, 2, 7], 'oldest rises first, newer rows go below');
+  const ev = slam(m, { 1: PLAIN });
+  assert.deepStrictEqual(b.queue.map(e => e.rows), [2]);
+  assert.strictEqual(b.board.filter(v => v === 11).length, 24);
+  assert.strictEqual(ofType(ev, 'junkLand', 1).reduce((s, e) => s + e.cells.length, 0), 24);
 });
-test('not-ready entries do not rise', () => {
+test('not-ready entries do not fall', () => {
   const m = mk();
   const b = m.players[1];
-  b.queue = [{ rows: 1, from: 0, ready: 0, hole: 2 }, { rows: 3, from: 0, ready: m.tick + 500, hole: 7 }];
+  b.queue = [{ rows: 1, from: 0, ready: 0 }, { rows: 3, from: 0, ready: m.tick + 500 }];
   b.stats.created += 4;
   slam(m, { 1: PLAIN });
   assert.deepStrictEqual(b.queue.map(e => e.rows), [3]);
@@ -529,7 +531,7 @@ test('not-ready entries do not rise', () => {
 test('queue cap of 12, excess voided', () => {
   const m = mk();
   const b = m.players[1];
-  b.queue = [{ rows: 11, from: 0, ready: m.tick + 999, hole: 2 }]; b.stats.created += 11;
+  b.queue = [{ rows: 11, from: 0, ready: m.tick + 999 }]; b.stats.created += 11;
   clearLines(m, 0, 4);
   assert.strictEqual(qrows(b), 12);
   assert.strictEqual(b.stats.voided, 4);
@@ -545,38 +547,40 @@ test('easy victim gets half rounded up; halved rows are voided', () => {
     assert.strictEqual(b.stats.voided, full - exp);
   }
 });
-test('hole never repeats between consecutive attacks on a board; one hole per attack', () => {
-  const m = mk();
-  const b = m.players[1];
-  let prev = null;
-  const seen = new Set();
-  for (let k = 0; k < 120; k++) {
-    m.players[0].streak = 0;
-    clearLines(m, 0, 4);
-    assert.strictEqual(b.queue.length, 1);
-    const h = b.queue[0].hole;
-    assert.ok(h >= 0 && h < 10);
-    assert.notStrictEqual(h, prev);
-    prev = h; seen.add(h);
-    b.queue = []; m.nextSqueezeTick = 1e9;
-    for (const pl of m.players) clearBoard(pl);
-    m.players[0].state = 'wait'; m.players[0].timer = 1; m.players[0].clearRows = []; m.players[0].piece = null;
-    settle(m);
+test('things rest on the pile, join up, and never fill a row or stop above the window', () => {
+  for (let seed = 1; seed <= 200; seed++) {
+    const m = mk('junk', 2, { seed });
+    const b = m.players[1];
+    for (let k = 0; k < 3; k++) {
+      b.queue = [{ rows: 4, from: 0, ready: 0 }]; b.stats.created += 4;
+      const ev = slam(m, { 1: PLAIN });
+      if (!b.alive) break;
+      if (!ofType(ev, 'junkLand', 1).length) break; // the piece completed a row
+      const cells = ofType(ev, 'junkLand', 1)[0].cells;
+      assert.strictEqual(cells.length, 24);
+      for (const [x, y] of cells) { assert.ok(y >= 4 && y < 22); assert.strictEqual(b.board[at(x, y)], 11); }
+      for (let i = 0; i < cells.length;) {
+        let n = 1; while (b.links[at(cells[i + n - 1][0], cells[i][1])] & 2) n++;
+        const thing = cells.slice(i, i + n), y = thing[0][1];
+        assert.ok(y === 21 || thing.some(([x]) => b.board[at(x, y + 1)]), 'a thing floats');
+        i += n;
+      }
+      for (let y = 0; y < 22; y++) assert.ok([...Array(10).keys()].some(x => !b.board[at(x, y)]), 'a load filled a row');
+      linksOk(b);
+      settle(m);
+    }
   }
-  assert.ok(seen.size >= 8);
 });
-test('junk goes above solid rows; solid rows go below junk', () => {
+test('owed solid rows rise first, then the junk falls on top', () => {
   const m = mk();
   const b = m.players[1];
   setRow(b, 21, [], 10);
   b.solidOwed = 1;
-  b.queue = [{ rows: 2, from: 0, ready: 0, hole: 2 }]; b.stats.created += 2;
+  b.queue = [{ rows: 2, from: 0, ready: 0 }]; b.stats.created += 2;
   slam(m, { 1: PLAIN });
-  for (let x = 0; x < 10; x++) {
-    assert.strictEqual(b.board[at(x, 21)], 10); assert.strictEqual(b.board[at(x, 20)], 10);
-    for (const y of [18, 19]) assert.strictEqual(b.board[at(x, y)], x === 2 ? 0 : 11);
-  }
-  assert.strictEqual(b.board[at(4, 17)], O);
+  for (let x = 0; x < 10; x++) for (const y of [20, 21]) assert.strictEqual(b.board[at(x, y)], 10);
+  assert.strictEqual(b.board[at(4, 19)], O);
+  assert.strictEqual(b.board.filter(v => v === 11).length, 12);
   assert.strictEqual(b.solidOwed, 0);
   linksOk(b);
 });
@@ -585,7 +589,7 @@ test('clearing lock takes owed solid rows at the end of clearing, never junk', (
   const a = m.players[0];
   prepClear(m, 0, 1);
   a.solidOwed = 1;
-  a.queue = [{ rows: 3, from: 1, ready: 0, hole: 2 }]; a.stats.created += 3;
+  a.queue = [{ rows: 3, from: 1, ready: 0 }]; a.stats.created += 3;
   slam(m, { 0: CLEAR });
   assert.ok(a.board.every(v => v !== 10), 'solid row added before the end of clearing');
   run(m, 18);
@@ -620,7 +624,7 @@ test('crossing attacks on one tick do not cancel each other', () => {
 // ---------------------------------------------------------------- seat order
 const swapCode = v => v === 11 ? 12 : v === 12 ? 11 : v;
 const view = (pl, sw) => ({ alive: pl.alive, place: pl.place, board: pl.board.map(v => sw ? swapCode(v) : v), piece: pl.piece,
-  state: pl.state, streak: pl.streak, clock: pl.clock, queue: pl.queue.map(e => [e.rows, e.ready, e.hole]), next: pl.next, lines: pl.stats.lines });
+  state: pl.state, streak: pl.streak, clock: pl.clock, queue: pl.queue.map(e => [e.rows, e.ready]), next: pl.next, lines: pl.stats.lines });
 test('mirroring the seats mirrors the result (all modes except the random bomb)', () => {
   for (const mode of ['junk', 'pranks', 'thief']) for (let seed = 1; seed <= 8; seed++) {
     const cfg = { mode, players: [{ easy: false }, { easy: false }], seed };
@@ -913,17 +917,17 @@ test('boom: rows grow with each boom, easy half; new bomb 180 later to the lowes
     assert.strictEqual(m.tick - boomTick, 180);
     assert.strictEqual(m.bomb.holder, 2);
     assert.ok(m.bomb.fuse >= 899);
-    // all rows rise at the next non-clearing lock
+    // everything falls at the next non-clearing lock
     clearBoard(m.players[0]);
     slam(m, { 0: PLAIN });
-    assert.strictEqual(m.players[0].board.filter(v => v === 15).length, rows * 9);
+    assert.strictEqual(m.players[0].board.filter(v => v === 15).length, rows * 6);
     assert.strictEqual(qrows(m.players[0]), 0);
   }
 });
 test('bomb junk is not cancellable', () => {
   const m = mk('potato', 2);
   m.bomb = { live: false, holder: null, fuse: 0, booms: 1, nextTick: m.tick + 999 };
-  m.players[0].queue = [{ rows: 4, from: null, ready: m.tick, hole: 2 }]; m.players[0].stats.created += 4;
+  m.players[0].queue = [{ rows: 4, from: null, ready: m.tick }]; m.players[0].stats.created += 4;
   clearLines(m, 0, 4);
   assert.strictEqual(qrows(m.players[0]), 4);
 });
@@ -1034,12 +1038,12 @@ test('determinism and JSON round trip mid-match; inputs may be missing', () => {
 });
 
 // "a lock without clears whose cells are all in y<4. Insert all due rows first, then check."
-test('lock-out is judged after the due rows have risen', () => {
+test('lock-out is judged after the owed solid rows have risen', () => {
   const m = mk();
   const pl = m.players[0];
   clearBoard(pl);
   for (let y = 5; y < 22; y++) setRow(pl, y, [9]);
-  pl.queue = [{ rows: 1, from: 1, ready: 0, hole: 9 }]; pl.stats.created += 1;
+  pl.solidOwed = 1;
   const ev = slam(m, { 0: { type: O, rot: 0, x: 4, y: 3 } });   // lands on y=3..4, the row lifts it to y=2..3
   assert.strictEqual(ofType(ev, 'out', 0).length, 1, 'piece is wholly in the hidden rows after the rise');
 });

@@ -1,5 +1,5 @@
 // Joins src/ into one page: node build.mjs  ->  build/index.html
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { transformSync } from 'esbuild';
 // NO_MINIFY=1 node build.mjs keeps the readable source for debugging
 const minify = !process.env.NO_MINIFY;
@@ -11,7 +11,10 @@ let html = read('shell.html');
 const css = squeezeCss((existsSync(new URL('src/fonts.css', import.meta.url)) ? read('fonts.css') + '\n' : '') + read('style.css'));
 // cast and scenes are left out until they exist
 const optional = ['cast.js', 'scenes.js'];
-const js = ['engine.js', 'cast.js', 'scenes.js', 'art.js', 'sound.js', 'input.js', 'ui.js']
+// each extra place is one file; the number in front of its name is its order
+const places = readdirSync(new URL('src/places/', import.meta.url)).filter(f => f.endsWith('.js')).sort().map(f => 'places/' + f);
+const langs = readdirSync(new URL('src/lang/', import.meta.url)).filter(f => f.endsWith('.js')).sort().map(f => 'lang/' + f);
+const js = ['lang.js', ...langs, 'engine.js', 'cast.js', 'scenes.js', ...places, 'art.js', 'sound.js', 'input.js', 'bot.js', 'ui.js']
   .filter(f => !optional.includes(f) || existsSync(new URL('src/' + f, import.meta.url))).map(f => {
   const s = read(f);
   if (/<\/script/i.test(s)) throw new Error(f + ' contains a closing script tag');
@@ -19,6 +22,9 @@ const js = ['engine.js', 'cast.js', 'scenes.js', 'art.js', 'sound.js', 'input.js
 }).join('\n');
 for (const mark of ['/*STYLE*/', '/*SCRIPT*/']) if (html.split(mark).length !== 2) throw new Error('shell.html needs exactly one ' + mark);
 html = html.replace('/*STYLE*/', () => css).replace('/*SCRIPT*/', () => js);
+// version and maker, as written in package.json
+const about = JSON.parse(readFileSync(new URL('package.json', import.meta.url), 'utf8'));
+html = html.replace('<!--VERSION-->', () => about.version).replace('<!--AUTHOR-->', () => about.author);
 // visit counts, only on the hosted build: every other build makes no request at all
 if (process.env.VERCEL) {
   const va = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>' +
