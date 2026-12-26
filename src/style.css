@@ -622,3 +622,6 @@ input:focus-visible + .place-card { outline: 3px solid var(--wall-ink); outline-
   .card.match .score { margin-top: 2px; gap: 2px 14px; }
   .card.match .actions { margin-top: 6px; }
 }
+
+/* a phone on its side: the two-word title stays on one line, so the choices show above Play */
+@media (max-height: 500px) and (min-width: 560px) { .title h1 { font-size: 52px; white-space: nowrap; } }
