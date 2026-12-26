@@ -221,7 +221,7 @@ input:focus-visible + .place-card { outline: 3px solid var(--wall-ink); outline-
 #bar .spacer { display: none; }
 #bar.vertical { flex-direction: column; gap: 14px; }
 #bar.vertical .btn { width: 44px; height: 44px; min-width: 44px; padding: 0; }
-#bar.vertical .label { display: none; }
+#bar.vertical .label, #bar .back.icon .label { display: none; }
 #bar.top { border-bottom: 4px solid var(--ink); background: var(--button); color: var(--button-ink); }
 #bar.top .btn { min-height: 36px; height: 36px; box-shadow: 0 3px 0 var(--ink); }
 #bar.top .btn.icon { width: 44px; }

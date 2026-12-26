@@ -425,7 +425,7 @@
 
   var settings = {
     v: 2, players: 2, kind: 'keys', mode: 'junk', blocks: 'all', rounds: 3, easy: [false, false, false, false], arr: null, muted: false,
-    theme: 'city', ghost: true, goodies: true, lives: 1, cast: CAST_IDS.slice(0, 4), keys: null, pads: null
+    theme: 'city', ghost: true, nexts: 2, goodies: true, lives: 1, cast: CAST_IDS.slice(0, 4), keys: null, pads: null
   };
   var chosen = { kind: false, rounds: false };
 
@@ -451,6 +451,7 @@
     if (typeof data.muted === 'boolean') settings.muted = data.muted;
     if (validTheme(data.theme)) settings.theme = data.theme;
     if (typeof data.ghost === 'boolean') settings.ghost = data.ghost;
+    if ([0, 1, 2].indexOf(data.nexts) >= 0) settings.nexts = data.nexts;
     if (typeof data.goodies === 'boolean') settings.goodies = data.goodies;
     if ([0, 1, 2, 3].indexOf(data.lives) >= 0) settings.lives = data.lives;
     if (validCast(data.cast)) settings.cast = data.cast.slice();
@@ -623,6 +624,7 @@
     else if (t.name === 'arr') settings.arr = t.value;
     else if (t.name === 'theme') settings.theme = t.value;
     else if (t.name === 'ghost') settings.ghost = t.value === 'on';
+    else if (t.name === 'nexts') settings.nexts = Number(t.value);
     else if (t.name === 'goodies') settings.goodies = t.value === 'on';
     else if (t.name === 'lives') settings.lives = Number(t.value);
     else if (t.name === 'easy') settings.easy[Number(t.value)] = t.checked;
@@ -677,6 +679,7 @@
     check('rounds', settings.rounds);
     check('arr', solved.wanted);
     check('ghost', settings.ghost ? 'on' : 'off');
+    check('nexts', settings.nexts);
     check('goodies', settings.goodies ? 'on' : 'off');
     check('lives', settings.lives);
 
@@ -1283,7 +1286,8 @@
       onPress(b, fn);
       return b;
     }
-    session.backButton = mk('back', 'left', 'Back', function () { if (ui.screen === 'ready') quit(); });
+    session.backButton = mk('back', 'home', 'Home', goHome);
+    session.backButton.setAttribute('aria-label', 'Home');
     session.startButton = mk('ink start', 'play', 'Start now', function () { if (ui.screen === 'ready' && !ui.paused) startCountdown(); });
     session.pauseButton = mk('icon pause-b', 'pause', '', function () { if (ui.paused) resume(); else pause('user'); });
     session.pauseButton.setAttribute('aria-label', 'Pause');
@@ -1291,6 +1295,16 @@
     session.soundButton = mk('icon sound-b', null, '', toggleSound);
     session.fullButton = null;
     if (document.fullscreenEnabled) session.fullButton = mk('icon full-b', null, '', toggleFull);
+  }
+
+  // straight home when nothing would be lost, else ask first
+  function goHome() {
+    if (ui.screen === 'ready') return quit();
+    if (ui.screen === 'matchEnd') return;
+    if (!ui.paused) pause('user');
+    ui.pauseReason = 'user';
+    ui.confirm = 'quit';
+    renderChrome();
   }
 
   function placeFor(round) {
@@ -1544,7 +1558,8 @@
 
   function renderBar() {
     var ready = ui.screen === 'ready';
-    show(session.backButton, ready);
+    show(session.backButton, ui.screen !== 'matchEnd');
+    setClass(session.backButton, 'icon', !ready);
     show(session.startButton, ready);
     show(session.pauseButton, !ready && ui.screen !== 'matchEnd');
     if (session.fullButton) show(session.fullButton, !(layout && layout.kind === 'touch' && (ready || layout.barVertical)));
@@ -1598,13 +1613,13 @@
       });
       el('p', 'best', panel, 'Level reached: ' + ((session.match.level || 0) + 1) + '. Best on this device: ' + points(session.best) + (session.newBest ? ' (new!)' : ''));
       panelButtons(panel, [{ label: 'Rematch', act: 'rematch', cls: 'ink', fn: rematch },
-        { label: 'Change setup', act: 'setup', fn: function () { if (ui.wall - ui.matchEndAt >= 600) quit(); } }]);
+        { label: 'Home', act: 'setup', fn: function () { if (ui.wall - ui.matchEndAt >= 600) quit(); } }]);
     } else if (ui.confirm) {
       var restart = ui.confirm === 'restart';
-      title = el('h2', '', panel, (restart ? 'Restart this match?' : 'Quit this match?'));
+      title = el('h2', '', panel, (restart ? 'Restart this match?' : 'Leave this match?'));
       el('p', '', panel, 'Round wins will be lost.');
       panelButtons(panel, [
-        { label: restart ? 'Restart match' : 'Quit match', act: 'yes', cls: 'ink', fn: restart ? restartMatch : quit },
+        { label: restart ? 'Restart match' : 'Go home', act: 'yes', cls: 'ink', fn: restart ? restartMatch : quit },
         { label: 'Keep playing', act: 'no', fn: function () { ui.confirm = null; renderChrome(); } }]);
     } else if (ui.pauseReason === 'focus' || ui.pauseReason === 'blur') {
       var atStart = ui.screen === 'ready';
@@ -1612,13 +1627,13 @@
       veil.className = 'clickable';
       title = el('h2', '', panel, atStart ? 'Click here to use the keyboard' : 'Paused. Click here to carry on.');
       var acts = [{ label: atStart ? 'Use the keyboard' : 'Carry on', act: 'resume', cls: 'ink', fn: resume }];
-      if (!atStart) acts.push({ label: 'Quit', act: 'quit', fn: function () { ui.confirm = 'quit'; renderChrome(); } });
+      if (!atStart) acts.push({ label: 'Home', act: 'quit', fn: function () { ui.confirm = 'quit'; renderChrome(); } });
       panelButtons(panel, acts);
     } else {
       title = el('h2', '', panel, 'Paused');
       var list = [{ label: 'Resume', act: 'resume', cls: 'ink', fn: resume },
         { label: 'Restart match', act: 'restart', fn: function () { ui.confirm = 'restart'; renderChrome(); } },
-        { label: 'Quit', act: 'quit', fn: function () { ui.confirm = 'quit'; renderChrome(); } },
+        { label: 'Home', act: 'quit', fn: function () { ui.confirm = 'quit'; renderChrome(); } },
         { label: 'Landing shadow: ' + (settings.ghost ? 'on' : 'off'), act: 'ghost', cls: 'small', fn: toggleGhost }];
       if (session.settings.kind === 'keys') list.push({ label: 'Keys', act: 'keys', cls: 'small', fn: function () { openKeysSheet(null); } });
       else list.push({ label: 'Buttons', act: 'pads', cls: 'small', fn: function () { openPadsSheet(null); } });
@@ -1940,7 +1955,7 @@
       if (c.clock !== text) { c.clock = text; mod.clock.textContent = text; setClass(mod.clock, 'low', pl.clock < 600); }
     }
     var next = pl.next.join(',') + JSON.stringify(pl.nextGoods || '');
-    if (c.next !== next) { c.next = next; mod.nextArt.draw(pl.alive ? pl.next : [], pl.alive ? pl.nextGoods : undefined); }
+    if (c.next !== next) { c.next = next; mod.nextArt.draw(pl.alive ? pl.next.slice(0, settings.nexts) : [], pl.alive ? pl.nextGoods.slice(0, settings.nexts) : undefined); }
     if (refit) fitHead(mod);
     if (m.mode === 'pranks') renderPranks(mod);
     else renderComing(mod);
