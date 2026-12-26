@@ -226,7 +226,7 @@ input:focus-visible + .place-card { outline: 3px solid var(--wall-ink); outline-
 #bar.top .btn { min-height: 36px; height: 36px; box-shadow: 0 3px 0 var(--ink); }
 #bar.top .btn.icon { width: 44px; }
 @media (min-width: 720px) {
-  #bar.top::before { content: "Rowdy"; position: absolute; left: 16px; font: 400 24px/1 var(--display); }
+  #bar.top::before { content: "Rowdy Bricks"; position: absolute; left: 16px; font: 400 24px/1 var(--display); }
 }
 #mods { position: absolute; left: 0; top: 0; }
 #mods.small { visibility: hidden; }
