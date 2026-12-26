@@ -864,7 +864,8 @@
 
   /* ---------- game controllers ---------- */
 
-  var pads = { list: [], down: {}, masks: {} };   // what each connected controller was doing at the last look
+  // what each controller was doing at the last look. slots: which one is controller 1, 2, 3, 4 (null = unplugged)
+  var pads = { list: [], slots: [], down: {}, masks: {} };
 
   function connected() {
     var all = [];
@@ -879,14 +880,24 @@
     return session && p >= session.settings.players ? -1 : p;
   }
 
+  function plugged(slot) { return pads.slots[slot] !== undefined && pads.slots[slot] !== null; }
+
   function pollPads() {
     var list = connected(), ids = list.map(function (gp) { return gp.index; });
     if (ids.join() !== pads.list.join()) {
-      var lost = pads.list.some(function (id, n) {
-        if (ids.indexOf(id) >= 0) return false;
+      var lost = false;
+      pads.list.forEach(function (id) {
+        if (ids.indexOf(id) >= 0) return;
+        var slot = pads.slots.indexOf(id);
         if (session) for (var b = 1; b <= 64; b *= 2) session.input.release('pad' + id + ':' + b);
         delete pads.down[id]; delete pads.masks[id];
-        return padPlayer(n) >= 0;
+        pads.slots[slot] = null;
+        if (padPlayer(slot) >= 0) lost = true;
+      });
+      ids.forEach(function (id) { // a new one takes the first empty place, so nobody else's controller changes hands
+        if (pads.slots.indexOf(id) >= 0) return;
+        var free = pads.slots.indexOf(null);
+        pads.slots[free < 0 ? pads.slots.length : free] = id;
       });
       pads.list = ids;
       if (lost && session && !ui.paused && (ui.screen === 'play' || ui.screen === 'countdown')) pause('user');
@@ -894,8 +905,8 @@
       if (sheet && sheet.type === 'controllers') { sheet.wait = null; renderControllers(); }
     }
     var maps = list.length ? Input.cleanPadMaps(settings.padMaps) : null;
-    list.forEach(function (gp, n) {
-      var id = gp.index, now = Input.padButtons(gp), was = pads.down[id] || [];
+    list.forEach(function (gp) {
+      var id = gp.index, n = pads.slots.indexOf(id), now = Input.padButtons(gp), was = pads.down[id] || [];
       var fresh = [];
       now.forEach(function (d, b) { if (d && !was[b]) fresh.push(b); });
       pads.down[id] = now;
@@ -946,11 +957,11 @@
       var block = el('div', 'block p' + p, blocks), h = el('h3', '', block);
       svg(h, Art.symbol(p, 18)).classList.add('badge');
       el('span', '', h, who(p));
-      var pick = button('btn small padpick', block, 'Controller ' + (seats[p] + 1) + (seats[p] < n ? '' : ' (not connected)'));
+      var pick = button('btn small padpick', block, 'Controller ' + (seats[p] + 1) + (plugged(seats[p]) ? '' : ' (not connected)'));
       pick.setAttribute('data-pad', p);
       pick.setAttribute('aria-label', who(p) + ' holds controller ' + (seats[p] + 1) + '. Change it');
       pick.addEventListener('click', function () { // take the next one; whoever had it gets this one
-        var want = (seats[p] + 1) % Math.max(2, n, sheet.count), other = seats.indexOf(want);
+        var want = (seats[p] + 1) % Math.min(4, Math.max(2, pads.slots.length, sheet.count)), other = seats.indexOf(want);
         seats[other] = seats[p]; seats[p] = want;
         settings.padSeats = seats; sheet.wait = null; sheet.note = '';
         saveSettings(); renderControllers('pad' + p);
@@ -965,7 +976,7 @@
         el('b', '', b, waiting ? 'Press a button' : Input.PAD_NAMES[maps[p][action]] || 'Button ' + (maps[p][action] + 1));
         b.addEventListener('click', function () {
           sheet.wait = waiting ? null : { p: p, action: action };
-          sheet.note = waiting ? '' : seats[p] < n ? 'Press the new button for ' + who(p) + ': ' + ACTION_WORDS[action] + '.' : who(p) + ' has no controller connected yet.';
+          sheet.note = waiting ? '' : plugged(seats[p]) ? 'Press the new button for ' + who(p) + ': ' + ACTION_WORDS[action] + '.' : who(p) + ' has no controller connected yet.';
           renderControllers(p + action);
         });
         if (focusAt === p + action) focus = b;
@@ -1623,6 +1634,7 @@
   }
 
   function restartMatch() {
+    stopSkit();
     session.wins = session.wins.map(function () { return 0; });
     session.scores = session.scores.map(function () { return 0; });
     session.bestBefore = session.best;
@@ -1717,7 +1729,7 @@
   }
 
   function rematch() {
-    if (ui.screen !== 'matchEnd' || ui.wall - ui.matchEndAt < 600) return;
+    if (ui.screen !== 'matchEnd' || session.skitUntil || ui.wall - ui.matchEndAt < 600) return;
     count('/rematch');
     restartMatch();
   }

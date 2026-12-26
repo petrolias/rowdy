@@ -632,7 +632,7 @@ input:focus-visible + .place-card { outline: 3px solid var(--wall-ink); outline-
 /* ---------- funny scenes: the winner and the loser meet in the middle ---------- */
 #skit { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
 #skit[hidden] { display: none; }
-.scene { --u: min(150px, 30vw, 34vh); position: relative; width: calc(var(--u) * 2.5); height: calc(var(--u) * 1.75); background: #FFDD55; border: 4px solid #0E3B32;
+.scene { --u: min(150px, 30vw, 34vh); position: relative; width: calc(var(--u) * 2.5); height: calc(var(--u) * 1.75); background: #E4F3EC; border: 4px solid #0E3B32;
   border-radius: 14px; box-shadow: 0 6px 0 #0E3B32; overflow: hidden; animation: scene-in .18s ease-out both; }
 .scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--u) * .16); background: #2F8F74; border-top: 4px solid #0E3B32; }
 .shout { position: absolute; top: 6%; left: 0; right: 0; text-align: center; color: #0E3B32; font: 400 calc(var(--u) * .24)/1 var(--display); animation: shout .3s .55s cubic-bezier(.2, 1.7, .5, 1) both; }
