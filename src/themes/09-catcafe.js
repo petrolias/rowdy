@@ -80,6 +80,13 @@
       tokens: { wall: SAGE, wallLine: SAGE2, wallInk: '#2E1D12', ink: '#38251A', boardA: '#FBF3DC', boardB: '#F2E7C9',
         ghost: '#6E5543', shutterA: WOOD, shutterB: '#DDAE76', junk: WOOD, junkEdge: '#E7C08C', solidA: COFFEE,
         solidB: WOOD2, fog: '#FFFBF0', button: CREAM, buttonInk: '#38251A', chosen: COFFEE, chosenInk: CREAM, dark: false },
+      pet: { move: 'hop', draw: function () {
+        return sit(-2, 50, 1.2, '#F2A65A', 'foam') + yarn(48, 38, 14, '#E2607A');
+      } },
+      music: { bpm: 86, key: 65, scale: 'major', lead: 'pluck', swing: 0.3, seventh: true, // rain outside, a cat on the till
+        chords: '2 5 1 6 2 5 1 1',
+        melody: [". 4 6 1' . 7 6 .", '5 . 2 4 - . 3 .', '3 . 5 7 . 6 5 .', '3 - . . 1 2 3 .', ". 4 6 1' . 6 4 .", '2 . 5 7 - . 5 .', '6 . 5 . 3 . 2 .', '1 - - . . . . .'],
+        bass: 'r . . f . . o .', comp: '. . x . . x . .', drums: 'k . s h k . s h' },
       look: { frame: COFFEE, inside: '#FFEBB5', stripe: '#F9DF9C', sill: WOOD, under: WOOD2 },
       awningHeight: 50,
       // a cat tail hanging over the edge of the awning

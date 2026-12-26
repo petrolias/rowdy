@@ -133,6 +133,7 @@
       } else shutterLines(mod, 'up', []);
       setClass(mod.root, 'is-out', !pl.alive && ui.screen === 'play');
     });
+    renderWaiting();
   }
 
   function renderBar() {
@@ -161,7 +162,7 @@
     var small = !!(layout && !layout.ok);
     var key = '';
     if (!small && ui.screen === 'matchEnd' && !session.skitUntil) key = 'match|' + session.match.winner + '|' + session.wins.join(',');
-    else if (!small && ui.paused) key = 'pause|' + ui.pauseReason + '|' + ui.confirm + '|' + ui.screen + '|' + settings.ghost;
+    else if (!small && ui.paused) key = 'pause|' + ui.pauseReason + '|' + ui.confirm + '|' + ui.screen + '|' + settings.ghost + settings.music;
     if (small) renderSmall();
     show($('tooSmall'), small);
     show(veil, !!key);
@@ -217,7 +218,8 @@
       var list = [{ label: 'Resume', act: 'resume', cls: 'ink', fn: resume },
         { label: 'Restart match', act: 'restart', fn: function () { ui.confirm = 'restart'; ui.backToPlay = false; renderChrome(); } },
         { label: 'Home', act: 'quit', fn: function () { ui.confirm = 'quit'; ui.backToPlay = false; renderChrome(); } },
-        { label: 'Landing shadow: ' + (settings.ghost ? 'on' : 'off'), act: 'ghost', cls: 'small', fn: toggleGhost }];
+        { label: 'Landing shadow: ' + (settings.ghost ? 'on' : 'off'), act: 'ghost', cls: 'small', fn: toggleGhost },
+        { label: 'Music: ' + (settings.music ? 'on' : 'off'), act: 'music', cls: 'small', fn: toggleMusic }];
       list.push({ label: 'Controllers', act: 'controllers', cls: 'small', fn: function () { openControllers(null); } });
       if (session.settings.kind === 'keys') list.push({ label: 'Keys', act: 'keys', cls: 'small', fn: function () { openKeysSheet(null); } });
       else list.push({ label: 'Buttons', act: 'pads', cls: 'small', fn: function () { openPadsSheet(null); } });
@@ -278,4 +280,5 @@
     });
     setClass($('stage'), 'is-paused', ui.paused);
     clearUnderPanel();
+    renderMusic();
   }

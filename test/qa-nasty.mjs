@@ -99,7 +99,8 @@ const finish = async (p, win) => {
   const cdp = await ctx.newCDPSession(page);
   await page.evaluate(() => {
     window.__count = { timers: 0, audio: 0 };
-    const si = window.setInterval; window.setInterval = (...a) => { window.__count.timers++; return si(...a); };
+    const si = window.setInterval; window.setInterval = (...a) => { const id = si(...a); live.add(id); window.__count.timers = live.size; return id; };
+    const live = new Set(), ci = window.clearInterval; window.clearInterval = id => { live.delete(id); window.__count.timers = live.size; ci(id); }; // only the ones still running
   });
   const listeners = async (expr) => { const { result } = await cdp.send('Runtime.evaluate', { expression: expr }); return (await cdp.send('DOMDebugger.getEventListeners', { objectId: result.objectId })).listeners.length; };
   const measure = async () => ({ win: await listeners('window'), doc: await listeners('document'), veil: await listeners("document.getElementById('veil')"),

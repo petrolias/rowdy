@@ -58,6 +58,19 @@ RowdyScenes.add(function (kit) {
 
   return {
     id: 'xmas', name: 'Christmas', tokens: T, awningHeight: 40, awningDrop: 0.2, emblemAt: 0.48,
+    pet: { move: 'drive', draw: function () {
+      // a penguin on a parcel sledge
+      var s = L('M-54 44H44Q60 44 58 28', K, 7) + L('M-54 44H44Q60 44 58 28', '#FFDD55', 2.6) + L('M-34 44V32M22 44V32', K, 3.5) + gift(-52, 2, 34, 30, '#D93A2B', '#FFDD55') + R(-56, 28, 96, 8, '#B7793F', 3, 3);
+      s += E(12, 6, 25, 27, '#2F4A7D', 3) + E(17, 11, 16, 19, W, 0) + E(-1, 32, 11, 5, '#FFB52E', 2.6) + E(26, 32, 11, 5, '#FFB52E', 2.6);
+      s += C(16, -24, 21, '#2F4A7D', 3) + E(21, -20, 14, 13, W) + C(17, -24, 3, K) + C(29, -24, 3, K) + P('M20 -18L35 -14L20 -10Z', '#FFB52E', 2.4) + E(12, -15, 4, 2.6, '#F78FC4');
+      s += kit.live('wag', P('M-2 -4Q-26 -8 -42 -18L-38 -4Q-24 4 -2 8Z', '#7FE0C0', 2.8)) + R(-4, -7, 40, 9, '#7FE0C0', 2.8, 4);
+      s += P('M-6 -34C-6 -56 22 -62 34 -38Z', '#D93A2B', 3) + R(-8, -39, 46, 9, W, 2.8, 4) + C(-10, -44, 6.5, W, 2.6) + L('M4 -52Q-8 -56 -10 -46', '#D93A2B', 5);
+      return s + kit.live('flap', E(-9, 8, 8, 16, '#2F4A7D', 3));
+    } },
+    music: { bpm: 104, key: 67, scale: 'major', lead: 'bell', // snow, bells and somebody at the door (our own tune, no carol)
+      chords: '1 3 6 4 2 5 1 5',
+      melody: ['1 . 5 . 6 . 5 3', '7, . 3 . 5 - . .', '1 . 6 . 5 . 3 1', '4 . 2 . 1 - . .', '2 . 4 . 6 . 4 2', "5 . 7 . 2' - . .", "1' . 5 . 3 . 5 2", '1 - - . 5, . 5, .'],
+      bass: 'r . f . r . f .', comp: '. . x . . . x .', drums: 'kj j j j sj j j j' },
     look: { frame: '#8A5A3B', inside: '#FFE7AE', stripe: '#FFDB8A', sill: W, under: '#C7D8F2' },
 
     back: function (ids) {

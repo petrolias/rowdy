@@ -4,7 +4,7 @@
 
   var settings = {
     v: 2, players: 2, solo: false, cpu: 'normal', kind: 'keys', mode: 'junk', blocks: 'all', rounds: 3, easy: [false, false, false, false], arr: null, muted: false,
-    theme: 'city', ghost: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, goodies: true, lives: 1, cast: CAST_IDS.slice(0, 4), keys: null, pads: null
+    theme: 'city', ghost: true, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, goodies: true, lives: 1, cast: CAST_IDS.slice(0, 4), keys: null, pads: null
   };
   var chosen = { kind: false, rounds: false };
 
@@ -32,6 +32,7 @@
     if (typeof data.muted === 'boolean') settings.muted = data.muted;
     if (validTheme(data.theme)) settings.theme = data.theme;
     if (typeof data.ghost === 'boolean') settings.ghost = data.ghost;
+    if (typeof data.music === 'boolean') settings.music = data.music;
     if (typeof data.lang === 'string') settings.lang = data.lang;
     if (typeof data.skits === 'boolean') settings.skits = data.skits;
     if (data.padMaps) settings.padMaps = Input.cleanPadMaps(data.padMaps);

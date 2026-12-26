@@ -76,3 +76,4 @@
   padding: 4px 10px; font-size: 13px; font-weight: 700; text-align: center; pointer-events: none;
   background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 8px;
 }
+@media (max-width: 500px) { .key small { display: none; } } /* no room for the spare key on a small phone */

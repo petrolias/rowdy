@@ -99,7 +99,7 @@
         case 'blast': Sound.play('blast'); break;
         case 'lifeUp': Sound.play('lifeUp'); say(who(p) + ' gets a life.'); break;
         case 'lifeLost': playSkit(culprit(p), p); Sound.play('lifeLost'); say(who(p) + ' lost a life.'); break;
-        case 'levelUp': session.fasterUntil = ui.clock + 1200; say('Faster! Level ' + (ev.level + 1) + '.'); break;
+        case 'levelUp': renderMusic(); session.fasterUntil = ui.clock + 1200; say('Faster! Level ' + (ev.level + 1) + '.'); break;
         case 'junkLand': Sound.play('drop'); break;
         case 'boom': Sound.play('boom'); say('Boom! ' + who(p) + ' gets ' + ev.rows + ' rows.'); break;
         case 'squeezeStart':

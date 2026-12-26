@@ -184,7 +184,9 @@
     unlock: unlock,
     play: play,
     setMuted: setMuted,
-    isMuted: function () { return muted; }
+    isMuted: function () { return muted; },
+    context: function () { return ctx; }, // the band in music.js plays through the same loudspeaker
+    out: function () { return master; }
   };
 
   if (typeof globalThis !== 'undefined') globalThis.RowdySound = RowdySound;

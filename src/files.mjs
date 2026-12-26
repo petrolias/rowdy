@@ -9,6 +9,6 @@ export const rules = ['gameplay/balance.js', 'gameplay/modes/_list.js', ...['jun
 export const characters = ['characters/_kit.js', ...all('characters')];
 export const themes = ['themes/_kit.js', ...all('themes')];
 export const drawings = [...characters, ...themes, 'drawing/art.js'];
-export const scripts = [...languages, ...rules, ...drawings, 'core/sound.js', 'core/input.js', 'ui/layout.js'];
+export const scripts = [...languages, ...rules, ...drawings, 'core/sound.js', 'core/music.js', 'core/input.js', 'ui/layout.js'];
 export const page = all('ui/page');      // joined into one function
 export const styles = all('styles', '.css');

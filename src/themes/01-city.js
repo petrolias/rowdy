@@ -1,7 +1,7 @@
 /* City block: the street where it all began. What a theme file must have is listed in src/README.md. */
 RowdyScenes.add(function (kit) {
   'use strict';
-  var P = kit.P, L = kit.L, R = kit.R, C = kit.C, G = kit.G, CX = kit.CX, box2 = kit.box2, rect = kit.rect,
+  var P = kit.P, L = kit.L, R = kit.R, C = kit.C, E = kit.E, G = kit.G, CX = kit.CX, box2 = kit.box2, rect = kit.rect,
     mark = kit.mark, charOf = kit.charOf, WY = kit.WY, WH = kit.WH, cat = kit.cat;
   var T = { wall: '#F4A9B8', wallLine: '#E3899C', wallInk: '#0E3B32', ink: '#0E3B32', boardA: '#E4F3EC', boardB: '#CFE6DB',
     ghost: '#2F6B5A', shutterA: '#2F8F74', shutterB: '#48A78B', junk: '#BF8F5E', junkEdge: '#D9B182', solidA: '#0E3B32',
@@ -22,6 +22,20 @@ RowdyScenes.add(function (kit) {
 
   return {
     id: 'city', name: 'City block', tokens: T, awningHeight: 50,
+    pet: { move: 'fly', draw: function () {
+      // a plump pigeon with somebody else's post
+      var s = kit.live('wag', P('M-30 4L-58 -4L-54 10L-60 20L-28 18Z', '#6F86A6', 3)) + E(0, 8, 34, 27, '#9DB3CC', 3) + E(6, 18, 20, 14, '#E4ECF5');
+      s += C(26, -20, 20, '#7FA0C4', 3) + P('M12 -8Q26 6 42 -8L40 2Q26 12 12 2Z', '#7FE0C0', 2.4) + P('M43 -22L60 -15L43 -9Z', '#FFB52E', 2.8);
+      s += C(31, -24, 6.5, W, 2.4) + C(33, -23, 2.8, K) + E(20, -12, 4, 2.8, '#F78FC4') + L('M12 -34q6 -8 14 -7', '#C9DAEC', 3);
+      s += kit.live('flap', P('M10 0C-4 -40 -40 -44 -48 -30C-36 -26 -34 -20 -36 -14C-28 -12 -26 -6 -28 0C-14 6 0 8 10 0Z', '#C9DAEC', 3));
+      s += L('M-4 34v9M8 34v9', '#FFB52E', 4) + G(52, 4, 1, R(-13, -9, 28, 19, W, 2.6, 2) + L('M-12 -8L1 3L14 -8', K, 2) + C(1, 3, 3.5, '#D93A2B'), 8);
+      return s;
+    } },
+    music: { bpm: 112, key: 60, scale: 'major', lead: 'pluck', swing: 0.16, // a cheerful street, everybody whistles
+      chords: '1 6 4 5 1 6 2 5 4 5 3 6 4 5 1 1',
+      melody: ['5 . 3 5 . 6 5 .', '3 . 1 3 . 5 3 .', '4 . 6 4 . 2 4 .', '5 - - . 2 3 4 .', "5 . 3 5 . 6 1' .", '7 . 6 5 . 3 1 .', '2 . 4 3 . 2 7, .', '5 - - . . . . .',
+        '6 6 . 6 5 . 4 .', '7 7 . 7 6 . 5 .', '5 . 3 . 5 . 7 .', '6 - - . . 3 5 .', "6 . 1' . 6 . 4 .", '5 . 7 . 5 . 2 .', '3 . 1 . 2 . 7, .', '1 - . . . 5, 7, .'],
+      bass: 'r . . f r . f .', comp: '. . x . . . x .', drums: 'k h s h k h s h' },
     look: { frame: W, inside: '#E4F3EC', stripe: '#CFE6DB', sill: W, under: '#E3C3CB' },
 
     back: function (ids) {

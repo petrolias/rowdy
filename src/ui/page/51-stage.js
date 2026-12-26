@@ -129,6 +129,7 @@
     mod.squeeze.hidden = true;
     mod.count = el('div', 'count', mod.win);
     mod.count.hidden = true;
+    buildWaiting(mod);
     mod.shutter = el('div', 'shutter', mod.win);
     mod.shutterText = el('div', 'shutter-text', mod.shutter);
 
@@ -336,6 +337,8 @@
 
   function closeStage() {
     if (!session) return;
+    endHello(true);
+    if (Music) Music.stop();
     session.input.detach();
     session.skitUntil = 0;
     show($('skit'), false);
@@ -373,6 +376,7 @@
     setScreen('ready');
     blurFocus();
     relayout(true);
+    sayHello();
     if (s.kind === 'keys' && !document.hasFocus()) pause('focus');
   }
 

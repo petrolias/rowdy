@@ -46,6 +46,7 @@
       }
     });
     onPress($('tooSmall').querySelector('button'), quit);
+    $('hello').addEventListener('pointerdown', function (e) { e.preventDefault(); Sound.unlock(); endHello(); });
 
     window.addEventListener('blur', function () {
       swallowUp = null;
@@ -54,7 +55,8 @@
       if (session && session.settings.kind === 'keys') pause(ui.screen === 'ready' ? 'focus' : 'blur');
     });
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { cancelCapture(); releaseEverything(); pause('hidden'); }
+      if (document.hidden) { cancelCapture(); releaseEverything(); pause('hidden'); if (!session && Music) Music.stop(); }
+      if (session) renderMusic();
     });
     window.addEventListener('pagehide', function () { releaseEverything(); pause('hidden'); });
     window.addEventListener('resize', queueRelayout);

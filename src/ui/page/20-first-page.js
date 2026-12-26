@@ -47,6 +47,11 @@
     for (var i = 0; i < icons.length; i++) icons[i].innerHTML = icon(icons[i].getAttribute('data-icon'), 22);
 
     $('options').addEventListener('change', onOption);
+    // also when the chosen one is tapped again: children do that a lot
+    places.addEventListener('click', function (e) {
+      var id = e.target.name === 'theme' ? e.target.value : null;
+      if (id) setTimeout(function () { parade(id); tasteMusic(id); }, 0);
+    });
     // a plain button: a sandboxed frame may refuse to submit forms
     $('options').addEventListener('submit', function (e) { e.preventDefault(); });
     $('play').addEventListener('click', function () {
@@ -82,6 +87,7 @@
     else if (t.name === 'arr') settings.arr = t.value;
     else if (t.name === 'theme') settings.theme = t.value;
     else if (t.name === 'ghost') settings.ghost = t.value === 'on';
+    else if (t.name === 'music') { settings.music = t.value === 'on'; if (settings.music) tasteMusic(currentPlace()); else if (Music) Music.stop(); }
     else if (t.name === 'skits') settings.skits = t.value === 'on';
     else if (t.name === 'lefty') {
       settings.pads = [0, 1, 2, 3].map(function (i) { return cleanPad(settings.pads && settings.pads[i]); });
@@ -172,6 +178,7 @@
     check('rounds', settings.rounds);
     check('arr', solved.wanted);
     check('ghost', settings.ghost ? 'on' : 'off');
+    check('music', settings.music ? 'on' : 'off');
     check('skits', settings.skits ? 'on' : 'off');
     renderPadNote();
     check('nexts', settings.nexts);

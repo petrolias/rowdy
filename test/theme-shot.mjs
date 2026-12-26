@@ -9,7 +9,7 @@ for (const f of [...characters, ...themes]) await page.addScriptTag({ path: root
 await page.evaluate(id => {
   const S = RowdyScenes, put = (w, h, x) => document.body.insertAdjacentHTML('beforeend', `<div class="b" style="width:${w}px;height:${h}px;overflow:hidden">${x}</div>`);
   put(900, 375, S.facade(id, ['moon', 'yeti', 'donut']));
-  put(320, 192, S.picture(id)); put(200, 250, S.winner(id, 'fish'));
+  put(320, 192, S.picture(id)); put(210, 180, S.pet(id)); put(200, 250, S.winner(id, 'fish'));
   put(720, 480, S.backdrop(id)); put(223, 400, S.backdrop(id)); put(300, 50, S.awning(id, 'robo', 300, 50));
   const c = document.createElement('canvas'); c.width = 480; c.height = 200; document.body.append(c); const g = c.getContext('2d'), sym = new Path2D(RowdyCast.symbol ? RowdyCast.get('moon').symbol || '' : '');
   g.fillStyle = S.tokens(id).boardA; g.fillRect(0, 0, 480, 200);

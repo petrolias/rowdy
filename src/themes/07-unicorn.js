@@ -77,6 +77,14 @@
       tokens: { wall: SKY, wallLine: '#B6A0E8', wallInk: '#2A1650', ink: '#2A1650', boardA: '#F8F3FF', boardB: '#ECE3FB',
         ghost: '#6B4E9E', shutterA: '#FFFFFF', shutterB: '#E4F1FF', junk: '#FFD34D', junkEdge: '#FFEAA0', solidA: '#4B2E7A',
         solidB: '#7656AD', fog: '#FDFAFF', button: '#FFF9FE', buttonInk: '#2A1650', chosen: '#6B2FA8', chosenInk: '#FFFFFF', dark: false },
+      pet: { move: 'hop', draw: function () {
+        return unicorn(-2, 54, 0.78, 1, false);
+      } },
+      music: { bpm: 132, beats: 3, key: 69, scale: 'major', lead: 'bell', loud: 0.8, // a waltz on a cloud
+        chords: '1 3 4 5 6 4 2 5 1 5 4 1 2 5 1 1',
+        melody: ["3 . 5 . 1' .", '7 - - . 5 .', "6 . 4 . 1' .", '5 - - . 2 .', "6 . 3 . 1' .", '6 - - . 4 .', '4 . 2 . 6 .', '5 - - . . .',
+            "3 . 5 . 1' .", "2' - - . 7 .", "1' . 6 . 4 .", '5 - - 3 2 .', '4 . 6 . 5 .', '3 . 5 . 2 .', '1 - - - . .', '. . . . . .'],
+        bass: 'r . . . . .', comp: '. . x . x .', drums: 'k . h . h .' },
       look: { frame: '#FFF3FF', inside: '#FFF0F7', stripe: '#FFE0EF', sill: '#FFC2DD', under: '#D9779F' },
       awningHeight: 50,
       // a little row of pearls and one star on the awning

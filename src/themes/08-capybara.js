@@ -74,6 +74,14 @@
       tokens: { wall: TEAL, wallLine: '#2D7F88', wallInk: '#FFF6E6', ink: '#25272E', boardA: '#F5F2E6', boardB: '#E7E5D6',
         ghost: '#4E6A63', shutterA: WOOD, shutterB: '#E2AA70', junk: WOOD, junkEdge: '#EBC08C', solidA: '#3D4A53',
         solidB: STONE, fog: '#F8FBF8', button: CREAM, buttonInk: '#25272E', chosen: ORANGE, chosenInk: '#25272E', dark: true },
+      pet: { move: 'swim', draw: function () {
+        // round the bath on a rubber ring, with a passenger
+        return G(4, 30, 0.95, sit(0, 0, 1)) + E(0, 34, 58, 18, ORANGE, 3) + P('M-40 25Q0 40 42 24L38 20Q0 33 -36 21Z', W) + P('M-58 34Q0 60 58 34L58 40Q0 66 -58 40Z', '#5FC3CF', 3) + K.live('bob', G(-44, 26, 1, duck(0, 0, 1)));
+      } },
+      music: { bpm: 74, key: 67, scale: 'major', lead: 'flute', // warm water, no plans
+        chords: '1 6 4 1 2 6 5 1',
+        melody: ['5 - - 6 5 - 3 -', '1 - 2 3 - - . .', "6 - - 5 6 - 1' -", '5 - - - . . . .', '2 - 3 5 - - 3 2', '3 - - 1 6, - . .', '5, - 1 2 - 3 2 -', '1 - - - . . . .'],
+        bass: 'r . . . f . . .', comp: '. . x . . . x .', drums: 'w . . h . . w .' },
       look: { frame: WOOD2, inside: '#FFE9BC', stripe: '#FBDDA2', sill: WOOD, under: WOOD2 },
       awningHeight: 50,
       // a little roof beam with an orange resting on it

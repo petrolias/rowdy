@@ -330,11 +330,30 @@
     g.restore();
   }
 
+  // a part that moves while the theme says hello: 'spin' turns round its middle, 'flap' beats like a wing, 'wag' swings like a tail
+  function live(how, inner) { return '<g class="lv-' + how + '">' + inner + '</g>'; }
+
+  // the one drawn thing that crosses the screen when a theme is chosen. It looks to the right.
+  function petOf(id) {
+    id = theme(id); ink(id);
+    var d = MORE[id].pet;
+    return d ? svg('-70 -60 140 120', 140, 120, 'xMidYMid meet', d.draw()) : '';
+  }
+  function petMove(id) { var d = MORE[theme(id)].pet; return d ? d.move : ''; }
+
+  function tuneOf(id) { return MORE[theme(id)].music || null; }
+
+  // what stands on the sill while everybody waits for the game to start
+  function porch(id) {
+    id = theme(id); ink(id);
+    return svg('0 0 160 200', '100%', '100%', 'xMidYMax slice', MORE[id].winnerBack() + MORE[id].winnerFront());
+  }
+
   // what a theme file draws with. ink() is the outline colour of the theme
   var KIT = { P: P, L: L, R: R, C: C, E: E, G: G, n: n, star: star, wave: wave, clip: clip, emblem: emblem, unit: unit,
     CX: CX, box2: box2, rect: rect, dot: dot, poly: poly, mark: mark, awningInner: awningInner, cast: cast,
     charOf: charOf, figure: figure, svg: svg, WY: WY, WH: WH, WW: WW, windowUnit: windowUnit, SHUT_CHAR: SHUT_CHAR,
-    cat: cat, moon: moon,
+    cat: cat, moon: moon, live: live,
     ink: function () { return K; } };
 
   // def(KIT) returns { id, name, tokens, look, awningHeight, and the drawing functions }
@@ -350,6 +369,6 @@
   root.RowdyScenes = {
     add: add,
     LIST: LIST, tokens: tokens, facade: facade, winner: winner, picture: picture, backdrop: backdrop,
-    awning: awning, paintJunk: paintJunk, paintSolid: paintSolid
+    pet: petOf, petMove: petMove, tune: tuneOf, porch: porch, awning: awning, paintJunk: paintJunk, paintSolid: paintSolid
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -70,6 +70,13 @@
       tokens: { wall: MOSS, wallLine: '#5B7F45', wallInk: '#FFF6E0', ink: '#2A1B2E', boardA: '#F4F1E1', boardB: '#E7E6D2',
         ghost: '#4F6B42', shutterA: WOOD, shutterB: '#CB975C', junk: WOOD, junkEdge: '#DDB67C', solidA: '#3D2B3F',
         solidB: WOOD2, fog: '#FBF8EE', button: CREAM, buttonInk: '#2A1B2E', chosen: ORANGE, chosenInk: '#2A1B2E', dark: true },
+      pet: { move: 'drive', draw: function () {
+        return K.live('bob', G(16, 34, 0.98, snail(0, 0, 1)));
+      } },
+      music: { bpm: 168, beats: 3, key: 62, scale: 'dorian', lead: 'flute', // a jig in wet grass
+        chords: '1 7 1 4 1 7 5 1',
+        melody: ['1 2 3 5 . 3', '2 3 2 7, . 2', '1 2 3 5 . 6', "6 5 4 1' . .", "1' 7 6 5 . 3", '2 3 4 2 . 7,', '5, . 7, 2 4 2', '1 - . 1 . .'],
+        bass: 'r . . f . .', comp: '. . x . . x', drums: 'k . h s . h' },
       look: { frame: WOOD2, inside: '#FFE7B0', stripe: '#FADB97', sill: WOOD, under: WOOD2 },
       awningHeight: 50,
       // a tuft of moss with two tiny caps

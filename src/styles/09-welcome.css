@@ -1,0 +1,86 @@
+/* ---------- the theme says hello ----------
+   .pet crosses the screen in its own way; --beat is half a bar of the theme's tune, so the whole street dances in time. */
+#parade, #hello { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+#hello { z-index: 30; pointer-events: auto; background: var(--wall); }
+#parade[hidden], #hello[hidden] { display: none; }
+.pet { position: absolute; left: 0; width: clamp(120px, 26vmin, 210px); pointer-events: none; }
+.pet > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pet { top: 34%; animation: pet-go 2.3s linear both; }
+.pet > svg { animation: pet-fly .8s infinite alternate ease-in-out; }
+.pet.mv-swim > svg { animation: pet-swim .55s infinite alternate ease-in-out; }
+.pet.mv-drive, .pet.mv-hop { top: auto; bottom: 5%; }
+.pet.mv-drive > svg { animation: pet-rattle .16s infinite alternate linear; }
+.pet.mv-hop > svg { transform-origin: 50% 100%; animation: pet-hop .46s infinite; }
+.pet.mv-float { animation-name: pet-up; }
+.pet.mv-fall { animation-name: pet-down; }
+@keyframes pet-go { from { transform: translateX(-110%); } to { transform: translateX(calc(100vw + 10%)); } }
+@keyframes pet-up { from { transform: translate(38vw, 90vh); } to { transform: translate(52vw, -90vh); } }
+@keyframes pet-down { from { transform: translate(52vw, -90vh); } to { transform: translate(40vw, 90vh); } }
+@keyframes pet-fly { from { transform: translateY(-16%) rotate(-5deg); } to { transform: translateY(16%) rotate(5deg); } }
+@keyframes pet-swim { from { transform: translateY(-9%) rotate(-7deg) scaleX(1.04); } to { transform: translateY(9%) rotate(6deg) scaleX(.96); } }
+@keyframes pet-rattle { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-3%) rotate(1.500deg); } }
+@keyframes pet-hop {
+  0%, 100% { transform: translateY(0) scale(1.1, .88); }
+  25% { transform: translateY(-22%) scale(.95, 1.08) rotate(-4deg); }
+  50% { transform: translateY(-34%) scale(1, 1) rotate(2deg); }
+  80% { transform: translateY(-6%) scale(.97, 1.05) rotate(4deg); }
+}
+.place-card.yay .pic { animation: yay .55s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes yay { 0% { transform: scale(1); } 35% { transform: scale(1.1) rotate(-3deg); } 65% { transform: scale(1.06) rotate(2.500deg); } 100% { transform: none; } }
+
+/* parts a theme marks as moving, and the dance of the whole street */
+.lv-spin, .lv-flap, .lv-wag, .lv-bob, .lv-dance { transform-box: fill-box; transform-origin: 50% 50%; }
+.lv-spin { animation: lv-spin 5s linear infinite; }
+.pet .lv-spin { animation-duration: .7s; }
+.lv-flap { transform-origin: 60% 80%; animation: lv-flap .19s infinite alternate ease-in-out; }
+.lv-wag { transform-origin: 90% 50%; animation: lv-wag .24s infinite alternate ease-in-out; }
+.lv-bob { animation: lv-bob calc(var(--beat, 1.1s) / 2) calc(var(--i, 0) * -.23s) infinite alternate ease-in-out; }
+.lv-dance { transform-origin: 50% 100%; animation: lv-dance calc(var(--beat, 1.1s) / 2) infinite alternate ease-in-out; }
+.lv-dance:nth-of-type(even) { animation-direction: alternate-reverse; }
+@keyframes lv-spin { to { transform: rotate(360deg); } }
+@keyframes lv-flap { from { transform: scaleY(1); } to { transform: scaleY(.55) rotate(-8deg); } }
+@keyframes lv-wag { from { transform: rotate(-7deg); } to { transform: rotate(7deg) scaleX(.9); } }
+@keyframes lv-bob { from { transform: translateY(-5%); } to { transform: translateY(6%); } }
+@keyframes lv-dance { from { transform: rotate(-3deg) scale(1.03, .95); } to { transform: rotate(3deg) scale(.98, 1.05); } }
+
+.hello-back, .hello-back > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#hello > .pet { top: 40%; animation-delay: .25s; }
+#hello > .pet.mv-drive, #hello > .pet.mv-hop { top: auto; bottom: 1%; }
+.hello-name {
+  position: absolute; left: 4%; right: 4%; top: 14%; text-align: center; color: #FFFFFF; font: 400 clamp(40px, 13vmin, 100px)/1.05 var(--display);
+  -webkit-text-stroke: .16em var(--ink); paint-order: stroke fill; stroke-linejoin: round; animation: hello-name .6s cubic-bezier(.3, 1.7, .5, 1) both;
+}
+@keyframes hello-name { from { transform: translateY(-160%) rotate(-6deg) scale(.7); } to { transform: rotate(-2deg); } }
+.hello-crew { position: absolute; left: 0; right: 0; bottom: 6%; display: flex; justify-content: center; gap: 2vmin; }
+.hello-crew .face { width: clamp(92px, 34vmin, 250px); animation: hello-in .5s calc(var(--i) * .13s) cubic-bezier(.3, 1.5, .5, 1) both; }
+.hello-crew:has(.face:nth-child(3)) .face { width: clamp(76px, 22vmin, 190px); }
+.hello-crew .face > svg { display: block; width: 100%; overflow: visible; }
+.hello-crew .perform .fig { animation-delay: .55s; }
+@keyframes hello-in { from { transform: translateY(150%); } to { transform: none; } }
+#hello.leave { animation: hello-out .44s ease-in both; pointer-events: none; }
+@keyframes hello-out { to { transform: translateY(-104%); } }
+
+/* ---------- waiting in the window ---------- */
+.company { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; transition: transform .28s ease-in, visibility 0s .28s; }
+.company.gone { transform: translateY(105%); visibility: hidden; }
+.company.tight { display: none; }
+.company > div { position: absolute; bottom: 0; }
+.company { background: var(--wall); }
+.w-porch { left: 0; right: 0; height: 100%; }
+.w-porch > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.company .w-who { left: 4%; width: min(62%, calc(var(--h) * .72)); }
+.company .w-pet { right: 3%; width: min(46%, calc(var(--h) * .56)); }
+/* whoever flies or swims stays up in the free air */
+.company .w-pet.up { bottom: 50%; width: min(54%, calc(var(--h) * .5)); }
+.company.other .w-who { left: auto; right: 5%; }
+.company.other .w-pet { right: auto; left: 3%; transform: scaleX(-1); }
+.w-who > svg, .w-pet > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.w-pet > svg { transform-origin: 50% 100%; animation: w-pet 1s infinite alternate ease-in-out; }
+.company.yay .w-pet > svg { animation: pet-hop .42s 4; }
+@keyframes w-pet { from { transform: rotate(-3deg) scale(1.02, .97); } to { transform: rotate(3deg) scale(.98, 1.03); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-spin, .lv-flap, .lv-wag, .lv-bob, .lv-dance { animation: none !important; }
+  .pet, .pet *, .w-pet *, .company, .hello-name, .hello-crew *, #hello, #hello *, .place-card.yay * { animation: none !important; transition: none !important; }
+  #hello > .pet { left: 50%; margin-left: -80px; top: auto; bottom: 2%; }
+}

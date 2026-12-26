@@ -50,6 +50,13 @@ RowdyScenes.add(function (kit) {
 
   return {
     id: 'beach', name: 'Summer beach', tokens: T, awningHeight: 50,
+    pet: { move: 'drive', draw: function () {
+      return kit.live('bob', crab(0, 36, 1.75)) + G(30, -30, 1, P('M-20 2Q0 -26 24 -2Z', '#FFDD55', 2.8) + L('M2 -13L8 22', K, 3) + P('M-4 1Q2 -20 6 -14Q12 -10 12 -1Z', '#F78FC4', 2));
+    } },
+    music: { bpm: 92, key: 65, scale: 'major', lead: 'marimba', // nobody hurries in the sun
+      chords: '1 4 1 5 1 4 5 1',
+      melody: ['3 . 5 . 6 5 . 3', "4 . 6 . 1' 6 . .", '5 . 3 . 5 6 . 5', '2 - - . . . . .', "3 . 5 . 6 5 . 1'", '6 . 4 . 6 4 . .', '5 . 4 . 2 . 7, .', '1 - - . . . 1 2'],
+      bass: 'r . . r . f . .', comp: '. x . x . x . x', drums: 'k w h . s . h w' },
     look: { frame: W, inside: '#FFF6DF', stripe: '#F8E9C4', sill: '#E0AC6E', under: '#B97F45' },
 
     back: function (ids) {
