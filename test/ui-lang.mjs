@@ -41,9 +41,20 @@ for (const [w, h, touch] of [[390, 700, true], [1280, 800, false], [844, 390, tr
   ok(!errs.length, tag + 'errors ' + errs.join(' / '));
   await ctx.close();
 }
-// greeting
-{ const { page, ctx } = await open(b, 1280, 800); await page.locator('.who-card').first().click(); await page.locator('.face-pick[data-id=donut]').click();
-  ok(await page.locator('.face.greet[data-move=donut]').count() === 1, 'the chosen character moves'); await page.waitForTimeout(1000);
-  ok(await page.locator('.face.greet').count() === 0, 'and settles'); await ctx.close(); }
+// the neighbours move: in the street, on their card, when chosen
+{ const { page, ctx } = await open(b, 1280, 800);
+  await page.locator('#facade .lodger').first().click(); ok(await page.locator('#facade .lodger.perform').count() === 1, 'the one tapped in the street moves');
+  await page.waitForTimeout(1400); ok(await page.locator('#facade .perform').count() === 0, 'and settles');
+  for (const id of await page.evaluate(() => RowdyCast.LIST.map(c => c.id))) {
+    await page.locator('.who-card').first().click(); await page.locator(`.face-pick[data-id=${id}]`).click();
+    const move = await page.evaluate(id => { const f = document.querySelector(`.face.perform[data-move=${id}] .fig`); return f ? getComputedStyle(f).animationName : ''; }, id);
+    ok(/^mv-/.test(move), id + ' has a move ' + move);
+    await page.locator(`.face-pick[data-id=${id}]`).click(); // the second tap skips the show
+    ok(await page.locator('.card.picker').isHidden(), id + ' closes at once on a second tap');
+    await page.waitForTimeout(60);
+  }
+  await page.locator('.who-card').first().click(); await page.locator('.face-pick[data-id=donut]').click(); await page.waitForTimeout(1500);
+  ok(await page.locator('.card.picker').isHidden() && await page.locator('.p0 .who-name b').textContent() === 'Donut', 'the picker closes by itself');
+  await ctx.close(); }
 await b.close();
 console.log(`${good} passed, ${bad} failed`); process.exit(bad ? 1 : 0);

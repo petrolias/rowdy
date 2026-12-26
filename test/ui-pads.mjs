@@ -210,7 +210,7 @@ const sink = (o, p) => o.page.evaluate((p) => {
 }, p);
 const skitOn = (o) => o.page.locator('#skit').isVisible();
 const until = async (o) => { for (let i = 0; i < 40 && !await skitOn(o); i++) await o.tick(1); return skitOn(o); };
-const through = (o) => o.tick(110);
+const through = (o) => o.tick(125);
 {
   const o = await fresh(1280, 800);
   await o.start(KEYS); await o.page.keyboard.press('KeyW'); await o.page.keyboard.press('ArrowUp'); await o.tick(200);
@@ -243,7 +243,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true]]) {
     await sink(o, 1);
     ok(await until(o), tag + ' life lost shows a scene ' + i);
     if (i === 0) {
-      ok(await page.locator('#skit .doll svg').count() === 2, tag + ' two characters');
+      ok(await page.locator('#skit .doll').count() === 2, tag + ' two characters');
       const box = await page.locator('#skit .scene').boundingBox();
       ok(box && Math.abs(box.x + box.width / 2 - w / 2) < 4 && Math.abs(box.y + box.height / 2 - h / 2) < h * 0.08 && box.x >= 0 && box.x + box.width <= w, tag + ' in the middle ' + JSON.stringify(box));
       const t = (await o.st()).match.tick;

@@ -427,7 +427,8 @@
     if (charId) {
       s += R(x, y, w, h, lk.inside, 3, round ? 16 : 0);
       for (k = 1; k < 6; k += 2) s += R(x + k * w / 6, y + 1.5, w / 6, h - 3, lk.stripe);
-      s += G(cx - 60, sy - 110 + 2, 1, figure(charId, mood));
+      // the whole window can be tapped: see .lodger in style.css and ui.js
+      s += G(cx - 60, sy - 110 + 2, 1, '<g class="lodger" data-move="' + charId + '" style="--i:' + (cx % 7) + '"><rect width="120" height="112" fill="none" pointer-events="all"/>' + figure(charId, mood) + '</g>');
     } else {
       s += closed(id, x, y, w, h);
     }

@@ -74,7 +74,6 @@
 "Summer beach",
 "Tap Turn when you’re ready",
 "Tap a character to change it. Easy means slower blocks and gentler attacks.",
-"Tap a character to change it. Easy means slower blocks and gentler attacks. An easy computer also plays worse.",
 "Time thief",
 "Touch buttons",
 "Touch screen",
@@ -244,5 +243,8 @@
 "{0} is set. {1}: {2} now uses {3}.",
 "{0} and {1} are swapped.",
 "{0}: arrows on the left.",
-"{0}: arrows on the right."
+"{0}: arrows on the right.",
+"Normal",
+"Hard",
+"Expert"
 ]

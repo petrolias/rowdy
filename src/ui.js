@@ -450,7 +450,7 @@
   /* ---------- settings ---------- */
 
   var settings = {
-    v: 2, players: 2, solo: false, kind: 'keys', mode: 'junk', blocks: 'all', rounds: 3, easy: [false, false, false, false], arr: null, muted: false,
+    v: 2, players: 2, solo: false, cpu: 'normal', kind: 'keys', mode: 'junk', blocks: 'all', rounds: 3, easy: [false, false, false, false], arr: null, muted: false,
     theme: 'city', ghost: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, goodies: true, lives: 1, cast: CAST_IDS.slice(0, 4), keys: null, pads: null
   };
   var chosen = { kind: false, rounds: false };
@@ -465,6 +465,7 @@
   function takeSettings(data) {
     if (!data || typeof data !== 'object') return;
     if ([2, 3, 4].indexOf(data.players) >= 0) settings.players = data.players;
+    if (window.RowdyBot.LEVELS.indexOf(data.cpu) >= 0) settings.cpu = data.cpu;
     if (typeof data.solo === 'boolean') settings.solo = data.solo && settings.players === 2;
     if (data.kind === 'keys' || data.kind === 'touch') { settings.kind = data.kind; chosen.kind = true; }
     if (Engine.MODES.indexOf(data.mode) >= 0) settings.mode = data.mode;
@@ -635,6 +636,7 @@
     $('openKeys').addEventListener('click', function () { openKeysSheet(this); });
     $('openControllers').addEventListener('click', function () { openControllers(this); });
     $('openPads').addEventListener('click', function () { openPadsSheet(this); });
+    $('facade').addEventListener('click', wake);
     $('setupLang').addEventListener('click', function () { openLanguages(this); });
     svg($('setupLang'), icon('globe', 22));
     el('b', 'tongue', $('setupLang'));
@@ -667,6 +669,7 @@
     } else if (t.name === 'nexts') settings.nexts = Number(t.value);
     else if (t.name === 'goodies') settings.goodies = t.value === 'on';
     else if (t.name === 'lives') settings.lives = Number(t.value);
+    else if (t.name === 'cpu') settings.cpu = t.value;
     else if (t.name === 'easy') settings.easy[Number(t.value)] = t.checked;
     saveSettings();
     renderSetup();
@@ -676,11 +679,13 @@
     var box = $('seats');
     box.textContent = '';
     box.style.setProperty('--n', settings.players);
+    box.classList.add('live');
     for (var p = 0; p < settings.players; p++) {
       var seat = el('div', 'seat p' + p, box);
       var card = button('who-card', seat);
       card.setAttribute('data-seat', p);
       ariaLabel(card, 'Player ' + (p + 1) + ': ' + who(p) + '. Change character');
+      card.style.setProperty('--i', p * 2);
       var face = el('span', 'face', card);
       if (Cast) face.innerHTML = Cast.portrait(settings.cast[p], 'idle');
       else svg(face, Art.symbol(p, 40));
@@ -688,13 +693,28 @@
       svg(name, Art.symbol(p, 14));
       el('b', '', name, who(p));
       if (settings.solo && p === 1) el('small', 'cpu-tag', seat, 'Computer');
-      card.addEventListener('click', function () { openPicker(Number(this.getAttribute('data-seat')), this); });
-      var label = el('label', 'easy', seat);
-      var input = el('input', '', label);
-      input.type = 'checkbox'; input.name = 'easy'; input.value = String(p);
-      input.checked = settings.easy[p];
-      ariaLabel(input, 'Easy for ' + who(p));
-      el('span', '', label, 'Easy');
+      // a little hop first, then the others come out
+      card.addEventListener('click', function () {
+        var it = this, seat = Number(it.getAttribute('data-seat')), face = it.querySelector('.face');
+        if (!Cast || calm()) { openPicker(seat, it); return; }
+        if (face.classList.contains('peek')) return;
+        face.innerHTML = Cast.portrait(settings.cast[seat], 'happy');
+        face.classList.add('peek');
+        setTimeout(function () {
+          face.classList.remove('peek');
+          if (!it.isConnected || sheet || session) return;
+          face.innerHTML = Cast.portrait(settings.cast[seat], 'idle');
+          openPicker(seat, it);
+        }, 380);
+      });
+      if (!(settings.solo && p === 1)) { // the computer has its own four levels
+        var label = el('label', 'easy', seat);
+        var input = el('input', '', label);
+        input.type = 'checkbox'; input.name = 'easy'; input.value = String(p);
+        input.checked = settings.easy[p];
+        ariaLabel(input, 'Easy for ' + who(p));
+        el('span', '', label, 'Easy');
+      }
       // a right-handed player turns with the right thumb: arrows on the left. Left-handed is the mirror of that
       if (settings.kind === 'touch' && !(settings.solo && p === 1)) {
         var hand = el('label', 'easy lefty', seat);
@@ -720,7 +740,9 @@
     var want = { w: size.w, h: size.h, players: settings.players, kind: settings.kind, arr: settings.arr, safe: safeArea(), item: settings.goodies, long: longSide() };
     var solved = solveLayout(want);
     check('players', settings.solo ? 1 : settings.players);
-    setText($('seatNote'), 'Tap a character to change it. ' + (settings.solo ? 'Easy means slower blocks and gentler attacks. An easy computer also plays worse.' : 'Easy means slower blocks and gentler attacks.'));
+    check('cpu', settings.cpu);
+    show($('cpuSet'), settings.solo);
+    setText($('seatNote'), 'Tap a character to change it. Easy means slower blocks and gentler attacks.');
     check('kind', settings.kind);
     check('mode', settings.mode);
     check('blocks', settings.blocks);
@@ -796,18 +818,44 @@
     }
   }
 
-  // the chosen neighbour says hello: each has a move of their own
-  function greet(seat) {
-    var face = $('seats').querySelector('.p' + seat + ' .face');
-    if (!face || !Cast) return;
-    var id = settings.cast[seat];
-    face.innerHTML = Cast.portrait(id, 'happy');
-    face.classList.add('greet');
+  function calm() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  // small copies of the character's sign that fly out from behind it
+  function burst(id) {
+    var c = Cast.get(id), s = '<svg class="burst" viewBox="0 0 120 120" aria-hidden="true">';
+    for (var k = 0; k < 8; k++) {
+      s += '<g style="--a:' + (k * 45 + 12) + 'deg"><path transform="translate(49.200 49.200) scale(.9)" d="' + Cast.symbol(id).d + '" fill="' + (k % 2 ? c.light : c.color) +
+        '" fill-rule="evenodd" stroke="#0E3B32" stroke-width="2.4" stroke-linejoin="round"/></g>';
+    }
+    return s + '</svg>';
+  }
+
+  // the chosen neighbour does its own move, then `done` runs
+  function perform(face, id, done) {
+    if (calm()) { done(); return; }
+    face.innerHTML = burst(id) + Cast.portrait(id, 'happy');
+    face.classList.remove('peek');
+    face.classList.add('perform');
     face.setAttribute('data-move', id);
-    face.addEventListener('animationend', function () {
-      face.classList.remove('greet');
-      face.innerHTML = Cast.portrait(id, 'idle');
-    }, { once: true });
+    setTimeout(done, 1250);
+  }
+
+  // somebody in the street on the first page was tapped
+  function wake(e) {
+    var who = e.target.closest ? e.target.closest('.lodger') : null;
+    if (!who || who.classList.contains('perform')) return;
+    Sound.unlock(); Sound.play('ready');
+    if (calm()) return;
+    who.classList.add('perform');
+    setTimeout(function () { who.classList.remove('perform'); }, 1250);
+  }
+
+  // back on the first page it drops into its window
+  function land(seat) {
+    var face = $('seats').querySelector('.p' + seat + ' .face');
+    if (!face || calm()) return;
+    face.classList.add('land');
+    setTimeout(function () { face.classList.remove('land'); }, 700);
   }
 
   function openPicker(seat, opener) {
@@ -817,25 +865,46 @@
     card.textContent = '';
     card.className = 'card picker p' + seat;
     el('h2', '', card, 'Player ' + (seat + 1) + ', who are you?').id = 'sheetTitle';
-    var grid = el('div', 'faces', card);
+    var grid = el('div', 'faces live', card), chosen = null;
     var focus = null;
-    Cast.LIST.forEach(function (c) {
+    Cast.LIST.forEach(function (c, i) {
       var b = button('face-pick', grid);
       b.setAttribute('data-id', c.id);
       var pic = el('span', 'face', b);
       pic.innerHTML = Cast.portrait(c.id, c.id === settings.cast[seat] ? 'happy' : 'idle');
+      b.style.setProperty('--i', i);
+      // it perks up when you point at it
+      b.addEventListener('pointerenter', function (e) {
+        if (chosen || e.pointerType !== 'mouse') return;
+        pic.innerHTML = Cast.portrait(c.id, 'happy');
+        pic.classList.add('peek');
+      });
+      b.addEventListener('pointerleave', function () {
+        if (chosen || !pic.classList.contains('peek')) return;
+        pic.classList.remove('peek');
+        pic.innerHTML = Cast.portrait(c.id, c.id === settings.cast[seat] ? 'happy' : 'idle');
+      });
       el('b', '', b, c.name);
       var other = settings.cast.indexOf(c.id);
       if (other === seat) { b.classList.add('mine'); b.setAttribute('aria-pressed', 'true'); focus = b; }
       else if (other >= 0 && other < settings.players) el('small', '', b, 'Player ' + (other + 1));
       b.addEventListener('click', function () {
+        if (chosen) { chosen(); return; }               // a second tap does not wait for the show
         var mine = settings.cast[seat], at = settings.cast.indexOf(c.id);
         if (at >= 0) settings.cast[at] = mine;          // somebody has it: swap
         settings.cast[seat] = c.id;
         saveSettings();
         Sound.unlock(); Sound.play('ready');
-        closeSheet();
-        greet(seat);
+        var here = sheet;
+        chosen = function () {
+          if (sheet !== here) return;
+          closeSheet();
+          land(seat);
+        };
+        grid.classList.add('chosen');
+        b.classList.add('star', 'mine');
+        if (focus && focus !== b) focus.classList.remove('mine');
+        perform(pic, c.id, chosen);
       });
     });
     var done = button('btn wide', card, 'Close');
@@ -1095,17 +1164,19 @@
 
   /* ---------- funny scenes ---------- */
 
-  var SKITS = [['bed', 'Bonk!', 1500], ['kick', 'Off you go!', 1500], ['pot', 'Plop!', 1500], ['balloon', 'Pffft!', 1700]];
+  var SKITS = [['bed', 'Bonk!', 1900], ['kick', 'Off you go!', 1600], ['pot', 'Plop!', 1900], ['balloon', 'Pffft!', 1950]];
 
   // the winner does something silly to the loser in the middle of the screen, and the game waits
   function playSkit(winner, loser) {
     if (!settings.skits || !Cast || !session || winner === null || loser === null || winner === loser) return;
     var pick = SKITS[session.skits++ % SKITS.length], box = $('skit'), cast = session.settings.cast;
-    function body(p, cls, mood) {
-      return '<div class="doll ' + cls + '"><svg viewBox="-6 -6 132 132">' + Cast.figure(cast[p], mood) + '</svg></div>';
+    function body(p, cls, was, now) {
+      var svg = '<svg viewBox="-6 -6 132 132" class="';
+      return '<div class="doll ' + cls + '">' + svg + 'was">' + Cast.figure(cast[p], was) + '</svg>' + svg + 'now">' + Cast.figure(cast[p], now) + '</svg></div>';
     }
-    box.innerHTML = '<div class="scene ' + pick[0] + (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? ' still' : '') + '"><b class="shout">' + Lang.tr(pick[1]) + '</b>' +
-      body(winner, 'hero', 'happy') + body(loser, 'goof', 'sad') + '<i class="prop"></i></div>';
+    box.innerHTML = '<div class="scene ' + pick[0] + (calm() ? ' still' : '') + '"><b class="shout">' + Lang.tr(pick[1]) + '</b>' +
+      body(winner, 'hero', 'idle', 'happy') + body(loser, 'goof', 'idle', 'sad') + '<i class="prop"></i>' +
+      '<svg class="pow" viewBox="-6 -6 112 112"><path d="M50 0L61 28L88 12L78 41L100 50L78 59L88 88L61 72L50 100L39 72L12 88L22 59L0 50L22 41L12 12L39 28Z"/></svg></div>';
     show(box, true);
     session.skitUntil = ui.wall + pick[2];
     session.input.flush();
@@ -1339,7 +1410,7 @@
 
   function freshMatch() {
     var s = session.settings, players = [];
-    for (var i = 0; i < s.players; i++) players.push({ easy: s.easy[i] });
+    for (var i = 0; i < s.players; i++) players.push({ easy: s.easy[i] && !(s.solo && i === 1) }); // the computer has levels of its own
     return Engine.createMatch({
       mode: s.mode, blocks: s.blocks, players: players, seed: newSeed(), goodies: s.goodies, lives: s.lives,
       handling: s.kind === 'touch' ? { das: 12, arr: 3 } : { das: 10, arr: 2 }
@@ -2471,6 +2542,7 @@
     for (var i = 0; i < m.players.length; i++) inputs.push(session.input.take(i));
     if (session.settings.solo) {
       inputs[0] = { held: inputs[0].held | inputs[1].held, pressed: inputs[0].pressed | inputs[1].pressed }; // both key sets are yours
+      session.brain.level = session.settings.cpu;
       inputs[1] = window.RowdyBot.think(m, 1, session.brain);
     }
     var events = Engine.step(m, inputs);
