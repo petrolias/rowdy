@@ -6,7 +6,8 @@ import vm from 'vm';
 
 const win = vm.createContext({});
 win.window = win;
-for (const f of ['../src/cast.js', '../src/scenes.js']) vm.runInContext(fs.readFileSync(new URL(f, import.meta.url), 'utf8'), win);
+const places = fs.readdirSync(new URL('../src/places/', import.meta.url)).filter(f => f.endsWith('.js')).sort().map(f => '../src/places/' + f);
+for (const f of ['../src/cast.js', '../src/scenes.js', ...places]) vm.runInContext(fs.readFileSync(new URL(f, import.meta.url), 'utf8'), win);
 const S = win.RowdyScenes, C = win.RowdyCast;
 
 test('every place draws every picture, without ids or broken numbers', () => {
