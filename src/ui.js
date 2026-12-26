@@ -390,7 +390,7 @@
   function el(tag, cls, parent, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (text !== undefined) e.textContent = text;
+    if (text !== undefined) words(e, text);
     if (parent) parent.appendChild(e);
     return e;
   }
@@ -405,7 +405,32 @@
     s.innerHTML = markup;
     return s;
   }
-  function setText(node, text) { if (node.textContent !== text) node.textContent = text; }
+  // every word on the page goes through here: the code speaks English, Lang turns it into the player's language
+  var Lang = window.RowdyLang || { tr: function (t) { return t; }, current: function () { return 'en'; }, list: function () { return []; }, set: function () {}, guess: function () { return 'en'; } };
+  function words(node, text) {
+    node.textContent = Lang.tr(String(text));
+    if (node.firstChild) node.firstChild.english = String(text);
+  }
+  function setText(node, text) { if (node.textContent !== Lang.tr(text)) words(node, text); }
+  function ariaLabel(node, text) { node.englishLabel = text; node.setAttribute('aria-label', Lang.tr(text)); }
+  function hoverText(node, text) { node.englishTitle = text; node.title = Lang.tr(text); }
+
+  // remembers the English of what shell.html says, once, and says everything again in the chosen language
+  function relang() {
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null), n;
+    while ((n = walk.nextNode())) {
+      if (n.nodeType === 3) {
+        if (n.parentNode.nodeName === 'SCRIPT' || n.parentNode.nodeName === 'STYLE') continue;
+        if (n.english === undefined && n.nodeValue.trim()) n.english = n.nodeValue;
+        if (n.english !== undefined) n.nodeValue = Lang.tr(n.english);
+      } else {
+        if (n.englishLabel === undefined && n.hasAttribute('aria-label')) n.englishLabel = n.getAttribute('aria-label');
+        if (n.englishLabel !== undefined) n.setAttribute('aria-label', Lang.tr(n.englishLabel));
+        if (n.englishTitle !== undefined) hoverText(n, Lang.tr(n.englishTitle));
+      }
+    }
+    document.documentElement.lang = Lang.current();
+  }
   function setClass(node, name, on) { if (node.classList.contains(name) !== on) node.classList.toggle(name, on); }
   function show(node, on) { if (node.hidden === on) node.hidden = !on; }
   function place(node, r) {
@@ -426,7 +451,7 @@
 
   var settings = {
     v: 2, players: 2, solo: false, kind: 'keys', mode: 'junk', blocks: 'all', rounds: 3, easy: [false, false, false, false], arr: null, muted: false,
-    theme: 'city', ghost: true, nexts: 2, skits: true, padMaps: null, padSeats: null, goodies: true, lives: 1, cast: CAST_IDS.slice(0, 4), keys: null, pads: null
+    theme: 'city', ghost: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, goodies: true, lives: 1, cast: CAST_IDS.slice(0, 4), keys: null, pads: null
   };
   var chosen = { kind: false, rounds: false };
 
@@ -453,6 +478,7 @@
     if (typeof data.muted === 'boolean') settings.muted = data.muted;
     if (validTheme(data.theme)) settings.theme = data.theme;
     if (typeof data.ghost === 'boolean') settings.ghost = data.ghost;
+    if (typeof data.lang === 'string') settings.lang = data.lang;
     if (typeof data.skits === 'boolean') settings.skits = data.skits;
     if (data.padMaps) settings.padMaps = Input.cleanPadMaps(data.padMaps);
     if (data.padSeats) settings.padSeats = Input.cleanPadSeats(data.padSeats);
@@ -563,7 +589,7 @@
     return true;
   }
 
-  var BLOCK_NOTES = { plain: 'The seven simple shapes.', all: 'The simple shapes plus a small corner and other odd ones.' };
+  var BLOCK_NOTES = { plain: 'Six simple shapes.', all: 'The simple shapes plus a bath and a broom.' };
   // with the plain shapes only, pranks are won a little differently
   function ruleOf(mode, blocks) {
     return mode.id === 'pranks' && blocks === 'plain' ? 'One row speeds them up, two bring fog, three or more swap left and right.' : mode.rule;
@@ -592,7 +618,7 @@
       if (s.id === 'tour') {
         pic.classList.add('tour');
         PLACES.slice(1, 5).forEach(function (o) { svg(pic, Scenes.picture(o.id)); });
-        label.title = 'A new place every round';
+        hoverText(label, 'A new place every round');
       } else svg(pic, Scenes.picture(s.id));
       el('b', '', card, s.name);
     });
@@ -609,6 +635,9 @@
     $('openKeys').addEventListener('click', function () { openKeysSheet(this); });
     $('openControllers').addEventListener('click', function () { openControllers(this); });
     $('openPads').addEventListener('click', function () { openPadsSheet(this); });
+    $('setupLang').addEventListener('click', function () { openLanguages(this); });
+    svg($('setupLang'), icon('globe', 22));
+    el('b', 'tongue', $('setupLang'));
     $('setupSound').addEventListener('click', toggleSound);
     var full = $('setupFull');
     if (document.fullscreenEnabled) {
@@ -651,7 +680,7 @@
       var seat = el('div', 'seat p' + p, box);
       var card = button('who-card', seat);
       card.setAttribute('data-seat', p);
-      card.setAttribute('aria-label', 'Player ' + (p + 1) + ': ' + who(p) + '. Change character');
+      ariaLabel(card, 'Player ' + (p + 1) + ': ' + who(p) + '. Change character');
       var face = el('span', 'face', card);
       if (Cast) face.innerHTML = Cast.portrait(settings.cast[p], 'idle');
       else svg(face, Art.symbol(p, 40));
@@ -664,7 +693,7 @@
       var input = el('input', '', label);
       input.type = 'checkbox'; input.name = 'easy'; input.value = String(p);
       input.checked = settings.easy[p];
-      input.setAttribute('aria-label', 'Easy for ' + who(p));
+      ariaLabel(input, 'Easy for ' + who(p));
       el('span', '', label, 'Easy');
       // a right-handed player turns with the right thumb: arrows on the left. Left-handed is the mirror of that
       if (settings.kind === 'touch' && !(settings.solo && p === 1)) {
@@ -672,7 +701,7 @@
         var box2 = el('input', '', hand);
         box2.type = 'checkbox'; box2.name = 'lefty'; box2.value = String(p);
         box2.checked = cleanPad(settings.pads && settings.pads[p]).side === 'right';
-        box2.setAttribute('aria-label', who(p) + ' is left-handed');
+        ariaLabel(box2, who(p) + ' is left-handed');
         el('span', '', hand, 'Left-handed');
       }
     }
@@ -767,6 +796,20 @@
     }
   }
 
+  // the chosen neighbour says hello: each has a move of their own
+  function greet(seat) {
+    var face = $('seats').querySelector('.p' + seat + ' .face');
+    if (!face || !Cast) return;
+    var id = settings.cast[seat];
+    face.innerHTML = Cast.portrait(id, 'happy');
+    face.classList.add('greet');
+    face.setAttribute('data-move', id);
+    face.addEventListener('animationend', function () {
+      face.classList.remove('greet');
+      face.innerHTML = Cast.portrait(id, 'idle');
+    }, { once: true });
+  }
+
   function openPicker(seat, opener) {
     if (!Cast) return;
     openSheet({ type: 'picker', seat: seat, opener: opener });
@@ -792,6 +835,7 @@
         saveSettings();
         Sound.unlock(); Sound.play('ready');
         closeSheet();
+        greet(seat);
       });
     });
     var done = button('btn wide', card, 'Close');
@@ -939,6 +983,45 @@
       'Controllers work too. Plug one in or pair it, then press any button on it.');
   }
 
+  /* ---------- languages ---------- */
+
+  // English is always first and always spelled English, so there is a way back from any language
+  function openLanguages(opener) {
+    openSheet({ type: 'languages', opener: opener });
+    var card = $('sheetCard'), here = null;
+    card.textContent = '';
+    card.className = 'card languages';
+    var h = el('h2', '', card, 'Language');
+    h.id = 'sheetTitle';
+    if (Lang.current() !== 'en') h.textContent += ' / Language';
+    var grid = el('div', 'tongues', card);
+    Lang.list().forEach(function (l) {
+      var b = button('btn' + (l.code === Lang.current() ? ' ink' : ''), grid);
+      b.textContent = l.name;
+      b.lang = l.code;
+      b.setAttribute('data-lang', l.code);
+      if (l.code === Lang.current()) { b.setAttribute('aria-pressed', 'true'); here = b; }
+      b.addEventListener('click', function () {
+        settings.lang = l.code;
+        saveSettings();
+        speak();
+        closeSheet();
+      });
+    });
+    var done = button('btn wide', card, 'Close');
+    done.addEventListener('click', closeSheet);
+    (here || done).focus();
+  }
+
+  function speak() {
+    Lang.set(settings.lang || Lang.guess(navigator.languages || [navigator.language]));
+    relang();
+    var name = Lang.list().filter(function (l) { return l.code === Lang.current(); })[0];
+    var b = $('setupLang'), text = b.querySelector('.tongue');
+    text.textContent = name ? name.name : 'English';
+    b.setAttribute('aria-label', 'Language: ' + text.textContent);
+  }
+
   function openControllers(opener) {
     openSheet({ type: 'controllers', opener: opener, count: session ? session.settings.players : settings.players, wait: null, note: '' });
     renderControllers();
@@ -959,7 +1042,7 @@
       el('span', '', h, who(p));
       var pick = button('btn small padpick', block, 'Controller ' + (seats[p] + 1) + (plugged(seats[p]) ? '' : ' (not connected)'));
       pick.setAttribute('data-pad', p);
-      pick.setAttribute('aria-label', who(p) + ' holds controller ' + (seats[p] + 1) + '. Change it');
+      ariaLabel(pick, who(p) + ' holds controller ' + (seats[p] + 1) + '. Change it');
       pick.addEventListener('click', function () { // take the next one; whoever had it gets this one
         var want = (seats[p] + 1) % Math.min(4, Math.max(2, pads.slots.length, sheet.count)), other = seats.indexOf(want);
         seats[other] = seats[p]; seats[p] = want;
@@ -1021,7 +1104,7 @@
     function body(p, cls, mood) {
       return '<div class="doll ' + cls + '"><svg viewBox="-6 -6 132 132">' + Cast.figure(cast[p], mood) + '</svg></div>';
     }
-    box.innerHTML = '<div class="scene ' + pick[0] + (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? ' still' : '') + '"><b class="shout">' + pick[1] + '</b>' +
+    box.innerHTML = '<div class="scene ' + pick[0] + (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? ' still' : '') + '"><b class="shout">' + Lang.tr(pick[1]) + '</b>' +
       body(winner, 'hero', 'happy') + body(loser, 'goof', 'sad') + '<i class="prop"></i></div>';
     show(box, true);
     session.skitUntil = ui.wall + pick[2];
@@ -1099,7 +1182,7 @@
       });
       var a = button('bind s-arrows', grid);
       a.setAttribute('data-slot', p + 'arrows');
-      a.setAttribute('aria-label', who(p) + ' arrows, on the ' + pad.side);
+      ariaLabel(a, who(p) + ' arrows, on the ' + pad.side);
       svg(a, icon('left', 22));
       svg(a, icon('right', 22));
       a.addEventListener('click', function () {
@@ -1186,8 +1269,8 @@
       if (!b || b.getAttribute('data-muted') === String(settings.muted)) return;
       b.setAttribute('data-muted', String(settings.muted));
       b.innerHTML = soundIcon;
-      b.setAttribute('aria-label', settings.muted ? 'Turn sound on' : 'Turn sound off');
-      b.title = settings.muted ? 'Sound off' : 'Sound on';
+      ariaLabel(b, settings.muted ? 'Turn sound on' : 'Turn sound off');
+      hoverText(b, settings.muted ? 'Sound off' : 'Sound on');
     });
     var fulls = [$('setupFull'), session && session.fullButton];
     fulls.forEach(function (b) {
@@ -1196,7 +1279,7 @@
       if (b.getAttribute('data-full') === key) return;
       b.setAttribute('data-full', key);
       b.innerHTML = fullIcon;
-      b.setAttribute('aria-label', document.fullscreenElement ? 'Leave full screen' : 'Full screen');
+      ariaLabel(b, document.fullscreenElement ? 'Leave full screen' : 'Full screen');
     });
   }
 
@@ -1367,7 +1450,7 @@
     mod.win = el('div', 'win', root);
     mod.canvas = el('canvas', 'board', mod.win);
     mod.canvas.setAttribute('role', 'img');
-    mod.canvas.setAttribute('aria-label', who(p) + '’s board');
+    ariaLabel(mod.canvas, who(p) + '’s board');
     mod.board = Art.createBoard(mod.canvas);
     mod.squeeze = el('div', 'squeeze', mod.win, 'Squeeze! The floor is rising.');
     mod.squeeze.hidden = true;
@@ -1399,7 +1482,7 @@
     function ctl(cls, parent, name, label) {
       var b = button('ctl ' + cls, parent);
       b.tabIndex = -1;
-      b.setAttribute('aria-label', who(p) + ' ' + label.toLowerCase());
+      ariaLabel(b, who(p) + ' ' + label.toLowerCase());
       if (name) svg(b, Art.icon(name, 34));
       return b;
     }
@@ -1498,10 +1581,10 @@
       return b;
     }
     session.backButton = mk('back', 'home', 'Home', goHome);
-    session.backButton.setAttribute('aria-label', 'Home');
+    ariaLabel(session.backButton, 'Home');
     session.startButton = mk('ink start', 'play', 'Start now', function () { if (ui.screen === 'ready' && !ui.paused) startCountdown(); });
     session.pauseButton = mk('icon pause-b', 'pause', '', function () { if (ui.paused) resume(); else pause('user'); });
-    session.pauseButton.setAttribute('aria-label', 'Pause');
+    ariaLabel(session.pauseButton, 'Pause');
     el('span', 'spacer', bar);
     session.soundButton = mk('icon sound-b', null, '', toggleSound);
     session.fullButton = null;
@@ -1831,7 +1914,7 @@
         el('b', '', row, who(p));
         var pots = el('span', 'pots', row);
         for (var i = 0; i < session.settings.rounds; i++) svg(pots, Art.icon(i < n ? 'bloom' : 'pot', 17));
-        pots.setAttribute('aria-label', n + ' rounds won');
+        ariaLabel(pots, n + ' rounds won');
         el('span', 'points', row, points(session.scores[p]));
       });
       el('p', 'best', panel, 'Level reached: ' + ((session.match.level || 0) + 1) + '. Best on this device: ' + points(session.best) + (session.newBest ? ' (new!)' : ''));
@@ -2082,12 +2165,12 @@
         el('i', 'tape', box);
       });
       if (data.rows.length > 8) el('b', 'many', mod.coming, String(data.rows.length));
-      mod.coming.title = data.rows.length + (data.rows.length === 1 ? ' row' : ' rows') + ' on the way';
+      hoverText(mod.coming, data.rows.length + (data.rows.length === 1 ? ' row' : ' rows') + ' on the way');
     } else {
       var potato = el('span', 'potato', mod.coming);
       svg(potato, Art.icon('bomb', 24));
       el('b', '', potato, String(data.bomb));
-      mod.coming.title = 'You have the potato';
+      hoverText(mod.coming, 'You have the potato');
     }
   }
 
@@ -2108,13 +2191,13 @@
         svg(top, Art.icon(now.id, 15));
         el('b', '', top, PRANKS[now.id] + (now.id === 'clunkers' && now.left !== null ? ' ' + now.left : ''));
         if (now.end !== null && now.end !== undefined) mod.bar = el('i', 'shrink', el('span', 'track', sign));
-        sign.title = now.id === 'flip' ? 'Left and right are swapped' : PRANKS[now.id];
+        hoverText(sign, now.id === 'flip' ? 'Left and right are swapped' : PRANKS[now.id]);
       }
       if (next) {
         var wait = el('span', 'waiting from' + next.from, mod.coming);
         svg(wait, Art.icon(next.id, 17));
         svg(wait, Art.symbol(next.from, 11)).classList.add('badge', 'from' + next.from);
-        wait.title = PRANKS[next.id] + ' from ' + who(next.from) + ' is on its way';
+        hoverText(wait, PRANKS[next.id] + ' from ' + who(next.from) + ' is on its way');
       }
     }
     if (now && mod.bar) {
@@ -2141,7 +2224,7 @@
       c.level = level;
       refit = true;
       mod.levelNum.textContent = (m.level || 0) + 1;
-      mod.level.setAttribute('aria-label', 'Level ' + ((m.level || 0) + 1));
+      ariaLabel(mod.level, 'Level ' + ((m.level || 0) + 1));
       setClass(mod.level, 'is-faster', faster);
     }
     var have = pl.lives || 0, slots = Math.max(session.settings.lives, have);
@@ -2150,7 +2233,7 @@
       refit = true;
       mod.lives.textContent = '';
       for (var h = 0; h < slots; h++) svg(mod.lives, icon(h < have ? 'heart' : 'heartEmpty', 14));
-      mod.lives.setAttribute('aria-label', have + (have === 1 ? ' life' : ' lives'));
+      ariaLabel(mod.lives, have + (have === 1 ? ' life' : ' lives'));
       show(mod.lives, slots > 0);
     }
     if (mod.cherries) {
@@ -2158,7 +2241,7 @@
       if (c.cherries !== got) {
         c.cherries = got;
         mod.dots.forEach(function (d, i) { setClass(d, 'on', i < got); });
-        mod.cherries.setAttribute('aria-label', got + ' of ' + CHERRIES + ' cherries');
+        ariaLabel(mod.cherries, got + ' of ' + CHERRIES + ' cherries');
       }
     }
     renderPocket(mod, pl);
@@ -2167,7 +2250,7 @@
       refit = true;
       mod.potSpans.forEach(function (span, i) { span.innerHTML = Art.icon(i < wins ? 'bloom' : 'pot', 17); });
       mod.potNum.textContent = wins + '/' + session.settings.rounds;
-      mod.pots.setAttribute('aria-label', wins + ' of ' + session.settings.rounds + ' rounds won');
+      ariaLabel(mod.pots, wins + ' of ' + session.settings.rounds + ' rounds won');
     }
     if (mod.tgt) {
       var t = pl.alive && pl.target !== null ? pl.target : -1;
@@ -2175,7 +2258,7 @@
         c.target = t;
         mod.tgtSym.textContent = '';
         if (t >= 0) svg(mod.tgtSym, Art.symbol(t, 15)).classList.add('badge', 'from' + t);
-        mod.tgt.title = t >= 0 ? 'Aiming at ' + who(t) : '';
+        hoverText(mod.tgt, t >= 0 ? 'Aiming at ' + who(t) : '');
       }
     }
     if (mod.clock && pl.clock !== null) {
@@ -2209,22 +2292,22 @@
     if (mod.buttons.item) {
       mod.itemBig.innerHTML = first ? icon(first, 28) : '';
       mod.itemSmall.innerHTML = second ? icon(second, 16) : '';
-      mod.itemLbl.textContent = ready ? 'Use item' : first ? GOOD_NAMES[first] : 'Item';
+      setText(mod.itemLbl, ready ? 'Use item' : first ? GOOD_NAMES[first] : 'Item');
       setClass(mod.buttons.item, 'empty', !first && !ready);
       setClass(mod.buttons.item, 'none', !first);
       setClass(mod.buttons.item, 'ready', ready);
-      mod.buttons.item.setAttribute('aria-label', who(mod.p) + ' use item. ' + says);
+      ariaLabel(mod.buttons.item, who(mod.p) + ' use item. ' + says);
     }
     mod.chips.forEach(function (chip) {
       if (chip.name !== 'USE') return;
       chip.pic.innerHTML = first ? icon(first, 15) + (second ? icon(second, 11) : '') : icon('box', 13);
-      chip.word.textContent = ready ? 'Use item' : 'Item';
+      setText(chip.word, ready ? 'Use item' : 'Item');
       setClass(chip.node, 'empty', !first && !ready);
-      chip.node.title = says;
+      hoverText(chip.node, says);
     });
     if (mod.mini) {
       mod.mini.innerHTML = first ? icon(first, 15) + (second ? icon(second, 11) : '') : '';
-      mod.mini.title = says;
+      hoverText(mod.mini, says);
     }
   }
 
@@ -2660,6 +2743,7 @@
     applyLook();
     Sound.setMuted(settings.muted);
     buildSetup();
+    speak();
     wireWindow();
     renderSetup();
     readLayoutMap();

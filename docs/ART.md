@@ -2,6 +2,22 @@
 
 **Approved by the owner on 2026-12-26: he likes the graphics and the look. Keep this style for everything new; change it only if he asks.**
 
+## The look in ten rules (keep these, for characters, places, icons and covers)
+1. Flat poster paint. No gradients, glow, blur, soft shadows or photo textures. Depth comes from a second flat colour.
+2. A thick dark outline around everything, about 3 units on a 120-unit character. The outline is a very dark green, plum or navy that suits the place, never pure black.
+3. Light from the top left: a thin lighter edge there, a darker flat band at the bottom right.
+4. Characters are chunky blocks of joined squares or one simple round body, with thin noodle arms, two white oval eyes with dark pupils, pink cheeks and one costume or prop each.
+5. Moods are three: idle (friendly), happy (arms up, open mouth), sad (heavy lids, a tear, arms down).
+6. Every character has a colour, a light partner, an awning pattern and a symbol. They always appear together, so nobody is known by colour alone.
+7. Every scene is a street of neighbours: windows, awnings, sills, and small jokes in the corners. The middle stays calm because the game is played there.
+8. The boards stay pale in every place, so the pieces read the same everywhere.
+9. Letters: Gasoek One for titles, Atkinson Hyperlegible for the rest. Short, friendly sentences. White hard offset under the title.
+10. Buttons are paper white with a thick outline and a hard shadow below. They sink when pressed.
+
+**Where it is kept:** the drawings are code in `src/cast.js` (12 characters), `src/scenes.js` and `src/places/` (places) and `src/art.js` (pieces, icons). `node tools/export-art.mjs` saves them all as SVG pictures with a colour list in `art/`. Run it after every change to the drawings and commit the result.
+
+**A new place** is one file in `src/places/`; copy `3-capybara.js` and see it with `node test/place-shot.mjs <id> out.png`.
+
 **Concept: noisy neighbours.** Each player's board is an open window in one crowded, sunny apartment block; the pieces are its sleepy tenants. Clearing rows boxes up your junk and shoves it onto the awning next door. It should feel like a bold flat illustrated poster with characterful sprites in a designed housing. Flat fields, dark bottle-green outlines, one light direction (top left). NO glow, NO blur, NO shadowBlur, no gradients on many small things, no neon, no emoji.
 
 | Role | Hex |

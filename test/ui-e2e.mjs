@@ -593,7 +593,7 @@ for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touc
   ok((await R(page, () => document.querySelector('input[name=blocks]:checked').value)) === 'all', 'blocks default');
   await page.locator('input[name=mode][value=pranks]').evaluate((e) => e.click());
   await page.locator('input[name=blocks][value=plain]').evaluate((e) => e.click());
-  ok((await page.locator('#blocksNote').textContent()) === 'The seven simple shapes.' && (await page.locator('#modes').textContent()).includes('two bring fog, three or more'), 'plain note and rule');
+  ok((await page.locator('#blocksNote').textContent()) === 'Six simple shapes.' && (await page.locator('#modes').textContent()).includes('two bring fog, three or more'), 'plain note and rule');
   await page.locator('.f-blocks').scrollIntoViewIfNeeded();
   await page.screenshot({ path: root + 'shots/v3-setup-390x700.png' });
   await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('rowdy.v1')); d.pads = Array(4).fill({ side: 'right', near: 'item', top: 'slam', mid: 'down', big: 'turn' }); localStorage.setItem('rowdy.v1', JSON.stringify(d)); });
