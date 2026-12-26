@@ -694,3 +694,4 @@ input:focus-visible + .place-card { outline: 3px solid var(--wall-ink); outline-
 @keyframes hi-stomp { 15%, 45%, 75% { transform: translateY(-9%) rotate(4deg); } 30%, 60%, 90% { transform: scale(1.07, .92); } }
 @keyframes hi-float { 50% { transform: translateY(-20%) rotate(12deg); } 75% { transform: translateY(-14%) rotate(-10deg); } }
 @media (prefers-reduced-motion: reduce) { .face.greet svg { animation-duration: .01s; } }
+.place span { overflow-wrap: anywhere; hyphens: auto; }

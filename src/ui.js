@@ -2110,7 +2110,7 @@
     renderChrome();
     render(performance.now());
     if (layout.ok && layout.fallback && ui.screen === 'ready') {
-      setText($('toast'), 'No room for boards ' + ARR_NAMES[layout.wanted] + ' here, so they are ' + ARR_NAMES[layout.arr] + '.');
+      setText($('toast'), 'No room for boards ' + ARR_NAMES[layout.wanted] + ' here: they will be ' + ARR_NAMES[layout.arr] + '.');
       show($('toast'), true);
       session.toastUntil = ui.wall + 5000;
     } else show($('toast'), false);
