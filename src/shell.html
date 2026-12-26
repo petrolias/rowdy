@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rowdy</title>
+<meta name="claude:search" content="Rowdy is a falling-block battle game for two to four people on one device, with a shared keyboard or touch buttons on a phone or tablet. Clear rows to shove junk, pranks and worse at the players next door. Twelve characters, five places (city, beach, Christmas, haunted house, space) or a tour of them all, goodies, spare lives, scores, keys you can change and boards arranged side by side, face to face or in two rows.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23F4A9B8'/%3E%3Cpath d='M3 3h5v5h5v5H3z' fill='%231D4FB8' stroke='%230E3B32' stroke-width='1.5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<main id="setup">
+  <div class="tools" id="setupTools">
+    <button type="button" class="btn icon" id="setupSound" aria-label="Sound"></button>
+    <button type="button" class="btn icon" id="setupFull" aria-label="Full screen" hidden></button>
+  </div>
+  <form id="options" autocomplete="off">
+    <div class="col-left">
+      <header class="poster">
+        <div class="title">
+          <h1>Rowdy</h1>
+          <p>Clear rows. Shove your junk next door.</p>
+        </div>
+        <div class="facade" id="facade" aria-hidden="true"></div>
+      </header>
+      <div class="playbar"><button type="button" class="btn ink big" id="play">Play</button></div>
+    </div>
+    <div class="col-right">
+      <fieldset class="f-players">
+        <legend>Players</legend>
+        <div class="seg">
+          <label><input type="radio" name="players" value="2"><span>2</span></label>
+          <label><input type="radio" name="players" value="3"><span>3</span></label>
+          <label><input type="radio" name="players" value="4"><span>4</span></label>
+        </div>
+        <p class="note strong" id="crowdNote" role="status" hidden></p>
+        <div class="seats" id="seats"></div>
+        <p class="note">Tap a character to change it. Easy means slower blocks and gentler attacks.</p>
+      </fieldset>
+      <fieldset class="f-mode">
+        <legend>Mode</legend>
+        <div class="modes" id="modes"></div>
+      </fieldset>
+      <fieldset class="f-blocks">
+        <legend>Blocks</legend>
+        <div class="seg">
+          <label><input type="radio" name="blocks" value="classic"><span>Classic</span></label>
+          <label><input type="radio" name="blocks" value="all"><span>With extras</span></label>
+        </div>
+        <p class="note" id="blocksNote"></p>
+      </fieldset>
+      <fieldset class="f-place" id="placeSet">
+        <legend>Place</legend>
+        <div class="places" id="places"></div>
+      </fieldset>
+      <fieldset class="f-boards">
+        <legend>Boards</legend>
+        <div class="seg stack">
+          <label><input type="radio" name="arr" value="row"><span><i data-icon="layoutRow"></i>Side by side</span></label>
+          <label><input type="radio" name="arr" value="facing"><span><i data-icon="layoutFacing"></i>Face to face</span></label>
+          <label><input type="radio" name="arr" value="grid"><span><i data-icon="layoutGrid"></i>Two rows</span></label>
+        </div>
+        <p class="note" id="arrNote" hidden></p>
+      </fieldset>
+      <fieldset class="f-kind">
+        <legend>Play with</legend>
+        <div class="seg">
+          <label><input type="radio" name="kind" value="keys"><span><i data-icon="keyboard"></i>Keyboard</span></label>
+          <label><input type="radio" name="kind" value="touch"><span><i data-icon="touch"></i>Touch screen</span></label>
+        </div>
+        <p class="note" id="kindNote" hidden></p>
+      </fieldset>
+      <fieldset class="f-rounds">
+        <legend>Rounds needed to win</legend>
+        <div class="seg">
+          <label><input type="radio" name="rounds" value="1"><span>1</span></label>
+          <label><input type="radio" name="rounds" value="2"><span>2</span></label>
+          <label><input type="radio" name="rounds" value="3"><span>3</span></label>
+          <label><input type="radio" name="rounds" value="5"><span>5</span></label>
+        </div>
+      </fieldset>
+      <details class="more" id="more">
+        <summary><i data-icon="gear"></i>More settings</summary>
+        <fieldset>
+          <legend>Landing shadow</legend>
+          <div class="seg">
+            <label><input type="radio" name="ghost" value="on"><span>On</span></label>
+            <label><input type="radio" name="ghost" value="off"><span>Off</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Goodies</legend>
+          <div class="seg">
+            <label><input type="radio" name="goodies" value="on"><span>On</span></label>
+            <label><input type="radio" name="goodies" value="off"><span>Off</span></label>
+          </div>
+          <p class="note">Clear rows with goodies in them. Use item when you are under attack.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Lives at the start</legend>
+          <div class="seg">
+            <label><input type="radio" name="lives" value="0"><span>0</span></label>
+            <label><input type="radio" name="lives" value="1"><span>1</span></label>
+            <label><input type="radio" name="lives" value="2"><span>2</span></label>
+            <label><input type="radio" name="lives" value="3"><span>3</span></label>
+          </div>
+        </fieldset>
+        <button type="button" class="btn wide" id="openKeys"><i data-icon="swapkeys"></i>Keys</button>
+        <button type="button" class="btn wide" id="openPads" hidden><i data-icon="swapkeys"></i>Touch buttons</button>
+      </details>
+    </div>
+  </form>
+</main>
+
+<div id="stage" hidden>
+  <div id="backdrop" aria-hidden="true"></div>
+  <div id="bar"></div>
+  <div id="mods"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="tooSmall" class="card" role="status" hidden>
+    <div class="turnpic" id="turnPic" aria-hidden="true"><svg viewBox="0 0 120 80" width="120" height="80"><rect x="8" y="8" width="36" height="64" rx="7" fill="none" stroke="currentColor" stroke-width="5"/><path d="M50 34h16m-7-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="72" y="22" width="42" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="5"/></svg></div>
+    <p id="smallText"></p>
+    <button type="button" class="btn" data-act="quitNow">Back</button>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <div id="veil" hidden>
+    <div class="card" id="panel" role="dialog" aria-modal="false" aria-labelledby="panelTitle"></div>
+  </div>
+</div>
+
+<div id="sheet" hidden>
+  <div class="card" id="sheetCard" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+</div>
+
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="safe" aria-hidden="true"></div>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "rowdy",
+  "version": "1.0.0",
+  "description": "A falling-block battle for 2 to 4 people on one device, by keyboard or touch. Clear rows and shove your junk next door.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petrolias/rowdy.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/petrolias/rowdy/issues"
+  },
+  "homepage": "https://github.com/petrolias/rowdy#readme",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
