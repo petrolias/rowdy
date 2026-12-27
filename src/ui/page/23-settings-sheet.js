@@ -78,7 +78,7 @@
     else opensSheet(card, 'openPads', 'Touch buttons', openPadsSheet);
     opensSheet(card, 'openControllers', 'Controllers', openControllers);
     el('p', 'note', card).id = 'padNote';
-    if (document.fullscreenEnabled) {
+    if (CAN_FULL) {
       var full = opensSheet(card, 'setupFull', '', toggleFull);
       full.classList.add('icon');
     }

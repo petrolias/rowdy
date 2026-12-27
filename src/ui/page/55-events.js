@@ -66,7 +66,7 @@
 
   // after the funny scene, so that the heart is not hidden behind it
   function lostHeart(p, left) {
-    if (session.match.mode === 'solo') return; // one try: there are no hearts to count
+    if (session.match.oneTry) return; // one try: there are no hearts to count
     var here = session, round = session.match, wait = here.skitUntil ? Math.max(0, here.skitUntil - ui.wall) : 0;
     setTimeout(function () { if (session === here && session.match === round) loss(p, 'heart', '\u22121', left); }, wait);
   }
@@ -129,7 +129,7 @@
           cheer(p);
           break;
         case 'blocked': Sound.play('shield'); break;
-        case 'lifeLost': playSkit(culprit(p), p); lostHeart(p, ev.left); Sound.play('lifeLost'); if (m.mode !== 'solo') say(who(p) + ' lost a life.'); cheer(p); break;
+        case 'lifeLost': playSkit(culprit(p), p); lostHeart(p, ev.left); Sound.play('lifeLost'); if (!m.oneTry) say(who(p) + ' lost a life.'); cheer(p); break;
         case 'levelUp': renderMusic(); session.fasterUntil = ui.clock + 1200; say('Faster! Level ' + (ev.level + 1) + '.'); break;
         case 'coopLevel':
           Art.setLevel(ev.level);

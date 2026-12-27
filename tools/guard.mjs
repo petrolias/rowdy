@@ -2,7 +2,7 @@
 // The rules in words are in AGENTS.md. Add a rule here as soon as somebody has to repeat it.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { runInThisContext } from 'node:vm';
-import { scripts, page, styles, characters, themes, languages, rules } from '../src/files.mjs';
+import { scripts, page, styles, characters, themes, languages, rules, platforms } from '../src/files.mjs';
 
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
 const no = (file, what) => wrong.push(`${file}: ${what}`);
@@ -22,7 +22,7 @@ const strip = s => s.replace(/\/\*[\s\S]*?\*\/|(^|[^:])\/\/[^\n]*/g, '$1');
 for (const f of rules) if (/\b(document|window\.(?!Rowdy)|RowdyUI|RowdyArt|RowdyScenes|RowdySound)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'the rules may not touch the page, the drawings or the sound');
 for (const f of rules) if (/Math\.random|Date\.now/.test(strip(read('src/' + f)))) no('src/' + f, 'the rules must give the same game every time: use the seeded numbers');
 for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
-const listed = new Set([...scripts, ...page.map(f => f), ...styles].map(f => 'src/' + f));
+const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles].map(f => 'src/' + f));
 for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f)) no(f, 'is in no list in src/files.mjs, so it never loads');
 for (const f of code) {
   const lines = read(f).split('\n').length, big = /art\.js|fonts|shell/.test(f);

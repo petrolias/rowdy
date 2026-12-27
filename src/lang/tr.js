@@ -176,6 +176,7 @@ RowdyLang.add('tr', 'Türkçe', {
   'Place': 'Mekân',
   'Play with': 'Kiminle',
   'Play': 'Oyna',
+  'Quick play': 'Hızlı oyun',
   'Players': 'Oyuncular',
   'Plop!': 'Şap!',
   'Press a button': 'Düğmeye bas',

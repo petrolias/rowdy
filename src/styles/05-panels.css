@@ -131,3 +131,5 @@
 .top li > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .top li.mine { background: var(--chosen); color: var(--chosen-ink); }
 @media (max-height: 500px) { .top { font-size: 13px; margin-top: 2px; } .top li { padding: 0 6px; } }
+.stars { margin: 2px 0 0; font-size: 34px; line-height: 1; letter-spacing: 4px; }
+@media (max-height: 500px) { .stars { font-size: 22px; } }

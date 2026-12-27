@@ -176,6 +176,7 @@ RowdyLang.add('zh', '简体中文', {
   'Place': '场景',
   'Play with': '操作方式',
   'Play': '开始',
+  'Quick play': '快速开始',
   'Players': '玩家',
   'Plop!': '扑通！',
   'Press a button': '请按按钮',

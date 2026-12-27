@@ -21,6 +21,7 @@
     } catch (e) { /* counting is never worth an error */ }
   }
 
+  var CAN_FULL = !!document.fullscreenEnabled && RowdyPlatform.fullscreen;
   var STORE = 'rowdy.v1';
   var STEP = 1000 / 60;
   var COUNT = [['3', 700], ['2', 700], ['1', 700], ['Shove!', 500]];

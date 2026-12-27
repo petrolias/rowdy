@@ -4,6 +4,6 @@ RowdyModes.add('solo', 5, function () {
   return {
     name: 'Alone',
     seats: [1, 1],
-    init: function (match) { match.players[0].target = null; match.hearts = match.players[0].lives = 1; }
+    init: function (match) { match.players[0].target = null; match.hearts = match.players[0].lives = 1; match.oneTry = true; }
   };
 });
