@@ -2,5 +2,5 @@
  * The flying back is in src/core/pocket.js (skills) and src/modes/potato.js (the potato). */
 RowdySkills.add('boomerang', 5, function () {
   'use strict';
-  return { name: 'Boomerang', on: 'guard', games: ['battle', 'potato'] };
+  return { name: 'Boomerang', on: 'guard', games: ['battle', 'clock', 'potato'] };
 });

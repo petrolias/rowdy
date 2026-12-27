@@ -5,6 +5,59 @@ RowdyModes.rivals = function (K) {
 
   function nothing() {}
 
+  // Eat your own waiting rows, oldest first. Returns what is left to send.
+  function cancel(player, power, events) {
+    var cancelled = 0;
+    for (var i = 0; power > 0 && i < player.queue.length;) {
+      var entry = player.queue[i];
+      if (entry.from === null) { i++; continue; } // the potato's blast cannot be cancelled
+      var n = Math.min(entry.rows, power);
+      entry.rows -= n;
+      power -= n;
+      cancelled += n;
+      if (entry.rows === 0) player.queue.splice(i, 1);
+    }
+    if (cancelled) {
+      player.stats.blocked += cancelled;
+      events.push({ type: 'blocked', p: player.id, kind: 'junk', amount: cancelled });
+    }
+    return power;
+  }
+
+  function send(match, sender, rows, events) {
+    if (sender.target === null) return;
+    var victim = match.players[sender.target];
+    var aimed = victim.easy ? Math.ceil(rows * B.easy.attacks) : rows;
+    sender.stats.sent += rows;
+    victim.stats.created += rows;
+    if (K.isShielded(match, victim)) {
+      victim.stats.voided += rows - aimed;
+      victim.stats.blocked += aimed;
+      events.push({ type: 'blocked', p: victim.id, kind: 'junk', amount: aimed });
+    } else {
+      var accepted = Math.max(0, Math.min(aimed, B.junk.waiting - K.queuedRows(victim)));
+      victim.stats.voided += rows - accepted;
+      if (accepted > 0) {
+        K.queueJunk(victim, accepted, sender.id, match.tick + K.sec(B.junk.warning));
+        events.push({ type: 'sentRows', p: sender.id, to: victim.id, n: accepted });
+      }
+    }
+    K.moveTargetOn(match, sender);
+  }
+
+  // Each cleared row falls on a rival, after cancelling rows that wait for you.
+  K.sendRows = function (match, clears, events) {
+    var sends = [];
+    clears.forEach(function (clear) {
+      var left = cancel(match.players[clear.p], clear.n, events);
+      if (left > 0) sends.push({ p: clear.p, rows: left });
+    });
+    // Simultaneous attacks arrive in random order so no seat is favoured.
+    if (sends.length > 1) K.shuffle(sends, match, 'rngMode');
+    sends.forEach(function (s) { send(match, match.players[s.p], s.rows, events); });
+  };
+
+
   function onLock(match, player, cells, events, locks) {
     var rows = K.fullRows(player), n = rows.length;
     if (n) {

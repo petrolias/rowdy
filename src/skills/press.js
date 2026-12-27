@@ -10,7 +10,7 @@ RowdySkills.add('press', 4, function (K) {
   }
 
   return {
-    name: 'Press', on: 'rival', games: ['battle'],
+    name: 'Press', on: 'rival', games: ['battle', 'clock', 'potato'],
     use: function (match, player, from, events) { K.startEffect(match, player, 'press', from, P.seconds, events); },
     start: fit,
     tick: fit

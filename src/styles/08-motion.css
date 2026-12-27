@@ -43,6 +43,26 @@
 .perform[data-move=tex] .arm.r { animation: lasso .3s 4 linear; }
 .perform[data-move=tiny] .fig { animation-name: mv-flex; }
 
+/* two more moves for everybody: which two is in src/ui/page/31-pick-neighbour.js */
+.perform[data-move^=x-] .fig { animation-name: mx-spin; }
+.perform[data-move=x-flip] .fig { transform-origin: 60px 66px; animation-name: mx-flip; }
+.perform[data-move=x-triple] .fig { animation-name: mx-triple; }
+.perform[data-move=x-dance] .fig { animation-name: mx-dance; }
+.perform[data-move=x-dance] .arm.l { animation: wave-l .15s 8 alternate ease-in-out; }
+.perform[data-move=x-dance] .arm.r { animation: wave-r .15s 8 alternate-reverse ease-in-out; }
+.perform[data-move=x-balloon] .fig { animation-name: mx-balloon; }
+.perform[data-move=x-peekaboo] .fig { animation-name: mx-peekaboo; }
+.perform[data-move=x-moonwalk] .fig { animation-name: mx-moonwalk; }
+.perform[data-move=x-cartwheel] .fig { transform-origin: 60px 66px; animation-name: mx-cartwheel; }
+@keyframes mx-spin { 15% { transform: scale(1.1, .86); } 35% { transform: translateY(-18px) scaleX(-1); } 55% { transform: translateY(-22px) scaleX(1); } 75% { transform: translateY(-12px) scaleX(-1); } 90% { transform: scale(1.08, .9); } }
+@keyframes mx-flip { 15% { transform: scale(1.1, .85); } 50% { transform: translateY(-34px) rotate(-180deg); } 82% { transform: rotate(-360deg); } 90% { transform: rotate(-360deg) scale(1.1, .88); } 100% { transform: rotate(-360deg); } }
+@keyframes mx-triple { 10%, 40%, 68% { transform: scale(1.14, .82); } 25% { transform: translateY(-16px); } 54% { transform: translateY(-24px); } 82% { transform: translateY(-36px) scale(.92, 1.1); } }
+@keyframes mx-dance { 12%, 44%, 76% { transform: translateX(-12px) rotate(-13deg); } 28%, 60%, 90% { transform: translateX(12px) rotate(13deg); } }
+@keyframes mx-balloon { 30%, 40% { transform: translateY(-14px) scale(1.3); } 55% { transform: translateY(-30px) scale(1.2) rotate(8deg); } 70% { transform: translateY(-20px) scale(.85) rotate(-8deg); } 85% { transform: scale(1.1, .86); } }
+@keyframes mx-peekaboo { 25%, 45% { transform: scale(1.2, .12); } 62% { transform: translateY(-24px) scale(.85, 1.25); } 78% { transform: scale(1.15, .85); } }
+@keyframes mx-moonwalk { 25% { transform: translateX(20px) skewX(12deg); } 50% { transform: translateX(-4px) skewX(12deg) translateY(-4px); } 70% { transform: translateX(-22px) skewX(12deg); } 85% { transform: translateX(-6px) skewX(-8deg); } }
+@keyframes mx-cartwheel { 25% { transform: translateX(-22px) rotate(-120deg); } 50% { transform: translate(0, -14px) rotate(-240deg); } 75%, 100% { transform: rotate(-360deg); } }
+
 /* the street on the first page: tap anybody in a window */
 #facade .lodger { cursor: pointer; }
 #facade .lodger .eyes { animation: blink calc(3.4s + var(--i, 0) * .23s) calc(var(--i, 0) * -.9s) infinite; }

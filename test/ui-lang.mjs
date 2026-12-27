@@ -55,8 +55,8 @@ for (const [w, h, touch] of [[390, 700, true], [1280, 800, false], [844, 390, tr
   await page.click('#play');
   for (const id of await page.evaluate(() => RowdyCast.LIST.map(c => c.id))) {
     await page.locator('.who-card').first().click(); await page.locator(`.face-pick[data-id=${id}]`).click();
-    const move = await page.evaluate(id => { const f = document.querySelector(`.face.perform[data-move=${id}] .fig`); return f ? getComputedStyle(f).animationName : ''; }, id);
-    ok(/^mv-/.test(move), id + ' has a move ' + move);
+    const move = await page.evaluate(id => { const f = document.querySelector(`.face-pick[data-id=${id}] .face.perform[data-move] .fig, .face.perform[data-move=${id}] .fig`); return f ? getComputedStyle(f).animationName : ''; }, id);
+    ok(/^m[vx]-/.test(move), id + ' has a move ' + move);
     await page.locator(`.face-pick[data-id=${id}]`).click(); // the second tap skips the show
     ok(await page.locator('.card.picker').isHidden(), id + ' closes at once on a second tap');
     await page.waitForTimeout(60);

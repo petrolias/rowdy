@@ -42,6 +42,34 @@
     session.fxLive = true;
   }
 
+  // a heart, seconds or rows were taken: say it big on that window, so nobody misses it
+  function loss(p, kind, label, left) {
+    var mod = session.mods[p] || session.mods[0], win = screenOf(p);
+    if (!mod || !win || !layout || !layout.ok) return;
+    var sr = $('stage').getBoundingClientRect(), r = win.win.getBoundingClientRect();
+    var box = el('div', 'loss ' + kind, $('stage'));
+    box.style.left = (r.left + r.width / 2 - sr.left) + 'px';
+    box.style.top = (r.top + r.height * 0.45 - sr.top) + 'px';
+    var big = el('span', 'big', box);
+    svg(big, icon(kind, 96));
+    if (kind === 'heart') svg(big, icon(kind, 96));
+    el('b', '', box, label);
+    if (left !== undefined) {
+      var row = el('span', 'left', box), slots = Math.max(session.match.hearts || 3, left);
+      for (var h = 0; h < slots; h++) svg(row, icon(h < left ? 'heart' : 'heartEmpty', 30));
+    }
+    mod.root.classList.remove('hurt');
+    void mod.root.offsetWidth; // start the shake again
+    mod.root.classList.add('hurt');
+    setTimeout(function () { box.remove(); mod.root.classList.remove('hurt'); }, 1800);
+  }
+
+  // after the funny scene, so that the heart is not hidden behind it
+  function lostHeart(p, left) {
+    var here = session, round = session.match, wait = here.skitUntil ? Math.max(0, here.skitUntil - ui.wall) : 0;
+    setTimeout(function () { if (session === here && session.match === round) loss(p, 'heart', '\u22121', left); }, wait);
+  }
+
   function handle(events, now) {
     if (!events.length) return;
     var m = session.match;
@@ -68,6 +96,7 @@
           if (ev.kind === 'time') {
             Sound.play('steal');
             fly(ev.to, p, 'steal', 1, undefined, now);
+            loss(ev.to, 'clock', '\u2212' + Math.round(ev.amount / 60));
             say(who(p) + ' stole ' + Math.round(ev.amount / 60) + ' seconds from ' + who(ev.to) + '.');
           } else if (ev.kind === 'potato') {
             Sound.play('throw');
@@ -99,7 +128,7 @@
           cheer(p);
           break;
         case 'blocked': Sound.play('shield'); break;
-        case 'lifeLost': playSkit(culprit(p), p); Sound.play('lifeLost'); say(who(p) + ' lost a life.'); cheer(p); break;
+        case 'lifeLost': playSkit(culprit(p), p); lostHeart(p, ev.left); Sound.play('lifeLost'); say(who(p) + ' lost a life.'); cheer(p); break;
         case 'levelUp': renderMusic(); session.fasterUntil = ui.clock + 1200; say('Faster! Level ' + (ev.level + 1) + '.'); break;
         case 'coopLevel':
           Art.setLevel(ev.level);
@@ -111,7 +140,7 @@
           cheer(0);
           break;
         case 'junkLand': Sound.play('drop'); break;
-        case 'boom': Sound.play('boom'); say('Boom! ' + who(p) + ' gets ' + ev.rows + ' rows.'); break;
+        case 'boom': if (ev.rows) loss(p, 'bomb', '+' + ev.rows); Sound.play('boom'); say('Boom! ' + who(p) + ' gets ' + ev.rows + ' rows.'); break;
         case 'squeezeStart':
           session.screens.forEach(function (mod) { mod.squeezeUntil = ui.clock + 3000; });
           say('Squeeze! The floor is rising.');
