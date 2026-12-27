@@ -18,6 +18,7 @@ const step = (m, spec = {}) => E.step(m, m.players.map((_, i) => spec[i] || { he
 const press = bits => ({ held: 0, pressed: bits });
 const run = (m, n, spec) => { let ev = []; for (let i = 0; i < n; i++) ev = ev.concat(step(m, spec)); return ev; };
 function mk(mode = 'battle', n = 2, o = {}) {
+  if (mode === 'solo') n = 1;
   const m = E.createMatch({
     mode, seed: o.seed ?? 99, lives: o.lives ?? 1, skills: o.skills ?? false, blocks: o.blocks,
     players: Array.from({ length: n }, (_, i) => ({ easy: !!(o.easy || []).includes(i) }))
@@ -69,7 +70,7 @@ function potato(n = 3) {
 
 test('the list of skills and the games they are in', () => {
   assert.deepStrictEqual(E.SKILLS.map(s => [s.id, s.on, s.games]), [
-    ['bomb', 'self', ['battle', 'clock', 'potato', 'coop']], ['rush', 'rival', ['battle', 'clock', 'potato']], ['cloud', 'rival', ['battle', 'clock', 'potato']],
+    ['bomb', 'self', ['battle', 'clock', 'potato', 'coop', 'solo']], ['rush', 'rival', ['battle', 'clock', 'potato']], ['cloud', 'rival', ['battle', 'clock', 'potato']],
     ['press', 'rival', ['battle', 'clock', 'potato']], ['boomerang', 'guard', ['battle', 'clock', 'potato']], ['clock', 'self', ['clock']]]);
 });
 
@@ -79,7 +80,7 @@ test('every 4th piece carries a skill of this game, the same for everybody', () 
     const seen = new Set();
     for (let k = 0; k < 600; k++) {
       m.players.forEach(p => { const f = m.shared || p; f.board.fill(0); f.links.fill(0); f.goods.fill(0); f.pocket.length = 0; if (p.piece && p.piece.good) seen.add(p.piece.good.id); });
-      if (mode !== 'coop') assert.deepStrictEqual(m.players[0].nextGoods, m.players[1].nextGoods);
+      if (m.players.length > 1 && mode !== 'coop') assert.deepStrictEqual(m.players[0].nextGoods, m.players[1].nextGoods);
       step(m, [press(A.SLAM), press(A.SLAM)]);
       run(m, 8);
       if (m.bomb) m.bomb.nextTick = 1e9;
@@ -348,7 +349,7 @@ test('together: random presses never make the pieces overlap, and replay the sam
 test('plain deals only the seven shapes over 500 pieces; all deals all twelve', () => {
   const Game = createRequire(import.meta.url)('../src/core/engine.js');
   for (const [blocks, want] of [['plain', 7], ['all', 12]]) for (const mode of Game.MODES) {
-    const m = Game.createMatch({ mode, seed: 31, blocks, players: [{}, {}] });
+    const m = Game.createMatch({ mode, seed: 31, blocks, players: mode === 'solo' ? [{}] : [{}, {}] });
     const seen = new Set(), count = [0, 0];
     for (let t = 0; count[0] < 500; t++) {
       for (const p of m.players) { const f = m.shared || p; f.board.fill(0); f.links.fill(0); p.queue = []; if (p.clock !== null) p.clock = 3000; }

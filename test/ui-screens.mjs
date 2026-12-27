@@ -21,7 +21,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await looksRight(page, tag + ' home');
   await page.click('#play');
   ok(await shown(page, '#cards') && await page.locator('[data-players="1"]').getAttribute('aria-pressed') === 'true', tag + ' one player at first');
-  ok(await page.locator('[data-cpu]').count() === 4 && await page.locator('input[name=easy]').count() === 1, tag + ' four faces, Easy only for you');
+  ok(await page.locator('[data-cpu]').count() === 5 && await page.locator('input[name=easy]').count() === 1, tag + ' alone and four faces, Easy only for you');
   await looksRight(page, tag + ' who');
   await page.click('[data-players="4"]');
   ok(await page.locator('.who-card').count() === 4 && await page.locator('[data-cpu]').count() === 0, tag + ' four neighbours');
@@ -102,7 +102,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.evaluate(() => { window.__ROWDY_HOWTO__ = true; });
   await page.click('#openHow');
   const cards = await page.locator('.how-dots i').count();
-  ok(cards === 10, tag + ' a card for every game and skill ' + cards);
+  ok(cards === 11, tag + ' a card for every game and skill ' + cards);
   for (let i = 1; i < cards; i++) { await page.click('.how-turn .right'); await looksRight(page, tag + ' how ' + i); }
   ok(await page.locator('.how-turn .right').isDisabled(), tag + ' the last card');
   await page.keyboard.press('ArrowLeft');

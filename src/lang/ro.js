@@ -237,4 +237,6 @@ RowdyLang.add('ro', 'Română', {
   'side by side': 'una lângă alta',
   'umbrella': 'umbrelă',
   '{0} wins the round': '{0} câștigă runda',
+  'Alone': 'Singur',
+  'Fill rows for points.': 'Umple rânduri pentru puncte.',
 });

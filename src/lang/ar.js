@@ -237,4 +237,6 @@ RowdyLang.add('ar', 'العربية', {
   'side by side': 'جنبًا إلى جنب',
   'umbrella': 'مظلة',
   '{0} wins the round': 'الفوز بالجولة لـ {0}',
+  'Alone': 'وحدك',
+  'Fill rows for points.': 'املأ الصفوف لتجمع النقاط.',
 });

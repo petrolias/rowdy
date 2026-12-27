@@ -309,6 +309,7 @@
 
   function startStage() {
     var s = copy(settings);
+    if (alone()) { s.solo = false; s.players = 1; s.mode = 'solo'; }
     count('/play/' + s.mode + '/' + s.players + '-players-' + s.kind);
     openStage(s);
     newRound();

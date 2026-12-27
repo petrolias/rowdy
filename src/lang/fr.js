@@ -237,4 +237,6 @@ RowdyLang.add('fr', 'Français', {
   'side by side': 'côte à côte',
   'umbrella': 'parapluie',
   '{0} wins the round': '{0} gagne la manche',
+  'Alone': 'En solo',
+  'Fill rows for points.': 'Remplis des lignes pour marquer.',
 });

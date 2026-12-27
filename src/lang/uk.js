@@ -237,4 +237,6 @@ RowdyLang.add('uk', 'Українська', {
   'side by side': 'поруч',
   'umbrella': 'парасоль',
   '{0} wins the round': '{0} бере раунд',
+  'Alone': 'Наодинці',
+  'Fill rows for points.': 'Заповнюй ряди та набирай очки.',
 });

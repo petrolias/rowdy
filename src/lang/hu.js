@@ -237,4 +237,6 @@ RowdyLang.add('hu', 'Magyar', {
   'side by side': 'egymás mellett',
   'umbrella': 'esernyő',
   '{0} wins the round': '{0} nyeri a kört',
+  'Alone': 'Egyedül',
+  'Fill rows for points.': 'Tölts meg sorokat a pontokért.',
 });

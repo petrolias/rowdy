@@ -237,4 +237,6 @@ RowdyLang.add('tr', 'Türkçe', {
   'side by side': 'yan yana',
   'umbrella': 'şemsiye',
   '{0} wins the round': 'Turu {0} kazandı',
+  'Alone': 'Tek başına',
+  'Fill rows for points.': 'Sıraları doldur, puan topla.',
 });

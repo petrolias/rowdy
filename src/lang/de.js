@@ -237,4 +237,6 @@ RowdyLang.add('de', 'Deutsch', {
   'side by side': 'nebeneinander',
   'umbrella': 'Schirm',
   '{0} wins the round': '{0} gewinnt die Runde',
+  'Alone': 'Allein',
+  'Fill rows for points.': 'Fülle Reihen für Punkte.',
 });

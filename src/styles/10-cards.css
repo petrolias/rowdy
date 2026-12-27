@@ -29,7 +29,8 @@
 .heads .n1 .head { width: 80%; }
 .heads b { font: 400 22px/1 var(--display); }
 .seats { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 8px; width: 100%; max-width: calc(var(--n, 2) * 140px); }
-.levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 420px; }
+.levels .pic .head svg { width: 100%; height: auto; }
+.levels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 420px; }
 .levels .pic { width: 56px; max-width: 100%; }
 .levels b { font-size: 14px; }
 

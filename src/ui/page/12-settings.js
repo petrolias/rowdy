@@ -20,7 +20,7 @@
   function takeSettings(data) {
     if (!data || typeof data !== 'object') return;
     if ([2, 3, 4].indexOf(data.players) >= 0) settings.players = data.players;
-    if (window.RowdyBot.LEVELS.indexOf(data.cpu) >= 0) settings.cpu = data.cpu;
+    if (data.cpu === 'none' || window.RowdyBot.LEVELS.indexOf(data.cpu) >= 0) settings.cpu = data.cpu;
     if (typeof data.solo === 'boolean') settings.solo = data.solo;
     else if ([2, 3, 4].indexOf(data.players) >= 0) settings.solo = false;
     if (settings.players !== 2) settings.solo = false;

@@ -237,4 +237,6 @@ RowdyLang.add('nl', 'Nederlands', {
   'side by side': 'naast elkaar',
   'umbrella': 'paraplu',
   '{0} wins the round': '{0} wint de ronde',
+  'Alone': 'Alleen',
+  'Fill rows for points.': 'Vul rijen en scoor punten.',
 });

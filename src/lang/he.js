@@ -237,4 +237,6 @@ RowdyLang.add('he', 'עברית', {
   'side by side': 'זה לצד זה',
   'umbrella': 'מטרייה',
   '{0} wins the round': 'הניצחון בסיבוב הולך ל־{0}',
+  'Alone': 'לבד',
+  'Fill rows for points.': 'מלאו שורות וצברו נקודות.',
 });
