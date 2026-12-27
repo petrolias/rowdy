@@ -22,10 +22,10 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 2. **Beat the clock.** Everybody has a clock. Every row you clear takes time from a rival. Your clock at zero costs a life.
 3. **Hot potato.** One potato, one fuse. Clear a row to throw it next door. Whoever holds it when it goes off gets junk.
 
-**Beat the clock and Hot potato come in two kinds, chosen with the blocks:**
+**In Beat the clock and Hot potato the rows you clear never fall on a rival: they only take time or throw the potato. Both come in two kinds, chosen with the blocks:**
 
-- **Bricks (simple):** only the bomb. No rows fall on rivals and there is no other skill.
-- **Rowdy (full):** rows you clear also fall on a rival, as in Battle, and all skills are in play: bomb, rush, cloud, press, boomerang (it also throws the potato back), and in Beat the clock the clock.
+- **Bricks (simple):** only the bomb, and in Beat the clock also the clock.
+- **Rowdy (full):** all skills are in play: bomb, rush, cloud, press, boomerang (it also throws the potato back), and in Beat the clock the clock.
 
 Battle always has everything, with either kind of blocks.
 

@@ -1,4 +1,4 @@
-/* Hot potato: one potato, one fuse. Clear a row to throw it next door. Bricks: only bombs. Rowdy: all skills, and rows fly too. */
+/* Hot potato: one potato, one fuse. Clear a row to throw it next door. No rows fly. Bricks: only bombs. Rowdy: all skills. */
 RowdyModes.add('potato', 3, function (K) {
   'use strict';
   var B = K.B, H = K.H, W = K.W, isShielded = K.isShielded, randomInt = K.randomInt, sec = K.sec;
@@ -71,7 +71,6 @@ RowdyModes.add('potato', 3, function (K) {
     },
     onClears: function (match, clears, events) {
       var bomb = match.bomb;
-      if (match.blocks === 'all') K.sendRows(match, clears, events); // Rowdy: rows fly too
       if (!bomb.live) return;
       var holder = bomb.holder;
       // first the holder's pass, then everyone else's cuts

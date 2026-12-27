@@ -659,9 +659,9 @@ test('saved keys without a left turn are kept', () => {
   assert.equal(new Set(all).size, all.length);
 });
 
-test('beat the clock and hot potato: rows fall on a rival with Rowdy, not with Bricks', () => {
-  for (const mode of ['clock', 'potato']) for (const [blocks, falls] of [['plain', false], ['all', true]]) {
+test('beat the clock and hot potato: no row ever falls on a rival', () => {
+  for (const mode of ['clock', 'potato']) for (const blocks of ['plain', 'all']) {
     const m = mk(mode, 2, { blocks });
-    assert.strictEqual(of(clear(m, { 0: 2 }), 'sentRows').length > 0 || of(run(m, 60), 'sentRows').length > 0, falls, mode + ' ' + blocks);
+    assert.strictEqual(of(clear(m, { 0: 2 }), 'sentRows').length > 0 || of(run(m, 60), 'sentRows').length > 0, false, mode + ' ' + blocks);
   }
 });

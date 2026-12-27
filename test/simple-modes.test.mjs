@@ -1,4 +1,4 @@
-// Beat the clock and Hot potato: simple with Bricks, everything with Rowdy.
+// Beat the clock and Hot potato: simple with Bricks (the clock only in its own game), everything with Rowdy.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -22,10 +22,11 @@ function dealt(mode, blocks) {
 }
 
 for (const mode of ['clock', 'potato']) {
-  test(mode + ' with Bricks hands out only bombs', () => assert.deepEqual([...dealt(mode, 'plain').seen], ['bomb']));
+  const simple = mode === 'clock' ? ['bomb', 'clock'] : ['bomb'];
+  test(mode + ' with Bricks hands out only ' + simple.join(' and '), () => assert.deepEqual([...dealt(mode, 'plain').seen].sort(), simple));
   test(mode + ' with Rowdy hands out the other skills too', () => {
     const { seen } = dealt(mode, 'all');
-    for (const id of ['bomb', 'rush', 'cloud', 'press', 'boomerang']) assert.ok(seen.has(id), id);
+    for (const id of ['bomb', 'rush', 'cloud', 'press', 'boomerang', ...(mode === 'clock' ? ['clock'] : [])]) assert.ok(seen.has(id), id);
   });
 }
 
