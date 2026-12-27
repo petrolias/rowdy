@@ -31,8 +31,8 @@ Battle always has everything, with either kind of blocks.
 
 ### Alone (1 player)
 - One window, no rival and no computer. Both key sets work.
-- Fill rows for points; the game speeds up with time. It ends when the hearts are gone.
-- The score and the best score on this device are shown. The only skill is the bomb.
+- Fill rows for points; the game speeds up with time. There are no hearts: a full window ends the game.
+- The five best games are kept in this browser only and shown at the end. The only skill is the bomb.
 
 ### Together (2 players)
 Two pieces fall into one wide window, one for each player. The score is shared. Every 10 rows is a new level: pieces fall faster and the bricks change colour a little. Skill: bomb, in a shared pocket. The game ends when the pile reaches the top and no hearts are left. There is no loser: the end screen shows level, score and the best score on this device.

@@ -41,7 +41,7 @@
 .htext { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding: 1px 5px 2px; }
 .r1, .r2 { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
 .head .name { font-size: 16px; }
-.points { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.points { font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
 .lives { display: inline-flex; gap: 1px; }
 .lives svg { display: block; }
 .pots { display: inline-flex; gap: 0; align-items: center; }
@@ -73,7 +73,7 @@
 /* score and level */
 .points, .level { display: inline-flex; align-items: baseline; justify-content: center; gap: 3px; white-space: nowrap; }
 .points small, .level small { font-size: 13px; font-weight: 400; }
-.level { font-weight: 700; font-size: 13px; }
+.level { font-weight: 700; font-size: 15px; }
 .lv-short, .faster, .head.shortlv .lv-long, .tally.slim .lv-long { display: none; }
 .head.shortlv .lv-short, .tally.slim .lv-short, .level.is-faster .faster { display: inline; }
 .level.level.is-faster > :not(.faster) { display: none; }
@@ -95,7 +95,9 @@
 .head.compact { gap: 3px; }
 .head.compact .htext { padding-left: 2px; padding-right: 2px; }
 .head.compact .htext, .head.compact .r1, .head.compact .r2 { column-gap: 3px; }
-.head.compact .name, .head.compact .points { font-size: 13px; }
+.head.compact .name { font-size: 13px; }
+.head.compact .points { font-size: 13px; }
+.head.compact .level { font-size: 13px; }
 .head.compact .level, .head.compact .points { gap: 2px; }
 .head.compact .pots svg { width: 11px; height: 11px; }
 .head.compact .lives svg { width: 20px; height: 20px; }
@@ -255,4 +257,11 @@
 @media (prefers-reduced-motion: reduce) { .loss .big .svg, .mod.hurt .win { animation: none !important; } }
 
 /* alone: no rounds to win and nobody to aim at */
-.mode-solo .head .pots, .mode-solo .head .tgt { display: none; }
+/* and only one try, so the score and the level take the room, big */
+.mode-solo .head .pots, .mode-solo .head .tgt, .mode-solo .head .lives, .mode-solo .head .name, .mode-solo .head .r1, .mode-solo .head > .badge { display: none; }
+.mode-solo .head .r2 { gap: 10px; line-height: 1.25; }
+.mode-solo .head .htext { padding-left: 1px; padding-right: 1px; }
+.mode-solo .head .points { font-size: 26px; }
+.mode-solo .head .level { font-size: 20px; }
+.mode-solo .head.compact .points { font-size: 22px; }
+.mode-solo .head.compact .level { font-size: 17px; }
