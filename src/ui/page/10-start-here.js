@@ -31,7 +31,8 @@
       more: 'Bricks: only bombs. Rowdy: all powers, and rows fly too.' },
     { id: 'potato', name: 'Hot potato', rule: 'Clear a row to throw the potato next door.',
       more: 'Bricks: only bombs. Rowdy: all powers, and rows fly too.' },
-    { id: 'coop', name: 'Together', rule: 'Two players fill rows in one wide window.' }
+    { id: 'coop', name: 'Together', rule: 'Two players fill rows in one wide window.' },
+    { id: 'solo', name: 'Alone', rule: 'Fill rows for points.' }
   ];
   var BEST = 'rowdy.best';
   var PLACES = Scenes ? Scenes.LIST : [];

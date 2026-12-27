@@ -237,4 +237,6 @@ RowdyLang.add('da', 'Dansk', {
   'side by side': 'side om side',
   'umbrella': 'paraply',
   '{0} wins the round': '{0} vinder runden',
+  'Alone': 'Alene',
+  'Fill rows for points.': 'Fyld rækker og få point.',
 });

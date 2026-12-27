@@ -237,4 +237,6 @@ RowdyLang.add('ko', '한국어', {
   'side by side': '나란히',
   'umbrella': '우산',
   '{0} wins the round': '{0} 라운드 승리',
+  'Alone': '혼자',
+  'Fill rows for points.': '줄을 채워 점수를 얻어요.',
 });

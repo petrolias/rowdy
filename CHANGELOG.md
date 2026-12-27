@@ -2,6 +2,10 @@
 
 Κάθε νέο πράγμα φτιάχνεται σε δικό του branch με όνομα `feature/...`. Μπαίνει στο `main`, άρα και online, μόνο όταν το εγκρίνει ο ιδιοκτήτης. Ό,τι είναι σε `feature/...` branch περιμένει έγκριση. Η έκδοση φαίνεται στο κάτω μέρος της αρχικής σελίδας, και οι δοκιμαστικές εκδόσεις γράφουν δίπλα και το branch τους.
 
+## 4.2.0
+
+- Play alone: with one player, "Alone" gives one window and no computer. Score and best score.
+
 ## 4.1.0, branch `feature/countries-and-simple-modes`
 
 - Beat the clock and Hot potato: with Bricks only the bomb, and no rows fall on rivals. With Rowdy every skill, and cleared rows fall on a rival too. Battle is unchanged.

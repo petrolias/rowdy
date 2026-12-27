@@ -60,20 +60,21 @@
       b.classList.add('n' + n);
       ariaLabel(b, n === 1 ? '1 player' : n + ' players');
     });
-    var size = screenSize(), state = fitState({ w: size.w, h: size.h, players: settings.players, kind: settings.kind, arr: settings.arr,
+    var size = screenSize(), state = fitState({ w: size.w, h: size.h, players: alone() ? 1 : settings.players, kind: settings.kind, arr: settings.arr,
       safe: safeArea(), item: settings.skills, long: longSide() });
     if (state !== 'ok') el('p', 'note strong', box, state === 'rotate' ? 'Turn the screen to fit everybody.' : 'This needs a bigger screen.').id = 'crowdNote';
 
     var seatsBox = el('div', 'seats live', box);
     seatsBox.id = 'seats';
-    seatsBox.style.setProperty('--n', settings.players);
-    for (var p = 0; p < settings.players; p++) seatCard(seatsBox, p);
+    var shown = alone() ? 1 : settings.players;
+    seatsBox.style.setProperty('--n', shown);
+    for (var p = 0; p < shown; p++) seatCard(seatsBox, p);
 
     if (settings.solo) {
       var levels = el('div', 'levels', box);
-      window.RowdyBot.LEVELS.forEach(function (level) {
-        var name = level.charAt(0).toUpperCase() + level.slice(1);
-        var b = pick(levels, 'cpu' + level, settings.cpu === level, levelFace(level), name, function () {
+      ['none'].concat(window.RowdyBot.LEVELS).forEach(function (level) {
+        var name = level === 'none' ? 'Alone' : level.charAt(0).toUpperCase() + level.slice(1);
+        var b = pick(levels, 'cpu' + level, settings.cpu === level, level === 'none' ? head(0) : levelFace(level), name, function () {
           settings.cpu = level;
           saveSettings();
           renderSetup();

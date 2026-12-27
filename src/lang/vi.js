@@ -237,4 +237,6 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'side by side': 'cạnh nhau',
   'umbrella': 'ô',
   '{0} wins the round': '{0} thắng ván này',
+  'Alone': 'Một mình',
+  'Fill rows for points.': 'Lấp đầy hàng để ghi điểm.',
 });

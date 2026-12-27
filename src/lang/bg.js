@@ -237,4 +237,6 @@ RowdyLang.add('bg', 'Български', {
   'side by side': 'едно до друго',
   'umbrella': 'чадър',
   '{0} wins the round': '{0} печели рунда',
+  'Alone': 'Сам',
+  'Fill rows for points.': 'Пълни редове за точки.',
 });

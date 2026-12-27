@@ -237,4 +237,6 @@ RowdyLang.add('ru', 'Русский', {
   'side by side': 'рядом',
   'umbrella': 'зонт',
   '{0} wins the round': '{0} берёт раунд',
+  'Alone': 'Один',
+  'Fill rows for points.': 'Заполняй ряды и набирай очки.',
 });

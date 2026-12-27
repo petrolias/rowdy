@@ -9,10 +9,14 @@
   function screenSize() { return { w: window.innerWidth, h: window.innerHeight }; }
   function longSide() { var sc = window.screen || {}; return Math.max(sc.width || 0, sc.height || 0); }
   function playersShown() { return settings.solo ? 1 : settings.players; }
-  // Together needs two people
-  function gamesNow() { return MODES.filter(function (m) { return m.id !== 'coop' || playersShown() === 2; }); }
+  // Together needs two people; Alone is chosen with the players, not here
+  function gamesNow() { return MODES.filter(function (m) { return m.id !== 'solo' && (m.id !== 'coop' || playersShown() === 2); }); }
+
+  // one person with no computer: one window, and no game to choose
+  function alone() { return settings.solo && settings.cpu === 'none'; }
 
   function go(step) {
+    if (step === 2 && alone()) step = view.step < 2 ? 3 : 1;
     view.step = step;
     view.tab = null;
     view.key = '';

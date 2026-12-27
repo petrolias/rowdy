@@ -237,4 +237,6 @@ RowdyLang.add('el', 'Ελληνικά', {
   'side by side': 'δίπλα δίπλα',
   'umbrella': 'ομπρέλα',
   '{0} wins the round': 'Νίκη στον γύρο: {0}',
+  'Alone': 'Μόνος',
+  'Fill rows for points.': 'Γέμισε γραμμές και μάζεψε πόντους.',
 });
