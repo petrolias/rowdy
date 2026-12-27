@@ -1,4 +1,4 @@
-/* Beat the clock: every row you clear takes time from a rival. An empty clock costs a heart. Skills: bomb, clock. */
+/* Beat the clock: every row you clear takes time from a rival. An empty clock costs a heart. Bricks: only bombs. Rowdy: all skills, and rows fly too. */
 RowdyModes.add('clock', 2, function (K) {
   'use strict';
   var B = K.B, sec = K.sec, C = B.clock;
@@ -23,6 +23,7 @@ RowdyModes.add('clock', 2, function (K) {
       match.players.forEach(function (p) { p.clock = sec(p.easy ? B.easy.clock : C.start); });
     },
     onClears: function (match, clears, events) {
+      if (match.blocks === 'all') K.sendRows(match, clears, events); // Rowdy: rows fly too
       var clocks = clocksOf(match); // everything is judged on the clocks before any of it
       var asked = [0, 0, 0, 0], takes = [];
       clears.forEach(function (clear) {

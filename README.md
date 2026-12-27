@@ -42,12 +42,14 @@ art              the pictures as SVG
 ```
 
 ## Assets
+
+**[See all the pictures](art/README.md)**: characters, themes, pets.
 Everything is made for this game and is drawn or composed in code.
 
 | Asset | Source | As files |
 |---|---|---|
 | Characters, three moods each | `src/characters` | `art/characters/*.svg` |
-| Themes: street, backdrop, pet | `src/themes/*/theme.js` | `art/places/*.svg` |
+| Themes: street, backdrop, card, winner, pet | `src/themes/*/theme.js` | `art/places/*.svg` |
 | Colours | `src/themes`, `src/characters` | `art/colours.json` |
 | Blocks and icons | `src/drawing/art.js` | |
 | Tunes | `src/themes/*/music.js` | |

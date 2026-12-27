@@ -74,7 +74,7 @@
     }
 
     function fillNext(match, player) {
-      var skills = match.skills ? K.skillsIn(match.mode) : [];
+      var skills = match.skills ? K.skillsIn(match) : [];
       while (player.next.length < 2) {
         var drawn = drawPiece(player, skills);
         player.next.push(drawn.type);

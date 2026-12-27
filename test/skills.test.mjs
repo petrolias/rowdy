@@ -19,7 +19,7 @@ const press = bits => ({ held: 0, pressed: bits });
 const run = (m, n, spec) => { let ev = []; for (let i = 0; i < n; i++) ev = ev.concat(step(m, spec)); return ev; };
 function mk(mode = 'battle', n = 2, o = {}) {
   const m = E.createMatch({
-    mode, seed: o.seed ?? 99, lives: o.lives ?? 1, skills: o.skills ?? false,
+    mode, seed: o.seed ?? 99, lives: o.lives ?? 1, skills: o.skills ?? false, blocks: o.blocks,
     players: Array.from({ length: n }, (_, i) => ({ easy: !!(o.easy || []).includes(i) }))
   });
   run(m, 8);
@@ -69,8 +69,8 @@ function potato(n = 3) {
 
 test('the list of skills and the games they are in', () => {
   assert.deepStrictEqual(E.SKILLS.map(s => [s.id, s.on, s.games]), [
-    ['bomb', 'self', ['battle', 'clock', 'potato', 'coop']], ['rush', 'rival', ['battle']], ['cloud', 'rival', ['battle']],
-    ['press', 'rival', ['battle']], ['boomerang', 'guard', ['battle', 'potato']], ['clock', 'self', ['clock']]]);
+    ['bomb', 'self', ['battle', 'clock', 'potato', 'coop']], ['rush', 'rival', ['battle', 'clock', 'potato']], ['cloud', 'rival', ['battle', 'clock', 'potato']],
+    ['press', 'rival', ['battle', 'clock', 'potato']], ['boomerang', 'guard', ['battle', 'clock', 'potato']], ['clock', 'self', ['clock']]]);
 });
 
 test('every 4th piece carries a skill of this game, the same for everybody', () => {
@@ -227,7 +227,7 @@ test('a shield stops skills, time theft and the potato', () => {
   assert.deepStrictEqual(of(use(m, 0), 'blocked'), [{ type: 'blocked', p: 1, kind: 'skill', id: 'rush' }]);
   assert.strictEqual(m.players[1].effects.rush, null);
   m = mk('clock'); m.players[1].shieldUntil = m.tick + 99;
-  assert.strictEqual(of(clear(m, { 0: 4 }), 'blocked')[0].kind, 'time');
+  assert.ok(of(clear(m, { 0: 4 }), 'blocked').some(e => e.kind === 'time'));
   m = potato(); m.players[1].shieldUntil = m.tick + 99;
   clear(m, { 0: 1 });
   assert.strictEqual(m.bomb.holder, 2);
@@ -656,4 +656,11 @@ test('saved keys without a left turn are kept', () => {
   assert.equal(out.A.TURNL, 'KeyC'); // V and M stay with B and C, Z is taken
   const all = Input.SETS.flatMap(n => Object.values(out[n]));
   assert.equal(new Set(all).size, all.length);
+});
+
+test('beat the clock and hot potato: rows fall on a rival with Rowdy, not with Bricks', () => {
+  for (const mode of ['clock', 'potato']) for (const [blocks, falls] of [['plain', false], ['all', true]]) {
+    const m = mk(mode, 2, { blocks });
+    assert.strictEqual(of(clear(m, { 0: 2 }), 'sentRows').length > 0 || of(run(m, 60), 'sentRows').length > 0, falls, mode + ' ' + blocks);
+  }
 });

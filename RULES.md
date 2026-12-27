@@ -19,8 +19,15 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 ## 3. The games
 ### Against each other (2 to 4 players, or 1 against the computer)
 1. **Battle.** Every row you clear goes to a rival, one for one. It drops on the pile as a row of junk with one gap. Rows removed by a bomb are not sent. Rows waiting to fall on you are cancelled by rows you clear. Skills: bomb, rush, cloud, press, boomerang.
-2. **Beat the clock.** Everybody has a clock. Every row you clear takes time from a rival. Your clock at zero costs a life. Skills: bomb, clock.
-3. **Hot potato.** One potato, one fuse. Clear a row to throw it next door. Whoever holds it when it goes off gets junk. Skills: bomb, boomerang (throws the potato straight back).
+2. **Beat the clock.** Everybody has a clock. Every row you clear takes time from a rival. Your clock at zero costs a life.
+3. **Hot potato.** One potato, one fuse. Clear a row to throw it next door. Whoever holds it when it goes off gets junk.
+
+**Beat the clock and Hot potato come in two kinds, chosen with the blocks:**
+
+- **Bricks (simple):** only the bomb. No rows fall on rivals and there is no other skill.
+- **Rowdy (full):** rows you clear also fall on a rival, as in Battle, and all skills are in play: bomb, rush, cloud, press, boomerang (it also throws the potato back), and in Beat the clock the clock.
+
+Battle always has everything, with either kind of blocks.
 
 ### Together (2 players)
 Two pieces fall into one wide window, one for each player. The score is shared. Every 10 rows is a new level: pieces fall faster and the bricks change colour a little. Skill: bomb, in a shared pocket. The game ends when the pile reaches the top and no hearts are left. There is no loser: the end screen shows level, score and the best score on this device.

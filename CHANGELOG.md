@@ -2,6 +2,17 @@
 
 Κάθε νέο πράγμα φτιάχνεται σε δικό του branch με όνομα `feature/...`. Μπαίνει στο `main`, άρα και online, μόνο όταν το εγκρίνει ο ιδιοκτήτης. Ό,τι είναι σε `feature/...` branch περιμένει έγκριση. Η έκδοση φαίνεται στο κάτω μέρος της αρχικής σελίδας, και οι δοκιμαστικές εκδόσεις γράφουν δίπλα και το branch τους.
 
+## 4.1.0, branch `feature/countries-and-simple-modes`
+
+- Beat the clock and Hot potato: with Bricks only the bomb, and no rows fall on rivals. With Rowdy every skill, and cleared rows fall on a rival too. Battle is unchanged.
+- Seven new countries: Netherlands, Belgium, Spain, Germany, Cyprus, Australia, Africa.
+- Five new places: Silly poop, Carnival party, Kite day, Cosy fireplace, Dragon festival.
+- A new character, Poopy.
+- Every character has three moves; each tap shows the next one.
+- Bigger hearts. A lost heart, lost seconds and a potato blast are shown big on your own window.
+- `docs/THEMES.md`: how artists make a new theme.
+- `art/README.md`: all the pictures, browsable on GitHub.
+
 ## 4.0.0, branch `feature/v4`
 
 - Bricks mode uses only the seven simple shapes. Rowdy has its own extra pieces.

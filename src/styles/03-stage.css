@@ -67,7 +67,7 @@
 .arr-split .head .badge svg { width: 14px; height: 14px; }
 .arr-split .head .name { display: none; }
 .arr-split .pots svg { width: 12px; height: 12px; }
-.arr-split .lives svg { width: 15px; height: 15px; }
+.arr-split .lives svg { width: 20px; height: 20px; }
 .mod.arr-split .awning .clock { font-size: 15px; padding: 0 4px; border-width: 2px; }
 
 /* score and level */
@@ -98,10 +98,11 @@
 .head.compact .name, .head.compact .points { font-size: 13px; }
 .head.compact .level, .head.compact .points { gap: 2px; }
 .head.compact .pots svg { width: 11px; height: 11px; }
-.head.compact .lives svg { width: 14px; height: 14px; }
+.head.compact .lives svg { width: 20px; height: 20px; }
 .head.compact .tgt > .svg { display: none; }
 .head.compact .tgt .badge { width: 15px; height: 15px; }
 .head.compact .tgt .badge svg { width: 10px; height: 10px; }
+.head.smallhearts .lives svg { width: 14px; height: 14px; }
 .head.nobadge > .badge { display: none; }
 .head.noname .name { display: none; }
 .head.tinypots .pots > .svg { display: none; }
@@ -199,6 +200,7 @@
 /* hearts: a lost one breaks and stays as an outline */
 .lives { color: #E8364B; }
 .lives .svg.broke { animation: broke 0.6s ease-out both; }
+.head.measuring .lives .svg.broke { animation: none; }
 @keyframes broke { 0% { transform: scale(1.7) rotate(0); } 30% { transform: scale(1.5) rotate(-22deg); } 60% { transform: scale(1.3) rotate(18deg); } }
 
 /* the theme: its pet sits on every window and jumps when something big happens; another one runs past behind */
@@ -234,3 +236,20 @@
   .card.match .best { display: none; }
   .card.match .actions { flex-direction: row; justify-content: center; margin-top: 6px; }
 }
+
+/* something was taken from you: said big, on your own window */
+.loss { position: absolute; z-index: 8; transform: translate(-50%, -50%); pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 0; animation: loss 1.8s ease-out both; }
+.loss .big { position: relative; width: 96px; height: 96px; }
+.loss .big .svg { position: absolute; inset: 0; }
+.loss .big svg { width: 100%; height: 100%; }
+.loss.heart .big .svg:first-child { clip-path: polygon(0 0, 52% 0, 40% 35%, 58% 55%, 46% 100%, 0 100%); animation: half-l 1.8s ease-in both; }
+.loss.heart .big .svg + .svg { clip-path: polygon(52% 0, 100% 0, 100% 100%, 46% 100%, 58% 55%, 40% 35%); animation: half-r 1.8s ease-in both; }
+.loss b { line-height: 1.1; font-size: 40px; color: #FFFFFF; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; direction: ltr; }
+.loss .left { display: flex; gap: 2px; }
+.loss .left svg { width: 30px; height: 30px; display: block; }
+.mod.hurt .win { animation: hurt .5s 2 ease-in-out; }
+@keyframes loss { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); } 20%, 80% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -30%) scale(.9); } }
+@keyframes half-l { 0%, 30% { transform: none; } 100% { transform: translate(-22px, 26px) rotate(-30deg); } }
+@keyframes half-r { 0%, 30% { transform: none; } 100% { transform: translate(22px, 26px) rotate(30deg); } }
+@keyframes hurt { 25% { transform: translateX(-7px); filter: saturate(.3) brightness(.8); } 75% { transform: translateX(7px); } }
+@media (prefers-reduced-motion: reduce) { .loss .big .svg, .mod.hurt .win { animation: none !important; } }

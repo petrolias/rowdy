@@ -12,13 +12,26 @@
     return s + '</svg>';
   }
 
-  // the chosen neighbour does its own move, then `done` runs
+  // Everybody has three moves: their own, and two more. Each tap shows the next one.
+  var MORE_MOVES = {
+    moon: ['flip', 'balloon'], bolt: ['spin', 'moonwalk'], clover: ['triple', 'peekaboo'], fish: ['flip', 'dance'],
+    yiayia: ['dance', 'spin'], robo: ['peekaboo', 'moonwalk'], yeti: ['balloon', 'triple'], spike: ['cartwheel', 'dance'],
+    inky: ['spin', 'balloon'], donut: ['triple', 'peekaboo'], kiki: ['cartwheel', 'flip'], zog: ['peekaboo', 'spin'],
+    bruno: ['moonwalk', 'cartwheel'], diva: ['dance', 'flip'], gus: ['balloon', 'moonwalk'], lola: ['cartwheel', 'triple'],
+    tex: ['triple', 'spin'], tiny: ['flip', 'dance'], poop: ['peekaboo', 'dance']
+  }, taken = {};
+  function moveOf(id) {
+    taken[id] = taken[id] === undefined ? 0 : (taken[id] + 1) % 3;
+    return taken[id] && MORE_MOVES[id] ? 'x-' + MORE_MOVES[id][taken[id] - 1] : id;
+  }
+
+  // the chosen neighbour does one of its moves, then `done` runs
   function perform(face, id, done) {
     if (calm()) { done(); return; }
     face.innerHTML = burst(id) + Cast.portrait(id, 'happy');
     face.classList.remove('peek');
     face.classList.add('perform');
-    face.setAttribute('data-move', id);
+    face.setAttribute('data-move', moveOf(id));
     setTimeout(done, 1250);
   }
 
@@ -28,6 +41,9 @@
     if (!who || who.classList.contains('perform')) return;
     Sound.unlock(); Sound.play('ready');
     if (calm()) return;
+    var id = who.getAttribute('data-who') || who.getAttribute('data-move');
+    who.setAttribute('data-who', id);
+    who.setAttribute('data-move', moveOf(id));
     who.classList.add('perform');
     setTimeout(function () { who.classList.remove('perform'); }, 1250);
   }

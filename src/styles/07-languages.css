@@ -2,4 +2,4 @@
 #openLanguages .tongue { font-size: 16px; }
 .tongues { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 14px 0; }
 .tongues .btn { font-family: inherit; font-weight: 700; font-size: 16px; padding: 8px 6px; }
-.note, .how-line, .tut-bubble, .btn, legend, .strong, .card p, .card h2 { unicode-bidi: plaintext; }
+.note, .how-line, .how-more, .tut-bubble, .btn, legend, .strong, .card p, .card h2 { unicode-bidi: plaintext; }
