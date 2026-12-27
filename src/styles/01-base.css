@@ -1,0 +1,58 @@
+/* Rowdy: flat paint, bottle-ink outlines, light from the top left.
+   The colours below are the City block. ui.js overwrites them from RowdyScenes.tokens when the place changes. */
+:root {
+  color-scheme: light;
+  --wall: #F4A9B8; --wall-deep: #E98FA2; --wall-ink: #0E3B32; --ink: #0E3B32;
+  --day: #E4F3EC; --day-b: #CFE6DB; --card: #BF8F5E; --shutter: #2F8F74; --shutter-b: #52AB91;
+  --button: #FFFFFF; --button-ink: #0E3B32; --chosen: #0E3B32; --chosen-ink: #FFFFFF; --title-shadow: #FFFFFF;
+  --brick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64'%3E%3Cpath d='M8 16h30M70 16h18M40 48h24M96 48h20' stroke='%23E98FA2' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --c0: #1D4FB8; --on0: #FFFFFF; --c1: #FFC928; --on1: #0E3B32; --c2: #7FE0C0; --on2: #0E3B32; --c3: #D93A2B; --on3: #FFFFFF;
+  --display: "Gasoek One", "Arial Black", Impact, sans-serif;
+  --text: "Atkinson Hyperlegible", Verdana, sans-serif;
+}
+.p0, .from0 { --c: var(--c0); --on: var(--on0); }
+.p1, .from1 { --c: var(--c1); --on: var(--on1); }
+.p2, .from2 { --c: var(--c2); --on: var(--on2); }
+.p3, .from3 { --c: var(--c3); --on: var(--on3); }
+.from-bomb { --c: var(--ink); --on: var(--button); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--wall);
+  color: var(--wall-ink);
+  font: 16px/1.3 var(--text);
+}
+[hidden] { display: none !important; }
+button, input { font: inherit; color: inherit; }
+h1, h2, p { margin: 0; }
+.svg { display: inline-flex; flex: none; line-height: 0; }
+.svg.flipy { transform: scaleY(-1); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#safe {
+  position: fixed; left: 0; top: 0; visibility: hidden; pointer-events: none;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+/* ---------- buttons ---------- */
+
+button, label, summary { -webkit-tap-highlight-color: transparent; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; min-width: 44px; padding: 4px 18px;
+  background: var(--button); color: var(--button-ink);
+  border: 3px solid var(--ink); border-radius: 10px;
+  box-shadow: 0 4px 0 var(--ink);
+  font-weight: 700; white-space: nowrap; cursor: pointer;
+  touch-action: manipulation;
+}
+.btn.ink { background: var(--chosen); color: var(--chosen-ink); }
+.btn.icon { width: 44px; height: 44px; padding: 0; }
+.btn:active, .btn.down { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+button:focus-visible, input:focus-visible + span, input:focus-visible + .mode-card {
+  outline: 3px solid var(--wall-ink); outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--button);
+}

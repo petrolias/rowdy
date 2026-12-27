@@ -9,7 +9,7 @@ const I = 1, O = 2, T = 3, S = 4, Z = 5, J = 6, Lp = 7, C = 8, P = 9;
 const BOX = [null,
   ['....', 'XXXX', '....', '....'], ['XX', 'XX'], ['.X.', 'XXX', '...'], ['.XX', 'XX.', '...'],
   ['XX.', '.XX', '...'], ['X..', 'XXX', '...'], ['..X', 'XXX', '...'], ['X.', 'XX'], ['.X.', 'XXX', '.X.']];
-const KICKS = [[0,0],[-1,0],[1,0],[0,-1],[-1,-1],[1,-1],[0,1],[-1,1],[1,1],[-2,0],[2,0]]; // (x, up)
+const KICKS = [[0,0],[-1,0],[1,0],[0,-1],[-1,-1],[1,-1],[0,1],[-1,1],[1,1],[-2,0],[2,0],[0,2]]; // (x, up)
 
 function shape(type, rot) {
   let g = BOX[type].map(r => r.split(''));
@@ -41,9 +41,9 @@ function settle(m, extra = 8) {
   }
   run(m, extra);
 }
-function mk(mode = 'junk', n = 2, o = {}) {
+function mk(mode = 'battle', n = 2, o = {}) {
   const players = Array.from({ length: n }, (_, i) => ({ easy: !!(o.easy && o.easy.includes(i)) }));
-  const cfg = { mode, players, seed: o.seed ?? 12345 };
+  const cfg = { mode, players, seed: o.seed ?? 12345, lives: o.lives ?? 1, skills: false };
   if (o.handling) cfg.handling = o.handling;
   const m = E.createMatch(cfg);
   settle(m);
@@ -101,7 +101,7 @@ function linksOk(pl) {
 test('constants', () => {
   assert.deepStrictEqual([E.TICK_HZ, E.W, E.H, E.HIDDEN], [60, 10, 22, 4]);
   assert.deepStrictEqual({ ...E.ACTION }, { LEFT: 1, RIGHT: 2, SOFT: 4, SLAM: 8, TURN: 16, USE: 32, TURNL: 64 });
-  assert.deepStrictEqual([...E.MODES], ['junk', 'pranks', 'thief', 'potato']);
+  assert.deepStrictEqual([...E.MODES], ['battle', 'clock', 'potato', 'coop']);
   assert.deepStrictEqual([...E.PIECES], ['I','O','T','S','Z','J','L','C','P']);
 });
 test('cellsOf is the clockwise-rotated box for every type and rot', () => {
@@ -169,12 +169,12 @@ test('spawn position of every type, including the immediate one-row drop', () =>
       if (blocked) setRow(pl, 4, [0]);
       pl.next[0] = t; pl.piece = null; pl.state = 'wait'; pl.timer = 1;
       untilSpawn(m, 0, 3);
-      assert.deepStrictEqual(pl.piece, { type: t, rot: 0, x, y: (blocked ? 3 : 4) - low, good: null, tnt: false }, `type ${t} blocked=${blocked}`);
+      assert.deepStrictEqual(pl.piece, { type: t, rot: 0, x, y: (blocked ? 3 : 4) - low, good: null }, `type ${t} blocked=${blocked}`);
     }
   }
 });
 test('blocked spawn tops out; out player is cleared', () => {
-  const m = mk('junk', 3);
+  const m = mk('battle', 3);
   const pl = m.players[1];
   pl.queue = [{ rows: 2, from: 0, ready: m.tick + 999 }];
   pl.stats.created += 2;
@@ -182,7 +182,7 @@ test('blocked spawn tops out; out player is cleared', () => {
   const board = pl.board.slice();
   const ev = step(m);
   assert.strictEqual(ofType(ev, 'out', 1).length, 1);
-  assert.deepStrictEqual([pl.alive, pl.place, pl.piece, pl.queue, pl.prank, pl.prankNext, pl.state], [false, 3, null, [], null, null, 'out']);
+  assert.deepStrictEqual([pl.alive, pl.place, pl.piece, pl.queue, pl.state], [false, 3, null, [], 'out']);
   assert.deepStrictEqual(pl.board, board);
   assert.strictEqual(pl.stats.voided, 2, 'wiped queue rows are voided');
 });
@@ -208,7 +208,7 @@ test('junk with nowhere left to land tops out', () => {
 });
 
 // ---------------------------------------------------------------- bag
-function sequence(seed, len, n = 2, mode = 'junk') {
+function sequence(seed, len, n = 2, mode = 'battle') {
   const m = E.createMatch({ mode, players: Array.from({ length: n }, () => ({ easy: false })), seed });
   const seq = m.players.map(pl => pl.piece ? [pl.piece.type] : []);
   let guard = 0;
@@ -249,13 +249,13 @@ function fallPeriod(m, i = 0) {
 }
 test('gravity per level, easy and rush', () => {
   const cases = [[0, 48, 72, 24, 36], [1, 41, null, null, null], [2, 35, null, null, null], [3, 29, 44, null, null],
-    [5, 21, null, null, null], [10, 9, 14, 5, 7], [13, 6, 9, 5, 5], [30, 6, 9, 5, 5]];
+    [5, 21, null, null, null], [10, 9, 14, 5, 7], [13, 6, 9, 3, 5], [30, 6, 9, 3, 5]];
   for (const [level, n, easy, rush, both] of cases) {
     for (const [isEasy, isRush, exp] of [[false, false, n], [true, false, easy], [false, true, rush], [true, true, both]]) {
       if (exp === null) continue;
-      const m = mk('pranks', 2, { easy: isEasy ? [0] : [] });
+      const m = mk('battle', 2, { easy: isEasy ? [0] : [] });
       m.tick = level * 1200 + 1; m.nextSqueezeTick = 1e9;
-      if (isRush) m.players[0].prank = { id: 'rush', from: 1, end: m.tick + 100000, left: null, total: 300 };
+      if (isRush) m.players[0].effects.rush = { from: 1, end: m.tick + 100000, total: 300 };
       assert.deepStrictEqual(fallPeriod(m), [exp, exp], `level ${level} easy=${isEasy} rush=${isRush}`);
       assert.strictEqual(m.level, level);
     }
@@ -280,14 +280,14 @@ test('a tap released before the step moves exactly one', () => {
 });
 test('auto-repeat on exact ticks with default and custom handling', () => {
   for (const [h, das, arr] of [[undefined, 10, 2], [{ das: 8, arr: 3 }, 8, 3], [{ das: 15, arr: 5 }, 15, 5]]) {
-    const m = mk('junk', 2, h ? { handling: h } : {});
+    const m = mk('battle', 2, h ? { handling: h } : {});
     place(m, 0, O, 0, 8, 6);
     const got = xTrace(m, k => ({ held: L, pressed: k === 0 ? L : 0 }), das + arr * 3 + 1);
     assert.deepStrictEqual(got, [[0, -1], [das, -1], [das + arr, -1], [das + 2 * arr, -1], [das + 3 * arr, -1]], `das ${das} arr ${arr}`);
   }
 });
 test('left+right: newest wins; releasing it returns to the other with a fresh delay', () => {
-  const m = mk('junk', 2, { handling: { das: 10, arr: 2 } });
+  const m = mk('battle', 2, { handling: { das: 10, arr: 2 } });
   place(m, 0, O, 0, 4, 6);
   const got = xTrace(m, k => {
     if (k < 3) return { held: L, pressed: k === 0 ? L : 0 };
@@ -297,7 +297,7 @@ test('left+right: newest wins; releasing it returns to the other with a fresh de
   assert.deepStrictEqual(got, [[0, -1], [3, 1], [8, -1], [18, -1]]);
 });
 test('charge keeps building without a piece and carries to the next piece', () => {
-  const m = mk('junk', 2, { handling: { das: 20, arr: 2 } });
+  const m = mk('battle', 2, { handling: { das: 20, arr: 2 } });
   place(m, 0, O, 0, 4, 6);
   run(m, 1, { 0: { held: L, pressed: L } });
   run(m, 30, { 0: { held: L } });
@@ -375,7 +375,7 @@ test('lock delay is 30 ticks, 48 for an easy player', () => {
   const a = mk(); ground(a);
   const n = ticksToLock(a, 0);
   assert.ok(n === 29 || n === 30, 'locked after ' + n);
-  const b = mk('junk', 2, { easy: [0] }); ground(b);
+  const b = mk('battle', 2, { easy: [0] }); ground(b);
   const k = ticksToLock(b, 0);
   assert.ok(k === 47 || k === 48, 'easy locked after ' + k);
 });
@@ -443,7 +443,7 @@ test('clears of 1-4 rows, including split rows, keep cells and links right', () 
 test('a full row of the solid code never clears', () => {
   const m = mk();
   const pl = m.players[0];
-  setRow(pl, 21, [], 10);
+  setRow(pl, 21, [], 20);
   const ev = slam(m, { 0: PLAIN });
   assert.strictEqual(ofType(ev, 'clear', 0).length, 0);
 });
@@ -459,16 +459,16 @@ test('streak counts consecutive clearing locks and resets', () => {
 
 // ---------------------------------------------------------------- junk
 const qrows = pl => pl.queue.reduce((a, e) => a + e.rows, 0);
-test('junk table with streak bonus', () => {
-  for (const [n, streak, exp] of [[1,0,1],[2,0,2],[3,0,3],[4,0,5],[1,1,1],[1,2,2],[2,3,3],[4,3,6],[1,4,3],[4,4,7],[4,9,7]]) {
+test('one row cleared is one row sent, however long the streak', () => {
+  for (const [n, streak] of [[1, 0], [2, 0], [3, 0], [4, 0], [1, 8], [4, 9]]) {
     const m = mk();
     m.players[0].streak = streak;
     const ev = clearLines(m, 0, n);
     const q = m.players[1].queue;
-    assert.strictEqual(qrows(m.players[1]), exp, `n ${n} streak ${streak + 1}`);
+    assert.strictEqual(qrows(m.players[1]), n);
     assert.strictEqual(q[0].from, 0);
     assert.strictEqual(q[0].ready, m.tick + 120);
-    assert.deepStrictEqual(ofType(ev, 'attack').map(e => [e.p, e.to, e.kind, e.amount]), [[0, 1, 'junk', exp]]);
+    assert.deepStrictEqual(ofType(ev, 'sentRows'), [{ type: 'sentRows', p: 0, to: 1, n }]);
   }
 });
 test('cancel: own queue first, oldest first, ready or not; remainder is sent', () => {
@@ -484,7 +484,7 @@ test('cancel: own queue first, oldest first, ready or not; remainder is sent', (
   settle(m);
   clearLines(m, 0, 4);
   assert.deepStrictEqual(a.queue, []);
-  assert.strictEqual(qrows(b), 4 + 0, 'sends 5 (streak 2) minus 1 cancelled');
+  assert.strictEqual(qrows(b), 3, 'sends 4 minus 1 cancelled');
 });
 test('two seconds warning: junk only falls once ready', () => {
   const m = mk();
@@ -499,7 +499,6 @@ test('two seconds warning: junk only falls once ready', () => {
   const ev = slam(m, { 1: PLAIN });
   assert.deepStrictEqual(b.queue, []);
   assert.deepStrictEqual(ofType(ev, 'junkLand', 1).map(e => [e.rows, e.from]), [[2, 0]]);
-  assert.strictEqual(b.board.filter(v => v === 11).length, 12, 'a load is six cells');
   assert.strictEqual(b.board[at(4, 21)], O, 'the piece stays where it locked');
   linksOk(b);
 });
@@ -510,15 +509,28 @@ test('junk falls the tick it is exactly ready', () => {
   slam(m, { 1: PLAIN });
   assert.deepStrictEqual(b.queue, []);
 });
-test('at most 4 loads per lock, and an entry is split', () => {
+test('a row of junk on a flat floor is one row with one gap, made of short things', () => {
+  for (let seed = 1; seed <= 100; seed++) {
+    const m = mk('battle', 2, { seed }), b = m.players[1];
+    clearBoard(b);
+    b.queue = [{ rows: 1, from: 0, ready: 0 }]; b.stats.created++;
+    b.board[at(0, 21)] = 0;
+    const ev = slam(m, { 1: { type: I, rot: 1, x: -2 } }); // the bar stands in column 0
+    const cells = ofType(ev, 'junkLand', 1)[0].cells;
+    assert.ok(cells.length <= 9 && cells.length >= 7, 'cells ' + cells.length);
+    assert.ok([...Array(10).keys()].some(x => !b.board[at(x, 21)]), 'one gap stays');
+    for (const [x, y] of cells) assert.strictEqual(b.board[at(x, y)], 21);
+    linksOk(b);
+  }
+});
+test('at most 4 rows per lock, and an entry is split', () => {
   const m = mk();
   const b = m.players[1];
   b.queue = [{ rows: 3, from: 0, ready: 0 }, { rows: 3, from: 0, ready: 0 }];
   b.stats.created += 6;
   const ev = slam(m, { 1: PLAIN });
   assert.deepStrictEqual(b.queue.map(e => e.rows), [2]);
-  assert.strictEqual(b.board.filter(v => v === 11).length, 24);
-  assert.strictEqual(ofType(ev, 'junkLand', 1).reduce((s, e) => s + e.cells.length, 0), 24);
+  assert.strictEqual(ofType(ev, 'junkLand', 1).reduce((s, e) => s + e.rows, 0), 4);
 });
 test('not-ready entries do not fall', () => {
   const m = mk();
@@ -534,12 +546,12 @@ test('queue cap of 12, excess voided', () => {
   b.queue = [{ rows: 11, from: 0, ready: m.tick + 999 }]; b.stats.created += 11;
   clearLines(m, 0, 4);
   assert.strictEqual(qrows(b), 12);
-  assert.strictEqual(b.stats.voided, 4);
-  assert.strictEqual(b.stats.created, 16);
+  assert.strictEqual(b.stats.voided, 3);
+  assert.strictEqual(b.stats.created, 15);
 });
 test('easy victim gets half rounded up; halved rows are voided', () => {
-  for (const [n, exp, full] of [[1, 1, 1], [2, 1, 2], [3, 2, 3], [4, 3, 5]]) {
-    const m = mk('junk', 2, { easy: [1] });
+  for (const [n, exp, full] of [[1, 1, 1], [2, 1, 2], [3, 2, 3], [4, 2, 4]]) {
+    const m = mk('battle', 2, { easy: [1] });
     clearLines(m, 0, n);
     const b = m.players[1];
     assert.strictEqual(qrows(b), exp);
@@ -549,7 +561,7 @@ test('easy victim gets half rounded up; halved rows are voided', () => {
 });
 test('things rest on the pile, join up, and never fill a row or stop above the window', () => {
   for (let seed = 1; seed <= 200; seed++) {
-    const m = mk('junk', 2, { seed });
+    const m = mk('battle', 2, { seed });
     const b = m.players[1];
     for (let k = 0; k < 3; k++) {
       b.queue = [{ rows: 4, from: 0, ready: 0 }]; b.stats.created += 4;
@@ -557,8 +569,8 @@ test('things rest on the pile, join up, and never fill a row or stop above the w
       if (!b.alive) break;
       if (!ofType(ev, 'junkLand', 1).length) break; // the piece completed a row
       const cells = ofType(ev, 'junkLand', 1)[0].cells;
-      assert.strictEqual(cells.length, 24);
-      for (const [x, y] of cells) { assert.ok(y >= 4 && y < 22); assert.strictEqual(b.board[at(x, y)], 11); }
+      assert.ok(cells.length <= 36);
+      for (const [x, y] of cells) { assert.ok(y >= 4 && y < 22); assert.strictEqual(b.board[at(x, y)], 21); }
       for (let i = 0; i < cells.length;) {
         let n = 1; while (b.links[at(cells[i + n - 1][0], cells[i][1])] & 2) n++;
         const thing = cells.slice(i, i + n), y = thing[0][1];
@@ -574,13 +586,13 @@ test('things rest on the pile, join up, and never fill a row or stop above the w
 test('owed solid rows rise first, then the junk falls on top', () => {
   const m = mk();
   const b = m.players[1];
-  setRow(b, 21, [], 10);
+  setRow(b, 21, [], 20);
   b.solidOwed = 1;
   b.queue = [{ rows: 2, from: 0, ready: 0 }]; b.stats.created += 2;
   slam(m, { 1: PLAIN });
-  for (let x = 0; x < 10; x++) for (const y of [20, 21]) assert.strictEqual(b.board[at(x, y)], 10);
+  for (let x = 0; x < 10; x++) for (const y of [20, 21]) assert.strictEqual(b.board[at(x, y)], 20);
   assert.strictEqual(b.board[at(4, 19)], O);
-  assert.strictEqual(b.board.filter(v => v === 11).length, 12);
+  assert.ok(b.board.filter(v => v === 21).length >= 12);
   assert.strictEqual(b.solidOwed, 0);
   linksOk(b);
 });
@@ -591,25 +603,25 @@ test('clearing lock takes owed solid rows at the end of clearing, never junk', (
   a.solidOwed = 1;
   a.queue = [{ rows: 3, from: 1, ready: 0 }]; a.stats.created += 3;
   slam(m, { 0: CLEAR });
-  assert.ok(a.board.every(v => v !== 10), 'solid row added before the end of clearing');
+  assert.ok(a.board.every(v => v !== 20), 'solid row added before the end of clearing');
   run(m, 18);
-  assert.strictEqual(a.board.filter(v => v === 10).length, 10);
-  assert.strictEqual(a.board.filter(v => v >= 11).length, 0);
+  assert.strictEqual(a.board.filter(v => v === 20).length, 10);
+  assert.strictEqual(a.board.filter(v => v >= 21).length, 0);
   assert.strictEqual(qrows(a), 2);
   assert.strictEqual(a.solidOwed, 0);
 });
 test('targeting rotates with 3 and 4 players and skips the dead', () => {
   for (const [n, exp] of [[2, [1, 1, 1, 1]], [3, [1, 2, 1, 2]], [4, [1, 2, 3, 1]]]) {
-    const m = mk('junk', n);
+    const m = mk('battle', n);
     const got = [];
-    for (let k = 0; k < 4; k++) { got.push(ofType(clearLines(m, 0, 1), 'attack')[0].to); settle(m); for (const p of m.players) { p.queue = []; clearBoard(p); } }
+    for (let k = 0; k < 4; k++) { got.push(ofType(clearLines(m, 0, 1), 'sentRows')[0].to); settle(m); for (const p of m.players) { p.queue = []; clearBoard(p); } }
     assert.deepStrictEqual(got, exp, n + ' players');
   }
-  const m = mk('junk', 4);
+  const m = mk('battle', 4);
   kill(m.players[1]); step(m); settle(m);
   assert.strictEqual(m.players[0].target, 2);
   const got = [];
-  for (let k = 0; k < 3; k++) { got.push(ofType(clearLines(m, 0, 1), 'attack')[0].to); settle(m); }
+  for (let k = 0; k < 3; k++) { got.push(ofType(clearLines(m, 0, 1), 'sentRows')[0].to); settle(m); }
   assert.deepStrictEqual(got, [2, 3, 2]);
 });
 test('crossing attacks on one tick do not cancel each other', () => {
@@ -622,11 +634,11 @@ test('crossing attacks on one tick do not cancel each other', () => {
 });
 
 // ---------------------------------------------------------------- seat order
-const swapCode = v => v === 11 ? 12 : v === 12 ? 11 : v;
+const swapCode = v => v === 21 ? 22 : v === 22 ? 21 : v;
 const view = (pl, sw) => ({ alive: pl.alive, place: pl.place, board: pl.board.map(v => sw ? swapCode(v) : v), piece: pl.piece,
   state: pl.state, streak: pl.streak, clock: pl.clock, queue: pl.queue.map(e => [e.rows, e.ready]), next: pl.next, lines: pl.stats.lines });
 test('mirroring the seats mirrors the result (all modes except the random bomb)', () => {
-  for (const mode of ['junk', 'pranks', 'thief']) for (let seed = 1; seed <= 8; seed++) {
+  for (const mode of ['battle', 'clock']) for (let seed = 1; seed <= 8; seed++) {
     const cfg = { mode, players: [{ easy: false }, { easy: false }], seed };
     const a = E.createMatch(cfg), b = E.createMatch(cfg);
     let s = seed * 31; const rnd = n => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return (s >>> 9) % n; };
@@ -645,173 +657,30 @@ test('mirroring the seats mirrors the result (all modes except the random bomb)'
   }
 });
 
-// ---------------------------------------------------------------- pranks
-const act = (m, id, o = {}) => ({ id, from: 0, end: m.tick + 1000, left: null, total: 360, ...o });
-test('clear queues the matching prank in the waiting slot', () => {
-  for (const [n, id] of [[1, 'rush'], [2, 'fog'], [3, 'flip'], [4, 'clunkers']]) {
-    const m = mk('pranks');
-    const ev = clearLines(m, 0, n);
-    assert.deepStrictEqual(m.players[1].prankNext, { id, from: 0, n, ready: m.tick + 120 });
-    assert.strictEqual(m.players[1].prank, null);
-    assert.deepStrictEqual(ofType(ev, 'attack').map(e => [e.p, e.to, e.kind, e.id, e.amount]), [[0, 1, 'prank', id, n]]);
-  }
-});
-test('prank starts only at a spawn once ready; lasts its duration; ends at a spawn; 180 gap', () => {
-  for (const [n, id, dur, streak, easy] of [[1,'rush',300,0,false],[2,'fog',360,0,false],[3,'flip',360,0,false],[2,'fog',420,1,false],[2,'fog',540,8,false],[2,'fog',180,0,true]]) {
-    const m = mk('pranks', 2, { easy: easy ? [1] : [] });
-    m.players[0].streak = streak;
-    clearLines(m, 0, n);
-    const b = m.players[1];
-    b.piece.y = 4;
-    const ready = b.prankNext.ready;
-    while (m.tick < ready + 5) step(m);
-    assert.strictEqual(b.prank, null, 'must not start mid-piece');
-    slam(m, { 1: PLAIN });
-    const { all } = untilSpawn(m, 1);
-    assert.strictEqual(ofType(all, 'prankStart', 1).length, 1);
-    assert.strictEqual(b.prank.id, id);
-    assert.strictEqual(b.prank.end, m.tick + dur, `${id} streak ${streak + 1} easy ${easy}`);
-    assert.strictEqual(b.prank.total, dur);
-    assert.strictEqual(b.prankNext, null);
-    const end = b.prank.end;
-    b.prankNext = { id: id === 'rush' ? 'fog' : 'rush', from: 0, n: 1, ready: 0 };
-    // cross the end mid-piece
-    run(m, 8);
-    m.tick = end + 3; step(m);
-    assert.ok(b.prank, 'prank must end at a spawn, not mid-piece');
-    clearBoard(b); slam(m, { 1: PLAIN });
-    const r = untilSpawn(m, 1);
-    assert.strictEqual(ofType(r.all, 'prankEnd', 1).length, 1);
-    assert.strictEqual(b.prank, null);
-    assert.strictEqual(b.prankGapUntil, m.tick + 180);
-    const gap = b.prankGapUntil;
-    run(m, 8); clearBoard(b); slam(m, { 1: PLAIN }); untilSpawn(m, 1);
-    assert.strictEqual(b.prank, null, 'started inside the gap');
-    m.tick = gap; run(m, 8); clearBoard(b); slam(m, { 1: PLAIN }); untilSpawn(m, 1);
-    assert.ok(b.prank, 'waiting prank starts after the gap');
-  }
-});
-test('same prank active is refreshed', () => {
-  const m = mk('pranks');
-  m.players[1].prank = act(m, 'fog', { end: m.tick + 20 });
-  clearLines(m, 0, 2);
-  assert.strictEqual(m.players[1].prank.end, m.tick + 360);
-  assert.strictEqual(m.players[1].prankNext, null);
-  settle(m);
-  m.players[1].prank = act(m, 'clunkers', { end: null, left: 1, total: 3 });
-  clearLines(m, 0, 4);
-  assert.strictEqual(m.players[1].prank.left, 3);
-});
-test('occupied waiting slot: higher n stays, equal keeps the old one', () => {
-  for (const [old, n, expN] of [[1, 3, 3], [3, 1, 3], [2, 2, 2]]) {
-    const m = mk('pranks', 3);
-    m.players[1].prankNext = { id: ['', 'rush', 'fog', 'flip', 'clunkers'][old], from: 2, n: old, ready: 5 };
-    clearLines(m, 0, n);
-    const s = m.players[1].prankNext;
-    assert.strictEqual(s.n, expN);
-    assert.strictEqual(s.from, old >= n ? 2 : 0);
-  }
-});
-test('defence: n >= own waiting n removes it and fires nothing', () => {
-  for (const [mine, n, removed] of [[2, 2, true], [2, 3, true], [2, 1, false], [4, 4, true]]) {
-    const m = mk('pranks');
-    m.players[0].prankNext = { id: ['', 'rush', 'fog', 'flip', 'clunkers'][mine], from: 1, n: mine, ready: m.tick + 999 };
-    const ev = clearLines(m, 0, n);
-    assert.strictEqual(m.players[0].prankNext === null, removed);
-    assert.strictEqual(m.players[1].prankNext === null, removed, `own ${mine} clear ${n}`);
-    assert.strictEqual(ofType(ev, 'blocked', 0).length, removed ? 1 : 0);
-  }
-});
-test('clearing 1-4 on the same tick: both defend/fire independently of seat', () => {
-  const m = mk('pranks');
-  prepClear(m, 0, 2); prepClear(m, 1, 2);
-  slam(m, { 0: CLEAR, 1: CLEAR });
-  assert.ok(m.players[0].prankNext && m.players[1].prankNext);
-});
-test('flip swaps left and right and forgets held directions at start and end', () => {
-  const m = mk('pranks');
-  const b = m.players[1];
-  b.prankNext = { id: 'flip', from: 0, n: 3, ready: 0 };
-  step(m, { 1: { held: L, pressed: L } });
-  place(m, 1, O, 0, 4);
-  step(m, { 1: { held: L | SLAM, pressed: SLAM } });
-  untilSpawn(m, 1, 20, { 1: { held: L } });
-  assert.strictEqual(b.prank.id, 'flip');
-  let x = b.piece.x;
-  run(m, 25, { 1: { held: L } });
-  assert.strictEqual(b.piece.x, x, 'held direction should be forgotten at prank start');
-  step(m); step(m, { 1: { held: L, pressed: L } });
-  assert.strictEqual(b.piece.x, x + 1);
-  step(m, {}); step(m, { 1: { held: R, pressed: R } });
-  assert.strictEqual(b.piece.x, x);
-  run(m, 8);
-  b.prank.end = m.tick;
-  clearBoard(b);
-  step(m, { 1: { held: R, pressed: R } });
-  place(m, 1, O, 0, 4);
-  step(m, { 1: { held: R | SLAM, pressed: SLAM } });
-  untilSpawn(m, 1, 20, { 1: { held: R } });
-  assert.strictEqual(b.prank, null);
-  x = b.piece.x;
-  run(m, 25, { 1: { held: R } });
-  assert.strictEqual(b.piece.x, x, 'held direction should be forgotten at prank end');
-});
-test('clunkers: 3 pieces of type 9 (easy 2), bag untouched, ends after the last one locks', () => {
-  for (const easy of [false, true]) {
-    const want = easy ? 2 : 3;
-    const play = prank => {
-      const m = mk('pranks', 2, { easy: easy ? [1] : [] });
-      const b = m.players[1];
-      const seq = [], events = [];
-      if (prank) b.prankNext = { id: 'clunkers', from: 0, n: 4, ready: 0 };
-      for (let k = 0; k < 10; k++) {
-        clearBoard(b); slam(m, { 1: { type: b.piece.type, rot: 0, x: 4 } });
-        const r = untilSpawn(m, 1);
-        assert.ok(b.next.length === 2);
-        const upcoming = b.next[0];
-        seq.push(b.piece.type); events.push({ prank: b.prank && clone(b.prank), next: upcoming, ev: r.all });
-        run(m, 8);
-      }
-      return { seq, events };
-    };
-    const clean = play(false), dirty = play(true);
-    assert.strictEqual(dirty.seq.filter(t => t === 9).length, want, 'seq ' + dirty.seq);
-    const first = dirty.seq.indexOf(9);
-    assert.deepStrictEqual(dirty.seq.slice(first, first + want), Array(want).fill(9), 'clunkers in a row: ' + dirty.seq);
-    const rest = dirty.seq.filter(t => t !== 9);
-    assert.deepStrictEqual(rest, clean.seq.slice(0, rest.length), 'bag sequence was used up');
-    for (let k = 0; k < 9; k++) assert.strictEqual(dirty.events[k].next, dirty.seq[k + 1], 'next[] must show what will spawn, at spawn ' + k + ' ' + dirty.seq);
-    assert.ok(dirty.events[first + want - 1].prank, 'still active while last clunker falls');
-    assert.strictEqual(dirty.events[first + want].prank, null);
-  }
-});
-
-// ---------------------------------------------------------------- thief
-test('thief clocks: 90 s / easy 120 s, always running', () => {
-  const m = E.createMatch({ mode: 'thief', players: [{ easy: false }, { easy: true }], seed: 1 });
+// ---------------------------------------------------------------- beat the clock
+test('clocks: 90 s / easy 120 s, always running', () => {
+  const m = E.createMatch({ mode: 'clock', players: [{ easy: false }, { easy: true }], seed: 1 });
   assert.deepStrictEqual(m.players.map(p => p.clock), [5400, 7200]);
   run(m, 100);
   assert.deepStrictEqual(m.players.map(p => p.clock), [5300, 7100]);
 });
-test('steal table with streak, from the richest rival, exact gain', () => {
-  for (const [n, streak, sec] of [[1,0,3],[2,0,7],[3,0,12],[4,0,18],[1,1,4],[1,2,5],[1,5,8],[1,20,8],[4,3,21]]) {
-    const m = mk('thief', 4);
+test('time table, from the richest rival, exact gain', () => {
+  for (const [n, sec] of [[1, 3], [2, 7], [3, 12], [4, 18]]) {
+    const m = mk('clock', 4);
     const [a, b, c, d] = m.players;
     a.clock = 2000; b.clock = 3000; c.clock = 4000; d.clock = 3500;
-    a.streak = streak;
     const ev = clearLines(m, 0, n);
-    const at_ = ofType(ev, 'attack');
-    assert.deepStrictEqual(at_.map(e => [e.p, e.to, e.kind, e.amount]), [[0, 2, 'steal', sec * 60]], `n ${n} streak ${streak + 1}`);
+    assert.deepStrictEqual(ofType(ev, 'attack').map(e => [e.p, e.to, e.kind, e.amount]), [[0, 2, 'time', sec * 60]]);
     assert.deepStrictEqual([a.clock, b.clock, c.clock, d.clock], [2000 + sec * 60 - 1, 2999, 4000 - sec * 60 - 1, 3499]);
   }
 });
-test('steal tie goes to the next seat after the thief', () => {
-  const m = mk('thief', 4);
+test('a tie goes to the next seat after the taker', () => {
+  const m = mk('clock', 4);
   m.players.forEach(p => p.clock = 3000);
   assert.strictEqual(ofType(clearLines(m, 2, 1), 'attack')[0].to, 3);
 });
-test('steal never takes a clock below 5 s', () => {
-  const m = mk('thief', 2);
+test('no clock is taken below 5 s', () => {
+  const m = mk('clock', 2);
   const [a, b] = m.players;
   a.clock = 1000; b.clock = 400;
   const ev = clearLines(m, 0, 4);
@@ -822,8 +691,8 @@ test('steal never takes a clock below 5 s', () => {
   clearLines(m, 0, 1);
   assert.deepStrictEqual([a.clock, b.clock], [999, 199]);
 });
-test('several steals on one tick share in proportion (floor)', () => {
-  const m = mk('thief', 3);
+test('several takes on one tick share in proportion (floor)', () => {
+  const m = mk('clock', 3);
   const [a, b, c] = m.players;
   a.clock = 600; b.clock = 600; c.clock = 1051;
   prepClear(m, 0, 4); prepClear(m, 1, 2);
@@ -832,31 +701,26 @@ test('several steals on one tick share in proportion (floor)', () => {
   assert.deepStrictEqual(got, [[0, 2, Math.floor(751 * 1080 / 1500)], [1, 2, Math.floor(751 * 420 / 1500)]]);
   assert.deepStrictEqual([a.clock, b.clock, c.clock], [600 + 540 - 1, 600 + 210 - 1, 1051 - 750 - 1]);
 });
-test('thief top-out wipes, costs 15 s and continues', () => {
-  const m = mk('thief', 2);
+test('a full window costs a heart and is swept; an empty clock costs a heart and is wound up', () => {
+  const m = mk('clock', 2, { lives: 3 });
   const a = m.players[0];
   a.clock = 3000;
   kill(a);
-  a.queue = [];
-  const ev = step(m);
-  assert.strictEqual(ofType(ev, 'wipe', 0).length, 1);
-  assert.strictEqual(a.alive, true);
-  assert.strictEqual(count(a.board), 0);
-  assert.strictEqual(a.state, 'wait');
-  assert.strictEqual(a.clock, 3000 - 900 - 1);
-  untilSpawn(m, 0, 10);
-  assert.ok(a.piece);
+  step(m);
+  assert.deepStrictEqual([a.alive, a.lives, a.state], [true, 2, 'wait']);
+  assert.strictEqual(count(a.board), 36, 'four rows stay');
+  clearBoard(a); settle(m);
+  a.clock = 1;
+  const board = a.board.slice(), ev = step(m);
+  assert.strictEqual(ofType(ev, 'lifeLost', 0)[0].left, 1);
+  assert.deepStrictEqual([a.clock, a.board], [900, board]);
 });
-test('clock reaching 0 eliminates, also via a top-out', () => {
-  let m = mk('thief', 2);
+test('an empty clock with the last heart eliminates', () => {
+  const m = mk('clock', 2);
   m.players[0].clock = 3;
   const ev = run(m, 3);
   assert.strictEqual(ofType(ev, 'out', 0).length, 1);
   assert.deepStrictEqual([m.over, m.winner, m.players[0].place, m.players[1].place], [true, 1, 2, 1]);
-  m = mk('thief', 2);
-  m.players[0].clock = 800; kill(m.players[0]);
-  step(m);
-  assert.deepStrictEqual([m.players[0].alive, m.over, m.winner], [false, true, 1]);
 });
 
 // ---------------------------------------------------------------- potato
@@ -920,7 +784,7 @@ test('boom: rows grow with each boom, easy half; new bomb 180 later to the lowes
     // everything falls at the next non-clearing lock
     clearBoard(m.players[0]);
     slam(m, { 0: PLAIN });
-    assert.strictEqual(m.players[0].board.filter(v => v === 15).length, rows * 6);
+    assert.ok(m.players[0].board.filter(v => v === 25).length >= Math.min(rows, 4) * 7);
     assert.strictEqual(qrows(m.players[0]), 0);
   }
 });
@@ -952,8 +816,8 @@ test('holder eliminated: bomb goes away, a new one 180 ticks later', () => {
 });
 
 // ---------------------------------------------------------------- squeeze
-test('squeeze: junk/potato from 10800, pranks from 7200, every 480, never in thief', () => {
-  for (const [mode, start] of [['junk', 10800], ['potato', 10800], ['pranks', 7200], ['thief', null]]) {
+test('squeeze: battle and potato from 10800, every 480, never against the clock', () => {
+  for (const [mode, start] of [['battle', 10800], ['potato', 10800], ['clock', null]]) {
     const m = mk(mode, 2);
     m.tick = (start || 10800) - 2;
     const keep = () => { for (const pl of m.players) { clearBoard(pl); if (pl.piece) pl.piece.y = 5; pl.clock = pl.clock === null ? null : 5000; } if (m.bomb) m.bomb = { live: false, holder: null, fuse: 0, booms: 0, nextTick: 1e9 }; };
@@ -970,30 +834,30 @@ test('squeeze: junk/potato from 10800, pranks from 7200, every 480, never in thi
     assert.deepStrictEqual(m.players.map(p => p.solidOwed), [2, 2], mode);
     run(m, 8);
     const e3 = slam(m, { 0: PLAIN });
-    assert.strictEqual(m.players[0].board.filter(v => v === 10).length, 20);
+    assert.strictEqual(m.players[0].board.filter(v => v === 20).length, 20);
     assert.ok(ofType(e3, 'squeezeRow', 0).length >= 1);
   }
 });
 
 // ---------------------------------------------------------------- end of round
 test('simultaneous elimination shares a place', () => {
-  const m = mk('junk', 3);
+  const m = mk('battle', 3);
   kill(m.players[0]); kill(m.players[2]);
   const ev = step(m);
   assert.deepStrictEqual(m.players.map(p => p.place), [2, 1, 2]);
   assert.deepStrictEqual([m.over, m.winner], [true, 1]);
-  assert.deepStrictEqual(ofType(ev, 'over').map(e => e.winner), [1]);
-  assert.strictEqual(ev[ev.length - 1].type, 'over');
+  assert.deepStrictEqual(ofType(ev, 'matchEnd').map(e => e.winner), [1]);
+  assert.strictEqual(ev[ev.length - 1].type, 'matchEnd');
 });
 test('places with four players going out one by one', () => {
-  const m = mk('junk', 4);
+  const m = mk('battle', 4);
   for (const i of [2, 0, 3]) { kill(m.players[i]); step(m); if (!m.over) settle(m); }
   assert.deepStrictEqual(m.players.map(p => p.place), [3, 1, 4, 2]);
   assert.strictEqual(m.winner, 1);
 });
 test('all die on one tick: most lines wins, otherwise nobody', () => {
   for (const [a, b, winner] of [[5, 2, 0], [1, 7, 1], [3, 3, null]]) {
-    const m = mk('junk', 2);
+    const m = mk('battle', 2);
     m.players[0].stats.lines = a; m.players[1].stats.lines = b;
     kill(m.players[0]); kill(m.players[1]);
     step(m);
@@ -1012,19 +876,20 @@ test('a finished match does nothing', () => {
 });
 test('bad config throws RangeError', () => {
   const two = [{ easy: false }, { easy: false }];
-  const bad = [undefined, {}, { mode: 'nope', players: two, seed: 1 }, { mode: 'junk', players: [two[0]], seed: 1 },
-    { mode: 'junk', players: [...two, ...two, two[0]], seed: 1 }, { mode: 'junk', seed: 1 }, { mode: 'junk', players: two },
-    { mode: 'junk', players: two, seed: -1 }, { mode: 'junk', players: two, seed: 1.5 }, { mode: 'junk', players: two, seed: 4294967296 },
-    { mode: 'junk', players: two, seed: NaN }, { mode: 'junk', players: two, seed: '1' }];
+  const bad = [undefined, {}, { mode: 'nope', players: two, seed: 1 }, { mode: 'coop', players: [...two, two[0]], seed: 1 }, { mode: 'battle', players: two, seed: 1, lives: 0 }, { mode: 'battle', players: two, seed: 1, lives: 4 }, { mode: 'battle', players: [two[0]], seed: 1 },
+    { mode: 'battle', players: [...two, ...two, two[0]], seed: 1 }, { mode: 'battle', seed: 1 }, { mode: 'battle', players: two },
+    { mode: 'battle', players: two, seed: -1 }, { mode: 'battle', players: two, seed: 1.5 }, { mode: 'battle', players: two, seed: 4294967296 },
+    { mode: 'battle', players: two, seed: NaN }, { mode: 'battle', players: two, seed: '1' }];
   for (const c of bad) assert.throws(() => E.createMatch(c), RangeError, JSON.stringify(c));
-  for (const seed of [0, 4294967295]) E.createMatch({ mode: 'junk', players: two, seed });
+  for (const seed of [0, 4294967295]) E.createMatch({ mode: 'battle', players: two, seed });
 });
 test('determinism and JSON round trip mid-match; inputs may be missing', () => {
-  for (const mode of ['junk', 'pranks', 'thief', 'potato']) {
-    const cfg = { mode, players: [{ easy: false }, { easy: true }, { easy: false }], seed: 4000000001 };
+  for (const mode of ['battle', 'clock', 'potato', 'coop']) {
+    const seats = [{ easy: false }, { easy: true }, { easy: false }].slice(0, mode === 'coop' ? 2 : 3);
+    const cfg = { mode, players: seats, seed: 4000000001 };
     const a = E.createMatch(cfg), b = E.createMatch(cfg);
     let s = 3; const rnd = n => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return (s >>> 9) % n; };
-    const inp = () => [0, 1, 2].map(() => ({ held: rnd(6) === 0 ? rnd(32) : 0, pressed: rnd(10) === 0 ? rnd(32) : 0 }));
+    const inp = () => seats.map(() => ({ held: rnd(6) === 0 ? rnd(32) : 0, pressed: rnd(10) === 0 ? rnd(32) : 0, use: rnd(50) === 0 ? rnd(3) : null }));
     let c = null;
     for (let t = 0; t < 4000; t++) {
       const x = inp();

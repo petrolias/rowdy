@@ -1,6 +1,6 @@
 {
   "name": "rowdy",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "A falling-block battle for 2 to 4 people on one device, by keyboard or touch. Clear rows and shove your junk next door.",
   "main": "index.js",
   "directories": {
@@ -8,7 +8,7 @@
     "test": "test"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node tools/guard.mjs && node --test test/*.test.mjs"
   },
   "repository": {
     "type": "git",

@@ -83,6 +83,48 @@
    "color": "#B6E03A",
    "light": "#D8F288",
    "ink": "#0E3B32"
+  },
+  {
+   "id": "bruno",
+   "name": "Bruno",
+   "color": "#1F7472",
+   "light": "#63B5B0",
+   "ink": "#FFFFFF"
+  },
+  {
+   "id": "diva",
+   "name": "Diva",
+   "color": "#B81C66",
+   "light": "#EE86B7",
+   "ink": "#FFFFFF"
+  },
+  {
+   "id": "gus",
+   "name": "Gus",
+   "color": "#C9B458",
+   "light": "#E8DA97",
+   "ink": "#0E3B32"
+  },
+  {
+   "id": "lola",
+   "name": "Lola",
+   "color": "#4A4E9E",
+   "light": "#8C92DC",
+   "ink": "#FFFFFF"
+  },
+  {
+   "id": "tex",
+   "name": "Tex",
+   "color": "#8A4B2A",
+   "light": "#CB8C5F",
+   "ink": "#FFFFFF"
+  },
+  {
+   "id": "tiny",
+   "name": "Tiny",
+   "color": "#5FB0E5",
+   "light": "#ACDCF8",
+   "ink": "#0E3B32"
   }
  ],
  "places": {

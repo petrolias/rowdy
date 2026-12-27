@@ -39,7 +39,7 @@ function plan(smart) {
 // runs in the page: awning boxes never exceed the engine queue
 function awnings() {
   const st = window.__rowdy.state(), m = st.match;
-  if (st.screen !== 'play' || (m.mode !== 'junk' && m.mode !== 'potato')) return [];
+  if (st.screen !== 'play' || (m.mode !== 'battle' && m.mode !== 'potato')) return [];
   return m.players.map((p, i) => {
     const el = document.querySelector('.mod.p' + i + ' .coming');
     const many = el.querySelector('.many');
@@ -128,7 +128,7 @@ async function run({ name, players, mode, kind, w, h, throttle = 1, raf = 0, lim
   const s = end.st, names = ['Moon', 'Bolt', 'Clover', 'Fish'];
   if (s.screen !== 'matchEnd') bad(`${name}: match did not end (${s.screen}, tick ${s.match.tick})`);
   else {
-    if (end.title !== names[s.match.winner] + ' wins the match') bad(`${name}: title ${end.title} winner ${s.match.winner}`);
+    if (end.title !== 'Winner: ' + names[s.match.winner]) bad(`${name}: title ${end.title} winner ${s.match.winner}`);
     if (s.wins[s.match.winner] !== rounds) bad(`${name}: wins ${s.wins}`);
   }
   // goodies fly from a cell to the collector's own head, not from window to awning
@@ -141,16 +141,16 @@ async function run({ name, players, mode, kind, w, h, throttle = 1, raf = 0, lim
 }
 
 const cases = [];
-for (const mode of ['junk', 'pranks', 'thief', 'potato']) {
+for (const mode of ['battle', 'clock', 'potato']) {
   cases.push({ name: `keys-2-${mode}`, players: 2, mode, kind: 'keys', w: 1280, h: 720, rounds: 2 });
   cases.push({ name: `keys-4-${mode}`, players: 4, mode, kind: 'keys', w: 1280, h: 720 });
   cases.push({ name: `touch-2-${mode}`, players: 2, mode, kind: 'touch', w: 390, h: 844 });
   cases.push({ name: `touch-4-${mode}`, players: 4, mode, kind: 'touch', w: 768, h: 1024 });
 }
-cases.push({ name: 'cpu4x-keys-4-junk', players: 4, mode: 'junk', kind: 'keys', w: 1280, h: 720, throttle: 4 });
-cases.push({ name: 'cpu4x-touch-4-pranks', players: 4, mode: 'pranks', kind: 'touch', w: 1024, h: 768, throttle: 4 });
-cases.push({ name: 'raf120-keys-4-junk', players: 4, mode: 'junk', kind: 'keys', w: 1280, h: 720, raf: 120 });
-cases.push({ name: 'raf30-keys-4-junk', players: 4, mode: 'junk', kind: 'keys', w: 1280, h: 720, raf: 30 });
+cases.push({ name: 'cpu4x-keys-4-battle', players: 4, mode: 'battle', kind: 'keys', w: 1280, h: 720, throttle: 4 });
+cases.push({ name: 'cpu4x-touch-4-clock', players: 4, mode: 'clock', kind: 'touch', w: 1024, h: 768, throttle: 4 });
+cases.push({ name: 'raf120-keys-4-battle', players: 4, mode: 'battle', kind: 'keys', w: 1280, h: 720, raf: 120 });
+cases.push({ name: 'raf30-keys-4-battle', players: 4, mode: 'battle', kind: 'keys', w: 1280, h: 720, raf: 30 });
 const pick = cases.filter((c) => !process.argv[2] || new RegExp(process.argv[2]).test(c.name));
 for (const c of pick) await run(c).catch((e) => bad(c.name + ' ' + e.message));
 await b.close();

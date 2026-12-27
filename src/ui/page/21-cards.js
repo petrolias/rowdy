@@ -1,0 +1,207 @@
+/* the four cards after Play, one question on each: who, where, which game, which blocks */
+
+  /* ================= the cards ================= */
+
+  var ASK = ['Who plays?', 'Where?', 'Which game?', 'Which blocks?'];
+
+  function renderCard() {
+    var step = view.step, box = $('step');
+    var key = [step, view.tab, settings.players, settings.solo, settings.cast.join(), settings.easy.join(), settings.cpu, settings.theme,
+      settings.mode, settings.blocks, settings.kind, window.innerWidth, window.innerHeight, Lang.current()].join('|');
+    if (view.key === key) return;
+    view.key = key;
+    // keep the finger's place when the card is drawn again
+    var at = box.contains(document.activeElement) ? document.activeElement.getAttribute('data-at') : null;
+    box.textContent = '';
+    box.className = 'step' + step;
+    setText($('ask'), ASK[step]);
+    var dots = $('dots');
+    dots.textContent = '';
+    for (var i = 0; i < ASK.length; i++) el('i', i === step ? 'on' : '', dots);
+    ariaLabel(dots, 'Question ' + (step + 1) + ' of 4');
+    [whoCard, whereCard, gameCard, blocksCard][step](box);
+    if (at) {
+      var again = box.querySelector('[data-at="' + at + '"]');
+      if (again) again.focus({ preventScroll: true });
+    }
+  }
+
+  // one big picture that can be chosen
+  function pick(parent, at, on, picture, name, fn) {
+    var b = button('pick', parent);
+    b.setAttribute('data-at', at);
+    b.setAttribute('aria-pressed', String(!!on));
+    var pic = el('span', 'pic', b);
+    pic.innerHTML = picture;
+    if (name) el('b', '', b, name);
+    b.addEventListener('click', function () { Sound.unlock(); fn(b); });
+    return b;
+  }
+
+  function head(p) { return '<span class="head">' + (Cast ? Cast.portrait(settings.cast[p], 'idle') : Art.symbol(p, 40)) + '</span>'; }
+
+  /* ---------- 1. who plays ---------- */
+
+  function setPlayers(n) {
+    settings.solo = n === 1; // one person plays against the computer in the second window
+    settings.players = Math.max(2, n);
+    saveSettings();
+    Sound.play('ready');
+    renderSetup();
+  }
+
+  function whoCard(box) {
+    var many = el('div', 'picks heads', box);
+    [1, 2, 3, 4].forEach(function (n) {
+      var heads = '';
+      for (var p = 0; p < n; p++) heads += head(p);
+      var b = pick(many, 'players' + n, playersShown() === n, heads, String(n), function () { setPlayers(n); });
+      b.setAttribute('data-players', n);
+      b.classList.add('n' + n);
+      ariaLabel(b, n === 1 ? '1 player' : n + ' players');
+    });
+    var size = screenSize(), state = fitState({ w: size.w, h: size.h, players: settings.players, kind: settings.kind, arr: settings.arr,
+      safe: safeArea(), item: settings.skills, long: longSide() });
+    if (state !== 'ok') el('p', 'note strong', box, state === 'rotate' ? 'Turn the screen to fit everybody.' : 'This needs a bigger screen.').id = 'crowdNote';
+
+    var seatsBox = el('div', 'seats live', box);
+    seatsBox.id = 'seats';
+    seatsBox.style.setProperty('--n', settings.players);
+    for (var p = 0; p < settings.players; p++) seatCard(seatsBox, p);
+
+    if (settings.solo) {
+      var levels = el('div', 'levels', box);
+      window.RowdyBot.LEVELS.forEach(function (level) {
+        var name = level.charAt(0).toUpperCase() + level.slice(1);
+        var b = pick(levels, 'cpu' + level, settings.cpu === level, levelFace(level), name, function () {
+          settings.cpu = level;
+          saveSettings();
+          renderSetup();
+        });
+        b.setAttribute('data-cpu', level);
+      });
+    }
+    var next = button('btn ink big', box, 'Next');
+    next.id = 'next';
+    next.setAttribute('data-at', 'next');
+    next.addEventListener('click', function () { Sound.unlock(); Sound.play('ready'); go(1); });
+  }
+
+  function seatCard(parent, p) {
+    var computer = settings.solo && p === 1;
+    var seat = el('div', 'seat p' + p, parent);
+    var card = button('who-card', seat);
+    card.setAttribute('data-seat', p);
+    card.setAttribute('data-at', 'seat' + p);
+    ariaLabel(card, 'Player ' + (p + 1) + ': ' + who(p) + '. Change character');
+    card.style.setProperty('--i', p * 2);
+    var face = el('span', 'face', card);
+    if (Cast) face.innerHTML = Cast.portrait(settings.cast[p], 'idle');
+    else svg(face, Art.symbol(p, 40));
+    var name = el('span', 'who-name', card);
+    svg(name, Art.symbol(p, 14));
+    el('b', '', name, who(p));
+    // a little hop first, then the others come out
+    card.addEventListener('click', function () {
+      if (!Cast || calm()) { openPicker(p, card); return; }
+      if (face.classList.contains('peek')) return;
+      face.innerHTML = Cast.portrait(settings.cast[p], 'happy');
+      face.classList.add('peek');
+      setTimeout(function () {
+        face.classList.remove('peek');
+        if (!card.isConnected || sheet || session) return;
+        face.innerHTML = Cast.portrait(settings.cast[p], 'idle');
+        openPicker(p, card);
+      }, 380);
+    });
+    if (computer) { el('small', 'cpu-tag', seat, 'Computer'); return; }
+    var label = el('label', 'easy', seat);
+    var input = el('input', '', label);
+    input.type = 'checkbox'; input.name = 'easy'; input.value = String(p);
+    input.setAttribute('data-at', 'easy' + p);
+    input.checked = settings.easy[p];
+    ariaLabel(input, 'Easy for ' + who(p));
+    el('span', '', label, 'Easy');
+  }
+
+  function onSeatOption(e) {
+    if (e.target.name !== 'easy') return;
+    settings.easy[Number(e.target.value)] = e.target.checked;
+    saveSettings();
+    renderSetup();
+  }
+
+  /* ---------- 2. where ---------- */
+
+  function placeGroup(id) {
+    var found = PLACES.filter(function (s) { return s.id === id; })[0];
+    return found && found.group;
+  }
+
+  function choosePlace(id) {
+    settings.theme = id;
+    saveSettings();
+    applyLook();
+    parade(id);
+    tasteMusic(currentPlace());
+    go(2);
+  }
+
+  function whereCard(box) {
+    var groups = (Scenes.GROUPS || []).filter(function (g) { return PLACES.some(function (s) { return s.group === g.id; }); });
+    if (!view.tab) view.tab = placeGroup(settings.theme) || groups[0].id;
+    var tabs = el('div', 'tabs', box);
+    tabs.setAttribute('role', 'tablist');
+    groups.forEach(function (g) {
+      var b = button('btn' + (view.tab === g.id ? ' ink' : ''), tabs, g.name);
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(view.tab === g.id));
+      b.setAttribute('data-tab', g.id);
+      b.setAttribute('data-at', 'tab' + g.id);
+      b.addEventListener('click', function () { view.tab = g.id; renderSetup(); });
+    });
+    var grid = el('div', 'picks places', box);
+    var tour = PLACES.slice(1, 5).map(function (o) { return Scenes.picture(o.id); }).join('');
+    var surprise = pick(grid, 'tour', settings.theme === 'tour', tour, 'Surprise', function () { choosePlace('tour'); });
+    surprise.setAttribute('data-place', 'tour');
+    surprise.classList.add('tour');
+    hoverText(surprise, 'A new place every round');
+    PLACES.filter(function (s) { return s.group === view.tab; }).forEach(function (s) {
+      var b = pick(grid, s.id, settings.theme === s.id, Scenes.picture(s.id), s.name, function () { choosePlace(s.id); });
+      b.setAttribute('data-place', s.id);
+    });
+  }
+
+  /* ---------- 3. which game ---------- */
+
+  function gameCard(box) {
+    var grid = el('div', 'picks games', box), games = gamesNow();
+    var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : 'battle';
+    games.forEach(function (m) {
+      var b = pick(grid, m.id, now === m.id, gamePicture(m.id), m.name, function () {
+        settings.mode = m.id;
+        saveSettings();
+        Sound.play('ready');
+        var first = settings.seen.indexOf(m.id) < 0 && (!TESTING || window.__ROWDY_HOWTO__ === true);
+        go(3);
+        if (!first) return;
+        settings.seen.push(m.id);
+        saveSettings();
+        openHowCard(m.id);
+      });
+      b.setAttribute('data-game', m.id);
+    });
+  }
+
+  /* ---------- 4. which blocks ---------- */
+
+  function blocksCard(box) {
+    var grid = el('div', 'picks blockpicks', box);
+    [['plain', 'Bricks'], ['all', 'Rowdy']].forEach(function (c) {
+      var b = pick(grid, c[0], settings.blocks === c[0], blocksPicture(c[0]), c[1], function () {
+        settings.blocks = c[0];
+        playNow();
+      });
+      b.setAttribute('data-blocks', c[0]);
+    });
+  }

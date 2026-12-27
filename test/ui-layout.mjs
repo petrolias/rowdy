@@ -1,14 +1,14 @@
 // Layout solver over many screens: every arrangement, 2/3/4 players, keys and touch. node test/ui-layout.mjs
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { solveLayout, fitState } = require('../src/ui.js');
+const { solveLayout, fitState } = require('../src/ui/layout.js');
 
 const sizes = [[1280,720],[1440,900],[700,720],[1024,768],[768,1024],[820,1180],[390,700],[390,600],[360,640],[844,340],[932,380],[667,320]];
 const inside = (r, W, H) => r.x >= 0 && r.y >= 0 && r.x + r.w <= W && r.y + r.h <= H && r.w > 0 && r.h > 0;
 const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 let fails = 0, n = 0, smallTargets = 0;
 const bad = (msg) => { fails++; console.log('FAIL', msg); };
-const BUTTONS = ['pad', 'left', 'right', 'down', 'slam', 'turnl', 'turn', 'item'];
+const BUTTONS = ['pad', 'left', 'right', 'down', 'slam', 'turnl', 'turn', 'pocket'];
 
 console.log('size      kind  p  row        facing     grid       default');
 for (const [w, h] of sizes) for (const kind of ['keys', 'touch']) for (const players of [2, 3, 4]) {
@@ -32,10 +32,10 @@ for (const [w, h] of sizes) for (const kind of ['keys', 'touch']) for (const pla
           }
           parts.forEach(([a, r], j) => parts.slice(j + 1).forEach(([b, s]) => { if (overlap(r, s)) bad(`${t} ${a}/${b} overlap`); }));
           for (const b of ['down', 'slam', 'turnl', 'turn']) if (!m.parts[b]) bad(t + ' missing ' + b);
-          if (item !== !!m.parts.item) bad(t + ' item button');
+          if (item !== !!m.parts.pocket) bad(t + ' pocket');
           const A = m.parts[inL], B = m.parts[inR];
           if (A && B && (m.arr === 'split' ? B.y <= A.y : A.x >= B.x)) bad(t + ' inL must be left of inR (below, when stacked)');
-          if (m.arr === 'split' && !m.parts.tally) bad(t + ' no tally');
+          if (m.arr === 'split' && !item && !m.parts.tally) bad(t + ' no tally');
           const a = m.parts.pad || m.parts.left;
           if ((a.x + a.w / 2 < m.w / 2) !== (side === 'left')) bad(t + ' arrows on the wrong side');
         });
@@ -61,8 +61,9 @@ for (const [w, h] of sizes) for (const kind of ['keys', 'touch']) for (const pla
           if (r.h < 40 || r.w < wmin) bad(`${tag} button ${b} small ${r.w}x${r.h}`);
           else if (r.h < 44) smallTargets++;
         }
-        if (item && !m.parts.item) bad(tag + ' no item button');
-        if (!item && m.parts.item) bad(tag + ' item button without goodies');
+        if (item && !m.parts.pocket) bad(tag + ' no pocket');
+        if (!item && m.parts.pocket) bad(tag + ' pocket without skills');
+        if (m.parts.pocket && (Math.max(m.parts.pocket.w, m.parts.pocket.h) < (kind === 'touch' ? 120 : 100) || Math.min(m.parts.pocket.w, m.parts.pocket.h) < (kind === 'touch' ? 40 : 30))) bad(tag + ' small pocket');
       }
     });
     const must = arr === null && ((kind === 'keys' && players === 4 && w === 1280) || (kind === 'touch' && players === 2 && w < 400) ||
@@ -72,7 +73,7 @@ for (const [w, h] of sizes) for (const kind of ['keys', 'touch']) for (const pla
   console.log(`${w}x${h}`.padEnd(10) + kind.padEnd(6) + players + '  ' + cells.slice(0, 3).map((c) => c.padEnd(11)).join('') + cells[3]);
 }
 // saved pads of the old four-slot form become the default, keeping the side
-const old = require('../src/ui.js').cleanPad({ side: 'right', near: 'item', top: 'slam', mid: 'down', big: 'turn' });
+const old = require('../src/ui/layout.js').cleanPad({ side: 'right', near: 'item', top: 'slam', mid: 'down', big: 'turn' });
 if (JSON.stringify(old) !== JSON.stringify({ side: 'right', near: 'item', top: 'slam', mid: 'down', inL: 'turnl', inR: 'turn' })) bad('old pads ' + JSON.stringify(old));
 // choosing 3 or 4 on a phone always has an answer
 for (const [w, h] of [[390, 700], [390, 600], [360, 640]]) for (const players of [3, 4]) {
