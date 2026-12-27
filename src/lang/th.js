@@ -237,4 +237,6 @@ RowdyLang.add('th', 'ไทย', {
   'side by side': 'เคียงข้างกัน',
   'umbrella': 'ร่ม',
   '{0} wins the round': '{0} ชนะรอบนี้',
+  'Alone': 'คนเดียว',
+  'Fill rows for points.': 'เติมแถวให้เต็มเพื่อเก็บคะแนน',
 });

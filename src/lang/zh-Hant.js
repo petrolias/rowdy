@@ -237,4 +237,6 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'side by side': '並排',
   'umbrella': '雨傘',
   '{0} wins the round': '{0} 贏得本回合',
+  'Alone': '自己玩',
+  'Fill rows for points.': '填滿橫排得分。',
 });

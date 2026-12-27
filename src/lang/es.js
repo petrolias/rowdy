@@ -237,4 +237,6 @@ RowdyLang.add('es', 'Español', {
   'side by side': 'lado a lado',
   'umbrella': 'paraguas',
   '{0} wins the round': '{0} gana la ronda',
+  'Alone': 'Solo',
+  'Fill rows for points.': 'Llena filas y suma puntos.',
 });

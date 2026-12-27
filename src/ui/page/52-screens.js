@@ -2,10 +2,10 @@
 
   /* ================= the one place that changes screens ================= */
 
-  var GAME_NAMES = { battle: 'Battle', clock: 'Beat the clock', potato: 'Hot potato', coop: 'Together' };
+  var GAME_NAMES = { solo: 'Alone', battle: 'Battle', clock: 'Beat the clock', potato: 'Hot potato', coop: 'Together' };
   var GAME_RULES = {
     battle: 'Clear rows to send them next door.', clock: 'Clear rows to take their time.',
-    potato: 'Clear a row to throw the potato.', coop: 'One window for two. Fill rows together.'
+    potato: 'Clear a row to throw the potato.', solo: 'Fill rows for points.', coop: 'One window for two. Fill rows together.'
   };
 
   function setScreen(name) {
@@ -64,14 +64,14 @@
   function endRound() {
     var m = session.match;
     releaseEverything();
-    if (m.shared) { // Together: nobody loses, there is a level, a score and the best one
-      var reached = m.score || 0;
-      if (reached > session.best) { session.best = reached; writeBest('coop', reached); }
+    if (m.shared || m.mode === 'solo') { // nobody to beat: a score and the best one
+      var reached = (m.shared ? m.score : m.players[0].score) || 0;
+      if (reached > session.best) { session.best = reached; writeBest(m.mode, reached); }
       session.newBest = session.best > session.bestBefore;
       ui.matchEndAt = ui.wall;
-      count('/finished/coop');
+      count('/finished/' + m.mode);
       setScreen('matchEnd');
-      say('Level ' + (m.level + 1), true);
+      say(m.shared ? 'Level ' + (m.level + 1) : 'Score ' + points(reached), true);
       Sound.play('win');
       return;
     }
@@ -155,6 +155,7 @@
         if (m.winner !== null && !mod.shutter.querySelector('.podium')) podium(mod.shutter, m.winner);
       } else if (ui.screen === 'matchEnd') {
         if (shared) shutterLines(mod, 'full result', ['Level ' + (m.level + 1)]);
+        else if (m.mode === 'solo') shutterLines(mod, 'full result', ['Score ' + points(pl.score)]);
         else shutterLines(mod, 'full result', ['Winner: ' + who(m.winner), m.winner === p ? 'That’s you!' : 'Good game']);
       } else if (!pl.alive) {
         shutterLines(mod, 'full out', ['Out', pl.place ? ordinal(pl.place) + ' place' : '']);
@@ -209,7 +210,11 @@
       var m = session.match, w = m.winner;
       // face to face: keep it short, so both players can read their own shutter above and below it
       panel.className = 'card match' + (w === null ? '' : ' p' + w) + (layout && layout.seating === 'face' ? ' faceoff' : '');
-      if (m.shared) {
+      if (m.mode === 'solo') {
+        title = el('h2', 'big', panel, 'Score ' + points(m.players[0].score));
+        podium(panel, 0);
+        el('p', 'best', panel, 'Best score ' + points(session.best) + (session.newBest ? ' (new!)' : ''));
+      } else if (m.shared) {
         title = el('h2', 'big', panel, 'Level ' + (m.level + 1));
         var both = el('div', 'duo', panel);
         [0, 1].forEach(function (i) { podium(both, i); });

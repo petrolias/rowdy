@@ -253,3 +253,6 @@
 @keyframes half-r { 0%, 30% { transform: none; } 100% { transform: translate(22px, 26px) rotate(30deg); } }
 @keyframes hurt { 25% { transform: translateX(-7px); filter: saturate(.3) brightness(.8); } 75% { transform: translateX(7px); } }
 @media (prefers-reduced-motion: reduce) { .loss .big .svg, .mod.hurt .win { animation: none !important; } }
+
+/* alone: no rounds to win and nobody to aim at */
+.mode-solo .head .pots, .mode-solo .head .tgt { display: none; }

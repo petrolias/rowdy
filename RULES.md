@@ -29,6 +29,11 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 
 Battle always has everything, with either kind of blocks.
 
+### Alone (1 player)
+- One window, no rival and no computer. Both key sets work.
+- Fill rows for points; the game speeds up with time. It ends when the hearts are gone.
+- The score and the best score on this device are shown. The only skill is the bomb.
+
 ### Together (2 players)
 Two pieces fall into one wide window, one for each player. The score is shared. Every 10 rows is a new level: pieces fall faster and the bricks change colour a little. Skill: bomb, in a shared pocket. The game ends when the pile reaches the top and no hearts are left. There is no loser: the end screen shows level, score and the best score on this device.
 
@@ -55,9 +60,9 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 
 ## 6. How a game starts
 Home has one big Play button, plus How to play, Settings and Info. Play opens cards, one question each, with big pictures and a Back button:
-1. **Who plays?** 1 (against the computer), 2, 3, 4 and the characters.
+1. **Who plays?** 1 (Alone, or against the computer), 2, 3, 4 and the characters.
 2. **Where?** The theme, in groups.
-3. **Which game?** Battle, Beat the clock, Hot potato, Together.
+3. **Which game?** Battle, Beat the clock, Hot potato, Together. Alone skips this question.
 4. **Which blocks?** Bricks or Rowdy.
 
 Then the theme says hello, everybody gets ready, and **3, 2, 1** starts the game. The last choices are remembered and marked. Rare options (keys, controllers, hands, shadow, preview, hearts, music, sound, language) are in Settings, never on the way to the game.

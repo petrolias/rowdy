@@ -237,4 +237,6 @@ RowdyLang.add('ja', '日本語', {
   'side by side': '横並び',
   'umbrella': 'かさ',
   '{0} wins the round': '{0}がラウンド勝利',
+  'Alone': 'ひとり',
+  'Fill rows for points.': '列をそろえて点をとろう。',
 });

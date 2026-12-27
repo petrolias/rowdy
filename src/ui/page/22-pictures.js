@@ -71,6 +71,8 @@
       s = doll(0, 2, 40, 52, 'happy') + doll(1, 106, 40, 52, 'sad') + clockFace(80, 40, 28) + moving('fly', line_('M120 34q-10 -18 -26 -14m0 0l8 -6m-8 6l7 7'));
     } else if (mode === 'potato') {
       s = doll(0, 2, 40, 52, 'happy') + doll(1, 106, 40, 52, 'sad') + line_('M38 44Q80 2 122 44', INK, 3, ' stroke-dasharray="2 8"') + moving('toss', potatoShape(80, 28));
+    } else if (mode === 'solo') {
+      s = window_(58, 6, 64, 84) + doll(0, 2, 42, 52, 'happy') + moving('drop', piece_(3, 66, 16, 11)) + piece_(1, 66, 76, 11) + piece_(2, 88, 67, 11);
     } else {
       s = window_(36, 6, 88, 84) + doll(0, -2, 48, 42, 'happy') + doll(1, 120, 48, 42, 'happy') + moving('drop', piece_(3, 46, 16, 11)) +
         moving('drop late', piece_(2, 92, 28, 11)) + piece_(1, 46, 76, 11) + piece_(2, 92, 67, 11);

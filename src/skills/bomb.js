@@ -2,7 +2,7 @@
 RowdySkills.add('bomb', 1, function (K) {
   'use strict';
   return {
-    name: 'Bomb', on: 'self', games: ['battle', 'clock', 'potato', 'coop'],
+    name: 'Bomb', on: 'self', games: ['battle', 'clock', 'potato', 'coop', 'solo'],
     use: function (match, player, from, events) {
       var field = K.fieldOf(match, player);
       var last = K.H - 1 - K.solidRowCount(field), rows = [];

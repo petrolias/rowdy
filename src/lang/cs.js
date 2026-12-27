@@ -237,4 +237,6 @@ RowdyLang.add('cs', 'Čeština', {
   'side by side': 'vedle sebe',
   'umbrella': 'deštník',
   '{0} wins the round': '{0} vyhrává kolo',
+  'Alone': 'Sám',
+  'Fill rows for points.': 'Plň řady a sbírej body.',
 });

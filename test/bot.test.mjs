@@ -28,8 +28,8 @@ test('the pieces: 9 wide, seven of four squares and five of furniture', () => {
 const order = Bot.LEVELS, show = process.env.SHOW;
 for (const mode of E.MODES) for (const blocks of ['all', 'plain']) test(`every level plays ${mode} ${blocks} to the end`, () => {
   order.forEach((level, k) => {
-    const m = play(mode, [level, order[(k + 1) % 4]], 77 + k, blocks, 60 * 60 * (mode === 'coop' ? 4 : 20));
-    if (mode !== 'coop') assert.ok(m.over, level + ': the round ends'); // two computers together can go on for hours
+    const m = play(mode, mode === 'solo' ? [level] : [level, order[(k + 1) % 4]], 77 + k, blocks, 60 * 60 * (mode === 'coop' || mode === 'solo' ? 4 : 20));
+    if (mode !== 'coop' && mode !== 'solo') assert.ok(m.over, level + ': the round ends'); // two computers together can go on for hours
     assert.ok(m.players[0].stats.lines > 2, level + ' clears rows');
   });
 });

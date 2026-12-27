@@ -237,4 +237,6 @@ RowdyLang.add('sr', 'Српски', {
   'side by side': 'једна поред друге',
   'umbrella': 'кишобран',
   '{0} wins the round': '{0} добија рунду',
+  'Alone': 'Сам',
+  'Fill rows for points.': 'Попуњавај редове за поене.',
 });

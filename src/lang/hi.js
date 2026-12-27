@@ -237,4 +237,6 @@ RowdyLang.add('hi', 'हिन्दी', {
   'side by side': 'अगल-बगल',
   'umbrella': 'छाता',
   '{0} wins the round': 'राउंड {0} के नाम',
+  'Alone': 'अकेले',
+  'Fill rows for points.': 'पंक्तियाँ भरो और अंक पाओ।',
 });

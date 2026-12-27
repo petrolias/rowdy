@@ -101,7 +101,7 @@ function linksOk(pl) {
 test('constants', () => {
   assert.deepStrictEqual([E.TICK_HZ, E.W, E.H, E.HIDDEN], [60, 10, 22, 4]);
   assert.deepStrictEqual({ ...E.ACTION }, { LEFT: 1, RIGHT: 2, SOFT: 4, SLAM: 8, TURN: 16, USE: 32, TURNL: 64 });
-  assert.deepStrictEqual([...E.MODES], ['battle', 'clock', 'potato', 'coop']);
+  assert.deepStrictEqual([...E.MODES], ['battle', 'clock', 'potato', 'coop', 'solo']);
   assert.deepStrictEqual([...E.PIECES], ['I','O','T','S','Z','J','L','C','P']);
 });
 test('cellsOf is the clockwise-rotated box for every type and rot', () => {

@@ -136,14 +136,14 @@ RowdyModes.rivals = function (K) {
   function judge(match, events) {
     var gone = eliminate(match, this, events);
     var living = match.players.filter(function (p) { return p.alive; });
-    if (living.length > 1) return;
+    if (living.length > (match.players.length > 1 ? 1 : 0)) return; // alone, the match ends with the last heart
     var winner = null;
     if (living.length === 1) {
       winner = living[0];
       winner.place = 1;
     } else {
       var first = gone.filter(function (p) { return p.place === 1; });
-      if (first.length === 1) winner = first[0];
+      if (first.length === 1 && match.players.length > 1) winner = first[0];
     }
     if (winner) winner.score += B.score.win;
     match.over = true;

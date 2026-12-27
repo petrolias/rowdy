@@ -105,6 +105,7 @@
     sets.forEach(function (set, p) {
       Object.keys(set).forEach(function (name) { map[set[name]] = { p: p, action: ACTION[name] }; });
     });
+    if (count === 1) Object.keys(map).forEach(function (code) { map[code].p = 0; }); // alone, both key sets are yours
     return map;
   }
 

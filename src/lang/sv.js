@@ -237,4 +237,6 @@ RowdyLang.add('sv', 'Svenska', {
   'side by side': 'sida vid sida',
   'umbrella': 'paraply',
   '{0} wins the round': '{0} vinner rundan',
+  'Alone': 'Själv',
+  'Fill rows for points.': 'Fyll rader och få poäng.',
 });

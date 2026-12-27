@@ -237,4 +237,6 @@ RowdyLang.add('id', 'Indonesia', {
   'side by side': 'bersebelahan',
   'umbrella': 'payung',
   '{0} wins the round': '{0} memenangkan ronde',
+  'Alone': 'Sendiri',
+  'Fill rows for points.': 'Isi baris untuk dapat poin.',
 });

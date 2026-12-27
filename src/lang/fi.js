@@ -237,4 +237,6 @@ RowdyLang.add('fi', 'Suomi', {
   'side by side': 'vierekkäin',
   'umbrella': 'sateenvarjo',
   '{0} wins the round': '{0} voittaa erän',
+  'Alone': 'Yksin',
+  'Fill rows for points.': 'Täytä rivejä ja kerää pisteitä.',
 });
