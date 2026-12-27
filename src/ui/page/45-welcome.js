@@ -46,11 +46,29 @@
     });
   }
 
+  function beatOf(id) {
+    var tune = Scenes.tune(id);
+    return (60 / (tune ? tune.bpm : 100) * (tune && tune.beats === 3 ? 3 : 2)).toFixed(3) + 's';
+  }
+
+  // something big happened: the pet on that window jumps, and another one runs past behind the windows
+  var cheerEnd = 0;
+  function cheer(p) {
+    if (!Scenes || !session || calm()) return;
+    var mod = screenOf(p);
+    if (mod && mod.sillPet) { mod.sillPet.classList.remove('jump'); void mod.sillPet.offsetWidth; mod.sillPet.classList.add('jump'); }
+    var box = session.cheer;
+    if (box.firstChild) return;
+    crossing(box, session.place);
+    clearTimeout(cheerEnd);
+    cheerEnd = setTimeout(function () { box.textContent = ''; }, 2600);
+  }
+
   function sayHello() {
     if (HELLO_TEST || !Scenes || !Cast) return;
-    var box = $('hello'), id = session.place, tune = Scenes.tune(id);
+    var box = $('hello'), id = session.place;
     box.className = '';
-    box.style.setProperty('--beat', (60 / (tune ? tune.bpm : 100) * (tune && tune.beats === 3 ? 3 : 2)).toFixed(3) + 's');
+    box.style.setProperty('--beat', beatOf(id));
     box.innerHTML = '<div class="hello-back">' + Scenes.backdrop(id) + '</div>';
     crossing(box, id);
     el('b', 'hello-name', box, picName(id));

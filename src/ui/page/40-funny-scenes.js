@@ -12,10 +12,12 @@
       var svg = '<svg viewBox="-6 -6 132 132" class="';
       return '<div class="doll ' + cls + '">' + svg + 'was">' + Cast.figure(cast[p], was) + '</svg>' + svg + 'now">' + Cast.figure(cast[p], now) + '</svg></div>';
     }
-    box.innerHTML = '<div class="scene ' + pick[0] + (calm() ? ' still' : '') + '"><b class="shout">' + Lang.tr(pick[1]) + '</b>' +
+    var back = Scenes ? '<div class="skit-back">' + Scenes.backdrop(session.place) + '</div>' : '';
+    box.innerHTML = back + '<div class="scene ' + pick[0] + (calm() ? ' still' : '') + '"><b class="shout">' + Lang.tr(pick[1]) + '</b>' +
       body(winner, 'hero', 'idle', 'happy') + body(loser, 'goof', 'idle', 'sad') + '<i class="prop"></i>' +
       '<svg class="pow" viewBox="-6 -6 112 112"><path d="M50 0L61 28L88 12L78 41L100 50L78 59L88 88L61 72L50 100L39 72L12 88L22 59L0 50L22 41L12 12L39 28Z"/></svg></div>';
     show(box, true);
+    if (back && !calm()) { box.style.setProperty('--beat', beatOf(session.place)); dance(box.querySelector('.skit-back svg')); }
     session.skitUntil = ui.wall + pick[2];
     session.input.flush();
   }

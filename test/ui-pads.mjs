@@ -1,5 +1,6 @@
 // Game controllers (a mocked navigator.getGamepads), the left-handed choice and the funny scenes. node test/ui-pads.mjs
 import { chromium, open } from './ui-lib.mjs';
+import { toCards } from './ui-lib.mjs';
 let bad = 0, good = 0;
 const ok = (v, what) => { if (v) good++; else { bad++; console.log('FAIL', what); } };
 const b = await chromium.launch();
@@ -34,16 +35,20 @@ async function fresh(w, h, opts = {}, skits = false) {
   o.xs = async () => (await o.st()).match.players.map((q) => q.piece && q.piece.x);
   return o;
 }
-const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'junk' };
+const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
 
 /* ---------- controllers ---------- */
 {
   const o = await fresh(1280, 800), { page, errs } = o;
   await o.plug(0, 1);
-  ok((await page.locator('#padNote').textContent()).startsWith('2 controllers'), 'setup note counts controllers');
+  await page.locator('#openSettings').click();
+  ok((await page.locator('#padNote').textContent()).startsWith('2 controllers'), 'settings note counts controllers');
+  await page.locator('#settingsDone').click();
+  await page.locator('#openSettings').blur();
+  await page.locator('#play').click(); await page.locator('[data-players="2"]').click(); await page.locator('#back').click();
   await page.evaluate(() => window.__rowdy.manual(true));
-  await o.tap(0, 9);
-  ok((await o.st()).screen === 'ready', 'Start begins from the first page: ' + (await o.st()).screen);
+  for (let i = 0; i < 5; i++) await o.tap(0, 9);
+  ok((await o.st()).screen === 'ready', 'Start walks the cards and begins: ' + (await o.st()).screen);
   await o.tap(0, 0); await o.tick(5);
   ok((await o.st()).screen === 'ready', 'one Turn is not enough for two players');
   await o.tap(1, 0); await o.tick(5);
@@ -108,9 +113,10 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'junk' };
 /* ---------- rebinding and seats ---------- */
 {
   const o = await fresh(1280, 800), { page, errs } = o;
-  const open_ = async () => { if (!await page.locator('#openControllers').isVisible()) await page.locator('details:has(#openControllers) > summary').click(); await page.locator('#openControllers').click(); };
+  const open_ = async () => { if (!await page.locator('#openControllers').isVisible()) await page.locator('#openSettings').click(); await page.locator('#openControllers').click(); };
   const bind = (at) => page.locator(`[data-padbind="${at}"]`);
   const text = async (at) => (await bind(at).locator('b').textContent());
+  await page.locator('#play').click(); await page.locator('[data-players="2"]').click(); await page.locator('#back').click();
   await o.plug(0, 1);
   await open_();
   await bind('0LEFT').click(); await o.tap(0, 4);
@@ -142,6 +148,8 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'junk' };
   await page.locator('[data-pad="0"]').click();
   ok((await page.locator('[data-pad="0"]').textContent()) === 'Controller 2' && (await page.locator('[data-pad="1"]').textContent()) === 'Controller 1', 'cycling swaps');
   await page.locator('[data-act=controllersDone]').click();
+  ok(await page.locator('#settingsDone').isVisible(), 'controllers leads back to Settings');
+  await page.locator('#settingsDone').click();
   await o.playing(KEYS);
   a = await o.xs();
   await o.btn(0, 14, true); await o.tick(1); await o.btn(0, 14, false); await o.tick(1);
@@ -185,16 +193,20 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'junk' };
     return x('left') > x('turn') ? 'right' : 'left';
   }));
   await page.evaluate(() => window.__rowdy.manual(true));
-  await page.locator('input[name=kind][value=touch]').evaluate((e) => e.click());
-  await page.locator('#play').tap(); await o.tick(2);
+  const settings = async (fn) => { await page.locator('#openSettings').tap(); await fn(); await page.locator('#settingsDone').tap(); };
+  const play = async () => { await toCards(page, { blocks: 'plain' }); await o.tick(2); };
+  const home = async () => { await page.locator('#bar .back').tap(); if (await page.locator('#panel [data-act=yes]').isVisible()) await page.locator('#panel [data-act=yes]').tap(); };
+  await settings(() => page.locator('input[name=kind][value=touch]').evaluate((e) => e.click()));
+  await page.locator('#play').tap(); await page.locator('[data-players="2"]').tap(); await page.locator('#back').tap();
+  await play();
   ok((await sides()).join() === 'left,left', 'arrows start on the left ' + await sides());
-  await page.locator('#bar .back').tap(); if (await page.locator('#panel [data-act=yes]').isVisible()) await page.locator('#panel [data-act=yes]').tap();
-  await page.locator('input[name=lefty][value="1"]').evaluate((e) => e.click());
+  await home();
+  await settings(() => page.locator('input[name=lefty][value="1"]').evaluate((e) => e.click()));
   await page.reload(); await page.waitForTimeout(150);
-  if ((await o.st()).screen !== 'setup') { await page.locator('#bar .back').tap(); await page.locator('#panel [data-act=yes]').tap(); }
-  ok(await page.locator('input[name=lefty][value="1"]').isChecked() && !await page.locator('input[name=lefty][value="0"]').isChecked(), 'left-handed persists');
+  if ((await o.st()).screen !== 'setup') await home();
+  await settings(async () => ok(await page.locator('input[name=lefty][value="1"]').isChecked() && !await page.locator('input[name=lefty][value="0"]').isChecked(), 'left-handed persists'));
   await page.evaluate(() => window.__rowdy.manual(true));
-  await page.locator('#play').tap(); await o.tick(2);
+  await play();
   ok((await sides()).join() === 'left,right', 'only that player mirrors ' + await sides());
   ok(!errs.length, 'errors ' + errs.join(' / '));
   await o.ctx.close();
@@ -265,14 +277,14 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true]]) {
   ok(new Set(seen).size === 4, tag + ' all four scenes ' + seen);
 
   // round end
-  await go({ lives: 0, rounds: 2 }); await sink(o, 1);
+  await go({ lives: 1, rounds: 2 }); await sink(o, 1);
   ok(await until(o) && (await o.st()).screen === 'roundEnd', tag + ' round end scene');
   await through(o);
   ok(!await skitOn(o) && (await o.st()).screen === 'roundEnd', tag + ' round end goes on');
   await o.tick(200);
   ok(['countdown', 'play'].includes((await o.st()).screen), tag + ' next round ' + (await o.st()).screen);
   // match end
-  await go({ lives: 0 }); await sink(o, 1);
+  await go({ lives: 1 }); await sink(o, 1);
   ok(await until(o) && (await o.st()).screen === 'matchEnd', tag + ' match end scene');
   ok(!await page.locator('#panel [data-act=rematch]').isVisible(), tag + ' no Rematch during the scene');
   await through(o);
@@ -280,7 +292,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true]]) {
 
   // Start on a controller during the match-end scene must not skip to a rematch under it
   await o.plug(0, 1);
-  await go({ lives: 0 }); await sink(o, 1); await until(o); await o.tick(45); await o.tap(0, 9);
+  await go({ lives: 1 }); await sink(o, 1); await until(o); await o.tick(45); await o.tap(0, 9);
   ok((await o.st()).screen === 'matchEnd' || !await skitOn(o), tag + ' Start during the scene: ' + (await o.st()).screen + ' with the scene still up');
   await through(o);
 
@@ -313,7 +325,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true]]) {
   // off
   await go({ lives: 3, skits: false }); await sink(o, 1); await o.tick(40);
   ok(!await skitOn(o) && (await o.st()).match.players[1].lives === 2, tag + ' skits off: a life lost, no scene');
-  await go({ lives: 0, skits: false }); await sink(o, 1); await o.tick(40);
+  await go({ lives: 1, skits: false }); await sink(o, 1); await o.tick(40);
   ok(!await skitOn(o) && await page.locator('#panel [data-act=rematch]').isVisible(), tag + ' skits off: match end at once');
   ok(!errs.length, tag + ' errors ' + errs.join(' / '));
   await o.ctx.close();

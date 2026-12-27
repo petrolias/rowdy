@@ -1,5 +1,5 @@
 // One person against the computer, the Home button, the preview choice and the version line.
-import { chromium, open } from './ui-lib.mjs';
+import { chromium, open, toCards } from './ui-lib.mjs';
 import { readFileSync } from 'node:fs';
 const shots = process.argv[2], about = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
 let bad = 0, good = 0;
@@ -10,18 +10,23 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   const { ctx, page, errs } = await open(b, w, h, { touch });
   const hit = sel => touch ? page.locator(sel).tap() : page.locator(sel).click();
   const tag = `${w}x${h}`;
-  ok((await page.locator('#about').textContent()) === `Version ${about.version}. Made by ${about.author}.`, tag + ' version');
+  await hit('#openInfo');
+  ok((await page.locator('#about').textContent()) === `Version ${about.version}` && (await page.locator('.card.info').textContent()).includes(`Made by ${about.author}`), tag + ' version');
+  await page.keyboard.press('Escape');
+  await page.locator('#openSettings').evaluate(e => e.click());
   await page.locator('input[name=kind][value=' + (touch ? 'touch' : 'keys') + ']').evaluate(e => e.click());
-  await page.locator('input[name=players][value="1"]').evaluate(e => e.click());
+  await page.locator('#settingsDone').evaluate(e => e.click());
+  await hit('#play');
+  await hit('[data-players="1"]');
   ok(await page.locator('.cpu-tag').count() === 1, tag + ' computer seat');
-  ok(await page.locator('#cpuSet').isVisible() && await page.locator('input[name=easy]').count() === 1, tag + ' levels for the computer, easy only for you');
-  const top = sel => page.locator(sel).evaluate(e => e.getBoundingClientRect().top);
-  ok(await top('#cpuSet') > await top('#seats'), tag + ' levels come after the players');
-  await page.locator('input[name=cpu][value=hard]').evaluate(e => e.click());
+  ok(await page.locator('[data-cpu]').count() === 4 && await page.locator('input[name=easy]').count() === 1, tag + ' levels for the computer, easy only for you');
+  await page.locator('[data-cpu=hard]').evaluate(e => e.click());
   ok((await st(page)).settings.cpu === 'hard' && await page.evaluate(() => JSON.stringify(localStorage).includes('hard')), tag + ' level kept');
   if (shots) await page.screenshot({ path: `${shots}/setup-${tag}.png`, fullPage: false });
+  await hit('#back');
+  const cards = async () => { await toCards(page, { blocks: 'plain' }); };
   await page.evaluate(() => window.__rowdy.manual(true));
-  await hit('#play');
+  await cards();
   await page.evaluate(() => window.__rowdy.tick(2));
   if (await page.locator('#tooSmall').isVisible()) { console.log(tag, 'asks to turn the phone'); await ctx.close(); continue; }
   if (touch) await page.locator('.mod.p0 .turn').tap(); else await page.keyboard.press('Slash'), await page.keyboard.press('KeyW');
@@ -37,7 +42,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   if (touch) await page.locator('.mod.p0 .slam').tap(); else await page.keyboard.press('Space');
   await page.evaluate(() => window.__rowdy.tick(12));
   await page.waitForTimeout(320); await page.evaluate(() => window.__rowdy.tick(1));
-  { const pl = (await st(page)).match.players[0], n = pl.board.filter(v => v === 12).length; ok(n >= 18 && n % 6 === 0, tag + ' three loads land ' + JSON.stringify([n, pl.queue, pl.state, pl.stats, pl.shieldUntil, pl.lives])); }
+  { const pl = (await st(page)).match.players[0], n = pl.board.filter(v => v >= 21 && v < 25).length; ok(n >= 22, tag + ' three loads land ' + JSON.stringify([n, pl.queue, pl.state, pl.stats, pl.shieldUntil, pl.lives])); }
   if (shots) await page.screenshot({ path: `${shots}/play-${tag}.png` });
   const bar = await page.locator('#bar .back').boundingBox();
   ok(bar && bar.x >= 0 && bar.y >= 0 && bar.x + bar.width <= w && bar.y + bar.height <= h, tag + ' home fits');
@@ -47,14 +52,15 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   ok((await st(page)).screen === 'countdown' && !(await st(page)).paused, tag + ' keep playing');
   await hit('#bar .back'); await hit('#panel [data-act=yes]');
   ok((await st(page)).screen === 'setup', tag + ' home');
-  await page.locator('input[name=nexts][value="0"]').evaluate(e => e.click());
-  await hit('#play'); await page.evaluate(() => window.__rowdy.tick(400));
+  const nexts = async (v) => { await page.locator('#openSettings').evaluate(e => e.click()); await page.locator(`input[name=nexts][value="${v}"]`).evaluate(e => e.click()); await page.locator('#settingsDone').evaluate(e => e.click()); };
+  await nexts(0);
+  await cards(); await page.evaluate(() => window.__rowdy.tick(400));
   const ink = () => page.evaluate(() => { const c = document.querySelector('.mod.p0 canvas.next'); if (!c || !c.width) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; });
   ok(await ink() === 0, tag + ' preview off');
   const seen = [];
   for (const v of [1, 2]) {
     await hit('#bar .back'); if (await page.locator('#panel [data-act=yes]').isVisible()) await hit('#panel [data-act=yes]');
-    await page.locator(`input[name=nexts][value="${v}"]`).evaluate(e => e.click()); await hit('#play'); await page.evaluate(() => window.__rowdy.tick(4)); seen.push(await ink());
+    await nexts(v); await cards(); await page.evaluate(() => window.__rowdy.tick(4)); seen.push(await ink());
   }
   ok(seen[0] > 0 && seen[1] > 0, tag + ' preview on ' + seen);
   ok(!errs.length, tag + ' errors ' + errs.join(' / '));

@@ -22,11 +22,47 @@
   }
   castKey = fillPlayers();
 
-  // index = piece type id
-  var PC = [null, '#C92F2F', '#3E7BF0', '#FFDD55', '#F78FC4', '#0F7F63', '#B8ECF7', '#6B2E7E', '#F2882E', '#5D6B73', '#2C3338'];   // 10 = a piece turned into dynamite
-  var PL = [null, '#E8655A', '#80A9FF', '#FFF1A6', '#FFBFDF', '#35A88B', '#E6FAFF', '#9551AB', '#FFB26B', '#85949C', '#56636B'];
-  var PD = [null, '#9C1F25', '#2A5AC0', '#E3B62B', '#D7639F', '#095B47', '#85C7D9', '#4C1D5C', '#C56412', '#424E55', '#171C1F'];
-  var EYE = [null, WHITE, WHITE, INK, INK, WHITE, INK, WHITE, INK, WHITE, WHITE];
+  // index = piece type id: bar, square, step, two corners, two zigzags, mat, shelf, bath, sofa, broom.
+  // Our own approved palette: do not move a colour towards the ones other falling-block games use.
+  // Faces and shapes help anybody who cannot tell the colours apart.
+  var BASE_PC = [null, '#C92F2F', '#3E7BF0', '#FFDD55', '#B8ECF7', '#6B2E7E', '#F78FC4', '#0F7F63', '#BDE665', '#F2882E', '#F3EEDF', '#8A5A3B', '#414D58'];
+  var PC = BASE_PC.slice(), PL = [null], PD = [null];
+  var EYE = [null, WHITE, WHITE, INK, INK, WHITE, INK, WHITE, INK, INK, INK, WHITE, WHITE];
+  var TURNS = [0, 14, 28, 42, -14, -28]; // Together: the colours turn a little with each level
+  var shade = 0;
+
+  function mix(hex, other, part) {
+    var a = parseInt(hex.slice(1), 16), b = parseInt(other.slice(1), 16), out = 0;
+    [16, 8, 0].forEach(function (k) { out |= Math.round((a >> k & 255) * (1 - part) + (b >> k & 255) * part) << k; });
+    return '#' + (0x1000000 + out).toString(16).slice(1);
+  }
+  function turnHue(hex, deg) {
+    var v = parseInt(hex.slice(1), 16), r = (v >> 16) / 255, g = (v >> 8 & 255) / 255, b = (v & 255) / 255;
+    var hi = Math.max(r, g, b), lo = Math.min(r, g, b), l = (hi + lo) / 2, d = hi - lo;
+    if (!d) return hex;
+    var sat = d / (1 - Math.abs(2 * l - 1));
+    var h = (hi === r ? (g - b) / d : hi === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + deg;
+    function f(n) {
+      var k = (n + h / 30 + 24) % 12;
+      return Math.round(255 * (l - sat * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+    }
+    return '#' + (0x1000000 + (f(0) << 16) + (f(8) << 8) + f(4)).toString(16).slice(1);
+  }
+  function paintPieces() {
+    for (var i = 1; i < BASE_PC.length; i++) {
+      PC[i] = TURNS[shade] ? turnHue(BASE_PC[i], TURNS[shade]) : BASE_PC[i];
+      PL[i] = mix(PC[i], WHITE, 0.4);
+      PD[i] = mix(PC[i], '#000000', 0.28);
+    }
+  }
+  paintPieces();
+  function setLevel(level) {
+    var next = (level | 0) % TURNS.length;
+    if (next === shade) return;
+    shade = next;
+    paintPieces();
+    generation++;
+  }
 
   var PALETTE = {
     wall: WALL, ink: INK, day: DAY, shade: SHADE, cardboard: CARD, shutter: SHUTTER, white: WHITE,
@@ -128,34 +164,39 @@
     layoutGrid: [box(2, 1.5, 9, 9.5), box(13, 1.5, 9, 9.5), box(2, 13, 9, 9.5), box(13, 13, 9, 9.5)]
   };
 
-  /* Goodies, in kind order 1..5. Layers on a 24 grid: [path, fill, outline width] (fill null = stroke only, in ink). */
-  var GOODIES = [null, 'cherry', 'tnt', 'umbrella', 'boomerang', 'heart'];
+  /* Skills. Layers on a 24 grid: [path, fill, outline width] (fill null = stroke only, in ink). */
   var HEART = 'M12 21.5C2.5 15 1.5 9.5 3.5 6C6 2 10.5 2.5 12 6.5C13.5 2.5 18 2 20.5 6C22.5 9.5 21.5 15 12 21.5Z';
-  var GOODIE = {
-    cherry: [['M7.5 14Q8 6 17 2.5M16.5 13Q15 8 17 2.5', null, 2.4],
-      [circ(7, 16.5, 5.6), '#E01F2D', 1.8], [circ(16.8, 15.6, 5.6), '#E01F2D', 1.8],
-      [circ(5.3, 14.6, 1.5) + circ(15.1, 13.7, 1.5), '#FFFFFF', 0]],
-    tnt: [['M13.5 8Q14 3.5 17.5 4.5', null, 2.4], ['M7.5 7.5H13.5L15 10.5H6Z', '#14171A', 1.4], [circ(10.5, 15, 7.8), '#1F2428', 1.6],
-      [circ(8, 12.6, 1.7), '#FFFFFF', 0],
-      ['M19 .5L20.6 4L24 3.6L21.6 6.4L23.4 10L19.6 8.6L17 11L17.2 7.2L14.5 5.4L18 4.6Z', '#FFC928', 1.2]],
-    umbrella: [['M12 12V19.5Q12 22.5 9.2 22Q7.8 21.5 7.8 19.8', null, 2.6],
-      ['M1.5 13Q2 2.5 12 2.5Q22 2.5 22.5 13Q19 10 15.5 13Q12 10 8.5 13Q5 10 1.5 13Z', '#2F6BEA', 1.8], ['M12 2.5V.8', null, 2.4]],
-    boomerang: [['M2.5 6.5Q2 2.5 6 2.8Q17 4 21.5 14.5Q23 19.5 19.5 21.2Q16 22.5 14.5 18.5Q11.5 11 5 10Q3 9.6 2.5 6.5Z', '#F2882E', 2],
-      ['M6.5 4.6L5.6 8.2M19.8 16L16 17.2', null, 2]],
-    heart: [[HEART, '#F4558E', 1.8], ['M6.2 9.5Q6 6 9 6', 'none:#FFFFFF', 2.2]]
+  var SKILL = {
+    bomb: [['M14 8Q14.5 3 19.5 4.5', null, 2.4], ['M8 7.5H14L15.5 10.5H6.5Z', '#14171A', 1.4], [circ(11, 15, 7.8), '#2B333A', 1.6],
+      [circ(8.4, 12.4, 1.9), '#FFFFFF', 0], ['M19.5 1L20.8 3.4L23.5 3.4L21.8 5.4L23 8L20.2 7L18.4 9L18.4 6.2L16 5L18.8 4.2Z', '#FFC928', 1.2]],
+    rush: [['M1.5 7H6M1 12H5M2 17H7', null, 2.2], [circ(16.5, 5, 3.6), '#FF8A3D', 1.6],
+      ['M14.5 9.5L12 15L17 17.5L16 22.5M12 15L8 19.5L4.500 19M14 10.500L9.500 10.500M14.500 11L18 13.500L22 12', null, 2.9]],
+    cloud: [['M6 19Q1.5 19 1.8 14.8Q2.2 11.5 5.6 11.6Q5.8 6 11.5 5.5Q16 5.5 17.3 9.6Q22.5 9 22.5 14Q22.3 19 17.500 19Z', '#DDF1FF', 1.8],
+      [circ(9, 13.500, 1.2) + circ(15, 13.500, 1.2), INK, 0], ['M9.500 16Q12 18 14.500 16', null, 1.6]],
+    press: [['M3 2.500H21V13H3Z', '#9AA8B2', 1.8], ['M6 5.500L10.500 7.500M18 5.500L13.500 7.500', null, 1.8], [circ(8.500, 8.800, 1.200) + circ(15.500, 8.800, 1.200), INK, 0],
+      ['M9 11.800Q12 10 15 11.800', null, 1.6], ['M5 15.500H10L7.500 21ZM14 15.500H19L16.500 21Z', '#FF8A3D', 1.4]],
+    boomerang: [['M2.500 6.500Q2 2.500 6 2.800Q17 4 21.500 14.500Q23 19.500 19.500 21.200Q16 22.500 14.500 18.500Q11.500 11 5 10Q3 9.600 2.500 6.500Z', '#F2882E', 2],
+      ['M6.500 4.600L5.600 8.200M19.800 16L16 17.200', null, 2]],
+    clock: [['M2.500 8Q1.500 2.500 8 3ZM21.500 8Q22.500 2.500 16 3Z', '#FFDD55', 1.6], ['M7 20L5 22.500M17 20L19 22.500', null, 2.4],
+      [circ(12, 13, 8.8), '#FF8A8A', 1.8], [circ(12, 13, 5.800), '#FFFFFF', 1.2], ['M12 9.500V13L15 14.500', null, 1.8]],
+    heart: [[HEART, '#E8364B', 1.8], ['M6.200 9.500Q6 6 9 6', 'none:#FFFFFF', 2.2]]
   };
-  function goodieName(kind) { return GOODIE[kind] ? kind : GOODIES[kind] || 'cherry'; }
-  function goodieSvg(name) {
-    return GOODIE[name].map(function (l) {
+  function skillName(id) { return SKILL[id] ? id : 'bomb'; }
+  function layersSvg(name) {
+    return SKILL[name].map(function (l) {
       if (l[1] === null) return L(l[0], INK, l[2]);
       if (l[1].indexOf('none:') === 0) return L(l[0], l[1].slice(5), l[2]);
       return '<path d="' + l[0] + '" fill="' + l[1] + '"' + (l[2] ? ' stroke="' + INK + '" stroke-width="' + l[2] + '" stroke-linejoin="round"' : '') + '/>';
     }).join('');
   }
-  // paint a goodie on canvas, size px square at x,y
-  function paintGoodie(g, kind, x, y, size) {
+  function skill(id, size) {
+    var n = +size || 24;
+    return svgOpen('0 0 24 24', n, n) + layersSvg(skillName(id)) + '</svg>';
+  }
+  // paint a skill on canvas, size px square at x,y
+  function paintSkill(g, id, x, y, size) {
     if (typeof Path2D !== 'function') return;
-    var layers = GOODIE[goodieName(kind)];
+    var layers = SKILL[skillName(id)];
     g.save();
     g.translate(x, y);
     g.scale(size / 24, size / 24);
@@ -214,8 +255,8 @@
     if (name === 'pot' || name === 'bloom') {
       return svgOpen('0 0 24 24', n, n) + potSvg(name === 'bloom') + '</svg>';
     }
-    // goodies and hearts have their own colours
-    if (GOODIE[name]) return svgOpen('0 0 24 24', n, n) + goodieSvg(name) + '</svg>';
+    // hearts have their own colours
+    if (name === 'heart') return svgOpen('0 0 24 24', n, n) + layersSvg('heart') + '</svg>';
     if (name === 'heartEmpty') {
       return svgOpen('0 0 24 24', n, n) + P(HEART, '#FFFFFF', 0, ' fill-opacity=".55"') + L(HEART, INK, 2.4) + '</svg>';
     }
@@ -414,7 +455,12 @@
       return R(x, y, w, h, DAY, 3, 2) + R(n1(x + w * 0.55), y + 1.5, n1(w * 0.2), h - 3, SHADE);
     }
 
-    if (mode === 'junk') {
+    if (mode === 'coop') {
+      s += win(34, 10, 92, 76);
+      s += blockBody([[0, 0], [1, 0], [2, 0]], 3, 42, 24, 13, 2.5) + blockBody([[0, 0], [1, 0], [0, 1]], 5, 92, 34, 13, 2.5);
+      s += blockBody([[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]], 6, 41, 70, 13, 2.5);
+      s += bigFace(61, 30, 0.55, 'grin', 3, 1, 0) + bigFace(105, 41, 0.55, 'grin', 5, -1, 0);
+    } else if (mode === 'junk' || mode === 'battle') {
       s += win(10, 34, 40, 46) + win(110, 34, 40, 46);
       s += G(5, 24, 1, awningInner(0, 50, 20)) + G(105, 24, 1, awningInner(3, 50, 20));
       s += R(6, 78, 48, 6, WHITE, 2.5) + R(106, 78, 48, 6, WHITE, 2.5);
@@ -426,20 +472,7 @@
       s += L('M38 40Q80 -8 122 40', INK, 3, ' stroke-dasharray="1 8"');
       s += G(80, 21, 1, parcel(26, PLAYERS[0].color), 18);
       s += L('M54 28L62 26M52 37L60 33', INK, 3);
-    } else if (mode === 'pranks') {
-      // swapped arrows sign hanging on two strings
-      s += L('M56 2L62 24M104 2L98 24', INK, 2);
-      s += R(52, 22, 56, 40, '#FFDD55', 3, 5);
-      s += G(64, 26, 1.33, '<g fill="' + INK + '">' + pathsSvg(ICONS.flip) + '</g>');
-      // fog
-      s += G(36, 74, 0.86, cloudSvg(WHITE) + L('M-20 0q6 -6 12 -1q4 5 -2 7q-5 0 -3 -4M6 -5q7 -5 11 1q2 5 -3 5', '#8DB9AA', 2.4));
-      s += L('M10 89H44M52 89H60', WHITE, 4);
-      // the heavy lodger, falling
-      s += blockBody([[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]], 9, 108, 24, 15, 2.8);
-      s += bigFace(130.5, 45.5, 0.62, 'smug', 9, -1, 2);
-      s += L('M122 37l7 3M139 37l-7 3', INK, 2.4);
-      s += L('M118 8V18M131 5V17M144 8V18', INK, 3);
-    } else if (mode === 'thief') {
+    } else if (mode === 'clock') {
       s += win(82, 10, 66, 66);
       s += P('M148 10C130 20 138 46 148 52Z', PLAYERS[1].color, 2.5);
       s += R(76, 74, 78, 9, WHITE, 3, 2);
@@ -685,8 +718,6 @@
     var ly = state === 3 || state === 4 ? 0.3 : state === 5 ? 0 : 1;
     var line = EYE[type];
     var side;
-    var tnt = state === 6;
-    if (tnt) { state = 2; ly = 0; }
 
     if (css < 17) {
       if (state === 1) return;
@@ -703,7 +734,6 @@
         g.fillStyle = INK;
         g.fillRect(x + (lx < 0 ? 0 : lx > 0 ? u : (side ? 0 : u)), y + (ly > 0.5 ? eh - u : u), u, u);
       }
-      if (tnt) { g.fillStyle = WHITE; g.fillRect(mid - 3 * u, y + eh + 2 * u, 6 * u, u); }
       return;
     }
 
@@ -736,33 +766,8 @@
         g.fillStyle = INK;
         g.fill();
       }
-      if ((type === 9 || tnt) && state !== 5) {
-        g.strokeStyle = line;
-        g.lineWidth = Math.max(dpr, 2.2 * k);
-        g.beginPath();
-        g.moveTo(6 * k, 5.6 * k); g.lineTo(13.5 * k, 8.4 * k);
-        g.moveTo(26 * k, 5.6 * k); g.lineTo(18.5 * k, 8.4 * k);
-        g.stroke();
-      }
     }
 
-    if (tnt) {
-      // a wide grin with teeth
-      g.beginPath();
-      g.moveTo(7.5 * k, 22 * k);
-      g.quadraticCurveTo(16 * k, 24 * k, 24.5 * k, 22 * k);
-      g.quadraticCurveTo(22 * k, 30 * k, 16 * k, 30 * k);
-      g.quadraticCurveTo(10 * k, 30 * k, 7.5 * k, 22 * k);
-      g.fillStyle = WHITE;
-      g.fill();
-      g.strokeStyle = INK;
-      g.lineWidth = Math.max(dpr, 1.4 * k);
-      g.moveTo(8.8 * k, 25.6 * k); g.lineTo(23.2 * k, 25.6 * k);
-      g.moveTo(13 * k, 23 * k); g.lineTo(13 * k, 29.3 * k);
-      g.moveTo(19 * k, 23 * k); g.lineTo(19 * k, 29.3 * k);
-      g.stroke();
-      return;
-    }
     if (css < 20) return;
     var my = 24 * k;
     g.strokeStyle = line;
@@ -826,12 +831,6 @@
       if (dn && lf) g.fillRect(0, S - o, o, o);
       if (dn && rt) g.fillRect(S - o, S - o, o, o);
     }
-    if (type === 9 && css >= 14) {
-      // clunkers have rivets
-      var rv = Math.max(1, Math.round(S * 0.07));
-      g.fillStyle = INK;
-      if (!face) { g.beginPath(); g.arc(S / 2, S / 2, rv * 1.3, 0, 6.2832); g.fill(); }
-    }
     if (face) drawFace(g, type, S, dpr, face);
     return c;
   }
@@ -840,12 +839,12 @@
     canvasPaths(g, [symbolD(i)], x, y, size, fill);
   }
 
-  // junk cell, code 11..14 = sender 0..3, 15 = bomb
+  // junk cell, code 21..24 = sender 0..3, 25 = the potato
   function junkSprite(code, S, dpr) {
     var c = makeCanvas(S, S), g = c.getContext('2d');
     var css = S / dpr;
     var o = Math.max(Math.round(dpr), outlineWidth(S, dpr) - Math.round(dpr)); // thinner, so more cardboard shows
-    var sender = code - 11;
+    var sender = code - 21;
     var tape = sender >= 0 && sender < 4 ? PLAYERS[sender].color : INK;
     var S0 = scenes('paintJunk');
     if (S0) {
@@ -892,7 +891,7 @@
   // one cell of a mattress or a trunk: linked cells of junk run together. side bits: 2 right, 8 left
   function longSprite(code, sides, S, dpr) {
     var c = makeCanvas(S, S), g = c.getContext('2d');
-    var o = outlineWidth(S, dpr), sender = code - 11;
+    var o = outlineWidth(S, dpr), sender = code - 21;
     var color = sender >= 0 && sender < 4 ? PLAYERS[sender].color : '#5D6B73';
     var l = sides & 8 ? 0 : o, r = sides & 2 ? 0 : o, rad = Math.round(S * 0.24);
     g.fillStyle = INK;
@@ -935,7 +934,7 @@
     return c;
   }
 
-  // the goodie inside a cell: a white round-cornered patch with the goodie on it
+  // the skill inside a cell: a white round-cornered patch with the skill on it
   function goodieSprite(kind, S, dpr) {
     var c = makeCanvas(S, S), g = c.getContext('2d');
     var u = Math.max(1, Math.round(dpr));
@@ -951,7 +950,7 @@
     roundPath(g, m + o, m + o, S - 2 * (m + o), S - 2 * (m + o), ri, ri, ri, ri);
     g.fill();
     var size = S - 2 * (m + o) - (small ? 0 : Math.round(S * 0.04));
-    paintGoodie(g, kind, (S - size) / 2, (S - size) / 2, size);
+    paintSkill(g, kind, (S - size) / 2, (S - size) / 2, size);
     return c;
   }
 
@@ -993,27 +992,9 @@
   var Rules = typeof globalThis !== 'undefined' && globalThis.RowdyEngine || { W: 9, H: 21, HIDDEN: 4 };
   var COLS = Rules.W, FULL = Rules.H, HID = Rules.HIDDEN, ROWS = FULL - HID;
 
-  // only used when the engine is not on the page
-  var BOXES = [null,
-    ['...', 'XXX', '...'], ['XX', 'XX'], ['X.X', 'XXX', '...'], ['XX.', 'XXX', '...'], ['X...', 'XXXX', '....', '....'],
-    ['X..', 'XXX', '...'], ['..X', 'XXX', '...'], ['X.', 'XX'], ['.X.', 'XXX', '.X.']];
+  function cellsOf(type, rot) { return globalThis.RowdyEngine.cellsOf(type, rot); }
 
-  function cellsOf(type, rot) {
-    var E0 = typeof globalThis !== 'undefined' ? globalThis.RowdyEngine : null;
-    if (E0 && E0.cellsOf) return E0.cellsOf(type, rot);
-    var b = BOXES[type], n = b.length, out = [], x, y, r;
-    for (y = 0; y < n; y++) {
-      for (x = 0; x < n; x++) {
-        if (b[y][x] !== 'X') continue;
-        var cx = x, cy = y;
-        for (r = 0; r < (rot & 3); r++) { var t = cx; cx = n - 1 - cy; cy = t; }
-        out.push([cx, cy]);
-      }
-    }
-    return out;
-  }
-
-  function fits(player, cells, x, y) {
+  function fits(player, cells, x, y, COLS) {
     for (var i = 0; i < cells.length; i++) {
       var cx = x + cells[i][0], cy = y + cells[i][1];
       if (cx < 0 || cx >= COLS || cy >= FULL) return false;
@@ -1056,7 +1037,7 @@
   }
 
   // which board cells wear a face, as { index: true }
-  function faceCells(player) {
+  function faceCells(player, COLS) {
     var out = {}, links = player.links, goods = player.goods, i, d;
     if (!links) return out;
     var step = [-COLS, 1, COLS, -1];
@@ -1069,6 +1050,33 @@
       }
     }
     return out;
+  }
+
+  /* ------------------------------------------------------------------ the theme inside the window */
+
+  var faint = {}; // theme id -> the images, made once
+
+  function themeImage(markup, w, h) {
+    var img = new window.Image();
+    img.onload = function () { generation++; };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      markup.replace('width="100%" height="100%"', 'width="' + w + '" height="' + h + '"'));
+    return img;
+  }
+  function themeImages() {
+    if (!scenes('picture') || typeof window === 'undefined' || !window.Image) return null;
+    if (!faint[themeId]) {
+      var S0 = scenes('picture');
+      faint[themeId] = { street: themeImage(S0.picture(themeId), 480, 288), pet: S0.pet ? themeImage(S0.pet(themeId), 280, 240) : null };
+    }
+    return faint[themeId];
+  }
+
+  function cloudFace(g, x, y, S) {
+    g.fillStyle = INK;
+    g.beginPath(); g.arc(x - 1.2 * S, y, 0.32 * S, 0, 6.2832); g.arc(x + 1.2 * S, y, 0.32 * S, 0, 6.2832); g.fill();
+    g.strokeStyle = INK; g.lineCap = 'round'; g.lineWidth = Math.max(2, S * 0.22);
+    g.beginPath(); g.moveTo(x - 0.9 * S, y + 0.9 * S); g.quadraticCurveTo(x, y + 1.8 * S, x + 0.9 * S, y + 0.9 * S); g.stroke();
   }
 
   /* ------------------------------------------------------------------ board */
@@ -1114,13 +1122,15 @@
     return { canvas: c, lip: lip };
   }
 
-  function createBoard(canvas) {
+  // cols: how wide this window is (9, or 14 in Together)
+  function createBoard(canvas, cols) {
+    var COLS = cols || Rules.W;
     var g = canvas.getContext('2d');
     var cache = spriteCache();
     var S = 0, dpr = 1;
     var stack = null, stackKey = '', stackBoard = null, fog = null;
     var clearStart = null, riseStart = null, riseRows = 0, lookDir = 0, lookUntil = 0, lastSig = '';
-    var burst = null, falling = null, lostStart = null, dropPending = false, drop = null, drawnGen = 0;
+    var burst = null, falling = null, lostStart = null, dropPending = false, drop = null, drawnGen = 0, press = 0, pressAt = 0;
 
     function resize(cell, ratio) {
       dpr = ratio || 1;
@@ -1144,9 +1154,9 @@
       if (!events) return;
       for (var i = 0; i < events.length; i++) {
         var ev = events[i];
-        if (ev.p !== p) continue;
+        if (p !== null && ev.p !== p) continue; // null: the shared window hears everybody
         if (ev.type === 'clear') clearStart = now;
-        else if (ev.type === 'blast') burst = { start: now, rows: (ev.rows || []).slice() };
+        else if (ev.type === 'bomb') burst = { start: now, rows: (ev.rows || []).slice() };
         else if (ev.type === 'lifeLost') { lostStart = now; dropPending = true; burst = null; clearStart = null; riseStart = null; falling = null; }
         else if (ev.type === 'move') { lookDir = ev.dx < 0 ? -1 : 1; lookUntil = now + 220; }
         else if (ev.type === 'junkLand') {
@@ -1166,8 +1176,8 @@
     // is this board cell one of the rows being cleared
     function cellSprite(player, idx, mask, faceState, faces) {
       var v = player.board[idx];
-      if (v === 10) return cache.brick(idx % COLS);
-      if (v > 10) return player.links && player.links[idx] & 10 ? cache.long(v, player.links[idx] & 10) : cache.junk(v);
+      if (v === 20) return cache.brick(idx % COLS);
+      if (v > 20) return player.links && player.links[idx] & 10 ? cache.long(v, player.links[idx] & 10) : cache.junk(v);
       return cache.piece(v, mask, faces[idx] ? faceState : 0);
     }
 
@@ -1179,7 +1189,7 @@
     function rebuildStack(player, clearing, skip) {
       var sg = stack.getContext('2d');
       sg.clearRect(0, 0, stack.width, stack.height);
-      var faces = faceCells(player);
+      var faces = faceCells(player, COLS);
       for (var y = HID; y < FULL; y++) {
         if (clearing[y]) continue;
         for (var x = 0; x < COLS; x++) {
@@ -1198,6 +1208,33 @@
       g.fillRect(0, 0, COLS * S, ROWS * S);
       g.fillStyle = T().boardB;
       for (var x = 1; x < COLS; x += 2) g.fillRect(x * S, 0, S, ROWS * S);
+      var art = themeImages();
+      if (!art) return;
+      var w = COLS * S, h = ROWS * S;
+      g.save();
+      g.globalAlpha = 0.2;
+      if (art.street.complete && art.street.naturalWidth) { // the street along the bottom, cut at the sides
+        var sh = Math.min(h * 0.42, w * 0.9);
+        g.drawImage(art.street, (w - sh * 5 / 3) / 2, h - sh, sh * 5 / 3, sh);
+      }
+      if (art.pet && art.pet.complete && art.pet.naturalWidth) g.drawImage(art.pet, w * 0.12, h * 0.2, w * 0.76, w * 0.65);
+      g.restore();
+    }
+
+    // Together: a ring in the owner's colour round the falling piece
+    function drawOwner(cells, masks, piece, who) {
+      var lw = Math.max(2 * dpr, Math.round(S * 0.16));
+      [[INK, lw + 2 * dpr], [PLAYERS[who].color, lw]].forEach(function (ring) {
+        g.fillStyle = ring[0];
+        var w = ring[1];
+        cells.forEach(function (c, i) {
+          var x = (piece.x + c[0]) * S, y = (piece.y + c[1] - HID) * S;
+          if (!(masks[i] & 1)) g.fillRect(x - w / 2, y - w / 2, S + w, w);
+          if (!(masks[i] & 4)) g.fillRect(x - w / 2, y + S - w / 2, S + w, w);
+          if (!(masks[i] & 8)) g.fillRect(x - w / 2, y - w / 2, w, S + w);
+          if (!(masks[i] & 2)) g.fillRect(x + S - w / 2, y - w / 2, w, S + w);
+        });
+      });
     }
 
     // a flat shadow on whatever the piece will come to rest on, one strip per column
@@ -1282,51 +1319,65 @@
       g.lineWidth = lw;
       g.strokeRect(lw / 2, lw / 2, COLS * S - lw, ROWS * S - lw);
       // in the corner, clear of the place where pieces appear
-      var size = Math.round(1.8 * S);
-      paintGoodie(g, 'umbrella', COLS * S - size - lw, lw, size);
+      var size = Math.round(1.6 * S);
+      paintSkill(g, 'heart', COLS * S - size - lw, lw, size);
     }
 
-    // the lit fuse on top of a dynamite piece
-    function drawFuse(cells, px, py) {
-      var top = 0, i;
-      for (i = 1; i < cells.length; i++) if (cells[i][1] < cells[top][1]) top = i;
-      var x = (px + cells[top][0] + 0.5) * S, y = (py + cells[top][1] - HID) * S;
-      g.lineCap = 'round';
+    // their ceiling: a shutter with a grumpy face that has come down `rows` rows
+    function drawPress(rows) {
+      var t = T(), w = COLS * S, h = rows * S, mid = w / 2;
+      g.fillStyle = t.shutterA;
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = t.shutterB;
+      for (var y = h - S * 0.5; y > -S; y -= S * 0.55) g.fillRect(0, y, w, Math.max(1, S * 0.14));
+      g.fillStyle = INK;
+      g.fillRect(0, h - Math.max(2, S * 0.2), w, Math.max(2, S * 0.2));
+      var fy = h - S * 0.85;
+      g.fillStyle = WHITE; g.strokeStyle = INK; g.lineWidth = Math.max(dpr, S * 0.08);
+      [-1, 1].forEach(function (side) {
+        g.beginPath(); g.arc(mid + side * S * 0.8, fy, S * 0.34, 0, 6.2832); g.fill(); g.stroke();
+      });
+      g.fillStyle = INK;
+      g.beginPath(); g.arc(mid - S * 0.75, fy + S * 0.08, S * 0.16, 0, 6.2832); g.arc(mid + S * 0.75, fy + S * 0.08, S * 0.16, 0, 6.2832); g.fill();
+      g.lineWidth = Math.max(2, S * 0.18); g.lineCap = 'round';
       g.beginPath();
-      g.moveTo(x, y);
-      g.quadraticCurveTo(x, y - 0.6 * S, x + 0.45 * S, y - 0.5 * S);
-      g.strokeStyle = INK;
-      g.lineWidth = Math.max(2 * dpr, S * 0.16);
+      g.moveTo(mid - S * 1.3, fy - S * 0.55); g.lineTo(mid - S * 0.4, fy - S * 0.25);
+      g.moveTo(mid + S * 1.3, fy - S * 0.55); g.lineTo(mid + S * 0.4, fy - S * 0.25);
+      g.moveTo(mid - S * 0.45, fy + S * 0.65); g.quadraticCurveTo(mid, fy + S * 0.3, mid + S * 0.45, fy + S * 0.65);
       g.stroke();
-      var cx = x + 0.55 * S, cy = y - 0.52 * S, r = Math.max(2.5 * dpr, S * 0.36);
-      g.beginPath();
-      for (i = 0; i < 10; i++) {
-        var a = i * 0.6283, rr = i % 2 ? r * 0.45 : r;
-        if (i) g.lineTo(cx + Math.sin(a) * rr, cy - Math.cos(a) * rr); else g.moveTo(cx, cy - rr);
-      }
-      g.closePath();
-      g.lineWidth = Math.max(dpr, S * 0.07);
-      g.stroke();
-      g.fillStyle = '#FFC928';
-      g.fill();
+    }
+
+    // a bomb with a burning fuse, in the middle of the rows it is about to take
+    function drawBombs(rows, t) {
+      var size = 3 * S * (1 + Math.sin(t * 9) * 0.06), mid = (rows[0] + rows[rows.length - 1]) / 2 - HID + 0.5;
+      paintSkill(g, 'bomb', (COLS * S - size) / 2, Math.min(ROWS * S - size, mid * S - size / 2), size);
     }
 
     function draw(match, p, now, opts) {
       if (!S || !match || !match.players || !match.players[p]) return false;
-      var player = match.players[p];
+      var player = match.players[p], field = match.shared || player;
+      var owners = match.shared ? match.players : [player];
+      var effects = (!match.shared && player.effects) || {};
       var ghostOn = !opts || opts.ghost !== false;
       cache.reset(S, dpr);
       if (drawnGen !== generation) { drawnGen = generation; stackKey = ''; fog = null; lastSig = ''; drop = null; }
       var clearing = {}, i, y, x;
-      var isClearing = player.state === 'clearing' && player.clearRows && player.clearRows.length > 0;
-      if (isClearing) for (i = 0; i < player.clearRows.length; i++) clearing[player.clearRows[i]] = 1;
+      var rows = field.clearRows || [];
+      var isClearing = rows.length > 0 && (!!match.shared || player.state === 'clearing');
+      if (isClearing) for (i = 0; i < rows.length; i++) clearing[rows[i]] = 1;
 
       var prog = 0;
       if (isClearing) {
-        var base = Math.max(0, Math.min(1, (18 - player.timer) / 18));
+        var base = Math.max(0, Math.min(1, (18 - field.timer) / 18));
         prog = clearStart === null ? base : Math.max(base, Math.min(base + 1 / 18, (now - clearStart) / 300));
         prog = Math.max(0, Math.min(1, prog));
       }
+
+      // the ceiling slides down and back up, a few rows a second
+      var target = effects.press ? effects.press.rows : 0;
+      var step = Math.min(100, Math.max(0, now - pressAt)) * 0.004;
+      pressAt = now;
+      press = reduced ? target : press < target ? Math.min(target, press + step) : Math.max(target, press - step);
 
       var rise = 0;
       if (riseStart !== null) {
@@ -1347,88 +1398,69 @@
           var dg = drop.getContext('2d');
           for (y = HID; y < FULL; y++) {
             var empty = true;
-            for (x = 0; x < COLS; x++) if (player.board[y * COLS + x]) empty = false;
+            for (x = 0; x < COLS; x++) if (field.board[y * COLS + x]) empty = false;
             if (empty) dg.drawImage(stack, 0, (y - HID) * S, COLS * S, S, 0, (y - HID) * S, COLS * S, S);
           }
         }
       }
-      var burstT = burst ? Math.max(0, (now - burst.start) / 300) : 1;
+      var burstT = burst ? Math.max(0, (now - burst.start) / 700) : 1;
       if (burstT >= 1) burst = null;
-      var bursting = {};
-      if (burst) for (i = 0; i < burst.rows.length; i++) bursting[burst.rows[i]] = 1;
       var lostT = lostStart !== null ? Math.max(0, (now - lostStart) / 800) : 1;
       if (lostT >= 1) { lostStart = null; drop = null; }
       var shielded = player.shieldUntil > match.tick && player.alive !== false;
 
       var look = lookUntil > now ? lookDir : 0;
-      var piece = player.piece;
-      var prankId = player.prank ? player.prank.id : '';
-
-      var sig = [generation, ghostOn, shielded, piece && piece.tnt, piece && piece.good ? piece.good.kind + '.' + piece.good.cell : '', match.seed, p, player.boardRev, isClearing ? player.clearRows.join('.') : '',
-        piece ? piece.type + ':' + piece.rot + ':' + piece.x + ':' + piece.y : '', prankId, look, S].join('|');
-      var animating = isClearing || falling !== null || rise > 0 || riseStart !== null || burst !== null || lostStart !== null;
-      if (!animating && sig === lastSig && stackBoard === player.board) return look !== 0;
+      var pieces = owners.map(function (o) { return o.piece; });
+      var sig = [generation, ghostOn, shielded, match.seed, p, field.boardRev, isClearing ? rows.join('.') : '',
+        pieces.map(function (q) { return q ? [q.type, q.rot, q.x, q.y, q.good ? q.good.id + q.good.cell : ''].join(':') : ''; }).join(';'),
+        effects.rush ? 'r' : '', effects.cloud ? 'c' : '', press, look, S].join('|');
+      var animating = isClearing || falling !== null || rise > 0 || riseStart !== null || burst !== null || lostStart !== null ||
+        press !== target || !!effects.rush;
+      if (!animating && sig === lastSig && stackBoard === field.board) return look !== 0;
       lastSig = animating ? '' : sig;
 
-      var key = [match.seed, p, player.boardRev, isClearing ? player.clearRows.join('.') : '', falling ? falling.start : '', S].join('|');
-      if (key !== stackKey || stackBoard !== player.board) {
+      var key = [match.seed, p, field.boardRev, isClearing ? rows.join('.') : '', falling ? falling.start : '', S].join('|');
+      if (key !== stackKey || stackBoard !== field.board) {
         stackKey = key;
-        stackBoard = player.board;
-        rebuildStack(player, clearing, skip);
+        stackBoard = field.board;
+        rebuildStack(field, clearing, skip);
       }
 
       drawBackground();
-      if (prankId === 'flip') {
-        // two swapped arrows, six cells wide, centred on visible rows 4-9 and behind everything else
-        g.globalAlpha = 0.3;
-        canvasPaths(g, ICONS.flip, COLS / 2 * S - 12 * (6 * S / 20), 7 * S - 12 * (6 * S / 20), 24 * (6 * S / 20), T().ghost);
-        g.globalAlpha = 1;
-      }
       if (rise > 0) g.drawImage(stack, 0, rise);
       else g.drawImage(stack, 0, 0);
       if (falling) falling.cells.forEach(function (c) {
         var at = c[1] * COLS + c[0], deep = c[1] - HID + 1;
-        if (player.board[at] > 10) g.drawImage(cellSprite(player, at, 0, 0, {}), c[0] * S, Math.round((deep * fallT * fallT - 1) * S));
+        if (field.board[at] > 20) g.drawImage(cellSprite(field, at, 0, 0, {}), c[0] * S, Math.round((deep * fallT * fallT - 1) * S));
       });
 
       if (isClearing) {
         var slide = reduced ? 0 : Math.max(0, (prog - 0.3) / 0.7);
         slide = slide * slide;
-        var faces = faceCells(player);
-        for (i = 0; i < player.clearRows.length; i++) {
-          y = player.clearRows[i];
-          if (y < HID || bursting[y]) continue;
+        var faces = faceCells(field, COLS);
+        for (i = 0; i < rows.length; i++) {
+          y = rows[i];
+          if (y < HID) continue;
           if (reduced && prog > 0.5) continue;
           var dir = i % 2 ? -1 : 1;
           var off = Math.round(dir * slide * (COLS + 0.5) * S);
           for (x = 0; x < COLS; x++) {
             var idx = y * COLS + x;
-            if (!player.board[idx]) continue;
-            var mask = player.links ? player.links[idx] & 15 : 0;
+            if (!field.board[idx]) continue;
+            var mask = field.links ? field.links[idx] & 15 : 0;
             if (!clearing[y - 1]) mask &= ~1;
             if (!clearing[y + 1]) mask &= ~4;
-            drawCell(g, player, idx, mask, 5, faces, x * S + off, (y - HID) * S);
+            drawCell(g, field, idx, mask, 5, faces, x * S + off, (y - HID) * S);
           }
         }
       }
 
       if (burst) {
-        // the blasted cells fly apart while they shrink
-        if (!reduced && burstT < 0.6 && isClearing) {
-          var none = {}, shrink = 1 - burstT / 0.6;
-          for (i = 0; i < burst.rows.length; i++) {
-            y = burst.rows[i];
-            if (y < HID || !clearing[y]) continue;
-            for (x = 0; x < COLS; x++) {
-              if (!player.board[y * COLS + x]) continue;
-              var w = S * shrink;
-              g.drawImage(cellSprite(player, y * COLS + x, 0, 5, none),
-                (x + 0.5) * S + (x - COLS / 2) * S * burstT * 0.7 - w / 2,
-                (y - HID + 0.5) * S + ((x % 3) - 1) * S * burstT * 1.6 - w / 2, w, w);
-            }
-          }
+        var gone = burst.rows.filter(function (r) { return r >= HID; });
+        if (gone.length) {
+          if (burstT < 0.45 && !reduced) drawBombs(gone, burstT);
+          else drawPuffs(gone, (burstT - 0.45) / 0.55);
         }
-        drawPuffs(burst.rows.filter(function (r) { return r >= HID; }), burstT);
       }
 
       if (drop) {
@@ -1438,7 +1470,7 @@
 
       // danger: stack within four rows of the top of the window
       var danger = false;
-      for (i = 0; i < 8 * COLS && !danger; i++) if (player.board[i] && !clearing[(i / COLS) | 0]) danger = true;
+      for (i = 0; i < 8 * COLS && !danger; i++) if (field.board[i] && !clearing[(i / COLS) | 0]) danger = true;
       if (danger && player.alive !== false) {
         var dw = Math.max(2, Math.round(S * 0.12));
         var dy = Math.max(2, Math.round(S * 0.16));
@@ -1446,29 +1478,37 @@
         for (x = 0; x < COLS * S; x += S) g.fillRect(Math.round(x + S * 0.2), dy, Math.round(S * 0.6), dw);
       }
 
-      if (prankId === 'fog') {
-        if (!fog) fog = fogLayer(COLS * S, S, T());
-        g.drawImage(fog.canvas, 0, (ROWS - 8) * S - fog.lip);
-      }
-
-      if (piece) {
-        var type = piece.tnt ? 10 : piece.type;
+      owners.forEach(function (owner, who) {
+        var piece = owner.piece;
+        if (!piece) return;
         var cells = cellsOf(piece.type, piece.rot);
         var masks = linkMasks(cells);
         var gy = piece.y;
-        while (fits(player, cells, piece.x, gy + 1)) gy++;
+        while (fits(field, cells, piece.x, gy + 1, COLS)) gy++;
         if (ghostOn && gy !== piece.y) drawShadow(cells, piece.x, gy);
-        if (prankId === 'rush') drawRushLines(cells, piece.x, piece.y);
+        if (effects.rush) drawRushLines(cells, piece.x, piece.y);
         var fi = faceIndex(piece.type);
-        var fs = piece.tnt ? 6 : look < 0 ? 3 : look > 0 ? 4 : 2;
+        var fs = look < 0 ? 3 : look > 0 ? 4 : 2;
         var gc = piece.good ? piece.good.cell : -1;
         if (gc === fi) fi = otherFace(masks, cells, fi);
         for (i = 0; i < cells.length; i++) {
           var cx = (piece.x + cells[i][0]) * S, cy = (piece.y + cells[i][1] - HID) * S;
-          g.drawImage(cache.piece(type, masks[i], i === fi ? fs : 0), cx, cy);
-          if (i === gc) g.drawImage(cache.good(piece.good.kind), cx, cy);
+          g.drawImage(cache.piece(piece.type, masks[i], i === fi ? fs : 0), cx, cy);
+          if (i === gc) g.drawImage(cache.good(piece.good.id), cx, cy);
         }
-        if (piece.tnt) drawFuse(cells, piece.x, piece.y);
+        if (match.shared) drawOwner(cells, masks, piece, who);
+      });
+
+      if (effects.cloud) {
+        if (!fog) fog = fogLayer(COLS * S, S, T());
+        var top = (ROWS - 10) * S;
+        g.drawImage(fog.canvas, 0, top - fog.lip);
+        cloudFace(g, COLS * S / 2, top + 2.6 * S, S);
+      }
+      if (press > 0.02) drawPress(press);
+      if (effects.rush) { // the running one, in the corner
+        var run = 1.8 * S, bob = reduced ? 0 : Math.abs(Math.sin(now / 90)) * S * 0.25;
+        paintSkill(g, 'rush', S * 0.2, press * S + S * 0.3 - bob, run);
       }
 
       if (lostStart !== null) drawBrokenHeart(lostT);
@@ -1498,7 +1538,7 @@
     }
 
     function one(type, good, slot, bx, by, bw, bh, unit) {
-      if (!BOXES[type]) return;
+      if (!type) return;
       var cells = cellsOf(type, 0), i;
       var minx = 9, miny = 9, maxx = 0, maxy = 0;
       for (i = 0; i < cells.length; i++) {
@@ -1516,7 +1556,7 @@
       for (i = 0; i < cells.length; i++) {
         var x = ox + (cells[i][0] - minx) * S, y = oy + (cells[i][1] - miny) * S;
         g.drawImage(cache.piece(type, masks[i], i === fi ? 1 : 0), x, y);
-        if (i === gc) g.drawImage(cache.good(good.kind), x, y);
+        if (i === gc) g.drawImage(cache.good(good.id), x, y);
       }
     }
 
@@ -1565,9 +1605,9 @@
     var who = PLAYERS[f.player] || PLAYERS[0];
     var k;
     if (typeof Path2D !== 'function') return;
-    if (f.kind === 'good') {
+    if (f.kind === 'good' || f.kind === 'skill') {
       inkShape(g, circ(0, 0, 17), WHITE, 3);
-      paintGoodie(g, f.id, -13, -13, 26);
+      paintSkill(g, f.id, -13, -13, 26);
     } else if (f.kind === 'junk' && scenes('paintJunk')) {
       g.save();
       scenes('paintJunk').paintJunk(g, themeId, -16, -16, 32, who.color, new Path2D(symbolD(f.player)));
@@ -1578,13 +1618,6 @@
       g.fillRect(-13.5, -13.5, 27, 4);
       inkShape(g, box(-16, -7, 32, 14), who.color, 2);
       fillSymbol(g, f.player, -6.5, -6.5, 13, who.ink);
-    } else if (f.kind === 'prank') {
-      inkShape(g, 'M-19 -15H19V19H-19Z', who.color, 3.4);
-      inkShape(g, 'M-14 -10H14V14H-14Z', WHITE, 2);
-      canvasPaths(g, ICONS[f.id] || ICONS.flip, -12, -10, 24, INK);
-      g.strokeStyle = INK;
-      g.lineWidth = 2.6;
-      g.stroke(new Path2D('M-9 -15L0 -23L9 -15'));
     } else if (f.kind === 'steal') {
       inkShape(g, 'M-17 -7Q-19 -20 -6 -17Z', '#FFDD55', 2.6);
       inkShape(g, 'M17 -7Q19 -20 6 -17Z', '#FFDD55', 2.6);
@@ -1712,7 +1745,7 @@
         g.save();
         g.translate(pos[0] + ox, pos[1]);
         if (f.kind === 'good') g.scale(1.1 - 0.4 * Math.max(0, t), 1.1 - 0.4 * Math.max(0, t));
-        else if (!f.still) g.rotate((f.kind === 'prank' ? Math.sin(t * 7) * 0.22 : (t - 0.5) * (f.kind === 'junk' ? 3.2 : 1.4)) * (f.x1 >= f.x0 ? 1 : -1));
+        else if (!f.still) g.rotate((f.id === 'boomerang' ? t * 14 : (t - 0.5) * (f.kind === 'junk' ? 3.2 : 1.4)) * (f.x1 >= f.x0 ? 1 : -1));
         g.scale(scale, scale);
         drawObject(g, f);
         g.restore();
@@ -1738,6 +1771,9 @@
     setCast: setCast,
     symbol: symbol,
     icon: icon,
+    skill: skill,
+    setLevel: setLevel,
+    version: function () { return generation; },
     modePicture: modePicture,
     facade: facade,
     tenant: tenant,

@@ -21,7 +21,7 @@ RowdyScenes.add(function (kit) {
   }
 
   return {
-    id: 'city', name: 'City block', tokens: T, awningHeight: 50,
+    id: 'city', group: 'fun', name: 'City block', tokens: T, awningHeight: 50,
     pet: { move: 'fly', draw: function () {
       // a plump pigeon with somebody else's post
       var s = kit.live('wag', P('M-30 4L-58 -4L-54 10L-60 20L-28 18Z', '#6F86A6', 3)) + E(0, 8, 34, 27, '#9DB3CC', 3) + E(6, 18, 20, 14, '#E4ECF5');

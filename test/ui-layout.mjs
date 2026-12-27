@@ -8,7 +8,7 @@ const inside = (r, W, H) => r.x >= 0 && r.y >= 0 && r.x + r.w <= W && r.y + r.h 
 const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 let fails = 0, n = 0, smallTargets = 0;
 const bad = (msg) => { fails++; console.log('FAIL', msg); };
-const BUTTONS = ['pad', 'left', 'right', 'down', 'slam', 'turnl', 'turn', 'item'];
+const BUTTONS = ['pad', 'left', 'right', 'down', 'slam', 'turnl', 'turn', 'pocket'];
 
 console.log('size      kind  p  row        facing     grid       default');
 for (const [w, h] of sizes) for (const kind of ['keys', 'touch']) for (const players of [2, 3, 4]) {
@@ -32,10 +32,10 @@ for (const [w, h] of sizes) for (const kind of ['keys', 'touch']) for (const pla
           }
           parts.forEach(([a, r], j) => parts.slice(j + 1).forEach(([b, s]) => { if (overlap(r, s)) bad(`${t} ${a}/${b} overlap`); }));
           for (const b of ['down', 'slam', 'turnl', 'turn']) if (!m.parts[b]) bad(t + ' missing ' + b);
-          if (item !== !!m.parts.item) bad(t + ' item button');
+          if (item !== !!m.parts.pocket) bad(t + ' pocket');
           const A = m.parts[inL], B = m.parts[inR];
           if (A && B && (m.arr === 'split' ? B.y <= A.y : A.x >= B.x)) bad(t + ' inL must be left of inR (below, when stacked)');
-          if (m.arr === 'split' && !m.parts.tally) bad(t + ' no tally');
+          if (m.arr === 'split' && !item && !m.parts.tally) bad(t + ' no tally');
           const a = m.parts.pad || m.parts.left;
           if ((a.x + a.w / 2 < m.w / 2) !== (side === 'left')) bad(t + ' arrows on the wrong side');
         });
@@ -61,8 +61,9 @@ for (const [w, h] of sizes) for (const kind of ['keys', 'touch']) for (const pla
           if (r.h < 40 || r.w < wmin) bad(`${tag} button ${b} small ${r.w}x${r.h}`);
           else if (r.h < 44) smallTargets++;
         }
-        if (item && !m.parts.item) bad(tag + ' no item button');
-        if (!item && m.parts.item) bad(tag + ' item button without goodies');
+        if (item && !m.parts.pocket) bad(tag + ' no pocket');
+        if (!item && m.parts.pocket) bad(tag + ' pocket without skills');
+        if (m.parts.pocket && (Math.max(m.parts.pocket.w, m.parts.pocket.h) < (kind === 'touch' ? 120 : 100) || Math.min(m.parts.pocket.w, m.parts.pocket.h) < (kind === 'touch' ? 40 : 30))) bad(tag + ' small pocket');
       }
     });
     const must = arr === null && ((kind === 'keys' && players === 4 && w === 1280) || (kind === 'touch' && players === 2 && w < 400) ||

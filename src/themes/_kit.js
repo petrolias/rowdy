@@ -361,7 +361,7 @@
   // def(KIT) returns { id, name, tokens, look, awningHeight, and the drawing functions }
   function add(def) {
     var d = def(KIT);
-    LIST.push({ id: d.id, name: d.name });
+    LIST.push({ id: d.id, name: d.name, group: d.group });
     TOKENS[d.id] = d.tokens;
     LOOK[d.id] = d.look;
     AH[d.id] = d.awningHeight || 50;
@@ -370,6 +370,7 @@
 
   root.RowdyScenes = {
     add: add,
+    GROUPS: [{ id: 'cute', name: 'Cute' }, { id: 'fun', name: 'Fun' }, { id: 'adventure', name: 'Adventure' }, { id: 'countries', name: 'Countries' }],
     LIST: LIST, tokens: tokens, facade: facade, winner: winner, picture: picture, backdrop: backdrop,
     pet: petOf, petMove: petMove, tune: tuneOf, addTune: addTune, porch: porch, awning: awning, paintJunk: paintJunk, paintSolid: paintSolid
   };

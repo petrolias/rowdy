@@ -73,7 +73,7 @@
     }
 
     return {
-      id: 'unicorn', name: 'Unicorn hill',
+      id: 'unicorn', group: 'cute', name: 'Unicorn hill',
       tokens: { wall: SKY, wallLine: '#B6A0E8', wallInk: '#2A1650', ink: '#2A1650', boardA: '#F8F3FF', boardB: '#ECE3FB',
         ghost: '#6B4E9E', shutterA: '#FFFFFF', shutterB: '#E4F1FF', junk: '#FFD34D', junkEdge: '#FFEAA0', solidA: '#4B2E7A',
         solidB: '#7656AD', fog: '#FDFAFF', button: '#FFF9FE', buttonInk: '#2A1650', chosen: '#6B2FA8', chosenInk: '#FFFFFF', dark: false },

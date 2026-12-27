@@ -150,7 +150,7 @@ RowdyScenes.add(function (K) {
   }
 
   return {
-    id: 'heroes', name: 'Hero rooftops',
+    id: 'heroes', group: 'adventure', name: 'Hero rooftops',
     tokens: { wall: SUNNY, wallLine: SUN2, wallInk: NAVY, ink: NAVY, boardA: '#FFF9EA', boardB: '#FBEFD2',
       ghost: '#5C5A86', shutterA: TEAL, shutterB: PEACH, junk: PEACH, junkEdge: '#FFD6C2', solidA: '#5E478A',
       solidB: TILE, fog: '#FFFBF0', button: '#FFF9EA', buttonInk: NAVY, chosen: TEAL, chosenInk: NAVY, dark: false },

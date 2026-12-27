@@ -34,9 +34,9 @@
   }
 
   // one module for keyboard play
-  function keysParts(mw, cell, hintsH, headH, awnH, sillH) {
+  function keysParts(mw, cell, hintsH, headH, awnH, sillH, pocketH, side) {
     var bw = COLS * cell + 2 * FRAME, bh = ROWS * cell + 2 * FRAME;
-    var bx = Math.floor((mw - bw) / 2);
+    var bx = Math.floor((mw - bw - side) / 2);
     var nw = Math.min(72, Math.floor(mw * 0.3)), top = headH + awnH;
     var parts = {
       head: rect(0, 0, mw - nw - 4, headH),
@@ -45,11 +45,13 @@
       win: rect(bx, top, bw, bh),
       sill: rect(Math.max(0, bx - 4), top + bh, Math.min(mw, bw + 8), sillH)
     };
-    if (hintsH) parts.hints = rect(0, top + bh + sillH, mw, hintsH);
+    if (pocketH) parts.pocket = rect(Math.floor((mw - Math.min(164, mw)) / 2), top + bh + sillH + 2, Math.min(164, mw), pocketH - 4);
+    if (side) parts.pocket = rect(bx + bw + 4, top, side - 4, Math.min(bh, 3 * side));
+    if (hintsH) parts.hints = rect(0, top + bh + sillH + pocketH, mw, hintsH);
     return parts;
   }
 
-  function solveKeys(w, h, n, arr, safe) {
+  function solveKeys(w, h, n, arr, safe, item) {
     var padL = Math.max(8, safe.left), padR = Math.max(8, safe.right);
     var bar = rect(0, 0, w, 44 + safe.top);
     var top = bar.h, availH = h - top - Math.max(8, safe.bottom), availW = w - padL - padR;
@@ -61,33 +63,35 @@
     var byW = Math.floor((mwMax - 12) / COLS);
 
     // roomy first, then thinner head, awning and sill for short windows
-    function fit(headH, awnH, sillH) {
-      var best = null, variants = [96, 52, 0];
+    function fit(headH, awnH, sillH, side) {
+      var pocketH = item && !side ? (headH < 48 ? 34 : 46) : 0, best = null, variants = [96, 52, 0];
       for (var i = 0; i < variants.length; i++) {
         var hints = variants[i];
         if (hints === 96 && mwMax < 132) continue;
         if (hints === 52 && mwMax < 216) continue;
-        var byH = Math.floor((rowH - headH - awnH - sillH - 2 * FRAME - hints) / ROWS);
-        var cand = { cell: Math.min(byH, byW, 36), hints: hints, headH: headH, awnH: awnH, sillH: sillH };
+        var byH = Math.floor((rowH - headH - awnH - sillH - pocketH - 2 * FRAME - hints) / ROWS);
+        var cand = { cell: Math.min(byH, side ? Math.floor((mwMax - 12 - side) / COLS) : byW, 36), hints: hints, headH: headH, awnH: awnH, sillH: sillH, pocketH: pocketH, side: side || 0 };
         if (cand.cell >= 13) return cand;
         if (!best || cand.cell > best.cell) best = cand;
       }
       return best;
     }
     var f = fit(48, 30, 12);
-    if (f.cell < MIN_CELL) f = fit(48, 22, 8);
-    if (f.cell < MIN_CELL) f = fit(36, 18, 6);
+    if (f.cell < 13) f = fit(48, 22, 8);
+    if (f.cell < 13) f = fit(36, 18, 6);
+    // a window too short for a row of slots gets them in a column beside the board
+    if (f.cell < MIN_CELL && item) f = fit(36, 18, 6, 34);
 
     var cell = Math.max(1, f.cell);
-    var mw = Math.min(mwMax, Math.max(cell * COLS + 12, 260));
-    var mh = f.headH + f.awnH + ROWS * cell + 2 * FRAME + f.sillH + f.hints;
+    var mw = Math.min(mwMax, Math.max(cell * COLS + 12 + f.side, 260, item ? 164 : 0));
+    var mh = f.headH + f.awnH + ROWS * cell + 2 * FRAME + f.sillH + f.pocketH + f.hints;
     var totalH = rows * mh + gap * (rows - 1);
     var y0 = top + Math.max(0, Math.floor((availH - totalH) / 2));
     var modules = where.map(function (s, p) {
       var rowW = s.rowCount * mw + (s.rowCount - 1) * gap;
       var m = rect(padL + Math.floor((availW - rowW) / 2) + s.col * (mw + gap), y0 + s.row * (mh + gap), mw, mh);
       m.p = p; m.flip = s.flip; m.arr = 'keys'; m.cell = cell;
-      m.parts = keysParts(mw, cell, f.hints, f.headH, f.awnH, f.sillH);
+      m.parts = keysParts(mw, cell, f.hints, f.headH, f.awnH, f.sillH, f.pocketH, f.side);
       return m;
     });
     return { ok: f.cell >= MIN_CELL, kind: 'keys', arr: arr, cell: cell, w: w, h: h, bar: bar, barVertical: false, modules: modules };
@@ -102,11 +106,13 @@
       SLOTS.map(function (k) { return d[k]; }).sort().join() === 'down,item,slam,turn,turnl';
     var out = { side: d && (d.side === 'left' || d.side === 'right') ? d.side : PAD.side };
     SLOTS.forEach(function (k) { out[k] = (ok ? d : PAD)[k]; });
+    // the old item button's place is left empty (the pocket stands on its own), so it is always the outer one
+    SLOTS.forEach(function (k) { if (out[k] === 'item') { out[k] = out.near; out.near = 'item'; } });
     return out;
   }
-  // the buttons of some slots, without the item button when there are no goodies
-  function inSlots(pad, slots, item) {
-    return slots.map(function (k) { return pad[k]; }).filter(function (b) { return item || b !== 'item'; });
+  // the buttons of some slots. The old item button is now the pocket of three, placed on its own
+  function inSlots(pad, slots) {
+    return slots.map(function (k) { return pad[k]; }).filter(function (b) { return b !== 'item'; });
   }
 
   // the inside of one touch module, in its own upright coordinates
@@ -114,7 +120,7 @@
     var colMin = tablet && w >= 420 ? 124 : 94;
     if (tablet && w < 420) colMin = 98;
     var cell = Math.min(Math.floor((h - 44) / ROWS), Math.floor((w - 2 * colMin - 8) / COLS), 40);
-    if (cell < 1 || h < (item ? 242 : 184)) return { cell: 0 };
+    if (cell < 1 || h < 184) return { cell: 0 };
     var bw = COLS * cell + 2 * FRAME, bh = ROWS * cell + 2 * FRAME;
     var col = Math.min(180, Math.floor((w - bw) / 2) - 3);
     var lx, rx, bx = Math.floor((w - bw) / 2);
@@ -125,18 +131,27 @@
     var by = Math.floor((h - (28 + bh + 10)) / 2);
     var ax = pad.side === 'left' ? lx : rx, ox = pad.side === 'left' ? rx : lx;
     // the side with the arrows
-    var near = inSlots(pad, ['near'], item)[0];
+    var near = inSlots(pad, ['near'])[0];
     var padH = Math.round(clamp(h * 0.3, 72, 140)), nearH = near ? Math.round(clamp(h * 0.18, 44, 84)) : 0, nearGap = near ? 14 : 0;
+    var across = col >= 160, pocketH = 0, slot = 0;
+    if (item) {
+      var small = h < 300, least = small ? 40 : 48; // very small screens make do with a little less
+      var room = h - padH - nearH - nearGap - 8 - (small ? 40 : 56); // what is left above the buttons, under a small head
+      if (across) slot = 48; else slot = Math.floor(clamp((room - 8) / 3, 0, 56));
+      if (slot < least || room < slot) return { cell: 0 };
+      pocketH = across ? slot : 3 * slot + 8;
+    }
     var parts = {
-      head: rect(ax, 0, col, Math.min(176, h - padH - nearH - nearGap - 8)),
+      head: rect(ax, 0, col, Math.min(176, h - padH - nearH - nearGap - 8 - (item ? pocketH + 8 : 0))),
       pad: rect(ax, h - padH, col, padH),
       awning: rect(bx, by, bw, 28),
       win: rect(bx, by + 28, bw, bh),
       sill: rect(bx, by + 28 + bh, bw, 10)
     };
     if (near) parts[near] = rect(ax, h - padH - nearGap - nearH, col, nearH);
+    if (item) parts.pocket = rect(ax, h - padH - nearGap - nearH - pocketH - 8, col, pocketH);
     // the other side: 44 each at least, and the one under the thumb gets most of what is left
-    var rest = [['inL', 'inR'], ['mid'], ['top']].map(function (s) { return inSlots(pad, s, item); })
+    var rest = [['inL', 'inR'], ['mid'], ['top']].map(function (s) { return inSlots(pad, s); })
       .filter(function (row) { return row.length; });
     var nextH = Math.round(clamp(h * 0.2 - 20, 20, 72));
     var spare = h - nextH - rest.length * (44 + 8), y = h;
@@ -154,7 +169,7 @@
 
   function underParts(w, h, tablet, item, pad) {
     // the arrows are three units wide when there is room, every other button one
-    var count = item ? 8 : 7;
+    var count = 7, pocketH = item ? 56 : 0;
     var rowW = Math.min(w, 640), gap = w < 390 ? 4 : 6;
     var unit = (rowW - (count - 1) * gap) / count, padUnits = 3;
     // narrower: the arrows give up one unit, so the blocks do not have to shrink
@@ -162,16 +177,16 @@
     // narrower still: two rows, arrows and the pair below, the other three above
     var two = unit < 40;
     if (two) {
-      if (w < (item ? 260 : 236)) return { cell: 0 };
+      if (w < 236) return { cell: 0 };
       unit = (rowW - 3 * gap) / 4;
     }
     var rowH = two ? (tablet ? 64 : 56) : (tablet ? 90 : 72);
     var keysH = two ? 2 * rowH + 8 : rowH;
-    var cell = Math.min(Math.floor((h - 44 - 44 - keysH - 8) / ROWS), Math.floor((w - 8) / COLS), 40);
+    var cell = Math.min(Math.floor((h - 44 - 44 - keysH - pocketH - 8) / ROWS), Math.floor((w - 8) / COLS), 40);
     if (cell < 1) return { cell: 0 };
     var bw = COLS * cell + 2 * FRAME, bh = ROWS * cell + 2 * FRAME;
     var bx = Math.floor((w - bw) / 2);
-    var stack = 44 + 28 + bh + 10;
+    var stack = 44 + 28 + bh + 10 + pocketH;
     var y = Math.max(0, Math.floor((h - keysH - 8 - stack) / 2));
     var x0 = Math.floor((w - rowW) / 2);
     var ry = h - keysH;
@@ -184,14 +199,15 @@
       win: rect(bx, y + 72, bw, bh),
       sill: rect(Math.max(0, bx - 3), y + 72 + bh, Math.min(w, bw + 6), 10)
     };
-    var pair = inSlots(pad, ['inL', 'inR'], item), flip = pad.side === 'right';
+    if (item) parts.pocket = rect(Math.floor((w - 164) / 2), y + 82 + bh + 4, 164, 48);
+    var pair = inSlots(pad, ['inL', 'inR']), flip = pad.side === 'right';
     function row(names, y) {
       var at = 0;
       names.forEach(function (name) {
         var span = name === 'pad' ? padUnits : name === 'wide' ? 2 : 1;
         var key = name === 'wide' ? pad.near : name;
         // the item button is shorter than its neighbours, so a thumb resting next to it does not catch it
-        if (item || key !== 'item') {
+        if (key !== 'item') {
           parts[key] = rect(x0 + at * (unit + gap), y, Math.floor(unit * span + gap * (span - 1)), key === 'item' ? Math.max(44, rowH - 18) : rowH);
         }
         at += span;
@@ -202,7 +218,7 @@
       row(flip ? pair.concat('pad') : ['pad'].concat(pair), ry + rowH + 8);
       row(flip ? ['mid', 'top', 'wide'].map(slot) : ['wide', 'mid', 'top'].map(slot), ry);
     } else {
-      var line = ['pad'].concat(inSlots(pad, ['near', 'top', 'mid'], item));
+      var line = ['pad'].concat(inSlots(pad, ['near', 'top', 'mid']));
       // mirrored, but the pair keeps inL on the left
       row(flip ? pair.concat(line.reverse()) : line.concat(pair), ry);
     }
@@ -223,29 +239,41 @@
     // the board moves up when the four keys need the height
     by = Math.max(headH, Math.min(by, h - 4 * 56 - 3 * 8 - 28));
     // the arrows' side keeps room above its keys for the score and level
-    var key = Math.min(90, Math.max(48, Math.floor((h - headH - 40 - 30) / 3))), gap = 8;
-    key = Math.min(key, Math.floor((h - by - tallyH - 6 - 2 * gap) / 3));
-    if (key < 44) { gap = 4; key = Math.min(44, Math.floor((h - by - tallyH - 4 - 2 * gap) / 3)); }
+    var near = inSlots(pad, ['near']), keys = 2 + near.length, gap = 8;
+    var slot = 0, pocketH = 0;
+    if (item) {
+      slot = Math.min(52, Math.floor((h - by - keys * 48 - (keys - 1) * gap - 16 - 8) / 3));
+      if (slot < (h < 300 ? 40 : 44) || col < 48) return { cell: 0 };
+      pocketH = 3 * slot + 8 + 8;
+    }
+    var key = Math.min(90, Math.max(48, Math.floor((h - headH - 40 - 30 - pocketH) / keys)));
+    key = Math.min(key, Math.floor((h - by - pocketH - tallyH - 6 - (keys - 1) * gap) / keys));
+    if (key < 48 && item) key = Math.min(48, Math.floor((h - by - pocketH - (keys - 1) * gap) / keys));
+    if (key < 44) { gap = 4; key = Math.min(44, Math.floor((h - by - pocketH - 4 - (keys - 1) * gap) / keys)); }
     var g4 = 8, k4 = Math.min(90, Math.floor((h - by - 3 * g4) / 4));
     if (k4 < 44) { g4 = 4; k4 = Math.min(44, Math.floor((h - by - 3 * g4) / 4)); }
     if (key < 40 || k4 < 40) return { cell: 0 };
     var withNext = Math.floor((h - by - 28 - 3 * g4) / 4);    // and the next piece above them, if that costs little
     if (withNext >= 52) k4 = Math.min(k4, withNext);
-    var apart = Math.max(0, Math.min(14, h - by - tallyH - 4 - 3 * key - 2 * gap));    // extra air under the top button
+    var apart = Math.max(0, Math.min(14, h - by - pocketH - tallyH - 4 - keys * key - (keys - 1) * gap));    // extra air under the top button
     var ys = [h - key, h - 2 * key - gap, h - 3 * key - 2 * gap - apart];
+    var keysTop = ys[keys - 1];
     var apart4 = Math.max(0, Math.min(14, h - by - 4 * k4 - 3 * g4));
     var ys4 = [0, 1, 2, 3].map(function (i) { return h - (i + 1) * k4 - i * g4 - (i === 3 ? apart4 : 0); });
     var ax = pad.side === 'left' ? lx : rx, ox = pad.side === 'left' ? rx : lx;
     var parts = {
       head: rect(0, by - headH, w, headH),
-      tally: rect(ax, by, col, Math.min(64, ys[2] - by - 2)),
+
       awning: rect(bx, by, bw, awnH),
       win: rect(bx, by + awnH, bw, bh),
       sill: rect(bx, by + awnH + bh, bw, sillH)
     };
+    var tall = Math.min(64, keysTop - pocketH - by - 2);
+    if (tall >= 30) parts.tally = rect(ax, by, col, tall);
+    if (item) parts.pocket = rect(ax, keysTop - pocketH, col, pocketH - 8);
     // too narrow for two arrows next to each other: they stand one above the other
-    ['right', 'left'].concat(inSlots(pad, ['near'], item)).forEach(function (name, i) { parts[name] = rect(ax, ys[i], col, key); });
-    inSlots(pad, ['inR', 'inL', 'mid', 'top'], item).forEach(function (name, i) { parts[name] = rect(ox, ys4[i], col, k4); });
+    ['right', 'left'].concat(near).forEach(function (name, i) { parts[name] = rect(ax, ys[i], col, key); });
+    inSlots(pad, ['inR', 'inL', 'mid', 'top']).forEach(function (name, i) { parts[name] = rect(ox, ys4[i], col, k4); });
     var free = ys4[3] - by - 4;
     if (free >= 24) parts.next = rect(ox, by + 2, col, Math.min(44, free));
     else {
@@ -318,7 +346,7 @@
     var item = o.item !== false;
     var kind = o.kind === 'touch' ? 'touch' : 'keys';
     function solve(arr) {
-      return kind === 'touch' ? arrangeTouch(o.w, o.h, o.players, arr, safe, item, o.pads) : solveKeys(o.w, o.h, o.players, arr, safe);
+      return kind === 'touch' ? arrangeTouch(o.w, o.h, o.players, arr, safe, item, o.pads) : solveKeys(o.w, o.h, o.players, arr, safe, item);
     }
     var wanted = ARRS.indexOf(o.arr) >= 0 ? o.arr : defaultArr(kind, o.w, o.h);
     var out = solve(wanted);

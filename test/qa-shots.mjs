@@ -5,7 +5,7 @@ const out = process.argv[2] || '/tmp/qa';
 mkdirSync(out, { recursive: true });
 const b = await chromium.launch();
 const sizes = [[390,700],[360,640],[390,844],[768,1024],[1024,768],[844,390],[700,720],[1280,720],[820,1180]];
-for (const [w,h] of sizes) for (const n of [2,3,4]) for (const mode of ['thief']) {
+for (const [w,h] of sizes) for (const n of [2,3,4]) for (const mode of ['clock']) {
   if (n > 2 && !(Math.min(w,h) >= 600 && Math.max(w,h) >= 760)) continue;
   const { ctx, page } = await open(b, w, h, { touch: true });
   await page.evaluate((s) => { const r = window.__rowdy; r.manual(true); r.start(s); }, { players: n, kind: 'touch', mode, rounds: 5 });

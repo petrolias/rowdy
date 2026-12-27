@@ -70,7 +70,7 @@
     function sunset(x, y, r) { return C(x, y, r, SUN, 3) + L('M' + (x - r * 0.6) + ' ' + (y - r * 0.3) + 'q' + r * 0.2 + ' ' + -r * 0.4 + ' ' + r * 0.6 + ' ' + -r * 0.45, '#FFE9AE', 3); }
 
     return {
-      id: 'capybara', name: 'Capybara spa',
+      id: 'capybara', group: 'cute', name: 'Capybara spa',
       tokens: { wall: TEAL, wallLine: '#2D7F88', wallInk: '#FFF6E6', ink: '#25272E', boardA: '#F5F2E6', boardB: '#E7E5D6',
         ghost: '#4E6A63', shutterA: WOOD, shutterB: '#E2AA70', junk: WOOD, junkEdge: '#EBC08C', solidA: '#3D4A53',
         solidB: STONE, fog: '#F8FBF8', button: CREAM, buttonInk: '#25272E', chosen: ORANGE, chosenInk: '#25272E', dark: true },

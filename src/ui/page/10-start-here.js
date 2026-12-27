@@ -26,20 +26,16 @@
   var COUNT = [['3', 700], ['2', 700], ['1', 700], ['Shove!', 500]];
   var FLIGHT_MS = 450;
   var MODES = [
-    { id: 'junk', name: 'Junk', rule: 'Rows you clear land next door as boxes.' },
-    { id: 'pranks', name: 'Pranks', rule: 'One row speeds them up, two bring fog, three swap left and right, four send clunkers.' },
-    { id: 'thief', name: 'Time thief', rule: 'Every row steals seconds from the richest clock. Run out and you’re out.' },
-    { id: 'potato', name: 'Hot potato', rule: 'Clear a row to throw the potato next door before it blows.' }
+    { id: 'battle', name: 'Battle', rule: 'Clear a row and it lands on a rival.' },
+    { id: 'clock', name: 'Beat the clock', rule: 'Clear rows to take time from a rival.' },
+    { id: 'potato', name: 'Hot potato', rule: 'Clear a row to throw the potato next door.' },
+    { id: 'coop', name: 'Together', rule: 'Two players fill rows in one wide window.' }
   ];
-  var GOODS = ['', 'cherry', 'tnt', 'umbrella', 'boomerang', 'heart'];
-  var GOOD_NAMES = { cherry: 'Cherry', tnt: 'Dynamite', umbrella: 'Umbrella', boomerang: 'Boomerang', heart: 'Heart' };
   var BEST = 'rowdy.best';
   var PLACES = Scenes ? Scenes.LIST : [];
   var CAST_IDS = Cast ? Cast.LIST.map(function (c) { return c.id; }) : ['moon', 'bolt', 'clover', 'fish'];
   var ARR_NAMES = { row: 'side by side', facing: 'face to face', grid: 'in two rows' };
   var COUNT_WORDS = { 2: 'Two', 3: 'Three', 4: 'Four' };
-  var CHERRIES = Engine.CHERRIES_PER_LIFE || 5;
-  var PRANKS = { rush: 'Rush', fog: 'Fog', flip: 'Flipped', clunkers: 'Clunkers' };
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, parent, text) {

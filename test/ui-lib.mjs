@@ -16,3 +16,18 @@ export async function open(browser, w, h, opts = {}) {
   await page.waitForTimeout(150);
   return { ctx, page, errs };
 }
+// walks the cards from Home as far as the choices given: { players, place, game, blocks }. With blocks, the match opens
+export async function toCards(page, c = {}) {
+  await page.locator('#play').click();
+  if (c.players) await page.locator(`[data-players="${c.players}"]`).click();
+  await page.locator('#next').click();
+  const place = c.place || 'city';
+  if (!await page.locator(`.pick[data-place="${place}"]`).count()) {
+    const group = await page.evaluate(id => RowdyScenes.LIST.find(s => s.id === id).group, place);
+    await page.locator(`[data-tab="${group}"]`).click();
+  }
+  await page.locator(`.pick[data-place="${place}"]`).click();
+  if (!c.game && !c.blocks) return;
+  await page.locator(`[data-game="${c.game || 'battle'}"]`).click();
+  if (c.blocks) await page.locator(`[data-blocks="${c.blocks}"]`).click();
+}

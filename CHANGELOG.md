@@ -2,6 +2,18 @@
 
 Κάθε νέο πράγμα φτιάχνεται σε δικό του branch με όνομα `feature/...`. Μπαίνει στο `main`, άρα και online, μόνο όταν το εγκρίνει ο ιδιοκτήτης. Ό,τι είναι σε `feature/...` branch περιμένει έγκριση. Η έκδοση φαίνεται στο κάτω μέρος της αρχικής σελίδας, και οι δοκιμαστικές εκδόσεις γράφουν δίπλα και το branch τους.
 
+## 4.0.0, branch `feature/v4`
+
+- Bricks mode uses only the seven simple shapes. Rowdy has its own extra pieces.
+- Skills: bomb, rush, cloud, press, boomerang, clock. You keep the skills you win and pick them by tapping.
+- Game modes: Battle (hot potato, timer, skills), Beat the clock, and Together (two pieces on one shared board).
+- Start screens: pick who plays, where, the game, and the blocks, one question per screen, then 3, 2, 1.
+- Home, settings, info, how to play and a tutorial.
+- 37 themes, each with its own drawings and its own tune. Themes stay visible in every layout.
+- Language packs for 30 languages, English first.
+- Rules, architecture, aesthetics, workflow and checks are documented, and the checks run before every commit and build.
+
+
 ## 3.2.0, branch `feature/balance` (περιέχει και το 3.1.0)
 - Όλοι οι αριθμοί της ισορροπίας και της στρατηγικής του υπολογιστή είναι στο `src/balance.js`, με εξηγήσεις.
 - `node tools/balance.mjs` παίζει εκατοντάδες γύρους και δείχνει διάρκεια, ανατροπές και ποιος κερδίζει. Με `--set junk.rows=0,1,2,4,6` δοκιμάζεις αριθμούς χωρίς να τους αποθηκεύσεις.

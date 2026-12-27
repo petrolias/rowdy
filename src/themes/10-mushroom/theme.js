@@ -66,7 +66,7 @@
     }
 
     return {
-      id: 'mushroom', name: 'Mushroom garden',
+      id: 'mushroom', group: 'cute', name: 'Mushroom garden',
       tokens: { wall: MOSS, wallLine: '#5B7F45', wallInk: '#FFF6E0', ink: '#2A1B2E', boardA: '#F4F1E1', boardB: '#E7E6D2',
         ghost: '#4F6B42', shutterA: WOOD, shutterB: '#CB975C', junk: WOOD, junkEdge: '#DDB67C', solidA: '#3D2B3F',
         solidB: WOOD2, fog: '#FBF8EE', button: CREAM, buttonInk: '#2A1B2E', chosen: ORANGE, chosenInk: '#2A1B2E', dark: true },

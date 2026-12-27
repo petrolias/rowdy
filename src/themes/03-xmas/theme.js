@@ -57,7 +57,7 @@ RowdyScenes.add(function (kit) {
   }
 
   return {
-    id: 'xmas', name: 'Christmas', tokens: T, awningHeight: 40, awningDrop: 0.2, emblemAt: 0.48,
+    id: 'xmas', group: 'fun', name: 'Christmas', tokens: T, awningHeight: 40, awningDrop: 0.2, emblemAt: 0.48,
     pet: { move: 'drive', draw: function () {
       // a penguin on a parcel sledge
       var s = L('M-54 44H44Q60 44 58 28', K, 7) + L('M-54 44H44Q60 44 58 28', '#FFDD55', 2.6) + L('M-34 44V32M22 44V32', K, 3.5) + gift(-52, 2, 34, 30, '#D93A2B', '#FFDD55') + R(-56, 28, 96, 8, '#B7793F', 3, 3);

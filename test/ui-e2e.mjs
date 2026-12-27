@@ -1,5 +1,5 @@
 // End-to-end behaviour of screens and controls against the built page. node test/ui-e2e.mjs
-import { chromium, open, root, page_url } from './ui-lib.mjs';
+import { chromium, open, root, page_url, toCards } from './ui-lib.mjs';
 import { readFileSync } from 'node:fs';
 const b = await chromium.launch();
 let fails = 0, passes = 0;
@@ -9,6 +9,12 @@ const R = (p, fn, arg) => p.evaluate(fn, arg);
 const noErr = async (page, errs, tag) => {
   const e = await R(page, () => window.__rowdy.errors);
   ok(!e.length && !errs.length, `${tag}: errors ${JSON.stringify(e)} ${JSON.stringify(errs)}`);
+};
+// a radio in the Settings sheet, set the way a player does it
+const setting = async (page, name, v, how = 'click') => {
+  await page.locator('#openSettings')[how]();
+  await page.locator(`input[name=${name}][value="${v}"]`)[how]();
+  await page.locator('#settingsDone')[how]();
 };
 const pieceX = async (p) => (await st(p)).match.players.map((q) => q.piece && q.piece.x);
 async function toPlay(page, settings) {
@@ -22,15 +28,19 @@ async function toPlay(page, settings) {
 {
   const { ctx, page, errs } = await open(b, 1280, 720);
   // setup by real clicks
-  await page.locator('input[name=players][value="4"]').click();
-  ok((await R(page, () => document.querySelector('#kindNote').textContent)).includes('keyboards miss keys'), 'many-keys note');
-  ok((await R(page, () => document.querySelector('input[name=rounds]:checked').value)) === '2', 'default 2 rounds for 4');
   ok((await R(page, () => { const r = document.querySelector('#play').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })), 'Play visible at 1280x720');
-  await R(page, () => { document.querySelector('#setup').scrollTop = 9999; });
-  ok((await R(page, () => { const r = document.querySelector('#play').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })), 'Play still visible scrolled down');
-  await R(page, () => window.__rowdy.manual(true));
+  await page.locator('#openSettings').click();
+  await page.locator('input[name=kind][value=keys]').click();
+  await page.locator('#settingsDone').click();
   await page.locator('#play').click();
-  ok((await st(page)).screen === 'ready', 'Play -> ready');
+  await page.locator('[data-players="4"]').click();
+  await page.locator('#back').click();
+  await page.locator('#openSettings').click();
+  ok((await page.locator('#kindNote').textContent()).includes('keyboards miss keys'), 'many-keys note');
+  await page.locator('#settingsDone').click();
+  await R(page, () => window.__rowdy.manual(true));
+  await toCards(page, { players: 4, game: 'battle', blocks: 'plain' });
+  ok((await st(page)).screen === 'ready', 'last card -> ready');
   // every key lights up in the ready state
   const turns = ['KeyW', 'KeyT', 'KeyI', 'ArrowUp'];
   const lefts = ['KeyA', 'KeyF', 'KeyJ', 'ArrowLeft'];
@@ -130,7 +140,7 @@ async function toPlay(page, settings) {
 
 /* ---- a whole match in every mode, round end, match end, rematch ---- */
 const CODES = [['KeyA', 'KeyD', 'KeyE'], ['ArrowLeft', 'ArrowRight', 'Enter']];
-for (const [mode, players] of [['junk', 2], ['pranks', 3], ['thief', 4], ['potato', 4], ['junk', 4], ['thief', 2]]) {
+for (const [mode, players] of [['battle', 2], ['clock', 3], ['battle', 4], ['potato', 4], ['clock', 4], ['potato', 2]]) {
   const { ctx, page, errs } = await open(b, 1280, 720);
   await toPlay(page, { players, kind: 'keys', mode, rounds: 2 });
   const seen = await R(page, async ({ players }) => {
@@ -154,7 +164,7 @@ for (const [mode, players] of [['junk', 2], ['pranks', 3], ['thief', 4], ['potat
   ok(seen.screen === 'matchEnd', mode + ' reaches match end');
   ok(seen.screens.includes('roundEnd') && seen.screens.includes('countdown'), mode + ' had round end');
   const h = await page.locator('#panel h2').textContent();
-  ok(/wins the match$/.test(h), mode + ' result title ' + h);
+  ok(/^(Winner: .+|Nobody wins.*)$/.test(h), mode + ' result title ' + h);
   await page.waitForTimeout(400);
   await page.screenshot({ path: `${root}shots/ui-match-${mode}-${players}.png` });
   // the first 600 ms ignore everything
@@ -184,11 +194,13 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
   const tap = async (sel) => { await down(99, await center(sel)); await up(99); };
 
   await R(page, () => window.__rowdy.manual(true));
-  // the default follows the pointer, the player counts follow the screen
-  await page.locator('input[name=mode][value=junk]').tap();
+  // the default follows the pointer, and every player count can be chosen
+  await page.locator('#openSettings').tap();
   ok((await R(page, () => document.querySelector('input[name=kind]:checked').value)) === 'touch', tag + ' touch default');
-  ok((await R(page, () => [...document.querySelectorAll('input[name=players]')].every((i) => !i.disabled))), tag + ' no disabled player counts');
-  await R(page, (s) => window.__rowdy.start(s), { players, kind: 'touch', mode: 'junk', rounds: 2, arr: players === 4 ? 'facing' : null });
+  await page.locator('#settingsDone').tap();
+  await page.locator('#play').tap();
+  ok((await R(page, () => [...document.querySelectorAll('[data-players]')].every((i) => !i.disabled))), tag + ' no disabled player counts');
+  await R(page, (s) => window.__rowdy.start(s), { players, kind: 'touch', mode: 'battle', rounds: 2, arr: players === 4 ? 'facing' : null });
   await page.screenshot({ path: `${root}shots/ui-ready-${w}x${h}-${players}p.png` });
   // try the buttons in the ready state: all at once
   for (let p = 0; p < players; p++) await down(p, await center(`.mod.p${p} .ctl.down-b`));
@@ -256,7 +268,7 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
   s = await st(page);
   ok(!s.paused && s.screen === 'countdown', tag + ' tap resume');
   const muted = s.settings.muted;
-  await tap('#setupSound, #bar .sound-b'.split(', ')[1]);
+  await tap('#bar .sound-b');
   ok(await R(page, () => document.querySelector('#bar .sound-b').getAttribute('data-muted')) === 'true', tag + ' sound toggles exactly once');
   // mouse works on the same button, once
   await page.locator('#bar .sound-b').click();
@@ -280,8 +292,7 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
   await page.waitForTimeout(600);
   const f = page.frames()[1];
   ok(await f.evaluate(() => { try { window.localStorage.getItem('x'); return false; } catch (e) { return true; } }), 'storage really throws');
-  await f.locator('input[name=mode][value=pranks]').click();
-  await f.locator('#play').click();
+  await toCards(f, { game: 'clock', blocks: 'plain' });
   await page.waitForTimeout(200);
   ok(await f.evaluate(() => window.__rowdy.state().screen === 'ready' && !window.__rowdy.state().paused), 'iframe: ready without focus panel');
   await page.keyboard.press('KeyW'); await page.keyboard.press('ArrowUp');
@@ -305,13 +316,18 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
   page.on('pageerror', (e) => errs.push(e.message));
   await page.goto(page_url);
   ok(await page.evaluate(() => window.__rowdy === undefined), 'no test hook by default');
-  await page.locator('input[name=mode][value=potato]').click();
-  await page.locator('input[name=easy][value="1"]').click();
+  await toCards(page, { game: 'potato' });
+  await page.goto(page_url);
+  await page.locator('#play').click();
+  await page.locator('input[name=easy][value="0"]').click();
   await page.reload();
-  ok(await page.evaluate(() => document.querySelector('input[name=mode]:checked').value === 'potato' && document.querySelector('input[name=easy][value="1"]').checked), 'choices remembered');
+  ok(await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('rowdy.v1')); return d.mode === 'potato' && d.easy[0] === true; }), 'choices stored');
+  await page.locator('#play').click();
+  ok(await page.locator('input[name=easy][value="0"]').isChecked(), 'choices remembered');
   await page.evaluate(() => localStorage.setItem('rowdy.v1', '{"players":9,"mode":5,"easy":"x"'));
   await page.reload();
-  ok(await page.evaluate(() => document.querySelector('input[name=mode]:checked').value === 'junk'), 'bad storage ignored');
+  await toCards(page, { place: 'city' });
+  ok((await page.locator('[data-game="battle"]').getAttribute('aria-pressed')) === 'true', 'bad storage ignored');
   await ctx.close();
 
   const c2 = await b.newContext({ viewport: { width: 1000, height: 700 } });
@@ -324,7 +340,7 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
     window.claude = { hot: { snapshot: (f) => { window.__snap = f; }, data: saved ? JSON.parse(saved) : undefined } };
   });
   await p2.goto(page_url);
-  await toPlay(p2, { players: 2, kind: 'keys', mode: 'pranks', rounds: 3 });
+  await toPlay(p2, { players: 2, kind: 'keys', mode: 'clock', rounds: 3 });
   await R(p2, () => window.__rowdy.tick(100));
   const before = await st(p2);
   await R(p2, () => { window.name = JSON.stringify(window.__snap()); });
@@ -350,31 +366,37 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await page.addInitScript(() => { window.__ROWDY_TEST__ = true; });
   await page.goto(page_url);
   await R(page, () => window.__rowdy.manual(true));
-  const seg = (name, v) => page.locator(`input[name=${name}][value="${v}"]`);
   const checked = (name) => R(page, (n) => document.querySelector(`input[name=${n}]:checked`)?.value, name);
   const tapInput = async (name, v) => {
-    const i = seg(name, v);
+    const i = page.locator(`input[name=${name}][value="${v}"]`);
     await i.scrollIntoViewIfNeeded();
     await i.tap();
     ok((await checked(name)) === String(v), `phone: tapping ${name}=${v} selects it`);
   };
-  for (const v of [4, 2, 3]) await tapInput('players', v);
-  ok((await page.locator('.seat').count()) === 3, 'phone: three character cards');
-  ok((await page.locator('#crowdNote').textContent()).includes('sideways'), 'phone: says to turn for three');
-  await tapInput('players', 4);
-  ok((await page.locator('#crowdNote').textContent()).includes('Four boards fit when the screen is turned'), 'phone: four says turn (long side 844)');
-  await tapInput('players', 3);
-  for (const m of ['pranks', 'thief', 'potato', 'junk']) await tapInput('mode', m);
-  for (const t of ['beach', 'xmas', 'haunted', 'space', 'tour', 'city']) await tapInput('theme', t);
+  // every target on the screen in front is at least 40px high
+  const targets = async (where) => {
+    const low = await R(page, (q) => [...document.querySelectorAll(q)].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 40).map((e) => e.outerHTML.slice(0, 80)), where);
+    ok(!low.length, `phone: small targets in ${where} ${low}`);
+  };
+  await targets('#home button');
+  await page.locator('#openSettings').tap();
   for (const a of ['row', 'grid', 'facing']) await tapInput('arr', a);
-  for (const r of [1, 5, 3]) await tapInput('rounds', r);
   await tapInput('kind', 'keys'); await tapInput('kind', 'touch');
-  await page.locator('#more summary').scrollIntoViewIfNeeded(); await page.locator('#more summary').tap();
-  for (const [n, v] of [['ghost', 'off'], ['ghost', 'on'], ['goodies', 'off'], ['goodies', 'on'], ['lives', 0], ['lives', 3], ['lives', 1]]) await tapInput(n, v);
-  await page.locator('#openKeys').scrollIntoViewIfNeeded(); await page.locator('#openKeys').tap();
-  ok(await page.locator('#sheet').isVisible(), 'phone: keys opens');
-  await page.locator('[data-act=keysDone]').scrollIntoViewIfNeeded(); await page.locator('[data-act=keysDone]').tap();
-  ok(!(await page.locator('#sheet').isVisible()), 'phone: keys closes');
+  for (const [n, v] of [['ghost', 'off'], ['ghost', 'on'], ['skills', 'off'], ['skills', 'on'], ['lives', 2], ['lives', 3], ['lives', 1]]) await tapInput(n, v);
+  await targets('#sheet button, #sheet label');
+  await page.locator('#openPads').scrollIntoViewIfNeeded(); await page.locator('#openPads').tap();
+  ok(await page.locator('#sheet').isVisible(), 'phone: touch buttons opens');
+  await page.locator('[data-act=padsDone]').scrollIntoViewIfNeeded(); await page.locator('[data-act=padsDone]').tap();
+  await page.locator('#settingsDone').scrollIntoViewIfNeeded(); await page.locator('#settingsDone').tap();
+  ok(!(await page.locator('#sheet').isVisible()), 'phone: settings closes');
+
+  await page.locator('#play').tap();
+  for (const v of [4, 2, 3]) {
+    await page.locator(`[data-players="${v}"]`).tap();
+    ok((await page.locator(`[data-players="${v}"]`).getAttribute('aria-pressed')) === 'true', `phone: ${v} players selected`);
+  }
+  ok((await page.locator('.seat').count()) === 3, 'phone: three character cards');
+  ok((await page.locator('#crowdNote').textContent()).includes('Turn the screen'), 'phone: says to turn for three');
   const easy = page.locator('input[name=easy][value="1"]');
   await easy.scrollIntoViewIfNeeded(); await easy.tap();
   ok(await easy.isChecked(), 'phone: easy in the card');
@@ -383,12 +405,25 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await page.locator('.face-pick[data-id=yeti]').tap(); await page.locator('.card.picker').waitFor({ state: 'hidden' });
   ok((await page.locator('.who-card[data-seat="1"]').textContent()).includes('Yeti'), 'phone: Yeti picked');
   ok((await R(page, () => document.activeElement.getAttribute('data-seat'))) === '1', 'focus returns to the card');
-  // every target on the page is at least 40px high
-  const low = await R(page, () => [...document.querySelectorAll('#setup button, #setup summary, #setup label')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 40).map((e) => e.outerHTML.slice(0, 80)));
-  ok(!low.length, 'phone: small setup targets ' + low);
+  await targets('#cards button, #cards label');
   ok(await R(page, () => document.querySelector('#setup').scrollWidth <= 390), 'phone: no sideways scroll');
-
-  await page.locator('#play').tap();
+  await page.locator('#next').tap();
+  for (const t of ['city', 'beach', 'xmas', 'haunted', 'space', 'tour']) {
+    if (!await page.locator(`.pick[data-place="${t}"]`).count()) await page.locator(`[data-tab="${await R(page, (id) => RowdyScenes.LIST.find((q) => q.id === id).group, t)}"]`).tap();
+    await page.locator(`.pick[data-place="${t}"]`).tap();
+    ok((await R(page, () => JSON.parse(localStorage.getItem('rowdy.v1')).theme)) === t, `phone: place ${t}`);
+    await page.locator('#back').tap();
+  }
+  await page.locator('[data-tab]').first().tap();
+  await page.locator('.pick[data-place]').nth(1).tap();
+  for (const m of ['battle', 'clock', 'potato']) {
+    await page.locator(`[data-game="${m}"]`).tap();
+    ok((await R(page, () => JSON.parse(localStorage.getItem('rowdy.v1')).mode)) === m, `phone: game ${m}`);
+    await page.locator('#back').tap();
+  }
+  await targets('#cards button');
+  await page.locator('[data-game="battle"]').tap();
+  await page.locator('[data-blocks="plain"]').tap();
   ok(await page.locator('#tooSmall').isVisible() && (await page.locator('#smallText').textContent()) === 'Turn your phone sideways' && await page.locator('#turnPic').isVisible(), 'turn prompt');
   await page.screenshot({ path: `${root}shots/v2-ui-turn-390x700.png` });
   await page.setViewportSize({ width: 844, height: 340 }); await page.waitForTimeout(500);
@@ -397,7 +432,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   const L = await R(page, () => window.__rowdy.layout());
   ok(L.ok && L.arr === 'row' && L.modules.length === 3 && L.modules[0].arr === 'split', 'turned: split row ' + L.arr + ' ' + L.modules[0].arr + ' ' + L.cell);
   const sizes = await R(page, () => [...document.querySelectorAll('.ctl')].filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(); return [r.width, r.height]; }));
-  ok(sizes.length === 21 && sizes.every(([w, h]) => w >= 44 && h >= 44), 'turned: 21 targets of 44px ' + JSON.stringify(sizes.slice(0, 6)));
+  ok(sizes.length === 18 && sizes.every(([w, h]) => w >= 44 && h >= 44), 'turned: 18 targets of 44px ' + sizes.length + ' ' + JSON.stringify(sizes.slice(0, 6)));
   await page.screenshot({ path: `${root}shots/v2-ui-ready3-844x340.png` });
   for (let p = 0; p < 3; p++) await page.locator(`.mod.p${p} .ctl.turn`).tap();
   await R(page, () => window.__rowdy.tick(180));
@@ -414,14 +449,14 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   for (let p = 0; p < 3; p++) await page.locator(`.mod.p${p} .ctl.slam`).tap();
   await R(page, () => window.__rowdy.tick(20));
   ok((await st(page)).match.players.every((q) => q.stats.pieces >= 1), 'split slam');
-  // item by touch
-  await R(page, () => { const r = window.__rowdy, m = r.state().match; m.players[1].pocket = [3]; r.load(m); r.tick(1); });
-  ok(!(await page.locator('.mod.p1 .ctl.item.empty').count()), 'item button full');
+  // a skill by touch: the slot in the pocket
+  await R(page, () => { const r = window.__rowdy, m = r.state().match; m.players[1].pocket = ['rush']; r.load(m); r.tick(1); });
+  ok((await page.locator('.mod.p1 .slot:not(.empty)').count()) === 1, 'skill in the pocket');
   await page.screenshot({ path: `${root}shots/v2-ui-play3-844x340.png` });
-  await page.locator('.mod.p1 .ctl.item').tap();
+  await page.locator('.mod.p1 .slot:not(.empty)').tap();
   await R(page, () => window.__rowdy.tick(3));
   s = await st(page);
-  ok(s.match.players[1].pocket.length === 0 && s.match.players[1].shieldUntil > s.match.tick && (await page.locator('.mod.p1 .ctl.item.empty').count()) === 1, 'item used by touch');
+  ok(s.match.players[1].pocket.length === 0 && (await page.locator('.mod.p1 .slot:not(.empty)').count()) === 0, 'skill used by touch');
   await noErr(page, errs, 'phone');
   await ctx.close();
 }
@@ -429,10 +464,12 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
 /* ---- too small either way: it says so, next to the buttons ---- */
 {
   const { ctx, page, errs } = await open(b, 390, 600, { touch: true });
-  await page.locator('input[name=players][value="3"]').tap();
-  ok((await page.locator('#crowdNote').textContent()) === 'Three boards need a bigger screen. Use a tablet or a computer.', 'small phone says why');
   await page.locator('#play').tap();
-  ok((await page.locator('#smallText').textContent()) === 'Three boards need a bigger screen. Use a tablet or a computer.', 'and on the stage');
+  await page.locator('[data-players="3"]').tap();
+  ok((await page.locator('#crowdNote').textContent()) === 'This needs a bigger screen.', 'small phone says why');
+  await page.locator('#back').tap();
+  await toCards(page, { players: 3, game: 'battle', blocks: 'plain' });
+  ok(await page.locator('#smallText').isVisible(), 'and on the stage');
   await page.locator('#tooSmall button').tap();
   ok((await st(page)).screen === 'setup', 'Back from too small');
   await noErr(page, errs, 'small phone');
@@ -442,7 +479,8 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
 /* ---- keys: remap, swap, refusals, blur, Space, reload, item by key ---- */
 {
   const { ctx, page, errs } = await open(b, 1280, 720);
-  await page.locator('#more summary').click();
+  await page.locator('#openSettings').click();
+  await page.locator('input[name=kind][value=keys]').click();
   await page.locator('#openKeys').click();
   const bind = (set, a) => page.locator(`.bind[data-set=${set}][data-bind=${a}]`);
   const key = async (set, a) => (await bind(set, a).locator('b').textContent());
@@ -466,9 +504,11 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   ok((await key('D', 'USE')) === 'Space', 'still Space after keyup');
   await page.screenshot({ path: `${root}shots/v2-ui-keys-1280x720.png` });
   await page.keyboard.press('Escape');
+  ok((await page.locator('#openKeys').isVisible()), 'Escape goes back to Settings');
+  await page.keyboard.press('Escape');
   ok(!(await page.locator('#sheet').isVisible()), 'Escape closes the sheet');
   await page.reload();
-  await toPlay(page, { players: 2, kind: 'keys', mode: 'junk', rounds: 2 });
+  await toPlay(page, { players: 2, kind: 'keys', mode: 'battle', rounds: 2 });
   ok((await page.locator('.mod.p0 .cap.k-turn .key').textContent()) === 'V', 'hint follows, after reload');
   ok((await page.locator('.mod.p0 .cap.k-slam .key small').count()) === 0, 'Space hint gone');
   await R(page, () => window.__rowdy.tick(3));
@@ -479,7 +519,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   const r0 = await rot();
   await page.keyboard.press('KeyV'); await R(page, () => window.__rowdy.tick(2));
   ok(r0.type === 2 ? true : (await rot()).rot !== r0.rot, 'V turns');
-  await R(page, () => { const r = window.__rowdy, m = r.state().match; m.players[0].pocket = [3]; m.players[1].pocket = [3, 2]; r.load(m); r.tick(1); });
+  await R(page, () => { const r = window.__rowdy, m = r.state().match; m.players[0].pocket = ['rush']; m.players[1].pocket = ['rush', 'cloud']; r.load(m); r.tick(1); });
   await page.keyboard.press('KeyQ'); await page.keyboard.press('Space'); await R(page, () => window.__rowdy.tick(3));
   let s = await st(page);
   ok(s.match.players[0].pocket.length === 0 && s.match.players[1].pocket.length === 1, 'item by key: Q and the remapped Space ' + JSON.stringify(s.match.players.map((p) => p.pocket)));
@@ -497,10 +537,11 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
 /* ---- people, places, tour, shadow, scores, old settings ---- */
 {
   const { ctx, page, errs } = await open(b, 1280, 720);
-  await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ players: 2, kind: 'keys', mode: 'pranks', rounds: 2, easy: [true, false, false, false], seating: 'side', muted: true })));
+  await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ players: 2, kind: 'keys', mode: 'clock', rounds: 2, easy: [true, false, false, false], seating: 'side', muted: true })));
   await page.reload();
   let s = await st(page);
-  ok(s.settings.mode === 'pranks' && s.settings.easy[0] && s.settings.arr === 'row' && s.settings.lives === 1 && s.settings.ghost && s.settings.goodies, 'version 1 settings load ' + JSON.stringify(s.settings));
+  ok(s.settings.mode === 'clock' && s.settings.easy[0] && s.settings.arr === 'row' && s.settings.lives === 3 && s.settings.ghost && s.settings.skills, 'version 1 settings load ' + JSON.stringify(s.settings));
+  await page.locator('#play').click();
   await page.locator('.who-card[data-seat="0"]').click(); await page.locator('.card.picker').waitFor();
   ok((await R(page, () => document.activeElement.getAttribute('data-id'))) === 'moon', 'picker focuses the current one');
   await page.locator('.face-pick[data-id=bolt]').click(); await page.locator('.card.picker').waitFor({ state: 'hidden' });
@@ -510,24 +551,27 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await page.keyboard.press('Escape');
   ok(!(await page.locator('#sheet').isVisible()), 'Escape closes picker');
   await page.locator('.who-card[data-seat="0"]').click(); await page.locator('.card.picker').waitFor(); await page.locator('.face-pick[data-id=kiki]').click(); await page.locator('.card.picker').waitFor({ state: 'hidden' });
+  await page.locator('#next').click();
   const walls = new Set();
   for (const t of ['city', 'beach', 'xmas', 'haunted', 'space']) {
-    await page.locator(`input[name=theme][value=${t}]`).click();
-    const look = await R(page, () => ({ wall: getComputedStyle(document.documentElement).getPropertyValue('--wall'), want: RowdyScenes.tokens(document.querySelector('input[name=theme]:checked').value).wall, attr: document.documentElement.getAttribute('data-theme'), svg: !!document.querySelector('#facade svg') }));
+    const group = await R(page, (id) => RowdyScenes.LIST.find((q) => q.id === id).group, t);
+    await page.locator(`[data-tab="${group}"]`).click();
+    await page.locator(`.pick[data-place="${t}"]`).click();
+    const look = await R(page, (id) => ({ wall: getComputedStyle(document.documentElement).getPropertyValue('--wall'), want: RowdyScenes.tokens(id).wall, attr: document.documentElement.getAttribute('data-theme'), svg: !!document.querySelector('#facade svg') }), t);
     walls.add(look.wall);
     ok(look.wall === look.want && look.attr === null && look.svg, 'theme ' + t);
+    await page.locator('#back').click();
   }
   ok(walls.size === 5, 'five different walls');
   // shadow off really reaches the drawing
-  await page.locator('#more summary').click();
-  await page.locator('input[name=ghost][value=off]').click();
+  await page.reload();
+  await setting(page, 'ghost', 'off');
   await R(page, () => {
     const make = RowdyArt.createBoard;
     window.__ghost = [];
     RowdyArt.createBoard = (c) => { const bd = make(c), draw = bd.draw; bd.draw = (m, p, now, o) => { window.__ghost.push(o && o.ghost); return draw(m, p, now, o); }; return bd; };
   });
-  await page.locator('input[name=theme][value=tour]').click();
-  await toPlay(page, { players: 2, kind: 'keys', mode: 'junk', rounds: 3, theme: 'tour' });
+  await toPlay(page, { players: 2, kind: 'keys', mode: 'battle', rounds: 3, theme: 'tour' });
   ok((await R(page, () => window.__ghost.length && window.__ghost.every((g) => g === false))), 'ghost:false passed');
   await page.keyboard.press('Escape');
   await page.locator('#panel [data-act=ghost]').click();
@@ -545,7 +589,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
     }
   });
   ok((await slamOut()) === 'roundEnd', 'round ends');
-  ok((await page.locator('.shutter-text').first().textContent()).includes('Best on this device'), 'points and best between rounds');
+  ok((await page.locator('.shutter-text').first().textContent()).includes('Winner: '), 'the winner is named between rounds');
   await R(page, () => window.__rowdy.tick(185)); await page.waitForTimeout(300);
   s = await st(page);
   places.push(s.place);
@@ -556,7 +600,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   ok(s.screen === 'matchEnd' && s.scores.some((n) => n > 0) && s.best === Math.max(...s.scores), 'match end scores ' + JSON.stringify([s.screen, s.scores, s.best]));
   const panel = await page.locator('#panel').textContent();
   ok(panel.includes('Best on this device: ' + s.best.toLocaleString('en-US')), 'best shown ' + panel);
-  ok((await R(page, () => JSON.parse(localStorage.getItem('rowdy.best')).junk)) === s.best, 'best stored');
+  ok((await R(page, () => JSON.parse(localStorage.getItem('rowdy.best')).battle)) === s.best, 'best stored');
   await page.screenshot({ path: `${root}shots/v2-ui-match-end-1280x720.png` });
   await noErr(page, errs, 'looks');
   await ctx.close();
@@ -565,8 +609,8 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
 /* ---- heads with huge scores and three hearts never spill, at any size ---- */
 for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touch'], [844, 340, 3, 'touch'], [932, 380, 4, 'touch'], [844, 340, 4, 'touch'], [667, 320, 3, 'touch'], [768, 1024, 4, 'touch'], [1280, 720, 4, 'keys'], [667, 320, 4, 'keys'], [390, 700, 4, 'keys'], [390, 600, 2, 'touch']]) {
   const { ctx, page, errs } = await open(b, w, h, { touch: kind === 'touch' });
-  await toPlay(page, { players, kind, mode: 'thief', rounds: 5, lives: 3, goodies: true, arr: null });
-  await R(page, () => { const r = window.__rowdy, m = r.state().match; m.players.forEach((p) => { p.score = 99999; p.lives = 3; p.cherries = 4; p.pocket = [2, 3]; }); r.load(m); r.tick(1); });
+  await toPlay(page, { players, kind, mode: 'battle', rounds: 5, lives: 3, skills: true, arr: null });
+  await R(page, () => { const r = window.__rowdy, m = r.state().match; m.players.forEach((p) => { p.score = 99999; p.lives = 3; p.pocket = ['bomb', 'cloud']; }); r.load(m); r.tick(1); });
   const cut = () => R(page, () => [...document.querySelectorAll('.mod')].map((mod) => {
     return ['.points', '.level', '.lives'].filter((q) => {
       const e = mod.querySelector(q), box = e.closest('.head, .tally'), hb = box.getBoundingClientRect(), r = e.getBoundingClientRect();
@@ -587,21 +631,20 @@ for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touc
   await ctx.close();
 }
 
-// Blocks: chosen on the setup page, reaches the match, survives reload and rematch; old pads become the default
+// Blocks: chosen on the last card, reaches the match, survives reload; old pads become the default
 {
   const { ctx, page, errs } = await open(b, 390, 700, { touch: true });
-  ok((await R(page, () => document.querySelector('input[name=blocks]:checked').value)) === 'all', 'blocks default');
-  await page.locator('input[name=mode][value=pranks]').evaluate((e) => e.click());
-  await page.locator('input[name=blocks][value=plain]').evaluate((e) => e.click());
-  ok((await page.locator('#blocksNote').textContent()) === 'Six simple shapes.' && (await page.locator('#modes').textContent()).includes('two bring fog, three or more'), 'plain note and rule');
-  await page.locator('.f-blocks').scrollIntoViewIfNeeded();
+  await toCards(page, { game: 'clock' });
+  ok((await page.locator('[data-blocks="plain"]').getAttribute('aria-pressed')) === 'true', 'blocks default');
   await page.screenshot({ path: root + 'shots/v3-setup-390x700.png' });
+  await page.locator('[data-blocks="all"]').tap();
+  ok((await st(page)).match.blocks === 'all', 'all blocks reach the match');
   await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('rowdy.v1')); d.pads = Array(4).fill({ side: 'right', near: 'item', top: 'slam', mid: 'down', big: 'turn' }); localStorage.setItem('rowdy.v1', JSON.stringify(d)); });
   await page.reload();
   let s = await st(page);
-  ok(s.settings.blocks === 'plain' && s.settings.pads[0].side === 'right' && s.settings.pads[0].inL === 'turnl' && s.settings.pads[0].inR === 'turn', 'blocks and old pads after reload ' + JSON.stringify(s.settings.pads[0]));
-  await R(page, () => { window.__rowdy.manual(true); window.__rowdy.start({ players: 2, kind: 'touch', rounds: 1 }); });
-  ok((await st(page)).match.blocks === 'plain' && (await page.locator('.shutter').first().textContent()).includes('two bring fog'), 'plain reaches the match');
+  ok(s.settings.blocks === 'all' && s.settings.pads[0].side === 'right' && s.settings.pads[0].inL === 'turnl' && s.settings.pads[0].inR === 'turn', 'blocks and old pads after reload ' + JSON.stringify(s.settings.pads[0]));
+  await R(page, () => { window.__rowdy.manual(true); window.__rowdy.start({ players: 2, kind: 'touch', rounds: 1, blocks: 'plain' }); });
+  ok((await st(page)).match.blocks === 'plain', 'plain reaches the match');
   await noErr(page, errs, 'blocks');
   await ctx.close();
 }
@@ -609,19 +652,20 @@ for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touc
 // the button screen: swap two, move the arrows, keep it after a reload, reset
 {
   const { ctx, page, errs } = await open(b, 390, 700, { touch: true, dpr: 2 });
-  await page.locator('input[name=kind][value=touch]').evaluate((e) => e.click());
-  await page.locator('#openPads').evaluate((e) => { e.closest('details').open = true; });
+  await page.locator('#openSettings').tap();
+  await page.locator('input[name=kind][value=touch]').tap();
   await page.locator('#openPads').tap();
   await page.screenshot({ path: root + 'shots/ui-pads-390x700.png' });
   await page.locator('[data-slot="0inR"]').tap(); await page.locator('[data-slot="0mid"]').tap();
   ok((await page.locator('[data-slot="0inR"]').innerText()).trim() === 'Down', 'pads: turn and down swapped');
   await page.locator('[data-slot="1arrows"]').tap();
   await page.locator('[data-act=padsDone]').tap();
+  await page.locator('#settingsDone').tap();
   const where = () => page.evaluate(() => [0, 1].map((p) => {
     const q = (c) => { const e = document.querySelector(`.mod.p${p} .ctl.${c}`); return { x: e.offsetLeft + (e.offsetParent.classList.contains('pad') ? e.offsetParent.offsetLeft : 0), y: e.offsetTop }; };
     return { left: q('left'), turn: q('turn'), down: q('down-b') };
   }));
-  const start = () => R(page, () => { window.__rowdy.manual(true); window.__rowdy.start({ players: 2, kind: 'touch', mode: 'junk', rounds: 1 }); });
+  const start = () => R(page, () => { window.__rowdy.manual(true); window.__rowdy.start({ players: 2, kind: 'touch', mode: 'battle', rounds: 1 }); });
   const check = (w, t) => {
     ok(w[0].left.x < w[0].turn.x && w[0].left.x < w[0].down.x && w[0].down.y > w[0].turn.y, t + ' seat 1 ' + JSON.stringify(w[0]));
     ok(w[1].left.x > w[1].turn.x && w[1].turn.y > w[1].down.y, t + ' seat 2 ' + JSON.stringify(w[1]));

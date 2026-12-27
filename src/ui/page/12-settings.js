@@ -2,11 +2,13 @@
 
   /* ---------- settings ---------- */
 
+  // a first visit: one player against the easy computer, Battle, Bricks, City block
   var settings = {
-    v: 2, players: 2, solo: false, cpu: 'normal', kind: 'keys', mode: 'junk', blocks: 'all', rounds: 3, easy: [false, false, false, false], arr: null, muted: false,
-    theme: 'city', ghost: true, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, goodies: true, lives: 1, cast: CAST_IDS.slice(0, 4), keys: null, pads: null
+    v: 3, players: 2, solo: true, cpu: 'easy', kind: 'keys', mode: 'battle', blocks: 'plain', rounds: 1, easy: [false, false, false, false], arr: null, muted: false,
+    theme: 'city', ghost: true, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, skills: true, lives: 3, cast: CAST_IDS.slice(0, 4), keys: null, pads: null,
+    seen: []
   };
-  var chosen = { kind: false, rounds: false };
+  var chosen = { kind: false, rounds: true };
 
   function validTheme(id) { return id === 'tour' || id === 'city' || PLACES.some(function (s) { return s.id === id; }); }
   function validCast(list) {
@@ -19,11 +21,13 @@
     if (!data || typeof data !== 'object') return;
     if ([2, 3, 4].indexOf(data.players) >= 0) settings.players = data.players;
     if (window.RowdyBot.LEVELS.indexOf(data.cpu) >= 0) settings.cpu = data.cpu;
-    if (typeof data.solo === 'boolean') settings.solo = data.solo && settings.players === 2;
+    if (typeof data.solo === 'boolean') settings.solo = data.solo;
+    else if ([2, 3, 4].indexOf(data.players) >= 0) settings.solo = false;
+    if (settings.players !== 2) settings.solo = false;
     if (data.kind === 'keys' || data.kind === 'touch') { settings.kind = data.kind; chosen.kind = true; }
     if (Engine.MODES.indexOf(data.mode) >= 0) settings.mode = data.mode;
     if (data.blocks === 'plain' || data.blocks === 'all') settings.blocks = data.blocks;
-    if ([1, 2, 3, 5].indexOf(data.rounds) >= 0) { settings.rounds = data.rounds; chosen.rounds = true; }
+    if ([1, 2, 3, 5].indexOf(data.rounds) >= 0) settings.rounds = data.rounds;
     if (Array.isArray(data.easy)) settings.easy = [0, 1, 2, 3].map(function (i) { return data.easy[i] === true; });
     if (data.arr === null || data.arr === 'row' || data.arr === 'facing' || data.arr === 'grid') settings.arr = data.arr;
     // version 1 called the two arrangements "seating"
@@ -38,8 +42,10 @@
     if (data.padMaps) settings.padMaps = Input.cleanPadMaps(data.padMaps);
     if (data.padSeats) settings.padSeats = Input.cleanPadSeats(data.padSeats);
     if ([0, 1, 2].indexOf(data.nexts) >= 0) settings.nexts = data.nexts;
-    if (typeof data.goodies === 'boolean') settings.goodies = data.goodies;
-    if ([0, 1, 2, 3].indexOf(data.lives) >= 0) settings.lives = data.lives;
+    if (typeof data.skills === 'boolean') settings.skills = data.skills;
+    // older saves counted spare lives in "lives": they are not hearts
+    if ([1, 2, 3].indexOf(data.lives) >= 0 && !(data.v < 3)) settings.lives = data.lives;
+    if (Array.isArray(data.seen)) settings.seen = data.seen.filter(function (id) { return typeof id === 'string'; });
     if (validCast(data.cast)) settings.cast = data.cast.slice();
     if (data.keys && typeof data.keys === 'object') settings.keys = Input.cleanSets(data.keys);
     if (Array.isArray(data.pads)) settings.pads = [0, 1, 2, 3].map(function (i) { return cleanPad(data.pads[i]); });
@@ -49,17 +55,16 @@
     try {
       var data = JSON.parse(window.localStorage.getItem(STORE));
       if (data) {
-        var keep = { kind: data.kindChosen !== false, rounds: data.roundsChosen !== false };
         takeSettings(data);
-        chosen.kind = chosen.kind && keep.kind;
-        chosen.rounds = chosen.rounds && keep.rounds;
+        chosen.kind = chosen.kind && data.kindChosen !== false;
       }
     } catch (e) { /* storage is not available here */ }
+    settings.rounds = 1; // one round: the last one in the window wins
   }
 
   function saveSettings() {
     try {
-      window.localStorage.setItem(STORE, JSON.stringify(Object.assign({ kindChosen: chosen.kind, roundsChosen: chosen.rounds }, settings)));
+      window.localStorage.setItem(STORE, JSON.stringify(Object.assign({ kindChosen: chosen.kind }, settings)));
     } catch (e) { /* storage is not available here */ }
   }
 

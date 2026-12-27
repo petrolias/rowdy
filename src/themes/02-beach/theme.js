@@ -49,7 +49,7 @@ RowdyScenes.add(function (kit) {
   }
 
   return {
-    id: 'beach', name: 'Summer beach', tokens: T, awningHeight: 50,
+    id: 'beach', group: 'fun', name: 'Summer beach', tokens: T, awningHeight: 50,
     pet: { move: 'drive', draw: function () {
       return kit.live('bob', crab(0, 36, 1.75)) + G(30, -30, 1, P('M-20 2Q0 -26 24 -2Z', '#FFDD55', 2.8) + L('M2 -13L8 22', K, 3) + P('M-4 1Q2 -20 6 -14Q12 -10 12 -1Z', '#F78FC4', 2));
     } },

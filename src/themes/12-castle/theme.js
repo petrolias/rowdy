@@ -91,7 +91,7 @@ RowdyScenes.add(function (K) {
   }
 
   return {
-    id: 'castle', name: 'Dragon castle', frame: 'arch',
+    id: 'castle', group: 'adventure', name: 'Dragon castle', frame: 'arch',
     tokens: { wall: SKY, wallLine: '#96A8CC', wallInk: '#1E2244', ink: '#1E2244', boardA: '#F5F2EA', boardB: '#E8E4D8',
       ghost: '#5A648A', shutterA: WOOD, shutterB: '#C98E5E', junk: WOOD, junkEdge: '#E8B98A', solidA: '#4F5773',
       solidB: IRON, fog: '#F8F8FB', button: '#FFF7E6', buttonInk: '#1E2244', chosen: '#93304A', chosenInk: '#FFFFFF', dark: false },

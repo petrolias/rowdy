@@ -26,7 +26,7 @@
 .mod.flip { transform: rotate(180deg); }
 .mod > * { position: absolute; margin: 0; }
 
-/* head: who, lives, cherries / score, rounds won, target. No plate: the theme shows behind the words.
+/* head: who, hearts / score, rounds won, target. No plate: the theme shows behind the words.
    A thin hard edge around each letter keeps them readable over any drawing. Yellow is only for "something happened". */
 .head {
   display: flex; align-items: center; justify-content: center; gap: 6px; overflow: hidden;
@@ -44,9 +44,6 @@
 .points { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
 .lives { display: inline-flex; gap: 1px; }
 .lives svg { display: block; }
-.cherries { display: inline-flex; align-items: center; gap: 2px; }
-.cherries i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--wall-ink); }
-.cherries i.on { background: #D93A2B; }
 .pots { display: inline-flex; gap: 0; align-items: center; }
 .pots svg { display: block; }
 .potnum { display: none; font-size: 13px; }
@@ -54,23 +51,23 @@
 .tgtsym { line-height: 0; }
 .tgt .badge { width: 19px; height: 19px; border-width: 1px; }
 .tgt .badge svg { width: 12px; height: 12px; }
-.mini { display: none; align-items: center; gap: 1px; }
-.no-hints .mini { display: inline-flex; }
-
 /* side columns: everything stacked and centred */
 .arr-flank .head { flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 4px; }
 .arr-flank .htext, .arr-flank .r1, .arr-flank .r2 { display: contents; }
 .arr-flank .head .badge { width: 28px; height: 28px; }
-.arr-flank .head .points, .arr-flank .head .level { flex-basis: 100%; justify-content: center; }
+.arr-flank .head .points { justify-content: center; }
+/* a narrow head has no room for the longer word: it flashes over the score line */
+.arr-flank .head, .tiny-cell .head { position: relative; }
+.arr-flank .head .level.is-faster, .tiny-cell .head .level.is-faster { position: absolute; right: 0; bottom: 0; padding: 0 2px; }
 /* narrow boards: one slim line */
 .arr-split .head { gap: 3px; justify-content: center; }
 .arr-split .htext { flex-direction: row; align-items: center; gap: 5px; justify-content: center; }
 .arr-split .r1, .arr-split .r2 { gap: 5px; }
 .arr-split .head .badge { width: 22px; height: 22px; }
 .arr-split .head .badge svg { width: 14px; height: 14px; }
-.arr-split .head .name, .arr-split .cherries { display: none; }
+.arr-split .head .name { display: none; }
 .arr-split .pots svg { width: 12px; height: 12px; }
-.arr-split .lives svg { width: 12px; height: 12px; }
+.arr-split .lives svg { width: 15px; height: 15px; }
 .mod.arr-split .awning .clock { font-size: 15px; padding: 0 4px; border-width: 2px; }
 
 /* score and level */
@@ -94,14 +91,14 @@
 .tally[hidden] { display: none; }
 .tally .points { flex-direction: column; align-items: center; gap: 0; font-size: 13px; }
 
-/* squeezed by fitHead(), cherries first */
-.head.nocherry .cherries { display: none; }
+/* squeezed by fitHead() */
 .head.compact { gap: 3px; }
 .head.compact .htext { padding-left: 2px; padding-right: 2px; }
 .head.compact .htext, .head.compact .r1, .head.compact .r2 { column-gap: 3px; }
 .head.compact .name, .head.compact .points { font-size: 13px; }
 .head.compact .level, .head.compact .points { gap: 2px; }
-.head.compact .pots svg, .head.compact .lives svg { width: 11px; height: 11px; }
+.head.compact .pots svg { width: 11px; height: 11px; }
+.head.compact .lives svg { width: 14px; height: 14px; }
 .head.compact .tgt > .svg { display: none; }
 .head.compact .tgt .badge { width: 15px; height: 15px; }
 .head.compact .tgt .badge svg { width: 10px; height: 10px; }
@@ -186,17 +183,6 @@
 .tiny-cell .shutter-text { margin: 2px; padding: 4px 1px; gap: 2px; line-height: 1.12; }
 .tiny-cell .shutter-text strong { font-size: 15px; }
 
-/* pranks on the awning: in force on the left, on its way on the right */
-.coming.pranks { top: 0; bottom: 3px; align-items: center; justify-content: space-between; gap: 2px; padding: 0 1px; }
-.sign {
-  display: flex; flex-direction: column; flex: none; gap: 1px; padding: 1px 4px 2px;
-  background: var(--button); color: var(--button-ink); border: 2px solid var(--ink); border-radius: 6px;
-  font-size: 13px; line-height: 15px; white-space: nowrap;
-}
-.sign-top { display: flex; align-items: center; justify-content: center; gap: 3px; }
-.sign.flip { background: #FFDD55; color: #0E3B32; }
-.track { display: block; height: 4px; border-radius: 2px; background: var(--day-b); overflow: hidden; }
-.shrink { display: block; height: 100%; background: var(--button-ink); transform-origin: left center; }
 .coming .waiting { margin-left: auto; width: 44px; height: 26px; padding: 0; gap: 2px; justify-content: center; }
 .waiting .badge { width: 17px; height: 17px; }
 .thin-awning .sign { padding-left: 3px; padding-right: 3px; }
@@ -209,3 +195,42 @@
 .tiny-awning .coming .waiting { width: 21px; background: var(--c); color: var(--on); }
 .tiny-awning .waiting .badge { display: none; }
 .tiny-awning .sign { padding-left: 1px; padding-right: 1px; }
+
+/* hearts: a lost one breaks and stays as an outline */
+.lives { color: #E8364B; }
+.lives .svg.broke { animation: broke 0.6s ease-out both; }
+@keyframes broke { 0% { transform: scale(1.7) rotate(0); } 30% { transform: scale(1.5) rotate(-22deg); } 60% { transform: scale(1.3) rotate(18deg); } }
+
+/* the theme: its pet sits on every window and jumps when something big happens; another one runs past behind */
+.sillpet { position: absolute; left: -4px; bottom: 1px; width: 38px; height: 32px; pointer-events: none; z-index: 2; line-height: 0; }
+.sillpet svg, .floorpet svg { width: 100%; height: 100%; }
+.sillpet.jump { animation: petjump 0.9s ease-out; }
+@keyframes petjump { 25% { transform: translateY(-18px) scale(1.25) rotate(-8deg); } 50% { transform: translateY(0) scale(1.15, 0.9); } 75% { transform: translateY(-9px) scale(1.15) rotate(8deg); } }
+#cheer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.floor { position: absolute; display: flex; align-items: flex-end; justify-content: space-around; border-top: 4px solid var(--ink); background: var(--day-b); }
+.floorpet { width: 56px; height: 48px; max-height: 100%; }
+.mod .sill { background: var(--shutter) repeating-linear-gradient(90deg, transparent 0 14px, var(--card) 14px 24px); }
+
+/* the winner dancing in the theme */
+.podium { width: 120px; height: 150px; margin: 4px auto; flex: none; line-height: 0; }
+.podium svg { width: 100%; height: 100%; }
+.shutter .podium { max-height: 46%; }
+.tiny-cell .shutter .podium { width: 84px; height: 105px; }
+.card.match h2.big { font-size: 30px; }
+.duo { display: flex; justify-content: center; gap: 6px; }
+.duo .podium { width: 96px; height: 120px; }
+.shutter-text .go.p1 { border-top-color: var(--c1); }
+.arr-together .count { font-size: max(96px, calc(var(--cell, 20px) * 5)); }
+.count { font-size: max(72px, calc(var(--cell, 20px) * 4.4)); }
+.head.nopots .pots, .head.nolevel .level { display: none; }
+.card.match .podium { width: auto; height: min(150px, 22vh); }
+.card.match .duo .podium { width: 96px; height: min(120px, 20vh); }
+@media (max-height: 420px) { /* short screens: everything on one card without scrolling */
+  .card.match { padding: 6px 12px 10px; }
+  .card.match h2.big { font-size: 22px; margin: 0; }
+  .card.match .podium, .card.match .duo .podium { height: 64px; margin: 2px auto; }
+  .card.match .score { gap: 0; margin-top: 2px; }
+  .card.match .score .row .badge { width: 20px; height: 20px; }
+  .card.match .best { display: none; }
+  .card.match .actions { flex-direction: row; justify-content: center; margin-top: 6px; }
+}

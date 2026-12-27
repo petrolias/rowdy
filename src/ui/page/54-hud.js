@@ -16,7 +16,7 @@
 
   function renderComing(mod) {
     var m = session.match, pl = m.players[mod.p], mode = m.mode, key = '', data = null;
-    if (pl.alive && (mode === 'junk' || mode === 'potato')) {
+    if (pl.alive && (mode === 'battle' || mode === 'potato')) {
       var rows = [];
       pl.queue.forEach(function (q) { for (var i = 0; i < q.rows; i++) rows.push(q.from); });
       var shown = Math.max(0, rows.length - inFlight(mod.p, 'junk'));
@@ -45,45 +45,10 @@
     }
   }
 
-  // pranks: the one in force on the left of the awning, the one on its way on the right; never over the board
-  function renderPranks(mod) {
-    var m = session.match, pl = m.players[mod.p];
-    var now = pl.alive ? pl.prank : null;
-    var next = pl.alive && pl.prankNext && !inFlight(mod.p, 'prank') ? pl.prankNext : null;
-    var key = (now ? now.id + (now.id === 'clunkers' ? now.left : '') : '') + '|' + (next ? next.id + next.from : '');
-    if (mod.cache.coming !== key) {
-      mod.cache.coming = key;
-      mod.cache.bar = null;
-      mod.bar = null;
-      mod.coming.textContent = '';
-      if (now) {
-        var sign = el('span', 'sign ' + now.id, mod.coming);
-        var top = el('span', 'sign-top', sign);
-        svg(top, Art.icon(now.id, 15));
-        el('b', '', top, PRANKS[now.id] + (now.id === 'clunkers' && now.left !== null ? ' ' + now.left : ''));
-        if (now.end !== null && now.end !== undefined) mod.bar = el('i', 'shrink', el('span', 'track', sign));
-        hoverText(sign, now.id === 'flip' ? 'Left and right are swapped' : PRANKS[now.id]);
-      }
-      if (next) {
-        var wait = el('span', 'waiting from' + next.from, mod.coming);
-        svg(wait, Art.icon(next.id, 17));
-        svg(wait, Art.symbol(next.from, 11)).classList.add('badge', 'from' + next.from);
-        hoverText(wait, PRANKS[next.id] + ' from ' + who(next.from) + ' is on its way');
-      }
-    }
-    if (now && mod.bar) {
-      var part = clamp(Math.round(100 * (now.end - m.tick) / Math.max(1, now.total)), 0, 100);
-      if (mod.cache.bar !== part) {
-        mod.cache.bar = part;
-        mod.bar.style.transform = 'scaleX(' + part / 100 + ')';
-      }
-    }
-  }
-
   function renderHud(mod) {
-    var m = session.match, pl = m.players[mod.p], c = mod.cache;
+    var m = session.match, pl = m.players[mod.p], c = mod.cache, shared = m.shared;
     var wins = session.wins[mod.p], refit = false;
-    var score = points(pl.score);
+    var score = points(shared ? m.score : pl.score);
     if (c.score !== score) {
       refit = c.score === undefined || c.score.length !== score.length;
       c.score = score;
@@ -98,25 +63,20 @@
       ariaLabel(mod.level, 'Level ' + ((m.level || 0) + 1));
       setClass(mod.level, 'is-faster', faster);
     }
-    var have = pl.lives || 0, slots = Math.max(session.settings.lives, have);
+    var have = Math.max(0, (shared ? shared.lives : pl.lives) || 0), slots = Math.max(m.hearts || 3, have);
     if (c.lives !== have + '/' + slots) {
+      var was = c.lives === undefined ? have : parseInt(c.lives, 10);
       c.lives = have + '/' + slots;
       refit = true;
       mod.lives.textContent = '';
-      for (var h = 0; h < slots; h++) svg(mod.lives, icon(h < have ? 'heart' : 'heartEmpty', 14));
-      ariaLabel(mod.lives, have + (have === 1 ? ' life' : ' lives'));
-      show(mod.lives, slots > 0);
-    }
-    if (mod.cherries) {
-      var got = (pl.cherries || 0) % CHERRIES;
-      if (c.cherries !== got) {
-        c.cherries = got;
-        mod.dots.forEach(function (d, i) { setClass(d, 'on', i < got); });
-        ariaLabel(mod.cherries, got + ' of ' + CHERRIES + ' cherries');
+      for (var h = 0; h < slots; h++) {
+        var heart = svg(mod.lives, icon(h < have ? 'heart' : 'heartEmpty', 18));
+        if (h >= have && h < was) heart.classList.add('broke');
       }
+      ariaLabel(mod.lives, have + (have === 1 ? ' life' : ' lives'));
     }
-    renderPocket(mod, pl);
-    if (c.wins !== wins) {
+    renderPocket(mod);
+    if (mod.pots && c.wins !== wins) {
       c.wins = wins;
       refit = true;
       mod.potSpans.forEach(function (span, i) { span.innerHTML = Art.icon(i < wins ? 'bloom' : 'pot', 17); });
@@ -127,22 +87,16 @@
       var t = pl.alive && pl.target !== null ? pl.target : -1;
       if (c.target !== t) {
         c.target = t;
+        refit = true;
         mod.tgtSym.textContent = '';
         if (t >= 0) svg(mod.tgtSym, Art.symbol(t, 15)).classList.add('badge', 'from' + t);
+        show(mod.tgt, t >= 0);
         hoverText(mod.tgt, t >= 0 ? 'Aiming at ' + who(t) : '');
       }
     }
-    if (mod.clock && pl.clock !== null) {
-      var text = fmtClock(Math.max(0, pl.clock));
-      if (c.clock !== text) { c.clock = text; mod.clock.textContent = text; setClass(mod.clock, 'low', pl.clock < 600); }
-    }
-    var next = pl.next.join(',') + JSON.stringify(pl.nextGoods || '');
+    var next = pl.next.join(',') + JSON.stringify(pl.nextGoods || '') + '|' + Art.version();
     if (c.next !== next) { c.next = next; mod.nextArt.draw(pl.alive ? pl.next.slice(0, settings.nexts) : [], pl.alive ? pl.nextGoods.slice(0, settings.nexts) : undefined); }
     if (refit) fitHead(mod);
-    if (m.mode === 'pranks') renderPranks(mod);
-    else renderComing(mod);
-    var squeezing = mod.squeezeUntil > ui.clock && pl.alive && ui.screen === 'play' && !ui.paused;
-    show(mod.squeeze, squeezing);
     if (mod.chips.length) {
       var mask = session.input.heldMask(mod.p);
       if (c.held !== mask) {
@@ -152,38 +106,19 @@
     }
   }
 
-  function renderPocket(mod, pl) {
-    var c = mod.cache, ready = ui.screen === 'ready';
-    var pocket = pl.alive && pl.pocket ? pl.pocket : [];
-    var key = pocket.join(',') + (ready ? '|r' : '');
-    if (c.pocket === key) return;
-    c.pocket = key;
-    var first = GOODS[pocket[0]], second = GOODS[pocket[1]];
-    var says = first ? 'Use ' + GOOD_NAMES[first].toLowerCase() + (second ? ', then ' + GOOD_NAMES[second].toLowerCase() : '') : 'No item yet';
-    if (mod.buttons.item) {
-      mod.itemBig.innerHTML = first ? icon(first, 28) : '';
-      mod.itemSmall.innerHTML = second ? icon(second, 16) : '';
-      setText(mod.itemLbl, ready ? 'Use item' : first ? GOOD_NAMES[first] : 'Item');
-      setClass(mod.buttons.item, 'empty', !first && !ready);
-      setClass(mod.buttons.item, 'none', !first);
-      setClass(mod.buttons.item, 'ready', ready);
-      ariaLabel(mod.buttons.item, who(mod.p) + ' use item. ' + says);
+  // what hangs over a window: rows on the way, the potato, the clock, the warning
+  function renderOver(mod) {
+    var m = session.match, pl = m.players[mod.p];
+    if (mod.clock && pl.clock !== null) {
+      var text = fmtClock(Math.max(0, pl.clock));
+      if (mod.cache.clock !== text) { mod.cache.clock = text; mod.clock.textContent = text; setClass(mod.clock, 'low', pl.clock < 600); }
     }
-    mod.chips.forEach(function (chip) {
-      if (chip.name !== 'USE') return;
-      chip.pic.innerHTML = first ? icon(first, 15) + (second ? icon(second, 11) : '') : icon('box', 13);
-      setText(chip.word, ready ? 'Use item' : 'Item');
-      setClass(chip.node, 'empty', !first && !ready);
-      hoverText(chip.node, says);
-    });
-    if (mod.mini) {
-      mod.mini.innerHTML = first ? icon(first, 15) + (second ? icon(second, 11) : '') : '';
-      hoverText(mod.mini, says);
-    }
+    renderComing(mod);
+    show(mod.squeeze, mod.squeezeUntil > ui.clock && pl.alive && ui.screen === 'play' && !ui.paused);
   }
 
-  // drop things from the head until what is left fits, the cherry counter first
-  var SQUEEZE = ['nocherry', 'compact', 'shortlv', 'nobadge', 'noname', 'tinypots', 'notgt'];
+  // drop things from the head until what is left fits
+  var SQUEEZE = ['compact', 'shortlv', 'nobadge', 'tinypots', 'notgt', 'nopots', 'noname', 'nolevel'];
   function fitHead(mod) {
     var head = mod.head;
     SQUEEZE.forEach(function (c) { head.classList.remove(c); });
@@ -192,9 +127,14 @@
       if (head.scrollWidth > head.clientWidth + 1 || head.scrollHeight > head.clientHeight + 1) return true;
       return mod.rows.some(function (r) { return r.clientWidth > 0 && r.scrollWidth > r.clientWidth + 1; });
     }
-    for (var i = 0; i < SQUEEZE.length && over(); i++) head.classList.add(SQUEEZE[i]);
-    // the narrowest heads: the level goes up beside the lives
-    if (mod.level.parentNode === mod.r2 && over()) mod.r1.appendChild(mod.level);
+    for (var i = 0; i < SQUEEZE.length && over(); i++) {
+      // before the level is given up, it tries the line with the lives
+      if (SQUEEZE[i] === 'nolevel' && mod.level.parentNode === mod.r2) {
+        mod.r1.appendChild(mod.level);
+        if (!over()) break;
+      }
+      head.classList.add(SQUEEZE[i]);
+    }
     setClass(mod.root, 'sym-away', head.classList.contains('nobadge'));
   }
 
@@ -205,12 +145,16 @@
     if (ui.screen === 'ready') {
       view = Object.assign({}, m, { players: m.players.map(function (pl) { return Object.assign({}, pl, { piece: null }); }) });
     }
-    session.mods.forEach(function (mod) {
-      renderHud(mod);
-      var pl = m.players[mod.p], pc = pl.piece;
-      var sig = (view === m ? '' : 'ready|') + pl.boardRev + '|' + pl.state + '|' +
-        (pc ? pc.type + ',' + pc.rot + ',' + pc.x + ',' + pc.y + (pc.tnt ? 't' : '') + (pc.good ? 'g' : '') : '') +
-        '|' + (pl.prank ? pl.prank.id : '') + '|' + (pl.alive ? 1 : 0) + '|' + (m.tick < pl.shieldUntil ? 's' : '');
+    session.mods.forEach(renderHud);
+    session.screens.forEach(function (mod) {
+      renderOver(mod);
+      var field = m.shared || m.players[mod.p];
+      var who_ = m.shared ? m.players : [m.players[mod.p]];
+      var sig = (view === m ? '' : 'ready|') + field.boardRev + '|' + Art.version() + '|' + who_.map(function (pl) {
+        var pc = pl.piece, e = pl.effects;
+        return pl.state + (pc ? pc.type + ',' + pc.rot + ',' + pc.x + ',' + pc.y : '') + '|' + (e.cloud ? 'c' : '') + (e.press ? e.press.rows : '') +
+          (e.rush ? 'r' : '') + (pl.alive ? 1 : 0) + (m.tick < pl.shieldUntil ? 's' : '');
+      }).join(';');
       if (mod.dirty || mod.animating || mod.sig !== sig) {
         mod.sig = sig;
         mod.dirty = false;

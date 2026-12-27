@@ -5,6 +5,10 @@
   var sheet = null;          // {type, opener, seat, count, wait:{set, action}|null, note, swallow}
 
   function openSheet(data) {
+    // a sheet opened from Settings or How to play leads back to it
+    var from = sheet && sheet.type;
+    if (from === 'settings' && data.type !== 'settings') data.back = function () { openSettings(data.type); };
+    if (from === 'how' && data.type === 'tutorial') data.back = function () { openHow(0); };
     sheet = data;
     show($('sheet'), true);
     $('setup').inert = true;
@@ -26,6 +30,7 @@
       if (again) again.focus();
     } else {
       renderSetup();
+      if (was.back) { was.back(); return; }
       var back = was.type === 'picker' ? $('seats').querySelector('[data-seat="' + was.seat + '"]') : was.opener;
       if (back) back.focus();
     }

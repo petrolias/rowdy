@@ -33,6 +33,7 @@
       el('span', '', h, who(p));
       var grid = el('div', 'padgrid arrows-' + pad.side, block);
       SLOTS.forEach(function (slot) {
+        if (pad[slot] === 'item') return; // that place belongs to nobody: the pocket stands on its own
         var name = pad[slot], picked = sheet.picked && sheet.picked.p === p && sheet.picked.slot === slot;
         var b = button('bind s-' + slot + (picked ? ' waiting' : ''), grid);
         b.setAttribute('data-slot', p + slot);

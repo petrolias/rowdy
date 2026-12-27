@@ -2,6 +2,12 @@
 
   /* ================= the one place that changes screens ================= */
 
+  var GAME_NAMES = { battle: 'Battle', clock: 'Beat the clock', potato: 'Hot potato', coop: 'Together' };
+  var GAME_RULES = {
+    battle: 'Clear rows to send them next door.', clock: 'Clear rows to take their time.',
+    potato: 'Clear a row to throw the potato.', coop: 'One window for two. Fill rows together.'
+  };
+
   function setScreen(name) {
     ui.screen = name;
     ui.acc = 0;
@@ -58,6 +64,17 @@
   function endRound() {
     var m = session.match;
     releaseEverything();
+    if (m.shared) { // Together: nobody loses, there is a level, a score and the best one
+      var reached = m.score || 0;
+      if (reached > session.best) { session.best = reached; writeBest('coop', reached); }
+      session.newBest = session.best > session.bestBefore;
+      ui.matchEndAt = ui.wall;
+      count('/finished/coop');
+      setScreen('matchEnd');
+      say('Level ' + (m.level + 1), true);
+      Sound.play('win');
+      return;
+    }
     if (m.winner !== null) session.wins[m.winner]++;
     m.players.forEach(function (pl, p) { session.scores[p] += pl.score || 0; });
     var top = Math.max.apply(null, session.settings.solo ? [session.scores[0]] : session.scores);
@@ -69,10 +86,12 @@
       ui.matchEndAt = ui.wall;
       count('/finished/' + session.settings.mode);
       setScreen('matchEnd');
-      say(who(m.winner) + ' wins the match', true);
+      say('Winner: ' + who(m.winner), true);
+      cheer(m.winner);
     } else {
       setScreen('roundEnd');
-      say(m.winner === null ? 'Nobody wins this round' : who(m.winner) + ' wins the round', true);
+      say(m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner), true);
+      if (m.winner !== null) cheer(m.winner);
     }
     Sound.play('win');
   }
@@ -107,30 +126,43 @@
     }
   }
 
+  // the winner, dancing in the theme's own window
+  function podium(parent, p) {
+    var box = el('div', 'podium', parent);
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = Art.tenant(p);
+    var pic = box.querySelector('svg');
+    if (pic && !calm()) window.requestAnimationFrame(function () { if (pic.isConnected) dance(pic); });
+    return box;
+  }
+
   function renderShutters() {
     var m = session.match, s = session.settings;
-    var mode = MODES[Engine.MODES.indexOf(s.mode)];
-    session.mods.forEach(function (mod) {
-      var p = mod.p, pl = m.players[p];
+    session.screens.forEach(function (mod) {
+      var p = mod.p, pl = m.players[p], shared = !!m.shared;
       var verb = s.kind === 'touch' ? 'Tap' : 'Press';
-      var sums = [['sum', 'Points: ' + points(session.scores[p])], ['sum', 'Best on this device: ' + points(session.best)]];
       if (ui.paused && ui.screen !== 'ready') shutterLines(mod, 'full', ['Paused']);
       else if (ui.screen === 'ready') {
-        // small windows keep to the rule; the goodies line is also on the setup page
-        var roomy = (mod.cell || 0) >= 15;
-        var lines = [mode.name, ruleOf(mode, s.blocks)];
-        if (s.goodies && roomy) lines.push(['howto', 'Clear rows with goodies in them. Use item when you are under attack.']);
-        lines.push(['go', s.solo && p === 1 ? 'Computer' : session.ready[p] ? 'Ready' : verb + ' Turn when you’re ready']);
-        shutterLines(mod, (session.ready[p] ? 'half ready' : 'half'), lines);
+        var lines = [GAME_NAMES[s.mode], GAME_RULES[s.mode]];
+        (shared ? [0, 1] : [p]).forEach(function (i) {
+          var text = s.solo && i === 1 ? 'Computer' : session.ready[i] ? 'Ready' : verb + ' Turn when you’re ready';
+          lines.push(['go p' + i, shared ? who(i) + ': ' + text : text]);
+        });
+        shutterLines(mod, (session.ready[p] && (!shared || session.ready[1]) ? 'half ready' : 'half'), lines);
       } else if (ui.screen === 'roundEnd') {
         var left = Math.max(1, Math.ceil((3000 - ui.phaseT) / 1000));
-        shutterLines(mod, 'full result', [m.winner === null ? 'Nobody wins this round' : who(m.winner) + ' wins the round',
-          'Next round in ' + left].concat(sums));
+        shutterLines(mod, 'full result', [m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner), 'Next round in ' + left]);
+        if (m.winner !== null && !mod.shutter.querySelector('.podium')) podium(mod.shutter, m.winner);
       } else if (ui.screen === 'matchEnd') {
-        shutterLines(mod, 'full result', [who(m.winner) + ' wins the match', m.winner === p ? 'That’s you!' : 'Good game'].concat(sums));
+        if (shared) shutterLines(mod, 'full result', ['Level ' + (m.level + 1)]);
+        else shutterLines(mod, 'full result', ['Winner: ' + who(m.winner), m.winner === p ? 'That’s you!' : 'Good game']);
       } else if (!pl.alive) {
         shutterLines(mod, 'full out', ['Out', pl.place ? ordinal(pl.place) + ' place' : '']);
       } else shutterLines(mod, 'up', []);
+      if (ui.screen !== 'roundEnd') {
+        var old = mod.shutter.querySelector('.podium');
+        if (old) old.remove();
+      }
       setClass(mod.root, 'is-out', !pl.alive && ui.screen === 'play');
     });
     renderWaiting();
@@ -174,24 +206,30 @@
     if (!key) return;
     var title;
     if (ui.screen === 'matchEnd') {
-      var w = session.match.winner;
+      var m = session.match, w = m.winner;
       // face to face: keep it short, so both players can read their own shutter above and below it
-      panel.className = 'card match p' + w + (layout && layout.seating === 'face' ? ' faceoff' : '');
-      var hero = el('div', 'hero', panel);
-      svg(hero, Art.symbol(w, 56)).classList.add('badge');
-      if (typeof Art.tenant === 'function') svg(hero, Art.tenant(w)).classList.add('tenant');
-      title = el('h2', '', panel, who(w) + ' wins the match');
-      var score = el('div', 'score', panel);
-      session.wins.forEach(function (n, p) {
-        var row = el('div', 'row p' + p, score);
-        svg(row, Art.symbol(p, 18)).classList.add('badge');
-        el('b', '', row, who(p));
-        var pots = el('span', 'pots', row);
-        for (var i = 0; i < session.settings.rounds; i++) svg(pots, Art.icon(i < n ? 'bloom' : 'pot', 17));
-        ariaLabel(pots, n + ' rounds won');
-        el('span', 'points', row, points(session.scores[p]));
-      });
-      el('p', 'best', panel, 'Level reached: ' + ((session.match.level || 0) + 1) + '. Best on this device: ' + points(session.best) + (session.newBest ? ' (new!)' : ''));
+      panel.className = 'card match' + (w === null ? '' : ' p' + w) + (layout && layout.seating === 'face' ? ' faceoff' : '');
+      if (m.shared) {
+        title = el('h2', 'big', panel, 'Level ' + (m.level + 1));
+        var both = el('div', 'duo', panel);
+        [0, 1].forEach(function (i) { podium(both, i); });
+        el('p', 'best', panel, 'Score ' + points(m.score));
+        el('p', 'best', panel, 'Best score ' + points(session.best) + (session.newBest ? ' (new!)' : ''));
+      } else {
+        title = el('h2', 'big', panel, 'Winner: ' + who(w));
+        podium(panel, w);
+        var score = el('div', 'score', panel);
+        session.wins.forEach(function (n, p) {
+          var row = el('div', 'row p' + p, score);
+          svg(row, Art.symbol(p, 18)).classList.add('badge');
+          el('b', '', row, who(p));
+          var pots = el('span', 'pots', row);
+          for (var i = 0; i < session.settings.rounds; i++) svg(pots, Art.icon(i < n ? 'bloom' : 'pot', 17));
+          ariaLabel(pots, n + ' rounds won');
+          el('span', 'points', row, points(session.scores[p]));
+        });
+        el('p', 'best', panel, 'Best on this device: ' + points(session.best) + (session.newBest ? ' (new!)' : ''));
+      }
       panelButtons(panel, [{ label: 'Rematch', act: 'rematch', cls: 'ink', fn: rematch },
         { label: 'Home', act: 'setup', fn: function () { if (ui.wall - ui.matchEndAt >= 600) quit(); } }]);
     } else if (ui.confirm) {
@@ -231,7 +269,7 @@
   function toggleGhost() {
     settings.ghost = !settings.ghost;
     saveSettings();
-    session.mods.forEach(function (mod) { mod.dirty = true; });
+    forgetDrawn();
     renderChrome();
     render(performance.now());
     var b = $('panel').querySelector('[data-act=ghost]');
@@ -240,12 +278,13 @@
 
   function fitArgs(w, h) {
     var s = session.settings;
-    return { w: w, h: h, players: s.players, kind: s.kind, arr: s.arr, safe: safeArea(), item: s.goodies, long: longSide(), pads: settings.pads };
+    return { w: w, h: h, players: s.players, kind: s.kind, arr: s.arr, safe: safeArea(), item: skillsOn(s), long: longSide(), pads: settings.pads,
+      together: together(), cols: session.cols };
   }
 
   function renderSmall() {
     var w = layout.w, h = layout.h, n = session.settings.players;
-    var turn = fitState(fitArgs(w, h)) === 'rotate';
+    var turn = fits(fitArgs(w, h)) === 'rotate';
     show($('turnPic'), turn);
     setText($('smallText'), turn ? 'Turn your phone ' + (h >= w ? 'sideways' : 'upright') :
       n > 2 ? COUNT_WORDS[n] + ' boards need a bigger screen. Use a tablet or a computer.' : 'Make this window bigger or turn the screen.');
@@ -255,7 +294,7 @@
   function clearUnderPanel() {
     var open = !$('veil').hidden;
     var pr = open ? $('panel').getBoundingClientRect() : null;
-    session.mods.forEach(function (mod) {
+    session.screens.forEach(function (mod) {
       var text = mod.shutterText, hidden = false;
       if (open && layout) {
         var wr = mod.win.getBoundingClientRect(), flip = mod.root.classList.contains('flip');
@@ -273,7 +312,7 @@
     renderBar();
     renderShutters();
     renderPanel();
-    session.mods.forEach(function (mod) {
+    session.screens.forEach(function (mod) {
       show(mod.count, ui.screen === 'countdown' && !ui.paused);
       if (ui.screen === 'countdown') setText(mod.count, COUNT[ui.countStep][0]);
       setClass(mod.count, 'word', ui.screen === 'countdown' && ui.countStep === 3);

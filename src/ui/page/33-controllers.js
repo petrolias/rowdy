@@ -65,7 +65,10 @@
   }
 
   function padStart() {
-    if (ui.screen === 'setup') startStage();
+    if (ui.screen === 'setup') { // Start presses what is marked, on Home and on the cards
+      var on = document.activeElement;
+      if (on && on.tagName === 'BUTTON' && $('setup').contains(on)) on.click(); else $('play').click();
+    }
     else if (ui.screen === 'matchEnd') rematch();
     else if (ui.paused) resume();
     else pause('user');
@@ -73,6 +76,7 @@
 
   function renderPadNote() {
     var n = pads.list.length;
+    if (!$('padNote')) return; // it lives in Settings
     setText($('padNote'), n ? (n === 1 ? '1 controller is' : n + ' controllers are') + ' connected. Start begins the game and pauses it.' :
       'Controllers work too. Plug one in or pair it, then press any button on it.');
   }

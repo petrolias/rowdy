@@ -41,7 +41,7 @@ RowdyScenes.add(function (kit) {
   }
 
   return {
-    id: 'space', name: 'Space station', tokens: T, awningHeight: 46, frame: 'round',
+    id: 'space', group: 'adventure', name: 'Space station', tokens: T, awningHeight: 46, frame: 'round',
     pet: { move: 'fly', draw: function () {
       return G(4, 0, 1, kit.live('flap', P('M-38 -9Q-74 0 -38 9Z', '#FF8A3C', 2.8)) + G(0, 0, 1.35, rocket(0, 0, 1, 90))) + C(16, 0, 7.5, '#B6E03A', 2.4) + C(14, -1.5, 1.7, K) + C(19, -1.5, 1.7, K) + L('M13 3q3.500 3 7 0', K, 1.8) + star(-50, -34, 6) + star(36, 40, 5);
     } },

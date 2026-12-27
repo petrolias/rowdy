@@ -8,11 +8,12 @@
     if (session.settings.solo) {
       inputs[0] = { held: inputs[0].held | inputs[1].held, pressed: inputs[0].pressed | inputs[1].pressed }; // both key sets are yours
       session.brain.level = session.settings.cpu;
+      pocketInput(0, inputs[0]);
       inputs[1] = window.RowdyBot.think(m, 1, session.brain);
-    }
+    } else inputs.forEach(function (input, p) { pocketInput(p, input); });
     var events = Engine.step(m, inputs);
     handle(events, now);
-    if (m.mode === 'thief' && m.tick % 60 === 0 && m.players.some(function (pl) { return pl.alive && pl.clock < 600; })) Sound.play('tick');
+    if (m.mode === 'clock' && m.tick % 60 === 0 && m.players.some(function (pl) { return pl.alive && pl.clock < 600; })) Sound.play('tick');
     if (m.mode === 'potato' && m.bomb && m.bomb.live && m.bomb.fuse <= 300 && m.bomb.fuse > 0 && m.bomb.fuse % 60 === 0) Sound.play('tick');
     if (m.over) endRound();
   }

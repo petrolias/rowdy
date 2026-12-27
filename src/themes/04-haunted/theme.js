@@ -45,7 +45,7 @@ RowdyScenes.add(function (kit) {
   }
 
   return {
-    id: 'haunted', name: 'Haunted house', tokens: T, awningHeight: 36, frame: 'arch', tilt: [-2.2, 1.6, -1.2, 2.4],
+    id: 'haunted', group: 'fun', name: 'Haunted house', tokens: T, awningHeight: 36, frame: 'arch', tilt: [-2.2, 1.6, -1.2, 2.4],
     pet: { move: 'fly', draw: function () {
       // a little ghost out for a trick or treat
       return kit.live('bob', ghost(-6, 0, 1.45, 8)) + G(40, 22, 0.52, pumpkin(0, 20, 1, 'grin')) + L('M24 14Q40 -14 56 14', K, 3) + bat(-52, -36, 0.36, -12);

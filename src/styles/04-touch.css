@@ -25,16 +25,19 @@
 .arr-split .ctl.turn .svg svg, .arr-split .ctl.turnl .svg svg { width: 34px; height: 34px; }
 .arr-under .ctl .svg svg { max-width: 100%; }
 .arr-under .ctl .lbl { font-size: 13px; white-space: nowrap; }
-.ctl.item { overflow: hidden; }
-.ctl.item.empty { background: var(--day); border-style: dashed; box-shadow: none; }
-.pocket { display: flex; align-items: flex-end; justify-content: center; gap: 2px; min-height: 28px; pointer-events: none; }
-.ctl.item.none .pocket::before { content: ""; width: 22px; height: 22px; border: 3px dashed var(--button-ink); border-radius: 50%; opacity: 0.45; }
-.ctl.item .pocket .big svg { width: 28px; height: 28px; }
-.ctl.item .pocket .small svg { width: 16px; height: 16px; }
-.arr-split .ctl.item .lbl { display: none; }
-.arr-split .ctl.item.ready .lbl { display: block; line-height: 1.1; }
-.arr-split .ctl.item.ready .pocket { min-height: 0; }
-.arr-split .ctl.item.ready .pocket::before { display: none; }
+/* the pocket: three big places. A marked one (keys, controllers) wears the player's colour */
+.pocket { display: flex; justify-content: center; gap: 4px; }
+.pocket.upright { flex-direction: column; }
+.slot {
+  flex: 1; min-width: 0; min-height: 0; max-width: 56px; display: flex; align-items: center; justify-content: center; padding: 0; margin: 0; cursor: pointer; touch-action: none;
+  background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 4px 0 var(--ink);
+}
+.pocket.upright .slot { max-width: none; width: 100%; }
+.slot svg { width: 100%; height: 100%; max-width: 40px; max-height: 40px; pointer-events: none; }
+.slot.empty { background: var(--day); border-style: dashed; box-shadow: none; opacity: 0.8; }
+.slot.marked { border-color: var(--c); outline: 3px solid var(--ink); outline-offset: 0; box-shadow: inset 0 0 0 3px var(--c); }
+.slot:active:not(.empty) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.is-out .pocket { opacity: 0.35; }
 
 /* keycaps laid out like the keys themselves */
 .hints { display: grid; grid-template-columns: repeat(4, minmax(0, 68px)); grid-template-rows: 42px 42px; gap: 6px 4px; justify-content: center; align-content: start; padding-top: 4px; }

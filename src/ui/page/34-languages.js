@@ -33,8 +33,9 @@
   function speak() {
     Lang.set(settings.lang || Lang.guess(navigator.languages || [navigator.language]));
     relang();
-    var name = Lang.list().filter(function (l) { return l.code === Lang.current(); })[0];
-    var b = $('setupLang'), text = b.querySelector('.tongue');
-    text.textContent = name ? name.name : 'English';
-    b.setAttribute('aria-label', 'Language: ' + text.textContent);
+  }
+
+  function languageName() {
+    var mine = Lang.list().filter(function (l) { return l.code === Lang.current(); })[0];
+    return mine ? mine.name : 'English';
   }

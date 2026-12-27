@@ -59,15 +59,18 @@ const audit = () => {
 };
 const busy = (state) => {
   const r = window.__rowdy, m = r.state().match, n = m.players.length;
-  m.players.forEach((p, i) => {
+  if (m.shared) {
+    for (let y = 16; y < 22; y++) for (let x = 0; x < m.shared.cols; x++) if ((x * 7 + y * 3) % 9) { m.shared.board[y * m.shared.cols + x] = 1 + ((x >> 1) + y) % 8; m.shared.links[y * m.shared.cols + x] = 0; }
+    m.shared.pocket = ['bomb'];
+  } else m.players.forEach((p, i) => {
     for (let y = 16; y < 22; y++) for (let x = 0; x < 10; x++) if ((x * 7 + y * 3 + i) % 9) { p.board[y * 10 + x] = y > 20 ? 10 : y > 18 ? 11 + ((i + 1) % n) : 1 + ((x >> 1) + y) % 8; p.links[y * 10 + x] = 0; }
     p.boardRev++;
-    if (m.mode === 'junk') p.queue = [{ rows: i === 0 ? 12 : 3 + i, from: (i + 1) % n, ready: m.tick + 9999, hole: 2 }];
-    if (m.mode === 'pranks') {
-      p.prank = i % 2 === 0 ? { id: 'flip', from: (i + 1) % n, end: m.tick + 200, left: null, total: 360 } : i === 1 ? { id: 'fog', from: 0, end: m.tick + 300, left: null, total: 360 } : { id: 'clunkers', from: 0, end: null, left: 3, total: 3 };
-      p.prankNext = { id: 'rush', from: (i + 1) % n, n: 1, ready: m.tick + 9999 };
+    p.pocket = m.mode === 'clock' ? ['bomb', 'clock'] : ['bomb', 'cloud', 'press'];
+    if (m.mode === 'battle') {
+      p.queue = [{ rows: i === 0 ? 12 : 3 + i, from: (i + 1) % n, ready: m.tick + 9999, hole: 2 }];
+      p.effects[['rush', 'cloud', 'press'][i % 3]] = i % 3 === 2 ? 4 : m.tick + 300;
     }
-    if (m.mode === 'thief') p.clock = i === 0 ? 7 * 60 : 118 * 60 - i * 1000;
+    if (m.mode === 'clock') p.clock = i === 0 ? 7 * 60 : 118 * 60 - i * 1000;
   });
   if (m.mode === 'potato') m.bomb = { live: true, holder: 0, fuse: 600, booms: 1, nextTick: 0 };
   r.load(m); r.tick(3);
@@ -83,24 +86,23 @@ for (const [w, h] of sizes) {
   await page.evaluate(() => { const s = document.querySelector('#setup'); s.scrollTop = s.scrollHeight; });
   if (await page.evaluate(() => { const s = document.querySelector('#setup'); return s.scrollHeight > s.clientHeight; })) await shot('setup-end');
   const crowd = Math.min(w, h) >= 600 && Math.max(w, h) >= 760;
-  const runs = touchy ? [['touch', 2, 'junk'], ['touch', 2, 'pranks'], ['touch', 2, 'thief']] : [['keys', 2, 'junk'], ['keys', 4, 'pranks'], ['keys', 4, 'thief']];
-  if (touchy && crowd) runs.push(['touch', 4, 'pranks'], ['touch', 4, 'thief'], ['touch', 3, 'potato']);
-  if (touchy) runs.push(['keys', 4, 'thief'], ['keys', 3, 'potato']);
-  // the widest head: four players by keyboard, and pranks on the narrowest awnings
-  if (!touchy) runs.push(['keys', 4, 'junk'], ['keys', 3, 'potato']);
-  else runs.push(['keys', 4, 'pranks'], ['keys', 4, 'junk']);
+  const runs = touchy ? [['touch', 2, 'battle'], ['touch', 2, 'clock'], ['touch', 2, 'coop']] : [['keys', 2, 'battle'], ['keys', 4, 'clock']];
+  if (touchy && crowd) runs.push(['touch', 4, 'battle'], ['touch', 4, 'clock'], ['touch', 3, 'potato']);
+  // the widest head: four players by keyboard, also on the narrowest awnings
+  if (!touchy) runs.push(['keys', 4, 'battle'], ['keys', 3, 'potato']);
+  else runs.push(['keys', 4, 'clock'], ['keys', 4, 'battle'], ['keys', 3, 'potato']);
   for (const [kind, players, mode] of runs) {
     const tag = `${kind}${players}-${mode}`;
-    await page.evaluate((s) => window.__rowdy.start(s), { kind, players, mode, rounds: 5 });
+    await page.evaluate((s) => window.__rowdy.start(s), { kind, players, mode, rounds: 5, lives: 1 });
     const L = await page.evaluate(() => window.__rowdy.layout());
     if (!L.ok) { await shot(`toosmall-${tag}`); continue; }
     await shot(`ready-${tag}`);
     await page.locator('#bar .start').dispatchEvent('click');
-    await page.evaluate((n) => window.__rowdy.tick(n), mode === 'junk' ? 140 : 175);
-    if (mode === 'junk') { await shot(`shove-${tag}`); await page.evaluate(() => window.__rowdy.tick(40)); }
+    await page.evaluate((n) => window.__rowdy.tick(n), mode === 'battle' ? 140 : 176);
+    if (mode === 'battle') { await shot(`shove-${tag}`); await page.evaluate(() => window.__rowdy.tick(40)); }
     await page.evaluate(busy);
     await shot(`busy-${tag}`);
-    if (mode === 'thief') {
+    if (mode === 'clock') {
       // end the round by the clocks, then the match
       await page.evaluate(() => { const r = window.__rowdy, m = r.state().match; m.players.forEach((p, i) => { if (i) p.clock = 1; }); r.load(m); r.tick(2); });
       await shot(`roundend-${tag}`);

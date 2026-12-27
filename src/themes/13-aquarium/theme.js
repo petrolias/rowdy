@@ -103,7 +103,7 @@ RowdyScenes.add(function (K) {
   }
 
   return {
-    id: 'aquarium', name: 'Magic aquarium',
+    id: 'aquarium', group: 'cute', name: 'Magic aquarium',
     tokens: { wall: SEA, wallLine: SEA2, wallInk: DEEP, ink: DEEP, boardA: '#F0FAF7', boardB: '#DFF1EE',
       ghost: '#3F6F80', shutterA: PURPLE, shutterB: LILAC, junk: '#C98A52', junkEdge: '#EBC08C', solidA: '#D9AC5E',
       solidB: SAND, fog: '#F4FCFB', button: '#FFF8E8', buttonInk: DEEP, chosen: '#FFD83D', chosenInk: DEEP, dark: false },

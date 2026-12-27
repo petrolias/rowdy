@@ -40,6 +40,13 @@
     setTimeout(function () { face.classList.remove('land'); }, 700);
   }
 
+  // the brick shaped neighbours first (bar, square, step, corners, zigzags), then the furniture, then everybody else
+  var PICK_ORDER = ['bolt', 'yeti', 'moon', 'fish', 'clover', 'bruno', 'tex', 'diva', 'gus', 'lola'];
+  function pickOrder() {
+    function at(c) { var i = PICK_ORDER.indexOf(c.id); return i < 0 ? PICK_ORDER.length : i; }
+    return Cast.LIST.slice().sort(function (a, b) { return at(a) - at(b); });
+  }
+
   function openPicker(seat, opener) {
     if (!Cast) return;
     openSheet({ type: 'picker', seat: seat, opener: opener });
@@ -49,7 +56,7 @@
     el('h2', '', card, 'Player ' + (seat + 1) + ', who are you?').id = 'sheetTitle';
     var grid = el('div', 'faces live', card), chosen = null;
     var focus = null;
-    Cast.LIST.forEach(function (c, i) {
+    pickOrder().forEach(function (c, i) {
       var b = button('face-pick', grid);
       b.setAttribute('data-id', c.id);
       var pic = el('span', 'face', b);

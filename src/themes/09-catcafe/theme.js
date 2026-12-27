@@ -76,7 +76,7 @@
     }
 
     return {
-      id: 'catcafe', name: 'Cat café',
+      id: 'catcafe', group: 'cute', name: 'Cat café',
       tokens: { wall: SAGE, wallLine: SAGE2, wallInk: '#2E1D12', ink: '#38251A', boardA: '#FBF3DC', boardB: '#F2E7C9',
         ghost: '#6E5543', shutterA: WOOD, shutterB: '#DDAE76', junk: WOOD, junkEdge: '#E7C08C', solidA: COFFEE,
         solidB: WOOD2, fog: '#FFFBF0', button: CREAM, buttonInk: '#38251A', chosen: COFFEE, chosenInk: CREAM, dark: false },

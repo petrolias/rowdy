@@ -56,6 +56,7 @@
     });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { cancelCapture(); releaseEverything(); pause('hidden'); if (!session && Music) Music.stop(); }
+      else if (Sound.context()) Sound.unlock();
       if (session) renderMusic();
     });
     window.addEventListener('pagehide', function () { releaseEverything(); pause('hidden'); });
@@ -73,7 +74,8 @@
         if (kind !== settings.kind && !onKindControl) { settings.kind = kind; renderSetup(); }
       }
     }, true);
-    window.addEventListener('keydown', function () { Sound.unlock(); });
+    // phones only let sound start when a finger lifts or clicks, not when it lands
+    ['keydown', 'pointerup', 'touchend', 'click'].forEach(function (t) { window.addEventListener(t, function () { Sound.unlock(); }, true); });
 
     var motion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     function applyMotion() {

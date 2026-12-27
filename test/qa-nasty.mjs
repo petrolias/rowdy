@@ -1,5 +1,5 @@
 // QA: nasty input, repeated use, hostile environment. node test/qa-nasty.mjs
-import { chromium, open, page_url } from './ui-lib.mjs';
+import { chromium, open, page_url, toCards } from './ui-lib.mjs';
 const b = await chromium.launch();
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.log('FAIL', m); } };
@@ -18,7 +18,7 @@ const finish = async (p, win) => {
 /* a button clicked with the mouse must not stay armed for Enter / Space */
 {
   const { ctx, page, errs } = await open(b, 1280, 720);
-  await begin(page, { players: 2, kind: 'keys', mode: 'junk', rounds: 2 });
+  await begin(page, { players: 2, kind: 'keys', mode: 'battle', rounds: 2 });
   await page.locator('#bar .sound-b').click();
   const muted = (await st(page)).settings && await page.locator('#bar .sound-b').getAttribute('data-muted');
   await page.keyboard.press('Enter'); await page.keyboard.press('Space');
@@ -34,7 +34,7 @@ const finish = async (p, win) => {
 /* Escape / P in every screen */
 {
   const { ctx, page, errs } = await open(b, 1280, 720);
-  await begin(page, { players: 2, kind: 'keys', mode: 'junk', rounds: 2 });
+  await begin(page, { players: 2, kind: 'keys', mode: 'battle', rounds: 2 });
   await page.keyboard.press('Escape'); await page.keyboard.press('KeyP');
   ok(!(await st(page)).paused, 'ready: Escape does not pause');
   await page.locator('#bar .start').click(); await tick(page, 10);
@@ -83,7 +83,7 @@ const finish = async (p, win) => {
 /* two players on the same millisecond; all 20 keys at once */
 {
   const { ctx, page, errs } = await open(b, 1280, 720);
-  await toPlay(page, { players: 4, kind: 'keys', mode: 'junk', rounds: 2 });
+  await toPlay(page, { players: 4, kind: 'keys', mode: 'battle', rounds: 2 });
   const x0 = (await st(page)).match.players.map((q) => q.piece.x);
   await page.evaluate(() => ['KeyA', 'KeyF', 'KeyJ', 'ArrowLeft'].forEach((c) => { window.dispatchEvent(new KeyboardEvent('keydown', { code: c, bubbles: true })); window.dispatchEvent(new KeyboardEvent('keyup', { code: c, bubbles: true })); }));
   await tick(page, 1);
@@ -105,12 +105,12 @@ const finish = async (p, win) => {
   const listeners = async (expr) => { const { result } = await cdp.send('Runtime.evaluate', { expression: expr }); return (await cdp.send('DOMDebugger.getEventListeners', { objectId: result.objectId })).listeners.length; };
   const measure = async () => ({ win: await listeners('window'), doc: await listeners('document'), veil: await listeners("document.getElementById('veil')"),
     nodes: await page.evaluate(() => document.getElementsByTagName('*').length), intervals: await page.evaluate(() => window.__count.timers) });
-  await toPlay(page, { players: 4, kind: 'keys', mode: 'pranks', rounds: 1 });
+  await toPlay(page, { players: 4, kind: 'keys', mode: 'battle', rounds: 1 });
   let first;
   for (let i = 0; i < 10; i++) {
     await finish(page, i % 4);
     let s = await st(page); ok(s.screen === 'matchEnd' && s.match.winner === i % 4, 'winner ' + i + ' ' + s.screen);
-    ok((await page.locator('#panel h2').textContent()).startsWith(['Moon', 'Bolt', 'Clover', 'Fish'][i % 4]), 'title ' + i);
+    ok((await page.locator('#panel h2').textContent()).startsWith('Winner: ' + ['Moon', 'Bolt', 'Clover', 'Fish'][i % 4]), 'title ' + i);
     ok(JSON.stringify(s.wins) === JSON.stringify([0, 1, 2, 3].map((p) => +(p === i % 4))), 'wins reset each match ' + s.wins);
     await tick(page, 60); await page.locator('#panel [data-act=rematch]').click(); await tick(page, 175);
     if (i === 1) first = await measure();
@@ -119,14 +119,14 @@ const finish = async (p, win) => {
   ok(JSON.stringify(first) === JSON.stringify(last), `leak ${JSON.stringify(first)} -> ${JSON.stringify(last)}`);
   console.log('after 10 rematches', JSON.stringify(last));
   // quit and reopen ten times
-  for (let i = 0; i < 10; i++) { await page.keyboard.press('Escape'); await page.locator('#panel [data-act=quit]').click(); await page.locator('#panel [data-act=yes]').click(); await page.locator('#play').click(); await page.locator('#bar .start').click(); await tick(page, 30); }
+  for (let i = 0; i < 10; i++) { await page.keyboard.press('Escape'); await page.locator('#panel [data-act=quit]').click(); await page.locator('#panel [data-act=yes]').click(); await toCards(page, { players: 4, game: 'battle', blocks: 'plain' }); await page.locator('#bar .start').click(); await tick(page, 30); }
   const re = await measure();
   ok(re.win === last.win && re.doc === last.doc && re.veil === last.veil, `reopen leak ${JSON.stringify(last)} -> ${JSON.stringify(re)}`);
   /* quit during countdown, then 2 on touch */
   await page.keyboard.press('Escape'); await page.locator('#panel [data-act=quit]').click(); await page.locator('#panel [data-act=yes]').click();
   await tick(page, 600); ok((await st(page)).screen === 'setup', 'countdown does not carry on after quit');
-  await page.locator('input[name=kind][value=touch]').click(); await page.locator('input[name=players][value="2"]').click();
-  await page.locator('#play').click();
+  await page.locator('#openSettings').click(); await page.locator('input[name=kind][value=touch]').click(); await page.locator('#settingsDone').click();
+  await toCards(page, { players: 2, game: 'battle', blocks: 'plain' });
   ok((await page.locator('.mod').count()) === 2 && (await page.locator('.ctl.turn').count()) === 2 && (await page.locator('.hints').count()) === 0, '4 keys -> 2 touch');
   await clean(page, errs, 'rematch');
   await ctx.close();
@@ -139,7 +139,7 @@ for (const kind of ['keys', 'touch']) {
   const sizes = kind === 'keys' ? [[700, 720], [1280, 720]] : [[844, 390], [390, 844]];
   const rotate = async () => { for (const [w, h] of sizes) { await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(250); } await page.setViewportSize({ width: 200, height: 200 }); await page.waitForTimeout(250); await page.setViewportSize({ width: sizes[1][0], height: sizes[1][1] }); await page.waitForTimeout(250); };
   const unpause = async () => { const s = await st(page); if (s.paused) await page.locator('#panel [data-act=resume]').click(); };
-  await begin(page, { players: 2, kind, mode: 'thief', rounds: 1 });
+  await begin(page, { players: 2, kind, mode: 'clock', rounds: 1 });
   await hide(); await rotate(); let s = await st(page); ok(s.screen === 'ready' && !s.paused, kind + ' ready survives ' + s.screen + s.paused);
   await page.locator('#bar .start').click(); await tick(page, 20);
   await hide(); s = await st(page); ok(s.paused, kind + ' countdown hidden pauses'); await unpause();
@@ -166,7 +166,7 @@ for (const junk of ['{', 'null', '7', '"x"', '[]', '{"players":99,"mode":"x","ro
     else window.localStorage.setItem('rowdy.v1', j);
   }, junk);
   await page.goto(page_url);
-  await page.locator('#play').click();
+  await toCards(page, { game: 'battle', blocks: 'plain' });
   const s = await st(page);
   ok(s.screen === 'ready' && s.settings.players === (/"players":4/.test(String(junk)) ? 4 : 2) && !errs.length, `storage ${junk}: ${s.screen} ${s.settings.players} ${errs}`);
   await ctx.close();
@@ -195,7 +195,7 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
 /* fingers */
 {
   const { ctx, page, errs } = await open(b, 768, 1024, { touch: true });
-  await toPlay(page, { players: 4, kind: 'touch', mode: 'junk', rounds: 2 });
+  await toPlay(page, { players: 4, kind: 'touch', mode: 'battle', rounds: 2 });
   const cdp = await ctx.newCDPSession(page);
   const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
   const at = (p, c) => page.evaluate(([p, c]) => { const r = document.querySelector(`.mod.p${p} .ctl.${c === 'down' ? 'down-b' : c}`).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, [p, c]);
@@ -232,21 +232,26 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
   const seen = [];
   for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); seen.push(await page.evaluate(() => { const a = document.activeElement; return a.id || a.name || a.tagName; })); }
   console.log('tab order', seen.join(' '));
-  await page.locator('input[name=players]:checked').focus(); await page.keyboard.press('ArrowRight');
-  ok((await page.evaluate(() => document.querySelector('input[name=players]:checked').value)) === '3', 'arrow keys change radio');
-  await page.locator('#play').dblclick();
-  ok((await st(page)).screen === 'ready', 'double click Play ' + (await st(page)).screen);
+  // every card answers the keyboard, down to the match
+  const enter = async (sel) => { await page.locator(sel).focus(); await page.keyboard.press('Enter'); };
+  await enter('#play'); await enter('[data-players="3"]');
+  ok((await page.locator('[data-players="3"]').getAttribute('aria-pressed')) === 'true', 'Enter chooses the players');
+  await enter('#next'); await enter('.pick[data-place="tour"]'); await enter('[data-game="battle"]');
+  await page.locator('[data-blocks="plain"]').dblclick();
+  ok((await st(page)).screen === 'ready', 'double click on the last card ' + (await st(page)).screen);
   await page.locator('#bar .back').click(); ok((await st(page)).screen === 'setup', 'back');
-  // Enter held down on a focused Play
+  // Enter held down on a focused Play must not run through the cards
   await page.locator('#play').focus(); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
-  ok((await st(page)).screen === 'ready', 'held Enter on Play');
+  ok((await st(page)).screen === 'setup' && await page.locator('#cards').isVisible() && await page.locator('[data-players]').first().isVisible(), 'held Enter stays on the first card');
   await clean(page, errs, 'setup');
   await ctx.close();
 }
 /* real taps through the menus: no ghost click lands on whatever appears under the finger; reduced motion is live */
 {
   const { ctx, page, errs } = await open(b, 390, 844, { touch: true });
-  await page.locator('input[name=kind][value=touch]').tap(); await page.locator('#play').tap();
+  await page.locator('#openSettings').tap(); await page.locator('input[name=kind][value=touch]').tap(); await page.locator('#settingsDone').tap();
+  await page.locator('#play').tap(); await page.locator('#next').tap(); await page.locator('.pick[data-place="city"]').tap();
+  await page.locator('[data-game="battle"]').tap(); await page.locator('[data-blocks="plain"]').tap();
   ok((await st(page)).screen === 'ready', 'tap Play -> ready');
   await page.locator('#bar .start').tap(); await tick(page, 175); ok((await st(page)).screen === 'play', 'tap Start now');
   await page.locator('#bar .pause-b').tap(); await page.locator('[data-act=quit]').tap();

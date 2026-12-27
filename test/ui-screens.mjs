@@ -1,0 +1,158 @@
+// Everything before a match: Home, the four cards, Settings, Info, How to play, the tutorial. node test/ui-screens.mjs
+import { chromium, open, toCards, page_url } from './ui-lib.mjs';
+let pass = 0, fail = 0;
+const ok = (v, what) => { if (v) pass++; else { fail++; console.log('FAIL', what); } };
+const b = await chromium.launch();
+const shown = (page, sel) => page.locator(sel).isVisible();
+const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.v1') || 'null'));
+const state = page => page.evaluate(() => window.__rowdy.state());
+// nothing sticks out sideways, and every button is big enough for a child
+const fits = page => page.evaluate(() => {
+  const root = document.querySelector('#sheet:not([hidden]) .card') || document.querySelector('#setup');
+  const small = [...root.querySelectorAll('button, .easy')].filter(e => e.offsetWidth && (e.offsetWidth < 44 || e.offsetHeight < 48) && !e.classList.contains('performer'));
+  return { wide: root.scrollWidth <= root.clientWidth + 1, small: small.map(e => e.textContent.trim() || e.className) };
+});
+const looksRight = async (page, tag) => { const f = await fits(page); ok(f.wide, tag + ' is not wider than the screen'); ok(!f.small.length, tag + ' small targets ' + f.small); };
+
+for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, false]]) {
+  const { ctx, page, errs } = await open(b, w, h, { touch });
+  const tag = `${w}x${h}`;
+  ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === 'play,openHow,openSettings,openInfo', tag + ' Home has four buttons');
+  await looksRight(page, tag + ' home');
+  await page.click('#play');
+  ok(await shown(page, '#cards') && await page.locator('[data-players="1"]').getAttribute('aria-pressed') === 'true', tag + ' one player at first');
+  ok(await page.locator('[data-cpu]').count() === 4 && await page.locator('input[name=easy]').count() === 1, tag + ' four faces, Easy only for you');
+  await looksRight(page, tag + ' who');
+  await page.click('[data-players="4"]');
+  ok(await page.locator('.who-card').count() === 4 && await page.locator('[data-cpu]').count() === 0, tag + ' four neighbours');
+  await looksRight(page, tag + ' who, four');
+  await page.click('[data-players="2"]');
+  await page.click('#next');
+  ok(await page.locator('[data-tab]').count() === 4 && await shown(page, '[data-place=tour]'), tag + ' four groups and Surprise');
+  for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await page.locator('[data-place]').count() > 1, tag + ' places in ' + g); await looksRight(page, tag + ' where ' + g); }
+  await page.click('[data-tab=cute]'); await page.click('[data-place=candy]');
+  ok(await page.locator('[data-game]').count() === 4, tag + ' Together with two');
+  await looksRight(page, tag + ' game');
+  await page.click('[data-game=coop]');
+  await looksRight(page, tag + ' blocks');
+  ok(await page.locator('[data-blocks]').count() === 2, tag + ' two kinds of blocks');
+  await page.click('#back'); await page.click('#back'); await page.click('#back');
+  await page.click('[data-players="3"]'); await page.click('#next'); await page.click('[data-place=tour]');
+  ok(await page.locator('[data-game=coop]').count() === 0, tag + ' no Together with three');
+  await page.click('[data-game=potato]'); await page.click('[data-blocks=all]');
+  const s = await state(page);
+  ok(s.screen === 'ready' && s.match.mode === 'potato' && s.match.blocks === 'all' && s.match.players.length === 3 && s.settings.theme === 'tour', tag + ' the cards start what was chosen');
+  ok(!errs.length, tag + ' errors ' + errs);
+  await ctx.close();
+}
+
+{ // keyboard: Enter all the way, Escape back, choices remembered
+  const { ctx, page, errs } = await open(b, 1280, 720);
+  await page.locator('#play').focus();
+  for (let i = 0; i < 5; i++) await page.keyboard.press('Enter');
+  const s = await state(page);
+  ok(s.screen === 'ready' && s.settings.solo && s.settings.cpu === 'easy' && s.match.mode === 'battle' && s.match.blocks === 'plain' && s.settings.theme === 'city', 'Enter, Enter, Enter plays the first choices ' + JSON.stringify([s.screen, s.match?.mode]));
+  await page.reload(); await page.waitForTimeout(150);
+  await page.click('#play'); await page.keyboard.press('Escape');
+  ok(await shown(page, '#home'), 'Escape goes back');
+  await page.click('#play');
+  await page.click('.who-card[data-seat="0"]'); await page.waitForTimeout(500);
+  ok(await page.locator('.face-pick').first().getAttribute('data-id') === 'bolt', 'the brick shapes come first');
+  await page.click('.face-pick[data-id=zog]'); await page.click('.face-pick[data-id=zog]');
+  ok((await saved(page)).cast[0] === 'zog' && await page.locator('.p0 .who-name b').textContent() === 'Zog', 'a character is chosen');
+  await page.click('input[name=easy][value="0"]', { force: true });
+  ok((await saved(page)).easy[0] === true, 'Easy is kept');
+  ok(!errs.length, 'errors ' + errs);
+  await ctx.close();
+}
+
+{ // old saved settings, Settings, Info
+  const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
+  await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 2, players: 3, mode: 'pranks', blocks: 'all', rounds: 3, lives: 1, goodies: false, theme: 'xmas', easy: 'x' })));
+  await page.reload(); await page.waitForTimeout(150);
+  await toCards(page, { place: 'xmas' });
+  ok(await page.locator('[data-game=battle]').getAttribute('aria-pressed') === 'true', 'an old game becomes Battle');
+  await page.click('#back'); await page.click('#back'); await page.click('#back');
+  await page.click('#openSettings'); await looksRight(page, 'settings');
+  await page.locator('input[name=kind][value=touch]').evaluate(e => e.click());
+  ok(await page.locator('input[name=lives][value="3"]').isChecked(), 'three hearts');
+  for (const [name, value] of [['music', 'off'], ['ghost', 'off'], ['skills', 'off'], ['nexts', '1'], ['lives', '2'], ['skits', 'off'], ['sound', 'off'], ['arr', 'grid']]) await page.locator(`input[name=${name}][value="${value}"]`).evaluate(e => e.click());
+  await page.locator('input[name=lefty][value="1"]').evaluate(e => e.click());
+  let v = await saved(page);
+  ok(!v.music && !v.ghost && !v.skills && v.nexts === 1 && v.lives === 2 && !v.skits && v.muted && v.arr === 'grid' && v.pads[1].side === 'right' && v.rounds === 1, 'settings are kept ' + JSON.stringify(v));
+  await page.click('#openPads'); await page.click('[data-act=padsDone]');
+  ok(await shown(page, '#openPads'), 'the buttons sheet leads back to Settings');
+  await page.click('#openLanguages'); ok(await page.locator('.tongues button').first().textContent() === 'English', 'English first');
+  await page.click('[data-lang=el]'); ok(await shown(page, '#settingsDone'), 'language leads back');
+  await page.click('#openLanguages'); await page.click('[data-lang=en]');
+  await page.click('#settingsDone');
+  await page.click('#openInfo'); await looksRight(page, 'info');
+  ok(/Made by petrolias/.test(await page.locator('.card.info').textContent()) && /Version \d/.test(await page.locator('#about').textContent()), 'maker and version');
+  await page.locator('.performer').first().click();
+  ok(await page.locator('.performer .face.perform').count() === 1, 'a neighbour performs');
+  await page.keyboard.press('Escape');
+  ok(!(await shown(page, '#sheet')), 'Escape closes');
+  ok(!errs.length, 'errors ' + errs);
+  await ctx.close();
+}
+
+for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, false]]) { // how to play, the first time card, the tutorial
+  const { ctx, page, errs } = await open(b, w, h, { touch });
+  const tag = `${w}x${h}`;
+  await page.evaluate(() => { window.__ROWDY_HOWTO__ = true; });
+  await page.click('#openHow');
+  const cards = await page.locator('.how-dots i').count();
+  ok(cards === 10, tag + ' a card for every game and skill ' + cards);
+  for (let i = 1; i < cards; i++) { await page.click('.how-turn .right'); await looksRight(page, tag + ' how ' + i); }
+  ok(await page.locator('.how-turn .right').isDisabled(), tag + ' the last card');
+  await page.keyboard.press('ArrowLeft');
+  ok(await page.locator('#sheetTitle').textContent() === 'Boomerang', tag + ' arrows turn the cards');
+  await page.click('#openTutorial'); await page.waitForTimeout(400); await looksRight(page, tag + ' tutorial');
+  const says = () => page.locator('.tut-bubble b').textContent();
+  const next = async (text, act) => { await act(); await page.waitForFunction(t => document.querySelector('.tut-bubble b').textContent === t, text, { timeout: 8000 }).catch(() => {}); ok(await says() === text, tag + ' lesson: ' + text + ' / ' + await says()); await page.waitForTimeout(500); };
+  const key = k => page.keyboard.press(k);
+  await next('Now turn the piece.', () => key('ArrowLeft'));
+  await next('Slam it down!', () => key('ArrowUp'));
+  await next('Fill the gap to clear the row.', () => key('ArrowDown'));
+  await next('Tap the bomb!', async () => { await key('ArrowLeft'); await page.waitForTimeout(100); await key('ArrowLeft'); await page.waitForTimeout(100); await key('ArrowDown'); });
+  await next('Well done! Now you can play.', () => page.click('.tut-keys .bomb', { force: true }));
+  await page.click('.tutorial .leave');
+  ok(await shown(page, '.how-turn'), tag + ' the tutorial leads back');
+  await page.keyboard.press('Escape');
+  await toCards(page, {}); await page.click('[data-game=clock]');
+  ok(await shown(page, '.card.how') && await page.locator('#sheetTitle').textContent() === 'Beat the clock', tag + ' first time card');
+  await looksRight(page, tag + ' first time');
+  await page.click('.card.how .btn.big');
+  ok(await shown(page, '[data-blocks=plain]'), tag + ' Got it leads on');
+  await page.click('#back'); await page.click('[data-game=clock]');
+  ok(!(await shown(page, '#sheet')), tag + ' only the first time');
+  ok(!errs.length, tag + ' errors ' + errs);
+  await ctx.close();
+}
+for (const junk of ['{', 'null', '7', '"x"', '[]', '{"players":99,"mode":"x","rounds":-1,"easy":"yes","kind":5,"cast":["a"],"seen":7}', null]) { // rubbish in storage, or none at all
+  const ctx = await b.newContext({ viewport: { width: 390, height: 780 } });
+  const page = await ctx.newPage(), errs = [];
+  page.on('pageerror', e => errs.push(e.message));
+  await page.addInitScript(j => {
+    window.__ROWDY_TEST__ = true;
+    if (j === null) Object.defineProperty(window, 'localStorage', { get() { throw new Error('denied'); } });
+    else window.localStorage.setItem('rowdy.v1', j);
+  }, junk);
+  await page.goto(page_url);
+  await toCards(page, { blocks: 'plain' });
+  const s = await state(page);
+  ok(s.screen === 'ready' && s.settings.solo && s.match.mode === 'battle' && !errs.length, `storage ${junk}: ${s.screen} ${errs}`);
+  await ctx.close();
+}
+{ // impatient fingers
+  const { ctx, page, errs } = await open(b, 1280, 720);
+  await page.locator('#play').dblclick();
+  ok((await state(page)).screen === 'setup' && await shown(page, '#cards'), 'a double click on Play starts nothing');
+  await page.click('#back'); await page.locator('#play').focus();
+  await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
+  ok(await page.locator('#ask').textContent() === 'Who plays?', 'a held Enter goes one card');
+  ok(!errs.length, 'errors ' + errs);
+  await ctx.close();
+}
+console.log(`ui-screens: ${pass} passed, ${fail} failed`);
+await b.close(); process.exit(fail ? 1 : 0);

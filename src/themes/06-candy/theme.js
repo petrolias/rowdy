@@ -59,7 +59,7 @@
     }
 
     return {
-      id: 'candy', name: 'Candy shop',
+      id: 'candy', group: 'cute', name: 'Candy shop',
       tokens: { wall: '#BFEBDD', wallLine: '#9FDCCB', wallInk: '#3B1F35', ink: '#3B1F35', boardA: '#FFF3F6', boardB: '#FBE4EC',
         ghost: '#85506E', shutterA: WAF, shutterB: '#F6D292', junk: PINK, junkEdge: '#FFD0E0', solidA: CHOC,
         solidB: CHOC2, fog: '#FFF9FB', button: '#FFF8EE', buttonInk: '#3B1F35', chosen: '#AE2456', chosenInk: '#FFFFFF', dark: false },

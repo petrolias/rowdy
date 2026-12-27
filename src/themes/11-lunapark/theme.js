@@ -113,7 +113,7 @@ RowdyScenes.add(function (K) {
   }
 
   return {
-    id: 'lunapark', name: 'Luna park',
+    id: 'lunapark', group: 'fun', name: 'Luna park',
     tokens: { wall: WALL, wallLine: '#F2825E', wallInk: PLUM, ink: PLUM, boardA: '#FFF5EC', boardB: '#FBE7D9',
       ghost: '#8A4A6A', shutterA: RED, shutterB: CREAM, junk: YEL, junkEdge: '#FFE89A', solidA: '#7A3B52',
       solidB: WOOD, fog: '#FFFAF5', button: CREAM, buttonInk: PLUM, chosen: '#A81E4A', chosenInk: '#FFFFFF', dark: false },

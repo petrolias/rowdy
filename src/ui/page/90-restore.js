@@ -2,12 +2,17 @@
 
   /* ================= restore and test hooks ================= */
 
+  function validField(f, cells) {
+    return !!f && Array.isArray(f.board) && f.board.length === cells && Array.isArray(f.links) && f.links.length === cells &&
+      Array.isArray(f.goods) && f.goods.length === cells && Array.isArray(f.pocket);
+  }
+
   function validMatch(m, players) {
-    return !!m && m.v === 1 && Array.isArray(m.players) && m.players.length === players &&
+    return !!m && m.v === 2 && Array.isArray(m.players) && m.players.length === players &&
       Engine.MODES.indexOf(m.mode) >= 0 && typeof m.tick === 'number' &&
+      (m.mode === 'coop' ? !!m.shared && validField(m.shared, m.shared.cols * Engine.H) : !m.shared) &&
       m.players.every(function (p) {
-        return p && Array.isArray(p.board) && p.board.length === Engine.W * Engine.H && Array.isArray(p.links) && p.links.length === Engine.W * Engine.H &&
-          Array.isArray(p.queue) && Array.isArray(p.next) && p.stats && Array.isArray(p.pocket) && Array.isArray(p.goods);
+        return p && (m.shared || validField(p, Engine.W * Engine.H)) && p.effects && Array.isArray(p.next) && p.stats;
       });
   }
 
@@ -17,7 +22,9 @@
     session.settings.mode = m.mode;
     session.flights = [];
     if (fx) fx.clear();
-    session.mods.forEach(function (mod) { mod.cache = {}; mod.dirty = true; mod.squeezeUntil = 0; });
+    session.screens.forEach(function (mod) { mod.squeezeUntil = 0; });
+    Art.setLevel(m.mode === 'coop' ? m.level : 0);
+    forgetDrawn();
     ui.paused = false; ui.confirm = null;
     releaseEverything();
     setScreen('play');
@@ -51,6 +58,7 @@
       if (Array.isArray(data.scores) && data.scores.length === s.players) session.scores = data.scores.map(function (n) { return n | 0; });
       newRound();
       session.match = copy(data.match);
+      Art.setLevel(session.match.shared ? session.match.level : 0);
       var screen = ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd'].indexOf(data.screen) >= 0 ? data.screen : 'ready';
       if (screen === 'countdown') screen = 'play';
       if (screen === 'matchEnd' && session.match.winner === null) screen = 'ready';
