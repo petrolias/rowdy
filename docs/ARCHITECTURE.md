@@ -31,6 +31,8 @@ flowchart TD
 
 Arrows mean "uses". The rules never use anything to the right of them; `tools/guard.mjs` checks it.
 
+`platforms/<name>.js` says what one place of publishing allows: see `PLATFORMS.md`.
+
 ## One tick
 ```mermaid
 sequenceDiagram

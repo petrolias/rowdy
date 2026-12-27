@@ -5,7 +5,9 @@
 ## 4.3.0
 
 - Bigger score and level.
-- Alone: no hearts, one try. The five best games are kept on this device.
+- Alone: no hearts, one try. The five best games are kept on this device, with stars.
+- Quick play: one tap from the first screen to the game.
+- A separate copy of the page for CrazyGames.
 
 ## 4.2.0
 

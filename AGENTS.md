@@ -9,6 +9,7 @@ Read this before touching anything. The owner writes to you in Greek; code, comm
 | where code belongs | `docs/ARCHITECTURE.md` |
 | anything that is seen or heard | `docs/AESTHETICS.md` |
 | a new theme, country or party | `docs/THEMES.md` |
+| a portal, a store, a device, or anything sold | `docs/PLATFORMS.md` |
 | branches, issues, pull requests, releases | `docs/WORKFLOW.md` |
 | how to prove it works | `docs/TESTING.md` |
 
@@ -47,6 +48,7 @@ A one-line fix does not need helpers or a plan. It still needs an issue number o
 **Code**
 - Plain JavaScript, no framework, no runtime dependency. One page is built from `src/files.mjs`.
 - One subject, one folder. New theme, character, skill or game = new file with the same shape as its neighbours, not a new branch in an `if`.
+- One code base for every portal and device: a difference lives in `src/platforms`, never in a long-lived branch. Before publishing anywhere, follow `docs/PLATFORMS.md`.
 - `core`, `skills`, `modes` and `balance` never touch the page, the clock or `Math.random`.
 - Every number that changes how the game feels is in `src/balance/balance.js`.
 - Files stay under 420 lines. A file starts with one sentence saying what it is for.

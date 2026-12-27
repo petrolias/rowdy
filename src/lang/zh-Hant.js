@@ -176,6 +176,7 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'Place': '場景',
   'Play with': '操作方式',
   'Play': '開始',
+  'Quick play': '快速開始',
   'Players': '玩家',
   'Plop!': '撲通！',
   'Press a button': '請按按鈕',

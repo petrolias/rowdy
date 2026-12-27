@@ -13,6 +13,8 @@ export const characters = ['characters/_kit.js', ...all('characters')];
 const folders = readdirSync(new URL('themes/', here), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => 'themes/' + d.name).sort();
 export const themes = ['themes/_kit.js', 'themes/_country.js', ...folders.flatMap(d => [d + '/theme.js', d + '/music.js'])];
 export const drawings = [...characters, ...themes, 'drawing/art.js'];
-export const scripts = [...languages, ...rules, ...drawings, 'core/sound.js', 'core/music.js', 'core/input.js', 'ui/layout.js'];
+// the target comes first; build.mjs swaps web.js for the one it is asked for
+export const platforms = all('platforms');
+export const scripts = ['platforms/web.js', ...languages, ...rules, ...drawings, 'core/sound.js', 'core/music.js', 'core/input.js', 'ui/layout.js'];
 export const page = all('ui/page');      // joined into one function
 export const styles = all('styles', '.css');
