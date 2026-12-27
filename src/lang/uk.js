@@ -176,6 +176,7 @@ RowdyLang.add('uk', 'Українська', {
   'Place': 'Місце',
   'Play with': 'Грати з',
   'Play': 'Грати',
+  'Quick play': 'Швидка гра',
   'Players': 'Гравці',
   'Plop!': 'Плюх!',
   'Press a button': 'Натисніть кнопку',

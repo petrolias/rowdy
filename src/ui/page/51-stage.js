@@ -180,7 +180,7 @@
     el('span', 'spacer', bar);
     session.soundButton = mk('icon sound-b', null, '', toggleSound);
     session.fullButton = null;
-    if (document.fullscreenEnabled) session.fullButton = mk('icon full-b', null, '', toggleFull);
+    if (CAN_FULL) session.fullButton = mk('icon full-b', null, '', toggleFull);
   }
 
   // straight home when nothing would be lost, else ask first

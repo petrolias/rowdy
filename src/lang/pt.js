@@ -176,6 +176,7 @@ RowdyLang.add('pt', 'Português', {
   'Place': 'Lugar',
   'Play with': 'Jogar com',
   'Play': 'Jogar',
+  'Quick play': 'Jogo rápido',
   'Players': 'Jogadores',
   'Plop!': 'Ploft!',
   'Press a button': 'Aperte um botão',

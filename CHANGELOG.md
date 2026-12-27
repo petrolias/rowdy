@@ -2,6 +2,13 @@
 
 Κάθε νέο πράγμα φτιάχνεται σε δικό του branch με όνομα `feature/...`. Μπαίνει στο `main`, άρα και online, μόνο όταν το εγκρίνει ο ιδιοκτήτης. Ό,τι είναι σε `feature/...` branch περιμένει έγκριση. Η έκδοση φαίνεται στο κάτω μέρος της αρχικής σελίδας, και οι δοκιμαστικές εκδόσεις γράφουν δίπλα και το branch τους.
 
+## 4.3.0
+
+- Bigger score and level.
+- Alone: no hearts, one try. The five best games are kept on this device, with stars.
+- Quick play: one tap from the first screen to the game.
+- A separate copy of the page for CrazyGames.
+
 ## 4.2.0
 
 - Play alone: with one player, "Alone" gives one window and no computer. Score and best score.

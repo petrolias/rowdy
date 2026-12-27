@@ -176,6 +176,7 @@ RowdyLang.add('ko', '한국어', {
   'Place': '장소',
   'Play with': '조작 방식',
   'Play': '시작',
+  'Quick play': '빠른 시작',
   'Players': '플레이어',
   'Plop!': '퐁당!',
   'Press a button': '버튼을 누르세요',

@@ -176,6 +176,7 @@ RowdyLang.add('hi', 'हिन्दी', {
   'Place': 'जगह',
   'Play with': 'किसके साथ',
   'Play': 'खेलें',
+  'Quick play': 'झटपट खेल',
   'Players': 'खिलाड़ी',
   'Plop!': 'प्लप!',
   'Press a button': 'बटन दबाओ',

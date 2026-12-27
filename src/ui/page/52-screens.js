@@ -64,10 +64,11 @@
   function endRound() {
     var m = session.match;
     releaseEverything();
-    if (m.shared || m.mode === 'solo') { // nobody to beat: a score and the best one
+    if (m.shared || m.oneTry) { // nobody to beat: a score and the best one
       var reached = (m.shared ? m.score : m.players[0].score) || 0;
       if (reached > session.best) { session.best = reached; writeBest(m.mode, reached); }
       session.newBest = session.best > session.bestBefore;
+      if (!m.shared) session.top = addScore({ score: reached, level: m.level + 1, who: session.settings.cast[0] });
       ui.matchEndAt = ui.wall;
       count('/finished/' + m.mode);
       setScreen('matchEnd');
@@ -155,7 +156,7 @@
         if (m.winner !== null && !mod.shutter.querySelector('.podium')) podium(mod.shutter, m.winner);
       } else if (ui.screen === 'matchEnd') {
         if (shared) shutterLines(mod, 'full result', ['Level ' + (m.level + 1)]);
-        else if (m.mode === 'solo') shutterLines(mod, 'full result', ['Score ' + points(pl.score)]);
+        else if (m.oneTry) shutterLines(mod, 'full result', ['Score ' + points(pl.score)]);
         else shutterLines(mod, 'full result', ['Winner: ' + who(m.winner), m.winner === p ? 'That’s you!' : 'Good game']);
       } else if (!pl.alive) {
         shutterLines(mod, 'full out', ['Out', pl.place ? ordinal(pl.place) + ' place' : '']);
@@ -210,10 +211,20 @@
       var m = session.match, w = m.winner;
       // face to face: keep it short, so both players can read their own shutter above and below it
       panel.className = 'card match' + (w === null ? '' : ' p' + w) + (layout && layout.seating === 'face' ? ' faceoff' : '');
-      if (m.mode === 'solo') {
+      if (m.oneTry) {
         title = el('h2', 'big', panel, 'Score ' + points(m.players[0].score));
-        podium(panel, 0);
-        el('p', 'best', panel, 'Best score ' + points(session.best) + (session.newBest ? ' (new!)' : ''));
+        var top = session.top || { list: [], at: -1 };
+        if (!top.list.length) podium(panel, 0);
+        var got = RowdyBalance.solo.stars.filter(function (s) { return session.match.players[0].score >= s; }).length;
+        el('p', 'stars', panel, '★★★'.slice(0, got) + '☆☆☆'.slice(got));
+        var table = el('ol', 'top', panel);
+        top.list.forEach(function (r, i) {
+          var row = el('li', i === top.at ? 'mine' : '', table);
+          el('span', '', row, (i + 1) + '.');
+          el('b', '', row, Cast ? Cast.get(r.who).name : r.who);
+          el('span', '', row, 'Level ' + r.level);
+          el('b', '', row, points(r.score));
+        });
       } else if (m.shared) {
         title = el('h2', 'big', panel, 'Level ' + (m.level + 1));
         var both = el('div', 'duo', panel);

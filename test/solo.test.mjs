@@ -7,15 +7,14 @@ const require = createRequire(import.meta.url);
 const Engine = require('../src/core/engine.js');
 const Input = require('../src/core/input.js');
 
-test('alone: the match lasts until the last heart and has no winner', () => {
+test('alone: the match lasts for one try only and has no winner', () => {
   const match = Engine.createMatch({ mode: 'solo', players: 1, seed: 1, lives: 3 });
   const idle = [{ held: 0, pressed: 0 }];
   assert.equal(match.players[0].target, null);
-  for (let heart = 3; heart > 0; heart--) {
-    assert.equal(match.over, false);
-    match.players[0].motion.doomed = true;
-    Engine.step(match, idle);
-  }
+  assert.equal(match.players[0].lives, 1);
+  assert.equal(match.over, false);
+  match.players[0].motion.doomed = true;
+  Engine.step(match, idle);
   assert.equal(match.over, true);
   assert.equal(match.winner, null);
   assert.equal(match.players[0].lives, 0);

@@ -176,6 +176,7 @@ RowdyLang.add('sr', 'Српски', {
   'Place': 'Место',
   'Play with': 'Играј са',
   'Play': 'Играј',
+  'Quick play': 'Брза игра',
   'Players': 'Играчи',
   'Plop!': 'Пљус!',
   'Press a button': 'Притисни дугме',

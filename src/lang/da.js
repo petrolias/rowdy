@@ -176,6 +176,7 @@ RowdyLang.add('da', 'Dansk', {
   'Place': 'Sted',
   'Play with': 'Spil med',
   'Play': 'Spil',
+  'Quick play': 'Hurtigt spil',
   'Players': 'Spillere',
   'Plop!': 'Plop!',
   'Press a button': 'Tryk på en knap',

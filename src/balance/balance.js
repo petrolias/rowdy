@@ -73,6 +73,9 @@
     /* ---- Together ---- */
     coop: { cols: 14, rowsPerLevel: 10 },
 
+    /* ---- Alone ---- */
+    solo: { stars: [1000, 3000, 8000] }, // points for one, two and three stars
+
     squeezeEvery: 8,               // once the floor rises, one row this often
 
     /* ---- points ---- */
