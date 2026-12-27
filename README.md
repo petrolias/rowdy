@@ -1,29 +1,57 @@
-# Rowdy
+# Rowdy Bricks
 
-A falling-block battle for 2 to 4 people on one device, by keyboard or touch. Clear rows and shove your junk next door.
+A falling-block party game for children and the people next to them: 1 to 4 players on one phone, tablet or computer, with touch, keyboard or controllers. Clear rows, shove your junk next door, or clear a wide window together.
 
-The finished game is one HTML file with no server, no accounts and nothing loaded from other sites.
+Play: https://rowdy-nine.vercel.app. Made by petrolias.
 
-## Run it
-
+## Start
 ```
-node build.mjs
-```
-
-Then open `build/index.html` in a browser. Vercel runs the same command on every push to `main`.
-
-## What is where
-
-- `src/engine.js`: the rules. No screen code, so it can be tested on its own.
-- `src/art.js`, `src/sound.js`: everything you see and hear.
-- `src/input.js`, `src/ui.js`: keyboard, touch, layouts and screens.
-- `src/fonts.css`: Gasoek One and Atkinson Hyperlegible, both under the SIL Open Font License 1.1.
-- `docs/`: the rules, screens and look, written down.
-
-## Test the rules
-
-```
-node --test test/*.test.mjs
+npm install
+node build.mjs        # makes build/index.html, open it in a browser
+npm test              # house rules and rules of the game
+git config core.hooksPath .githooks   # once: checks before every commit
 ```
 
-`FUZZ=5` in front makes the random-match test shorter.
+## Documents
+| File | For |
+|---|---|
+| [RULES.md](RULES.md) | how the game is played; the source of truth |
+| [AGENTS.md](AGENTS.md) | how AI agents write code here |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | the parts, diagrams, where things go |
+| [docs/AESTHETICS.md](docs/AESTHETICS.md) | look, sound and character |
+| [docs/WORKFLOW.md](docs/WORKFLOW.md) | branches, issues, pull requests, releases |
+| [docs/TESTING.md](docs/TESTING.md) | checks that prove it works |
+| [docs/ENGINE_API.md](docs/ENGINE_API.md) | contract between rules and screens |
+| [docs/DECISIONS.md](docs/DECISIONS.md), [docs/IDEAS.md](docs/IDEAS.md), [CHANGELOG.md](CHANGELOG.md) | why, what next, what changed |
+
+## Folders
+```
+src/core         the engine, sound, music player, keys and controllers
+src/skills       bomb, rush, cloud, press, boomerang, clock: one file each
+src/modes        battle, clock, potato, coop: one file each
+src/balance      every number of the game
+src/computer     the computer player
+src/themes       one folder per theme: theme.js, music.js
+src/characters   one file per character
+src/drawing      blocks and icons
+src/ui           screens
+src/styles       looks of the screens
+src/lang         one file per language
+test, tools      checks, simulator, picture export
+art              the pictures as SVG
+```
+
+## Assets
+Everything is made for this game and is drawn or composed in code.
+
+| Asset | Source | As files |
+|---|---|---|
+| Characters, three moods each | `src/characters` | `art/characters/*.svg` |
+| Themes: street, backdrop, pet | `src/themes/*/theme.js` | `art/places/*.svg` |
+| Colours | `src/themes`, `src/characters` | `art/colours.json` |
+| Blocks and icons | `src/drawing/art.js` | |
+| Tunes | `src/themes/*/music.js` | |
+| Sound effects | `src/core/sound.js` | |
+| Fonts: Gasoek One, Atkinson Hyperlegible | SIL Open Font License 1.1 | `src/styles/00-fonts.css` |
+
+`node tools/export-art.mjs` refreshes `art/`.

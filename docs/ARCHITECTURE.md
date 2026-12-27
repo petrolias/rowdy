@@ -1,0 +1,73 @@
+# Architecture
+
+One static HTML page. No server, no accounts, no framework, nothing loaded from elsewhere. That keeps it fast on old phones, free to host, and easy to hand to game portals.
+
+## The parts
+
+```mermaid
+flowchart TD
+  subgraph Rules["Rules: pure, repeatable, no page"]
+    balance[balance<br/>all numbers] --> core[core<br/>board, pieces, one tick]
+    skills[skills<br/>one file each] --> core
+    modes[modes<br/>one file each] --> core
+    computer[computer<br/>the machine player] --> core
+  end
+  subgraph Content["Content: files that all look alike"]
+    themes[themes<br/>one folder each:<br/>theme.js, music.js]
+    characters[characters<br/>one file each]
+    lang[lang<br/>one file each]
+  end
+  subgraph Machine["Machines that use the content"]
+    drawing[drawing<br/>blocks, icons]
+    sound[core/sound, core/music]
+    input[core/input<br/>keys, touch, controllers]
+  end
+  ui[ui<br/>screens, layout, the clock] --> core
+  ui --> drawing & sound & input
+  ui --> themes & characters & lang
+  drawing --> themes & characters
+  files[files.mjs<br/>load order] --> build[build.mjs] --> page[build/index.html]
+```
+
+Arrows mean "uses". The rules never use anything to the right of them; `tools/guard.mjs` checks it.
+
+## One tick
+```mermaid
+sequenceDiagram
+  participant I as input
+  participant U as ui loop (60 per second)
+  participant E as engine
+  participant S as screen, sound
+  I->>U: keys, touches, sticks
+  U->>E: step(match, inputs)
+  E-->>U: events (cleared, skill used, heart lost ...)
+  U->>S: draw the match, react to events
+```
+The match is plain JSON, so it can be saved after a reload, replayed in a test, and one day sent over a network.
+
+## Where does it go?
+| I want to ... | Folder | Then also |
+|---|---|---|
+| change a number | `src/balance` | `node tools/balance.mjs` |
+| add a skill | `src/skills` | `RULES.md` §4, icon, How to play card, tests |
+| add a game | `src/modes` | `RULES.md` §3, picture, How to play card, tests |
+| add a theme | `src/themes/<nn>-<name>/` | translate its name; `node test/theme-shot.mjs <id> out.png` |
+| add a character | `src/characters` | a move in `src/styles/08-motion.css`, translate nothing |
+| change a screen | `src/ui/page`, `src/styles` | a browser test |
+| add a language | `src/lang` | nothing, it is found by itself |
+
+`src/README.md` lists what each kind of file must contain. `docs/ENGINE_API.md` is the contract between the rules and the screens.
+
+## Choices and why
+| Choice | Why | Price |
+|---|---|---|
+| Plain scripts joined by `files.mjs` | no tooling to maintain, one file to host | order matters, names are global (`Rowdy...`) |
+| Repeatable engine with seeded numbers | tests, simulator, fair rounds | no shortcuts with `Math.random` |
+| Content files with one shape | an agent can add a theme by reading one example | a new hook means touching every theme or giving it a default |
+| Drawings and music as code | tiny, sharp at any size, ours | no drawing program; `tools/export-art.mjs` writes SVGs to `art/` |
+| Rules checked by a script | corrections are made once | the script must be kept up to date |
+
+## Known weak points
+- `src/ui/page/*` is joined into one function, so its files see each other's names. Good enough now; ES modules would be the next step.
+- Browser tests run in Chromium only. Safari on a real iPhone is checked by hand.
+- Drawings are held in memory as text; with many themes the page grows. Above 2 MB, load themes when chosen.

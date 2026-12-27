@@ -1,7 +1,8 @@
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
-export const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const load = () => { try { return require('playwright'); } catch { return require('/opt/npm-tools/node_modules/playwright'); } };
+export const { chromium } = load();
 export const root = fileURLToPath(new URL('..', import.meta.url));
 export const page_url = 'file://' + root + 'build/index.html';
 export async function open(browser, w, h, opts = {}) {

@@ -1,25 +1,54 @@
-# Rowdy: look and sound (for src/art.js, src/sound.js, and the colours in src/style.css)
+# The look, the sound and the character of Rowdy Bricks
 
-**Approved by the owner on 2026-12-26: he likes the graphics and the look. Keep this style for everything new; change it only if he asks.**
+**Approved by the owner. He likes it a lot. Everything new follows this; it changes only if he asks.**
 
-## The look in ten rules (keep these, for characters, places, icons and covers)
-1. Flat poster paint. No gradients, glow, blur, soft shadows or photo textures. Depth comes from a second flat colour.
-2. A thick dark outline around everything, about 3 units on a 120-unit character. The outline is a very dark green, plum or navy that suits the place, never pure black.
+## Who we are
+Rowdy Bricks is a noisy apartment block. Every board is an open window, the pieces are sleepy tenants, and your junk ends up on next door's awning. The neighbours tease each other and stay friends.
+
+- **Warm, cheeky, never mean.** Losing is funny. Nobody is hurt, scared or laughed at for who they are.
+- **Cute first.** Round shapes, big eyes, pink cheeks. A child should want to take every character home.
+- **One joke in every corner.** A sock in the treasure chest, a knight with a broom.
+- **Few words.** Short, friendly sentences a seven-year-old can read. No exclamation storms.
+
+## Ten rules for every picture
+1. Flat poster paint. No gradients, glow, blur, soft shadows, photos. Depth is a second flat colour.
+2. A thick dark outline around everything, about 3 units on a 120-unit character. Very dark green, plum or navy to suit the theme, never pure black.
 3. Light from the top left: a thin lighter edge there, a darker flat band at the bottom right.
-4. Characters are chunky blocks of joined squares or one simple round body, with thin noodle arms, two white oval eyes with dark pupils, pink cheeks and one costume or prop each.
-5. Moods are three: idle (friendly), happy (arms up, open mouth), sad (heavy lids, a tear, arms down).
-6. Every character has a colour, a light partner, an awning pattern and a symbol. They always appear together, so nobody is known by colour alone.
-7. Every scene is a street of neighbours: windows, awnings, sills, and small jokes in the corners. The middle stays calm because the game is played there.
-8. The boards stay pale in every place, so the pieces read the same everywhere.
-9. Letters: Gasoek One for titles, Atkinson Hyperlegible for the rest. Short, friendly sentences. White hard offset under the title.
-10. Buttons are paper white with a thick outline and a hard shadow below. They sink when pressed.
+4. Characters are chunky blocks or one round body, thin noodle arms, two white oval eyes, pink cheeks, one costume or prop.
+5. Three moods: idle (friendly), happy (arms up, open mouth), sad (heavy lids, a tear).
+6. Every character has a colour, a light partner, an awning pattern and a symbol, always together, so nobody is known by colour alone.
+7. Every scene is a street of neighbours with small jokes in the corners. The middle stays calm because the game is played there.
+8. Boards stay pale in every theme, so bricks read the same everywhere.
+9. Letters: Gasoek One for titles, Atkinson Hyperlegible for the rest. Sentence case. Nothing under 13 px.
+10. Buttons are paper white with a thick outline and a hard shadow below, and sink when pressed.
 
-**Where it is kept:** the drawings are code in `src/cast.js` (12 characters), `src/scenes.js` and `src/places/` (places) and `src/art.js` (pieces, icons). `node tools/export-art.mjs` saves them all as SVG pictures with a colour list in `art/`. Run it after every change to the drawings and commit the result.
+**On the stage** the theme must stay recognisable in every layout: names, scores and hearts stand directly on it, each letter with a thin hard edge and no panel behind. Yellow behind a word means "something just happened" and goes away.
 
-**A new place** is one file in `src/places/`; copy `3-capybara.js` and see it with `node test/place-shot.mjs <id> out.png`.
+## A theme is a small world
+A folder `src/themes/<nn>-<name>/` with `theme.js` and `music.js`. It brings:
+- its **colours**, street, backdrop, shutters, awnings, junk box, confetti;
+- its **pet**: one lovable creature with its own way of moving. It crosses the screen when the theme is chosen, waits in the window with the player before the game, and joins in when something big happens;
+- its **own tune**;
+- its **moving world**: in the welcome and behind every funny scene the whole street dances to the beat.
+Themes come in groups: Cute, Fun, Adventure, Countries. Cute is first.
 
-**Concept: noisy neighbours.** Each player's board is an open window in one crowded, sunny apartment block; the pieces are its sleepy tenants. Clearing rows boxes up your junk and shoves it onto the awning next door. It should feel like a bold flat illustrated poster with characterful sprites in a designed housing. Flat fields, dark bottle-green outlines, one light direction (top left). NO glow, NO blur, NO shadowBlur, no gradients on many small things, no neon, no emoji.
+## Characters
+Each has a personality in one sentence (top of its file) and one signature move that shows it. New characters look like a brick shape if a shape has none yet. In the picker the brick-shaped ones come first.
 
+## Movement
+- Movement answers something: a tap, a cleared row, a skill, a win. While playing, only the living things breathe.
+- Squash and stretch from the feet, quick start, soft end, 0.2 to 0.6 seconds. Never flashing.
+- With "reduce motion" nothing moves and nothing is lost.
+
+## Music and sound
+- Every tune is ours. 8 to 16 bars, a melody a child can hum, one idea. The scale and the instruments give the place its flavour; never a known song, carol or anthem.
+- Music stays under the effects. It gets a little quicker with the levels, waits in pause, has its own switch.
+- Effects are short and round: wood, bells, soft thuds. Nothing shrill, no failure buzzers.
+
+## Where it is kept
+Drawings are code: `src/characters`, `src/themes`, `src/drawing/art.js`. `node tools/export-art.mjs` writes them as SVG with a colour list to `art/`; run it after changing drawings. See a theme with `node test/theme-shot.mjs <id> out.png`.
+
+## Details of the first theme, City block
 | Role | Hex |
 |---|---|
 | Wall (page) | #F4A9B8 | 
@@ -31,7 +60,7 @@
 | White | #FFFFFF |
 
 Players: 0 Moon #1D4FB8 crescent, wide awning stripes, white text. 1 Bolt #FFC928 zigzag bolt, chevrons, ink text. 2 Clover #7FE0C0 three circles and a stem, dots, ink text. 3 Fish #D93A2B ellipse and tail, scallops, white text.
-Pieces by type id: 1 I #C92F2F, 2 O #3E7BF0, 3 T #FFDD55, 4 S #F78FC4, 5 Z #0F7F63, 6 J #B8ECF7, 7 L #6B2E7E, 8 C #F2882E, 9 P (clunker) #5D6B73. The same palette in light and dark theme (it is a daytime scene): `color-scheme: light`.
+Piece colours are in `src/drawing/art.js`: strong, different in light and dark, the same in every theme. In Together each level shifts them a little.
 Type: display "Gasoek One" (never below 18px), text "Atkinson Hyperlegible" 400/700. Both are embedded by the build as @font-face, just use the family names with fallbacks `"Arial Black",Impact,sans-serif` / `Verdana,sans-serif`. Sentence case. Nothing under 13px.
 
 ## Blocks
@@ -43,13 +72,13 @@ At 32px cells: outline 3px; awake eyes two white ovals 9x11 with 4px ink pupils 
 - Solid squeeze rows (10): one long brick/concrete ledge in ink with a lighter brick pattern (use a mix like #0E3B32 and #2A5B4F), clearly not clearable.
 - Pre-render sprites per (type, link mask, face state) at the current device-pixel cell size, then only drawImage. Cache the settled stack in an offscreen canvas; rebuild only when boardRev, clearRows or cell size changes.
 - Line clear (18 ticks = 300ms, driven by the `clear` event and `now`): eyes pop open, the full rows slide out sideways clipped by the window, the empty space shows until the engine removes the rows.
-- Rush active: small speed lines behind the falling piece. Fog: a flat still panel (#F7FBF9 at about 96% opaque with a few flat curl shapes) over visible rows 10..17 (engine y 14..21) hiding the stack; falling piece and ghost are drawn on top. Never flashing.
+- Cloud: a flat still panel (#F7FBF9 at about 96% opaque with a few flat curl shapes) over visible rows 10..17 (engine y 14..21) hiding the stack; falling piece and ghost are drawn on top. Never flashing.
 - Junk rising: a 120ms upward slide is fine; if reduced motion, none.
 - Danger: when the stack is within 4 rows of the top, a still dashed ink line under the window top. No blinking.
 
 ## Pictures (SVG strings; ids must be unique per call, or avoid ids)
 - `facade(n)`: the setup screen hero, viewBox 0 0 720 300, `preserveAspectRatio="xMidYMax slice"`-friendly. A pink apartment wall with cornice, drainpipe and four windows with awnings in the four players' patterns; first n are open with tenants (chunky joined-block characters with awake faces, each a different piece shape and colour, leaning out, one lobbing a taped box to the next window along a dashed arc); the rest have green slatted shutters closed. Plants, a string of laundry or a sleeping cat on a sill are welcome. Must look hand-made and lively, no text in it.
-- `modePicture(mode)`: small scenes, 160x96, readable at 110px wide: junk (taped box flying between two awnings), pranks (fog curl + swapped arrows sign + heavy plus-shaped lodger), thief (a hand reaching through a window for an alarm clock), potato (steaming potato with a lit fuse).
+- `modePicture(mode)`: small scenes, 160x96, readable at 110px wide.
 - `awning(i,w,h)`: pattern + scalloped lower edge + ink outline, exact pixel size given.
 - `symbol(i,size,color?)`, `icon(name,size)`: single-colour (currentColor) solid shapes on a 24 grid, chunky and simple, same weight everywhere. `slam` = down arrow hitting a floor line; `down` = down arrow; `turn` = clockwise circular arrow. pot = empty flowerpot, bloom = pot with a flower (these two may use colour).
 - `createFx.fly`: taped boxes (kind junk), a small sign with the prank's icon (prank), a clock (steal), the potato (bomb) travel on an arc for 450ms with a flat 6px dashed trail in the attacker's colour that disappears on landing. n>1 junk = up to 4 boxes slightly staggered. Reduced motion: no flight, a still dashed line between the two windows for 600ms with the object at the target end.
