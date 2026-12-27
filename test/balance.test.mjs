@@ -1,17 +1,19 @@
-// src/gameplay/balance.js can be tuned freely; this only catches numbers that cannot work.
+// src/balance/balance.js can be tuned freely; this only catches numbers that cannot work.
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
-const B = createRequire(import.meta.url)('../src/gameplay/balance.js');
-test('goodie chances add up to 100', () => assert.strictEqual(Object.values(B.goodies.chance).reduce((a, b) => a + b, 0), 100));
+const B = createRequire(import.meta.url)('../src/balance/balance.js');
+test('every skill has a chance to turn up', () => {
+  for (const id of ['bomb', 'rush', 'cloud', 'press', 'boomerang', 'clock']) assert.ok(B.skills.chance[id] > 0, id);
+});
 test('clearing more rows is never worth less', () => {
-  for (const list of [B.junk.rows, B.thief.steal, B.score.rows]) {
+  for (const list of [B.clock.steal, B.score.rows]) {
     assert.strictEqual(list.length, 5); assert.strictEqual(list[0], 0);
     for (let i = 1; i < 5; i++) assert.ok(list[i] >= list[i - 1]);
   }
 });
-test('a load fits in the board, and pieces get faster', () => {
-  assert.ok(B.junk.load.every(w => Number.isInteger(w) && w >= 1 && w < 9));
+test('junk fits in the board, and pieces get faster', () => {
+  assert.ok(Number.isInteger(B.junk.widest) && B.junk.widest >= 1 && B.junk.widest < 9);
   assert.ok(B.fall.faster > 0.5 && B.fall.faster < 1 && B.fall.fastest < B.fall.row);
 });
 test('every computer level is at least as quick as the one before', () => {

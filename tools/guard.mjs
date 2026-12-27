@@ -25,7 +25,7 @@ for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyE
 const listed = new Set([...scripts, ...page.map(f => f), ...styles].map(f => 'src/' + f));
 for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f)) no(f, 'is in no list in src/files.mjs, so it never loads');
 for (const f of code) {
-  const lines = read(f).split('\n').length, big = /art\.js|engine\.js|fonts|shell/.test(f);
+  const lines = read(f).split('\n').length, big = /art\.js|fonts|shell/.test(f);
   if (!big && lines > 420) no(f, lines + ' lines: split it, so it can be changed without reading everything');
 }
 

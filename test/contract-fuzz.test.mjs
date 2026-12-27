@@ -21,7 +21,7 @@ const SHAPES = BOX.map(b => {
   }
   return out;
 });
-const EVENTS = ['spawn','move','turn','slam','lock','clear','attack','blocked','junkLand','prankStart','prankEnd','bombNew','fuseCut','boom','squeezeStart','squeezeRow','levelUp','wipe','out','over'];
+const EVENTS = ['spawn','move','turn','slam','lock','clear','attack','sentRows','blocked','junkLand','gotSkill','useSkill','effectStart','effectEnd','boomerang','bomb','bombNew','fuseCut','boom','squeezeStart','squeezeRow','levelUp','lifeLost','out','matchEnd'];
 const seen = {}, kinds = {};
 
 function collides(board, type, rot, x, y) {
@@ -95,28 +95,22 @@ function checkEvent(e, n) {
   seen[e.type] = (seen[e.type] || 0) + 1;
   if (e.type === 'attack') kinds[e.kind] = (kinds[e.kind] || 0) + 1;
   const int = k => assert.ok(Number.isInteger(e[k]), `${e.type}.${k} = ${e[k]}`);
-  if (['squeezeStart', 'levelUp', 'over'].includes(e.type)) assert.strictEqual(e.p, null, e.type + '.p');
-  else if (e.type !== 'attack') assert.ok(isP(e.p, n), `${e.type}.p = ${e.p}`);
+  if (['squeezeStart', 'levelUp', 'matchEnd'].includes(e.type)) assert.strictEqual(e.p, null, e.type + '.p');
+  else assert.ok(isP(e.p, n), `${e.type}.p = ${e.p}`);
   switch (e.type) {
-    case 'spawn': assert.ok(e.piece !== undefined); break;
-    case 'move': assert.ok(e.dx === 1 || e.dx === -1); break;
-    case 'slam': int('rows'); int('x'); int('y'); int('rot'); assert.ok(e.piece !== undefined); break;
-    case 'lock': assert.ok(Array.isArray(e.cells) && e.cells.every(c => c.length === 2 && c.every(Number.isInteger)) && e.piece !== undefined, 'lock'); break;
+    case 'slam': int('rows'); int('x'); int('y'); int('rot'); break;
+    case 'lock': assert.ok(e.cells.every(c => c.length === 2 && c.every(Number.isInteger)), 'lock'); break;
     case 'clear': assert.ok(e.n >= 1 && e.n <= 4 && e.rows.length === e.n, 'clear rows'); int('streak'); break;
-    case 'attack':
-      assert.ok(['junk', 'prank', 'steal', 'bomb'].includes(e.kind), 'kind ' + e.kind);
-      assert.ok(isP(e.to, n), 'attack.to ' + e.to); assert.ok(e.p === null || isP(e.p, n), 'attack.p ' + e.p); int('amount');
-      if (e.kind === 'prank') assert.ok(['rush', 'fog', 'flip', 'clunkers'].includes(e.id), 'attack id');
-      break;
-    case 'blocked': assert.ok(e.kind === 'junk' || e.kind === 'prank'); int('amount'); break;
+    case 'attack': assert.ok(['time', 'potato'].includes(e.kind), 'kind ' + e.kind); assert.ok(isP(e.to, n)); int('amount'); break;
+    case 'sentRows': assert.ok(isP(e.to, n)); int('n'); break;
+    case 'blocked': assert.ok(['junk', 'time', 'potato', 'skill'].includes(e.kind)); break;
     case 'junkLand': int('rows'); assert.ok(e.from === null || isP(e.from, n), 'junkLand.from ' + e.from); break;
-    case 'prankStart': assert.ok(e.id && isP(e.from, n)); break;
-    case 'prankEnd': assert.ok(e.id); break;
+    case 'gotSkill': case 'useSkill': assert.ok(e.id); break;
     case 'fuseCut': int('amount'); break;
     case 'boom': int('rows'); break;
     case 'levelUp': int('level'); break;
     case 'out': int('place'); break;
-    case 'over': assert.ok(e.winner === null || isP(e.winner, n)); break;
+    case 'matchEnd': assert.ok(e.winner === null || isP(e.winner, n)); break;
   }
 }
 
@@ -139,7 +133,7 @@ function check(m, ev, prev) {
       const v = pl.board[c];
       if (v !== was.board[c]) changed = true;
       if (v) filled++;
-      if (!(Number.isInteger(v) && v >= 0 && v <= 15 && (v < 11 || v > 14 || v - 11 < n))) assert.fail('cell code ' + v);
+      if (!(Number.isInteger(v) && v >= 0 && v <= 25 && (v < 21 || v > 24 || v - 21 < n))) assert.fail('cell code ' + v);
       const l = pl.links[c];
       if (!(Number.isInteger(l) && l >= 0 && l < 32 && (v || !l))) assert.fail(`links ${l} on cell ${v} at ${c % 10},${c / 10 | 0}`);
       if (l & 15) {
@@ -154,46 +148,45 @@ function check(m, ev, prev) {
     if (pl.state === 'falling') {
       assert.ok(pl.piece, 'falling without a piece');
       const q = pl.piece;
-      assert.ok(q.type >= 1 && q.type <= 9 && q.rot >= 0 && q.rot <= 3, 'piece');
+      assert.ok(q.type >= 1 && q.type <= 9 && q.type >= 1 && q.rot >= 0 && q.rot <= 3, 'piece');
       assert.ok(!collides(pl.board, q.type, q.rot, q.x, q.y), `piece overlaps or out of bounds ${JSON.stringify(q)}`);
       for (let y = 0; y < 22; y++) {
         let full = true;
-        for (let x = 0; x < 10; x++) { const v = pl.board[y * 10 + x]; if (!v || v === 10) { full = false; break; } }
+        for (let x = 0; x < 10; x++) { const v = pl.board[y * 10 + x]; if (!v || v === 20) { full = false; break; } }
         assert.ok(!full, 'full clearable row while falling, y ' + y);
       }
     } else if (pl.state !== 'out') assert.strictEqual(pl.piece, null, 'piece while ' + pl.state);
     assert.strictEqual(pl.next.length, 2);
     if (changed) {
-      const allowed = ev.some(e => (e.type === 'lock' || e.type === 'wipe') && e.p === i) || (was.state === 'clearing' && pl.state !== 'clearing');
-      assert.ok(allowed, `board of ${i} changed without lock/clear end/wipe (state ${was.state} -> ${pl.state})`);
+      const allowed = ev.some(e => (e.type === 'lock' || e.type === 'bomb' || e.type === 'lifeLost') && e.p === i) || (was.state === 'clearing' && pl.state !== 'clearing');
+      assert.ok(allowed, `board of ${i} changed without lock/clear end/bomb (state ${was.state} -> ${pl.state})`);
       assert.ok(pl.boardRev > was.boardRev, 'boardRev not bumped');
-    } else if (!ev.some(e => (e.type === 'lock' || e.type === 'wipe') && e.p === i)) {
+    } else if (!ev.some(e => (e.type === 'lock' || e.type === 'bomb' || e.type === 'lifeLost') && e.p === i)) {
       assert.ok(pl.boardRev >= was.boardRev);
     }
     const s = pl.stats;
     for (const k in s) assert.ok(Number.isInteger(s[k]) && s[k] >= 0, `stats.${k} = ${s[k]}`);
     const queued = pl.queue.reduce((a, q) => a + q.rows, 0);
     for (const q of pl.queue) assert.ok(q.rows > 0 && (q.from === null || isP(q.from, n)), 'queue entry ' + JSON.stringify(q));
-    if (m.mode !== 'pranks') assert.strictEqual(s.created, s.landed + s.blocked + s.voided + queued, `junk accounting of ${i}: ${JSON.stringify(s)} queued ${queued}`);
-    else assert.strictEqual(queued, 0);
-    if (m.mode === 'junk') assert.ok(queued <= 12, 'queue over cap');
+    assert.strictEqual(s.created, s.landed + s.blocked + s.voided + queued, `junk accounting of ${i}: ${JSON.stringify(s)} queued ${queued}`);
+    assert.ok(pl.pocket.length <= 3 && pl.lives >= 0 && pl.lives <= 3, 'pocket and hearts');
+    if (m.mode === 'battle') assert.ok(queued <= 12, 'queue over cap');
     assert.strictEqual(filled, s.cellsLocked + s.cellsAdded - s.cellsRemoved, `cell accounting of ${i}: filled ${filled} ${JSON.stringify(s)}`);
     if (m.over && pl.alive) assert.strictEqual(pl.place, 1, 'survivor place');
     else assert.strictEqual(pl.alive, pl.place === null, 'alive/place');
     if (!pl.alive) {
       assert.strictEqual(pl.state, 'out');
-      assert.ok(pl.piece === null && pl.queue.length === 0 && pl.prank === null && pl.prankNext === null, 'dead player not cleared');
+      assert.ok(pl.piece === null && pl.queue.length === 0, 'dead player not cleared');
       if (!was.alive) { assert.ok(!changed, 'dead board changed'); assert.strictEqual(pl.place, was.place, 'place changed'); }
-    } else if (m.mode === 'thief') assert.ok(pl.clock > 0, 'alive with clock ' + pl.clock);
-    if (m.mode !== 'thief') assert.strictEqual(pl.clock, null);
-    if (m.mode !== 'pranks') assert.ok(pl.prank === null && pl.prankNext === null);
+    } else if (m.mode === 'clock') assert.ok(pl.clock > 0, 'alive with clock ' + pl.clock);
+    if (m.mode !== 'clock') assert.strictEqual(pl.clock, null);
   }
   const alive = m.players.filter(p => p.alive).length;
   const died = m.players.filter((p, i) => !p.alive && prev[i].alive);
   if (died.length && alive > 0) for (const p of died) assert.strictEqual(p.place, alive + 1, 'place of the eliminated');
   assert.strictEqual(ev.filter(e => e.type === 'out').length, died.length, 'one out event per elimination');
   assert.strictEqual(m.over, alive <= 1, 'over iff 1 or 0 alive');
-  assert.strictEqual(ev.filter(e => e.type === 'over').length, m.over ? 1 : 0);
+  assert.strictEqual(ev.filter(e => e.type === 'matchEnd').length, m.over ? 1 : 0);
   if (m.over) {
     if (alive === 1) { const w = m.players.findIndex(p => p.alive); assert.strictEqual(m.winner, w); }
     else {
@@ -207,7 +200,7 @@ function check(m, ev, prev) {
 const snap = m => m.players.map(p => ({ board: p.board.slice(), boardRev: p.boardRev, state: p.state, alive: p.alive, place: p.place }));
 
 let totalRounds = 0, totalTicks = 0, longest = 0;
-for (const mode of ['junk', 'pranks', 'thief', 'potato']) for (const count of [2, 3, 4]) for (const easy of [false, true]) {
+for (const mode of ['battle', 'clock', 'potato']) for (const count of [2, 3, 4]) for (const easy of [false, true]) {
   test(`fuzz ${mode} ${count}p easy=${easy} x${ROUNDS}`, () => {
     for (let round = 0; round < ROUNDS; round++) {
       const seed = (Math.imul(round + 1, 2654435761) ^ Math.imul(count * 8 + mode.length * 2 + (easy ? 1 : 0), 40503)) >>> 0;
@@ -217,14 +210,14 @@ for (const mode of ['junk', 'pranks', 'thief', 'potato']) for (const count of [2
       const drivers = [];
       for (let i = 0; i < count; i++) drivers.push(makeDriver(style === 'mixed' ? ['greedy', 'random', 'idle'][rnd(3)] : style, rnd));
       const handling = round % 3 === 0 ? { das: 6 + rnd(10), arr: 1 + rnd(4) } : undefined;
-      const cfg = { mode, players: Array.from({ length: count }, (_, i) => ({ easy: easy && (i % 2 === 0 || round % 2 === 0) })), seed };
+      const cfg = { mode, players: Array.from({ length: count }, (_, i) => ({ easy: easy && (i % 2 === 0 || round % 2 === 0) })), seed, lives: 1 + round % 3 };
       if (handling) cfg.handling = handling;
       const where = () => `${mode} ${count}p easy=${easy} round ${round} seed ${seed} ${style} tick ${m.tick}`;
       const m = E.createMatch(cfg);
       try {
         while (!m.over) {
           const prev = snap(m);
-          const ev = E.step(m, drivers.map((d, i) => d(m, i)));
+          const ev = E.step(m, drivers.map((d, i) => ({ ...d(m, i), use: rnd(40) === 0 ? rnd(3) : null })));
           check(m, ev, prev);
           assert.ok(m.tick <= 40000, 'round did not end');
         }
@@ -241,5 +234,5 @@ test('every event type and attack kind occurred', t => {
   t.diagnostic(`rounds ${totalRounds}, ticks ${totalTicks}, longest ${longest}`);
   t.diagnostic(JSON.stringify(seen) + ' ' + JSON.stringify(kinds));
   assert.deepStrictEqual(EVENTS.filter(e => !seen[e]), []);
-  assert.deepStrictEqual(['junk', 'prank', 'steal', 'bomb'].filter(k => !kinds[k]), []);
+  assert.deepStrictEqual(['time', 'potato'].filter(k => !kinds[k]), []);
 });

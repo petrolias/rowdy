@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var MASTER = 0.25, ATTACK = 0.005, MAX_VOICES = 8;
+  var MASTER = 0.4, ATTACK = 0.005, MAX_VOICES = 8;
   var ctx = null, master = null, noiseBuf = null, muted = false, unlockedAt = 0;
   var voices = [];
 
@@ -137,8 +137,23 @@
       tone({ type: 'sine', f: 90, to: 30, dur: 0.45, gain: 1 });
       noise({ filter: 'lowpass', f: 600, dur: 0.3, gain: 0.7 });
     },
+    bomb: function () { // a fizzing fuse, then a puff
+      noise({ filter: 'highpass', f: 3000, to: 5000, dur: 0.3, gain: 0.3 });
+      tone({ type: 'sine', f: 120, to: 40, at: 0.3, dur: 0.35, gain: 0.85 });
+      noise({ filter: 'lowpass', f: 900, to: 200, at: 0.3, dur: 0.28, gain: 0.5 });
+    },
+    rush: function () { notes('triangle', [440, 587, 740, 988], 0.045, 0.45); },
+    cloud: function () { noise({ filter: 'lowpass', f: 300, to: 1200, dur: 0.45, gain: 0.55 }); },
+    press: function () {
+      tone({ type: 'square', f: 150, to: 70, dur: 0.3, gain: 0.45, lowpass: 600 });
+      tone({ type: 'square', f: 90, at: 0.32, dur: 0.12, gain: 0.5, lowpass: 500 });
+    },
+    boomerang: function () {
+      tone({ type: 'triangle', f: 330, to: 880, dur: 0.22, gain: 0.45 });
+      tone({ type: 'triangle', f: 880, to: 330, at: 0.22, dur: 0.22, gain: 0.45 });
+    },
+    clockUp: function () { notes('triangle', [880, 1175, 880, 1175], 0.06, 0.4); },
     ready: function () { tone({ type: 'triangle', f: 587, dur: 0.08, gain: 0.45 }); },
-    cherry: function () { notes('triangle', [1319, 1760], 0.055, 0.4); },
     item: function () { notes('triangle', [523, 659, 880], 0.07, 0.45); },
     use: function () {
       tone({ type: 'square', f: 440, to: 880, dur: 0.12, gain: 0.25, lowpass: 1600 });

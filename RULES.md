@@ -43,6 +43,7 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 - Everybody starts with the same number of hearts (1, 2 or 3). They are always visible next to the name. A lost heart breaks and stays as an empty outline.
 - The pile reaches the ceiling: one heart is lost, most of the pile is swept away, and you carry on with a short shield.
 - No hearts left: you are out. The last one in the window wins the round. The end screen says **"Winner: <name>"**.
+- **Easy** is a kindness per player: slower pieces, and only half of the junk sent at them arrives (rounded up). It is the one exception to one row for one row.
 - After a while the floor rises for everybody, so a round ends in about two to three minutes.
 
 ## 6. How a game starts
@@ -53,6 +54,8 @@ Home has one big Play button, plus How to play, Settings and Info. Play opens ca
 4. **Which blocks?** Bricks or Rowdy.
 
 Then the theme says hello, everybody gets ready, and **3, 2, 1** starts the game. The last choices are remembered and marked. Rare options (keys, controllers, hands, shadow, preview, hearts, music, sound, language) are in Settings, never on the way to the game.
+
+In Beat the clock a full window costs a heart too. In Together, pieces that lock into each other in the air land as one after half a second.
 
 ## 7. Learning
 - **How to play** has one card for each game and each skill: a moving picture and one short sentence.
