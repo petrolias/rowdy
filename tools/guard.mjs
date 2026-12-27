@@ -1,0 +1,73 @@
+// node tools/guard.mjs: the house rules a machine can check. Runs before every commit, on GitHub and before every Vercel build.
+// The rules in words are in AGENTS.md. Add a rule here as soon as somebody has to repeat it.
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { runInThisContext } from 'node:vm';
+import { scripts, page, styles, characters, themes, languages, rules } from '../src/files.mjs';
+
+const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
+const no = (file, what) => wrong.push(`${file}: ${what}`);
+const walk = dir => readdirSync(new URL(dir + '/', root), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(dir + '/' + e.name) : [dir + '/' + e.name]);
+const code = walk('src'), notes = [...walk('docs'), ...['README.md', 'AGENTS.md', 'CLAUDE.md', 'CHANGELOG.md', 'src/README.md'].filter(f => existsSync(new URL(f, root)))];
+
+// 1. Words that must not appear anywhere: other people's names
+const FORBIDDEN = [/tetri[s]/i, /tetrimin[o]/i, /super\s?-?hero(?!\w*\.)/i];
+for (const f of new Set([...code, ...notes])) {
+  const text = read(f);
+  for (const w of FORBIDDEN) if (w.test(text)) no(f, 'a forbidden word: ' + text.match(w)[0]);
+  if (/['"`>][^'"`<]*\bclassic\b/i.test(text) && f.startsWith('src/')) no(f, 'the word "classic" is not used in the game');
+}
+
+// 2. One subject, one folder. Rules never know about the screen; drawings never know about the match.
+const strip = s => s.replace(/\/\*[\s\S]*?\*\/|(^|[^:])\/\/[^\n]*/g, '$1');
+for (const f of rules) if (/\b(document|window\.(?!Rowdy)|RowdyUI|RowdyArt|RowdyScenes|RowdySound)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'the rules may not touch the page, the drawings or the sound');
+for (const f of rules) if (/Math\.random|Date\.now/.test(strip(read('src/' + f)))) no('src/' + f, 'the rules must give the same game every time: use the seeded numbers');
+for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
+const listed = new Set([...scripts, ...page.map(f => f), ...styles].map(f => 'src/' + f));
+for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f)) no(f, 'is in no list in src/files.mjs, so it never loads');
+for (const f of code) {
+  const lines = read(f).split('\n').length, big = /art\.js|engine\.js|fonts|shell/.test(f);
+  if (!big && lines > 420) no(f, lines + ' lines: split it, so it can be changed without reading everything');
+}
+
+// 3. Nothing from other sites, nothing about the player leaves the device
+for (const f of code) if (f.endsWith('.js') || f.endsWith('.css') || f.endsWith('.html')) {
+  const text = strip(read(f)).replace(/http:\/\/www\.w3\.org\/\S+/g, '');
+  if (/https?:\/\//.test(text) || /\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon/.test(text)) no(f, 'talks to another site');
+}
+
+// 4. The look: flat paint and thick outlines (docs/ART.md)
+for (const f of [...characters, ...themes]) {
+  const text = strip(read('src/' + f)), bad = text.match(/<(linearGradient|radialGradient|filter|image|text)\b|\bblur\(|\sid="/);
+  if (bad) no('src/' + f, 'flat posters only, no ' + bad[0].trim());
+}
+
+// 5. Every theme and every character is complete
+globalThis.window = globalThis;
+for (const f of [...languages, 'core/music.js', ...characters, ...themes]) runInThisContext(read('src/' + f), { filename: f });
+const S = globalThis.RowdyScenes, Cast = globalThis.RowdyCast, Music = globalThis.RowdyMusic;
+const light = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const seen = new Set();
+for (const s of S.LIST) {
+  const at = 'theme ' + s.id, t = S.tokens(s.id);
+  if (seen.has(s.id)) no(at, 'is there twice'); seen.add(s.id);
+  for (const [ink, paper] of [['wallInk', 'wall'], ['buttonInk', 'button'], ['chosenInk', 'chosen']]) if (contrast(t[ink], t[paper]) < 4.5) no(at, `${ink} on ${paper} is hard to read (${contrast(t[ink], t[paper]).toFixed(1)}, needs 4.5)`);
+  for (const b of ['boardA', 'boardB']) if (light(t[b]) < 0.55) no(at, b + ' must stay pale, the bricks lie on it');
+  if (!S.pet(s.id)) no(at, 'has no pet'); if (!/^(fly|swim|drive|float|hop|fall)$/.test(S.petMove(s.id))) no(at, 'its pet does not know how to move');
+  if (!S.tune(s.id)) no(at, 'has no music'); else try { Music.read(S.tune(s.id)); } catch (e) { no(at, 'music: ' + e.message); }
+  for (const part of ['picture', 'backdrop', 'porch']) { const x = S[part](s.id); if (/NaN|undefined/.test(x)) no(at, part + ' has a broken number'); }
+  for (const x of [S.facade(s.id, ['moon', 'bolt', 'donut']), S.winner(s.id, 'moon'), S.awning(s.id, 'moon', 200, 40), S.pet(s.id)]) if (/NaN|undefined/.test(x)) no(at, 'a drawing has a broken number');
+}
+for (const c of Cast.LIST) for (const mood of ['idle', 'happy', 'sad']) if (/NaN|undefined/.test(Cast.figure(c.id, mood)) || Cast.figure(c.id, mood).length < 200) no('character ' + c.id, 'the drawing for "' + mood + '" is broken');
+
+// 6. Every word is in every language
+const keys = JSON.parse(read('src/lang/keys.json'));
+for (const w of [...S.LIST.map(s => s.name), ...(S.GROUPS || []).map(g => g.name)]) if (!keys.includes(w)) no('src/lang/keys.json', `"${w}" is not translated yet`);
+
+// 7. The version is written down
+const version = JSON.parse(read('package.json')).version;
+if (!read('CHANGELOG.md').includes('## ' + version)) no('CHANGELOG.md', 'says nothing about version ' + version);
+if (walk('.').some(f => /\.bundle$/.test(f) && !f.includes('node_modules'))) no('.', 'the old-versions bundle must not go to GitHub');
+
+if (wrong.length) { console.error('The house rules are broken in ' + wrong.length + (wrong.length === 1 ? ' place:\n- ' : ' places:\n- ') + wrong.join('\n- ')); process.exit(1); }
+console.log(`House rules: all good (${S.LIST.length} themes, ${Cast.LIST.length} characters, ${keys.length} lines in ${languages.length - 1} languages).`);

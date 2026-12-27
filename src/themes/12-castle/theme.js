@@ -95,10 +95,6 @@ RowdyScenes.add(function (K) {
     tokens: { wall: SKY, wallLine: '#96A8CC', wallInk: '#1E2244', ink: '#1E2244', boardA: '#F5F2EA', boardB: '#E8E4D8',
       ghost: '#5A648A', shutterA: WOOD, shutterB: '#C98E5E', junk: WOOD, junkEdge: '#E8B98A', solidA: '#4F5773',
       solidB: IRON, fog: '#F8F8FB', button: '#FFF7E6', buttonInk: '#1E2244', chosen: '#93304A', chosenInk: '#FFFFFF', dark: false },
-    music: { bpm: 100, key: 62, scale: 'mixolydian', lead: 'reed', // a parade with one drum too many
-      chords: '1 7 4 1 1 7 4 1',
-      melody: ['1 . 1 2 3 . 5 .', '4 . 2 . 7, . 2 .', "4 . 4 5 6 . 1' .", '5 - - . 3 . . .', "1' . 7 6 5 . 3 .", '4 . 2 . 4 5 4 .', '6 . 4 . 5 . 2 .', '1 - - . 1 1 1 .'],
-      bass: 'r . f . r . f .', comp: '. . x . . . x .', drums: 'k . t t k . s .' },
     look: { frame: STONE3, inside: '#FFEBC2', stripe: '#FADFA6', sill: STONE2, under: '#97876A' },
     awningHeight: 50,
     // tiny gold finials on the window canopy

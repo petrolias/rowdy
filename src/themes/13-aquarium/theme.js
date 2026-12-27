@@ -107,10 +107,6 @@ RowdyScenes.add(function (K) {
     tokens: { wall: SEA, wallLine: SEA2, wallInk: DEEP, ink: DEEP, boardA: '#F0FAF7', boardB: '#DFF1EE',
       ghost: '#3F6F80', shutterA: PURPLE, shutterB: LILAC, junk: '#C98A52', junkEdge: '#EBC08C', solidA: '#D9AC5E',
       solidB: SAND, fog: '#F4FCFB', button: '#FFF8E8', buttonInk: DEEP, chosen: '#FFD83D', chosenInk: DEEP, dark: false },
-    music: { bpm: 82, key: 58, scale: 'major', lead: 'glow', arp: true, seventh: true, // slow bubbles, a hum behind the glass
-      chords: '1 3 4 2 1 3 4 5',
-      melody: ['3 - - - 5 - 6 -', '7 - - 5 - - . .', "6 - - - 4 - 1' -", '6 - 4 - 2 - . .', "3 - - - 5 - 1' -", "2' - - 7 - - 5 -", "6 - 1' - 6 - 4 -", '5 - - - . . . .'],
-      bass: 'r . . . . . . .', drums: '. . w . . . . w' },
     look: { frame: ORANGE, inside: '#EAFBF8', stripe: '#D5F2EF', sill: SAND, under: SAND2 },
     frame: 'round',
     awningHeight: 50,

@@ -117,11 +117,6 @@ RowdyScenes.add(function (K) {
     tokens: { wall: WALL, wallLine: '#F2825E', wallInk: PLUM, ink: PLUM, boardA: '#FFF5EC', boardB: '#FBE7D9',
       ghost: '#8A4A6A', shutterA: RED, shutterB: CREAM, junk: YEL, junkEdge: '#FFE89A', solidA: '#7A3B52',
       solidB: WOOD, fog: '#FFFAF5', button: CREAM, buttonInk: PLUM, chosen: '#A81E4A', chosenInk: '#FFFFFF', dark: false },
-    music: { bpm: 176, beats: 3, key: 60, scale: 'major', lead: 'organ', // the merry-go-round will not stop
-      chords: '1 1 5 5 5 5 1 1 1 1 4 4 2 5 1 1',
-      melody: ['5 6 5 . 3 .', "1' - . . 5 .", '4 5 4 . 2 .', '7 - . . . .', '4 5 4 . 2 .', '6 . 5 . 4 .', '3 4 3 . 5 .', "1' - . . . .",
-        '5 6 5 . 3 .', "3' - . . 1' .", "6 1' 6 . 4 .", "1' - . . 6 .", "4 . 6 . 2' .", '7 . 5 . 2 .', '1 . 3 . 5 .', "1' . . 5 . ."],
-      bass: 'r . . . . .', comp: '. . x . x .', drums: 'k . h . h .' },
     look: { frame: YEL, inside: '#FFF0D8', stripe: '#FFE0B8', sill: RED, under: '#A81E4A' },
     awningHeight: 50,
     awningTop: function (w, h, ol) { // a row of bulbs on a little rail

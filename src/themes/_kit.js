@@ -341,7 +341,9 @@
   }
   function petMove(id) { var d = MORE[theme(id)].pet; return d ? d.move : ''; }
 
-  function tuneOf(id) { return MORE[theme(id)].music || null; }
+  var TUNES = {}; // from each theme's music.js
+  function addTune(id, tune) { TUNES[id] = tune; }
+  function tuneOf(id) { return TUNES[theme(id)] || null; }
 
   // what stands on the sill while everybody waits for the game to start
   function porch(id) {
@@ -369,6 +371,6 @@
   root.RowdyScenes = {
     add: add,
     LIST: LIST, tokens: tokens, facade: facade, winner: winner, picture: picture, backdrop: backdrop,
-    pet: petOf, petMove: petMove, tune: tuneOf, porch: porch, awning: awning, paintJunk: paintJunk, paintSolid: paintSolid
+    pet: petOf, petMove: petMove, tune: tuneOf, addTune: addTune, porch: porch, awning: awning, paintJunk: paintJunk, paintSolid: paintSolid
   };
 })(typeof window !== 'undefined' ? window : globalThis);

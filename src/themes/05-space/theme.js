@@ -45,10 +45,6 @@ RowdyScenes.add(function (kit) {
     pet: { move: 'fly', draw: function () {
       return G(4, 0, 1, kit.live('flap', P('M-38 -9Q-74 0 -38 9Z', '#FF8A3C', 2.8)) + G(0, 0, 1.35, rocket(0, 0, 1, 90))) + C(16, 0, 7.5, '#B6E03A', 2.4) + C(14, -1.5, 1.7, K) + C(19, -1.5, 1.7, K) + L('M13 3q3.500 3 7 0', K, 1.8) + star(-50, -34, 6) + star(36, 40, 5);
     } },
-    music: { bpm: 100, key: 62, scale: 'lydian', lead: 'glow', arp: true, // weightless
-      chords: '1 2 1 6 6 2 1 1',
-      melody: ['5 - - 3 - - 7 -', '6 - - 4 - - 2 -', "3 - - 5 - - 1' -", '7 - 5 - 3 - . .', "6 - - 1' - - 3' -", "2' - - 6 - - 4 -", '5 - - 3 - 2 1 -', '1 - - - . . . .'],
-      bass: 'r . . . . . f .', drums: 'k . h . s . h h' },
     look: { frame: '#AEB9CE', inside: '#DCEFF5', stripe: '#C6E2EC', sill: '#C9D3E2', under: '#8593AD' },
 
     back: function (ids) {

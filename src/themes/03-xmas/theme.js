@@ -67,10 +67,6 @@ RowdyScenes.add(function (kit) {
       s += P('M-6 -34C-6 -56 22 -62 34 -38Z', '#D93A2B', 3) + R(-8, -39, 46, 9, W, 2.8, 4) + C(-10, -44, 6.5, W, 2.6) + L('M4 -52Q-8 -56 -10 -46', '#D93A2B', 5);
       return s + kit.live('flap', E(-9, 8, 8, 16, '#2F4A7D', 3));
     } },
-    music: { bpm: 104, key: 67, scale: 'major', lead: 'bell', // snow, bells and somebody at the door (our own tune, no carol)
-      chords: '1 3 6 4 2 5 1 5',
-      melody: ['1 . 5 . 6 . 5 3', '7, . 3 . 5 - . .', '1 . 6 . 5 . 3 1', '4 . 2 . 1 - . .', '2 . 4 . 6 . 4 2', "5 . 7 . 2' - . .", "1' . 5 . 3 . 5 2", '1 - - . 5, . 5, .'],
-      bass: 'r . f . r . f .', comp: '. . x . . . x .', drums: 'kj j j j sj j j j' },
     look: { frame: '#8A5A3B', inside: '#FFE7AE', stripe: '#FFDB8A', sill: W, under: '#C7D8F2' },
 
     back: function (ids) {

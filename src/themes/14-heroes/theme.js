@@ -154,10 +154,6 @@ RowdyScenes.add(function (K) {
     tokens: { wall: SUNNY, wallLine: SUN2, wallInk: NAVY, ink: NAVY, boardA: '#FFF9EA', boardB: '#FBEFD2',
       ghost: '#5C5A86', shutterA: TEAL, shutterB: PEACH, junk: PEACH, junkEdge: '#FFD6C2', solidA: '#5E478A',
       solidB: TILE, fog: '#FFFBF0', button: '#FFF9EA', buttonInk: NAVY, chosen: TEAL, chosenInk: NAVY, dark: false },
-    music: { bpm: 126, key: 60, scale: 'major', lead: 'brass', // brave until dinner time
-      chords: '1 4 1 5 1 4 5 1',
-      melody: ['1 . 3 5 . 5 . .', '6 . 5 4 . 6 . .', '5 . 3 1 . 3 5 .', '2 - - . 5, 6, 7, .', '1 . 1 3 6 . 5 .', "4 . 6 1' . 1' 6 .", '7 . 5 . 2 . 4 .', "1 - . 5 1' . . ."],
-      bass: 'r . r f r . f .', comp: '. . x . . . x .', drums: 'k h s k k h s h' },
     look: { frame: TEAL, inside: '#FFF6DF', stripe: '#FFEDC0', sill: PEACH, under: BRICK2 },
     awningHeight: 50,
     // a tiny mask pinned on the awning

@@ -31,11 +31,6 @@ RowdyScenes.add(function (kit) {
       s += L('M-4 34v9M8 34v9', '#FFB52E', 4) + G(52, 4, 1, R(-13, -9, 28, 19, W, 2.6, 2) + L('M-12 -8L1 3L14 -8', K, 2) + C(1, 3, 3.5, '#D93A2B'), 8);
       return s;
     } },
-    music: { bpm: 112, key: 60, scale: 'major', lead: 'pluck', swing: 0.16, // a cheerful street, everybody whistles
-      chords: '1 6 4 5 1 6 2 5 4 5 3 6 4 5 1 1',
-      melody: ['5 . 3 5 . 6 5 .', '3 . 1 3 . 5 3 .', '4 . 6 4 . 2 4 .', '5 - - . 2 3 4 .', "5 . 3 5 . 6 1' .", '7 . 6 5 . 3 1 .', '2 . 4 3 . 2 7, .', '5 - - . . . . .',
-        '6 6 . 6 5 . 4 .', '7 7 . 7 6 . 5 .', '5 . 3 . 5 . 7 .', '6 - - . . 3 5 .', "6 . 1' . 6 . 4 .", '5 . 7 . 5 . 2 .', '3 . 1 . 2 . 7, .', '1 - . . . 5, 7, .'],
-      bass: 'r . . f r . f .', comp: '. . x . . . x .', drums: 'k h s h k h s h' },
     look: { frame: W, inside: '#E4F3EC', stripe: '#CFE6DB', sill: W, under: '#E3C3CB' },
 
     back: function (ids) {

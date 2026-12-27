@@ -50,10 +50,6 @@ RowdyScenes.add(function (kit) {
       // a little ghost out for a trick or treat
       return kit.live('bob', ghost(-6, 0, 1.45, 8)) + G(40, 22, 0.52, pumpkin(0, 20, 1, 'grin')) + L('M24 14Q40 -14 56 14', K, 3) + bat(-52, -36, 0.36, -12);
     } },
-    music: { bpm: 96, key: 57, scale: 'spooky', lead: 'organ', // on tiptoe, giggling
-      chords: '1 1 4 5 1 6 5 1',
-      melody: ['1 . 3 . 5 . 3 .', '1 . 3 . 6 5 . .', "4 . 6 . 1' . 6 .", '5 - . 7, . 2 . .', "1 . 3 . 5 . 1' .", '6 . 4 . 3 . 1 .', '2 . 7, . 2 . 5 .', '1 - . . 1 . 1 .'],
-      bass: 'r . . . f . . .', comp: '. . x . . . x .', drums: 'k . w . . w s .' },
     look: { frame: '#6E5A96', inside: '#DCEBC4', stripe: '#CBDFAE', sill: '#8E7BB5', under: '#5A477F' },
 
     back: function (ids) {
