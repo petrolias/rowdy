@@ -21,10 +21,10 @@
     }
 
     // the skills this match can hand out
-    // With Bricks, Beat the clock and Hot potato are the simple games: only bombs.
+    // With Bricks, Beat the clock and Hot potato are the simple games: only bombs, and clocks buy time.
     function skillsIn(match) {
       var simple = match.blocks === 'plain' && (match.mode === 'clock' || match.mode === 'potato');
-      return K.SKILL_LIST.filter(function (s) { return s.games.indexOf(match.mode) >= 0 && (!simple || s.id === 'bomb'); });
+      return K.SKILL_LIST.filter(function (s) { return s.games.indexOf(match.mode) >= 0 && (!simple || s.id === 'bomb' || s.id === 'clock'); });
     }
 
     // Called just before rows are removed: the skills in them go into the pocket.

@@ -2,6 +2,10 @@
 
 Κάθε νέο πράγμα φτιάχνεται σε δικό του branch με όνομα `feature/...`. Μπαίνει στο `main`, άρα και online, μόνο όταν το εγκρίνει ο ιδιοκτήτης. Ό,τι είναι σε `feature/...` branch περιμένει έγκριση. Η έκδοση φαίνεται στο κάτω μέρος της αρχικής σελίδας, και οι δοκιμαστικές εκδόσεις γράφουν δίπλα και το branch τους.
 
+## 4.3.1
+- Beat the clock and Hot potato: cleared rows no longer fall on a rival.
+- Beat the clock: the clock skill appears with Bricks too.
+
 ## 4.3.0
 
 - Bigger score and level.
