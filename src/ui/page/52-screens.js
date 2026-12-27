@@ -68,6 +68,7 @@
       var reached = (m.shared ? m.score : m.players[0].score) || 0;
       if (reached > session.best) { session.best = reached; writeBest(m.mode, reached); }
       session.newBest = session.best > session.bestBefore;
+      if (!m.shared) session.top = addScore({ score: reached, level: m.level + 1, who: session.settings.cast[0] });
       ui.matchEndAt = ui.wall;
       count('/finished/' + m.mode);
       setScreen('matchEnd');
@@ -212,8 +213,16 @@
       panel.className = 'card match' + (w === null ? '' : ' p' + w) + (layout && layout.seating === 'face' ? ' faceoff' : '');
       if (m.mode === 'solo') {
         title = el('h2', 'big', panel, 'Score ' + points(m.players[0].score));
-        podium(panel, 0);
-        el('p', 'best', panel, 'Best score ' + points(session.best) + (session.newBest ? ' (new!)' : ''));
+        var top = session.top || { list: [], at: -1 };
+        if (!top.list.length) podium(panel, 0);
+        var table = el('ol', 'top', panel);
+        top.list.forEach(function (r, i) {
+          var row = el('li', i === top.at ? 'mine' : '', table);
+          el('span', '', row, (i + 1) + '.');
+          el('b', '', row, Cast ? Cast.get(r.who).name : r.who);
+          el('span', '', row, 'Level ' + r.level);
+          el('b', '', row, points(r.score));
+        });
       } else if (m.shared) {
         title = el('h2', 'big', panel, 'Level ' + (m.level + 1));
         var both = el('div', 'duo', panel);
