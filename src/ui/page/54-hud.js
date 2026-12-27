@@ -70,7 +70,7 @@
       refit = true;
       mod.lives.textContent = '';
       for (var h = 0; h < slots; h++) {
-        var heart = svg(mod.lives, icon(h < have ? 'heart' : 'heartEmpty', 18));
+        var heart = svg(mod.lives, icon(h < have ? 'heart' : 'heartEmpty', 26));
         if (h >= have && h < was) heart.classList.add('broke');
       }
       ariaLabel(mod.lives, have + (have === 1 ? ' life' : ' lives'));
@@ -118,10 +118,11 @@
   }
 
   // drop things from the head until what is left fits
-  var SQUEEZE = ['compact', 'shortlv', 'nobadge', 'tinypots', 'notgt', 'nopots', 'noname', 'nolevel'];
+  var SQUEEZE = ['compact', 'shortlv', 'nobadge', 'tinypots', 'smallhearts', 'notgt', 'nopots', 'noname', 'nolevel'];
   function fitHead(mod) {
     var head = mod.head;
     SQUEEZE.forEach(function (c) { head.classList.remove(c); });
+    head.classList.add('measuring'); // a heart that is breaking is drawn large; do not squeeze for it
     if (mod.level.parentNode === mod.r1) mod.r2.insertBefore(mod.level, mod.stats[0].nextSibling);
     function over() {
       if (head.scrollWidth > head.clientWidth + 1 || head.scrollHeight > head.clientHeight + 1) return true;
@@ -135,6 +136,7 @@
       }
       head.classList.add(SQUEEZE[i]);
     }
+    head.classList.remove('measuring');
     setClass(mod.root, 'sym-away', head.classList.contains('nobadge'));
   }
 

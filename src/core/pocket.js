@@ -21,7 +21,11 @@
     }
 
     // the skills this match can hand out
-    function skillsIn(mode) { return K.SKILL_LIST.filter(function (s) { return s.games.indexOf(mode) >= 0; }); }
+    // With Bricks, Beat the clock and Hot potato are the simple games: only bombs.
+    function skillsIn(match) {
+      var simple = match.blocks === 'plain' && (match.mode === 'clock' || match.mode === 'potato');
+      return K.SKILL_LIST.filter(function (s) { return s.games.indexOf(match.mode) >= 0 && (!simple || s.id === 'bomb'); });
+    }
 
     // Called just before rows are removed: the skills in them go into the pocket.
     function collectSkills(match, player, rows, events) {

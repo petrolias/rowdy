@@ -93,6 +93,7 @@
 .how-pic > svg { display: block; width: 100%; height: auto; max-height: 44vh; }
 .how h2 { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
 .how-line { font-size: 18px; font-weight: 700; min-height: 2.6em; }
+.how-more { font-size: 16px; font-weight: 600; }
 .how-turn { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .how-turn .btn { width: 52px; height: 52px; }
 .how-turn .btn:disabled { opacity: .35; cursor: default; }

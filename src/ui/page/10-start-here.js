@@ -27,8 +27,10 @@
   var FLIGHT_MS = 450;
   var MODES = [
     { id: 'battle', name: 'Battle', rule: 'Clear a row and it lands on a rival.' },
-    { id: 'clock', name: 'Beat the clock', rule: 'Clear rows to take time from a rival.' },
-    { id: 'potato', name: 'Hot potato', rule: 'Clear a row to throw the potato next door.' },
+    { id: 'clock', name: 'Beat the clock', rule: 'Clear rows to take time from a rival.',
+      more: 'Bricks: only bombs. Rowdy: all powers, and rows fly too.' },
+    { id: 'potato', name: 'Hot potato', rule: 'Clear a row to throw the potato next door.',
+      more: 'Bricks: only bombs. Rowdy: all powers, and rows fly too.' },
     { id: 'coop', name: 'Together', rule: 'Two players fill rows in one wide window.' }
   ];
   var BEST = 'rowdy.best';

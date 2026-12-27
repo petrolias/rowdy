@@ -8,6 +8,7 @@ Read this before touching anything. The owner writes to you in Greek; code, comm
 | what the game does | `RULES.md` |
 | where code belongs | `docs/ARCHITECTURE.md` |
 | anything that is seen or heard | `docs/AESTHETICS.md` |
+| a new theme, country or party | `docs/THEMES.md` |
 | branches, issues, pull requests, releases | `docs/WORKFLOW.md` |
 | how to prove it works | `docs/TESTING.md` |
 

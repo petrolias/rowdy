@@ -275,6 +275,7 @@
     session.skitUntil = 0;
     show($('skit'), false);
     $('mods').textContent = '';
+    clearLosses();
     $('bar').textContent = '';
     $('backdrop').textContent = '';
     session.cheer.remove();
@@ -285,7 +286,10 @@
     layout = null;
   }
 
+  function clearLosses() { [].forEach.call($('stage').querySelectorAll('.loss'), function (n) { n.remove(); }); }
+
   function newRound() {
+    clearLosses();
     session.match = freshMatch();
     session.keyUse = [];
     session.tap = [];

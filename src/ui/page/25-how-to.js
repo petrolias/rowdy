@@ -12,7 +12,7 @@
   ];
 
   function howCards() {
-    return MODES.map(function (m) { return { id: m.id, name: m.name, line: m.rule, picture: function () { return gamePicture(m.id); } }; })
+    return MODES.map(function (m) { return { id: m.id, name: m.name, line: m.rule, more: m.more, picture: function () { return gamePicture(m.id); } }; })
       .concat(HOW_SKILLS.map(function (s) {
         return { id: s[0], name: s[1], line: s[2], skill: true, picture: function () { return skillPicture(s[0]); } };
       }));
@@ -26,6 +26,7 @@
     if (c.skill) svg(title, icon(c.id, 28));
     el('span', '', title, c.name);
     el('p', 'how-line', card, c.line);
+    if (c.more) el('p', 'how-more', card, c.more);
   }
 
   function openHow(at, opener) {
