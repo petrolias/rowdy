@@ -26,14 +26,34 @@ the Worker is `rowdy-bricks` and it serves the `build` folder as static assets.
 
 The production watch path is what makes each merge build once: the merge commit does not touch `package.json`, so Cloudflare skips it; the release robot's commit does, so Cloudflare builds and publishes the new version. Preview builds watch everything, so every branch push still gets its preview. These watch paths live in Cloudflare's build settings, not in `wrangler.jsonc`.
 
+## Beta: one throwaway branch, one stable address
+The `beta` branch has its own Cloudflare Preview at a stable address:
+
+https://beta-rowdy-bricks.petroliaschristopher.workers.dev
+
+Throw anything on it at any time: any code, any branch, any old version. It
+never touches the live page, raises no version, writes no changelog and makes
+no tag. The beta page says `beta` next to its version. Preview builds watch
+every file, so every push to `beta` builds; the build runs the tests first,
+so broken code does not replace the beta page that is up.
+
+```
+git fetch origin
+git push --force origin origin/main:refs/heads/beta        # beta = main again
+git push --force origin <branch-or-commit>:refs/heads/beta  # beta = that code
+git push --force origin v4.6.0:refs/heads/beta              # beta = an old version
+```
+
+`beta` is never merged into `main` and no pull request is opened from it.
+Work that should live is copied to a `feature/...` or `fix/...` branch.
+
 ## Trying another branch
 Preview builds are on. Push any branch that is not `main` and Cloudflare builds
 it the same way, then gives it its own preview address, without touching the
 live page. The address is in the Cloudflare dashboard under the Worker, and in
 the comment Cloudflare leaves on the pull request. A branch build says its
 branch name next to the version in the game, so a preview cannot be mistaken
-for the live page. To watch one long-lived test branch, keep pushing to it:
-its preview address follows the newest build. Nothing else to set up.
+for the live page.
 
 ## By hand before a release
 A real iPhone and Android phone (sound, two people touching at once), a real controller, one child who has never seen it: can they start a game without help?
