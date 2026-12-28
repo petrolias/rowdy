@@ -1,5 +1,5 @@
 /* Rowdy characters: the shared pencils. Everybody has a file of their own in this folder, and add() puts them in the list.
-   Plain SVG markup, no ids, no gradients. The look is described in docs/ART.md, the personalities in docs/BRAND.md. */
+   Plain SVG markup, no ids, no gradients. The look is described in docs/game/AESTHETICS.md. */
 (function () {
   'use strict';
 

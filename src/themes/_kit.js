@@ -1,5 +1,5 @@
 /* Rowdy themes: the shared pencils and the frame every theme fills in. Each theme has a file of its own in this folder.
-   Flat posters, thick outlines, light from the top left. No blur, no glow, no ids. See docs/ART.md and src/README.md. */
+   Flat posters, thick outlines, light from the top left. No blur, no glow, no ids. See docs/game/AESTHETICS.md and src/README.md. */
 (function (root) {
   'use strict';
 

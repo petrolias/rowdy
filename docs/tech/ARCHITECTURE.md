@@ -50,15 +50,15 @@ The match is plain JSON, so it can be saved after a reload, replayed in a test, 
 ## Where does it go?
 | I want to ... | Folder | Then also |
 |---|---|---|
-| change a number | `src/balance` | `node tools/balance.mjs` |
-| add a skill | `src/skills` | `RULES.md` §4, icon, How to play card, tests |
-| add a game | `src/modes` | `RULES.md` §3, picture, How to play card, tests |
+| change a number | `src/balance` (see `docs/agents/coding.md`) | `node tools/balance.mjs` |
+| add a skill | `src/skills` | `docs/game/RULES.md` §4, icon, How to play card, tests |
+| add a game | `src/modes` | `docs/game/RULES.md` §3, picture, How to play card, tests |
 | add a theme | `src/themes/<nn>-<name>/` | translate its name; `node test/theme-shot.mjs <id> out.png` |
 | add a character | `src/characters` | a move in `src/styles/08-motion.css`, translate nothing |
 | change a screen | `src/ui/page`, `src/styles` | a browser test |
 | add a language | `src/lang` | nothing, it is found by itself |
 
-`src/README.md` lists what each kind of file must contain. `docs/ENGINE_API.md` is the contract between the rules and the screens.
+`src/README.md` lists what each kind of file must contain. `docs/tech/ENGINE_API.md` is the contract between the rules and the screens.
 
 ## Choices and why
 | Choice | Why | Price |

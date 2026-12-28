@@ -1,5 +1,5 @@
 /* Rowdy - art. Noisy neighbours: flat poster shapes, bottle-ink outlines, light from the top left.
-   No gradients, no blur, no glow. See ART.md and CONTRACT.md section 4. */
+   No gradients, no blur, no glow. See docs/game/AESTHETICS.md. */
 (function () {
   'use strict';
 

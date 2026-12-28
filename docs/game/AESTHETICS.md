@@ -25,7 +25,7 @@ Rowdy Bricks is a noisy apartment block. Every board is an open window, the piec
 **On the stage** the theme must stay recognisable in every layout: names, scores and hearts stand directly on it, each letter with a thin hard edge and no panel behind. Yellow behind a word means "something just happened" and goes away.
 
 ## A theme is a small world
-How artists make a new one: `docs/THEMES.md`.
+How artists make a new one: `docs/game/THEMES.md`.
 
 A folder `src/themes/<nn>-<name>/` with `theme.js` and `music.js`. It brings:
 - its **colours**, street, backdrop, shutters, awnings, junk box, confetti;

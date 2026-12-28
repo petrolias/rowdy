@@ -4,7 +4,7 @@
 | When | Command | Proves |
 |---|---|---|
 | all the time | `node tools/guard.mjs` | house rules: words, layers, complete themes, contrast, translations, version |
-| after rules or balance | `node --test test/*.test.mjs` | the game follows `RULES.md`, same presses give the same game |
+| after rules or balance | `node --test test/*.test.mjs` | the game follows `docs/game/RULES.md`, same presses give the same game |
 | after balance | `node tools/balance.mjs` | length of rounds, fairness of seats, strength of computer levels |
 | after screens | `node build.mjs` then `node test/run-ui.mjs` | every browser test |
 | after a theme | `node test/theme-shot.mjs <id> out.png` | look at it |

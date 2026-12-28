@@ -40,8 +40,8 @@ All of these, checked by `.github/workflows/check.yml` unless marked *(person)*:
 - `node tools/guard.mjs`: the house rules a machine can check;
 - `node --test`: the rules of the game;
 - the page builds, and the browser tests pass;
-- `RULES.md` changed too, if the rules changed *(person)*;
-- it looks right on a phone and follows `docs/AESTHETICS.md` *(person)*;
+- `docs/game/RULES.md` changed too, if the rules changed *(person)*;
+- it looks right on a phone and follows `docs/game/AESTHETICS.md` *(person)*;
 - into `main`: the owner has approved *(person)*.
 
 ## Where the rules are enforced

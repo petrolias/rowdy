@@ -1,4 +1,4 @@
-// RULES.md on the engine: skills, hearts, Together, the two kinds of blocks, score and fuzz.
+// docs/game/RULES.md on the engine: skills, hearts, Together, the two kinds of blocks, score and fuzz.
 // FUZZ=n sets the number of fuzz rounds per mode/players/lives (default 10).
 import { test } from 'node:test';
 import assert from 'node:assert';

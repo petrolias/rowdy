@@ -1,6 +1,6 @@
 # A new theme: how the artists work
 
-Read this when the owner asks for a new theme (a place, a country, a party, a season). Also read the theme part of `docs/AESTHETICS.md`.
+Read this when the owner asks for a new theme (a place, a country, a party, a season). Also read the theme part of `docs/game/AESTHETICS.md`.
 
 ## 1. Who does what
 | Role | Does | Touches only |
@@ -35,4 +35,4 @@ Several artists may work at the same time, never on the same folder. Artists do 
 3. Report in a few words: folders, display names, anything not checked.
 
 ## 6. Finishing (planner)
-Translate the names, run `docs/TESTING.md`, look at the theme on a phone size and a desktop size, add a line to `CHANGELOG.md`.
+Translate the names, run `docs/tech/TESTING.md`, look at the theme on a phone size and a desktop size, add a line to `CHANGELOG.md`.

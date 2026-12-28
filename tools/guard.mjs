@@ -1,5 +1,5 @@
 // node tools/guard.mjs: the house rules a machine can check. Runs before every commit, on GitHub and before every Vercel build.
-// The rules in words are in AGENTS.md. Add a rule here as soon as somebody has to repeat it.
+// The rules in words are in docs/agents/. Add a rule here as soon as somebody has to repeat it.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { runInThisContext } from 'node:vm';
 import { scripts, page, styles, characters, themes, languages, rules, platforms } from '../src/files.mjs';
@@ -7,7 +7,7 @@ import { scripts, page, styles, characters, themes, languages, rules, platforms 
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
 const no = (file, what) => wrong.push(`${file}: ${what}`);
 const walk = dir => readdirSync(new URL(dir + '/', root), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(dir + '/' + e.name) : [dir + '/' + e.name]);
-const code = walk('src'), notes = [...walk('docs'), ...['README.md', 'AGENTS.md', 'CLAUDE.md', 'CHANGELOG.md', 'src/README.md'].filter(f => existsSync(new URL(f, root)))];
+const code = walk('src'), notes = [...walk('docs'), ...walk('.claude/skills'), ...['README.md', 'AGENTS.md', 'CLAUDE.md', 'CHANGELOG.md', 'src/README.md'].filter(f => existsSync(new URL(f, root)))];
 
 // 1. Words that must not appear anywhere: other people's names
 const FORBIDDEN = [/tetri[s]/i, /tetrimin[o]/i, /super\s?-?hero(?!\w*\.)/i];
@@ -29,13 +29,31 @@ for (const f of code) {
   if (!big && lines > 420) no(f, lines + ' lines: split it, so it can be changed without reading everything');
 }
 
+// Every kind of element keeps its folder shape, and a file is named after what it adds (src/README.md)
+const added = (f, call) => (read(f).match(new RegExp(call + "\\('([\\w-]+)'")) || [])[1];
+for (const d of readdirSync(new URL('src/themes/', root), { withFileTypes: true }).filter(e => e.isDirectory())) {
+  const dir = 'src/themes/' + d.name, id = (d.name.match(/^\d\d-([a-z]+)$/) || [])[1];
+  if (walk(dir).sort().join() !== [dir + '/music.js', dir + '/theme.js'].join()) no(dir, 'a theme folder holds theme.js and music.js, nothing else');
+  else if (!id) no(dir, 'a theme folder is named <nn>-<id>');
+  else if (added(dir + '/music.js', 'addTune') !== id || !new RegExp(`\\bid: '${id}'`).test(read(dir + '/theme.js'))) no(dir, `theme.js and music.js must use the id "${id}"`);
+}
+for (const f of characters.filter(f => !f.includes('/_'))) {
+  const id = (f.match(/^characters\/\d\d-([a-z]+)\.js$/) || [])[1];
+  if (!id || !new RegExp(`\\bid: '${id}'`).test(read('src/' + f))) no('src/' + f, 'a character file is named <nn>-<id>.js after its id');
+}
+for (const [kind, call] of [['skills', 'RowdySkills.add'], ['modes', 'RowdyModes.add']]) for (const f of walk('src/' + kind)) {
+  const name = f.slice(f.lastIndexOf('/') + 1);
+  if (f !== `src/${kind}/${name}`) no(f, kind + ' are single files, without folders');
+  else if (!name.startsWith('_') && f !== 'src/modes/rivals.js' && added(f, call) + '.js' !== name) no(f, 'is named after the id it adds with ' + call);
+}
+
 // 3. Nothing from other sites, nothing about the player leaves the device
 for (const f of code) if (f.endsWith('.js') || f.endsWith('.css') || f.endsWith('.html')) {
   const text = strip(read(f)).replace(/http:\/\/www\.w3\.org\/\S+/g, '');
   if (/https?:\/\//.test(text) || /\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon/.test(text)) no(f, 'talks to another site');
 }
 
-// 4. The look: flat paint and thick outlines (docs/ART.md)
+// 4. The look: flat paint and thick outlines (docs/game/AESTHETICS.md)
 for (const f of [...characters, ...themes]) {
   const text = strip(read('src/' + f)), bad = text.match(/<(linearGradient|radialGradient|filter|image|text)\b|\bblur\(|\sid="/);
   if (bad) no('src/' + f, 'flat posters only, no ' + bad[0].trim());
@@ -43,7 +61,19 @@ for (const f of [...characters, ...themes]) {
 
 // 5. Every theme and every character is complete
 globalThis.window = globalThis;
-for (const f of [...languages, 'core/music.js', ...characters, ...themes]) runInThisContext(read('src/' + f), { filename: f });
+const raw = { theme: [], character: [] };
+const keep = (kind, list, key) => { const add = list[key]; list[key] = make => add(K => { const d = make(K); raw[kind].push(d); return d; }); };
+for (const f of [...languages, 'core/music.js', ...characters, ...themes]) {
+  runInThisContext(read('src/' + f), { filename: f });
+  if (f === 'themes/_kit.js') keep('theme', globalThis.RowdyScenes, 'add');
+  if (f === 'characters/_kit.js') keep('character', globalThis.RowdyCast, 'add');
+}
+if (raw.theme.length !== globalThis.RowdyScenes.LIST.length || raw.character.length !== globalThis.RowdyCast.LIST.length) no('tools/guard.mjs', 'did not see every theme and character');
+const NEEDS = {
+  theme: 'id name group tokens look pet back front backdrop picture closed winnerBack winnerFront junk solid',
+  character: 'id name color light ink pattern symbol figure'
+};
+for (const kind in NEEDS) for (const d of raw[kind]) for (const k of NEEDS[kind].split(' ')) if (d[k] === undefined) no(kind + ' ' + d.id, 'has no "' + k + '"');
 const S = globalThis.RowdyScenes, Cast = globalThis.RowdyCast, Music = globalThis.RowdyMusic;
 const light = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
 const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
