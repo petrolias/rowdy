@@ -1,5 +1,6 @@
 // Saves the drawings of the game as plain pictures, so the look is never lost: node tools/export-art.mjs -> art/
-// The source of truth stays src/characters/, src/themes/, src/blocks/, src/graphics/ and src/drawing/art.js.
+// The source of truth stays src/characters/, src/themes/, src/blocks/, src/graphics/, src/drawing/art.js
+// and the look.js of skills, modes and mechanics.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { characters, themes } from '../src/files.mjs';
 import { runInThisContext } from 'node:vm';

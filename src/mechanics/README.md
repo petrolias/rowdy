@@ -1,6 +1,6 @@
 # Mechanics
 
-What a game type is made of. One file each; the file name is the id. A game type lists the ones it uses, with their numbers, in [balance.json](../balance/balance.json); they act in the order of their keys there. [core/mechanics.js](../core/mechanics.js) puts them together.
+What a game type is made of. One file each; the file name is the id. One that also shows something on the screen is a folder with `rules.js`, `look.js` and `words.json`. A game type lists the ones it uses, with their numbers, in [balance.json](../balance/balance.json); they act in the order of their keys there. [core/mechanics.js](../core/mechanics.js) puts them together.
 
 | Mechanic | What it does |
 |---|---|
@@ -28,8 +28,22 @@ What a game type is made of. One file each; the file name is the id. A game type
 
 A new moment of a match is a structural change: ask the owner.
 
+## look.js
+`Looks.add('mechanic', id, look)`. Any of these, and no other:
+
+| Key | |
+|---|---|
+| `events` | by event type (`attack:<kind>` for attacks): `function (ev, a)` |
+| `sounds`, `flights` | its sounds and flying things, by name |
+| `coming(match, p, a)` | what hangs over a window instead of the rows on the way |
+| `awning(mod, a)`, `inWindow(mod, a)` | what it builds on a window; `over(mod, player, a)` keeps it up to date |
+| `tick(match, a)` | every tick of a running match |
+| `label` | the name of the shared window |
+
+`a` is what the stage offers (`onStage` in `ui/page/55-events.js`).
+
 ## Add, remove
-Add a file here, give it to a game type in `balance.json` and explain its keys in [balance/README.md](../balance/README.md). To remove one, delete the file and its entries. Words, pictures and the HUD are still in the screens ([issue #81](https://github.com/petrolias/rowdy/issues/81), step 5).
+Add a file or folder here, give it to a game type in `balance.json` and explain its keys in [balance/README.md](../balance/README.md). To remove one, delete it and its entries.
 
 ## Checks
-The guard: the file is named after its id, every game type has exactly its `keys`, every skill's `needs` is given, rules never touch the page or chance. The golden replay: the same matches as before.
+The guard: the file or folder is named after its id, a folder has these three files and keys and its words in every language, every game type has exactly its `keys`, every skill's `needs` is given, rules never touch the page or chance. The golden replay: the same matches as before.

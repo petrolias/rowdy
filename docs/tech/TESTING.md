@@ -26,7 +26,8 @@ Bad examples for the newer ones: `test/guard.test.mjs`.
 - privacy: nothing talks to another site
 - `balance.json`: every key and no other, a description per game type, a README line per key
 - `blocks.json`: the five keys per block and no other, a square grid with one face cell, fewer than 20 blocks
-- languages: every visible name is translated; no Greek letters outside `src/lang/`
+- languages: every visible name is translated; no Greek letters outside `src/lang/`; the `words.json` files say every line in every language
+- skills, modes, mechanics: the files of their folder and the keys of `rules.js` and `look.js`
 - links: every Markdown link leads to a file
 - a pull request branch is named as [WORKFLOW.md](../WORKFLOW.md) says
 - `CHANGELOG.md` has the version of `package.json`

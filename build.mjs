@@ -16,10 +16,14 @@ const platform = globalThis.RowdyPlatform;
 let html = read('shell.html');
 const css = squeezeCss(styles.map(read).join('\n'));
 // JSON files are data: each goes into the page as the value of one global. Only balance.json has comments.
-const data = { 'balance/balance.json': ['RowdyBalance', numbers.parse], 'blocks/blocks.json': ['RowdyBlocks', JSON.parse] };
+const global = (name, parse) => s => `globalThis.${name} = ${JSON.stringify(parse(s))};`;
+const data = { 'balance/balance.json': global('RowdyBalance', numbers.parse), 'blocks/blocks.json': global('RowdyBlocks', JSON.parse) };
+// words.json of a skill, mode or mechanic: its lines go into the language packs
+const words = s => `(function (all) { for (var code in all) RowdyLang.more(code, all[code]); })(${JSON.stringify(JSON.parse(s))});`;
 const wrap = (name, s) => {
   if (/<\/script/i.test(s)) throw new Error(name + ' contains a closing script tag');
-  if (data[name]) s = `globalThis.${data[name][0]} = ${JSON.stringify(data[name][1](s))};`;
+  if (data[name]) s = data[name](s);
+  else if (name.endsWith('/words.json')) s = words(s);
   return `/* ---------- ${name} ---------- */\n${squeezeJs(s)}`;
 };
 const js = [...scripts.map(f => f === 'platforms/web.js' ? `platforms/${target}.js` : f).map(f => wrap(f, read(f))),

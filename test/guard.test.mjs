@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, CHARACTER_GROUPS } from '../tools/checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, badFolder, badShape, badWords, CHARACTER_GROUPS } from '../tools/checks.mjs';
 import { checkSettings } from '../tools/settings-shape.mjs';
 import numbers from '../src/balance/read.js';
 
@@ -72,4 +72,22 @@ test('a block with a wrong key, shape, face or code', () => {
   for (const bad of [{ ...good, plain: true }, { ...good, shape: ['XX', 'XX'] }, { ...good, shape: ['EE', 'XX'] },
     { ...good, shape: ['EX'] }, { ...good, color: 'red' }, { ...good, sleep: 'grin' }]) assert.strictEqual(badBlocks({ square: bad }).length, 1, JSON.stringify(bad));
   assert.strictEqual(badBlocks(Object.fromEntries(Array.from({ length: 20 }, (_, i) => ['b' + i, good]))).length, 1);
+});
+
+test('a skill, mode or mechanic that does not keep the shape of its folder', () => {
+  assert.ok(badFolder('skills', 'src/skills/x.js', null));
+  assert.ok(badFolder('modes', 'src/modes/x', ['look.js', 'rules.js']));
+  assert.strictEqual(badFolder('mechanics', 'src/mechanics/x.js', null), null);
+  assert.strictEqual(badFolder('skills', 'src/skills/x', ['look.js', 'rules.js', 'words.json']), null);
+  assert.strictEqual(badShape('mode look', { rule: 'a', shortRule: 'b', picture: 1 }).length, 0);
+  assert.strictEqual(badShape('mode look', { rule: 'a', picture: 1, colour: 2 }).length, 2);
+  assert.ok(badShape('mechanic look', {}).length);
+});
+
+test('words that are not in every language, or said twice', () => {
+  const good = { el: { 'Go {0}': 'x {0}' }, fr: { 'Go {0}': 'y {0}' } };
+  assert.deepStrictEqual(badWords(['el', 'fr'], ['Play'], { a: good }), []);
+  assert.strictEqual(badWords(['el', 'fr'], [], { a: { el: good.el } }).length, 1);
+  assert.strictEqual(badWords(['el', 'fr'], [], { a: good, b: { ...good, fr: { 'Go {0}': 'z {0}' } } }).length, 1);
+  assert.strictEqual(badWords(['el'], ['Play'], { a: { el: { Play: 'x' } } }).length, 1);
 });

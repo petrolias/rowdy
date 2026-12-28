@@ -55,29 +55,10 @@
     return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
       moving('turn', line_('M' + cx + ' ' + cy + 'v' + (-r * 0.7))) + line_('M' + cx + ' ' + cy + 'h' + r * 0.45);
   }
-  function potatoShape(cx, cy) {
-    return moving('shake', '<ellipse cx="' + cx + '" cy="' + cy + '" rx="20" ry="15" fill="#C98F4E" stroke="' + INK + '" stroke-width="3"/>' +
-      line_('M' + (cx + 8) + ' ' + (cy - 13) + 'q4 -10 14 -8') + '<circle cx="' + (cx + 24) + '" cy="' + (cy - 22) + '" r="5" fill="#FFDD55" stroke="' + INK + '" stroke-width="2"/>' +
-      '<circle cx="' + (cx - 6) + '" cy="' + (cy - 2) + '" r="3" fill="' + INK + '"/><circle cx="' + (cx + 6) + '" cy="' + (cy - 2) + '" r="3" fill="' + INK + '"/>' + line_('M' + (cx - 5) + ' ' + (cy + 6) + 'q5 4 10 0', INK, 2));
-  }
+  // what the looks of the skills and modes draw their little scenes with
+  var DRAW = { window_: window_, box_: box_, line_: line_, moving: moving, doll: doll, block_: block_, clockFace: clockFace };
 
-  function gamePicture(mode) {
-    var s = '';
-    if (mode === 'battle') {
-      s = window_(8, 30, 44, 56) + window_(108, 30, 44, 56) + doll(0, 8, 2, 44, 'happy') + doll(1, 108, 2, 44, 'sad') +
-        line_('M50 36Q80 6 110 40', INK, 3, ' stroke-dasharray="2 8"') + moving('fly', block_(2, 70, 14, 10)) + block_(3, 116, 66, 10) + block_(1, 110, 74, 10);
-    } else if (mode === 'clock') {
-      s = doll(0, 2, 40, 52, 'happy') + doll(1, 106, 40, 52, 'sad') + clockFace(80, 40, 28) + moving('fly', line_('M120 34q-10 -18 -26 -14m0 0l8 -6m-8 6l7 7'));
-    } else if (mode === 'potato') {
-      s = doll(0, 2, 40, 52, 'happy') + doll(1, 106, 40, 52, 'sad') + line_('M38 44Q80 2 122 44', INK, 3, ' stroke-dasharray="2 8"') + moving('toss', potatoShape(80, 28));
-    } else if (mode === 'solo') {
-      s = window_(58, 6, 64, 84) + doll(0, 2, 42, 52, 'happy') + moving('drop', block_(3, 66, 16, 11)) + block_(1, 66, 76, 11) + block_(2, 88, 67, 11);
-    } else {
-      s = window_(36, 6, 88, 84) + doll(0, -2, 48, 42, 'happy') + doll(1, 120, 48, 42, 'happy') + moving('drop', block_(3, 46, 16, 11)) +
-        moving('drop late', block_(2, 92, 28, 11)) + block_(1, 46, 76, 11) + block_(2, 92, 67, 11);
-    }
-    return svg_('0 0 160 96', s);
-  }
+  function gamePicture(mode) { return svg_('0 0 160 96', gameOf(mode).picture(DRAW)); }
 
   // the computer's four faces: sleepy, friendly, keen, cool
   function levelFace(level) {
@@ -92,19 +73,6 @@
   // what a skill does, in one little moving scene
   function skillPicture(id) {
     var s = window_(52, 6, 56, 84) + doll(0, 2, 44, 46, 'happy'), stack = block_(3, 56, 74, 10) + block_(2, 88, 68, 10) + block_(1, 60, 80, 10);
-    if (id === 'bomb') {
-      s += moving('gone', stack) + moving('shake', '<circle cx="80" cy="42" r="14" fill="' + INK + '"/>' + line_('M88 32q4 -10 12 -8') + '<circle cx="102" cy="23" r="5" fill="#FFDD55" stroke="' + INK + '" stroke-width="2"/>');
-    } else if (id === 'rush') {
-      s += stack + moving('drop', line_('M72 8v10M84 4v12M96 8v10') + block_(2, 74, 24, 11));
-    } else if (id === 'cloud') {
-      s += stack + moving('drift', '<path d="M58 60c-10 0-10-16 2-16c0-14 20-16 24-4c10-10 28-2 20 10c10 2 8 12-2 12z" fill="#fff" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
-        '<circle cx="74" cy="50" r="3" fill="' + INK + '"/><circle cx="88" cy="50" r="3" fill="' + INK + '"/>');
-    } else if (id === 'press') {
-      s += stack + moving('press', box_(52, 6, 56, 20, '#2F8F74', 3, 2) + line_('M66 13l8 4M94 13l-8 4M70 22h20'));
-    } else if (id === 'boomerang') {
-      s += stack + doll(1, 112, 44, 46, 'sad') + moving('back', '<path d="M66 38q20 -26 40 0l-9 5q-11 -13 -22 0z" fill="#F2882E" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>');
-    } else {
-      s += stack + clockFace(80, 40, 22) + moving('rise', line_('M118 34v20M108 44h20', INK, 6));
-    }
-    return svg_('0 0 160 96', s);
+    var scene = Looks.skill[id].picture(Object.assign({ stack: stack }, DRAW));
+    return svg_('0 0 160 96', s + scene);
   }

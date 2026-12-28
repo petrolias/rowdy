@@ -8,10 +8,59 @@ export function badBranch(name) {
 
 // Every registration call lives in the folder of its kind
 const HOMES = [['RowdyCast.add(', 'src/characters/'], ['RowdyScenes.add(', 'src/themes/'], ['RowdyScenes.addTune(', 'src/themes/'],
-  ['RowdySkills.add(', 'src/skills/'], ['RowdyMechanics.add(', 'src/mechanics/']];
+  ['RowdySkills.add(', 'src/skills/'], ['RowdyMechanics.add(', 'src/mechanics/'], ['RowdyModes.add(', 'src/modes/'],
+  ["Looks.add('skill'", 'src/skills/'], ["Looks.add('mode'", 'src/modes/'], ["Looks.add('mechanic'", 'src/mechanics/']];
 export function misplaced(file, code) {
   const wrong = HOMES.filter(([call, home]) => code.includes(call) && !file.startsWith(home)).map(([call, home]) => `calls ${call}…): move it to ${home}`);
   if (file.startsWith('src/characters/') && !/^src\/characters\/(\d\d-[a-z]+\.js|_kit\.js|_template\.js\.txt)$/.test(file)) wrong.push('only <nn>-<id>.js files belong in src/characters/');
+  return wrong;
+}
+
+// A skill, a mode and a mechanic with a screen part are folders: these three files, and nothing else
+export const ELEMENT_FILES = ['look.js', 'rules.js', 'words.json'];
+export function badFolder(kind, path, files) {
+  if (path.endsWith('.js') && !files) return kind === 'mechanics' ? null : `${kind} are folders with ${ELEMENT_FILES.join(', ')}`;
+  return files && files.join() !== ELEMENT_FILES.join() ? `holds ${ELEMENT_FILES.join(', ')} and nothing else` : null;
+}
+
+// The one fixed interface of each kind: the keys that must be there, and the ones that may be. No other.
+export const INTERFACES = {
+  'skill rules': ['id name needs target games use start tick end', 'lasting gravity spawnY wobble bot'],
+  'skill look': ['line icon picture', 'flat useSound sounds event lesson spin board'],
+  'skill board': ['step', 'event pile piece over top'],
+  'skill lesson': ['words key heard pile', ''],
+  'mode rules': ['name', ''],
+  'mode look': ['rule shortRule picture', 'more oldScores'],
+  'mechanic rules': ['', 'board start lock clear tick rise out end dropAtOnce'],
+  'mechanic look': ['', 'events sounds flights coming awning inWindow over tick label']
+};
+export function badShape(what, thing) {
+  if (!thing || typeof thing !== 'object') return [`has no ${what}`];
+  const [must, may] = INTERFACES[what].map(s => s.split(' ').filter(Boolean)), has = Object.keys(thing);
+  const wrong = [...must.filter(k => thing[k] === undefined).map(k => `${what} has no "${k}"`),
+    ...has.filter(k => !must.includes(k) && !may.includes(k)).map(k => `${what} has the unknown key "${k}"`)];
+  return wrong.length || has.length ? wrong : [`${what} is empty`];
+}
+
+// The words.json of each folder, on top of the language packs: every language, the same lines and gaps, no line twice.
+export function badWords(codes, shared, files) {
+  const wrong = [], seen = new Map(), gaps = s => (String(s).match(/\{\d\}/g) || []).sort().join('');
+  for (const [file, byCode] of Object.entries(files)) {
+    const lines = [...new Set(Object.values(byCode).flatMap(Object.keys))];
+    for (const code of Object.keys(byCode)) if (!codes.includes(code)) wrong.push(`${file}: there is no language "${code}"`);
+    for (const line of lines) {
+      for (const code of codes) {
+        const said = byCode[code]?.[line];
+        if (typeof said !== 'string' || !said.trim()) wrong.push(`${file}: ${code} does not say "${line}"`);
+        else if (gaps(said) !== gaps(line)) wrong.push(`${file}: ${code} "${line}" has other gaps`);
+        else if (/[<>]/.test(said)) wrong.push(`${file}: ${code} "${line}" holds markup`);
+      }
+      if (shared.includes(line)) wrong.push(`${file}: "${line}" is in src/lang/ too`);
+      const other = seen.get(line);
+      if (other && JSON.stringify(codes.map(c => files[other][c]?.[line])) !== JSON.stringify(codes.map(c => byCode[c]?.[line]))) wrong.push(`${file}: "${line}" says something else in ${other}`);
+      seen.set(line, file);
+    }
+  }
   return wrong;
 }
 

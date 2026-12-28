@@ -45,7 +45,7 @@
   function setPlayers(n) {
     settings.solo = n === 1; // one person plays against the computer in the second window, or Alone, or Together
     settings.players = Math.max(2, n);
-    if (n > 1 && settings.mode === 'solo') settings.mode = 'battle';
+    if (n > 1 && gameOf(settings.mode).alone) settings.mode = firstGame('rivals');
     saveSettings();
     Sound.play('ready');
     renderSetup();
@@ -77,8 +77,8 @@
         var name = level === 'none' ? 'Alone' : level.charAt(0).toUpperCase() + level.slice(1);
         var b = pick(levels, 'cpu' + level, settings.cpu === level, level === 'none' ? head(0) : levelFace(level), name, function () {
           settings.cpu = level;
-          if (level === 'none' && settings.mode !== 'coop') settings.mode = 'solo';
-          if (level !== 'none' && (settings.mode === 'solo' || settings.mode === 'coop')) settings.mode = 'battle';
+          if (level === 'none' && !gameOf(settings.mode).together) settings.mode = firstGame('alone');
+          if (level !== 'none' && !gameOf(settings.mode).rivals) settings.mode = firstGame('rivals');
           saveSettings();
           renderSetup();
         });

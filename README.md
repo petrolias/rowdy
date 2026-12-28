@@ -32,12 +32,14 @@ The game is on Cloudflare Workers (it was on Vercel before). After a merge to `m
 ```
 src/core         the engine, sound, music player, keys and controllers
 src/skills       bomb, rush, cloud, press, boomerang, clock: one file each
-src/mechanics    what a game type is made of: one file each
+src/mechanics    what a game type is made of
+src/modes        one folder per game type: rules, look, words
+src/skills       one folder per skill: rules, look, words
 src/balance      every number of the game, in one JSON file
 src/computer     the computer player
 src/themes       one folder per theme: theme.js, music.js
 src/characters   one file per character
-src/drawing      blocks and icons
+src/drawing      boards and icons
 src/ui           screens
 src/styles       looks of the screens
 src/lang         one file per language
@@ -55,9 +57,9 @@ Everything is made for this game and is drawn or composed in code.
 | Characters, three moods each | `src/characters` | `art/characters/*.svg` |
 | Themes: street, backdrop, card, winner, pet | `src/themes/*/theme.js` | `art/places/*.svg` |
 | Colours | `src/themes`, `src/characters` | `art/colours.json` |
-| Blocks and icons | `src/drawing/art.js` | |
+| Blocks and icons | `src/graphics`, `src/drawing/art.js`, `src/skills/*/look.js` | |
 | Tunes | `src/themes/*/music.js` | |
-| Sound effects | `src/core/sound.js` | |
+| Sound effects | `src/core/sound.js`, `look.js` of skills and mechanics | |
 | Fonts: Gasoek One, Atkinson Hyperlegible | SIL Open Font License 1.1 | `src/styles/00-fonts.css` |
 
 `node tools/export-art.mjs` refreshes `art/`.

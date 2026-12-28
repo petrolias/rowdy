@@ -1,7 +1,7 @@
 /* Rowdy engine: pure, deterministic rules. No DOM, no clock, no Math.random.
  * Everything inside a match is plain JSON, so it can be saved and resumed mid-game.
  * One call to step() is one tick (60 per second). All durations are in ticks.
- * The parts: pieces.js, board.js, junk.js, pocket.js, falling.js, mechanics.js here; src/skills/, src/mechanics/, src/balance/. */
+ * The parts: pieces.js, board.js, junk.js, pocket.js, falling.js, mechanics.js here; src/skills/, src/mechanics/, src/modes/, src/balance/. */
 (function () {
   'use strict';
 
@@ -17,6 +17,7 @@
   var BALANCE = globalThis.RowdyBalance || require('../balance/read.js').load();
   var SKILL_FILES = globalThis.RowdySkills || require('../skills/_list.js');
   var MECHANIC_FILES = globalThis.RowdyMechanics || require('../mechanics/_list.js');
+  var MODE_FILES = globalThis.RowdyModes || require('../modes/_list.js');
 
   // B: the numbers of src/balance/balance.json, or another set shaped like it
   function build(game, B) {
@@ -63,9 +64,20 @@
     K.SKILL_LIST = SKILL_FILES.list.map(function (file) { return file.make(K); });
     K.SKILLS = {};
     K.SKILL_LIST.forEach(function (skill) { K.SKILLS[skill.id] = skill; });
+    K.LASTING = K.SKILL_LIST.filter(function (skill) { return skill.lasting; });
     var RULES = K.RULES = {};
     B.gameTypes.forEach(function (gameType) { RULES[gameType.id] = K.assemble(gameType, MECHANIC_FILES); });
     var MODES = B.gameTypes.map(function (gameType) { return gameType.id; });
+    // what the screens need to know about each game type, so that they never ask for one by name
+    var GAMES = B.gameTypes.map(function (type) {
+      if (!MODE_FILES.list[type.id]) throw new Error('there is no mode "' + type.id + '"');
+      var skills = {};
+      Object.keys(type.skills).forEach(function (set) { skills[set] = Object.keys(type.skills[set]); });
+      return {
+        id: type.id, name: MODE_FILES.list[type.id].name, players: type.players.slice(), stars: type.stars || null,
+        board: !!RULES[type.id].board, mechanics: Object.keys(type.mechanics), skills: skills
+      };
+    });
 
     var H = K.H, W = K.W, HIDDEN = K.HIDDEN, LEVEL_TICKS = sec(common.fall.secondsPerLevel);
 
@@ -97,7 +109,7 @@
       var player = {
         id: id, alive: true, place: null, easy: easy,
         score: 0, nextGoods: [],
-        effects: { rush: null, cloud: null, press: null },
+        effects: {},
         piece: null, next: [], state: 'wait', timer: 0,
         clearRows: [], streak: 0, target: match.shared || count < 2 ? null : (id + 1) % count,
         queue: [], clock: null, solidOwed: 0,
@@ -113,6 +125,7 @@
           bestStreak: 0, cellsLocked: 0, cellsAdded: 0, cellsRemoved: 0
         }
       };
+      K.LASTING.forEach(function (skill) { player.effects[skill.id] = null; });
       // Own bricks for everybody, unless the balance says this game gives all the same.
       if (!gameTypes[match.mode].sameBricksForAll) player.rngPiece = (seed + id * 0x6C8E9CF5) >>> 0;
       if (!match.shared) { // in Together the board is the shared one
@@ -268,6 +281,7 @@
       TICK_HZ: K.TICK_HZ, W: W, H: H, HIDDEN: HIDDEN,
       ACTION: ACTION, CELL: CELL,
       MODES: MODES,
+      GAMES: GAMES,
       // plain: a block of the first set
       PIECES: !game.keys ? game.pieces : game.pieces.map(function (p) {
         return { id: p.id, name: p.name, shape: p.shape, plain: sets[setIds[0]].bag.indexOf(p.id) >= 0 };
@@ -275,7 +289,9 @@
       BLOCK_SETS: setIds.map(function (id) { var s = sets[id]; return { id: id, name: s.name, potatoTo: s.potatoTo, blocks: s.bag.slice() }; }),
       setId: setId,
       upgrade: upgrade,
-      SKILLS: K.SKILL_LIST.map(function (s) { return { id: s.id, name: s.name, target: s.target, games: s.games.slice() }; }),
+      SKILLS: K.SKILL_LIST.map(function (s) {
+        return { id: s.id, name: s.name, target: s.target, games: s.games.slice(), bot: s.bot || null, wobble: s.wobble || null };
+      }),
       createMatch: createMatch,
       step: step,
       cellsOf: K.cellsOf,

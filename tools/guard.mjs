@@ -1,11 +1,12 @@
 // node tools/guard.mjs: the house rules a machine can check. Runs before every commit, on GitHub and before every Cloudflare build.
 // The rules in words are in docs/agents/. Add a rule here as soon as somebody has to repeat it.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { runInThisContext } from 'node:vm';
-import { scripts, page, styles, characters, themes, graphics, languages, rules, platforms } from '../src/files.mjs';
+import { scripts, page, styles, characters, themes, graphics, languages, rules, platforms, words, looks } from '../src/files.mjs';
 import numbers from '../src/balance/read.js';
 import { checkSettings } from './settings-shape.mjs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, CHARACTER_GROUPS } from './checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, badFolder, badShape, badWords, CHARACTER_GROUPS } from './checks.mjs';
 
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
 const no = (file, what) => wrong.push(`${file}: ${what}`);
@@ -46,12 +47,16 @@ for (const f of characters.filter(f => !f.includes('/_'))) {
   const id = (f.match(/^characters\/\d\d-([a-z]+)\.js$/) || [])[1];
   if (!id || !new RegExp(`\\bid: '${id}'`).test(read('src/' + f))) no('src/' + f, 'a character file is named <nn>-<id>.js after its id');
 }
-for (const [kind, call] of [['skills', 'RowdySkills.add'], ['mechanics', 'RowdyMechanics.add']]) for (const f of walk('src/' + kind)) {
-  const name = f.slice(f.lastIndexOf('/') + 1);
-  if (f !== `src/${kind}/${name}`) no(f, kind + ' are single files, without folders');
-  else if (!name.startsWith('_') && name !== 'README.md' && added(f, call) + '.js' !== name) no(f, 'is named after the id it adds with ' + call);
+for (const [kind, call, look] of [['skills', 'RowdySkills.add', 'skill'], ['modes', 'RowdyModes.add', 'mode'], ['mechanics', 'RowdyMechanics.add', 'mechanic']]) {
+  for (const e of readdirSync(new URL(`src/${kind}/`, root), { withFileTypes: true })) {
+    if (e.name.startsWith('_') || e.name === 'README.md') continue;
+    const path = `src/${kind}/${e.name}`, files = e.isDirectory() ? walk(path).map(f => f.slice(path.length + 1)).sort() : null;
+    const bad = badFolder(kind, path, files);
+    if (bad) no(path, bad);
+    else if (!files) { if (added(path, call) + '.js' !== e.name) no(path, 'is named after the id it adds with ' + call); }
+    else if (added(path + '/rules.js', call) !== e.name || !read(path + '/look.js').includes(`RowdyLooks.add('${look}', '${e.name}'`) && !read(path + '/look.js').includes(`Looks.add('${look}', '${e.name}'`)) no(path, `rules.js and look.js add the id "${e.name}"`);
+  }
 }
-
 for (const f of code) if (f.endsWith('.js') || f.endsWith('.txt')) for (const what of misplaced(f, strip(read(f)))) no(f, what);
 
 // 3. Nothing from other sites, nothing about the player leaves the device
@@ -115,6 +120,41 @@ for (const w of [...S.LIST.map(s => s.name), ...(S.GROUPS || []).map(g => g.name
 let settings = null;
 try { settings = numbers.parse(read('src/balance/balance.json')); } catch (e) { no('src/balance/balance.json', 'does not parse: ' + e.message); }
 if (settings) for (const what of checkSettings(settings, read('src/balance/README.md'))) no('src/balance/balance.json', what);
+
+// every skill, mode and mechanic has the keys of its kind, and what it says is in every language
+const need = createRequire(import.meta.url);
+const Looks = need('../src/drawing/looks.js');
+for (const f of looks.slice(1)) runInThisContext(read('src/' + f), { filename: f });
+const lines = words.filter(f => existsSync(new URL('src/' + f, root)));
+const byFile = {};
+for (const f of lines) try { byFile['src/' + f] = JSON.parse(read('src/' + f)); } catch (e) { no('src/' + f, 'does not parse: ' + e.message); }
+const codes = languages.slice(1).map(f => f.slice('lang/'.length, -'.js'.length));
+for (const what of badWords(codes, keys, byFile)) no('words', what);
+const known = new Set([...keys, ...Object.values(byFile).flatMap(w => Object.values(w).flatMap(Object.keys))]);
+const said = (at, w) => { if (w !== undefined && !known.has(w)) no(at, `"${w}" is not translated yet`); };
+if (settings) {
+  const K = { common: settings.common, gameTypes: {}, H: 0, sec: s => s * 60, randomInt: () => 0 };
+  const skills = need('../src/skills/_list.js').list, modes = need('../src/modes/_list.js').list, mechanics = need('../src/mechanics/_list.js').list;
+  for (const file of skills) {
+    const at = 'src/skills/' + file.id, skill = file.make(K), look = Looks.skill[file.id];
+    for (const what of [...badShape('skill rules', skill), ...badShape('skill look', look),
+      ...(look?.board ? badShape('skill board', look.board) : []), ...(look?.lesson ? badShape('skill lesson', look.lesson) : [])]) no(at, what);
+    said(at, skill.name); said(at, look?.line); said(at, look?.lesson?.words);
+  }
+  for (const [id, mode] of Object.entries(modes)) {
+    const at = 'src/modes/' + id, look = Looks.mode[id];
+    for (const what of [...badShape('mode rules', mode), ...badShape('mode look', look)]) no(at, what);
+    said(at, mode.name); said(at, look?.rule); said(at, look?.more);
+    if (typeof look?.shortRule === 'string') said(at, look.shortRule);
+    else for (const set of Object.values(settings.blockSets)) said(at, look?.shortRule?.(set));
+  }
+  const numbersOf = id => settings.gameTypes.map(t => t.mechanics[id]).find(Boolean) || {};
+  for (const [id, file] of Object.entries(mechanics)) {
+    const at = 'src/mechanics/' + id, look = Looks.mechanic[id];
+    for (const what of [...badShape('mechanic rules', file.make(K, numbersOf(id))), ...(look ? badShape('mechanic look', look) : [])]) no(at, what);
+    said(at, look?.label);
+  }
+}
 
 // the blocks have their keys, one face cell each, and codes below the solid and junk cells
 try { for (const what of badBlocks(JSON.parse(read('src/blocks/blocks.json')))) no('src/blocks/blocks.json', what); } catch (e) { no('src/blocks/blocks.json', 'does not parse: ' + e.message); }

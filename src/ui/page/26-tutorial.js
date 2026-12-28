@@ -6,15 +6,26 @@
     { words: 'Tap an arrow to move.', glow: ['left', 'right'], done: 'move' },
     { words: 'Now turn the piece.', glow: ['turn'], done: 'turn' },
     { words: 'Slam it down!', glow: ['slam'], done: 'slam' },
-    { words: 'Fill the gap to clear the row.', glow: ['left', 'right', 'slam'], done: 'clear' },
-    { words: 'Tap the bomb!', glow: ['bomb'], done: 'bomb' }
+    { words: 'Fill the gap to clear the row.', glow: ['left', 'right', 'slam'], done: 'clear' }
   ];
   var TUT_BUTTONS = [['left', 'left', 'Left', ACT.LEFT], ['right', 'right', 'Right', ACT.RIGHT], ['turn', 'turn', 'Turn', ACT.TURN],
-    ['slam', 'slam', 'Slam', ACT.SLAM], ['bomb', 'bomb', 'Bomb', 0]];
+    ['slam', 'slam', 'Slam', ACT.SLAM]];
   var tut = null;
 
+  // practice is played in the first game against a rival. A skill of it that has a lesson comes last
+  var TUT_GAME = gameOf(firstGame('rivals'));
+  var TUT_SKILL = SKILLS.filter(function (s) {
+    return Looks.skill[s.id].lesson && TUT_GAME.skills[Engine.BLOCK_SETS[0].id].indexOf(s.id) >= 0;
+  })[0];
+  var TUT_LESSON = TUT_SKILL && Looks.skill[TUT_SKILL.id].lesson;
+  if (TUT_SKILL) {
+    LESSONS.push({ words: TUT_LESSON.words, glow: [TUT_SKILL.id], done: TUT_SKILL.id });
+    TUT_BUTTONS.push([TUT_SKILL.id, TUT_SKILL.id, TUT_SKILL.name, 0]); // 0: it uses the pocket
+  }
+  function isSkillButton(name) { return !!TUT_SKILL && name === TUT_SKILL.id; }
+
   function practiceMatch() {
-    var match = Engine.createMatch({ mode: 'battle', blocks: Engine.BLOCK_SETS[0].id, players: [{}, {}], seed: 7, skills: false });
+    var match = Engine.createMatch({ mode: TUT_GAME.id, blocks: Engine.BLOCK_SETS[0].id, players: [{}, {}], seed: 7, skills: false });
     var rest = match.players[1]; // nobody plays the other window
     rest.piece = null; rest.timer = 1e9;
     match.nextSqueezeTick = 1e9;
@@ -58,7 +69,7 @@
 
   function tutPress(name) {
     if (!tut || tut.step >= LESSONS.length) return;
-    if (name === 'bomb') tut.use = 0;
+    if (isSkillButton(name)) tut.use = 0;
     else TUT_BUTTONS.forEach(function (d) { if (d[0] === name) tut.pressed |= d[3]; });
   }
 
@@ -84,10 +95,10 @@
       // a flat piece two steps to the right of the gap clears the bottom row
       cells(match, function (x, y) { return y === last && (x < 1 || x > 4); });
       if (p.piece) { p.piece.type = 1; p.piece.rot = 0; p.piece.x = 3; }
-    } else if (lesson.done === 'bomb') {
-      cells(match, function (x, y) { return y > last - 3 && x !== (y * 4) % Engine.W; });
+    } else if (isSkillButton(lesson.done)) {
+      cells(match, function (x, y) { return TUT_LESSON.pile(x, y, last, Engine.W); });
       p.pocket.length = 0;
-      p.pocket.push('bomb');
+      p.pocket.push(TUT_SKILL.id);
     } else cells(match, function () { return false; });
   }
 
@@ -97,7 +108,7 @@
     TUT_BUTTONS.forEach(function (d) {
       var b = tut.buttons[d[0]], on = !!lesson && lesson.glow.indexOf(d[0]) >= 0;
       setClass(b, 'glow', on);
-      show(b, d[0] !== 'bomb' || (!!lesson && lesson.done === 'bomb'));
+      show(b, !isSkillButton(d[0]) || (!!lesson && lesson.done === d[0]));
     });
     if (lesson) {
       words(tut.words, lesson.words);
@@ -142,7 +153,7 @@
       else if (ev.type === 'turn') Sound.play('turn');
       else if (ev.type === 'move' && ev.dx) Sound.play('move');
       else if (ev.type === 'clear') Sound.play('clear', ev.n);
-      else if (ev.type === 'bomb') Sound.play('blast');
+      else if (TUT_SKILL && ev.type === TUT_SKILL.id) Sound.play(TUT_LESSON.heard);
       if (!lesson || t.wait) return;
       var done = ev.type === lesson.done && (ev.type !== 'move' || ev.dx);
       if (done) { t.wait = 45; tutCheer(); }
@@ -170,7 +181,7 @@
     else if (e.code === 'ArrowRight' || e.code === keys.RIGHT) name = 'right';
     else if (e.code === 'ArrowUp' || e.code === keys.TURN || e.code === keys.TURNL) name = 'turn';
     else if (e.code === 'ArrowDown' || e.code === 'Space' || e.code === keys.SLAM) name = 'slam';
-    else if (e.code === keys.USE || e.code === 'KeyB') name = 'bomb';
+    else if (TUT_SKILL && (e.code === keys.USE || e.code === TUT_LESSON.key)) name = TUT_SKILL.id;
     // Enter and Space keep working on the buttons themselves
     if (!name || (e.code === 'Space' && document.activeElement && document.activeElement.tagName === 'BUTTON')) return;
     e.preventDefault();

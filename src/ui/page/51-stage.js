@@ -20,7 +20,7 @@
   }
 
   function skillsOn(s) { return s.skills !== false && s.goodies !== false; }
-  function together(s) { return (s || session.settings).mode === 'coop'; }
+  function together(s) { return gameOf((s || session.settings).mode).together; }
 
   var keyLabels = {};
   function keyLabel(code) {
@@ -139,15 +139,14 @@
     // only shown when the head had no room left for the symbol
     if (!together()) svg(mod.awning, Art.symbol(p, 14)).classList.add('badge', 'awnsym');
     mod.coming = el('div', 'coming', mod.awning);
-    if (s.mode === 'clock') mod.clock = el('div', 'clock', mod.awning);
+    atMechanics(s.mode, 'awning', mod);
 
     mod.win = el('div', 'win', root);
     mod.canvas = el('canvas', 'board', mod.win);
     mod.canvas.setAttribute('role', 'img');
-    ariaLabel(mod.canvas, together() ? 'The window you share' : who(p) + '’s board');
+    ariaLabel(mod.canvas, together() ? windowName(s.mode) : who(p) + '’s board');
     mod.board = Art.createBoard(mod.canvas, together() ? session.cols : COLS);
-    mod.squeeze = el('div', 'squeeze', mod.win, 'Squeeze! The floor is rising.');
-    mod.squeeze.hidden = true;
+    atMechanics(s.mode, 'inWindow', mod);
     mod.count = el('div', 'count', mod.win);
     mod.count.hidden = true;
     if (!together()) buildWaiting(mod);
@@ -255,7 +254,7 @@
     $('stage').insertBefore(session.cheer, $('mods'));
     for (var p = 0; p < s.players; p++) session.mods.push(buildModule(p));
     if (together()) {
-      session.cols = Engine.createMatch({ mode: 'coop', players: s.players, seed: 1 }).shared.cols;
+      session.cols = Engine.createMatch({ mode: s.mode, players: s.players, seed: 1 }).shared.cols;
       var shared = { p: 0, root: el('div', 'mod shared', $('mods')), cache: {}, chips: [] };
       buildScreen(shared);
     }
@@ -300,7 +299,7 @@
     forgetDrawn();
     session.screens.forEach(function (mod) {
       mod.squeezeUntil = 0;
-      mod.squeeze.hidden = true;
+      if (mod.squeeze) mod.squeeze.hidden = true;
     });
     paintPlace();
     shareRound();
@@ -308,7 +307,7 @@
 
   function startStage() {
     var s = copy(settings);
-    if (oneNoCpu()) { s.solo = false; s.players = 1; if (s.mode !== 'coop') s.mode = 'solo'; }
+    if (oneNoCpu()) { s.solo = false; s.players = 1; if (!gameOf(s.mode).together) s.mode = firstGame('alone'); }
     count('/play/' + s.mode + '/' + s.players + '-players-' + s.kind);
     openStage(s);
     newRound();

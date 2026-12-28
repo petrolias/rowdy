@@ -108,10 +108,11 @@
     var tall = height(E, W, field.board);
     var full = pocket.length >= 3;
     for (var i = 0; i < pocket.length; i++) {
-      var id = pocket[i];
-      if (id === 'bomb') { if (tall >= (level.next ? 8 : 10)) return i; }
-      else if (id === 'clock') { if (me.clock < 45 * 60 || full) return i; }
-      else if (id !== 'boomerang') {
+      var id = pocket[i], skill = E.SKILLS.filter(function (s) { return s.id === id; })[0];
+      if (!skill) continue;
+      if (skill.bot) { // the skill says itself when
+        if (skill.bot(level, { match: match, me: me, tall: tall, full: full })) return i;
+      } else if (skill.target === 'rival') { // once on a rival who does not have it yet
         var rival = me.target === null ? null : match.players[me.target];
         if (rival && !rival.effects[id]) return i;
       }
@@ -134,7 +135,9 @@
       // a tall pile makes everybody but the best hurry and misjudge
       var scared = tall > E.H - E.HIDDEN - 6 && level.wobble > 0;
       brain.mood = scared ? 0.75 : 1;
-      brain.goal = choose(E, match, p, level, level.wobble * (scared ? 1.4 : 1) + (me.effects.cloud ? level.wobble + 2 : 0));
+      var blind = 0; // what a skill on it takes from its judgement
+      E.SKILLS.forEach(function (s) { if (s.wobble && me.effects[s.id]) blind += s.wobble(level); });
+      brain.goal = choose(E, match, p, level, level.wobble * (scared ? 1.4 : 1) + blind);
       brain.tries = 0;
       brain.step = 0;
       brain.sure = false;

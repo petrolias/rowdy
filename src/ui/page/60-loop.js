@@ -18,8 +18,7 @@
     var m = session.match;
     var events = Engine.step(m, inputs);
     handle(events, now);
-    if (m.mode === 'clock' && m.tick % 60 === 0 && m.players.some(function (pl) { return pl.alive && pl.clock < 600; })) Sound.play('tick');
-    if (m.mode === 'potato' && m.bomb && m.bomb.live && m.bomb.fuse <= 300 && m.bomb.fuse > 0 && m.bomb.fuse % 60 === 0) Sound.play('tick');
+    mechanicLooks(m.mode).forEach(function (look) { if (look.tick) look.tick(m, onStage(now)); });
     if (m.over) endRound();
   }
 

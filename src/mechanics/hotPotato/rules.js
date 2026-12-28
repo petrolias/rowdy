@@ -39,7 +39,7 @@ RowdyMechanics.add('hotPotato', { keys: ['rivalFuseSecondsCut', 'gapSeconds', 'f
   }
 
   // To the next living rival or to any of them: the block set says which (potatoTo).
-  // A boomerang throws it straight back.
+  // A skill on guard in that pocket throws it straight back.
   function passBomb(match, holder, events) {
     var bomb = match.bomb, n = match.players.length, rivals = [];
     bomb.fuse = Math.max(bomb.fuse, MIN_FUSE);
@@ -48,7 +48,7 @@ RowdyMechanics.add('hotPotato', { keys: ['rivalFuseSecondsCut', 'gapSeconds', 'f
     var j = rivals[K.sets[match.blocks].potatoTo === 'next' ? 0 : randomInt(match, 'rngMode', rivals.length)];
     match.players[holder].stats.sent++;
     events.push({ type: 'attack', p: holder, to: j, kind: 'potato', amount: bomb.fuse });
-    if (!K.boomerang(match, match.players[j], holder, 'potato', events)) bomb.holder = j;
+    if (!K.guard(match, match.players[j], holder, 'potato', events)) bomb.holder = j;
   }
 
   return {

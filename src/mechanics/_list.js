@@ -1,4 +1,5 @@
-/* The mechanics: what a game type is made of. Every other file in this folder adds one. All have the same shape:
+/* The mechanics: what a game type is made of. A file here adds one, or the rules.js of a folder when the mechanic
+ * also shows something on the screen. All have the same shape:
  *   RowdyMechanics.add(id, { keys, gives }, make)
  *   keys: the numbers it needs in its entry of a game type in src/balance/balance.json (all of them, no other)
  *   gives: what it brings that a skill may need (skill `needs`)
@@ -17,7 +18,8 @@
   globalThis.RowdyMechanics = RowdyMechanics;
   if (typeof module !== 'undefined' && module.exports) { // in tests
     module.exports = RowdyMechanics;
-    require('node:fs').readdirSync(__dirname).filter(function (f) { return f.endsWith('.js') && f[0] !== '_'; }).sort()
-      .forEach(function (f) { require('./' + f); });
+    require('node:fs').readdirSync(__dirname, { withFileTypes: true }).filter(function (f) { return f.name[0] !== '_'; })
+      .map(function (f) { return f.isDirectory() ? f.name + '/rules.js' : f.name; }).filter(function (f) { return f.endsWith('.js'); })
+      .sort().forEach(function (f) { require('./' + f); });
   }
 })();

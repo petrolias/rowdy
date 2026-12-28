@@ -1,0 +1,152 @@
+{
+ "ar": {
+  "Battle": "معركة",
+  "Clear a row and it lands on a rival.": "املأ صفًا ليسقط عند منافس.",
+  "Clear rows to send them next door.": "املأ الصفوف لترسلها إلى الجار."
+ },
+ "bg": {
+  "Battle": "Битка",
+  "Clear a row and it lands on a rival.": "Изчисти ред и той отива при съперник.",
+  "Clear rows to send them next door.": "Чисти редове и ги пращай на съседа."
+ },
+ "cs": {
+  "Battle": "Bitva",
+  "Clear a row and it lands on a rival.": "Složíš řadu a přistane u soupeře.",
+  "Clear rows to send them next door.": "Skládej řady a posílej je sousedům."
+ },
+ "da": {
+  "Battle": "Kamp",
+  "Clear a row and it lands on a rival.": "Fyld en række, så lander den hos en modspiller.",
+  "Clear rows to send them next door.": "Fyld rækker og send dem til naboen."
+ },
+ "de": {
+  "Battle": "Kampf",
+  "Clear a row and it lands on a rival.": "Räum eine Reihe ab und sie landet beim Gegner.",
+  "Clear rows to send them next door.": "Räum Reihen ab und schick sie nach nebenan."
+ },
+ "el": {
+  "Battle": "Μάχη",
+  "Clear a row and it lands on a rival.": "Καθάρισε μια γραμμή και πάει στον αντίπαλο.",
+  "Clear rows to send them next door.": "Καθάρισε γραμμές για να τις στείλεις δίπλα."
+ },
+ "es": {
+  "Battle": "Batalla",
+  "Clear a row and it lands on a rival.": "Completa una fila y le cae a un rival.",
+  "Clear rows to send them next door.": "Completa filas para enviarlas al de al lado."
+ },
+ "fi": {
+  "Battle": "Taistelu",
+  "Clear a row and it lands on a rival.": "Tyhjennä rivi, niin se menee vastustajalle.",
+  "Clear rows to send them next door.": "Tyhjennä rivejä ja lähetä ne naapurille."
+ },
+ "fr": {
+  "Battle": "Bataille",
+  "Clear a row and it lands on a rival.": "Remplis une ligne et elle tombe chez un rival.",
+  "Clear rows to send them next door.": "Remplis des lignes pour les envoyer à côté."
+ },
+ "he": {
+  "Battle": "קרב",
+  "Clear a row and it lands on a rival.": "מלאו שורה והיא תנחת אצל יריב.",
+  "Clear rows to send them next door.": "מלאו שורות כדי לשלוח אותן לשכן."
+ },
+ "hi": {
+  "Battle": "मुकाबला",
+  "Clear a row and it lands on a rival.": "एक लाइन भरो, वह विरोधी पर गिरेगी।",
+  "Clear rows to send them next door.": "लाइनें भरो और बगल में भेजो।"
+ },
+ "hu": {
+  "Battle": "Csata",
+  "Clear a row and it lands on a rival.": "Tölts ki egy sort, és az ellenfélnél landol.",
+  "Clear rows to send them next door.": "Tölts ki sorokat, és küldd át a szomszédnak."
+ },
+ "id": {
+  "Battle": "Tarung",
+  "Clear a row and it lands on a rival.": "Penuhi satu baris dan ia jatuh ke lawan.",
+  "Clear rows to send them next door.": "Penuhi baris untuk mengirimnya ke sebelah."
+ },
+ "it": {
+  "Battle": "Battaglia",
+  "Clear a row and it lands on a rival.": "Completa una riga e finisce da un rivale.",
+  "Clear rows to send them next door.": "Completa righe per mandarle al vicino."
+ },
+ "ja": {
+  "Battle": "バトル",
+  "Clear a row and it lands on a rival.": "1列けすと、あいてに落ちるよ。",
+  "Clear rows to send them next door.": "列をけして、となりに送ろう。"
+ },
+ "ko": {
+  "Battle": "대결",
+  "Clear a row and it lands on a rival.": "한 줄을 지우면 상대에게 떨어져요.",
+  "Clear rows to send them next door.": "줄을 지워 옆집에 보내요."
+ },
+ "nl": {
+  "Battle": "Gevecht",
+  "Clear a row and it lands on a rival.": "Maak een rij vol en hij belandt bij een rivaal.",
+  "Clear rows to send them next door.": "Maak rijen vol en stuur ze naar de buren."
+ },
+ "no": {
+  "Battle": "Kamp",
+  "Clear a row and it lands on a rival.": "Fyll en rad, så havner den hos en motspiller.",
+  "Clear rows to send them next door.": "Fyll rader og send dem til naboen."
+ },
+ "pl": {
+  "Battle": "Bitwa",
+  "Clear a row and it lands on a rival.": "Ułóż rząd, a trafi do rywala.",
+  "Clear rows to send them next door.": "Układaj rzędy i wysyłaj je obok."
+ },
+ "pt": {
+  "Battle": "Batalha",
+  "Clear a row and it lands on a rival.": "Completa uma linha e ela cai num rival.",
+  "Clear rows to send them next door.": "Completa linhas para as enviar ao lado."
+ },
+ "ro": {
+  "Battle": "Bătălie",
+  "Clear a row and it lands on a rival.": "Completează un rând și ajunge la un rival.",
+  "Clear rows to send them next door.": "Completează rânduri ca să le trimiți vecinului."
+ },
+ "ru": {
+  "Battle": "Битва",
+  "Clear a row and it lands on a rival.": "Убери ряд, и он попадёт сопернику.",
+  "Clear rows to send them next door.": "Убирай ряды и отправляй их соседу."
+ },
+ "sr": {
+  "Battle": "Битка",
+  "Clear a row and it lands on a rival.": "Очисти ред и он слеће код противника.",
+  "Clear rows to send them next door.": "Чисти редове и шаљи их комшији."
+ },
+ "sv": {
+  "Battle": "Kamp",
+  "Clear a row and it lands on a rival.": "Fyll en rad så hamnar den hos en motspelare.",
+  "Clear rows to send them next door.": "Fyll rader och skicka dem till grannen."
+ },
+ "th": {
+  "Battle": "ต่อสู้",
+  "Clear a row and it lands on a rival.": "เคลียร์หนึ่งแถว แล้วแถวจะไปหาคู่แข่ง",
+  "Clear rows to send them next door.": "เคลียร์แถวเพื่อส่งให้ข้างบ้าน"
+ },
+ "tr": {
+  "Battle": "Savaş",
+  "Clear a row and it lands on a rival.": "Bir sıra doldur, rakibe gitsin.",
+  "Clear rows to send them next door.": "Sıra doldur, yana gönder."
+ },
+ "uk": {
+  "Battle": "Битва",
+  "Clear a row and it lands on a rival.": "Прибери ряд, і він дістанеться супернику.",
+  "Clear rows to send them next door.": "Прибирай ряди й надсилай їх сусідові."
+ },
+ "vi": {
+  "Battle": "Đối đầu",
+  "Clear a row and it lands on a rival.": "Xóa một hàng và nó rơi sang đối thủ.",
+  "Clear rows to send them next door.": "Xóa hàng để gửi sang bên."
+ },
+ "zh-Hant": {
+  "Battle": "對戰",
+  "Clear a row and it lands on a rival.": "消掉一行，它會落到對手那裡。",
+  "Clear rows to send them next door.": "消行送給鄰居。"
+ },
+ "zh": {
+  "Battle": "对战",
+  "Clear a row and it lands on a rival.": "消掉一行，它会落到对手那里。",
+  "Clear rows to send them next door.": "消行送给邻居。"
+ }
+}

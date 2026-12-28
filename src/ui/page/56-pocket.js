@@ -1,6 +1,5 @@
 /* the pocket: three big places for skills. A tap uses one; on keys and controllers the item key uses the marked one */
 
-  var SKILL_WORDS = { bomb: 'Bomb', rush: 'Rush', cloud: 'Cloud', press: 'Press', boomerang: 'Boomerang', clock: 'Clock' };
   var MARK_HOLD = 18; // ticks of holding the item key before the mark moves on
 
   function pocketOf(p) {
@@ -64,7 +63,7 @@
       if (b.getAttribute('data-skill') !== (id || '')) {
         b.setAttribute('data-skill', id || '');
         b.innerHTML = id ? Art.skill(id, 32) : '';
-        ariaLabel(b, id ? who(mod.p) + ' use ' + SKILL_WORDS[id].toLowerCase() : who(mod.p) + ' empty pocket');
+        ariaLabel(b, id ? who(mod.p) + ' use ' + skillOf(id).name.toLowerCase() : who(mod.p) + ' empty pocket');
       }
       setClass(b, 'empty', !id);
       setClass(b, 'marked', i === mark && !!id);

@@ -10,7 +10,7 @@
   function validMatch(m, players) {
     return !!m && m.v === 2 && Array.isArray(m.players) && m.players.length === players &&
       Engine.MODES.indexOf(m.mode) >= 0 && typeof m.tick === 'number' &&
-      (m.mode === 'coop' ? !!m.shared && validField(m.shared, m.shared.cols * Engine.H) : !m.shared) &&
+      (gameOf(m.mode).together ? !!m.shared && validField(m.shared, m.shared.cols * Engine.H) : !m.shared) &&
       m.players.every(function (p) {
         return p && (m.shared || validField(p, Engine.W * Engine.H)) && p.effects && Array.isArray(p.next) && p.stats;
       });
@@ -23,7 +23,7 @@
     session.flights = [];
     if (fx) fx.clear();
     session.screens.forEach(function (mod) { mod.squeezeUntil = 0; });
-    Art.setLevel(m.mode === 'coop' ? m.level : 0);
+    Art.setLevel(gameOf(m.mode).together ? m.level : 0);
     forgetDrawn();
     ui.paused = false; ui.confirm = null;
     releaseEverything();
