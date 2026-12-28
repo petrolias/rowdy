@@ -60,6 +60,15 @@ The match is plain JSON, so it can be saved after a reload, replayed in a test, 
 
 `src/README.md` lists what each kind of file must contain. `docs/tech/ENGINE_API.md` is the contract between the rules and the screens.
 
+## Shape of a character and a theme
+`tools/guard.mjs` and `test/shape.test.mjs` check it. To make a new one, copy the template; the build never loads a template.
+
+| Kind | File in `src/` | Required keys | `group` | Template |
+|---|---|---|---|---|
+| Character | `characters/<nn>-<id>.js` | `id, name, group, color, light, ink, pattern, symbol, figure` | `brick` or `other` | `characters/_template.js.txt` |
+| Theme | `themes/<nn>-<id>/theme.js` | `id, name, group, tokens, look, pet, back, front, backdrop, picture, closed, winnerBack, winnerFront, junk, solid` | `cute`, `fun`, `adventure` or `countries` | `themes/_template.theme.txt` |
+| Tune | `themes/<nn>-<id>/music.js` | `RowdyScenes.addTune(id, {...})` | none | `themes/_template.music.txt` |
+
 ## Choices and why
 | Choice | Why | Price |
 |---|---|---|
