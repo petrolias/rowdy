@@ -11,6 +11,11 @@
       pocketInput(0, inputs[0]);
       inputs[1] = window.RowdyBot.think(m, 1, session.brain);
     } else inputs.forEach(function (input, p) { pocketInput(p, input); });
+    runTick(inputs, now);
+  }
+
+  function runTick(inputs, now) {
+    var m = session.match;
     var events = Engine.step(m, inputs);
     handle(events, now);
     if (m.mode === 'clock' && m.tick % 60 === 0 && m.players.some(function (pl) { return pl.alive && pl.clock < 600; })) Sound.play('tick');
@@ -70,7 +75,8 @@
           renderChrome();
         }
       }
-    } else if (screen === 'play') {
+    } else if (screen === 'play' && net) netAdvance(dt, now);
+    else if (screen === 'play') {
       ui.acc += dt;
       while (ui.screen === 'play' && !ui.paused && ui.acc >= STEP - 0.01) {
         ui.acc -= STEP;
@@ -79,7 +85,7 @@
     } else if (screen === 'roundEnd') {
       var before = Math.ceil((3000 - ui.phaseT) / 1000);
       ui.phaseT += dt;
-      if (ui.phaseT >= 3000) { newRound(); startCountdown(); }
+      if (ui.phaseT >= 3000 && !isGuest()) { newRound(); startCountdown(); } // a guest waits for the starter
       else if (Math.ceil((3000 - ui.phaseT) / 1000) !== before) renderShutters();
     }
   }

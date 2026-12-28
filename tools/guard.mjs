@@ -56,7 +56,9 @@ for (const f of code) if (f.endsWith('.js') || f.endsWith('.txt')) for (const wh
 // 3. Nothing from other sites, nothing about the player leaves the device
 for (const f of code) if (f.endsWith('.js') || f.endsWith('.css') || f.endsWith('.html')) {
   const text = strip(read(f)).replace(/http:\/\/www\.w3\.org\/\S+/g, '');
-  if (/https?:\/\//.test(text) || /\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon/.test(text)) no(f, 'talks to another site');
+  // friends/link.js alone may open a WebSocket, and only to the address the page itself came from
+  const own = f === 'src/friends/link.js' && read(f).includes("'//' + location.host + '/together'");
+  if (/https?:\/\//.test(text) || /\bfetch\(|XMLHttpRequest|sendBeacon/.test(text) || (/WebSocket/.test(text) && !own)) no(f, 'talks to another site');
 }
 
 // 4. The look: flat paint and thick outlines (docs/game/AESTHETICS.md)

@@ -24,6 +24,8 @@ Whose every name, tune, font, sound and picture is: [INVENTORY.md](INVENTORY.md)
 - Hosted on Cloudflare Workers, free plan, from `main`. Other branches get Cloudflare preview addresses; see [deploy](../agents/deploy.md).
 - Before any money is made here: read the terms of the host again, and remember that sites for children have their own privacy laws (COPPA, GDPR). The owner decides.
 
+- With friends needs the relay beside the page (`server/`), so it is on the web page only (`together` in `platforms/`). Devices meet through it over the internet, even on one Wi-Fi. It stores nothing; the free plan has daily limits, after which new games cannot connect until the next day.
+
 ## CrazyGames (read 2026-12-27)
 Sources: <https://docs.crazygames.com/requirements/gameplay/>, <https://docs.crazygames.com/requirements/technical/>.
 - Works in Chrome and Edge, reaches play within 20 seconds, no errors.
