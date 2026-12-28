@@ -42,6 +42,9 @@
 .perform[data-move=tex] .fig { animation-name: mv-draw; }
 .perform[data-move=tex] .arm.r { animation: lasso .3s 4 linear; }
 .perform[data-move=tiny] .fig { animation-name: mv-flex; }
+.perform[data-move=zirelda] .fig { animation-name: mv-stretch; }
+.perform[data-move=mizabu] .fig { animation-name: mv-shimmy; }
+.perform[data-move=famimu] .fig { animation-name: mv-stomp; }
 
 /* two more moves for everybody: which two is in src/ui/page/31-pick-neighbour.js */
 .perform[data-move^=x-] .fig { animation-name: mx-spin; }

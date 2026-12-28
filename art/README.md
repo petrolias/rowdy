@@ -25,6 +25,9 @@ All drawings and tunes are our own and are written as code. This page is made by
 | Tex | <img src="characters/tex-idle.svg" width="90" alt="Tex, idle"> | <img src="characters/tex-happy.svg" width="90" alt="Tex, happy"> | <img src="characters/tex-sad.svg" width="90" alt="Tex, sad"> |
 | Tiny | <img src="characters/tiny-idle.svg" width="90" alt="Tiny, idle"> | <img src="characters/tiny-happy.svg" width="90" alt="Tiny, happy"> | <img src="characters/tiny-sad.svg" width="90" alt="Tiny, sad"> |
 | Poopy | <img src="characters/poop-idle.svg" width="90" alt="Poopy, idle"> | <img src="characters/poop-happy.svg" width="90" alt="Poopy, happy"> | <img src="characters/poop-sad.svg" width="90" alt="Poopy, sad"> |
+| Zirelda | <img src="characters/zirelda-idle.svg" width="90" alt="Zirelda, idle"> | <img src="characters/zirelda-happy.svg" width="90" alt="Zirelda, happy"> | <img src="characters/zirelda-sad.svg" width="90" alt="Zirelda, sad"> |
+| Mizabu | <img src="characters/mizabu-idle.svg" width="90" alt="Mizabu, idle"> | <img src="characters/mizabu-happy.svg" width="90" alt="Mizabu, happy"> | <img src="characters/mizabu-sad.svg" width="90" alt="Mizabu, sad"> |
+| Famimu | <img src="characters/famimu-idle.svg" width="90" alt="Famimu, idle"> | <img src="characters/famimu-happy.svg" width="90" alt="Famimu, happy"> | <img src="characters/famimu-sad.svg" width="90" alt="Famimu, sad"> |
 
 ## Themes: Cute
 

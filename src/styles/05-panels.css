@@ -37,6 +37,7 @@
 .card.picker { max-width: 720px; }
 .faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 8px; margin-top: 12px; }
 @media (max-width: 640px) { .faces { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.faces + .faces { border-top: 3px solid var(--ink); padding-top: 12px; }
 .face-pick {
   display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 4px; cursor: pointer; line-height: 1.15; font-size: 14px;
   background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 4px 0 var(--ink);
