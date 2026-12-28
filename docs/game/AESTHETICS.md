@@ -32,7 +32,7 @@ A folder `src/themes/<nn>-<name>/` with `theme.js`, `music.js` and `words.json` 
 - its **pet**: one lovable creature with its own way of moving. It crosses the screen when the theme is chosen, waits in the window with the player before the game, and joins in when something big happens;
 - its **own tune**;
 - its **moving world**: in the welcome and behind every funny scene the whole street dances to the beat.
-Themes come in groups: Cute, Fun, Adventure, Countries. Cute is first. Countries are listed from A to Z, with a letter bar on the right side of the screen: a tap or a slide on a letter jumps to the first country that starts with it.
+Themes come in groups: Cute, Fun, Adventure, Countries. Cute is first. Countries are listed from A to Z, with a letter bar on the right side of the screen: a tap or a slide on a letter jumps to the first country that starts with it. The letter we are at is filled in, and shows big beside the finger while it slides.
 
 ## Characters
 Each has a personality in one sentence (top of its file) and one signature move that shows it. New characters look like a brick shape if a shape has none yet. In the picker the brick-shaped ones come first.

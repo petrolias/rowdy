@@ -192,26 +192,52 @@
     return (c.localeCompare(bare, Lang.current(), { sensitivity: 'base' }) ? c : bare).toLocaleUpperCase(Lang.current());
   }
 
-  // down the right side: a tap or a slide on a letter brings its first country to the top
+  // down the right side: a tap or a slide on a letter brings its first country to the top,
+  // and the letter we are at is filled in, big beside the finger while it slides
   function letterBar(box, grid, group) {
-    var firsts = [], cards = grid.querySelectorAll('.pick:not(.tour)');
+    var firsts = [], mine = [], cards = grid.querySelectorAll('.pick:not(.tour)'), setup = $('setup'), held = null, now = -1;
     placesOf(group).forEach(function (s, i) {
       var letter = letterOf(Lang.tr(s.name));
       if (!firsts.length || firsts[firsts.length - 1].letter !== letter) firsts.push({ letter: letter, card: cards[i] });
+      mine.push(firsts.length - 1);
     });
     box.classList.add('lettered');
     var bar = el('div', 'abc', box);
     bar.setAttribute('aria-hidden', 'true');
     // too many letters for this screen: some show as a dot, and every one still answers the finger
     var every = Math.max(1, Math.ceil(14 * firsts.length / (bar.clientHeight || window.innerHeight)));
-    firsts.forEach(function (f, i) { el('span', '', bar).textContent = i % every ? '·' : f.letter; });
+    function short(i) { return i % every ? '·' : firsts[i].letter; }
+    var marks = firsts.map(function (f, i) { var s = el('span', '', bar); s.textContent = short(i); return s; });
+    var big = el('b', '', bar);
     bar.style.setProperty('--letters', firsts.length);
+    function show(i) {
+      if (i === now) return;
+      if (now >= 0) { marks[now].className = ''; marks[now].textContent = short(now); }
+      now = i;
+      marks[i].className = 'on';
+      marks[i].textContent = big.textContent = firsts[i].letter;
+      big.style.top = (i + .5) / firsts.length * 100 + '%';
+    }
+    // after a jump it is the letter asked for; after a scroll, that of the first country in sight
+    function follow() {
+      if (!bar.isConnected) return;
+      if (held && Math.abs(setup.scrollTop - held.top) < 1) { show(held.i); return; }
+      held = null;
+      var top = setup.getBoundingClientRect().top, i = 0;
+      while (i < cards.length - 1 && cards[i].getBoundingClientRect().top + cards[i].offsetHeight / 2 < top) i++;
+      show(mine[i]);
+    }
+    setup.onscroll = follow;
+    follow();
     function jump(e) {
       var r = bar.getBoundingClientRect(), i = Math.floor((e.clientY - r.top) / r.height * firsts.length);
-      var card = firsts[Math.max(0, Math.min(firsts.length - 1, i))].card;
-      $('setup').scrollTop += card.getBoundingClientRect().top - $('setup').getBoundingClientRect().top - 8;
+      i = Math.max(0, Math.min(firsts.length - 1, i));
+      setup.scrollTop += firsts[i].card.getBoundingClientRect().top - setup.getBoundingClientRect().top - 8;
+      held = { i: i, top: setup.scrollTop };
+      show(i);
     }
-    bar.addEventListener('pointerdown', function (e) { e.preventDefault(); bar.setPointerCapture(e.pointerId); jump(e); });
+    bar.addEventListener('pointerdown', function (e) { e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('held'); jump(e); });
+    bar.addEventListener('lostpointercapture', function () { bar.classList.remove('held'); });
     bar.addEventListener('pointermove', function (e) { if (bar.hasPointerCapture(e.pointerId)) jump(e); });
   }
 

@@ -40,6 +40,17 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   ok(await page.evaluate(() => { const names = [...document.querySelectorAll('.places [data-place]:not([data-place=tour]) b')].map(b => b.textContent); return names.length > 1 && names.join() === [...names].sort((a, b) => a.localeCompare(b, document.documentElement.lang)).join(); }), tag + ' countries from A to Z');
   await page.locator('.abc span', { hasText: /^N$/ }).click();
   ok(await page.evaluate(() => { const card = [...document.querySelectorAll('.places [data-place]:not([data-place=tour])')].find(c => c.textContent.startsWith('N')), r = card.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2 && document.querySelector('.abc').getBoundingClientRect().right > innerWidth - 20; }), tag + ' a letter on the right jumps to its first country');
+  const at = () => page.locator('.abc span.on').textContent();
+  ok(await at() === 'N', tag + ' the letter jumped to is marked');
+  await page.evaluate(() => { document.getElementById('setup').scrollTop = 0; });
+  await page.waitForTimeout(100);
+  ok(await at() === 'A', tag + ' scrolling moves the mark');
+  const box = await page.locator('.abc').boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + 4); await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height - 4, { steps: 4 });
+  ok(await at() === 'V' && await page.locator('.abc b').isVisible() && await page.locator('.abc b').textContent() === 'V', tag + ' a slide shows the letter big');
+  await page.mouse.up();
+  ok(await page.locator('.abc b').isHidden() && await at() === 'V', tag + ' the big letter goes, the mark stays');
   await page.click('[data-tab=cute]'); await page.click('[data-place=candy]');
   ok(await page.locator('[data-game]').count() === 5, tag + ' Together with two');
   await looksRight(page, tag + ' game');
