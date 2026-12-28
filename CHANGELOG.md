@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.13.0
+- The app version is shown in the bottom-right corner on every screen, above the overlays.
+
 ## 4.12.1
 - Nothing. The game is not changed; this is for the owner: the publish and rollback actions, the rules of the actions, and the release log.
 
