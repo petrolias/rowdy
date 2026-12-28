@@ -9,6 +9,7 @@
     }
     if (!chosen.rounds) settings.rounds = settings.players === 2 ? 3 : 2;
     applyLook();
+    $('verTag').textContent = $('version').textContent;
     Sound.setMuted(settings.muted);
     buildSetup();
     speak();
