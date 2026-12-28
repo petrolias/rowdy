@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, CHARACTER_GROUPS } from '../tools/checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, CHARACTER_GROUPS } from '../tools/checks.mjs';
 import { checkSettings } from '../tools/settings-shape.mjs';
 import numbers from '../src/balance/read.js';
 
@@ -62,4 +62,12 @@ test('a structural change needs a document', () => {
   assert.ok(undocumented(['M\tbuild.mjs']));
   assert.strictEqual(undocumented(['A\tsrc/mechanics/x.js', 'M\tdocs/tech/ARCHITECTURE.md']), null);
   assert.strictEqual(undocumented(['A\tsrc/themes/99-moonbase/theme.js', 'M\tsrc/core/engine.js']), null);
+});
+
+test('a block with a wrong key, shape, face or code', () => {
+  const good = { shape: ['EX', 'XX'], color: '#C92F2F', eyes: 'white', mouth: 'smile', sleep: 'o' };
+  assert.deepStrictEqual(badBlocks({ square: good }), []);
+  for (const bad of [{ ...good, plain: true }, { ...good, shape: ['XX', 'XX'] }, { ...good, shape: ['EE', 'XX'] },
+    { ...good, shape: ['EX'] }, { ...good, color: 'red' }, { ...good, sleep: 'grin' }]) assert.strictEqual(badBlocks({ square: bad }).length, 1, JSON.stringify(bad));
+  assert.strictEqual(badBlocks(Object.fromEntries(Array.from({ length: 20 }, (_, i) => ['b' + i, good]))).length, 1);
 });

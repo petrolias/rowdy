@@ -76,6 +76,7 @@ test('the templates are complete and draw', () => {
 // pieces turn but never flip, so a mirrored body does not count
 test('every piece has one brick neighbour of its shape', () => {
   const { run, win } = load(), bodies = [];
+  win.RowdyBlocks = JSON.parse(read('blocks/blocks.json')); // the page has it as a global
   run('core/pieces.js');
   const turns = cells => [0, 1, 2, 3].map(() => {
     cells = cells.map(([x, y]) => [-y, x]);

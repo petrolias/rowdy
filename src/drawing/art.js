@@ -22,47 +22,10 @@
   }
   castKey = fillPlayers();
 
-  // index = piece type id: bar, square, step, two corners, two zigzags, mat, shelf, bath, sofa, broom.
-  // Our own approved palette: do not move a colour towards the ones other falling-block games use.
-  // Faces and shapes help anybody who cannot tell the colours apart.
-  var BASE_PC = [null, '#C92F2F', '#3E7BF0', '#FFDD55', '#B8ECF7', '#6B2E7E', '#F78FC4', '#0F7F63', '#BDE665', '#F2882E', '#F3EEDF', '#8A5A3B', '#414D58'];
-  var PC = BASE_PC.slice(), PL = [null], PD = [null];
-  var EYE = [null, WHITE, WHITE, INK, INK, WHITE, INK, WHITE, INK, INK, INK, WHITE, WHITE];
-  var TURNS = [0, 14, 28, 42, -14, -28]; // Together: the colours turn a little with each level
-  var shade = 0;
-
-  function mix(hex, other, part) {
-    var a = parseInt(hex.slice(1), 16), b = parseInt(other.slice(1), 16), out = 0;
-    [16, 8, 0].forEach(function (k) { out |= Math.round((a >> k & 255) * (1 - part) + (b >> k & 255) * part) << k; });
-    return '#' + (0x1000000 + out).toString(16).slice(1);
-  }
-  function turnHue(hex, deg) {
-    var v = parseInt(hex.slice(1), 16), r = (v >> 16) / 255, g = (v >> 8 & 255) / 255, b = (v & 255) / 255;
-    var hi = Math.max(r, g, b), lo = Math.min(r, g, b), l = (hi + lo) / 2, d = hi - lo;
-    if (!d) return hex;
-    var sat = d / (1 - Math.abs(2 * l - 1));
-    var h = (hi === r ? (g - b) / d : hi === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + deg;
-    function f(n) {
-      var k = (n + h / 30 + 24) % 12;
-      return Math.round(255 * (l - sat * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
-    }
-    return '#' + (0x1000000 + (f(0) << 16) + (f(8) << 8) + f(4)).toString(16).slice(1);
-  }
-  function paintPieces() {
-    for (var i = 1; i < BASE_PC.length; i++) {
-      PC[i] = TURNS[shade] ? turnHue(BASE_PC[i], TURNS[shade]) : BASE_PC[i];
-      PL[i] = mix(PC[i], WHITE, 0.4);
-      PD[i] = mix(PC[i], '#000000', 0.28);
-    }
-  }
-  paintPieces();
-  function setLevel(level) {
-    var next = (level | 0) % TURNS.length;
-    if (next === shade) return;
-    shade = next;
-    paintPieces();
-    generation++;
-  }
+  // the block cells are painted by graphics/blocks/; their colours are filled in place when the level turns them
+  var Gfx = globalThis.RowdyGfx, makeCanvas = Gfx.kit.canvas, roundPath = Gfx.kit.roundPath;
+  var PC = Gfx.colors.main, PL = Gfx.colors.light, PD = Gfx.colors.dark, EYE = Gfx.colors.eye;
+  function setLevel(level) { if (Gfx.setShade(level)) generation++; }
 
   var PALETTE = {
     wall: WALL, ink: INK, day: DAY, shade: SHADE, cardboard: CARD, shutter: SHUTTER, white: WHITE,
@@ -296,8 +259,7 @@
 
   /* ------------------------------------------------------------------ awnings */
 
-  // Draws an awning with its top left corner at 0,0.
-  // fallback awning, used when there are no scenes
+  // Draws an awning with its top left corner at 0,0, for the pictures of the games.
   function awningInner(i, w, h) {
     var pl = PLAYERS[i] || PLAYERS[0];
     var ol = h >= 20 && w >= 60 ? 3 : 2;
@@ -324,9 +286,7 @@
   function awning(i, w, h) {
     w = Math.max(20, +w || 170);
     h = Math.max(12, +h || 28);
-    var S0 = scenes('awning');
-    if (S0) return S0.awning(themeId, (PLAYERS[i] || PLAYERS[0]).id, w, h);
-    return svgOpen('0 0 ' + w + ' ' + h, w, h) + awningInner(i, w, h) + '</svg>';
+    return scenes('awning').awning(themeId, (PLAYERS[i] || PLAYERS[0]).id, w, h);
   }
 
   /* ------------------------------------------------------------------ tenants (big characters for pictures) */
@@ -398,11 +358,6 @@
       s += E(n1(cx), n1(my + k), n1(2.4 * k), n1(2.4 * k), line);
     }
     return s;
-  }
-
-  // thick outlined limb with a round mitten at the end
-  function arm(d, hx, hy, type, k) {
-    return L(d, INK, 13 * k) + L(d, PC[type], 7.5 * k) + C(hx, hy, n1(6.6 * k), PC[type], n1(3 * k));
   }
 
   /* ------------------------------------------------------------------ parcels, potato, clock */
@@ -500,459 +455,27 @@
     return s + frame + '</svg>';
   }
 
-  /* ------------------------------------------------------------------ the facade */
-
-  function flowerPot(x, y, k, bloomColor) {
-    var s = '';
-    if (bloomColor) {
-      s += L('M0 -14V-26M0 -14Q-6 -18 -9 -25M0 -14Q7 -16 10 -22', SHUTTER, 3);
-      s += C(0, -28, 5.5, bloomColor, 2.5) + C(-10, -26, 4.5, bloomColor, 2.5) + C(11, -23, 4.5, bloomColor, 2.5);
-      s += C(0, -28, 1.8, '#FFDD55');
-    } else {
-      s += P('M0 -13C-12 -14 -17 -26 -12 -30C-6 -28 -2 -22 0 -16C0 -28 4 -36 9 -35C14 -28 8 -18 1 -14C6 -20 14 -23 17 -19C15 -13 8 -11 0 -13Z', SHUTTER, 2.5);
-    }
-    s += P('M-10 -12H10L7 2H-7Z', '#D9713F', 3) + R(-12, -16, 24, 6, '#EE9460', 3, 2);
-    return G(x, y, k, s);
-  }
-
-  function shutters(x, y, w, h) {
-    var s = '', half = w / 2, side, k;
-    for (side = 0; side < 2; side++) {
-      var sx = x + side * half;
-      s += R(sx, y, half, h, SHUTTER, 3);
-      s += R(sx + 3, y + 3, 5, h - 6, '#48A78B');
-      for (k = 0; k < 8; k++) {
-        var ly = y + 30 + k * 13.5;
-        s += R(sx + 11, n1(ly), half - 20, 5, '#1F6B57', 0, 2) + R(sx + 11, n1(ly + 5), half - 20, 2.5, '#6BC0A5');
-      }
-      var hx = side ? x + w - 6 : x - 3;
-      s += R(hx, y + 26, 9, 7, INK) + R(hx, y + h - 26, 9, 7, INK);
-    }
-    s += C(x + half - 7, y + h * 0.6, 3.5, '#FFDD55', 2.5) + C(x + half + 7, y + h * 0.6, 3.5, '#FFDD55', 2.5);
-    return s;
-  }
-
-  var TENANT_X = [28, 214, 386, 564];
+  /* ------------------------------------------------------------------ the street and the winner: the theme draws them */
 
   function facade(playerCount) {
     var n = Math.max(0, Math.min(4, playerCount | 0));
-    var S0 = scenes('facade');
-    if (S0) return S0.facade(themeId, PLAYERS.slice(0, n).map(function (p) { return p.id; }));
-    var W = 124, WY = 88, H = 146, SY = WY + H;
-    var s = svgOpen('0 0 720 300', '100%', '100%', ' preserveAspectRatio="xMidYMax slice"');
-    var i, k, x, y;
-
-    // wall
-    s += R(-400, -400, 1520, 800, WALL);
-    // a few bare bricks
-    var bricks = [[10, 60], [32, 72], [172, 132], [184, 146], [170, 262], [300, 44], [322, 56], [528, 250], [694, 120], [682, 134], [700, 262], [372, 268]];
-    for (i = 0; i < bricks.length; i++) s += R(bricks[i][0], bricks[i][1], 20, 8, '#E3899C', 0, 2);
-    // cornice
-    s += R(-400, -400, 1520, 414, SHUTTER);
-    s += R(-400, 14, 1520, 14, WHITE, 3);
-    for (x = -392; x < 1120; x += 24) s += R(x, 28, 12, 9, WHITE, 2.5);
-
-    // drainpipe
-    s += R(354, 36, 14, 236, SHUTTER, 3) + R(357, 40, 3.5, 228, '#6BC0A5');
-    s += R(346, 28, 30, 14, SHUTTER, 3, 3);
-    for (y = 92; y < 260; y += 76) s += R(350, y, 22, 7, INK, 0, 2);
-    s += P('M354 270V282Q354 290 364 290H384V278H372Q368 278 368 272V270Z', SHUTTER, 3);
-
-    // windows
-    for (i = 0; i < 4; i++) {
-      x = TENANT_X[i];
-      s += R(x - 7, WY - 6, W + 14, H + 8, WHITE, 3, 3);
-      if (i < n) {
-        s += R(x, WY, W, H, DAY, 3);
-        for (k = 1; k < 6; k += 2) s += R(n1(x + k * W / 6), WY + 1.5, n1(W / 6), H - 3, SHADE);
-        // curtain in the owner's colour, on the outer side
-        var cs = i < 2 ? x : x + W, dir = i < 2 ? 1 : -1;
-        s += P('M' + cs + ' ' + WY + 'h' + (dir * 34) + 'q' + (-dir * 4) + ' 44 ' + (-dir * 23) + ' 68q' + (dir * 9) + ' 34 ' + (dir * 3) + ' 78h' + (-dir * 14) + 'Z', PLAYERS[i].color, 3);
-        s += L('M' + (cs + dir * 13) + ' ' + (WY + 26) + 'q' + (dir * 2) + ' 24 ' + (-dir * 5) + ' 40', PLAYERS[i].light, 3);
-        s += R(cs + (dir > 0 ? 1 : -16), WY + 66, 15, 7, '#FFDD55', 2.5, 2);
-      } else {
-        s += shutters(x, WY, W, H);
-      }
-    }
-
-    // tenants: each one is a different piece
-    if (n > 0) {
-      // Moon window: yellow T lobbing a box
-      x = TENANT_X[0];
-      s += blockBody([[1, 0], [0, 1], [1, 1], [2, 1]], 3, x + 8, 172, 34, 3.5);
-      s += bigFace(x + 59, 188, 1.08, 'grin', 3, 2, -0.5);
-      s += arm('M' + (x + 98) + ' 222Q' + (x + 120) + ' 206 ' + (x + 112) + ' 154', x + 112, 150, 3, 1);
-    }
-    if (n > 1) {
-      // Volta window: purple L who sees it coming
-      x = TENANT_X[1];
-      s += blockBody([[0, 0], [0, 1], [0, 2], [1, 2]], 7, x + 50, 138, 34, 3.5);
-      s += bigFace(x + 67, 154, 1.02, 'gasp', 7, -2, -2);
-    }
-    if (n > 2) {
-      // Clover window: pink S, yawning in a nightcap, with a mug
-      x = TENANT_X[2];
-      s += blockBody([[1, 0], [2, 0], [0, 1], [1, 1]], 4, x + 12, 173, 34, 3.5);
-      s += bigFace(x + 65, 188, 1.02, 'yawn', 4);
-      s += P('M' + (x + 46) + ' 173C' + (x + 52) + ' 144 ' + (x + 84) + ' 137 ' + (x + 104) + ' 155C' + (x + 96) + ' 155 ' + (x + 90) + ' 161 ' + (x + 88) + ' 173Z', PLAYERS[2].color, 3);
-      s += C(x + 105, 157, 7, WHITE, 3) + R(x + 43, 168, 49, 9, WHITE, 3, 4);
-      s += L('M' + (x + 62) + ' 158h9M' + (x + 70) + ' 149h8', WHITE, 3.5);
-      s += L('M' + (x + 101) + ' 207q-6 -7 0 -13t0 -12', WHITE, 4);
-      s += R(x + 91, 213, 20, 20, WHITE, 3, 3) + L('M' + (x + 111) + ' 217q9 0 8 7q-1 6 -8 5', INK, 3.5) + R(x + 93, 220, 16, 6, PLAYERS[2].color);
-      s += arm('M' + (x + 72) + ' 221Q' + (x + 80) + ' 234 ' + (x + 92) + ' 227', x + 92, 227, 4, 0.9);
-    }
-    if (n > 3) {
-      // Fish window: orange corner piece, smug
-      x = TENANT_X[3];
-      s += blockBody([[0, 0], [0, 1], [1, 1]], 8, x + 14, 160, 40, 3.5);
-      s += bigFace(x + 34, 177, 1.15, 'smug', 8, 2.4, 2.6);
-      s += L('M' + (x + 78) + ' 164h11l-11 12h11M' + (x + 92) + ' 142h8l-8 9h8', INK, 3);
-    }
-
-    // sills, awnings
-    for (i = 0; i < 4; i++) {
-      x = TENANT_X[i];
-      s += R(x - 14, SY, W + 28, 13, WHITE, 3, 3);
-      s += R(x - 8, SY + 9, W + 16, 3, '#E3C3CB');
-      s += G(x - 14, 56, 1, awningInner(i, W + 28, 50));
-      s += '<g fill="' + PLAYERS[i].ink + '" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round" transform="translate(' + (x + W / 2 - 15) + ' 60) scale(1.25)">' + pathsSvg([symbolD(i)]) + '</g>';
-    }
-    // hands resting over the sills
-    if (n > 0) s += C(TENANT_X[0] + 18, SY + 1, 7.5, PC[3], 3) + C(TENANT_X[0] + 34, SY + 1, 7.5, PC[3], 3);
-    if (n > 1) s += arm('M' + (TENANT_X[1] + 54) + ' 214Q' + (TENANT_X[1] + 28) + ' 208 ' + (TENANT_X[1] + 28) + ' 234', TENANT_X[1] + 28, 235, 7, 1);
-    if (n > 3) s += arm('M' + (TENANT_X[3] + 18) + ' 214Q' + (TENANT_X[3] - 2) + ' 214 ' + (TENANT_X[3] + 6) + ' 234', TENANT_X[3] + 6, 235, 8, 1);
-
-    // flying box with its dashed arc, from the first window to the second
-    if (n > 1) {
-      s += L('M146 134C160 88 222 86 250 140', INK, 3.5, ' stroke-dasharray="2 10"');
-      s += G(192, 104, 1, parcel(30, PLAYERS[0].color), 16);
-    } else {
-      s += G(154, 126, 1, parcel(26, PLAYERS[0].color), 14);
-    }
-
-    // sill life
-    if (n > 1) s += flowerPot(TENANT_X[1] + 112, SY - 2, 0.9, PLAYERS[3].color);
-    s += flowerPot(TENANT_X[2] + 8, SY - 2, 0.85);
-    // sleeping cat on the last sill (it moves to the edge when somebody is home)
-    var catX = n > 3 ? TENANT_X[3] + 108 : TENANT_X[3] + 76;
-    var cat = '';
-    cat += P('M18 -2C40 0 40 16 30 22C24 24 24 16 29 13C30 7 26 3 20 4Z', '#F2882E', 3);
-    cat += P('M-22 0C-24 -20 -6 -30 8 -27C22 -25 28 -14 26 0Z', '#F2882E', 3);
-    cat += P('M-28 -13L-28 -30L-18 -24Q-12 -26 -7 -24L2 -30L2 -13C2 1 -28 1 -28 -13Z', '#F2882E', 3);
-    cat += L('M-22 -15q4 4 7 0M-10 -15q4 4 7 0', INK, 2.2) + P('M-15 -10H-11L-13 -7Z', INK);
-    cat += L('M8 -26q0 6 -3 9M17 -23q0 6 -3 9', '#C56412', 3.5);
-    s += G(catX, SY, n > 3 ? 0.85 : 1, cat);
-
-    // laundry line under the right pair of windows
-    s += L('M392 254Q520 274 690 252', INK, 2.5);
-    s += P('M414 257L424 260L430 256L440 265L435 271L431 268L430 285L413 283L414 265L409 268L405 261Z', PLAYERS[2].color, 3);
-    s += P('M462 263H474L473 276Q482 278 480 284Q476 288 462 283Z', WHITE, 3) + R(462, 266, 11, 4, PLAYERS[3].color);
-    s += P('M486 264H498L497 277Q506 279 504 285Q500 289 486 284Z', WHITE, 3) + R(486, 267, 11, 4, PLAYERS[3].color);
-    s += P('M528 264H566L570 290L553 291L547 274L541 291L524 290Z', PLAYERS[0].color, 3) + L('M530 269H564', PLAYERS[0].light, 2.5);
-    s += R(596, 262, 28, 24, '#FFDD55', 3, 2) + L('M596 270H624M596 278H624', '#E3B62B', 3);
-    var pegs = [[416, 256], [432, 257], [466, 262], [491, 263], [532, 263], [561, 263], [600, 261], [620, 260]];
-    for (i = 0; i < pegs.length; i++) s += R(pegs[i][0], pegs[i][1] - 4, 5, 10, CARD, 1.8, 1);
-
-    // ground ledge and big plants
-    s += R(-400, 290, 1520, 200, SHUTTER, 3);
-    s += flowerPot(44, 289, 1.1);
-    s += flowerPot(88, 289, 0.85, '#FFFFFF');
-    s += flowerPot(312, 288, 1.15, PLAYERS[0].color);
-    return s + '</svg>';
+    return scenes('facade').facade(themeId, PLAYERS.slice(0, n).map(function (p) { return p.id; }));
   }
-
-  /* ------------------------------------------------------------------ the winner at the window */
 
   function tenant(i) {
     i = i === 1 || i === 2 || i === 3 ? i : 0;
-    var pl = PLAYERS[i];
-    var S0 = scenes('winner');
-    if (S0) return S0.winner(themeId, pl.id);
-    var s = svgOpen('0 0 160 200', '100%', '100%', ' preserveAspectRatio="xMidYMid meet"');
-    var k;
-    s += R(1.5, 1.5, 157, 197, WALL, 3, 10);
-    s += R(17, 44, 126, 128, WHITE, 3, 3) + R(23, 50, 114, 120, DAY, 3);
-    for (k = 1; k < 6; k += 2) s += R(23 + k * 19, 51.5, 19, 117, SHADE);
-    s += G(20, 61, 1, Cast.figure(pl.id, 'happy'));
-    s += R(9, 169, 142, 13, WHITE, 3, 3) + R(14, 178, 132, 3, '#E3C3CB');
-    s += G(8, 12, 1, awningInner(i, 144, 46));
-    s += '<g fill="' + pl.ink + '" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round" transform="translate(66 15) scale(1.2)">' + pathsSvg([symbolD(i)]) + '</g>';
-    s += flowerPot(24, 190, 0.95, '#D93A2B') + flowerPot(136, 190, 0.95, WHITE);
-    var bits = [[14, 68, 20, PC[2]], [146, 66, -30, PC[1]], [12, 118, -15, PC[5]], [148, 130, 35, PC[3]], [52, 191, -25, PC[3]], [96, 193, 30, PC[1]]];
-    for (k = 0; k < bits.length; k++) s += G(bits[k][0], bits[k][1], 1, R(-5, -2.8, 10, 5.6, bits[k][3], 1.8, 1), bits[k][2]);
-    return s + '</svg>';
+    return scenes('winner').winner(themeId, PLAYERS[i].id);
   }
 
   /* ------------------------------------------------------------------ canvas sprites */
-
-  function makeCanvas(w, h) {
-    var c = document.createElement('canvas');
-    c.width = Math.max(1, w); c.height = Math.max(1, h);
-    return c;
-  }
-
-  function roundPath(g, x, y, w, h, tl, tr, br, bl) {
-    g.beginPath();
-    g.moveTo(x + tl, y);
-    g.lineTo(x + w - tr, y);
-    if (tr) g.arcTo(x + w, y, x + w, y + tr, tr);
-    g.lineTo(x + w, y + h - br);
-    if (br) g.arcTo(x + w, y + h, x + w - br, y + h, br);
-    g.lineTo(x + bl, y + h);
-    if (bl) g.arcTo(x, y + h, x, y + h - bl, bl);
-    g.lineTo(x, y + tl);
-    if (tl) g.arcTo(x, y, x + tl, y, tl);
-    g.closePath();
-  }
-
-  function outlineWidth(S, dpr) {
-    var css = S / dpr;
-    if (css < 17) return Math.max(1, Math.round(dpr));
-    return Math.max(Math.round(dpr), Math.round(S * 3 / 32));
-  }
-
-  // face states: 0 none, 1 asleep, 2 awake looking down, 3 left, 4 right, 5 wide open (clearing)
-  function drawFace(g, type, S, dpr, state) {
-    var css = S / dpr;
-    var cx = S / 2;
-    var lx = state === 3 ? -1 : state === 4 ? 1 : 0;
-    var ly = state === 3 || state === 4 ? 0.3 : state === 5 ? 0 : 1;
-    var line = EYE[type];
-    var side;
-
-    if (css < 17) {
-      if (state === 1) return;
-      var u = Math.max(1, Math.round(dpr));
-      var ew = 2 * u, eh = 3 * u, ring = u;
-      var y = Math.round(S * 0.46 - eh / 2);
-      var mid = Math.round(cx);
-      for (side = 0; side < 2; side++) {
-        var x = side ? mid + u : mid - u - ew;
-        g.fillStyle = INK;
-        g.fillRect(x - ring, y - ring, ew + 2 * ring, eh + 2 * ring);
-        g.fillStyle = WHITE;
-        g.fillRect(x, y, ew, eh);
-        g.fillStyle = INK;
-        g.fillRect(x + (lx < 0 ? 0 : lx > 0 ? u : (side ? 0 : u)), y + (ly > 0.5 ? eh - u : u), u, u);
-      }
-      return;
-    }
-
-    var k = S / 32;
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
-    if (state === 1) {
-      g.strokeStyle = line;
-      g.lineWidth = Math.max(dpr * 1.2, 2.3 * k);
-      for (side = -1; side <= 1; side += 2) {
-        var ex0 = cx + side * 6 * k;
-        g.beginPath();
-        g.moveTo(ex0 - 3.8 * k, 13.5 * k);
-        g.quadraticCurveTo(ex0, 17.5 * k, ex0 + 3.8 * k, 13.5 * k);
-        g.stroke();
-      }
-    } else {
-      var big = state === 5 ? 1.15 : 1;
-      for (side = -1; side <= 1; side += 2) {
-        var ex = cx + side * 5.4 * k, ey = 14 * k;
-        g.beginPath();
-        g.ellipse(ex, ey, 4.7 * k * big, 5.8 * k * big, 0, 0, 6.2832);
-        g.fillStyle = WHITE;
-        g.fill();
-        g.lineWidth = Math.max(dpr * 0.8, 1.4 * k);
-        g.strokeStyle = INK;
-        g.stroke();
-        g.beginPath();
-        g.arc(ex + lx * 1.9 * k, ey + ly * 2.1 * k, (state === 5 ? 1.9 : 2.5) * k, 0, 6.2832);
-        g.fillStyle = INK;
-        g.fill();
-      }
-    }
-
-    if (css < 20) return;
-    var my = 24 * k;
-    g.strokeStyle = line;
-    g.fillStyle = line;
-    g.lineWidth = Math.max(dpr, 1.9 * k);
-    g.beginPath();
-    if (state === 5 || (state === 1 && (type === 1 || type === 4 || type === 7))) {
-      g.ellipse(cx, my + 0.4 * k, (state === 5 ? 2.8 : 1.9) * k, (state === 5 ? 3.2 : 2.1) * k, 0, 0, 6.2832);
-      g.fill();
-    } else if (type === 9) {
-      g.moveTo(cx - 4 * k, my + 1.5 * k); g.quadraticCurveTo(cx, my - 2 * k, cx + 4 * k, my + 1.5 * k);
-      g.stroke();
-    } else if (state === 1 && (type === 2 || type === 8)) {
-      g.moveTo(cx - 2.6 * k, my); g.lineTo(cx + 2.6 * k, my);
-      g.stroke();
-    } else if (state === 1 && type === 5) {
-      g.moveTo(cx - 4 * k, my); g.quadraticCurveTo(cx - 2 * k, my - 2 * k, cx, my); g.quadraticCurveTo(cx + 2 * k, my + 2 * k, cx + 4 * k, my);
-      g.stroke();
-    } else {
-      g.moveTo(cx - 3.8 * k, my - 0.8 * k); g.quadraticCurveTo(cx, my + 3.2 * k, cx + 3.8 * k, my - 0.8 * k);
-      g.stroke();
-    }
-  }
-
-  // one cell of a joined body
-  function pieceSprite(type, mask, face, S, dpr) {
-    var c = makeCanvas(S, S), g = c.getContext('2d');
-    var up = mask & 1, rt = mask & 2, dn = mask & 4, lf = mask & 8;
-    var o = outlineWidth(S, dpr);
-    var r = Math.round(S * 0.22);
-    var tl = !up && !lf ? r : 0, tr = !up && !rt ? r : 0, br = !dn && !rt ? r : 0, bl = !dn && !lf ? r : 0;
-
-    g.fillStyle = INK;
-    roundPath(g, 0, 0, S, S, tl, tr, br, bl);
-    g.fill();
-
-    var x = lf ? 0 : o, y = up ? 0 : o, x2 = rt ? S : S - o, y2 = dn ? S : S - o;
-    var ri = function (v) { return v ? Math.max(1, v - o) : 0; };
-    roundPath(g, x, y, x2 - x, y2 - y, ri(tl), ri(tr), ri(br), ri(bl));
-    g.fillStyle = PC[type] || PC[9];
-    g.fill();
-    g.save();
-    g.clip();
-    var css = S / dpr;
-    var e = Math.max(1, Math.round(S * 0.085));
-    if (css >= 15) {
-      g.fillStyle = PD[type] || PD[9];
-      if (!dn) g.fillRect(x, y2 - e, x2 - x, e);
-      if (!rt) g.fillRect(x2 - e, y, e, y2 - y);
-    }
-    g.fillStyle = PL[type] || PL[9];
-    if (!up) g.fillRect(x, y, x2 - x, e);
-    if (!lf) g.fillRect(x, y, e, y2 - y);
-    g.restore();
-
-    // inner corners (the O has its diagonal filled, everything else turns a corner there)
-    if (type !== 2) {
-      g.fillStyle = INK;
-      if (up && lf) g.fillRect(0, 0, o, o);
-      if (up && rt) g.fillRect(S - o, 0, o, o);
-      if (dn && lf) g.fillRect(0, S - o, o, o);
-      if (dn && rt) g.fillRect(S - o, S - o, o, o);
-    }
-    if (face) drawFace(g, type, S, dpr, face);
-    return c;
-  }
 
   function fillSymbol(g, i, x, y, size, fill) {
     canvasPaths(g, [symbolD(i)], x, y, size, fill);
   }
 
-  // junk cell, code 21..24 = sender 0..3, 25 = the potato
-  function junkSprite(code, S, dpr) {
-    var c = makeCanvas(S, S), g = c.getContext('2d');
-    var css = S / dpr;
-    var o = Math.max(Math.round(dpr), outlineWidth(S, dpr) - Math.round(dpr)); // thinner, so more cardboard shows
-    var sender = code - 21;
-    var tape = sender >= 0 && sender < 4 ? PLAYERS[sender].color : INK;
-    var S0 = scenes('paintJunk');
-    if (S0) {
-      var path = sender >= 0 && sender < 4 && css >= 20 && typeof Path2D === 'function' ? new Path2D(symbolD(sender)) : null;
-      g.save();
-      S0.paintJunk(g, themeId, 0, 0, S, sender >= 0 && sender < 4 ? tape : T().ink, path);
-      g.restore();
-      return c;
-    }
-    var rad = Math.round(S * 0.1);
-    g.fillStyle = INK;
-    roundPath(g, 0, 0, S, S, rad, rad, rad, rad);
-    g.fill();
-    g.fillStyle = CARD;
-    g.fillRect(o, o, S - 2 * o, S - 2 * o);
-    var e = Math.max(1, Math.round(S * 0.08));
-    g.fillStyle = '#D9B182';
-    g.fillRect(o, o, S - 2 * o, e);
-    g.fillRect(o, o, e, S - 2 * o);
-    g.fillStyle = '#9D7044';
-    g.fillRect(o, S - o - e, S - 2 * o, e);
-    g.fillRect(S - o - e, o + e, e, S - 2 * o - e);
-
-    var th = Math.max(2, Math.round(S * (sender < 0 || sender > 3 ? 0.2 : css >= 20 ? 0.44 : 0.34)));
-    var ty = Math.round((S - th) / 2);
-    var edge = css >= 17 ? Math.max(1, Math.round(dpr)) : 0;
-    g.fillStyle = INK;
-    g.fillRect(o, ty - edge, S - 2 * o, th + 2 * edge);
-    g.fillStyle = tape;
-    g.fillRect(o, ty, S - 2 * o, th);
-    if (css >= 20) {
-      if (sender >= 0 && sender < 4) {
-        var sz = th * 1.02;
-        fillSymbol(g, sender, (S - sz) / 2, ty + (th - sz) / 2, sz, PLAYERS[sender].ink);
-      }
-    } else if (css >= 14) {
-      // flap seam above the tape
-      g.fillStyle = '#9D7044';
-      g.fillRect(Math.round(S / 2), o + e, Math.max(1, Math.round(dpr)), ty - o - e - edge);
-    }
-    return c;
-  }
-
-  // one cell of a mattress or a trunk: linked cells of junk run together. side bits: 2 right, 8 left
-  function longSprite(code, sides, S, dpr) {
-    var c = makeCanvas(S, S), g = c.getContext('2d');
-    var o = outlineWidth(S, dpr), sender = code - 21;
-    var color = sender >= 0 && sender < 4 ? PLAYERS[sender].color : '#5D6B73';
-    var l = sides & 8 ? 0 : o, r = sides & 2 ? 0 : o, rad = Math.round(S * 0.24);
-    g.fillStyle = INK;
-    roundPath(g, 0, 0, S, S, l ? rad : 0, r ? rad : 0, r ? rad : 0, l ? rad : 0);
-    g.fill();
-    g.fillStyle = '#FFFFFF';
-    var inner = Math.max(1, rad - o);
-    roundPath(g, l, o, S - l - r, S - 2 * o, l ? inner : 0, r ? inner : 0, r ? inner : 0, l ? inner : 0);
-    g.fill();
-    // ticking in the sender's colour
-    var w = Math.max(1, Math.round(S * 0.2));
-    g.fillStyle = color;
-    g.fillRect(Math.round(S * 0.18), o, w, S - 2 * o);
-    g.fillRect(Math.round(S * 0.62), o, w, S - 2 * o);
-    // the seam
-    g.fillStyle = INK;
-    g.fillRect(l, Math.round(S * 0.66), S - l - r, Math.max(1, Math.round(S * 0.07)));
-    return c;
-  }
-
-  // solid squeeze row: a brick ledge, drawn one cell at a time so that neighbours run together
-  function brickSprite(S, dpr) {
-    var c = makeCanvas(S, S), g = c.getContext('2d');
-    var o = outlineWidth(S, dpr);
-    var m = Math.max(1, Math.round(S / 16));
-    g.fillStyle = INK;
-    g.fillRect(0, 0, S, S);
-    g.fillStyle = BRICK;
-    var top = o + m;
-    var bh = Math.floor((S - top - 2 * m) / 2);
-    g.fillRect(0, top, Math.round(S / 2) - m, bh);
-    g.fillRect(Math.round(S / 2), top, S - Math.round(S / 2) - m, bh);
-    var y2 = top + bh + m;
-    var q = Math.round(S / 4);
-    g.fillRect(0, y2, q - m, bh);
-    g.fillRect(q, y2, Math.round(S / 2) - m, bh);
-    g.fillRect(q + Math.round(S / 2), y2, S - q - Math.round(S / 2), bh);
-    g.fillStyle = '#4C8173';
-    g.fillRect(0, 0, S, m);
-    return c;
-  }
-
-  // the skill inside a cell: a white round-cornered patch with the skill on it
-  function goodieSprite(kind, S, dpr) {
-    var c = makeCanvas(S, S), g = c.getContext('2d');
-    var u = Math.max(1, Math.round(dpr));
-    var small = S / dpr < 17;
-    var m = small ? u : Math.round(S * 0.11);
-    var r = Math.round(S * 0.2);
-    g.fillStyle = INK;
-    roundPath(g, m, m, S - 2 * m, S - 2 * m, r, r, r, r);
-    g.fill();
-    var o = small ? Math.max(1, Math.round(dpr * 0.75)) : Math.max(u, Math.round(S * 0.05));
-    var ri = Math.max(1, r - o);
-    g.fillStyle = WHITE;
-    roundPath(g, m + o, m + o, S - 2 * (m + o), S - 2 * (m + o), ri, ri, ri, ri);
-    g.fill();
-    var size = S - 2 * (m + o) - (small ? 0 : Math.round(S * 0.04));
-    paintSkill(g, kind, (S - size) / 2, (S - size) / 2, size);
-    return c;
+  // what the theme and the cast give to the junk and solid cells
+  function dress() {
+    return { scenes: scenes(), theme: themeId, players: PLAYERS, ink: T().ink, symbol: symbolD };
   }
 
   function spriteCache() {
@@ -969,21 +492,12 @@
         if (s !== S || d !== dpr || gen !== generation) { S = s; dpr = d; gen = generation; map.clear(); }
       },
       piece: function (type, mask, face) {
-        return get(type * 1000 + (mask & 15) * 10 + face, function () { return pieceSprite(type, mask & 15, face, S, dpr); });
+        return get(type * 1000 + (mask & 15) * 10 + face, function () { return Gfx.piece(type, mask & 15, face, S, dpr); });
       },
-      long: function (code, sides) { return get('l' + code + '.' + sides, function () { return longSprite(code, sides, S, dpr); }); },
-      junk: function (code) { return get('j' + code, function () { return junkSprite(code, S, dpr); }); },
-      good: function (kind) { return get('g' + kind, function () { return goodieSprite(kind, S, dpr); }); },
-      // squeeze rows; a theme may draw each column a little differently
-      brick: function (col) {
-        var S0 = scenes('paintSolid');
-        if (!S0) return get('b', function () { return brickSprite(S, dpr); });
-        return get('b' + col, function () {
-          var c = makeCanvas(S, S), g = c.getContext('2d');
-          S0.paintSolid(g, themeId, 0, 0, S, col);
-          return c;
-        });
-      }
+      long: function (code, sides) { return get('l' + code + '.' + sides, function () { return Gfx.long(code, sides, S, dpr, PLAYERS); }); },
+      junk: function (code) { return get('j' + code, function () { return Gfx.junk(code, S, dpr, dress()); }); },
+      good: function (kind) { return get('g' + kind, function () { return Gfx.goodie(S, dpr, function (g, x, y, size) { paintSkill(g, kind, x, y, size); }); }); },
+      brick: function (col) { return get('b' + col, function () { return Gfx.solid(col, S, dpr, dress()); }); } // squeeze rows
     };
   }
 
@@ -994,6 +508,7 @@
   var COLS = Rules.W, FULL = Rules.H, HID = Rules.HIDDEN, ROWS = FULL - HID;
 
   function cellsOf(type, rot) { return globalThis.RowdyEngine.cellsOf(type, rot); }
+  function eyeCell(type) { return globalThis.RowdyEngine.eyeCell(type); } // the cell that wears the face, in every rotation
 
   function fits(player, cells, x, y, COLS) {
     for (var i = 0; i < cells.length; i++) {
@@ -1011,18 +526,6 @@
       return (has[c[0] + ',' + (c[1] - 1)] ? 1 : 0) | (has[(c[0] + 1) + ',' + c[1]] ? 2 : 0) |
         (has[c[0] + ',' + (c[1] + 1)] ? 4 : 0) | (has[(c[0] - 1) + ',' + c[1]] ? 8 : 0);
     });
-  }
-
-  // Which cell wears the face. The same choice as the engine makes (the first best-connected cell
-  // at rotation 0, followed through the turns), so the face does not jump when a piece locks.
-  function faceIndex(type) {
-    var cells = cellsOf(type, 0), best = 0, bestCount = -1;
-    cells.forEach(function (a, i) {
-      var n = 0;
-      cells.forEach(function (b) { if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === 1) n++; });
-      if (n > bestCount) { bestCount = n; best = i; }
-    });
-    return best;
   }
 
   // another cell for the face when the usual one holds a goodie (first joined neighbour: up, right, down, left)
@@ -1428,7 +931,7 @@
         while (fits(field, cells, piece.x, gy + 1, COLS)) gy++;
         if (ghostOn && gy !== piece.y) drawShadow(cells, piece.x, gy);
         if (effects.rush) drawRushLines(cells, piece.x, piece.y);
-        var fi = faceIndex(piece.type);
+        var fi = eyeCell(piece.type);
         var fs = look < 0 ? 3 : look > 0 ? 4 : 2;
         var gc = piece.good ? piece.good.cell : -1;
         if (gc === fi) fi = otherFace(masks, cells, fi);
@@ -1488,7 +991,7 @@
       var S = Math.max(3, Math.floor(Math.min(unit, bw / cw, bh / ch)));
       var cache = caches[slot];
       cache.reset(S, dpr);
-      var masks = linkMasks(cells), fi = faceIndex(type);
+      var masks = linkMasks(cells), fi = eyeCell(type);
       var ox = Math.round(bx + (bw - cw * S) / 2), oy = Math.round(by + (bh - ch * S) / 2);
       var gc = good ? good.cell : -1;
       if (gc === fi) fi = otherFace(masks, cells, fi);

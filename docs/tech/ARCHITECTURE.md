@@ -8,6 +8,7 @@ One static HTML page. No accounts, no framework, nothing loaded from elsewhere. 
 flowchart TD
   subgraph Rules["Rules: pure, repeatable, no page"]
     balance[balance.json<br/>all numbers] --> core[core<br/>board, pieces, one tick]
+    blocks[blocks.json<br/>shape and look of every block] --> core
     skills[skills<br/>one file each] --> core
     modes[modes<br/>one file each] --> core
     computer[computer<br/>the machine player] --> core
@@ -18,14 +19,16 @@ flowchart TD
     lang[lang<br/>one file each]
   end
   subgraph Machine["Machines that use the content"]
-    drawing[drawing<br/>blocks, icons]
+    graphics[graphics<br/>the block cells]
+    drawing[drawing<br/>boards, icons, pictures]
     sound[core/sound, core/music]
     input[core/input<br/>keys, touch, controllers]
   end
   ui[ui<br/>screens, layout, the clock] --> core
   ui --> drawing & sound & input
   ui --> themes & characters & lang
-  drawing --> themes & characters
+  drawing --> themes & characters & graphics
+  graphics --> blocks
   files[files.mjs<br/>load order] --> build[build.mjs] --> page[build/index.html]
 ```
 
@@ -56,6 +59,8 @@ The starter's device orders everybody's presses tick by tick and sends them on; 
 | I want to ... | Folder | Then also |
 |---|---|---|
 | change a number | `src/balance/balance.json`, the only place for numbers (see `docs/agents/coding.md`) | `node tools/balance.mjs` |
+| change a block: shape, colour, face | `src/blocks/blocks.json` (see its README; append only) | `node build.mjs`, look at it |
+| change how a block cell is painted | `src/graphics/blocks` | look at it |
 | add a skill | `src/skills` | `docs/game/RULES.md` §4, icon, How to play card, tests |
 | add a game | `src/modes` | `docs/game/RULES.md` §3, picture, How to play card, tests |
 | add a theme | `src/themes/<nn>-<name>/` | translate its name; `node test/theme-shot.mjs <id> out.png` |

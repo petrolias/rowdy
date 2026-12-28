@@ -1,0 +1,14 @@
+{
+  "bar": { "shape": ["....", "XEXX", "....", "...."], "color": "#C92F2F", "eyes": "white", "mouth": "smile", "sleep": "o" },
+  "square": { "shape": ["EX", "XX"], "color": "#3E7BF0", "eyes": "white", "mouth": "smile", "sleep": "flat" },
+  "step": { "shape": [".X.", "XEX", "..."], "color": "#FFDD55", "eyes": "ink", "mouth": "smile", "sleep": "smile" },
+  "corner_j": { "shape": ["X..", "EXX", "..."], "color": "#B8ECF7", "eyes": "ink", "mouth": "smile", "sleep": "o" },
+  "corner_l": { "shape": ["..X", "XEX", "..."], "color": "#6B2E7E", "eyes": "white", "mouth": "smile", "sleep": "wave" },
+  "zig_s": { "shape": [".EX", "XX.", "..."], "color": "#F78FC4", "eyes": "ink", "mouth": "smile", "sleep": "smile" },
+  "zig_z": { "shape": ["XE.", ".XX", "..."], "color": "#0F7F63", "eyes": "white", "mouth": "smile", "sleep": "o" },
+  "mat": { "shape": ["...", "XEX", "..."], "color": "#BDE665", "eyes": "ink", "mouth": "smile", "sleep": "flat" },
+  "shelf": { "shape": ["X.", "EX"], "color": "#F2882E", "eyes": "ink", "mouth": "frown", "sleep": "frown" },
+  "bath": { "shape": ["X.X", "EXX", "..."], "color": "#F3EEDF", "eyes": "ink", "mouth": "smile", "sleep": "smile" },
+  "sofa": { "shape": ["XX.", "XEX", "..."], "color": "#8A5A3B", "eyes": "white", "mouth": "smile", "sleep": "smile" },
+  "broom": { "shape": ["X...", "EXXX", "....", "...."], "color": "#414D58", "eyes": "white", "mouth": "smile", "sleep": "smile" }
+}

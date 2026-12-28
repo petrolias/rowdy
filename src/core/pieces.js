@@ -1,30 +1,20 @@
-/* The pieces: seven plain shapes of four cells and five pieces of odd furniture.
- * The ids 1..12 are stable: the board keeps them as colours and the drawings follow them. */
+/* The pieces: what src/blocks/blocks.json lists (seven plain shapes of four cells and five pieces of odd furniture).
+ * The id is the position of the key there, from 1: the board keeps it as the colour and the drawings follow it. */
 (function () {
   'use strict';
 
-  function piece(id, name, shape) { return { id: id, name: name, shape: shape, plain: id <= 7 }; }
-
-  var LIST = [
-    piece(1, 'BAR', ['....', 'XXXX', '....', '....']),
-    piece(2, 'SQUARE', ['XX', 'XX']),
-    piece(3, 'STEP', ['.X.', 'XXX', '...']),
-    piece(4, 'CORNER_J', ['X..', 'XXX', '...']),
-    piece(5, 'CORNER_L', ['..X', 'XXX', '...']),
-    piece(6, 'ZIG_S', ['.XX', 'XX.', '...']),
-    piece(7, 'ZIG_Z', ['XX.', '.XX', '...']),
-    piece(8, 'MAT', ['...', 'XXX', '...']),
-    piece(9, 'SHELF', ['X.', 'XX']),
-    piece(10, 'BATH', ['X.X', 'XXX', '...']),
-    piece(11, 'SOFA', ['XX.', 'XXX', '...']),
-    piece(12, 'BROOM', ['X...', 'XXXX', '....', '....'])
-  ];
+  var BLOCKS = globalThis.RowdyBlocks || require('../blocks/blocks.json');
+  var KEYS = Object.keys(BLOCKS);
+  var LIST = KEYS.map(function (key, i) {
+    var shape = BLOCKS[key].shape.map(function (row) { return row.replace('E', 'X'); });
+    return { id: i + 1, name: key.toUpperCase(), shape: shape, plain: i < 7 };
+  });
 
   // The board and the pieces of the game. The rules work for any set shaped like this one.
   var GAME = {
     w: 9, h: 21, // the top 4 rows are hidden, 17 show
     pieces: LIST,
-    shapes: LIST.map(function (p) { return p.shape; }),
+    shapes: KEYS.map(function (key) { return BLOCKS[key].shape; }), // 'E' marks the cell of the face
     bags: {
       all: LIST.map(function (p) { return p.id; }),
       plain: LIST.filter(function (p) { return p.plain; }).map(function (p) { return p.id; })
@@ -40,16 +30,18 @@
     var ROTATIONS = K.game.shapes.map(function (rows) {
       var size = rows.length, base = [];
       rows.forEach(function (row, y) {
-        for (var x = 0; x < size; x++) if (row[x] === 'X') base.push([x, y]);
+        for (var x = 0; x < size; x++) if (row[x] === 'X' || row[x] === 'E') base.push([x, y]);
       });
       var all = [base];
       for (var r = 1; r < 4; r++) all.push(all[r - 1].map(function (c) { return [size - 1 - c[1], c[0]]; }));
       return all;
     });
 
-    // The face sits on the best-connected cell (first one on a tie).
-    K.FACE_CELL = ROTATIONS.map(function (all) {
+    // The face sits on the 'E' cell; a shape without one wears it on the best-connected cell (first one on a tie).
+    K.FACE_CELL = ROTATIONS.map(function (all, type) {
       var cells = all[0], best = 0, bestCount = -1;
+      var marked = K.game.shapes[type].join('').replace(/\./g, '').indexOf('E');
+      if (marked >= 0) return marked;
       cells.forEach(function (a, i) {
         var n = 0;
         cells.forEach(function (b) { if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === 1) n++; });

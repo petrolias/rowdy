@@ -23,7 +23,7 @@
     function sec(s) { return Math.round(s * 60); } // seconds to ticks
 
     var ACTION = { LEFT: 1, RIGHT: 2, SOFT: 4, SLAM: 8, TURN: 16, USE: 32, TURNL: 64 };
-    // board codes: 1..12 are the pieces
+    // board codes: 1.. are the pieces, in the order of src/blocks/blocks.json
     var CELL = { SOLID: 20, JUNK: 21, POTATO: 25 };
 
     var common = B.common, gameTypes = {};
@@ -266,6 +266,7 @@
       createMatch: createMatch,
       step: step,
       cellsOf: K.cellsOf,
+      eyeCell: function (type) { return K.FACE_CELL[type - 1]; },
       ghostY: K.ghostY,
       collides: K.collides,
       hash: hash
