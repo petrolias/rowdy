@@ -21,7 +21,7 @@
     var shared = {
       mode: settings.mode, blocks: settings.blocks, theme: settings.theme, players: now.n, cast: now.cast, seats: now.seats,
       rounds: now.n === 2 ? 3 : 2, easy: [false, false, false, false], skills: settings.skills !== false, goodies: settings.goodies,
-      handling: { das: 12, arr: 3 }
+      handling: { das: 12, arr: 3 }, choices: copy(settings.choices)
     };
     net.line.send({ t: 'open', open: false });
     net.playing = true;
@@ -52,7 +52,7 @@
   function shareRound() {
     if (!net || !net.playing || net.seat) return;
     var s = session.settings, shared = {};
-    ['mode', 'blocks', 'theme', 'players', 'cast', 'seats', 'rounds', 'easy', 'skills', 'goodies', 'handling'].forEach(function (k) { shared[k] = s[k]; });
+    ['mode', 'blocks', 'theme', 'players', 'cast', 'seats', 'rounds', 'easy', 'skills', 'goodies', 'handling', 'choices'].forEach(function (k) { shared[k] = s[k]; });
     resetLine();
     net.line.send({ t: 'all', d: { k: 'round', s: shared, seed: net.seed, round: session.round, wins: session.wins, scores: session.scores } });
   }

@@ -112,6 +112,7 @@
         var b = pick(games, m.id, settings.mode === m.id, gamePicture(m.id), m.name, function () { settings.mode = m.id; saveSettings(); drawFriends(); });
         b.setAttribute('data-game', m.id);
       });
+      choiceRows(card, settings.mode, drawFriends);
       var go_ = big('Play', 'ink', 'go', startFriends);
       go_.disabled = castNow().n < 2;
     } else if (net.view === 'wait') {

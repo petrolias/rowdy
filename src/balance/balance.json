@@ -122,6 +122,24 @@
       }
     },
     {
+      "id": "race",
+      "description": "Nobody can hurt anybody. The most points win when the time is up or somebody reaches the finish level.",
+      "players": [2, 4],  // fewest and most players
+      "sameBricksForAll": false,  // false = every player gets their own bricks
+      "skills": {
+        "bricks": { "bomb": {} },
+        "rowdy": { "bomb": {} }
+      },
+      "mechanics": {
+        "scoreRace": {
+          "rowsPerLevel": 5,  // a player's rows for their next level
+          "minutes": { "pick": [2, 3, 5], "first": 3 },  // how long a race can take
+          "startLevel": { "pick": [1, 2, 3], "first": 1 },  // higher = the pieces fall faster from the start
+          "finishLevel": { "pick": [5, 7, 10], "first": 5 }  // whoever gets there ends the race
+        }
+      }
+    },
+    {
       "id": "coop",
       "description": "One to four players share one wide board.",
       "players": [1, 4],  // fewest and most players

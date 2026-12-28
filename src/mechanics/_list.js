@@ -3,9 +3,10 @@
  *   RowdyMechanics.add(id, { keys, gives }, make)
  *   keys: the numbers it needs in its entry of a game type in src/balance/balance.json (all of them, no other)
  *   gives: what it brings that a skill may need (skill `needs`)
+ *   choices: keys the players may pick before the start; their numbers are { pick: [...], first: n }
  *   make(K, N), N = those numbers, returns any of these hooks:
  *     board(match, count) -> width of one board for everybody
- *     start(match), lock(match, player, cells, events, locks) -> true when it dealt with the landed piece
+ *     start(match, choices), lock(match, player, cells, events, locks) -> true when it dealt with the landed piece
  *     clear(match, clears, events), tick(match, events), rise(match, events), out(match, player), end(match, events)
  *     dropAtOnce() -> most sent junk rows that fall together
  * src/core/mechanics.js puts a game type together from them. See README.md here. */

@@ -26,7 +26,7 @@
     if (Music && step < 0) Music.stop();
     renderSetup();
     $('setup').scrollTop = 0;
-    var mark = step < 0 ? $(wayButton()) : step === 0 ? $('next') : $('step').querySelector('[aria-pressed=true]:not([role=tab])') || $('step').querySelector('.pick');
+    var mark = step < 0 ? $(wayButton()) : step === 0 ? $('next') : $('step').querySelector('.pick[aria-pressed=true]') || $('step').querySelector('.pick'); // a picture, never a number above it
     if (mark) mark.focus({ preventScroll: true });
   }
 
