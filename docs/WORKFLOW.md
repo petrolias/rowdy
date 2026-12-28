@@ -54,7 +54,7 @@ All of these, checked by `.github/workflows/check.yml` unless marked *(person)*:
 GitHub can also *block* the merge button until the checks are green (for a private repository it needs GitHub Pro): Settings, Rules, New ruleset for `main`: require a pull request and the check `check`, block force pushes.
 
 ## Versions
-`MAJOR.MINOR.PATCH` in `package.json`, shown in the game. New game rules or screens: minor. Fixes: patch. A different game: major. Each version has an entry in `CHANGELOG.md` and a tag `v<version>` on `main`.
+`MAJOR.MINOR.PATCH` in `package.json`, shown in the game. New game rules or screens: minor. Fixes: patch. A different game: major. Each version has an entry in `CHANGELOG.md`. The `check` workflow tags `main` with `v<version>` by itself when the checks pass.
 
 ## Learning from corrections
 If the owner has to say something twice, it becomes a rule: in `tools/guard.mjs` when a machine can check it, otherwise one line in `AGENTS.md` or `docs/agents/`. Remove rules that no longer apply.
