@@ -191,7 +191,7 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
   // Chrome lifts the points that touchEnd lists
   const up = async (id) => { const t = touches.get(id); touches.delete(id); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: touches.size ? [t] : [] }); };
   const center = async (sel) => { const r = await page.locator(sel).boundingBox(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
-  const tap = async (sel) => { await down(99, await center(sel)); await up(99); };
+  const tap = async (sel) => { await down(15, await center(sel)); await up(15); };
 
   await R(page, () => window.__rowdy.manual(true));
   // the default follows the pointer, and every player count can be chosen

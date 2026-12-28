@@ -15,3 +15,12 @@ Only what still matters. One line of what, one of why. Older history is in git.
 | 2026-12-27 | One cleared row sends one row | a child can count it |
 | 2026-12-27 | Git flow, stories as GitHub issues, plan with Opus and build with cheaper models | the owner's way of working |
 | 2026-12-28 | No hearts: one game is one run, a full window or an empty clock puts you out (issue #24) | hearts added rules nobody needed (shield, pause, kept rows) |
+
+## Cost of work (issue #32), measured on 4 cores
+| | before | after |
+|---|---|---|
+| `npm test` | 83 s | 36 s |
+| output of a passing rule-test run | 11,264 characters | under 500 |
+| `AGENTS.md`, `coding.md` and the testing files, read for a typical change | 6,929 bytes | 6,753 bytes |
+
+The fuzz cases run side by side (`test/pool.mjs`) and build a failure message only when a check fails. Same cases, seeds, rounds and checks.

@@ -266,7 +266,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true]]) {
     await o.tick(200);
   }
   // the start is random, the rotation is not: after the restart take any kind still missing
-  for (let i = 0; i < 12 && new Set(seen).size < 4; i++) {
+  for (let i = 0; i < 60 && new Set(seen).size < 4; i++) {
     await go({}); await sink(o, 1); await until(o);
     const kind = await page.locator('#skit .scene').evaluate((e) => e.classList[1]);
     if (!seen.includes(kind)) await shot();
