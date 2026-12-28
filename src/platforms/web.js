@@ -2,5 +2,4 @@
 globalThis.RowdyPlatform = {
   name: 'web',
   fullscreen: true, // our own full screen button
-  counts: true      // visit counts, on the hosted build only
 };

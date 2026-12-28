@@ -1,4 +1,4 @@
-// node tools/guard.mjs: the house rules a machine can check. Runs before every commit, on GitHub and before every Vercel build.
+// node tools/guard.mjs: the house rules a machine can check. Runs before every commit, on GitHub and before every Cloudflare build.
 // The rules in words are in docs/agents/. Add a rule here as soon as somebody has to repeat it.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { runInThisContext } from 'node:vm';
@@ -112,7 +112,7 @@ try { settings = JSON.parse(read('src/balance/balance.json')); } catch (e) { no(
 if (settings) for (const what of checkSettings(settings, read('src/balance/README.md'))) no('src/balance/balance.json', what);
 
 // 8. English everywhere but src/lang, and every link in a Markdown file leads somewhere
-const all = readdirSync(root, { withFileTypes: true }).filter(e => !['node_modules', '.git', 'build', '.vercel'].includes(e.name))
+const all = readdirSync(root, { withFileTypes: true }).filter(e => !['node_modules', '.git', 'build', '.wrangler'].includes(e.name))
   .flatMap(e => e.isDirectory() ? walk(e.name) : [e.name]).filter(f => !f.includes('node_modules/'));
 for (const f of all) if (/\.(js|mjs|css|html|md)$/.test(f)) {
   const text = read(f);

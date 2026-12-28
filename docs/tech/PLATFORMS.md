@@ -19,9 +19,9 @@ Rules of portals change. Read their pages again before every submission.
 
 Whose every name, tune, font, sound and picture is: [INVENTORY.md](INVENTORY.md). Read its open decisions before a submission.
 
-## Web (Cloudflare Pages)
+## Web (rowdy-bricks.petroliaschristopher.workers.dev)
 - Nothing loaded from other sites, nothing to buy, no personal data.
-- Hosted on Cloudflare Pages, free plan. The old address, rowdy-nine.vercel.app, stays on Vercel until the owner switches it off; Vercel's free plan is for non-commercial use only.
+- Hosted on Cloudflare Workers, free plan, from `main`. Other branches get Cloudflare preview addresses; see [deploy](../agents/deploy.md).
 - Before any money is made here: read the terms of the host again, and remember that sites for children have their own privacy laws (COPPA, GDPR). The owner decides.
 
 ## CrazyGames (read 2026-12-27)

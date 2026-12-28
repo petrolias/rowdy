@@ -15,9 +15,8 @@ test('every target: the same names, its own name, and a page that builds', () =>
     assert.deepEqual(Object.keys(p), shape, f);
     assert.equal(p.name, name);
     if (name === 'web') continue;
-    execFileSync(process.execPath, ['build.mjs', name], { cwd: root, env: { ...process.env, VERCEL: '1' } });
+    execFileSync(process.execPath, ['build.mjs', name], { cwd: root });
     const html = readFileSync(new URL(`build/${name}/index.html`, root), 'utf8');
-    assert.equal(html.includes('/_vercel/insights'), p.counts, name + ' counting script');
     assert.ok(html.includes("name: \"" + name) || html.includes('name:"' + name) || html.includes("name:'" + name), name + ' is inside the page');
   }
 });
