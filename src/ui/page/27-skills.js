@@ -20,10 +20,10 @@
   // the skills the game type uses that this device has not explained yet
   function newSkillsFor(mode) {
     if (TESTING && window.__ROWDY_HOWTO__ !== true) return []; // tests that are not about this go straight on
-    var g = RowdyBalance.gameTypes.filter(function (x) { return x.name === mode; })[0];
+    var g = RowdyBalance.gameTypes.filter(function (x) { return x.id === mode; })[0];
     if (!g || !g.skills) return [];
     return HOW_SKILLS.map(function (s) { return s[0]; }).filter(function (id) {
-      var used = (g.skills.bricks || {})[id] != null || (g.skills.rowdy || {})[id] != null;
+      var used = Object.keys(g.skills).some(function (set) { return g.skills[set][id] != null; });
       return used && !skillSeen(id);
     });
   }

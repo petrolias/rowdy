@@ -1,10 +1,9 @@
-/* Hot potato: one potato, one fuse. Clear a row to throw it on. No rows fly. Bricks: to the next player, only bombs. Rowdy: to anyone, all skills. */
-RowdyModes.add('potato', 3, function (K) {
+/* Hot potato: one potato, one fuse. A cleared row throws it on; a rival's clear burns the fuse; a boom drops rows. */
+RowdyMechanics.add('hotPotato', { keys: ['rivalFuseSecondsCut', 'gapSeconds', 'fuseSeconds', 'minFuseSeconds',
+  'firstBlastRows', 'extraRowsPerBlast', 'maxRowsPerBlast'] }, function (K, N) {
   'use strict';
-  var easy = K.common.easy, mechanics = K.gameTypes.potato.mechanics, blast = mechanics.blast, H = K.H, W = K.W, randomInt = K.randomInt, sec = K.sec;
-
-  var rivalFuseSecondsCut = mechanics.rowClear.hotPotato.rivalFuseSecondsCut;
-  var GAP = sec(mechanics.potatoGapSeconds), FUSE = sec(mechanics.potatoFuseSeconds), MIN_FUSE = sec(mechanics.potatoMinFuseSeconds);
+  var easy = K.common.easy, H = K.H, randomInt = K.randomInt, sec = K.sec;
+  var GAP = sec(N.gapSeconds), FUSE = sec(N.fuseSeconds), MIN_FUSE = sec(N.minFuseSeconds);
   // bomb.nextTick: when the next potato comes. The first one waits for a cleared row.
   var NOT_YET = -1, AT_ONCE = 0;
 
@@ -29,7 +28,7 @@ RowdyModes.add('potato', 3, function (K) {
 
   function explode(match, events) {
     var bomb = match.bomb, player = match.players[bomb.holder];
-    var rows = Math.min(blast.maxRowsPerBlast, blast.firstBlastRows + blast.extraRowsPerBlast * bomb.booms);
+    var rows = Math.min(N.maxRowsPerBlast, N.firstBlastRows + N.extraRowsPerBlast * bomb.booms);
     var accepted = player.easy ? Math.ceil(rows * easy.attacks) : rows;
     player.stats.created += rows;
     player.stats.voided += rows - accepted;
@@ -39,25 +38,24 @@ RowdyModes.add('potato', 3, function (K) {
     removeBomb(match);
   }
 
-  // Bricks: to the next living rival. Rowdy: to any living rival.
+  // To the next living rival or to any of them: the block set says which (potatoTo).
   // A boomerang throws it straight back.
   function passBomb(match, holder, events) {
     var bomb = match.bomb, n = match.players.length, rivals = [];
     bomb.fuse = Math.max(bomb.fuse, MIN_FUSE);
     for (var k = 1; k < n; k++) if (match.players[(holder + k) % n].alive) rivals.push((holder + k) % n);
     if (!rivals.length) return;
-    var j = rivals[match.blocks === 'plain' ? 0 : randomInt(match, 'rngMode', rivals.length)];
+    var j = rivals[K.sets[match.blocks].potatoTo === 'next' ? 0 : randomInt(match, 'rngMode', rivals.length)];
     match.players[holder].stats.sent++;
     events.push({ type: 'attack', p: holder, to: j, kind: 'potato', amount: bomb.fuse });
     if (!K.boomerang(match, match.players[j], holder, 'potato', events)) bomb.holder = j;
   }
 
   return {
-    name: 'Hot potato',
-    init: function (match) {
+    start: function (match) {
       match.bomb = { live: false, holder: null, fuse: 0, booms: 0, nextTick: NOT_YET };
     },
-    onClears: function (match, clears, events) {
+    clear: function (match, clears, events) {
       var bomb = match.bomb;
       if (!bomb.live) {
         if (bomb.nextTick === NOT_YET) bomb.nextTick = AT_ONCE;
@@ -68,13 +66,13 @@ RowdyModes.add('potato', 3, function (K) {
       if (clears.some(function (c) { return c.p === holder; })) passBomb(match, holder, events);
       clears.forEach(function (clear) {
         if (clear.p === holder) return;
-        var cut = Math.min(sec(rivalFuseSecondsCut[match.players.length - 1][clear.n]), Math.max(0, bomb.fuse - MIN_FUSE));
+        var cut = Math.min(sec(N.rivalFuseSecondsCut[match.players.length - 1][clear.n]), Math.max(0, bomb.fuse - MIN_FUSE));
         if (cut <= 0) return;
         bomb.fuse -= cut;
         events.push({ type: 'fuseCut', p: bomb.holder, amount: cut });
       });
     },
-    onTick: function (match, events) {
+    tick: function (match, events) {
       var bomb = match.bomb;
       if (bomb.live) {
         bomb.fuse--;
@@ -86,7 +84,7 @@ RowdyModes.add('potato', 3, function (K) {
         events.push({ type: 'bombNew', p: bomb.holder });
       }
     },
-    onOut: function (match, player) {
+    out: function (match, player) {
       if (match.bomb.live && match.bomb.holder === player.id) removeBomb(match);
     }
   };

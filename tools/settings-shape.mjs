@@ -1,22 +1,18 @@
 // The keys src/balance/balance.json must have. tools/guard.mjs reports what is missing, unknown or unexplained.
-const keys = names => Object.fromEntries(names.split(' ').map(k => [k, true]));
-const SKILLS = keys('bomb rush cloud press boomerang clock');
+// What a skill or a mechanic needs is what its own file says (keys, needs, gives).
+import { createRequire } from 'node:module';
+const need = createRequire(import.meta.url);
+const SKILLS = need('../src/skills/_list.js').list, MECHANICS = need('../src/mechanics/_list.js').list;
+const BLOCKS = Object.keys(need('../src/blocks/blocks.json'));
+
+const keys = names => Object.fromEntries((Array.isArray(names) ? names : names.split(' ').filter(Boolean)).map(k => [k, true]));
 const COMMON = {
   fall: keys('secondsPerRow levelTimeFactor secondsPerLevel fastestSecondsPerRow lockSeconds lockResetMoves'),
   easy: keys('fall lock attacks effects clock'),
   skillsPocket: keys('slots appearAfterPieces'),
-  junkMaxWidth: true, floorRiseSeconds: true,
-  skills: { bomb: keys('target weight rows'), rush: keys('target weight seconds speed'), cloud: keys('target weight seconds'),
-    press: keys('target weight seconds rows room'), boomerang: keys('target weight'), clock: keys('target weight seconds') },
+  junkMaxWidth: true,
+  skills: Object.fromEntries(SKILLS.map(s => [s.id, keys(['target', 'weight', ...s.about.keys])])),
   score: keys('rowPoints streakBonusPerClear streakBonusMax fullPocketSkillPoints rivalOutPoints winPoints')
-};
-const MECHANICS = {
-  battle: { rowClear: { sendJunk: keys('junkRowsSent junkWarningSeconds junkDropAtOnce junkMaxQueued') } },
-  clock: { rowClear: { cutTime: keys('rivalSecondsCut') }, ...keys('clockStartSeconds clockSafeSeconds clockDoubleSpeedAfter clockSpeedUpEverySeconds') },
-  potato: { rowClear: { hotPotato: keys('rivalFuseSecondsCut') }, ...keys('potatoGapSeconds potatoFuseSeconds potatoMinFuseSeconds'),
-    blast: keys('firstBlastRows extraRowsPerBlast maxRowsPerBlast') },
-  coop: keys('coopColumns coopRowsPerLevel'),
-  solo: keys('soloStars')
 };
 const LEVEL = keys('look press check wobble slip miss slam dream notice next hold greed');
 
@@ -33,24 +29,40 @@ export function checkSettings(settings, notes) {
     }
     for (const k in value) if (!(k in shape)) wrong.push((path ? path + '.' : '') + k + ' is not a known key');
   }
-  check(settings, { common: true, gameTypes: true, computer: true }, '');
+  check(settings, keys('common blockSets gameTypes computer'), '');
   check(settings.common, COMMON, 'common');
   check(settings.computer, keys('easy normal hard expert'), 'computer');
   for (const level in settings.computer) check(settings.computer[level], LEVEL, 'computer.' + level);
+  const sets = Object.keys(settings.blockSets || {});
+  if (!sets.length) wrong.push('blockSets is empty');
+  for (const id of sets) {
+    const set = settings.blockSets[id], at = 'blockSets.' + id;
+    check(set, keys('name blocks potatoTo'), at);
+    if (!Array.isArray(set.blocks) || !set.blocks.length) wrong.push(at + '.blocks lists no block');
+    else for (const b of set.blocks) if (!BLOCKS.includes(b)) wrong.push(`${at}.blocks: there is no block "${b}"`);
+    if (!['next', 'anyone'].includes(set.potatoTo)) wrong.push(at + '.potatoTo is next or anyone');
+  }
   const types = Array.isArray(settings.gameTypes) ? settings.gameTypes : [];
-  for (const name in MECHANICS) if (!types.some(t => t.name === name)) wrong.push('gameTypes.' + name + ' is missing');
+  if (!types.length) wrong.push('gameTypes is empty');
   for (const type of types) {
-    const at = 'gameTypes.' + type.name;
-    if (!MECHANICS[type.name]) { wrong.push(at + ' is not a known game'); continue; }
-    check(type, keys('name description players sameBricksForAll floorRises skills mechanics'), at);
+    const at = 'gameTypes.' + type.id;
+    // only a game with stars has that key
+    check(type, keys('id description players sameBricksForAll skills mechanics' + ('stars' in type ? ' stars' : '')), at);
     if (!String(type.description ?? '').trim()) wrong.push(at + '.description is empty: say in one line what the game is');
-    if (type.floorRises !== null) check(type.floorRises, keys('floorRiseAfterSeconds'), at + '.floorRises');
-    check(type.skills, keys('bricks rowdy'), at + '.skills');
-    for (const blocks of ['bricks', 'rowdy']) {
-      check(type.skills?.[blocks], SKILLS, `${at}.skills.${blocks}`);
-      for (const [id, v] of Object.entries(type.skills?.[blocks] || {})) if (v !== null && JSON.stringify(v) !== '{}') wrong.push(`${at}.skills.${blocks}.${id} must be {} or null`);
+    check(type.skills, keys(sets), at + '.skills');
+    const gives = [];
+    for (const [id, numbers] of Object.entries(type.mechanics || {})) {
+      names.add(id);
+      if (!MECHANICS[id]) { wrong.push(`${at}.mechanics.${id} is not a known mechanic`); continue; }
+      gives.push(...MECHANICS[id].about.gives || []);
+      check(numbers, keys(MECHANICS[id].about.keys), `${at}.mechanics.${id}`);
     }
-    check(type.mechanics, MECHANICS[type.name], at + '.mechanics');
+    for (const set of sets) for (const [id, v] of Object.entries(type.skills?.[set] || {})) {
+      const skill = SKILLS.find(s => s.id === id), here = `${at}.skills.${set}.${id}`;
+      if (!skill) { wrong.push(here + ' is not a known skill'); continue; }
+      if (JSON.stringify(v) !== '{}') wrong.push(here + ' must be {}, or left out');
+      for (const n of skill.about.needs || []) if (!gives.includes(n)) wrong.push(`${here} needs "${n}", which no mechanic of this game gives`);
+    }
   }
   for (const k of names) if (!new RegExp('`([\\w]+\\.)?' + k + '`').test(notes)) wrong.push(`src/balance/README.md does not explain "${k}"`);
   return wrong;

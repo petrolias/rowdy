@@ -34,7 +34,7 @@ for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, tr
   ok(!(await shown(page, 'parade')), `${w}: the pet leaves`);
   await page.click('#back'); await page.click('#back');
   // the welcome ends by itself, and nobody is ready because of it
-  await toCards(page, { players: 2, blocks: 'plain' }); await page.waitForTimeout(400);
+  await toCards(page, { players: 2, blocks: 'bricks' }); await page.waitForTimeout(400);
   ok(await shown(page, 'hello'), `${w}: welcome is up`);
   ok(await page.evaluate(() => document.querySelectorAll('#hello .hello-crew .face').length === 2 && !!document.querySelector('#hello .hello-name').textContent), `${w}: name and players`);
   ok(await page.evaluate(() => { const r = document.querySelector('.hello-name').getBoundingClientRect(); return r.left >= -2 && r.right <= innerWidth + 2 && r.top >= -2; }), `${w}: the name fits`);
@@ -52,7 +52,7 @@ for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, tr
 }
 { // a key ends the welcome and does nothing else
   const { ctx, page, errs } = await open(1280, 720);
-  await toCards(page, { players: 2, blocks: 'plain' }); await page.waitForTimeout(500);
+  await toCards(page, { players: 2, blocks: 'bricks' }); await page.waitForTimeout(500);
   await page.keyboard.press('KeyW'); await page.waitForTimeout(650);
   ok(!(await shown(page, 'hello')), 'a key ends the welcome');
   ok(!(await page.evaluate(() => document.querySelector('.p0 .shutter').classList.contains('ready'))), 'that key does not make anybody ready');
@@ -85,7 +85,7 @@ for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, tr
   const { ctx, page, errs } = await open(1280, 720, { calm: true });
   await toCards(page, { place: 'castle' }); await page.waitForTimeout(80);
   ok(!(await shown(page, 'parade')), 'calm: no crossing pet');
-  await page.click('[data-game=battle]'); await page.click('[data-blocks=plain]'); await page.waitForTimeout(300);
+  await page.click('[data-game=battle]'); await page.click('[data-blocks=bricks]'); await page.waitForTimeout(300);
   const moving = await page.evaluate(() => document.getAnimations().filter(x => x.playState === 'running').map(x => x.effect.target.className.baseVal ?? x.effect.target.className));
   ok(moving.length === 0, 'calm: nothing moves in the welcome ' + moving);
   await page.waitForTimeout(1400);

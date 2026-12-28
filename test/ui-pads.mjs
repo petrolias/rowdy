@@ -194,7 +194,7 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
   }));
   await page.evaluate(() => window.__rowdy.manual(true));
   const settings = async (fn) => { await page.locator('#openSettings').tap(); await fn(); await page.locator('#settingsDone').tap(); };
-  const play = async () => { await toCards(page, { blocks: 'plain' }); await o.tick(2); };
+  const play = async () => { await toCards(page, { blocks: 'bricks' }); await o.tick(2); };
   const home = async () => { await page.locator('#bar .back').tap(); if (await page.locator('#panel [data-act=yes]').isVisible()) await page.locator('#panel [data-act=yes]').tap(); };
   await settings(() => page.locator('input[name=kind][value=touch]').evaluate((e) => e.click()));
   await page.locator('#play').tap(); await page.locator('[data-players="2"]').tap(); await page.locator('#back').tap();

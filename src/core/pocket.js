@@ -20,7 +20,7 @@
 
     // the skills this match can hand out
     function skillsIn(match) {
-      var used = K.gameTypes[match.mode].skills[match.blocks === 'plain' ? 'bricks' : 'rowdy'];
+      var used = K.gameTypes[match.mode].skills[match.blocks] || {};
       return K.SKILL_LIST.filter(function (s) { return used[s.id]; });
     }
 

@@ -1,5 +1,5 @@
 /* Cloud: a cloud hides part of their window for a short time. The drawing does the hiding. */
-RowdySkills.add('cloud', 3, function (K) {
+RowdySkills.add('cloud', { order: 3, keys: ['seconds'] }, function (K) {
   'use strict';
   return {
     name: 'Cloud',

@@ -35,8 +35,9 @@
   function block_(n, x, y, s) { return piece_(Engine.PIECES[(n - 1) % Engine.PIECES.length].id, x, y, s); }
 
   // all the shapes of a choice, laid out in rows
-  function blocksPicture(kind) {
-    var list = Engine.PIECES.filter(function (p) { return kind === 'all' || p.plain; }), s = 13;
+  function blockSet(id) { return Engine.BLOCK_SETS.filter(function (set) { return set.id === id; })[0]; }
+  function blocksPicture(id) {
+    var list = blockSet(id).blocks.map(function (code) { return Engine.PIECES[code - 1]; }), s = 13;
     var out = '', x = 6, y = 6, row = 0;
     list.forEach(function (p) {
       var cells = Engine.cellsOf(p.id, 0), xs = cells.map(function (c) { return c[0]; }), ys = cells.map(function (c) { return c[1]; });
@@ -46,7 +47,7 @@
       x += w + 10;
       row = Math.max(row, h);
     });
-    return svg_('0 0 220 ' + (kind === 'all' ? 112 : 70), out);
+    return svg_('0 0 220 ' + (list.length > 7 ? 112 : 70), out);
   }
 
   function window_(x, y, w, h) { return box_(x, y, w, h, '#E4F3EC', 3, 3); }

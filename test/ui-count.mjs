@@ -21,7 +21,7 @@ async function session() {
   await page.addInitScript(() => { window.va = (...a) => window.__va(...a); });
   await page.addInitScript(() => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3, players: 2, solo: false, seen: ['battle'] })));
   await page.goto(page_url);
-  await toCards(page, { blocks: 'plain' });
+  await toCards(page, { blocks: 'bricks' });
   await page.getByRole('button', { name: 'Got it' }).click(); // the skills, explained once
   await page.locator('#bar .start').waitFor();
   await page.waitForTimeout(3200); // the welcome

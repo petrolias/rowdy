@@ -39,7 +39,7 @@ async function toPlay(page, settings) {
   ok((await page.locator('#kindNote').textContent()).includes('keyboards miss keys'), 'many-keys note');
   await page.locator('#settingsDone').click();
   await R(page, () => window.__rowdy.manual(true));
-  await toCards(page, { players: 4, game: 'battle', blocks: 'plain' });
+  await toCards(page, { players: 4, game: 'battle', blocks: 'bricks' });
   ok((await st(page)).screen === 'ready', 'last card -> ready');
   // every key lights up in the ready state
   const turns = ['KeyW', 'KeyT', 'KeyI', 'ArrowUp'];
@@ -292,7 +292,7 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
   await page.waitForTimeout(600);
   const f = page.frames()[1];
   ok(await f.evaluate(() => { try { window.localStorage.getItem('x'); return false; } catch (e) { return true; } }), 'storage really throws');
-  await toCards(f, { game: 'clock', blocks: 'plain' });
+  await toCards(f, { game: 'clock', blocks: 'bricks' });
   await page.waitForTimeout(200);
   ok(await f.evaluate(() => window.__rowdy.state().screen === 'ready' && !window.__rowdy.state().paused), 'iframe: ready without focus panel');
   await page.keyboard.press('KeyW'); await page.keyboard.press('ArrowUp');
@@ -423,7 +423,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   }
   await targets('#cards button');
   await page.locator('[data-game="battle"]').tap();
-  await page.locator('[data-blocks="plain"]').tap();
+  await page.locator('[data-blocks="bricks"]').tap();
   ok(await page.locator('#tooSmall').isVisible() && (await page.locator('#smallText').textContent()) === 'Turn your phone sideways' && await page.locator('#turnPic').isVisible(), 'turn prompt');
   await page.screenshot({ path: `${root}shots/v2-ui-turn-390x700.png` });
   await page.setViewportSize({ width: 844, height: 340 }); await page.waitForTimeout(500);
@@ -468,7 +468,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await page.locator('[data-players="3"]').tap();
   ok((await page.locator('#crowdNote').textContent()) === 'This needs a bigger screen.', 'small phone says why');
   await page.locator('#back').tap();
-  await toCards(page, { players: 3, game: 'battle', blocks: 'plain' });
+  await toCards(page, { players: 3, game: 'battle', blocks: 'bricks' });
   ok(await page.locator('#smallText').isVisible(), 'and on the stage');
   await page.locator('#tooSmall button').tap();
   ok((await st(page)).screen === 'setup', 'Back from too small');
@@ -635,16 +635,16 @@ for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touc
 {
   const { ctx, page, errs } = await open(b, 390, 700, { touch: true });
   await toCards(page, { game: 'clock' });
-  ok((await page.locator('[data-blocks="plain"]').getAttribute('aria-pressed')) === 'true', 'blocks default');
+  ok((await page.locator('[data-blocks="bricks"]').getAttribute('aria-pressed')) === 'true', 'blocks default');
   await page.screenshot({ path: root + 'shots/v3-setup-390x700.png' });
-  await page.locator('[data-blocks="all"]').tap();
-  ok((await st(page)).match.blocks === 'all', 'all blocks reach the match');
+  await page.locator('[data-blocks="rowdy"]').tap();
+  ok((await st(page)).match.blocks === 'rowdy', 'all blocks reach the match');
   await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('rowdy.v1')); d.pads = Array(4).fill({ side: 'right', near: 'item', top: 'slam', mid: 'down', big: 'turn' }); localStorage.setItem('rowdy.v1', JSON.stringify(d)); });
   await page.reload();
   let s = await st(page);
-  ok(s.settings.blocks === 'all' && s.settings.pads[0].side === 'right' && s.settings.pads[0].inL === 'turnl' && s.settings.pads[0].inR === 'turn', 'blocks and old pads after reload ' + JSON.stringify(s.settings.pads[0]));
-  await R(page, () => { window.__rowdy.manual(true); window.__rowdy.start({ players: 2, kind: 'touch', rounds: 1, blocks: 'plain' }); });
-  ok((await st(page)).match.blocks === 'plain', 'plain reaches the match');
+  ok(s.settings.blocks === 'rowdy' && s.settings.pads[0].side === 'right' && s.settings.pads[0].inL === 'turnl' && s.settings.pads[0].inR === 'turn', 'blocks and old pads after reload ' + JSON.stringify(s.settings.pads[0]));
+  await R(page, () => { window.__rowdy.manual(true); window.__rowdy.start({ players: 2, kind: 'touch', rounds: 1, blocks: 'bricks' }); });
+  ok((await st(page)).match.blocks === 'bricks', 'plain reaches the match');
   await noErr(page, errs, 'blocks');
   await ctx.close();
 }

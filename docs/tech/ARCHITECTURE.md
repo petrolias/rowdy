@@ -10,7 +10,7 @@ flowchart TD
     balance[balance.json<br/>all numbers] --> core[core<br/>board, pieces, one tick]
     blocks[blocks.json<br/>shape and look of every block] --> core
     skills[skills<br/>one file each] --> core
-    modes[modes<br/>one file each] --> core
+    mechanics[mechanics<br/>one file each] --> core
     computer[computer<br/>the machine player] --> core
   end
   subgraph Content["Content: files that all look alike"]
@@ -50,6 +50,9 @@ sequenceDiagram
 ```
 The match is plain JSON, so it can be saved after a reload, replayed in a test, and one day sent over a network.
 
+## How a match is put together
+The core knows no game by name. When the engine is built it reads `balance.json`: each game type names its mechanics, and `core/mechanics.js` calls their hooks in that order (start, lock, clear, tick, rise, out, end; see [src/mechanics](../../src/mechanics/README.md)). Block sets say which blocks are dealt. A skill that `needs` something no mechanic of a game type `gives` stops the build of the engine, and the guard.
+
 ## With friends: phones on one Wi-Fi
 A web page cannot search the local network, so `server/` holds a relay: a Cloudflare Worker with one Durable Object (free plan), at `/together` beside the page. Devices that reach it from the same public address count as one network. It keeps only the open games, in memory, and passes messages on (`server/hub.mjs`, tested in node). `src/friends/link.js` is the only file that may open a connection, and only to the page's own address.
 
@@ -61,8 +64,9 @@ The starter's device orders everybody's presses tick by tick and sends them on; 
 | change a number | `src/balance/balance.json`, the only place for numbers (see `docs/agents/coding.md`) | `node tools/balance.mjs` |
 | change a block: shape, colour, face | `src/blocks/blocks.json` (see its README; append only) | `node build.mjs`, look at it |
 | change how a block cell is painted | `src/graphics/blocks` | look at it |
+| add a mechanic | `src/mechanics` (see its README) | balance README, tests |
 | add a skill | `src/skills` | `docs/game/RULES.md` §4, icon, How to play card, tests |
-| add a game | `src/modes` | `docs/game/RULES.md` §3, picture, How to play card, tests |
+| add a game | `gameTypes` in `src/balance/balance.json`, made of mechanics | `docs/game/RULES.md` §3, picture, How to play card, tests |
 | add a theme | `src/themes/<nn>-<name>/` | translate its name; `node test/theme-shot.mjs <id> out.png` |
 | add a character | `src/characters` | a move in `src/styles/08-motion.css`, translate nothing |
 | change a screen | `src/ui/page`, `src/styles` | a browser test |

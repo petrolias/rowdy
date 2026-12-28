@@ -1,8 +1,8 @@
 // Plays many rounds by itself and reports how the balance feels.
 //   node tools/balance.mjs                                   every mode, two equal players
 //   node tools/balance.mjs --mode battle --rounds 200
-//   node tools/balance.mjs --mode clock --set gameTypes.clock.mechanics.clockStartSeconds=60     try numbers without saving them
-//   a list takes commas: --set gameTypes.battle.mechanics.rowClear.sendJunk.junkRowsSent.1=0,0,1,2,4 (.1 = 2 players)
+//   node tools/balance.mjs --mode clock --set gameTypes.clock.mechanics.cutTime.startSeconds=60     try numbers without saving them
+//   a list takes commas: --set gameTypes.battle.mechanics.sendJunk.junkRowsSent.1=0,0,1,2,4 (.1 = 2 players)
 //   node tools/balance.mjs --solo                            a person of each strength against each computer level
 import { createRequire } from 'node:module';
 const need = createRequire(import.meta.url), args = process.argv.slice(2);
@@ -10,7 +10,7 @@ const all = k => args.flatMap((a, i) => a === '--' + k ? [args[i + 1]] : []), on
 const B = need('../src/balance/read.js').load();
 for (const s of all('set')) {
   const [path, v] = s.split('='), keys = path.split('.'), last = keys.pop();
-  const at = keys.reduce((o, k) => Array.isArray(o) && isNaN(k) ? o.find(x => x.name === k) : o?.[k], B);
+  const at = keys.reduce((o, k) => Array.isArray(o) && isNaN(k) ? o.find(x => x.id === k) : o?.[k], B);
   if (!at || !(last in at)) throw new Error('no such number: ' + path);
   at[last] = Array.isArray(at[last]) ? v.split(',').map(Number) : Number(v);
 }
@@ -35,7 +35,7 @@ function play(mode, who, seed, blocks) {
     hit: hits[loser].some(t => t > m.tick - 1200), done: m.over };
 }
 function report(mode, who, blocks) {
-  const r = Array.from({ length: rounds }, (_, i) => play(mode, who, 1000 + i * 7, blocks ?? (i % 2 ? 'all' : 'plain')));
+  const r = Array.from({ length: rounds }, (_, i) => play(mode, who, 1000 + i * 7, blocks ?? E.BLOCK_SETS[i % E.BLOCK_SETS.length].id));
   const s = r.map(x => x.secs), pc = f => Math.round(100 * r.filter(f).length / r.length) + '%';
   return { round: Math.round(mid(s)) + 's', short: Math.round(mid(s, 0.1)) + 's', long: Math.round(mid(s, 0.9)) + 's',
     'attacks/min': (r.reduce((a, x) => a + x.events / x.secs, 0) / r.length * 60).toFixed(1), 'beaten by an attack': pc(x => x.hit), comebacks: pc(x => x.behind), 'seat 1 wins': pc(x => x.winner === 0) };

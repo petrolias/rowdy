@@ -24,7 +24,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   ok((await st(page)).settings.cpu === 'hard' && await page.evaluate(() => JSON.stringify(localStorage).includes('hard')), tag + ' level kept');
   if (shots) await page.screenshot({ path: `${shots}/setup-${tag}.png`, fullPage: false });
   await hit('#back');
-  const cards = async () => { await toCards(page, { blocks: 'plain' }); };
+  const cards = async () => { await toCards(page, { blocks: 'bricks' }); };
   await page.evaluate(() => window.__rowdy.manual(true));
   await cards();
   await page.evaluate(() => window.__rowdy.tick(2));
@@ -77,7 +77,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await hit('#settingsDone');
   for (const sel of ['#play', '[data-players="1"]', '[data-cpu=none]', '#back']) await tap(sel);
   await toCards(page, { game: 'solo' }); // one player also has Together, so the game is asked for
-  await tap('[data-blocks="plain"]');
+  await tap('[data-blocks="bricks"]');
   const box = await page.locator('.mod.p0 .awning').first().boundingBox().catch(() => null);
   const s = await st(page);
   ok(s.settings.kind === 'touch' && s.match.players.length === 1 && box && Math.abs(box.x + box.width / 2 - 225) < 30 && box.width > 200, 'alone, big and in the middle: ' + JSON.stringify([s.match.players.length, box]));

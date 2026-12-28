@@ -1,7 +1,7 @@
 /* Rowdy engine: pure, deterministic rules. No DOM, no clock, no Math.random.
  * Everything inside a match is plain JSON, so it can be saved and resumed mid-game.
  * One call to step() is one tick (60 per second). All durations are in ticks.
- * The parts: pieces.js, board.js, junk.js, pocket.js, falling.js here; src/skills/, src/modes/, src/balance/. */
+ * The parts: pieces.js, board.js, junk.js, pocket.js, falling.js, mechanics.js here; src/skills/, src/mechanics/, src/balance/. */
 (function () {
   'use strict';
 
@@ -11,11 +11,12 @@
     require('./junk.js');
     require('./pocket.js');
     require('./falling.js');
+    require('./mechanics.js');
   }
   var Core = globalThis.RowdyCore;
   var BALANCE = globalThis.RowdyBalance || require('../balance/read.js').load();
   var SKILL_FILES = globalThis.RowdySkills || require('../skills/_list.js');
-  var MODE_FILES = globalThis.RowdyModes || require('../modes/_list.js');
+  var MECHANIC_FILES = globalThis.RowdyMechanics || require('../mechanics/_list.js');
 
   // B: the numbers of src/balance/balance.json, or another set shaped like it
   function build(game, B) {
@@ -24,37 +25,47 @@
 
     var ACTION = { LEFT: 1, RIGHT: 2, SOFT: 4, SLAM: 8, TURN: 16, USE: 32, TURNL: 64 };
     // board codes: 1.. are the pieces, in the order of src/blocks/blocks.json
-    var CELL = { SOLID: 20, JUNK: 21, POTATO: 25 };
+    var CELL = { SOLID: 20, JUNK: 21, BLAST: 25 };
 
     var common = B.common, gameTypes = {};
-    B.gameTypes.forEach(function (gameType) { gameTypes[gameType.name] = gameType; });
+    B.gameTypes.forEach(function (gameType) { gameTypes[gameType.id] = gameType; });
 
     var K = {
       game: game, common: common, gameTypes: gameTypes, sec: sec, ACTION: ACTION, W: game.w, H: game.h, HIDDEN: 4, TICK_HZ: 60,
-      SOLID: CELL.SOLID, JUNK_BASE: CELL.JUNK, POTATO_JUNK: CELL.POTATO,
+      SOLID: CELL.SOLID, JUNK_BASE: CELL.JUNK, BLAST_JUNK: CELL.BLAST,
       WAIT_TICKS: 6, CLEAR_TICKS: 18
     };
     K.addScore = function (match, player, points) {
       if (match.shared) match.score += points;
       else player.score += points;
     };
+    // the sets of blocks: which blocks are dealt (as board codes, in the order of the bag)
+    var keys = game.keys || game.pieces, setIds = Object.keys(B.blockSets);
+    var sets = K.sets = {};
+    setIds.forEach(function (id) {
+      var set = B.blockSets[id];
+      sets[id] = { id: id, name: set.name, potatoTo: set.potatoTo, bag: set.blocks.map(function (key) {
+        if (keys.indexOf(key) < 0) throw new Error('block set ' + id + ': there is no block "' + key + '"');
+        return keys.indexOf(key) + 1;
+      }) };
+    });
+    // Saved values from before the sets had ids: 'plain' was the first set, 'all' (and nothing) the second.
+    function setId(value) {
+      return setIds.indexOf(value) >= 0 ? value : setIds[value === 'plain' ? 0 : Math.min(1, setIds.length - 1)];
+    }
     Core.pieces(K);
     Core.board(K);
     Core.junk(K);
     Core.pocket(K);
     Core.falling(K);
+    Core.mechanics(K);
 
     K.SKILL_LIST = SKILL_FILES.list.map(function (file) { return file.make(K); });
     K.SKILLS = {};
     K.SKILL_LIST.forEach(function (skill) { K.SKILLS[skill.id] = skill; });
     var RULES = K.RULES = {};
-    var modeList = MODE_FILES.list.map(function (file) { return file.make(K); });
-    modeList.forEach(function (mode) {
-      mode.players = gameTypes[mode.id].players;
-      mode.floorRises = gameTypes[mode.id].floorRises;
-      RULES[mode.id] = mode;
-    });
-    var MODES = modeList.map(function (mode) { return mode.id; });
+    B.gameTypes.forEach(function (gameType) { RULES[gameType.id] = K.assemble(gameType, MECHANIC_FILES); });
+    var MODES = B.gameTypes.map(function (gameType) { return gameType.id; });
 
     var H = K.H, W = K.W, HIDDEN = K.HIDDEN, LEVEL_TICKS = sec(common.fall.secondsPerLevel);
 
@@ -88,13 +99,13 @@
         score: 0, nextGoods: [],
         effects: { rush: null, cloud: null, press: null },
         piece: null, next: [], state: 'wait', timer: 0,
-        clearRows: [], streak: 0, target: match.shared ? null : (id + 1) % count,
+        clearRows: [], streak: 0, target: match.shared || count < 2 ? null : (id + 1) % count,
         queue: [], clock: null, solidOwed: 0,
         motion: {
           fall: 0, lock: 0, resets: common.fall.lockResetMoves, lowest: 0, spawnTick: 0, lockTick: 0,
           softArmed: false, down: 0, dir: 0, charge: 0, buffer: 0, slot: null,
           doomed: false,
-          plain: match.blocks === 'plain', drawn: 0, rngGood: (seed ^ 0x2545F491) >>> 0
+          set: match.blocks, drawn: 0, rngGood: (seed ^ 0x2545F491) >>> 0
         },
         bag: [], rngPiece: seed >>> 0, rngHole: (seed ^ 0x9E3779B9) >>> 0,
         stats: {
@@ -122,28 +133,23 @@
       if (!isWhole(config.seed, 4294967295)) fail('seed must be a uint32');
       var match = {
         v: 2, mode: config.mode, seed: config.seed, tick: 0, level: 0, over: false, winner: null,
-        squeeze: false, nextSqueezeTick: rules.floorRises ? sec(rules.floorRises.floorRiseAfterSeconds) : -1,
+        squeeze: false, nextSqueezeTick: -1,
         handling: readHandling(config.handling), skills: config.skills !== false,
-        blocks: config.blocks === 'plain' ? 'plain' : 'all',
+        blocks: setId(config.blocks),
         rngMode: (config.seed ^ 0x5851F42D) >>> 0,
         bomb: null, shared: null, score: 0, rows: 0, players: []
       };
-      if (rules.together) {
-        var widths = gameTypes[config.mode].mechanics.coopColumns;
-        var coopColumns = Array.isArray(widths) ? widths[list.length - 1] : widths;
-        match.shared = emptyField(coopColumns);
-        match.shared.cols = coopColumns;
-        match.shared.clearRows = [];
-        match.shared.timer = 0;
-        match.shared.clearBy = 0;
-        match.shared.hooked = 0;
+      if (rules.board) {
+        var cols = rules.board(match, list.length);
+        match.shared = emptyField(cols);
+        match.shared.cols = cols;
       }
       for (var i = 0; i < list.length; i++) {
         var seat = list[i];
         if (!seat || typeof seat !== 'object') fail('bad player');
         match.players.push(newPlayer(match, i, list.length, !!(seat.easy || (config.easy && config.easy[i]))));
       }
-      rules.init(match);
+      rules.start(match);
       match.players.forEach(function (player) { K.spawn(match, player, []); });
       return match;
     }
@@ -201,17 +207,6 @@
       }
     }
 
-    function squeezeTimer(match, events) {
-      var rules = RULES[match.mode];
-      if (!rules.floorRises || match.tick < match.nextSqueezeTick) return;
-      if (!match.squeeze) {
-        match.squeeze = true;
-        events.push({ type: 'squeezeStart', p: null });
-      }
-      match.players.forEach(function (p) { if (p.alive) p.solidOwed++; });
-      match.nextSqueezeTick += sec(common.floorRiseSeconds);
-    }
-
     function finishTimers(match, events) {
       match.players.forEach(function (player) {
         var m = player.motion;
@@ -235,15 +230,27 @@
       var events = [], rules = RULES[match.mode];
       advanceTime(match, events);
       var locks = playPieces(match, inputs, events);
-      if (locks.clears.length) rules.onClears(match, locks.clears, events);
+      if (locks.clears.length) rules.clear(match, locks.clears, events);
       K.sendSkills(match, locks.uses, events);
       settleRows(match, locks.plain, events);
       K.tickEffects(match, events);
-      rules.onTick(match, events);
-      squeezeTimer(match, events);
+      rules.tick(match, events);
+      rules.rise(match, events);
       finishTimers(match, events);
-      rules.judge(match, events); // who is out, is it over
+      rules.end(match, events); // who is out, is it over
       return events;
+    }
+
+    // a match saved by an older version: block sets have ids now
+    function upgrade(match) {
+      if (match.blocks === setId(match.blocks)) return match;
+      match.blocks = setId(match.blocks);
+      match.players.forEach(function (player) {
+        if (!player.motion) return;
+        player.motion.set = match.blocks;
+        delete player.motion.plain;
+      });
+      return match;
     }
 
     function hash(match) {
@@ -261,7 +268,13 @@
       TICK_HZ: K.TICK_HZ, W: W, H: H, HIDDEN: HIDDEN,
       ACTION: ACTION, CELL: CELL,
       MODES: MODES,
-      PIECES: game.pieces,
+      // plain: a block of the first set
+      PIECES: !game.keys ? game.pieces : game.pieces.map(function (p) {
+        return { id: p.id, name: p.name, shape: p.shape, plain: sets[setIds[0]].bag.indexOf(p.id) >= 0 };
+      }),
+      BLOCK_SETS: setIds.map(function (id) { var s = sets[id]; return { id: id, name: s.name, potatoTo: s.potatoTo, blocks: s.bag.slice() }; }),
+      setId: setId,
+      upgrade: upgrade,
       SKILLS: K.SKILL_LIST.map(function (s) { return { id: s.id, name: s.name, target: s.target, games: s.games.slice() }; }),
       createMatch: createMatch,
       step: step,

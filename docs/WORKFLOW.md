@@ -38,7 +38,7 @@ gitGraph
 
 ## Helpers
 Only for a large story that splits into parts that do not share files. Each gets the goal, the files, the rules and a cap on its report; one folder, one owner:
-rules (`src/core`, `skills`, `modes`, `balance`, `computer`), screens (`src/ui`, `styles`, `shell.html`), art (one theme or character), music (`music.js`), translation (`src/lang`), tests (`test`, `tools`).
+rules (`src/core`, `skills`, `mechanics`, `balance`, `computer`), screens (`src/ui`, `styles`, `shell.html`), art (one theme or character), music (`music.js`), translation (`src/lang`), tests (`test`, `tools`).
 
 ## When a pull request may be merged
 All of these, checked by `.github/workflows/check.yml` unless marked *(person)*:

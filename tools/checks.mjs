@@ -8,7 +8,7 @@ export function badBranch(name) {
 
 // Every registration call lives in the folder of its kind
 const HOMES = [['RowdyCast.add(', 'src/characters/'], ['RowdyScenes.add(', 'src/themes/'], ['RowdyScenes.addTune(', 'src/themes/'],
-  ['RowdySkills.add(', 'src/skills/'], ['RowdyModes.add(', 'src/modes/']];
+  ['RowdySkills.add(', 'src/skills/'], ['RowdyMechanics.add(', 'src/mechanics/']];
 export function misplaced(file, code) {
   const wrong = HOMES.filter(([call, home]) => code.includes(call) && !file.startsWith(home)).map(([call, home]) => `calls ${call}…): move it to ${home}`);
   if (file.startsWith('src/characters/') && !/^src\/characters\/(\d\d-[a-z]+\.js|_kit\.js|_template\.js\.txt)$/.test(file)) wrong.push('only <nn>-<id>.js files belong in src/characters/');

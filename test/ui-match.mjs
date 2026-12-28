@@ -30,7 +30,7 @@ const SIZES = [[390, 780], [844, 390], [1280, 720]];
 for (const [w, h] of SIZES) for (const mode of ['battle', 'coop']) {
   const tag = `${w}x${h} ${mode}`;
   const { ctx, page, errs } = await open(b, w, h, { touch: true });
-  await play(page, { kind: 'touch', players: 2, solo: false, mode, theme: 'aquarium', rounds: 3, blocks: 'all' });
+  await play(page, { kind: 'touch', players: 2, solo: false, mode, theme: 'aquarium', rounds: 3, blocks: 'rowdy' });
   let t = await targets(page);
   ok(t.filter((x) => x.c.includes('slot')).length === 6, tag + ' six pocket places');
   ok(t.every((x) => !x.out), tag + ' buttons on screen ' + JSON.stringify(t.filter((x) => x.out)));

@@ -4,7 +4,7 @@
 
   // a first visit: one player against the easy computer, Battle, Bricks, City block
   var settings = {
-    v: 3, players: 2, solo: true, cpu: 'easy', kind: 'keys', mode: 'battle', blocks: 'plain', rounds: 1, easy: [false, false, false, false], arr: null, muted: false,
+    v: 3, players: 2, solo: true, cpu: 'easy', kind: 'keys', mode: 'battle', blocks: Engine.BLOCK_SETS[0].id, rounds: 1, easy: [false, false, false, false], arr: null, muted: false,
     theme: 'city', ghost: true, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, skills: true, cast: CAST_IDS.slice(0, 4), keys: null, pads: null,
     seen: []
   };
@@ -26,7 +26,8 @@
     if (settings.players !== 2) settings.solo = false;
     if (data.kind === 'keys' || data.kind === 'touch') { settings.kind = data.kind; chosen.kind = true; }
     if (Engine.MODES.indexOf(data.mode) >= 0) settings.mode = data.mode;
-    if (data.blocks === 'plain' || data.blocks === 'all') settings.blocks = data.blocks;
+    // 'plain' and 'all' are what was saved before the sets had ids
+    if (data.blocks === 'plain' || data.blocks === 'all' || data.blocks === Engine.setId(data.blocks)) settings.blocks = Engine.setId(data.blocks);
     if ([1, 2, 3, 5].indexOf(data.rounds) >= 0) settings.rounds = data.rounds;
     if (Array.isArray(data.easy)) settings.easy = [0, 1, 2, 3].map(function (i) { return data.easy[i] === true; });
     if (data.arr === null || data.arr === 'row' || data.arr === 'facing' || data.arr === 'grid') settings.arr = data.arr;

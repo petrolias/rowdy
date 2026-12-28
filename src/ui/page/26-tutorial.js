@@ -14,7 +14,7 @@
   var tut = null;
 
   function practiceMatch() {
-    var match = Engine.createMatch({ mode: 'battle', blocks: 'plain', players: [{}, {}], seed: 7, skills: false });
+    var match = Engine.createMatch({ mode: 'battle', blocks: Engine.BLOCK_SETS[0].id, players: [{}, {}], seed: 7, skills: false });
     var rest = match.players[1]; // nobody plays the other window
     rest.piece = null; rest.timer = 1e9;
     match.nextSqueezeTick = 1e9;

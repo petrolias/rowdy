@@ -1,6 +1,6 @@
 /* Press: their ceiling comes down for a while. effects.press.rows says how far it is down now.
  * It stays `room` rows above the pile, so it only takes away space and never knocks anybody out. */
-RowdySkills.add('press', 4, function (K) {
+RowdySkills.add('press', { order: 4, keys: ['seconds', 'rows', 'room'] }, function (K) {
   'use strict';
   var P = K.common.skills.press;
 

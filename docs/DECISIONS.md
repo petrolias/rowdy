@@ -15,6 +15,7 @@ Only what still matters. One line of what, one of why. Older history is in git.
 | 2026-12-27 | One cleared row sends one row | a child can count it |
 | 2026-12-27 | Git flow, stories as GitHub issues, plan with Opus and build with cheaper models | the owner's way of working |
 | 2026-12-28 | No hearts: one game is one run, a full window or an empty clock puts you out (issue #24) | hearts added rules nobody needed (shield, pause, kept rows) |
+| 2026-12-28 | A game type is data: `balance.json` names its mechanics (`src/mechanics/`) and its blocks are sets with ids; no `modes` folder (issue #81) | a new game is put together without touching the core |
 
 ## Cost of work (issue #32), measured on 4 cores
 | | before | after |
