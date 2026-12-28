@@ -19,9 +19,10 @@ Rules of portals change. Read their pages again before every submission.
 
 Whose every name, tune, font, sound and picture is: [INVENTORY.md](INVENTORY.md). Read its open decisions before a submission.
 
-## Web (rowdy-nine.vercel.app)
+## Web (Cloudflare Pages)
 - Nothing loaded from other sites, nothing to buy, no personal data.
-- Before any money is made here: Vercel's free plan is for non-commercial use only, and sites for children have their own privacy laws (COPPA, GDPR). The owner decides.
+- Hosted on Cloudflare Pages, free plan. The old address, rowdy-nine.vercel.app, stays on Vercel until the owner switches it off; Vercel's free plan is for non-commercial use only.
+- Before any money is made here: read the terms of the host again, and remember that sites for children have their own privacy laws (COPPA, GDPR). The owner decides.
 
 ## CrazyGames (read 2026-12-27)
 Sources: <https://docs.crazygames.com/requirements/gameplay/>, <https://docs.crazygames.com/requirements/technical/>.

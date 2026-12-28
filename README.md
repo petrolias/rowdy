@@ -2,7 +2,7 @@
 
 A falling-block party game for children and the people next to them: 1 to 4 players on one phone, tablet or computer, with touch, keyboard or controllers. Clear rows, shove your junk next door, or clear a wide window together.
 
-Play: https://rowdy-nine.vercel.app. Made by petrolias.
+Play: https://rowdy-nine.vercel.app (the old address; hosting is moving to Cloudflare Pages, see [deploy](docs/agents/deploy.md)). Made by petrolias.
 
 ## Start
 ```
