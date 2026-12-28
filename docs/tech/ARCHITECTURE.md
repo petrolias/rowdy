@@ -71,6 +71,7 @@ The starter's device orders everybody's presses tick by tick and sends them on; 
 | change a number | `src/balance/balance.json`, the only place for numbers (see `docs/agents/coding.md`) | `node tools/balance.mjs` |
 | change a block: shape, colour, face | `src/blocks/blocks.json` (see its README; append only) | `node build.mjs`, look at it |
 | change how a block cell is painted | `src/graphics/blocks` | look at it |
+| change what happens when rows clear, or a window shakes | `src/effects` (one file per effect, see its README) | `src/drawing/art.js` calls it, `src/ui/page/55-events.js` |
 | add a mechanic | `src/mechanics` (see its README) | balance README, tests |
 | add a skill | `src/skills/<id>/` (see its README) | `docs/game/RULES.md` §4, balance, tests |
 | add a game | `gameTypes` in `src/balance/balance.json` and `src/modes/<id>/` | `docs/game/RULES.md` §3, tests |

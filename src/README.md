@@ -1,6 +1,6 @@
 # What each kind of file must contain
 
-This is the index of `src/`. Every kind of element has its own folder and README: [blocks](blocks/README.md), [mechanics](mechanics/README.md), [modes](modes/README.md), [skills](skills/README.md), [themes](themes/README.md), [characters](characters/README.md), [graphics](graphics/README.md); the numbers are in [balance](balance/README.md). The tree of all folders is in the [root README](../README.md).
+This is the index of `src/`. Every kind of element has its own folder and README: [blocks](blocks/README.md), [mechanics](mechanics/README.md), [modes](modes/README.md), [skills](skills/README.md), [themes](themes/README.md), [characters](characters/README.md), [graphics](graphics/README.md), [effects](effects/README.md) (what happens when rows clear or a window shakes); the numbers are in [balance](balance/README.md). The tree of all folders is in the [root README](../README.md).
 
 The folder name (or the key in `blocks.json`) is the id. Core and screens never write one: they ask what exists and what it needs.
 
