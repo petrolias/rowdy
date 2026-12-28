@@ -8,12 +8,16 @@
     try { return JSON.parse(window.localStorage.getItem(key)); } catch (e) { return null; }
   }
 
+  // Together keeps one list for each number of people; the old shared list belongs to two players
+  function scoreKey(mode, players) { return mode === 'coop' ? 'coop' + players : mode; }
+
   // best first. A device that played before the lists keeps its old scores, without a date
   function readBoard(mode) {
     var all = readStored(BOARD), list = all && all[mode];
+    if (!Array.isArray(list) && mode === 'coop2' && all) list = all.coop;
     if (!Array.isArray(list)) {
       list = mode === 'solo' ? readStored('rowdy.scores') : null;
-      if (!Array.isArray(list)) list = [{ score: readBest(mode) }];
+      if (!Array.isArray(list)) list = [{ score: readBest(mode === 'coop2' ? 'coop' : mode) }];
     }
     return list.filter(function (r) { return r && typeof r.score === 'number' && r.score > 0; }).slice(0, 5);
   }
@@ -54,10 +58,7 @@
     card.className = 'card scores';
     el('h2', '', card, 'Best scores').id = 'sheetTitle';
     var games = el('div', 'games', card);
-    MODES.forEach(function (m) {
-      var part = el('section', '', games), list = readBoard(m.id);
-      part.setAttribute('data-board', m.id);
-      el('h3', '', part, m.name);
+    function scoreRows(part, list) {
       if (!list.length) { el('p', 'none', part, 'No scores yet. Play a game!'); return; }
       var rows = el('ol', '', part);
       list.forEach(function (r, i) {
@@ -65,6 +66,21 @@
         el('span', '', row, (i + 1) + '.');
         el('span', '', row).textContent = dayText(r.date);
         el('b', '', row, points(r.score));
+      });
+    }
+    MODES.forEach(function (m) {
+      var part = el('section', '', games);
+      part.setAttribute('data-board', m.id);
+      el('h3', '', part, m.name);
+      if (m.id !== 'coop') { scoreRows(part, readBoard(m.id)); return; }
+      [1, 2, 3, 4].forEach(function (n) {
+        var sub_ = el('div', '', part);
+        sub_.setAttribute('data-board', 'coop' + n);
+        var head = el('h4', '', sub_);
+        for (var i = 0; i < n; i++) svg(head, Art.symbol(i, 14)).classList.add('badge');
+        el('span', '', head, ' ' + n);
+        ariaLabel(head, n === 1 ? '1 player' : n + ' players');
+        scoreRows(sub_, readBoard('coop' + n));
       });
     });
     var done = button('btn ink wide', card, 'Close');

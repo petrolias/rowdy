@@ -5,7 +5,7 @@
   var GAME_NAMES = { solo: 'Alone', battle: 'Battle', clock: 'Beat the clock', potato: 'Hot potato', coop: 'Together' };
   var GAME_RULES = {
     battle: 'Clear rows to send them next door.', clock: 'Clear rows to take their time.',
-    potato: 'Clear a row to throw the potato next door.', solo: 'Fill rows for points.', coop: 'One window for two. Fill rows together.'
+    potato: 'Clear a row to throw the potato next door.', solo: 'Fill rows for points.', coop: 'Fill rows together.'
   };
 
   // Hot potato says where the potato goes, which the blocks decide
@@ -69,8 +69,9 @@
     releaseEverything();
     if (m.shared || m.mode === 'solo') { // nobody to beat: a score and the best one
       var reached = (m.shared ? m.score : m.players[0].score) || 0;
-      session.top = recordScore(m.mode, m.shared ? { score: reached } : { score: reached, level: m.level + 1, who: session.settings.cast[0] });
-      if (reached > session.best) { session.best = reached; writeBest(m.mode, reached); }
+      var key = scoreKey(m.mode, m.players.length);
+      session.top = recordScore(key, m.shared ? { score: reached } : { score: reached, level: m.level + 1, who: session.settings.cast[0] });
+      if (reached > session.best) { session.best = reached; writeBest(key, reached); }
       ui.matchEndAt = ui.wall;
       count('/finished/' + m.mode);
       setScreen('matchEnd');
@@ -148,11 +149,11 @@
       if (ui.paused && ui.screen !== 'ready') shutterLines(mod, 'full', ['Paused']);
       else if (ui.screen === 'ready') {
         var lines = [GAME_NAMES[s.mode], gameRule(s)];
-        (shared ? [0, 1] : [p]).forEach(function (i) {
+        (shared ? m.players.map(function (pl) { return pl.id; }) : [p]).forEach(function (i) {
           var text = s.solo && i === 1 ? 'Computer' : session.ready[i] ? 'Ready' : verb + ' Turn when you’re ready';
           lines.push(['go p' + i, shared ? who(i) + ': ' + text : text]);
         });
-        shutterLines(mod, (session.ready[p] && (!shared || session.ready[1]) ? 'half ready' : 'half'), lines);
+        shutterLines(mod, (session.ready.every(Boolean) ? 'half ready' : 'half'), lines);
       } else if (ui.screen === 'roundEnd') {
         var left = Math.max(1, Math.ceil((3000 - ui.phaseT) / 1000));
         shutterLines(mod, 'full result', [m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner), 'Next round in ' + left]);
@@ -232,8 +233,8 @@
         });
       } else if (m.shared) {
         title = el('h2', 'big', panel, 'Level ' + (m.level + 1));
-        var both = el('div', 'duo', panel);
-        [0, 1].forEach(function (i) { podium(both, i); });
+        var both = el('div', 'duo n' + m.players.length, panel);
+        m.players.forEach(function (pl) { podium(both, pl.id); });
         el('p', 'best now', panel, 'Score ' + points(m.score));
         el('p', 'best', panel, 'Best score ' + points(session.best));
         newBest();
@@ -310,6 +311,7 @@
     var turn = fits(fitArgs(w, h)) === 'rotate';
     show($('turnPic'), turn);
     setText($('smallText'), turn ? 'Turn your phone ' + (h >= w ? 'sideways' : 'upright') :
+      together() ? 'This needs a bigger screen.' :
       n > 2 ? COUNT_WORDS[n] + ' boards need a bigger screen. Use a tablet or a computer.' : 'Make this window bigger or turn the screen.');
   }
 
