@@ -66,8 +66,8 @@
     releaseEverything();
     if (m.shared || gameOf(m.mode).alone) { // nobody to beat: a score and the best one
       var reached = (m.shared ? m.score : m.players[0].score) || 0;
-      var key = scoreKey(m.mode, m.players.length);
-      session.top = recordScore(m.mode, m.players.length, m.shared ? { score: reached } : { score: reached, level: m.level + 1, who: session.settings.cast[0] });
+      var people = peopleOf(session.settings), key = scoreKey(m.mode, people);
+      session.top = recordScore(m.mode, people, m.shared ? { score: reached } : { score: reached, level: m.level + 1, who: session.settings.cast[0] });
       if (reached > session.best) { session.best = reached; writeBest(key, reached); }
       ui.matchEndAt = ui.wall;
       count('/finished/' + m.mode);

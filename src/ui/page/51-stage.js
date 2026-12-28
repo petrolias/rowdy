@@ -246,7 +246,7 @@
     closeStage();
     session = {
       settings: s, input: null, wins: [], scores: [], mods: [], screens: [], cols: COLS, keyUse: [], tap: [], match: null, flights: [], ready: [], skits: Math.floor(Math.random() * 4), skitUntil: 0, lastHit: {}, brain: {}, round: 0, place: null,
-      best: readBest(scoreKey(s.mode, s.players)), top: null, message: null, lastSaid: -10000
+      best: readBest(scoreKey(s.mode, peopleOf(s))), top: null, message: null, lastSaid: -10000
     };
     session.place = placeFor(1);
     for (var i = 0; i < s.players; i++) { session.wins.push(0); session.scores.push(0); session.ready.push(false); }
