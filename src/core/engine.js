@@ -102,7 +102,7 @@
           bestStreak: 0, cellsLocked: 0, cellsAdded: 0, cellsRemoved: 0
         }
       };
-      // In Together the two get different sequences; the board is the shared one.
+      // In Together everybody gets a different sequence; the board is the shared one.
       if (match.shared) player.rngPiece = (seed + id * 0x6C8E9CF5) >>> 0;
       else {
         var field = emptyField(W);
@@ -129,7 +129,8 @@
         bomb: null, shared: null, score: 0, rows: 0, players: []
       };
       if (rules.together) {
-        var coopColumns = gameTypes[config.mode].mechanics.coopColumns;
+        var widths = gameTypes[config.mode].mechanics.coopColumns;
+        var coopColumns = Array.isArray(widths) ? widths[list.length - 1] : widths;
         match.shared = emptyField(coopColumns);
         match.shared.cols = coopColumns;
         match.shared.clearRows = [];
