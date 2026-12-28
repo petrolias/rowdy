@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, CHARACTER_GROUPS } from '../tools/checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, CHARACTER_GROUPS } from '../tools/checks.mjs';
 import { checkSettings } from '../tools/settings-shape.mjs';
 
 test('branch names', () => {
@@ -42,4 +42,9 @@ test('a Markdown link to a file that is not there', () => {
   const exists = f => ['docs/a.md', 'README.md'].includes(f);
   assert.deepStrictEqual(brokenLinks('docs/a.md', '[x](gone.md) <img src="gone.svg">', exists), ['gone.md', 'gone.svg']);
   assert.deepStrictEqual(brokenLinks('docs/a.md', '[a](a.md#top) [r](../README.md) [w](https://x.y) `[c](no.md)`', exists), []);
+});
+
+test('a drawing that is not well-formed SVG', () => {
+  for (const bad of ['<svg><path d="M0 0" stroke-linecap="round" stroke-linecap="butt"/></svg>', '<svg><g></svg>', '<g/></g>', '<svg><rect x="1></svg>', '<svg>a & b</svg>']) assert.ok(badSvg(bad), bad);
+  assert.strictEqual(badSvg(`<svg viewBox="0 0 1 1"><g transform='scale(2)'><path d="M0 0"/></g></svg>`), null);
 });

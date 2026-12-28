@@ -37,3 +37,21 @@ export function brokenLinks(file, text, exists) {
     return !exists(at);
   });
 }
+
+// A drawing has to be well-formed SVG: shown as an image (on the canvas, or a saved file) one mistake hides all of it.
+export function badSvg(markup) {
+  const open = [], text = s => /<|&(?!(amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);)/i.test(s);
+  const parts = markup.replace(/<!--[\s\S]*?-->/g, '').split(/(<\/?[A-Za-z][\w:-]*(?:\s+[\w:.-]+="[^"<]*"|\s+[\w:.-]+='[^'<]*')*\s*\/?>)/);
+  for (let i = 0; i < parts.length; i++) {
+    if (text(parts[i].replace(i % 2 ? /^</ : '', ''))) return 'broken markup near "' + parts[i].slice(0, 60) + '"';
+    if (!(i % 2)) continue;
+    const [, end, name] = parts[i].match(/^<(\/?)([\w:-]+)/), seen = new Set();
+    for (const [, key] of parts[i].matchAll(/\s([\w:.-]+)=(?:"[^"]*"|'[^']*')/g)) {
+      if (seen.has(key)) return `<${name}> has "${key}" twice`;
+      seen.add(key);
+    }
+    if (end) { if (open.pop() !== name) return `</${name}> closes nothing`; }
+    else if (!parts[i].endsWith('/>')) open.push(name);
+  }
+  return open.length ? `<${open.pop()}> is never closed` : null;
+}

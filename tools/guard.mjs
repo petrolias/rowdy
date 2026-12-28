@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { runInThisContext } from 'node:vm';
 import { scripts, page, styles, characters, themes, languages, rules, platforms } from '../src/files.mjs';
 import { checkSettings } from './settings-shape.mjs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, CHARACTER_GROUPS } from './checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, CHARACTER_GROUPS } from './checks.mjs';
 
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
 const no = (file, what) => wrong.push(`${file}: ${what}`);
@@ -85,6 +85,7 @@ for (const kind in GROUPS) for (const d of raw[kind]) { const what = badGroup(d.
 const light = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
 const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const seen = new Set();
+const wellFormed = (at, what, x) => { const bad = badSvg(x); if (bad) no(at, what + ': ' + bad); };
 for (const s of S.LIST) {
   const at = 'theme ' + s.id, t = S.tokens(s.id);
   if (seen.has(s.id)) no(at, 'is there twice'); seen.add(s.id);
@@ -92,10 +93,14 @@ for (const s of S.LIST) {
   for (const b of ['boardA', 'boardB']) if (light(t[b]) < 0.55) no(at, b + ' must stay pale, the bricks lie on it');
   if (!S.pet(s.id)) no(at, 'has no pet'); if (!/^(fly|swim|drive|float|hop|fall)$/.test(S.petMove(s.id))) no(at, 'its pet does not know how to move');
   if (!S.tune(s.id)) no(at, 'has no music'); else try { Music.read(S.tune(s.id)); } catch (e) { no(at, 'music: ' + e.message); }
-  for (const part of ['picture', 'backdrop', 'porch']) { const x = S[part](s.id); if (/NaN|undefined/.test(x)) no(at, part + ' has a broken number'); }
-  for (const x of [S.facade(s.id, ['moon', 'volta', 'donut']), S.winner(s.id, 'moon'), S.awning(s.id, 'moon', 200, 40), S.pet(s.id)]) if (/NaN|undefined/.test(x)) no(at, 'a drawing has a broken number');
+  const drawings = { picture: S.picture(s.id), backdrop: S.backdrop(s.id), porch: S.porch(s.id), window: S.facade(s.id, ['moon', 'volta', 'donut']),
+    winner: S.winner(s.id, 'moon'), awning: S.awning(s.id, 'moon', 200, 40), pet: S.pet(s.id) };
+  for (const [part, x] of Object.entries(drawings)) { if (/NaN|undefined/.test(x)) no(at, part + ' has a broken number'); wellFormed(at, part, x); }
 }
-for (const c of Cast.LIST) for (const mood of ['idle', 'happy', 'sad']) if (/NaN|undefined/.test(Cast.figure(c.id, mood)) || Cast.figure(c.id, mood).length < 200) no('character ' + c.id, 'the drawing for "' + mood + '" is broken');
+for (const c of Cast.LIST) for (const mood of ['idle', 'happy', 'sad']) {
+  if (/NaN|undefined/.test(Cast.figure(c.id, mood)) || Cast.figure(c.id, mood).length < 200) no('character ' + c.id, 'the drawing for "' + mood + '" is broken');
+  wellFormed('character ' + c.id, mood, Cast.portrait(c.id, mood)); wellFormed('character ' + c.id, mood + ' figure', Cast.figure(c.id, mood));
+}
 
 // 6. Every word is in every language
 const keys = JSON.parse(read('src/lang/keys.json'));

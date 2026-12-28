@@ -21,6 +21,7 @@ Bad examples for the newer ones: `test/guard.test.mjs`.
 - layers: rules never touch the page or chance, drawings never the match; every file loads, under 420 lines
 - folders: each element is in the folder of its kind, named after its id
 - complete: themes and characters have their keys and an allowed `group`, draw, and read well
+- drawings: every theme and character drawing is well-formed SVG (no attribute twice, every tag closed)
 - privacy: nothing talks to another site
 - `balance.json`: every key and no other, a description per game type, a README line per key
 - languages: every visible name is translated; no Greek letters outside `src/lang/`
