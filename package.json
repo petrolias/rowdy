@@ -9,7 +9,8 @@
   },
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || exit 0",
-    "test": "node tools/guard.mjs && node --test --test-reporter=dot test/*.test.mjs"
+    "test": "node tools/guard.mjs && FUZZ=5 node --test --test-reporter=dot test/*.test.mjs",
+    "test:fuzz": "node --test --test-reporter=dot test/contract-fuzz.test.mjs test/skills-fuzz.test.mjs"
   },
   "repository": {
     "type": "git",

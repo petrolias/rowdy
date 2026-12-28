@@ -8,7 +8,8 @@
 - Say a task is done only after the checks have run and passed.
 
 ## Commands
-- always: `npm test` (guard; the game follows `docs/game/RULES.md`; same presses, same game; `plug.test.mjs`: things are added and removed through folders on a copy of the game, and `ui-plug.mjs` looks at it in the browser)
+- always: `npm test` (guard; the game follows `docs/game/RULES.md`; same presses, same game; `plug.test.mjs`: things are added and removed through folders on a copy of the game, and `ui-plug.mjs` looks at it in the browser). It runs the fuzz files with `FUZZ=5`: short rounds, all cases kept.
+- before a pull request, once: `npm run test:fuzz` (the two fuzz files at full length; CI runs them full too)
 - after balance: `node tools/balance.mjs` (round length, fair seats, computer levels)
 - `test/replay.test.mjs` replays recorded matches. Only when the owner changes numbers or rules: `node test/replay/record.mjs`. Never to make a refactor pass.
 - after screens: `node build.mjs`, then `node test/run-ui.mjs`
@@ -35,7 +36,7 @@ Bad examples for the newer ones: `test/guard.test.mjs`.
 - `CHANGELOG.md` has the version of `package.json`
 
 ## Before a pull request
-- [ ] `npm test`, build and browser tests pass, run once at the end. The output was read, not assumed.
+- [ ] `npm test`, `npm run test:fuzz`, build and browser tests pass, run once at the end. The output was read, not assumed.
 - [ ] Bricks deals only the seven simple shapes.
 - [ ] Each game starts from the cards, runs, ends and names the winner.
 - [ ] Each skill can be won, chosen by a tap, used, and seen by the rival.
