@@ -4,7 +4,7 @@ RowdyCast.add(function (K) {
   'use strict';
   var P = K.P, L = K.L, R = K.R, C = K.C, G = K.G, body = K.body, arm = K.arm, limb = K.limb, eyes = K.eyes, mouth = K.mouth, INK = K.INK, WHITE = K.WHITE;
   return {
-    id: 'robo', name: 'Robo',
+    id: 'robo', name: 'Robo', group: 'other',
     color: '#8FA3AD', light: '#B9C8CF', ink: INK, pattern: 'bricks', // the card and the awning
     symbol: 'M10.5 6.2V4.6A2.4 2.4 0 1 1 13.5 4.6V6.2H20V10H22.5V17H20V22H4V17H1.5V10H4V6.2ZM7 10V14H10.5V10ZM13.5 10V14H17V10ZM7.5 17V19.5H16.5V17Z',
     figure: function (mood) {

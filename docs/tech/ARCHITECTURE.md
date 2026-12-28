@@ -7,7 +7,7 @@ One static HTML page. No server, no accounts, no framework, nothing loaded from 
 ```mermaid
 flowchart TD
   subgraph Rules["Rules: pure, repeatable, no page"]
-    balance[balance<br/>all numbers] --> core[core<br/>board, pieces, one tick]
+    balance[balance.json<br/>all numbers] --> core[core<br/>board, pieces, one tick]
     skills[skills<br/>one file each] --> core
     modes[modes<br/>one file each] --> core
     computer[computer<br/>the machine player] --> core
@@ -42,7 +42,7 @@ sequenceDiagram
   participant S as screen, sound
   I->>U: keys, touches, sticks
   U->>E: step(match, inputs)
-  E-->>U: events (cleared, skill used, heart lost ...)
+  E-->>U: events (cleared, skill used, somebody out ...)
   U->>S: draw the match, react to events
 ```
 The match is plain JSON, so it can be saved after a reload, replayed in a test, and one day sent over a network.
@@ -50,15 +50,15 @@ The match is plain JSON, so it can be saved after a reload, replayed in a test, 
 ## Where does it go?
 | I want to ... | Folder | Then also |
 |---|---|---|
-| change a number | `src/balance` | `node tools/balance.mjs` |
-| add a skill | `src/skills` | `RULES.md` §4, icon, How to play card, tests |
-| add a game | `src/modes` | `RULES.md` §3, picture, How to play card, tests |
+| change a number | `src/balance/balance.json`, the only place for numbers (see `docs/agents/coding.md`) | `node tools/balance.mjs` |
+| add a skill | `src/skills` | `docs/game/RULES.md` §4, icon, How to play card, tests |
+| add a game | `src/modes` | `docs/game/RULES.md` §3, picture, How to play card, tests |
 | add a theme | `src/themes/<nn>-<name>/` | translate its name; `node test/theme-shot.mjs <id> out.png` |
 | add a character | `src/characters` | a move in `src/styles/08-motion.css`, translate nothing |
 | change a screen | `src/ui/page`, `src/styles` | a browser test |
 | add a language | `src/lang` | nothing, it is found by itself |
 
-`src/README.md` lists what each kind of file must contain. `docs/ENGINE_API.md` is the contract between the rules and the screens.
+`src/README.md` lists what each kind of file must contain. `docs/tech/ENGINE_API.md` is the contract between the rules and the screens.
 
 ## Choices and why
 | Choice | Why | Price |

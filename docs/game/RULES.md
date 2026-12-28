@@ -1,7 +1,7 @@
 # Rowdy Bricks: the rules of the game
 
 This file is the source of truth for what the game does. Code follows it, not the other way round. To change the game, change this file in the same pull request.
-All numbers live in `src/balance/balance.js`. Numbers in this file are there to explain; if they differ, fix one of them in the same pull request.
+All numbers live in `src/balance/balance.json` (explained in the README next to it). Numbers in this file are there to explain; if they differ, fix one of them in the same pull request.
 
 Who it is for: children of 4 to 11 and the grown-ups next to them, on one device. A round should be understood without reading.
 
@@ -19,8 +19,8 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 ## 3. The games
 ### Against each other (2 to 4 players, or 1 against the computer)
 1. **Battle.** Every row you clear goes to a rival, one for one. It drops on the pile as a row of junk with one gap. Rows removed by a bomb are not sent. Rows waiting to fall on you are cancelled by rows you clear. Skills: bomb, rush, cloud, press, boomerang.
-2. **Beat the clock.** Everybody has a clock. Every row you clear takes time from a rival. Your clock at zero costs a life.
-3. **Hot potato.** One potato, one fuse. Clear a row to throw it next door. Whoever holds it when it goes off gets junk.
+2. **Beat the clock.** Everybody has a clock. Every row you clear takes time from a rival. Your clock at zero and you are out.
+3. **Hot potato.** One potato, one fuse. The first potato comes after the first row is cleared, not after a time. Clear a row to throw it next door. Whoever holds it when it goes off gets junk.
 
 **In Beat the clock and Hot potato the rows you clear never fall on a rival: they only take time or throw the potato. Both come in two kinds, chosen with the blocks:**
 
@@ -31,11 +31,11 @@ Battle always has everything, with either kind of blocks.
 
 ### Alone (1 player)
 - One window, no rival and no computer. Both key sets work.
-- Fill rows for points; the game speeds up with time. There are no hearts: a full window ends the game.
-- The five best games are kept in this browser only and shown at the end. One to three stars for the points. The only skill is the bomb.
+- Fill rows for points; the game speeds up with time. A full window ends the game.
+- The five best games are shown at the end (see Best scores). One to three stars for the points. The only skill is the bomb.
 
 ### Together (2 players)
-Two pieces fall into one wide window, one for each player. The score is shared. Every 10 rows is a new level: pieces fall faster and the bricks change colour a little. Skill: bomb, in a shared pocket. The game ends when the pile reaches the top and no hearts are left. There is no loser: the end screen shows level, score and the best score on this device.
+Two pieces fall into one wide window, one for each player. The score is shared. Every 10 rows is a new level: pieces fall faster and the bricks change colour a little. Skill: bomb, in a shared pocket. The game ends when the pile reaches the top. There is no loser: the end screen shows level, score and the best score on this device.
 
 ## 4. Skills
 A piece sometimes carries a skill in one cell. Clear that row and the skill goes into your pocket. The pocket holds three. **You choose which one to use by tapping it.** On a keyboard the item key uses the marked skill and holding it moves the mark to the next one; a controller does the same.
@@ -51,23 +51,29 @@ A piece sometimes carries a skill in one cell. Clear that row and the skill goes
 
 There are no other skills, no cherries, no umbrellas, no extra lives in a piece. A new skill needs: a row in this table, a file in `src/skills/`, a balance entry, a card in How to play, an icon, tests.
 
-## 5. Lives and winning
-- Everybody starts with the same number of hearts (1, 2 or 3). They are always visible next to the name. A lost heart breaks and stays as an empty outline.
-- The pile reaches the ceiling: one heart is lost, most of the pile is swept away, and you carry on with a short shield.
-- No hearts left: you are out. The last one in the window wins the round. The end screen says **"Winner: <name>"**.
+## 5. Winning
+- One game is one run. There are no lives and no second chance inside a game.
+- The pile reaches the ceiling: you are out. The last one in the window wins. The end screen says **"Winner: <name>"**. If the last ones go out together, the one with the most rows wins; if that is a draw, nobody wins.
+- The end screen keeps the score of that game, with a button to play again and a button to go Home. Playing again starts the score from zero.
 - **Easy** is a kindness per player: slower pieces, and only half of the junk sent at them arrives (rounded up). It is the one exception to one row for one row.
 - After a while the floor rises for everybody, so a round ends in about two to three minutes.
 
+### Score and best scores
+- The score is on screen during play in every game. It flashes yellow when points are won. The points are in `common.score` of `balance.json`.
+- **Best scores**, on Home, lists the five best games of each game type with their dates. A finished game adds one score: in a game against each other, the highest score of a person (never the computer's). A game left early adds nothing.
+- The end screen says **"New best!"** when the game enters that list.
+- The lists are kept in this browser only (`localStorage`, key `rowdy.board`). No names, no account, nothing leaves the device.
+
 ## 6. How a game starts
-Home has one big Play button, plus How to play, Settings and Info. Play opens cards, one question each, with big pictures and a Back button:
+Home has one big Play button, plus How to play, Skills, Best scores, Settings and Info. Play opens cards, one question each, with big pictures and a Back button:
 1. **Who plays?** 1 (Alone, or against the computer), 2, 3, 4 and the characters.
 2. **Where?** The theme, in groups.
 3. **Which game?** Battle, Beat the clock, Hot potato, Together. Alone skips this question.
 4. **Which blocks?** Bricks or Rowdy.
 
-Then the theme says hello, everybody gets ready, and **3, 2, 1** starts the game. The last choices are remembered and marked. Rare options (keys, controllers, hands, shadow, preview, hearts, music, sound, language) are in Settings, never on the way to the game.
+Then the theme says hello, everybody gets ready, and **3, 2, 1** starts the game. The last choices are remembered and marked. Rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.
 
-In Beat the clock a full window costs a heart too. In Together, pieces that lock into each other in the air land as one after half a second.
+In Beat the clock a full window puts you out too. In Together, pieces that lock into each other in the air land as one after half a second.
 
 ## 7. Learning
 - **How to play** has one card for each game and each skill: a moving picture and one short sentence.

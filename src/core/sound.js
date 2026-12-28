@@ -163,9 +163,8 @@
       tone({ type: 'sine', f: 120, to: 40, dur: 0.35, gain: 0.85 });
       noise({ filter: 'lowpass', f: 900, to: 200, dur: 0.28, gain: 0.5 });
     },
-    lifeUp: function () { notes('square', [523, 659, 784, 1047], 0.08, 0.2, 2400); },
-    lifeLost: function () { notes('triangle', [392, 311, 233], 0.13, 0.55); },
-    shield: function () {
+    levelUp: function () { notes('square', [523, 659, 784, 1047], 0.08, 0.2, 2400); },
+    blocked: function () {
       tone({ type: 'sine', f: 660, to: 990, dur: 0.22, gain: 0.45 });
       tone({ type: 'sine', f: 990, to: 1320, at: 0.08, dur: 0.22, gain: 0.25 });
     }

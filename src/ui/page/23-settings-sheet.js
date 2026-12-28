@@ -46,7 +46,6 @@
     svg(lang, icon('globe', 22));
     el('b', 'tongue', lang).textContent = languageName();
     ariaLabel(lang, 'Language');
-    segment(card, 'Hearts', 'lives', [[1, '♥'], [2, '♥♥'], [3, '♥♥♥']], settings.lives);
     onOff(card, 'Skills', 'skills', settings.skills);
     onOff(card, 'Landing shadow', 'ghost', settings.ghost);
     segment(card, 'Show what comes next', 'nexts', [[0, 'Nothing'], [1, 'Next one'], [2, 'Next two']], settings.nexts);
@@ -103,7 +102,6 @@
     else if (t.name === 'skits') settings.skits = on;
     else if (t.name === 'skills') settings.skills = on;
     else if (t.name === 'nexts') settings.nexts = Number(t.value);
-    else if (t.name === 'lives') settings.lives = Number(t.value);
     else if (t.name === 'lefty') {
       settings.pads = [0, 1, 2, 3].map(function (i) { return cleanPad(settings.pads && settings.pads[i]); });
       settings.pads[Number(t.value)].side = t.checked ? 'right' : 'left';

@@ -129,11 +129,9 @@
 "Turn sound on",
 "Sound off",
 "Boomerang",
-"Heart",
 "cherry",
 "umbrella",
 "boomerang",
-"heart",
 "Rush",
 "You have the potato",
 "Music",
@@ -185,7 +183,6 @@
 "Well done! Now you can play.",
 "Leave practice",
 "Sound",
-"Hearts",
 "Skills",
 "Hands",
 "A falling block game for one to four neighbours on one device.",
@@ -240,5 +237,12 @@
 "Bricks: only bombs. Rowdy: all powers.",
 "Dragon festival",
 "Alone",
-"Fill rows for points."
+"Fill rows for points.",
+"Best scores",
+"No scores yet. Play a game!",
+"New best!",
+"Best score {0}",
+"Best on this device: {0}",
+"Score {0}",
+"Level {0}"
 ]

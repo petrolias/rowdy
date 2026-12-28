@@ -5,6 +5,8 @@
 ## 4.3.1
 - Beat the clock and Hot potato: cleared rows no longer fall on a rival.
 - Beat the clock: the clock skill appears with Bricks too.
+- Hot potato: the first potato comes after the first cleared row, not after 10 seconds.
+- All numbers are in `src/balance/balance.json`.
 
 ## 4.3.0
 

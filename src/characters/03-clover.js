@@ -4,7 +4,7 @@ RowdyCast.add(function (K) {
   'use strict';
   var P = K.P, L = K.L, R = K.R, C = K.C, G = K.G, body = K.body, arm = K.arm, eyes = K.eyes, mouth = K.mouth, cheeks = K.cheeks, tear = K.tear, INK = K.INK, WHITE = K.WHITE;
   return {
-    id: 'clover', name: 'Clover',
+    id: 'clover', name: 'Clover', group: 'brick',
     color: '#7FE0C0', light: '#C2F3E2', ink: INK, pattern: 'dots', // the card and the awning
     symbol: 'M12 2C14.6 2 16.6 4 16.6 6.6C16.6 7.9 16.1 9 15.3 9.8C15.9 9.3 16.5 9 17.2 9C19.7 9 21.8 11.1 21.8 13.6S19.7 18.2 17.2 18.2C15.5 18.2 14.1 17.3 13.3 16C13.6 19 15 21 16.5 22H9.5C11 21 10.4 19 10.7 16C9.9 17.3 8.5 18.2 6.8 18.2C4.3 18.2 2.2 16.1 2.2 13.6S4.3 9 6.8 9C7.5 9 8.1 9.3 8.7 9.8C7.9 9 7.4 7.9 7.4 6.6C7.4 4 9.4 2 12 2Z',
     figure: function (mood) {

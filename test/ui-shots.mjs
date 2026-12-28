@@ -18,7 +18,7 @@ const scene = (page, settings, play = true) => page.evaluate(([s, go]) => {
     m.players.forEach((q) => { if (q.piece) q.piece.y = 17; }); r.load(m); r.tick(70);
   }
   const m = r.state().match;
-  m.players.forEach((q, i) => { q.score = 99999 - i * 1234; q.lives = 3 - (i % 2); q.pocket = i % 2 ? [] : ['bomb', 'cloud']; q.queue = [{ rows: 3, from: (i + 1) % s.players, ready: m.tick + 9999, hole: 2 }]; });
+  m.players.forEach((q, i) => { q.score = 99999 - i * 1234; q.pocket = i % 2 ? [] : ['bomb', 'cloud']; q.queue = [{ rows: 3, from: (i + 1) % s.players, ready: m.tick + 9999, hole: 2 }]; });
   r.load(m); r.tick(2);
 }, [settings, play]);
 
@@ -54,7 +54,7 @@ const scene = (page, settings, play = true) => page.evaluate(([s, go]) => {
 for (const place of ['city', 'beach', 'xmas', 'haunted', 'space']) {
   for (const [w, h, kind] of [[390, 700, 'touch'], [1280, 720, 'keys']]) {
     const { ctx, page, errs } = await open(b, w, h, { touch: kind === 'touch', dpr: kind === 'touch' ? 2 : 1 });
-    await scene(page, { players: 2, kind, theme: place, mode: 'battle', lives: 3, rounds: 3, cast: ['yiayia', 'kiki', 'yeti', 'donut'] });
+    await scene(page, { players: 2, kind, theme: place, mode: 'battle', rounds: 3, cast: ['yiayia', 'kiki', 'yeti', 'donut'] });
     await shot(page, `${place}-${w}x${h}`);
     if (errs.length) console.log(errs);
     await ctx.close();
@@ -63,14 +63,14 @@ for (const place of ['city', 'beach', 'xmas', 'haunted', 'space']) {
 for (const [w, h, players, kind, mode, name] of [[844, 340, 3, 'touch', 'battle', 'three-844x340'], [932, 380, 4, 'touch', 'battle', 'four-932x380'],
   [667, 320, 3, 'touch', 'clock', 'three-667x320'], [768, 1024, 4, 'touch', 'potato', 'four-768x1024'], [1280, 720, 4, 'keys', 'battle', 'four-keys-1280x720']]) {
   const { ctx, page, errs } = await open(b, w, h, { touch: kind === 'touch', dpr: 2 });
-  await scene(page, { players, kind, mode, lives: 3, theme: mode === 'clock' ? 'haunted' : 'city' });
+  await scene(page, { players, kind, mode, theme: mode === 'clock' ? 'haunted' : 'city' });
   await shot(page, name);
   if (errs.length) console.log(errs);
   await ctx.close();
 }
 for (const [w, h, place] of [[390, 700, 'xmas'], [844, 340, 'city']]) {
   const { ctx, page } = await open(b, w, h, { touch: true, dpr: 2 });
-  await scene(page, { players: 2, kind: 'touch', theme: place, mode: 'battle', rounds: 1, lives: 1 }, false);
+  await scene(page, { players: 2, kind: 'touch', theme: place, mode: 'battle', rounds: 1 }, false);
   await shot(page, `ready-${w}x${h}`);
   await page.evaluate(() => { const r = window.__rowdy; document.querySelector('#bar .start').dispatchEvent(new MouseEvent('click', { detail: 0 })); r.tick(175); const m = r.state().match; m.players[0].motion.doomed = true; m.players[1].score = 12345; r.load(m); r.tick(2); });
   await shot(page, `end-${w}x${h}`);

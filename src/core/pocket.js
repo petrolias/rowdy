@@ -1,11 +1,9 @@
-/* The pocket, using skills, the effects they leave behind, and hearts. */
+/* The pocket, using skills, and the effects they leave behind. */
 (function () {
   'use strict';
 
   function add(K) {
-    var B = K.B, sec = K.sec;
-
-    function isShielded(match, player) { return match.tick < player.shieldUntil; }
+    var common = K.common, sec = K.sec;
 
     function nextRival(match, self, after) {
       var n = match.players.length;
@@ -21,10 +19,9 @@
     }
 
     // the skills this match can hand out
-    // With Bricks, Beat the clock and Hot potato are the simple games: only bombs, and clocks buy time.
     function skillsIn(match) {
-      var simple = match.blocks === 'plain' && (match.mode === 'clock' || match.mode === 'potato');
-      return K.SKILL_LIST.filter(function (s) { return s.games.indexOf(match.mode) >= 0 && (!simple || s.id === 'bomb' || s.id === 'clock'); });
+      var used = K.gameTypes[match.mode].skills[match.blocks === 'plain' ? 'bricks' : 'rowdy'];
+      return K.SKILL_LIST.filter(function (s) { return used[s.id]; });
     }
 
     // Called just before rows are removed: the skills in them go into the pocket.
@@ -35,11 +32,11 @@
           var id = field.goods[y * W + x];
           if (!id) continue;
           field.goods[y * W + x] = 0;
-          if (pocket.length < B.skills.pocket) {
+          if (pocket.length < common.skillsPocket.slots) {
             pocket.push(id);
             events.push({ type: 'gotSkill', p: player.id, id: id });
           } else {
-            K.addScore(match, player, B.score.fullPocket);
+            K.addScore(match, player, common.score.fullPocketSkillPoints);
           }
         }
       });
@@ -51,11 +48,11 @@
       var pocket = K.fieldOf(match, player).pocket, id = pocket[slot];
       if (!id) return;
       var skill = K.SKILLS[id];
-      if (skill.on === 'guard') return; // it works by itself
-      if (skill.on === 'rival' && player.target === null) return;
+      if (skill.target === 'guard') return; // it works by itself
+      if (skill.target === 'rival' && player.target === null) return;
       pocket.splice(slot, 1);
       events.push({ type: 'useSkill', p: player.id, id: id, slot: slot });
-      if (skill.on === 'self') skill.use(match, player, player.id, events);
+      if (skill.target === 'self') skill.use(match, player, player.id, events);
       else {
         uses.push({ p: player.id, to: player.target, id: id });
         moveTargetOn(match, player);
@@ -76,9 +73,7 @@
       uses.forEach(function (use) {
         var sender = match.players[use.p], victim = match.players[use.to], skill = K.SKILLS[use.id];
         if (!victim.alive) return;
-        if (isShielded(match, victim)) {
-          events.push({ type: 'blocked', p: victim.id, kind: 'skill', id: use.id });
-        } else if (boomerang(match, victim, sender.id, use.id, events)) {
+        if (boomerang(match, victim, sender.id, use.id, events)) {
           skill.use(match, sender, victim.id, events); // flown back: it cannot fly back again
         } else {
           skill.use(match, victim, sender.id, events);
@@ -89,7 +84,7 @@
     // a skill that lasts a while
     function startEffect(match, player, id, from, seconds, events) {
       var ticks = sec(seconds);
-      if (player.easy) ticks = Math.round(ticks * B.easy.effects);
+      if (player.easy) ticks = Math.round(ticks * common.easy.effects);
       var effect = player.effects[id] = { from: from, end: match.tick + ticks, total: ticks };
       K.SKILLS[id].start(match, player, effect, events);
       events.push({ type: 'effectStart', p: player.id, id: id, from: from });
@@ -117,14 +112,6 @@
       Object.keys(player.effects).forEach(function (id) { endEffect(match, player, id, events); });
     }
 
-    // One heart is lost. Returns true when it was the last one.
-    function loseHeart(match, player, events) {
-      player.lives--;
-      events.push({ type: 'lifeLost', p: player.id, left: player.lives });
-      return player.lives <= 0;
-    }
-
-    K.isShielded = isShielded;
     K.nextRival = nextRival;
     K.moveTargetOn = moveTargetOn;
     K.skillsIn = skillsIn;
@@ -135,7 +122,6 @@
     K.startEffect = startEffect;
     K.tickEffects = tickEffects;
     K.endEffects = endEffects;
-    K.loseHeart = loseHeart;
   }
 
   var RowdyCore = globalThis.RowdyCore = globalThis.RowdyCore || {};

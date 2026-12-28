@@ -5,7 +5,7 @@
   // a first visit: one player against the easy computer, Battle, Bricks, City block
   var settings = {
     v: 3, players: 2, solo: true, cpu: 'easy', kind: 'keys', mode: 'battle', blocks: 'plain', rounds: 1, easy: [false, false, false, false], arr: null, muted: false,
-    theme: 'city', ghost: true, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, skills: true, lives: 3, cast: CAST_IDS.slice(0, 4), keys: null, pads: null,
+    theme: 'city', ghost: true, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, skills: true, cast: CAST_IDS.slice(0, 4), keys: null, pads: null,
     seen: []
   };
   var chosen = { kind: false, rounds: true };
@@ -43,8 +43,6 @@
     if (data.padSeats) settings.padSeats = Input.cleanPadSeats(data.padSeats);
     if ([0, 1, 2].indexOf(data.nexts) >= 0) settings.nexts = data.nexts;
     if (typeof data.skills === 'boolean') settings.skills = data.skills;
-    // older saves counted spare lives in "lives": they are not hearts
-    if ([1, 2, 3].indexOf(data.lives) >= 0 && !(data.v < 3)) settings.lives = data.lives;
     if (Array.isArray(data.seen)) settings.seen = data.seen.filter(function (id) { return typeof id === 'string'; });
     if (validCast(data.cast)) settings.cast = data.cast.slice();
     if (data.keys && typeof data.keys === 'object') settings.keys = Input.cleanSets(data.keys);
@@ -82,27 +80,6 @@
       all[mode] = n;
       window.localStorage.setItem(BEST, JSON.stringify(all));
     } catch (e2) { /* storage is not available here */ }
-  }
-
-  // the best games played alone, kept in this browser only
-  var SCORES = 'rowdy.scores';
-  function readScores() {
-    try {
-      return JSON.parse(window.localStorage.getItem(SCORES)).filter(function (r) {
-        return r && typeof r.score === 'number' && typeof r.level === 'number' && CAST_IDS.indexOf(r.who) >= 0;
-      }).slice(0, 5);
-    } catch (e) { return []; }
-  }
-  // the list to show, and where this game landed in it (-1: not in it)
-  function addScore(row) {
-    var list = readScores();
-    if (row.score > 0) {
-      list.push(row);
-      list.sort(function (a, b) { return b.score - a.score; });
-      list = list.slice(0, 5);
-      try { window.localStorage.setItem(SCORES, JSON.stringify(list)); } catch (e) { /* storage is not available here */ }
-    }
-    return { list: list, at: list.indexOf(row) };
   }
 
   /* ---------- the place and the people ---------- */

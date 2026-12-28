@@ -4,7 +4,7 @@ RowdyCast.add(function (K) {
   'use strict';
   var P = K.P, L = K.L, R = K.R, C = K.C, G = K.G, body = K.body, arm = K.arm, limb = K.limb, eyes = K.eyes, mouth = K.mouth, cheeks = K.cheeks, tear = K.tear, INK = K.INK, WHITE = K.WHITE;
   return {
-    id: 'tiny', name: 'Tiny',
+    id: 'tiny', name: 'Tiny', group: 'other',
     color: '#5FB0E5', light: '#ACDCF8', ink: INK, pattern: 'stars', // the card and the awning
     symbol: 'M3.5 6H7.5V10.5H16.5V6H20.5V8.5H23V15.5H20.5V18H16.5V13.5H7.5V18H3.5V15.5H1V8.5H3.5Z',
     figure: function (mood) {

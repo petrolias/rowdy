@@ -1,5 +1,5 @@
 /* Rowdy - art. Noisy neighbours: flat poster shapes, bottle-ink outlines, light from the top left.
-   No gradients, no blur, no glow. See ART.md and CONTRACT.md section 4. */
+   No gradients, no blur, no glow. See docs/game/AESTHETICS.md. */
 (function () {
   'use strict';
 
@@ -165,7 +165,6 @@
   };
 
   /* Skills. Layers on a 24 grid: [path, fill, outline width] (fill null = stroke only, in ink). */
-  var HEART = 'M12 21.5C2.5 15 1.5 9.5 3.5 6C6 2 10.5 2.5 12 6.5C13.5 2.5 18 2 20.5 6C22.5 9.5 21.5 15 12 21.5Z';
   var SKILL = {
     bomb: [['M14 8Q14.5 3 19.5 4.5', null, 2.4], ['M8 7.5H14L15.5 10.5H6.5Z', '#14171A', 1.4], [circ(11, 15, 7.8), '#2B333A', 1.6],
       [circ(8.4, 12.4, 1.9), '#FFFFFF', 0], ['M19.5 1L20.8 3.4L23.5 3.4L21.8 5.4L23 8L20.2 7L18.4 9L18.4 6.2L16 5L18.8 4.2Z', '#FFC928', 1.2]],
@@ -178,8 +177,7 @@
     boomerang: [['M2.500 6.500Q2 2.500 6 2.800Q17 4 21.500 14.500Q23 19.500 19.500 21.200Q16 22.500 14.500 18.500Q11.500 11 5 10Q3 9.600 2.500 6.500Z', '#F2882E', 2],
       ['M6.500 4.600L5.600 8.200M19.800 16L16 17.200', null, 2]],
     clock: [['M2.500 8Q1.500 2.500 8 3ZM21.500 8Q22.500 2.500 16 3Z', '#FFDD55', 1.6], ['M7 20L5 22.500M17 20L19 22.500', null, 2.4],
-      [circ(12, 13, 8.8), '#FF8A8A', 1.8], [circ(12, 13, 5.800), '#FFFFFF', 1.2], ['M12 9.500V13L15 14.500', null, 1.8]],
-    heart: [[HEART, '#E8364B', 1.8], ['M6.200 9.500Q6 6 9 6', 'none:#FFFFFF', 2.2]]
+      [circ(12, 13, 8.8), '#FF8A8A', 1.8], [circ(12, 13, 5.800), '#FFFFFF', 1.2], ['M12 9.500V13L15 14.500', null, 1.8]]
   };
   function skillName(id) { return SKILL[id] ? id : 'bomb'; }
   function layersSvg(name) {
@@ -254,11 +252,6 @@
     var n = +size || 24;
     if (name === 'pot' || name === 'bloom') {
       return svgOpen('0 0 24 24', n, n) + potSvg(name === 'bloom') + '</svg>';
-    }
-    // hearts have their own colours
-    if (name === 'heart') return svgOpen('0 0 24 24', n, n) + layersSvg('heart') + '</svg>';
-    if (name === 'heartEmpty') {
-      return svgOpen('0 0 24 24', n, n) + P(HEART, '#FFFFFF', 0, ' fill-opacity=".55"') + L(HEART, INK, 2.4) + '</svg>';
     }
     return svgOpen('0 0 24 24', n, n, ' fill="currentColor"') + pathsSvg(ICONS[name] || ICONS.box) + '</svg>';
   }
@@ -583,7 +576,7 @@
       s += arm('M' + (x + 98) + ' 222Q' + (x + 120) + ' 206 ' + (x + 112) + ' 154', x + 112, 150, 3, 1);
     }
     if (n > 1) {
-      // Bolt window: purple L who sees it coming
+      // Volta window: purple L who sees it coming
       x = TENANT_X[1];
       s += blockBody([[0, 0], [0, 1], [0, 2], [1, 2]], 7, x + 50, 138, 34, 3.5);
       s += bigFace(x + 67, 154, 1.02, 'gasp', 7, -2, -2);
@@ -1130,7 +1123,7 @@
     var S = 0, dpr = 1;
     var stack = null, stackKey = '', stackBoard = null, fog = null;
     var clearStart = null, riseStart = null, riseRows = 0, lookDir = 0, lookUntil = 0, lastSig = '';
-    var burst = null, falling = null, lostStart = null, dropPending = false, drop = null, drawnGen = 0, press = 0, pressAt = 0;
+    var burst = null, falling = null, drawnGen = 0, press = 0, pressAt = 0;
 
     function resize(cell, ratio) {
       dpr = ratio || 1;
@@ -1146,8 +1139,6 @@
       stackKey = '';
       fog = null;
       lastSig = '';
-      drop = null;
-      dropPending = false;
     }
 
     function onEvents(events, p, now) {
@@ -1157,7 +1148,6 @@
         if (p !== null && ev.p !== p) continue; // null: the shared window hears everybody
         if (ev.type === 'clear') clearStart = now;
         else if (ev.type === 'bomb') burst = { start: now, rows: (ev.rows || []).slice() };
-        else if (ev.type === 'lifeLost') { lostStart = now; dropPending = true; burst = null; clearStart = null; riseStart = null; falling = null; }
         else if (ev.type === 'move') { lookDir = ev.dx < 0 ? -1 : 1; lookUntil = now + 220; }
         else if (ev.type === 'junkLand') {
           if (!reduced && ev.cells) {
@@ -1288,41 +1278,6 @@
       }
     }
 
-    // a heart that breaks once
-    function drawBrokenHeart(t) {
-      if (typeof Path2D !== 'function') return;
-      var size = 4.2 * S;
-      var apart = reduced ? 0.6 : Math.min(1, Math.max(0, (t - 0.25) / 0.75));
-      var halves = ['M12 6.5C10.500 2.5 6 2 3.500 6C1.500 9.500 2.500 15 12 21.500L9.800 17L13.500 13.500L10 10.500Z',
-        'M12 6.500C13.500 2.500 18 2 20.500 6C22.500 9.500 21.500 15 12 21.500L9.800 17L13.500 13.500L10 10.500Z'];
-      for (var k = 0; k < 2; k++) {
-        var dir = k ? 1 : -1;
-        g.save();
-        g.translate(COLS / 2 * S + dir * apart * 1.3 * S, 7 * S + apart * apart * 2 * S);
-        g.rotate(dir * apart * 0.45);
-        g.scale(size / 24, size / 24);
-        g.translate(-12, -12);
-        var path = new Path2D(halves[k]);
-        g.strokeStyle = INK;
-        g.lineWidth = 2.6;
-        g.lineJoin = 'round';
-        g.stroke(path);
-        g.fillStyle = '#F4558E';
-        g.fill(path);
-        g.restore();
-      }
-    }
-
-    function drawShield() {
-      var lw = Math.max(2, Math.round(3 * dpr * (S / dpr < 14 ? 0.67 : 1)));
-      g.strokeStyle = '#1D4FB8';
-      g.lineWidth = lw;
-      g.strokeRect(lw / 2, lw / 2, COLS * S - lw, ROWS * S - lw);
-      // in the corner, clear of the place where pieces appear
-      var size = Math.round(1.6 * S);
-      paintSkill(g, 'heart', COLS * S - size - lw, lw, size);
-    }
-
     // their ceiling: a shutter with a grumpy face that has come down `rows` rows
     function drawPress(rows) {
       var t = T(), w = COLS * S, h = rows * S, mid = w / 2;
@@ -1360,7 +1315,7 @@
       var effects = (!match.shared && player.effects) || {};
       var ghostOn = !opts || opts.ghost !== false;
       cache.reset(S, dpr);
-      if (drawnGen !== generation) { drawnGen = generation; stackKey = ''; fog = null; lastSig = ''; drop = null; }
+      if (drawnGen !== generation) { drawnGen = generation; stackKey = ''; fog = null; lastSig = ''; }
       var clearing = {}, i, y, x;
       var rows = field.clearRows || [];
       var isClearing = rows.length > 0 && (!!match.shared || player.state === 'clearing');
@@ -1390,31 +1345,14 @@
       if (fallT >= 1 || fallT < 0 || isClearing) falling = null;
       var skip = {};
       if (falling) falling.cells.forEach(function (c) { skip[c[1] * COLS + c[0]] = 1; });
-      // a life was lost: keep a picture of the rows that are gone, so that they can drop out
-      if (dropPending) {
-        dropPending = false;
-        if (!reduced && stack) {
-          drop = makeCanvas(COLS * S, ROWS * S);
-          var dg = drop.getContext('2d');
-          for (y = HID; y < FULL; y++) {
-            var empty = true;
-            for (x = 0; x < COLS; x++) if (field.board[y * COLS + x]) empty = false;
-            if (empty) dg.drawImage(stack, 0, (y - HID) * S, COLS * S, S, 0, (y - HID) * S, COLS * S, S);
-          }
-        }
-      }
       var burstT = burst ? Math.max(0, (now - burst.start) / 700) : 1;
       if (burstT >= 1) burst = null;
-      var lostT = lostStart !== null ? Math.max(0, (now - lostStart) / 800) : 1;
-      if (lostT >= 1) { lostStart = null; drop = null; }
-      var shielded = player.shieldUntil > match.tick && player.alive !== false;
-
       var look = lookUntil > now ? lookDir : 0;
       var pieces = owners.map(function (o) { return o.piece; });
-      var sig = [generation, ghostOn, shielded, match.seed, p, field.boardRev, isClearing ? rows.join('.') : '',
+      var sig = [generation, ghostOn, match.seed, p, field.boardRev, isClearing ? rows.join('.') : '',
         pieces.map(function (q) { return q ? [q.type, q.rot, q.x, q.y, q.good ? q.good.id + q.good.cell : ''].join(':') : ''; }).join(';'),
         effects.rush ? 'r' : '', effects.cloud ? 'c' : '', press, look, S].join('|');
-      var animating = isClearing || falling !== null || rise > 0 || riseStart !== null || burst !== null || lostStart !== null ||
+      var animating = isClearing || falling !== null || rise > 0 || riseStart !== null || burst !== null ||
         press !== target || !!effects.rush;
       if (!animating && sig === lastSig && stackBoard === field.board) return look !== 0;
       lastSig = animating ? '' : sig;
@@ -1463,11 +1401,6 @@
         }
       }
 
-      if (drop) {
-        var fall = Math.min(1, lostT * 800 / 450);
-        g.drawImage(drop, 0, Math.round(fall * fall * ROWS * S));
-      }
-
       // danger: stack within four rows of the top of the window
       var danger = false;
       for (i = 0; i < 8 * COLS && !danger; i++) if (field.board[i] && !clearing[(i / COLS) | 0]) danger = true;
@@ -1511,8 +1444,6 @@
         paintSkill(g, 'rush', S * 0.2, press * S + S * 0.3 - bob, run);
       }
 
-      if (lostStart !== null) drawBrokenHeart(lostT);
-      if (shielded) drawShield();
       return animating || look !== 0;
     }
 

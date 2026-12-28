@@ -15,7 +15,7 @@ for (const f of readdirSync(dir).filter(f => f.endsWith('.js'))) test(f, () => {
   assert.deepStrictEqual(missing, [], 'missing');
   assert.deepStrictEqual(Object.keys(pack.words).filter(k => !keys.includes(k)), [], 'unknown keys');
   assert.deepStrictEqual(keys.filter(k => gaps(k) !== gaps(pack.words[k])), [], 'gaps differ');
-  assert.ok(!/tetris|[<>]/i.test(JSON.stringify(pack.words)));
+  assert.ok(!/tetri[s]|[<>]/i.test(JSON.stringify(pack.words)));
   L.set(pack.code);
   assert.strictEqual(L.tr('Moon wins the round'), pack.words['{0} wins the round'].replace('{0}', 'Moon'));
 });

@@ -72,7 +72,7 @@
       }
     } else if (screen === 'play') {
       ui.acc += dt;
-      while (ui.screen === 'play' && ui.acc >= STEP - 0.01) {
+      while (ui.screen === 'play' && !ui.paused && ui.acc >= STEP - 0.01) {
         ui.acc -= STEP;
         tickOnce(now);
       }

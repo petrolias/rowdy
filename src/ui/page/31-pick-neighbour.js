@@ -14,11 +14,12 @@
 
   // Everybody has three moves: their own, and two more. Each tap shows the next one.
   var MORE_MOVES = {
-    moon: ['flip', 'balloon'], bolt: ['spin', 'moonwalk'], clover: ['triple', 'peekaboo'], fish: ['flip', 'dance'],
+    moon: ['flip', 'balloon'], volta: ['spin', 'moonwalk'], clover: ['triple', 'peekaboo'], fish: ['flip', 'dance'],
     yiayia: ['dance', 'spin'], robo: ['peekaboo', 'moonwalk'], yeti: ['balloon', 'triple'], spike: ['cartwheel', 'dance'],
-    inky: ['spin', 'balloon'], donut: ['triple', 'peekaboo'], kiki: ['cartwheel', 'flip'], zog: ['peekaboo', 'spin'],
+    octi: ['spin', 'balloon'], donut: ['triple', 'peekaboo'], kiki: ['cartwheel', 'flip'], grumbo: ['peekaboo', 'spin'],
     bruno: ['moonwalk', 'cartwheel'], diva: ['dance', 'flip'], gus: ['balloon', 'moonwalk'], lola: ['cartwheel', 'triple'],
-    tex: ['triple', 'spin'], tiny: ['flip', 'dance'], poop: ['peekaboo', 'dance']
+    tex: ['triple', 'spin'], tiny: ['flip', 'dance'], poop: ['peekaboo', 'dance'],
+    zirelda: ['balloon', 'dance'], mizabu: ['flip', 'peekaboo'], famimu: ['cartwheel', 'balloon']
   }, taken = {};
   function moveOf(id) {
     taken[id] = taken[id] === undefined ? 0 : (taken[id] + 1) % 3;
@@ -56,10 +57,11 @@
     setTimeout(function () { face.classList.remove('land'); }, 700);
   }
 
-  // the brick shaped neighbours first (bar, square, step, corners, zigzags), then the furniture, then everybody else
-  var PICK_ORDER = ['bolt', 'yeti', 'moon', 'fish', 'clover', 'bruno', 'tex', 'diva', 'gus', 'lola'];
+  // the brick shaped neighbours first, in the order of the pieces (bar, square, step, corners, zigzags, mat, shelf,
+  // bath, sofa, broom), then everybody else
+  var PICK_ORDER = ['zirelda', 'yeti', 'moon', 'tex', 'volta', 'clover', 'mizabu', 'bruno', 'fish', 'diva', 'gus', 'lola'];
   function pickOrder() {
-    function at(c) { var i = PICK_ORDER.indexOf(c.id); return i < 0 ? PICK_ORDER.length : i; }
+    function at(c) { var i = PICK_ORDER.indexOf(c.id); return c.group === 'brick' && i >= 0 ? i : PICK_ORDER.length; }
     return Cast.LIST.slice().sort(function (a, b) { return at(a) - at(b); });
   }
 
@@ -70,10 +72,15 @@
     card.textContent = '';
     card.className = 'card picker p' + seat;
     el('h2', '', card, 'Player ' + (seat + 1) + ', who are you?').id = 'sheetTitle';
-    var grid = el('div', 'faces live', card), chosen = null;
+    // two sections: one neighbour for every brick, then the other neighbours
+    var grids = {}, chosen = null;
+    ['brick', 'other'].forEach(function (g) {
+      grids[g] = el('div', 'faces live', card);
+      grids[g].setAttribute('data-group', g);
+    });
     var focus = null;
     pickOrder().forEach(function (c, i) {
-      var b = button('face-pick', grid);
+      var b = button('face-pick', grids[c.group]);
       b.setAttribute('data-id', c.id);
       var pic = el('span', 'face', b);
       pic.innerHTML = Cast.portrait(c.id, c.id === settings.cast[seat] ? 'happy' : 'idle');
@@ -106,7 +113,8 @@
           closeSheet();
           land(seat);
         };
-        grid.classList.add('chosen');
+        grids.brick.classList.add('chosen');
+        grids.other.classList.add('chosen');
         b.classList.add('star', 'mine');
         if (focus && focus !== b) focus.classList.remove('mine');
         perform(pic, c.id, chosen);

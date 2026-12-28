@@ -31,7 +31,7 @@
     if (ui.screen === 'matchEnd') { ui.matchEndAt = ui.wall; renderChrome(); }
   }
 
-  // who to thank for a lost life: the last one to attack, else somebody still in the game
+  // who to thank for going out: the last one to attack, else somebody still in the game
   function culprit(p) {
     var by = session.lastHit[p], alive = session.match.players;
     if (by !== undefined && by !== p && alive[by].alive) return by;

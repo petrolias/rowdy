@@ -11,7 +11,7 @@
 
   function buildPocket(mod) {
     var box = mod.pocket = el('div', 'pocket', mod.root);
-    mod.slots = [0, 1, 2].map(function (i) {
+    mod.slots = Array.apply(null, Array(RowdyBalance.common.skillsPocket.slots)).map(function (_, i) {
       var b = button('slot', box);
       b.tabIndex = -1;
       function tap(e) {

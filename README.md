@@ -15,21 +15,21 @@ git config core.hooksPath .githooks   # once: checks before every commit
 ## Documents
 | File | For |
 |---|---|
-| [RULES.md](RULES.md) | how the game is played; the source of truth |
+| [docs/game/RULES.md](docs/game/RULES.md) | how the game is played; the source of truth |
 | [AGENTS.md](AGENTS.md) | how AI agents write code here |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | the parts, diagrams, where things go |
-| [docs/AESTHETICS.md](docs/AESTHETICS.md) | look, sound and character |
+| [docs/tech/ARCHITECTURE.md](docs/tech/ARCHITECTURE.md) | the parts, diagrams, where things go |
+| [docs/game/AESTHETICS.md](docs/game/AESTHETICS.md) | look, sound and character |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | branches, issues, pull requests, releases |
-| [docs/TESTING.md](docs/TESTING.md) | checks that prove it works |
-| [docs/ENGINE_API.md](docs/ENGINE_API.md) | contract between rules and screens |
-| [docs/DECISIONS.md](docs/DECISIONS.md), [docs/IDEAS.md](docs/IDEAS.md), [CHANGELOG.md](CHANGELOG.md) | why, what next, what changed |
+| [docs/tech/TESTING.md](docs/tech/TESTING.md) | checks that prove it works |
+| [docs/tech/ENGINE_API.md](docs/tech/ENGINE_API.md) | contract between rules and screens |
+| [docs/DECISIONS.md](docs/DECISIONS.md), [CHANGELOG.md](CHANGELOG.md) | why, what changed (ideas are issues) |
 
 ## Folders
 ```
 src/core         the engine, sound, music player, keys and controllers
 src/skills       bomb, rush, cloud, press, boomerang, clock: one file each
 src/modes        battle, clock, potato, coop: one file each
-src/balance      every number of the game
+src/balance      every number of the game, in one JSON file
 src/computer     the computer player
 src/themes       one folder per theme: theme.js, music.js
 src/characters   one file per character
