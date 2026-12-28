@@ -216,7 +216,7 @@
         title = el('h2', 'big', panel, 'Score ' + points(m.players[0].score));
         var top = session.top || { list: [], at: -1 };
         if (!top.list.length) podium(panel, 0);
-        var got = RowdyBalance.solo.stars.filter(function (s) { return session.match.players[0].score >= s; }).length;
+        var got = RowdyBalance.gameTypes.filter(function (g) { return g.name === 'solo'; })[0].mechanics.soloStars.filter(function (s) { return session.match.players[0].score >= s; }).length;
         el('p', 'stars', panel, '★★★'.slice(0, got) + '☆☆☆'.slice(got));
         var table = el('ol', 'top', panel);
         top.list.forEach(function (r, i) {

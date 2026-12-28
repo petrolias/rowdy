@@ -1,16 +1,17 @@
 // Plays many rounds by itself and reports how the balance feels.
 //   node tools/balance.mjs                                   every mode, two equal players
 //   node tools/balance.mjs --mode battle --rounds 200
-//   node tools/balance.mjs --mode clock --set clock.steal=0,2,4,6,8 --set junk.warning=3     try numbers without saving them
+//   node tools/balance.mjs --mode clock --set gameTypes.clock.mechanics.clockStartSeconds=60     try numbers without saving them
+//   a list takes commas: --set gameTypes.battle.mechanics.rowClear.sendJunk.junkRowsSent.1=0,0,1,2,4 (.1 = 2 players)
 //   node tools/balance.mjs --solo                            a person of each strength against each computer level
 import { createRequire } from 'node:module';
 const need = createRequire(import.meta.url), args = process.argv.slice(2);
 const all = k => args.flatMap((a, i) => a === '--' + k ? [args[i + 1]] : []), one = (k, d) => all(k)[0] ?? d;
-const B = need('../src/balance/balance.js');
+const B = need('../src/balance/balance.json');
 for (const s of all('set')) {
   const [path, v] = s.split('='), keys = path.split('.'), last = keys.pop();
-  const at = keys.reduce((o, k) => o[k], B);
-  if (!(last in at)) throw new Error('no such number: ' + path);
+  const at = keys.reduce((o, k) => Array.isArray(o) && isNaN(k) ? o.find(x => x.name === k) : o?.[k], B);
+  if (!at || !(last in at)) throw new Error('no such number: ' + path);
   at[last] = Array.isArray(at[last]) ? v.split(',').map(Number) : Number(v);
 }
 const E = need('../src/core/engine.js'), Bot = need('../src/computer/bot.js');
@@ -42,5 +43,5 @@ function report(mode, who, blocks) {
 const rows = {};
 if (args.includes('--solo')) {
   for (const you of ['easy', 'normal', 'hard']) for (const cpu of levels) { const r = report(one('mode', 'battle'), [you, cpu]); rows[`you ${you}, computer ${cpu}`] = { 'you win': r['seat 1 wins'], round: r.round, comebacks: r.comebacks }; }
-} else for (const mode of all('mode').length ? all('mode') : E.MODES.filter(x => x !== 'coop')) for (const level of (one('level') ? [one('level')] : ['easy', 'normal', 'hard'])) rows[mode + ', two ' + level] = report(mode, [level, level]);
+} else for (const mode of all('mode').length ? all('mode') : E.MODES.filter(x => x !== 'coop' && x !== 'solo')) for (const level of (one('level') ? [one('level')] : ['easy', 'normal', 'hard'])) rows[mode + ', two ' + level] = report(mode, [level, level]);
 console.table(rows);

@@ -5,7 +5,7 @@ const here = new URL('./', import.meta.url);
 const all = (dir, ext = '.js') => readdirSync(new URL(dir + '/', here)).filter(f => f.endsWith(ext) && !f.startsWith('_')).sort().map(f => dir + '/' + f);
 
 export const languages = ['core/lang.js', ...all('lang')];
-export const rules = ['balance/balance.js', ...['pieces', 'board', 'junk', 'pocket', 'falling'].map(f => `core/${f}.js`),
+export const rules = ['balance/balance.json', ...['pieces', 'board', 'junk', 'pocket', 'falling'].map(f => `core/${f}.js`),
   'skills/_list.js', ...all('skills'), 'modes/_list.js', 'modes/rivals.js', ...all('modes').filter(f => f !== 'modes/rivals.js'),
   'core/engine.js', 'computer/bot.js'];
 export const characters = ['characters/_kit.js', ...all('characters')];

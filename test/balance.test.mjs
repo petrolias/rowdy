@@ -1,20 +1,23 @@
-// src/balance/balance.js can be tuned freely; this only catches numbers that cannot work.
+// src/balance/balance.json can be tuned freely; this only catches numbers that cannot work.
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
-const B = createRequire(import.meta.url)('../src/balance/balance.js');
+const B = createRequire(import.meta.url)('../src/balance/balance.json');
+const game = name => B.gameTypes.find(g => g.name === name).mechanics;
 test('every skill has a chance to turn up', () => {
-  for (const id of ['bomb', 'rush', 'cloud', 'press', 'boomerang', 'clock']) assert.ok(B.skills.chance[id] > 0, id);
+  for (const id of ['bomb', 'rush', 'cloud', 'press', 'boomerang', 'clock']) assert.ok(B.common.skills[id].weight > 0, id);
 });
 test('clearing more rows is never worth less', () => {
-  for (const list of [B.clock.steal, B.score.rows]) {
+  const byPlayers = [game('battle').rowClear.sendJunk.junkRowsSent, game('clock').rowClear.cutTime.rivalSecondsCut, game('potato').rowClear.hotPotato.rivalFuseSecondsCut];
+  for (const lists of byPlayers) { assert.strictEqual(lists.length, 4); assert.strictEqual(lists[0], null); }
+  for (const list of [...byPlayers.flatMap(lists => lists.slice(1)), B.common.score.rowPoints]) {
     assert.strictEqual(list.length, 5); assert.strictEqual(list[0], 0);
     for (let i = 1; i < 5; i++) assert.ok(list[i] >= list[i - 1]);
   }
 });
 test('junk fits in the board, and pieces get faster', () => {
-  assert.ok(Number.isInteger(B.junk.widest) && B.junk.widest >= 1 && B.junk.widest < 9);
-  assert.ok(B.fall.faster > 0.5 && B.fall.faster < 1 && B.fall.fastest < B.fall.row);
+  assert.ok(Number.isInteger(B.common.junkMaxWidth) && B.common.junkMaxWidth >= 1 && B.common.junkMaxWidth < 9);
+  assert.ok(B.common.fall.levelTimeFactor > 0.5 && B.common.fall.levelTimeFactor < 1 && B.common.fall.fastestSecondsPerRow < B.common.fall.secondsPerRow);
 });
 test('every computer level is at least as quick as the one before', () => {
   const l = Object.values(B.computer);

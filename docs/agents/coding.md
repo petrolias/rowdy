@@ -26,7 +26,7 @@
 - What each kind of file must contain: [src/README.md](../../src/README.md). `node tools/guard.mjs` checks names, files and required keys.
 
 ## Game mechanics and numbers
-- The game mechanics are described in one JSON file, `src/balance/balance.json` (issue #20). Until that lands, the numbers are in `src/balance/balance.js`.
+- The game mechanics are described in one JSON file, `src/balance/balance.json`. The build puts it into the page. `tools/guard.mjs` checks its keys (`tools/settings-shape.mjs`).
 - Every number that changes how the game feels is in that file and nowhere else.
 - Each game type in the JSON has a short `description`.
 - Every key in the JSON has a line in the `README.md` next to it.

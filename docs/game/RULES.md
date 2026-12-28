@@ -1,7 +1,7 @@
 # Rowdy Bricks: the rules of the game
 
 This file is the source of truth for what the game does. Code follows it, not the other way round. To change the game, change this file in the same pull request.
-All numbers live in `src/balance/balance.js`. Numbers in this file are there to explain; if they differ, fix one of them in the same pull request.
+All numbers live in `src/balance/balance.json` (explained in the README next to it). Numbers in this file are there to explain; if they differ, fix one of them in the same pull request.
 
 Who it is for: children of 4 to 11 and the grown-ups next to them, on one device. A round should be understood without reading.
 

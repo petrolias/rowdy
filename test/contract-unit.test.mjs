@@ -720,14 +720,16 @@ test('an empty clock eliminates', () => {
 
 // ---------------------------------------------------------------- potato
 const bomb = (holder, fuse, booms = 0) => ({ live: true, holder, fuse, booms, nextTick: 0 });
-test('first bomb at tick 600 with a 15 s fuse', () => {
+test('no potato until a row is cleared; then at once, with a 15 s fuse', () => {
   const m = E.createMatch({ mode: 'potato', players: [{ easy: false }, { easy: false }, { easy: false }], seed: 9 });
-  let k = 0, ev = [];
-  while (!ofType(ev, 'bombNew').length) { ev = step(m); assert.ok(++k < 700); }
-  assert.strictEqual(m.tick, 600);
+  const quiet = run(m, 700);
+  assert.strictEqual(m.bomb.live, false);
+  assert.strictEqual(ofType(quiet, 'bombNew').length, 0);
+  const ev = clearLines(m, 1, 1);
   assert.strictEqual(m.bomb.live, true);
+  assert.strictEqual(ofType(ev, 'bombNew').length, 1);
   assert.strictEqual(m.bomb.holder, ofType(ev, 'bombNew')[0].p);
-  assert.ok(m.bomb.fuse === 900 || m.bomb.fuse === 899, 'fuse ' + m.bomb.fuse);
+  assert.strictEqual(m.bomb.fuse, 900);
 });
 test('pass to the next living rival; short fuse raised to 5 s', () => {
   for (const [fuse, exp] of [[600, 599], [100, 299]]) {

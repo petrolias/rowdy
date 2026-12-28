@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { runInThisContext } from 'node:vm';
 import { scripts, page, styles, characters, themes, languages, rules, platforms } from '../src/files.mjs';
+import { checkSettings } from './settings-shape.mjs';
 
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
 const no = (file, what) => wrong.push(`${file}: ${what}`);
@@ -95,7 +96,12 @@ for (const c of Cast.LIST) for (const mood of ['idle', 'happy', 'sad']) if (/NaN
 const keys = JSON.parse(read('src/lang/keys.json'));
 for (const w of [...S.LIST.map(s => s.name), ...(S.GROUPS || []).map(g => g.name)]) if (!keys.includes(w)) no('src/lang/keys.json', `"${w}" is not translated yet`);
 
-// 7. The version is written down
+// 7. The numbers parse, have every key and no other, and each key is explained next to them
+let settings = null;
+try { settings = JSON.parse(read('src/balance/balance.json')); } catch (e) { no('src/balance/balance.json', 'does not parse: ' + e.message); }
+if (settings) for (const what of checkSettings(settings, read('src/balance/README.md'))) no('src/balance/balance.json', what);
+
+// 8. The version is written down
 const version = JSON.parse(read('package.json')).version;
 if (!read('CHANGELOG.md').includes('## ' + version)) no('CHANGELOG.md', 'says nothing about version ' + version);
 if (walk('.').some(f => /\.bundle$/.test(f) && !f.includes('node_modules'))) no('.', 'the old-versions bundle must not go to GitHub');

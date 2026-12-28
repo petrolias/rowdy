@@ -3,10 +3,10 @@
   'use strict';
 
   function add(K) {
-    var B = K.B, sec = K.sec, W = K.W, H = K.H, HIDDEN = K.HIDDEN, ACTION = K.ACTION;
+    var common = K.common, sec = K.sec, W = K.W, H = K.H, HIDDEN = K.HIDDEN, ACTION = K.ACTION;
     var UP = 1, RIGHT_LINK = 2, DOWN = 4, LEFT_LINK = 8, FACE = 16;
     var SOFT_TICKS = 2, SLAM_GUARD = 6, WAIT_TICKS = K.WAIT_TICKS, CLEAR_TICKS = K.CLEAR_TICKS;
-    var LOCK_DELAY = sec(B.fall.lock), LOCK_DELAY_EASY = sec(B.easy.lock), LOCK_RESETS = B.fall.lockMoves;
+    var LOCK_DELAY = sec(common.fall.lockSeconds), LOCK_DELAY_EASY = sec(common.easy.lock), LOCK_RESETS = common.fall.lockResetMoves;
 
     function fieldOf(match, player) { return match.shared || player; }
 
@@ -64,10 +64,10 @@
       if (player.bag.length === 0) player.bag = newBag(player);
       var type = player.bag.shift(), m = player.motion, good = null;
       m.drawn++;
-      if (skills.length && m.drawn % B.skills.every === 0) {
-        var total = skills.reduce(function (a, s) { return a + B.skills.chance[s.id]; }, 0);
+      if (skills.length && m.drawn % common.skillsPocket.appearAfterPieces === 0) {
+        var total = skills.reduce(function (a, s) { return a + common.skills[s.id].weight; }, 0);
         var roll = K.randomInt(m, 'rngGood', total), i = 0;
-        while (roll >= B.skills.chance[skills[i].id]) roll -= B.skills.chance[skills[i++].id];
+        while (roll >= common.skills[skills[i].id].weight) roll -= common.skills[skills[i++].id].weight;
         good = { id: skills[i].id, cell: K.randomInt(m, 'rngGood', K.cellsRef(type, 0).length) };
       }
       return { type: type, good: good };
@@ -171,11 +171,11 @@
     }
 
     function gravityTicks(match, player) {
-      var speed = B.fall.row * 60;
-      for (var i = 0; i < match.level && speed > 1; i++) speed *= B.fall.faster;
-      var ticks = Math.max(sec(B.fall.fastest), Math.round(speed));
-      if (player.easy) ticks = Math.round(ticks * B.easy.fall);
-      if (player.effects.rush) ticks = Math.max(3, Math.round(ticks * B.skills.rush.speed));
+      var speed = common.fall.secondsPerRow * 60;
+      for (var i = 0; i < match.level && speed > 1; i++) speed *= common.fall.levelTimeFactor;
+      var ticks = Math.max(sec(common.fall.fastestSecondsPerRow), Math.round(speed));
+      if (player.easy) ticks = Math.round(ticks * common.easy.fall);
+      if (player.effects.rush) ticks = Math.max(3, Math.round(ticks * common.skills.rush.speed));
       return ticks;
     }
 

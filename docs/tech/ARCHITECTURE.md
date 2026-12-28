@@ -7,7 +7,7 @@ One static HTML page. No server, no accounts, no framework, nothing loaded from 
 ```mermaid
 flowchart TD
   subgraph Rules["Rules: pure, repeatable, no page"]
-    balance[balance<br/>all numbers] --> core[core<br/>board, pieces, one tick]
+    balance[balance.json<br/>all numbers] --> core[core<br/>board, pieces, one tick]
     skills[skills<br/>one file each] --> core
     modes[modes<br/>one file each] --> core
     computer[computer<br/>the machine player] --> core
@@ -50,7 +50,7 @@ The match is plain JSON, so it can be saved after a reload, replayed in a test, 
 ## Where does it go?
 | I want to ... | Folder | Then also |
 |---|---|---|
-| change a number | `src/balance` (see `docs/agents/coding.md`) | `node tools/balance.mjs` |
+| change a number | `src/balance/balance.json`, the only place for numbers (see `docs/agents/coding.md`) | `node tools/balance.mjs` |
 | add a skill | `src/skills` | `docs/game/RULES.md` §4, icon, How to play card, tests |
 | add a game | `src/modes` | `docs/game/RULES.md` §3, picture, How to play card, tests |
 | add a theme | `src/themes/<nn>-<name>/` | translate its name; `node test/theme-shot.mjs <id> out.png` |

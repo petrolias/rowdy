@@ -60,8 +60,7 @@ const use = (m, i, slot = 0) => step(m, { [i]: { held: 0, pressed: 0, use: slot 
 const filled = b => b.filter(v => v).length;
 function potato(n = 3) {
   const m = mk('potato', n);
-  run(m, 600);
-  m.bomb.holder = 0;
+  m.bomb = { live: true, holder: 0, fuse: 900, booms: 0, nextTick: 0 };
   for (const p of m.players) p.board.fill(0);
   return m;
 }
@@ -69,7 +68,7 @@ function potato(n = 3) {
 // ---------- skills ----------
 
 test('the list of skills and the games they are in', () => {
-  assert.deepStrictEqual(E.SKILLS.map(s => [s.id, s.on, s.games]), [
+  assert.deepStrictEqual(E.SKILLS.map(s => [s.id, s.target, s.games]), [
     ['bomb', 'self', ['battle', 'clock', 'potato', 'coop', 'solo']], ['rush', 'rival', ['battle', 'clock', 'potato']], ['cloud', 'rival', ['battle', 'clock', 'potato']],
     ['press', 'rival', ['battle', 'clock', 'potato']], ['boomerang', 'guard', ['battle', 'clock', 'potato']], ['clock', 'self', ['clock']]]);
 });

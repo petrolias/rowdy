@@ -5,11 +5,11 @@
 `config`: `{ seed, players, mode: 'battle'|'clock'|'potato'|'coop', blocks: 'plain'|'all', easy: [bool], skills: bool, handling }`
 `players` is a number or a list of `{ easy }`. Battle, clock and potato take 2 to 4, coop exactly 2. `blocks` `'all'` if missing, `skills` true if missing.
 
-`inputs[p]`: `{ held, pressed, use }`. `use` is the pocket slot (0..2) tapped or chosen this tick, otherwise `null` or missing. The `USE` bit of `ACTION` does nothing in the engine. Which slot is marked on a keyboard is the page's business.
+`inputs[p]`: `{ held, pressed, use }`. `use` is the pocket slot (0..2 with three slots) tapped or chosen this tick, otherwise `null` or missing. The `USE` bit of `ACTION` does nothing in the engine. Which slot is marked on a keyboard is the page's business.
 
 ## Lists
 - `E.PIECES`: `[{ id, name, shape: ['X..','XXX','...'], plain }]`, ids 1..12: 1 bar, 2 square, 3 step, 4 corner J, 5 corner L, 6 zigzag S, 7 zigzag Z, 8 mat, 9 shelf, 10 bath, 11 sofa, 12 broom. `plain` is true for 1..7. `E.cellsOf(id, rot)`.
-- `E.SKILLS`: `[{ id, name, on: 'self'|'rival'|'guard', games }]`. `E.MODES`: `['battle','clock','potato','coop']`.
+- `E.SKILLS`: `[{ id, name, target: 'self'|'rival'|'guard', games }]`. `E.MODES`: `['battle','clock','potato','coop']`.
 - Board codes `E.CELL`: `0` empty, `1..12` piece id, `SOLID: 20` (risen floor), `JUNK: 21` + sender's seat (21..24), `POTATO: 25` (potato junk).
 
 ## The match
@@ -30,4 +30,4 @@ Coop: `match.shared` is `{ cols: 14, board, links, goods, boardRev, pocket, clea
 - Rest: `out {p, place}`, `coopLevel {level}`, `levelUp {level}`, `squeezeStart`, `squeezeRow {p}`, `matchEnd {winner|null}` (coop: always `null`).
 
 ## Adding a skill or a mode
-One file in `src/skills/` (`RowdySkills.add(id, order, make)`) or `src/modes/` (`RowdyModes.add(id, order, make)`); the shape is written at the top of each `_list.js`. The page loads it by itself (`src/files.mjs`). A skill also needs its chance in `src/balance/balance.js`.
+One file in `src/skills/` (`RowdySkills.add(id, order, make)`) or `src/modes/` (`RowdyModes.add(id, order, make)`); the shape is written at the top of each `_list.js`. The page loads it by itself (`src/files.mjs`). Both also need their entry in `src/balance/balance.json` (a skill: `common.skills` and every `gameTypes[].skills`; a game: its `gameTypes` entry), explained in `src/balance/README.md` and listed in `tools/settings-shape.mjs`.

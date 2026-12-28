@@ -1,0 +1,147 @@
+{
+  "common": {
+    "fall": {
+      "secondsPerRow": 0.8,
+      "levelTimeFactor": 0.85,
+      "secondsPerLevel": 20,
+      "fastestSecondsPerRow": 0.1,
+      "lockSeconds": 0.5,
+      "lockResetMoves": 12
+    },
+    "easy": { "fall": 1.5, "lock": 0.8, "attacks": 0.5, "effects": 0.5, "clock": 120 },
+    "skillsPocket": { "slots": 3, "appearAfterPieces": 5 },
+    "junkMaxWidth": 3,
+    "floorRiseSeconds": 8,
+    "skills": {
+      "bomb": { "target": "self", "weight": 30, "rows": 3 },
+      "rush": { "target": "rival", "weight": 20, "seconds": 6, "speed": 0.3 },
+      "cloud": { "target": "rival", "weight": 15, "seconds": 6 },
+      "press": { "target": "rival", "weight": 15, "seconds": 12, "rows": 2, "room": 4 },
+      "boomerang": { "target": "guard", "weight": 20 },
+      "clock": { "target": "self", "weight": 25, "seconds": 10 }
+    },
+    "score": {
+      "rowPoints": [0, 100, 250, 450, 700],
+      "streakBonusPerClear": 50,
+      "streakBonusMax": 250,
+      "fullPocketSkillPoints": 200,
+      "rivalOutPoints": 500,
+      "winPoints": 1000
+    }
+  },
+
+  "gameTypes": [
+    {
+      "name": "battle",
+      "description": "Clear rows to send junk to rivals. Last one standing wins.",
+      "players": [2, 4],
+      "floorRises": { "floorRiseAfterSeconds": 90 },
+      "skills": {
+        "bricks": { "bomb": {}, "rush": {}, "cloud": {}, "press": {}, "boomerang": {}, "clock": null },
+        "rowdy": { "bomb": {}, "rush": {}, "cloud": {}, "press": {}, "boomerang": {}, "clock": null }
+      },
+      "mechanics": {
+        "rowClear": {
+          "sendJunk": {
+            "junkRowsSent": [null, [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]],
+            "junkWarningSeconds": 2,
+            "junkDropAtOnce": 4,
+            "junkMaxQueued": 12
+          }
+        }
+      }
+    },
+    {
+      "name": "clock",
+      "description": "Every player has a clock. Clearing rows takes time from rivals.",
+      "players": [2, 4],
+      "floorRises": null,
+      "skills": {
+        "bricks": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": {} },
+        "rowdy": { "bomb": {}, "rush": {}, "cloud": {}, "press": {}, "boomerang": {}, "clock": {} }
+      },
+      "mechanics": {
+        "rowClear": {
+          "cutTime": {
+            "rivalSecondsCut": [null, [0, 3, 7, 12, 18], [0, 3, 7, 12, 18], [0, 3, 7, 12, 18]]
+          }
+        },
+        "clockStartSeconds": 90,
+        "clockSafeSeconds": 5,
+        "clockDoubleSpeedAfter": 150,
+        "clockSpeedUpEverySeconds": 30
+      }
+    },
+    {
+      "name": "potato",
+      "description": "Pass the hot potato before its fuse runs out. Clearing rows shortens rivals' fuses.",
+      "players": [2, 4],
+      "floorRises": { "floorRiseAfterSeconds": 100 },
+      "skills": {
+        "bricks": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null },
+        "rowdy": { "bomb": {}, "rush": {}, "cloud": {}, "press": {}, "boomerang": {}, "clock": null }
+      },
+      "mechanics": {
+        "rowClear": {
+          "hotPotato": {
+            "rivalFuseSecondsCut": [null, [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]]
+          }
+        },
+        "potatoGapSeconds": 3,
+        "potatoFuseSeconds": 15,
+        "potatoMinFuseSeconds": 5,
+        "blast": { "firstBlastRows": 3, "extraRowsPerBlast": 1, "maxRowsPerBlast": 6 }
+      }
+    },
+    {
+      "name": "coop",
+      "description": "Two players share one wide board.",
+      "players": [2, 2],
+      "floorRises": null,
+      "skills": {
+        "bricks": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null },
+        "rowdy": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null }
+      },
+      "mechanics": {
+        "coopColumns": 14,
+        "coopRowsPerLevel": 10
+      }
+    },
+    {
+      "name": "solo",
+      "description": "One player alone. Earn stars by points.",
+      "players": [1, 1],
+      "floorRises": null,
+      "skills": {
+        "bricks": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null },
+        "rowdy": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null }
+      },
+      "mechanics": {
+        "soloStars": [1000, 3000, 8000]
+      }
+    }
+  ],
+
+  "computer": {
+    "easy": {
+      "look": [0.42, 0.9], "press": [0.19, 0.33], "check": [0.2, 0.5],
+      "wobble": 5, "slip": 0.15, "miss": 0.05, "slam": 0.15, "dream": 0.11,
+      "notice": 1.6, "next": false, "hold": false, "greed": 0
+    },
+    "normal": {
+      "look": [0.27, 0.6], "press": [0.14, 0.23], "check": [0.13, 0.32],
+      "wobble": 2.8, "slip": 0.08, "miss": 0.015, "slam": 0.5, "dream": 0.05,
+      "notice": 1, "next": false, "hold": true, "greed": 0
+    },
+    "hard": {
+      "look": [0.2, 0.46], "press": [0.11, 0.19], "check": [0.09, 0.24],
+      "wobble": 1.7, "slip": 0.05, "miss": 0.006, "slam": 0.7, "dream": 0.03,
+      "notice": 0.65, "next": false, "hold": true, "greed": 1
+    },
+    "expert": {
+      "look": [0.1, 0.26], "press": [0.07, 0.12], "check": [0.04, 0.12],
+      "wobble": 0.6, "slip": 0.02, "miss": 0, "slam": 0.9, "dream": 0.01,
+      "notice": 0.35, "next": true, "hold": true, "greed": 2
+    }
+  }
+}

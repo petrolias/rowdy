@@ -17,6 +17,6 @@ Best example: `themes/13-aquarium`.
 
 **Tune:** the notation is explained at the top of `core/music.js`.
 
-**Skill** `skills/<id>.js` and **game** `modes/<id>.js`: see `_list.js` in each folder. Rules in `docs/game/RULES.md`, numbers in `balance/balance.js`.
+**Skill** `skills/<id>.js` and **game** `modes/<id>.js`: see `_list.js` in each folder. Rules in `docs/game/RULES.md`, numbers in `balance/balance.json`, explained in `balance/README.md`.
 
 **Screen** `ui/page/<nn>-<name>.js`: one screen or one job. The files are joined in order into one function. Visible words go through `t()` and into `lang/keys.json`.

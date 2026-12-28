@@ -5,7 +5,7 @@
   'use strict';
 
   var root = typeof globalThis !== 'undefined' ? globalThis : window;
-  // the four levels come from src/balance/balance.js, where every number is explained; here they are in ticks
+  // the four levels come from src/balance/balance.json (explained in the README next to it); here they are in ticks
   function levelsOf(balance) {
     var out = {};
     Object.keys(balance.computer).forEach(function (name) {
@@ -17,7 +17,7 @@
     });
     return out;
   }
-  var LEVELS = levelsOf(root.RowdyBalance || require('../balance/balance.js'));
+  var LEVELS = levelsOf(root.RowdyBalance || require('../balance/balance.json'));
 
   // cheap noise that repeats for the same match, so a round can be replayed
   function noise(a, b, c) {

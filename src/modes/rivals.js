@@ -1,7 +1,8 @@
 /* What the games against each other share: clearing on your own board, going out and winning. */
 RowdyModes.rivals = function (K) {
   'use strict';
-  var B = K.B, HIDDEN = K.HIDDEN;
+  var score = K.common.score, easy = K.common.easy, HIDDEN = K.HIDDEN;
+  var sendJunk = K.gameTypes.battle.mechanics.rowClear.sendJunk;
 
   function nothing() {}
 
@@ -27,23 +28,24 @@ RowdyModes.rivals = function (K) {
   function send(match, sender, rows, events) {
     if (sender.target === null) return;
     var victim = match.players[sender.target];
-    var aimed = victim.easy ? Math.ceil(rows * B.easy.attacks) : rows;
+    var aimed = victim.easy ? Math.ceil(rows * easy.attacks) : rows;
     sender.stats.sent += rows;
     victim.stats.created += rows;
-    var accepted = Math.max(0, Math.min(aimed, B.junk.waiting - K.queuedRows(victim)));
+    var accepted = Math.max(0, Math.min(aimed, sendJunk.junkMaxQueued - K.queuedRows(victim)));
     victim.stats.voided += rows - accepted;
     if (accepted > 0) {
-      K.queueJunk(victim, accepted, sender.id, match.tick + K.sec(B.junk.warning));
+      K.queueJunk(victim, accepted, sender.id, match.tick + K.sec(sendJunk.junkWarningSeconds));
       events.push({ type: 'sentRows', p: sender.id, to: victim.id, n: accepted });
     }
     K.moveTargetOn(match, sender);
   }
 
-  // Each cleared row falls on a rival, after cancelling rows that wait for you.
+  // Cleared rows fall on a rival, after cancelling rows that wait for you.
   K.sendRows = function (match, clears, events) {
     var sends = [];
     clears.forEach(function (clear) {
-      var left = cancel(match.players[clear.p], clear.n, events);
+      var rows = sendJunk.junkRowsSent[match.players.length - 1][clear.n];
+      var left = cancel(match.players[clear.p], rows, events);
       if (left > 0) sends.push({ p: clear.p, rows: left });
     });
     // Simultaneous attacks arrive in random order so no seat is favoured.
@@ -56,7 +58,7 @@ RowdyModes.rivals = function (K) {
     var rows = K.fullRows(player), n = rows.length;
     if (n) {
       player.streak++;
-      player.score += B.score.rows[n] + Math.min(250, 50 * (player.streak - 1));
+      player.score += score.rowPoints[n] + Math.min(score.streakBonusMax, score.streakBonusPerClear * (player.streak - 1));
       player.stats.lines += n;
       player.stats.bestStreak = Math.max(player.stats.bestStreak, player.streak);
       events.push({ type: 'clear', p: player.id, rows: rows.slice(), n: n, streak: player.streak });
@@ -100,7 +102,7 @@ RowdyModes.rivals = function (K) {
     if (!gone.length) return gone;
     gone.forEach(function (player) { rules.onOut(match, player); });
     gone.forEach(retire);
-    match.players.forEach(function (p) { if (p.alive) p.score += B.score.rivalOut * gone.length; });
+    match.players.forEach(function (p) { if (p.alive) p.score += score.rivalOutPoints * gone.length; });
     var left = match.players.filter(function (p) { return p.alive; }).length;
     gone.forEach(function (player) { player.place = left + 1; });
     if (left === 0) breakTie(gone);
@@ -123,14 +125,14 @@ RowdyModes.rivals = function (K) {
       var first = gone.filter(function (p) { return p.place === 1; });
       if (first.length === 1 && match.players.length > 1) winner = first[0];
     }
-    if (winner) winner.score += B.score.win;
+    if (winner) winner.score += score.winPoints;
     match.over = true;
     match.winner = winner ? winner.id : null;
     events.push({ type: 'matchEnd', p: null, winner: match.winner });
   }
 
   return {
-    seats: [2, 4], together: false, squeezeAt: 0,
+    together: false,
     init: nothing, onLock: onLock, onClears: nothing, onTick: nothing, judge: judge,
     onTopOut: nothing, onOut: nothing
   };

@@ -29,7 +29,7 @@ git config core.hooksPath .githooks   # once: checks before every commit
 src/core         the engine, sound, music player, keys and controllers
 src/skills       bomb, rush, cloud, press, boomerang, clock: one file each
 src/modes        battle, clock, potato, coop: one file each
-src/balance      every number of the game
+src/balance      every number of the game, in one JSON file
 src/computer     the computer player
 src/themes       one folder per theme: theme.js, music.js
 src/characters   one file per character

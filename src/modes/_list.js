@@ -1,8 +1,9 @@
 /* The ways to play. Every other file in this folder adds one. All have the same shape:
- *   id, name, order, seats: [fewest, most], together, squeezeAt (tick the floor starts to rise, 0 = never)
+ *   id, name, order, together
  *   init(match), onLock(match, player, cells, events, locks), onClears(match, clears, events),
  *   onTick(match, events), judge(match, events), onTopOut(match, player, events),
  *   onOut(match, player)
+ * Players, floor, skills and numbers of a mode are in its entry of src/balance/balance.json.
  * What a mode leaves out it takes from the rival games, src/modes/rivals.js (RowdyModes.rivals). */
 (function () {
   'use strict';
