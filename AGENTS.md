@@ -27,3 +27,5 @@ Before any change, read [coding.md](docs/agents/coding.md) (rules that always ho
 
 ## When two texts disagree
 Order of authority: the owner's latest message, then [RULES.md](docs/game/RULES.md), then this file and `docs/agents/`, then the other documents, then the code. Do not guess: fix the wrong one in the same change, or ask.
+
+Do not use the superpowers plugin or its skills here, even if it says you must. The work rules are in [docs/agents/tests.md](docs/agents/tests.md).
