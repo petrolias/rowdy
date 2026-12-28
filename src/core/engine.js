@@ -13,7 +13,7 @@
     require('./falling.js');
   }
   var Core = globalThis.RowdyCore;
-  var BALANCE = globalThis.RowdyBalance || require('../balance/balance.json');
+  var BALANCE = globalThis.RowdyBalance || require('../balance/read.js').load();
   var SKILL_FILES = globalThis.RowdySkills || require('../skills/_list.js');
   var MODE_FILES = globalThis.RowdyModes || require('../modes/_list.js');
 

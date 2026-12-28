@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { rules } from '../src/files.mjs';
 
 const require = createRequire(import.meta.url);
-for (const f of rules) require('../src/' + f);
+for (const f of rules) if (!f.endsWith('.json')) require('../src/' + f);
 const Engine = globalThis.RowdyEngine;
 
 function dealt(mode, blocks) {
