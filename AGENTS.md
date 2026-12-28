@@ -21,6 +21,11 @@ Read this before touching anything. `CLAUDE.md` holds one line that loads this f
 - Know what "done" looks like before you build, and show the output that proves it.
 - While building, run only the test file that covers the change; all of them once, at the end.
 
+## Structural changes
+A change is structural when it adds, moves or removes a folder or a kind of file, changes who may use whom, or changes a contract (`src/files.mjs`, `build.mjs`, [ENGINE_API](docs/tech/ENGINE_API.md), the keys of `balance.json`, the checks and these rules). Adding one more theme, character, skill or language is not.
+- **Ask first.** Say what changes, which files and what could break, then wait for the owner's yes. Without it, do not start.
+- **Documents move with the code.** The same pull request updates every Markdown file that the change makes wrong.
+
 ## What to read
 Before any change, read [coding.md](docs/agents/coding.md) (rules that always hold). Then read only what the task needs.
 **No branch without an issue first.** Every change, however small, by any person or agent, needs its GitHub issue before a branch is made or anything is pushed to it; no issue yet means open one (`.claude/skills/new-issue`). `beta` takes only copies, so it needs none.
