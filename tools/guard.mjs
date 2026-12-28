@@ -2,10 +2,10 @@
 // The rules in words are in docs/agents/. Add a rule here as soon as somebody has to repeat it.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { runInThisContext } from 'node:vm';
-import { scripts, page, styles, characters, themes, languages, rules, platforms } from '../src/files.mjs';
+import { scripts, page, styles, characters, themes, graphics, languages, rules, platforms } from '../src/files.mjs';
 import numbers from '../src/balance/read.js';
 import { checkSettings } from './settings-shape.mjs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, CHARACTER_GROUPS } from './checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, CHARACTER_GROUPS } from './checks.mjs';
 
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
 const no = (file, what) => wrong.push(`${file}: ${what}`);
@@ -25,6 +25,7 @@ for (const f of new Set([...code, ...notes, ...rest])) {
 const strip = s => s.replace(/\/\*[\s\S]*?\*\/|(^|[^:])\/\/[^\n]*/g, '$1');
 for (const f of rules) if (/\b(document|window\.(?!Rowdy)|RowdyUI|RowdyArt|RowdyScenes|RowdySound)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'the rules may not touch the page, the drawings or the sound');
 for (const f of rules) if (/Math\.random|Date\.now/.test(strip(read('src/' + f)))) no('src/' + f, 'the rules must give the same game every time: use the seeded numbers');
+for (const f of graphics) if (/\b(localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
 for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
 const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles].map(f => 'src/' + f));
 for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
@@ -113,6 +114,9 @@ for (const w of [...S.LIST.map(s => s.name), ...(S.GROUPS || []).map(g => g.name
 let settings = null;
 try { settings = numbers.parse(read('src/balance/balance.json')); } catch (e) { no('src/balance/balance.json', 'does not parse: ' + e.message); }
 if (settings) for (const what of checkSettings(settings, read('src/balance/README.md'))) no('src/balance/balance.json', what);
+
+// the blocks have their keys, one face cell each, and codes below the solid and junk cells
+try { for (const what of badBlocks(JSON.parse(read('src/blocks/blocks.json')))) no('src/blocks/blocks.json', what); } catch (e) { no('src/blocks/blocks.json', 'does not parse: ' + e.message); }
 
 // 8. English everywhere but src/lang, and every link in a Markdown file leads somewhere
 const all = readdirSync(root, { withFileTypes: true }).filter(e => !['node_modules', '.git', 'build', '.wrangler'].includes(e.name))

@@ -15,6 +15,25 @@ export function misplaced(file, code) {
   return wrong;
 }
 
+// src/blocks/blocks.json: codes are the positions of the keys, and 20 and up are solid rows and junk
+const BLOCK_KEYS = 'color,eyes,mouth,shape,sleep';
+export function badBlocks(blocks) {
+  const wrong = [], names = Object.keys(blocks);
+  if (names.length >= 20) wrong.push('at most 19 blocks: codes 20 and up are solid rows and junk');
+  for (const name of names) {
+    const b = blocks[name], no = what => wrong.push(`${name}: ${what}`);
+    if (Object.keys(b).sort().join() !== BLOCK_KEYS) { no('has exactly the keys ' + BLOCK_KEYS); continue; }
+    const rows = b.shape;
+    if (!Array.isArray(rows) || rows.some(r => !/^[.XE]+$/.test(r) || r.length !== rows.length)) no('shape is a square grid of . X E');
+    else if (rows.join('').split('E').length !== 2) no('shape has exactly one E, the cell of the face');
+    if (!/^#[0-9A-F]{6}$/i.test(b.color)) no('color is #RRGGBB');
+    for (const [key, allowed] of [['eyes', ['white', 'ink']], ['mouth', ['smile', 'frown']], ['sleep', ['o', 'flat', 'wave', 'frown', 'smile']]]) {
+      if (!allowed.includes(b[key])) no(`${key} is one of ${allowed.join(', ')}`);
+    }
+  }
+  return wrong;
+}
+
 export const CHARACTER_GROUPS = ['brick', 'other'];
 export function badGroup(group, allowed) {
   return allowed.includes(group) ? null : `has group "${group}": use one of ${allowed.join(', ')}`;

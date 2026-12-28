@@ -8,7 +8,7 @@
 `inputs[p]`: `{ held, pressed, use }`. `use` is the pocket slot (0..2 with three slots) tapped or chosen this tick, otherwise `null` or missing. The `USE` bit of `ACTION` does nothing in the engine. Which slot is marked on a keyboard is the page's business.
 
 ## Lists
-- `E.PIECES`: `[{ id, name, shape: ['X..','XXX','...'], plain }]`, ids 1..12: 1 bar, 2 square, 3 step, 4 corner J, 5 corner L, 6 zigzag S, 7 zigzag Z, 8 mat, 9 shelf, 10 bath, 11 sofa, 12 broom. `plain` is true for 1..7. `E.cellsOf(id, rot)`.
+- `E.PIECES`: `[{ id, name, shape: ['X..','XXX','...'], plain }]`, ids 1..12: 1 bar, 2 square, 3 step, 4 corner J, 5 corner L, 6 zigzag S, 7 zigzag Z, 8 mat, 9 shelf, 10 bath, 11 sofa, 12 broom. `plain` is true for 1..7. The list comes from `src/blocks/blocks.json`: the id is the position of the key. `E.cellsOf(id, rot)`; `E.eyeCell(id)` is the index in that list of the cell that wears the face.
 - `E.SKILLS`: `[{ id, name, target: 'self'|'rival'|'guard', games }]`. `E.MODES`: `['battle','clock','potato','coop']`.
 - Board codes `E.CELL`: `0` empty, `1..12` piece id, `SOLID: 20` (risen floor), `JUNK: 21` + sender's seat (21..24), `POTATO: 25` (potato junk).
 

@@ -15,10 +15,11 @@ if (!platforms.includes(`platforms/${target}.js`)) throw new Error('unknown targ
 const platform = globalThis.RowdyPlatform;
 let html = read('shell.html');
 const css = squeezeCss(styles.map(read).join('\n'));
+// JSON files are data: each goes into the page as the value of one global. Only balance.json has comments.
+const data = { 'balance/balance.json': ['RowdyBalance', numbers.parse], 'blocks/blocks.json': ['RowdyBlocks', JSON.parse] };
 const wrap = (name, s) => {
   if (/<\/script/i.test(s)) throw new Error(name + ' contains a closing script tag');
-  // the numbers are data: they go into the page as the value of one global
-  if (name.endsWith('.json')) s = `globalThis.RowdyBalance = ${JSON.stringify(numbers.parse(s))};`;
+  if (data[name]) s = `globalThis.${data[name][0]} = ${JSON.stringify(data[name][1](s))};`;
   return `/* ---------- ${name} ---------- */\n${squeezeJs(s)}`;
 };
 const js = [...scripts.map(f => f === 'platforms/web.js' ? `platforms/${target}.js` : f).map(f => wrap(f, read(f))),

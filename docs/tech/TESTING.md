@@ -25,6 +25,7 @@ Bad examples for the newer ones: `test/guard.test.mjs`.
 - drawings: every theme and character drawing is well-formed SVG (no attribute twice, every tag closed)
 - privacy: nothing talks to another site
 - `balance.json`: every key and no other, a description per game type, a README line per key
+- `blocks.json`: the five keys per block and no other, a square grid with one face cell, fewer than 20 blocks
 - languages: every visible name is translated; no Greek letters outside `src/lang/`
 - links: every Markdown link leads to a file
 - a pull request branch is named as [WORKFLOW.md](../WORKFLOW.md) says
