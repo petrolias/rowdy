@@ -144,7 +144,7 @@
   var ui = {
     screen: 'setup',
     paused: false,
-    pauseReason: null,         // 'user' | 'focus' | 'hidden' | 'moved' | 'small'
+    pauseReason: null,         // 'user' | 'focus' | 'hidden' | 'moved' | 'small' | 'skill'
     confirm: null,             // 'restart' | 'quit'
     clock: 0,                  // game-screen milliseconds, stops while paused
     wall: 0,                   // milliseconds that never stop (match-end guard)

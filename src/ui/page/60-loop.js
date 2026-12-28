@@ -15,7 +15,8 @@
     handle(events, now);
     if (m.mode === 'clock' && m.tick % 60 === 0 && m.players.some(function (pl) { return pl.alive && pl.clock < 600; })) Sound.play('tick');
     if (m.mode === 'potato' && m.bomb && m.bomb.live && m.bomb.fuse <= 300 && m.bomb.fuse > 0 && m.bomb.fuse % 60 === 0) Sound.play('tick');
-    if (m.over) endRound();
+    if (m.over) { session.newSkills = []; endRound(); }
+    else showNewSkill();
   }
 
   function advance(dt, now) {
@@ -72,7 +73,7 @@
       }
     } else if (screen === 'play') {
       ui.acc += dt;
-      while (ui.screen === 'play' && ui.acc >= STEP - 0.01) {
+      while (ui.screen === 'play' && !ui.paused && ui.acc >= STEP - 0.01) {
         ui.acc -= STEP;
         tickOnce(now);
       }
