@@ -30,8 +30,8 @@
     { id: 'battle', name: 'Battle', rule: 'Clear a row and it lands on a rival.' },
     { id: 'clock', name: 'Beat the clock', rule: 'Clear rows to take time from a rival.',
       more: 'Bricks: only bombs and clocks. Rowdy: all powers.' },
-    { id: 'potato', name: 'Hot potato', rule: 'Clear a row to throw the potato next door.',
-      more: 'Bricks: only bombs. Rowdy: all powers.' },
+    { id: 'potato', name: 'Hot potato', rule: 'Clear a row to throw the potato.',
+      more: 'Bricks: next door, only bombs. Rowdy: anyone, all powers.' },
     { id: 'coop', name: 'Together', rule: 'Two players fill rows in one wide window.' },
     { id: 'solo', name: 'Alone', rule: 'Fill rows for points.' }
   ];

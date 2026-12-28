@@ -2,6 +2,16 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page; test versions also show their branch next to it.
 
+## 4.4.0
+- No hearts: one game is one run. A rematch keeps the score on the end screen.
+- New skills are explained before a game starts.
+- Bigger score, and best scores.
+- A character for every brick shape, new and renamed characters, and famimu the dinosaur, in two sections.
+- Hot potato: with Bricks it goes to the next player, with Rowdy to a random one. The game says so before it starts.
+- The faint China picture inside the player windows is drawn again.
+- All settings for how the game feels are in one file.
+- For the builders: faster tests, more checks, clearer documents, a list of everything we use and the font licences.
+
 ## 4.3.1
 - Beat the clock and Hot potato: cleared rows no longer fall on a rival.
 - Beat the clock: the clock skill appears with Bricks too.

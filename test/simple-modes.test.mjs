@@ -30,3 +30,30 @@ for (const mode of ['clock', 'potato']) {
   });
 }
 
+
+// Who gets the potato of player 0 when player 0 clears a row (a bar dropped into the only gap).
+function thrownTo(blocks, seed, out = []) {
+  const m = Engine.createMatch({ mode: 'potato', blocks, players: [{}, {}, {}, {}], seed, skills: false });
+  for (let t = 0; t < 8; t++) Engine.step(m, []);
+  out.forEach(p => { m.players[p].alive = false; m.players[p].piece = null; });
+  m.bomb = { live: true, holder: 0, fuse: 600, booms: 0, nextTick: 0 };
+  const p = m.players[0];
+  p.board.fill(0);
+  for (let x = 1; x < Engine.W; x++) p.board[(Engine.H - 1) * Engine.W + x] = 1;
+  p.piece = { type: 1, rot: 1, x: -2, y: 6, good: null };
+  Engine.step(m, [{ pressed: Engine.ACTION.SLAM, held: 0 }]);
+  return m.bomb.holder;
+}
+const holders = (blocks, out) => [...new Set(Array.from({ length: 60 }, (_, i) => thrownTo(blocks, i + 1, out)))].sort();
+
+test('potato with Bricks goes to the next player', () => {
+  assert.deepEqual(holders('plain'), [1]);
+  assert.deepEqual(holders('plain', [1]), [2]);
+});
+test('potato with Rowdy goes to any other player who is still in', () => {
+  assert.deepEqual(holders('all'), [1, 2, 3]);
+  assert.deepEqual(holders('all', [2]), [1, 3]);
+});
+test('potato with Rowdy: the same seed throws the same way', () => {
+  for (let seed = 1; seed < 10; seed++) assert.equal(thrownTo('all', seed), thrownTo('all', seed));
+});
