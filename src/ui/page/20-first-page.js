@@ -35,7 +35,8 @@
 
   function play() {
     Sound.unlock();
-    beforeGame(function () { Sound.play('ready'); go(0); });
+    Sound.play('ready');
+    go(0);
   }
 
   // the last card was tapped

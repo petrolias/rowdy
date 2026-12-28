@@ -8,3 +8,9 @@
 6. Before a pull request, go through the list in [TESTING.md](../tech/TESTING.md). Run the quick checks while building and the full list once at the end.
 
 The tester did not write the code being tested.
+
+## How to work (no plugin needed)
+
+- Write or update a test that shows the problem before you fix it.
+- Find the cause before you change code; do not guess.
+- Say a task is done only after the checks have run and passed.
