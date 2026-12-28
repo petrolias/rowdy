@@ -38,6 +38,8 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await page.locator('[data-place]').count() > 1, tag + ' places in ' + g); await looksRight(page, tag + ' where ' + g); }
   await page.click('[data-tab=countries]');
   ok(await page.evaluate(() => { const names = [...document.querySelectorAll('.places [data-place]:not([data-place=tour]) b')].map(b => b.textContent); return names.length > 1 && names.join() === [...names].sort((a, b) => a.localeCompare(b, document.documentElement.lang)).join(); }), tag + ' countries from A to Z');
+  await page.locator('.abc span', { hasText: /^N$/ }).click();
+  ok(await page.evaluate(() => { const card = [...document.querySelectorAll('.places [data-place]:not([data-place=tour])')].find(c => c.textContent.startsWith('N')), r = card.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2 && document.querySelector('.abc').getBoundingClientRect().right > innerWidth - 20; }), tag + ' a letter on the right jumps to its first country');
   await page.click('[data-tab=cute]'); await page.click('[data-place=candy]');
   ok(await page.locator('[data-game]').count() === 5, tag + ' Together with two');
   await looksRight(page, tag + ' game');

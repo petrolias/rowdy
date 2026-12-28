@@ -176,10 +176,43 @@
     surprise.setAttribute('data-place', 'tour');
     surprise.classList.add('tour');
     hoverText(surprise, 'A new place every round');
-    placesOf(groups.filter(function (g) { return g.id === view.tab; })[0]).forEach(function (s) {
+    var tab = groups.filter(function (g) { return g.id === view.tab; })[0];
+    placesOf(tab).forEach(function (s) {
       var b = pick(grid, s.id, settings.theme === s.id, Scenes.picture(s.id), s.name, function () { choosePlace(s.id); });
       b.setAttribute('data-place', s.id);
     });
+    if (tab.abc) letterBar(box, grid, tab);
+  }
+
+  // the letter a name is filed under: Korean by its first consonant, Thai past the vowel written in front
+  function letterOf(name) {
+    var c = name.replace(/^[\u0E40-\u0E44]/, '').charAt(0), code = c.charCodeAt(0) - 0xAC00;
+    if (code >= 0 && code < 11172) return 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'.charAt(Math.floor(code / 588));
+    var bare = c.normalize('NFD').charAt(0);
+    return (c.localeCompare(bare, Lang.current(), { sensitivity: 'base' }) ? c : bare).toLocaleUpperCase(Lang.current());
+  }
+
+  // down the right side: a tap or a slide on a letter brings its first country to the top
+  function letterBar(box, grid, group) {
+    var firsts = [], cards = grid.querySelectorAll('.pick:not(.tour)');
+    placesOf(group).forEach(function (s, i) {
+      var letter = letterOf(Lang.tr(s.name));
+      if (!firsts.length || firsts[firsts.length - 1].letter !== letter) firsts.push({ letter: letter, card: cards[i] });
+    });
+    box.classList.add('lettered');
+    var bar = el('div', 'abc', box);
+    bar.setAttribute('aria-hidden', 'true');
+    // too many letters for this screen: some show as a dot, and every one still answers the finger
+    var every = Math.max(1, Math.ceil(14 * firsts.length / (bar.clientHeight || window.innerHeight)));
+    firsts.forEach(function (f, i) { el('span', '', bar).textContent = i % every ? '·' : f.letter; });
+    bar.style.setProperty('--letters', firsts.length);
+    function jump(e) {
+      var r = bar.getBoundingClientRect(), i = Math.floor((e.clientY - r.top) / r.height * firsts.length);
+      var card = firsts[Math.max(0, Math.min(firsts.length - 1, i))].card;
+      $('setup').scrollTop += card.getBoundingClientRect().top - $('setup').getBoundingClientRect().top - 8;
+    }
+    bar.addEventListener('pointerdown', function (e) { e.preventDefault(); bar.setPointerCapture(e.pointerId); jump(e); });
+    bar.addEventListener('pointermove', function (e) { if (bar.hasPointerCapture(e.pointerId)) jump(e); });
   }
 
   /* ---------- 3. which game ---------- */
