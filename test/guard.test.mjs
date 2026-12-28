@@ -1,4 +1,5 @@
 // Every check of tools/checks.mjs finds its bad example and passes a good one.
+import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
@@ -48,4 +49,10 @@ test('a Markdown link to a file that is not there', () => {
 test('a drawing that is not well-formed SVG', () => {
   for (const bad of ['<svg><path d="M0 0" stroke-linecap="round" stroke-linecap="butt"/></svg>', '<svg><g></svg>', '<g/></g>', '<svg><rect x="1></svg>', '<svg>a & b</svg>']) assert.ok(badSvg(bad), bad);
   assert.strictEqual(badSvg(`<svg viewBox="0 0 1 1"><g transform='scale(2)'><path d="M0 0"/></g></svg>`), null);
+});
+
+test('the pre-push hook refuses main and nothing else', () => {
+  const push = ref => spawnSync('sh', ['.githooks/pre-push'], { input: `refs/heads/x 1 ${ref} 2\n` }).status;
+  assert.equal(push('refs/heads/main'), 1);
+  assert.equal(push('refs/heads/feature/1-x'), 0);
 });
