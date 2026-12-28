@@ -52,13 +52,10 @@
   function buildSetup() {
     var icons = document.querySelectorAll('#setup [data-icon]');
     for (var i = 0; i < icons.length; i++) icons[i].innerHTML = icon(icons[i].getAttribute('data-icon'), 22);
-    var pic = svg($('openSkills'), Art.skill('boomerang', 24));
-    $('openSkills').insertBefore(pic, pic.parentNode.firstChild);
     $('play').addEventListener('click', function () { if (ui.screen === 'setup') play(); });
     $('quick').addEventListener('click', function () { if (ui.screen === 'setup') playNow(); });
     $('back').addEventListener('click', function () { go(view.step - 1); });
-    $('openHow').addEventListener('click', function () { Sound.unlock(); openHow(0, this); });
-    $('openSkills').addEventListener('click', function () { Sound.unlock(); openSkills(this); });
+    $('openHow').addEventListener('click', function () { Sound.unlock(); openHow(null, this); });
     $('openScores').addEventListener('click', function () { Sound.unlock(); openScores(this); });
     $('openSettings').addEventListener('click', function () { Sound.unlock(); openSettings(); });
     $('openInfo').addEventListener('click', function () { Sound.unlock(); openInfo(this); });

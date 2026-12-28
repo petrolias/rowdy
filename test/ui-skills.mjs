@@ -1,4 +1,4 @@
-// The skills: the help screen from Home, and the new skills explained before a game starts.
+// The skills: their cards in How to play, and the new skills explained before a game starts.
 import { chromium, page_url, root } from './ui-lib.mjs';
 let pass = 0, fail = 0;
 const ok = (v, what) => { if (v) pass++; else { fail++; console.log('FAIL', what); } };
@@ -31,11 +31,14 @@ for (const [w, h, touch, lang] of [[390, 700, true, 'en'], [1280, 720, false, 'e
   await page.goto(page_url); await page.waitForTimeout(150);
   const tag = `${w}x${h} ${lang}`;
   await page.screenshot({ path: `/tmp/h/skills-home-${w}.png` });
-  await page.locator('#openSkills').click();
-  ok(await page.locator('.card.skills li svg').count() === 6, tag + ' six pictures');
-  ok(await page.evaluate(() => [...document.querySelectorAll('.card.skills li p')].every(p => p.textContent.trim())), tag + ' six sentences');
-  ok(await page.evaluate(() => { const c = document.getElementById('sheetCard'); return c.scrollWidth <= c.clientWidth; }), tag + ' nothing cut at the sides');
+  await page.locator('#openHow').click();
+  ok(await page.locator('.how-tiles').last().locator('.pick svg').count() === 6, tag + ' six pictures');
   await page.screenshot({ path: `/tmp/h/skills-screen-${w}.png` });
+  for (const id of ['bomb', 'rush', 'cloud', 'press', 'boomerang', 'clock']) {
+    await page.locator(`[data-how=${id}]`).last().click();
+    ok((await page.locator('.how-line').textContent()).trim(), tag + ' a sentence for ' + id);
+    await page.locator('#howBack').click();
+  }
   await page.keyboard.press('Escape');
   ok(await page.evaluate(() => document.getElementById('sheet').hidden), tag + ' the screen closes');
 

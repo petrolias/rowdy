@@ -1,4 +1,4 @@
-/* How to play: one card for each game and each skill, a moving picture and one short sentence */
+/* How to play: one page with a picture of every game and every skill; each opens its card, a moving picture and one short sentence */
 
   /* ================= how to play ================= */
 
@@ -29,9 +29,36 @@
     if (c.more) el('p', 'how-more', card, c.more);
   }
 
+  // at: the number of a card, or null for the page with all of them
   function openHow(at, opener) {
     openSheet({ type: 'how', opener: opener || $('openHow'), at: at });
-    renderHow();
+    if (at === null) renderHowAll(0); else renderHow();
+  }
+
+  function renderHowAll(focusAt) {
+    var card = $('sheetCard'), tiles = [];
+    sheet.at = null;
+    card.textContent = '';
+    card.className = 'card how-all';
+    el('h2', '', card, 'How to play').id = 'sheetTitle';
+    var games = el('div', 'how-tiles', card);
+    el('h3', '', card, 'Skills');
+    var skills = el('div', 'how-tiles', card);
+    howCards().forEach(function (c, i) {
+      var b = button('pick', c.skill ? skills : games);
+      b.setAttribute('data-how', c.id);
+      el('span', 'pic', b).innerHTML = c.skill ? Art.skill(c.id, 48) : c.picture();
+      el('b', '', b, c.name);
+      b.addEventListener('click', function () { sheet.at = i; renderHow(); });
+      tiles.push(b);
+    });
+    var row = el('div', 'actions row', card);
+    var practice = button('btn', row, 'Practice');
+    practice.id = 'openTutorial';
+    practice.addEventListener('click', function () { openTutorial(practice); });
+    button('btn ink', row, 'Close').addEventListener('click', closeSheet);
+    card.scrollTop = 0;
+    tiles[focusAt].focus({ preventScroll: focusAt === 0 });
   }
 
   function renderHow(focusAt) {
@@ -53,9 +80,9 @@
     list.forEach(function (c, i) { el('i', i === at ? 'on' : '', dots); });
     var next = arrow('right', 'Next', 1);
     var row = el('div', 'actions row', card);
-    var practice = button('btn', row, 'Practice');
-    practice.id = 'openTutorial';
-    practice.addEventListener('click', function () { openTutorial(practice); });
+    var all = button('btn', row, 'Back');
+    all.id = 'howBack';
+    all.addEventListener('click', function () { renderHowAll(at); });
     var done = button('btn ink', row, 'Close');
     done.addEventListener('click', closeSheet);
     var f = focusAt === 'left' ? prev : focusAt === 'right' ? next : null;
@@ -87,7 +114,7 @@
 
   // registered before the sheet's own key listener, which stops every key from going further
   window.addEventListener('keydown', function (e) {
-    if (!sheet || sheet.type !== 'how' || (e.code !== 'ArrowLeft' && e.code !== 'ArrowRight')) return;
+    if (!sheet || sheet.type !== 'how' || sheet.at === null || (e.code !== 'ArrowLeft' && e.code !== 'ArrowRight')) return;
     e.preventDefault();
     turnHow(e.code === 'ArrowLeft' ? -1 : 1);
   }, true);

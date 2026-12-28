@@ -13,7 +13,7 @@ for (const [w, h, touch] of [[390, 700, true], [1280, 800, false], [844, 390, tr
   // every view before a match: nothing may stick out
   const views = () => R(() => { const root = document.querySelector('#sheet:not([hidden]) .card') || document.querySelector('#setup'), W = innerWidth, bad = [];
     if (root.scrollWidth > root.clientWidth + 1) bad.push('wider than the screen');
-    for (const e of root.querySelectorAll('.seg span:not(.svg), .btn, legend, .easy > span, .pick b, .how-line, .note, p, h1, h2')) if (e.offsetWidth && (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline' || e.getBoundingClientRect().right > W + 1)) bad.push(e.textContent.slice(0, 30));
+    for (const e of root.querySelectorAll('.seg span:not(.svg), .btn, legend, .easy > span, .pick b, h3, .how-line, .note, p, h1, h2')) if (e.offsetWidth && (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline' || e.getBoundingClientRect().right > W + 1)) bad.push(e.textContent.slice(0, 30));
     return bad; });
   for (const code of codes) {
     await page.locator('#openSettings').click(); await page.locator('#openLanguages').click();
@@ -24,7 +24,7 @@ for (const [w, h, touch] of [[390, 700, true], [1280, 800, false], [844, 390, tr
     await page.locator('#settingsDone').click();
     out = out.concat(await views());
     await page.click('#openInfo'); out = out.concat(await views()); await page.keyboard.press('Escape');
-    await page.click('#openHow'); out = out.concat(await views()); await page.keyboard.press('Escape');
+    await page.click('#openHow'); out = out.concat(await views()); await page.click('[data-how=boomerang]'); out = out.concat(await views()); await page.keyboard.press('Escape');
     await page.click('#play'); out = out.concat(await views()); await page.click('#next'); out = out.concat(await views());
     await page.click('.pick[data-place=city]'); out = out.concat(await views()); await page.click('[data-game=battle]'); out = out.concat(await views());
     await page.click('#back'); await page.click('#back'); await page.click('#back'); await page.click('#back');
