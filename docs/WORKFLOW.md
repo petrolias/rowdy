@@ -5,7 +5,8 @@ We use GitHub Flow: one long-lived branch and short branches for the work.
 | Branch | Holds | Comes from | Goes to |
 |---|---|---|---|
 | `main` | what players see; the release commit goes live on Cloudflare | | |
-| `beta` | a throwaway copy of anything, to try it on Cloudflare | anywhere | nowhere: never merged |
+| `beta` | the owner's throwaway copy of anything, to try it on Cloudflare | anywhere | nowhere: never merged |
+| `beta/<username>` | one collaborator's own throwaway copy, to try it on their own Cloudflare address | anywhere | nowhere: never merged |
 | `feature/<issue>-<name>` | one story, or a few small ones | `main` | `main` |
 | `fix/<issue>-<name>` | a bug | `main` | `main` |
 | `claude/<name>` | work of a cloud session, which gets its name given | `main` | `main` |
@@ -24,6 +25,7 @@ gitGraph
 - Merge with **squash**: one pull request, one commit on `main`.
 - To try something before it is live, open the Cloudflare preview of its branch, or throw it on `beta`.
 - `beta` is disposable: reset or force-push it to any commit, branch or version at any time. Nothing on `beta` is precious, it is never merged into `main`, and no pull request is opened from it. Work that should live is copied to a `feature/...` or `fix/...` branch and goes through a pull request. Putting code on `beta` raises no version, writes no changelog and makes no tag; that happens only on `main`. Commands and the beta address: [deploy.md](agents/deploy.md).
+- Every collaborator is tied to one beta branch of their own, `beta/<github-username>`, with its own stable Cloudflare address. There they publish and test whatever they like; nobody else throws code on it. The owner's is the default `beta`. Current collaborators: `beta/tassosk` is Tassos Kapernekas. A beta branch is never merged into `main` and no pull request is opened from it; work that should live is copied to a `feature/...` or `fix/...` branch and goes through a pull request to `main`, where everyone may add.
 - Behind `main`? Merge `main` into the branch. Never rewrite a branch that somebody else uses.
 
 ## How a task runs
