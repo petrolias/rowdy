@@ -153,7 +153,7 @@
           var text = s.solo && i === 1 ? 'Computer' : session.ready[i] ? 'Ready' : verb + ' Turn when you’re ready';
           lines.push(['go p' + i, shared ? who(i) + ': ' + text : text]);
         });
-        shutterLines(mod, (session.ready.every(Boolean) ? 'half ready' : 'half'), lines);
+        shutterLines(mod, ((shared ? session.ready.every(Boolean) : session.ready[p]) ? 'half ready' : 'half'), lines);
       } else if (ui.screen === 'roundEnd') {
         var left = Math.max(1, Math.ceil((3000 - ui.phaseT) / 1000));
         shutterLines(mod, 'full result', [m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner), 'Next round in ' + left]);
