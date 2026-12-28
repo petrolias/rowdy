@@ -43,8 +43,9 @@
   /* ---------- 1. who plays ---------- */
 
   function setPlayers(n) {
-    settings.solo = n === 1; // one person plays against the computer in the second window
+    settings.solo = n === 1; // one person plays against the computer in the second window, or Alone, or Together
     settings.players = Math.max(2, n);
+    if (n > 1 && settings.mode === 'solo') settings.mode = 'battle';
     saveSettings();
     Sound.play('ready');
     renderSetup();
@@ -60,13 +61,13 @@
       b.classList.add('n' + n);
       ariaLabel(b, n === 1 ? '1 player' : n + ' players');
     });
-    var size = screenSize(), state = fitState({ w: size.w, h: size.h, players: alone() ? 1 : settings.players, kind: settings.kind, arr: settings.arr,
+    var size = screenSize(), state = fitState({ w: size.w, h: size.h, players: oneNoCpu() ? 1 : settings.players, kind: settings.kind, arr: settings.arr,
       safe: safeArea(), item: settings.skills, long: longSide() });
     if (state !== 'ok') el('p', 'note strong', box, state === 'rotate' ? 'Turn the screen to fit everybody.' : 'This needs a bigger screen.').id = 'crowdNote';
 
     var seatsBox = el('div', 'seats live', box);
     seatsBox.id = 'seats';
-    var shown = alone() ? 1 : settings.players;
+    var shown = oneNoCpu() ? 1 : settings.players;
     seatsBox.style.setProperty('--n', shown);
     for (var p = 0; p < shown; p++) seatCard(seatsBox, p);
 
@@ -76,6 +77,8 @@
         var name = level === 'none' ? 'Alone' : level.charAt(0).toUpperCase() + level.slice(1);
         var b = pick(levels, 'cpu' + level, settings.cpu === level, level === 'none' ? head(0) : levelFace(level), name, function () {
           settings.cpu = level;
+          if (level === 'none' && settings.mode !== 'coop') settings.mode = 'solo';
+          if (level !== 'none' && (settings.mode === 'solo' || settings.mode === 'coop')) settings.mode = 'battle';
           saveSettings();
           renderSetup();
         });
@@ -177,7 +180,7 @@
 
   function gameCard(box) {
     var grid = el('div', 'picks games', box), games = gamesNow();
-    var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : 'battle';
+    var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
     games.forEach(function (m) {
       var b = pick(grid, m.id, now === m.id, gamePicture(m.id), m.name, function () {
         settings.mode = m.id;
