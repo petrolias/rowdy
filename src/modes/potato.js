@@ -1,4 +1,4 @@
-/* Hot potato: one potato, one fuse. Clear a row to throw it next door. No rows fly. Bricks: only bombs. Rowdy: all skills. */
+/* Hot potato: one potato, one fuse. Clear a row to throw it on. No rows fly. Bricks: to the next player, only bombs. Rowdy: to anyone, all skills. */
 RowdyModes.add('potato', 3, function (K) {
   'use strict';
   var easy = K.common.easy, mechanics = K.gameTypes.potato.mechanics, blast = mechanics.blast, H = K.H, W = K.W, randomInt = K.randomInt, sec = K.sec;
@@ -39,19 +39,17 @@ RowdyModes.add('potato', 3, function (K) {
     removeBomb(match);
   }
 
-  // To the next living rival.
+  // Bricks: to the next living rival. Rowdy: to any living rival.
   // A boomerang throws it straight back.
   function passBomb(match, holder, events) {
-    var bomb = match.bomb, n = match.players.length;
+    var bomb = match.bomb, n = match.players.length, rivals = [];
     bomb.fuse = Math.max(bomb.fuse, MIN_FUSE);
-    for (var k = 1; k < n; k++) {
-      var j = (holder + k) % n, rival = match.players[j];
-      if (!rival.alive) continue;
-      match.players[holder].stats.sent++;
-      events.push({ type: 'attack', p: holder, to: j, kind: 'potato', amount: bomb.fuse });
-      if (!K.boomerang(match, rival, holder, 'potato', events)) bomb.holder = j;
-      return;
-    }
+    for (var k = 1; k < n; k++) if (match.players[(holder + k) % n].alive) rivals.push((holder + k) % n);
+    if (!rivals.length) return;
+    var j = rivals[match.blocks === 'plain' ? 0 : randomInt(match, 'rngMode', rivals.length)];
+    match.players[holder].stats.sent++;
+    events.push({ type: 'attack', p: holder, to: j, kind: 'potato', amount: bomb.fuse });
+    if (!K.boomerang(match, match.players[j], holder, 'potato', events)) bomb.holder = j;
   }
 
   return {

@@ -43,7 +43,7 @@ function settle(m, extra = 8) {
 }
 function mk(mode = 'battle', n = 2, o = {}) {
   const players = Array.from({ length: n }, (_, i) => ({ easy: !!(o.easy && o.easy.includes(i)) }));
-  const cfg = { mode, players, seed: o.seed ?? 12345, skills: false };
+  const cfg = { mode, players, seed: o.seed ?? 12345, skills: false, blocks: o.blocks };
   if (o.handling) cfg.handling = o.handling;
   const m = E.createMatch(cfg);
   settle(m);
@@ -733,7 +733,7 @@ test('no potato until a row is cleared; then at once, with a 15 s fuse', () => {
 });
 test('pass to the next living rival; short fuse raised to 5 s', () => {
   for (const [fuse, exp] of [[600, 599], [100, 299]]) {
-    const m = mk('potato', 4);
+    const m = mk('potato', 4, { blocks: 'plain' });
     kill(m.players[1]); step(m); settle(m);
     m.bomb = bomb(0, fuse);
     clearLines(m, 0, 1);
@@ -752,7 +752,7 @@ test('cuts by non-holders, with a 5 s floor', () => {
   }
 });
 test('same tick: the holder passes first, then the cuts', () => {
-  const m = mk('potato', 3);
+  const m = mk('potato', 3, { blocks: 'plain' });
   m.bomb = bomb(2, 100);
   prepClear(m, 0, 2); prepClear(m, 2, 1);
   slam(m, { 0: CLEAR, 2: CLEAR });
