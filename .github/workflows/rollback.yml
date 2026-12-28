@@ -1,0 +1,74 @@
+name: rollback
+# Run by hand: Actions, rollback, Run workflow.
+# First run with the tag empty: lists the version tags of main, newest first.
+# Second run with one tag (for example v4.11.4): deploys that version to the live
+# Cloudflare Worker. Nothing is written to main or to any branch.
+# The live page then differs from main until the next release goes live.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Version tag of main to deploy, for example v4.11.4. Leave empty to list the tags.'
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - name: The tags on main, newest first
+        run: |
+          {
+            echo "## Version tags on main"
+            echo
+            echo "| Tag | Released (UTC) |"
+            echo "|---|---|"
+            git tag -l 'v*' --sort=-v:refname | while read -r tag; do
+              when=$(git log -1 --format=%cd --date=format-local:'%Y-%m-%d %H:%M' "$tag^{commit}")
+              echo "| $tag | $when |"
+            done
+            echo
+            echo "To roll back, run this workflow again with one tag in the field."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: The tag is a version tag on main
+        if: inputs.tag != ''
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Refused: \"$TAG\" is not a version tag such as v4.11.4."; exit 1
+          fi
+          if ! git rev-parse --verify --quiet "refs/tags/$TAG" > /dev/null; then
+            echo "Refused: there is no tag $TAG."; exit 1
+          fi
+          if ! git merge-base --is-ancestor "refs/tags/$TAG" origin/main; then
+            echo "Refused: $TAG is not on main."; exit 1
+          fi
+      - uses: actions/setup-node@v4
+        if: inputs.tag != ''
+        with: { node-version: 22 }
+      - name: Build the tag as Cloudflare does
+        if: inputs.tag != ''
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          git checkout --detach "refs/tags/$TAG"
+          npm install
+          npm test
+          node build.mjs
+      - name: Deploy to the live Worker rowdy-bricks
+        if: inputs.tag != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          npx wrangler deploy
+          echo "## Deployed $TAG to https://rowdy-bricks.petroliaschristopher.workers.dev" >> "$GITHUB_STEP_SUMMARY"
