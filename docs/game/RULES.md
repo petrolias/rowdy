@@ -32,7 +32,7 @@ Battle always has everything, with either kind of blocks.
 ### Alone (1 player)
 - One window, no rival and no computer. Both key sets work.
 - Fill rows for points; the game speeds up with time. A full window ends the game.
-- The five best games are kept in this browser only and shown at the end. One to three stars for the points. The only skill is the bomb.
+- The five best games are shown at the end (see Best scores). One to three stars for the points. The only skill is the bomb.
 
 ### Together (2 players)
 Two pieces fall into one wide window, one for each player. The score is shared. Every 10 rows is a new level: pieces fall faster and the bricks change colour a little. Skill: bomb, in a shared pocket. The game ends when the pile reaches the top. There is no loser: the end screen shows level, score and the best score on this device.
@@ -58,8 +58,14 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 - **Easy** is a kindness per player: slower pieces, and only half of the junk sent at them arrives (rounded up). It is the one exception to one row for one row.
 - After a while the floor rises for everybody, so a round ends in about two to three minutes.
 
+### Score and best scores
+- The score is on screen during play in every game. It flashes yellow when points are won. The points are in `common.score` of `balance.json`.
+- **Best scores**, on Home, lists the five best games of each game type with their dates. A finished game adds one score: in a game against each other, the highest score of a person (never the computer's). A game left early adds nothing.
+- The end screen says **"New best!"** when the game enters that list.
+- The lists are kept in this browser only (`localStorage`, key `rowdy.board`). No names, no account, nothing leaves the device.
+
 ## 6. How a game starts
-Home has one big Play button, plus How to play, Settings and Info. Play opens cards, one question each, with big pictures and a Back button:
+Home has one big Play button, plus How to play, Skills, Best scores, Settings and Info. Play opens cards, one question each, with big pictures and a Back button:
 1. **Who plays?** 1 (Alone, or against the computer), 2, 3, 4 and the characters.
 2. **Where?** The theme, in groups.
 3. **Which game?** Battle, Beat the clock, Hot potato, Together. Alone skips this question.

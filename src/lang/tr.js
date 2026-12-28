@@ -238,4 +238,11 @@ RowdyLang.add('tr', 'Türkçe', {
   '{0} wins the round': 'Turu {0} kazandı',
   'Alone': 'Tek başına',
   'Fill rows for points.': 'Sıraları doldur, puan topla.',
+  'Best scores': 'En iyi skorlar',
+  'No scores yet. Play a game!': 'Henüz skor yok. Bir oyun oyna!',
+  'New best!': 'Yeni rekor!',
+  'Best score {0}': 'En iyi skor {0}',
+  'Best on this device: {0}': 'Bu cihazdaki en iyi: {0}',
+  'Score {0}': 'Skor {0}',
+  'Level {0}': 'Seviye {0}',
 });

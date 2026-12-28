@@ -238,4 +238,11 @@ RowdyLang.add('hu', 'Magyar', {
   '{0} wins the round': '{0} nyeri a kört',
   'Alone': 'Egyedül',
   'Fill rows for points.': 'Tölts meg sorokat a pontokért.',
+  'Best scores': 'Legjobb eredmények',
+  'No scores yet. Play a game!': 'Még nincs eredmény. Játssz egyet!',
+  'New best!': 'Új rekord!',
+  'Best score {0}': 'Legjobb pontszám {0}',
+  'Best on this device: {0}': 'Legjobb ezen az eszközön: {0}',
+  'Score {0}': 'Pont {0}',
+  'Level {0}': 'Szint {0}',
 });

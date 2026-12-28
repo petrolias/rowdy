@@ -238,4 +238,11 @@ RowdyLang.add('hi', 'हिन्दी', {
   '{0} wins the round': 'राउंड {0} के नाम',
   'Alone': 'अकेले',
   'Fill rows for points.': 'पंक्तियाँ भरो और अंक पाओ।',
+  'Best scores': 'सबसे अच्छे स्कोर',
+  'No scores yet. Play a game!': 'अभी कोई स्कोर नहीं। एक खेल खेलो!',
+  'New best!': 'नया रिकॉर्ड!',
+  'Best score {0}': 'सबसे अच्छा स्कोर {0}',
+  'Best on this device: {0}': 'इस डिवाइस पर सबसे अच्छा: {0}',
+  'Score {0}': 'स्कोर {0}',
+  'Level {0}': 'लेवल {0}',
 });

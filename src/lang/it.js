@@ -238,4 +238,11 @@ RowdyLang.add('it', 'Italiano', {
   '{0} wins the round': '{0} vince il round',
   'Alone': 'Da solo',
   'Fill rows for points.': 'Riempi le righe per fare punti.',
+  'Best scores': 'Punteggi migliori',
+  'No scores yet. Play a game!': 'Ancora nessun punteggio. Gioca una partita!',
+  'New best!': 'Nuovo record!',
+  'Best score {0}': 'Miglior punteggio {0}',
+  'Best on this device: {0}': 'Record su questo dispositivo: {0}',
+  'Score {0}': 'Punti {0}',
+  'Level {0}': 'Livello {0}',
 });

@@ -238,4 +238,11 @@ RowdyLang.add('ru', 'Русский', {
   '{0} wins the round': '{0} берёт раунд',
   'Alone': 'Один',
   'Fill rows for points.': 'Заполняй ряды и набирай очки.',
+  'Best scores': 'Лучшие результаты',
+  'No scores yet. Play a game!': 'Пока нет результатов. Сыграй!',
+  'New best!': 'Новый рекорд!',
+  'Best score {0}': 'Лучший счёт {0}',
+  'Best on this device: {0}': 'Лучший на этом устройстве: {0}',
+  'Score {0}': 'Счёт {0}',
+  'Level {0}': 'Уровень {0}',
 });

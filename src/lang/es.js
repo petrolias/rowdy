@@ -238,4 +238,11 @@ RowdyLang.add('es', 'Español', {
   '{0} wins the round': '{0} gana la ronda',
   'Alone': 'Solo',
   'Fill rows for points.': 'Llena filas y suma puntos.',
+  'Best scores': 'Mejores puntuaciones',
+  'No scores yet. Play a game!': 'Aún no hay puntos. ¡Juega una partida!',
+  'New best!': '¡Nuevo récord!',
+  'Best score {0}': 'Mejor puntuación {0}',
+  'Best on this device: {0}': 'Lo mejor en este aparato: {0}',
+  'Score {0}': 'Puntos {0}',
+  'Level {0}': 'Nivel {0}',
 });

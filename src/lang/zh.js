@@ -238,4 +238,11 @@ RowdyLang.add('zh', '简体中文', {
   '{0} wins the round': '{0} 赢了本回合',
   'Alone': '自己玩',
   'Fill rows for points.': '填满横排得分。',
+  'Best scores': '最高分',
+  'No scores yet. Play a game!': '还没有分数。来玩一局吧！',
+  'New best!': '新纪录！',
+  'Best score {0}': '最高分 {0}',
+  'Best on this device: {0}': '本机最高分：{0}',
+  'Score {0}': '分数 {0}',
+  'Level {0}': '关卡 {0}',
 });

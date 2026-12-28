@@ -82,27 +82,6 @@
     } catch (e2) { /* storage is not available here */ }
   }
 
-  // the best games played alone, kept in this browser only
-  var SCORES = 'rowdy.scores';
-  function readScores() {
-    try {
-      return JSON.parse(window.localStorage.getItem(SCORES)).filter(function (r) {
-        return r && typeof r.score === 'number' && typeof r.level === 'number' && CAST_IDS.indexOf(r.who) >= 0;
-      }).slice(0, 5);
-    } catch (e) { return []; }
-  }
-  // the list to show, and where this game landed in it (-1: not in it)
-  function addScore(row) {
-    var list = readScores();
-    if (row.score > 0) {
-      list.push(row);
-      list.sort(function (a, b) { return b.score - a.score; });
-      list = list.slice(0, 5);
-      try { window.localStorage.setItem(SCORES, JSON.stringify(list)); } catch (e) { /* storage is not available here */ }
-    }
-    return { list: list, at: list.indexOf(row) };
-  }
-
   /* ---------- the place and the people ---------- */
 
   var shownPlace = null, shownCast = '';

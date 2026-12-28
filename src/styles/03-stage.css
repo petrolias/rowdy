@@ -71,6 +71,8 @@
 .points, .level { display: inline-flex; align-items: baseline; justify-content: center; gap: 3px; white-space: nowrap; }
 .points small, .level small { font-size: 13px; font-weight: 400; }
 .level { font-weight: 700; font-size: 15px; }
+/* points just won: a short yellow flash, then nothing behind the score again */
+.points.won { background: #FFDD55; color: #0E3B32; box-shadow: 0 0 0 2px #FFDD55; border-radius: 3px; text-shadow: none; }
 .lv-short, .faster, .head.shortlv .lv-long, .tally.slim .lv-long { display: none; }
 .head.shortlv .lv-short, .tally.slim .lv-short, .level.is-faster .faster { display: inline; }
 .level.level.is-faster > :not(.faster) { display: none; }
@@ -86,14 +88,16 @@
   text-shadow: 2px 0 var(--wall), -2px 0 var(--wall), 0 2px var(--wall), 0 -2px var(--wall), 1.5px 1.5px var(--wall), -1.5px 1.5px var(--wall), 1.5px -1.5px var(--wall), -1.5px -1.5px var(--wall);
 }
 .tally[hidden] { display: none; }
-.tally .points { flex-direction: column; align-items: center; gap: 0; font-size: 13px; }
+.tally .points { flex-direction: column; align-items: center; gap: 0; font-size: 17px; }
+.tally.slim .points { font-size: 15px; }
 
 /* squeezed by fitHead() */
 .head.compact { gap: 3px; }
 .head.compact .htext { padding-left: 2px; padding-right: 2px; }
 .head.compact .htext, .head.compact .r1, .head.compact .r2 { column-gap: 3px; }
 .head.compact .name { font-size: 13px; }
-.head.compact .points { font-size: 13px; }
+.head.compact .points { font-size: 16px; }
+.head.smallscore .points { font-size: 13px; }
 .head.compact .level { font-size: 13px; }
 .head.compact .level, .head.compact .points { gap: 2px; }
 .head.compact .pots svg { width: 11px; height: 11px; }
@@ -224,7 +228,7 @@
   .card.match .podium, .card.match .duo .podium { height: 64px; margin: 2px auto; }
   .card.match .score { gap: 0; margin-top: 2px; }
   .card.match .score .row .badge { width: 20px; height: 20px; }
-  .card.match .best { display: none; }
+  .card.match .best:not(.now) { display: none; }
   .card.match .actions { flex-direction: row; justify-content: center; margin-top: 6px; }
 }
 

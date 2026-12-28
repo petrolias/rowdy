@@ -238,4 +238,11 @@ RowdyLang.add('id', 'Indonesia', {
   '{0} wins the round': '{0} memenangkan ronde',
   'Alone': 'Sendiri',
   'Fill rows for points.': 'Isi baris untuk dapat poin.',
+  'Best scores': 'Skor terbaik',
+  'No scores yet. Play a game!': 'Belum ada skor. Ayo main!',
+  'New best!': 'Rekor baru!',
+  'Best score {0}': 'Skor terbaik {0}',
+  'Best on this device: {0}': 'Terbaik di perangkat ini: {0}',
+  'Score {0}': 'Skor {0}',
+  'Level {0}': 'Level {0}',
 });

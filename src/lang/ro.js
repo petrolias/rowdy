@@ -238,4 +238,11 @@ RowdyLang.add('ro', 'Română', {
   '{0} wins the round': '{0} câștigă runda',
   'Alone': 'Singur',
   'Fill rows for points.': 'Umple rânduri pentru puncte.',
+  'Best scores': 'Cele mai bune scoruri',
+  'No scores yet. Play a game!': 'Încă nu sunt scoruri. Joacă o partidă!',
+  'New best!': 'Record nou!',
+  'Best score {0}': 'Cel mai bun scor {0}',
+  'Best on this device: {0}': 'Cel mai bun pe acest dispozitiv: {0}',
+  'Score {0}': 'Scor {0}',
+  'Level {0}': 'Nivel {0}',
 });

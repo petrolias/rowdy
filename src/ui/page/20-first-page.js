@@ -58,6 +58,7 @@
     $('back').addEventListener('click', function () { go(view.step - 1); });
     $('openHow').addEventListener('click', function () { Sound.unlock(); openHow(0, this); });
     $('openSkills').addEventListener('click', function () { Sound.unlock(); openSkills(this); });
+    $('openScores').addEventListener('click', function () { Sound.unlock(); openScores(this); });
     $('openSettings').addEventListener('click', function () { Sound.unlock(); openSettings(); });
     $('openInfo').addEventListener('click', function () { Sound.unlock(); openInfo(this); });
     $('facade').addEventListener('click', wake);
