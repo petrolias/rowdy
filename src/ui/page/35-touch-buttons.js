@@ -12,7 +12,9 @@
     var card = $('sheetCard'), top = card.scrollTop, focus = null;
     card.textContent = '';
     card.className = 'card keys pads';
-    el('h2', '', card, 'Buttons').id = 'sheetTitle';
+    var title = el('h2', '', card, 'Buttons');
+    title.id = 'sheetTitle';
+    var x = closeX(card, title);
     el('p', 'keys-note', card, sheet.note || 'Tap two buttons to swap them. Tap the arrows to move them to the other side.')
       .setAttribute('role', 'status');
     var blocks = el('div', 'blocks', card);
@@ -74,11 +76,8 @@
       saveSettings();
       renderPads();
     });
-    var done = button('btn ink', row, 'Done');
-    done.setAttribute('data-act', 'padsDone');
-    done.addEventListener('click', closeSheet);
     card.scrollTop = top;
-    (focus || done).focus({ preventScroll: true });
+    (focus || x).focus({ preventScroll: true });
   }
 
   function cancelCapture(why) {

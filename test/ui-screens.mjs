@@ -6,13 +6,15 @@ const b = await chromium.launch();
 const shown = (page, sel) => page.locator(sel).isVisible();
 const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.v1') || 'null'));
 const state = page => page.evaluate(() => window.__rowdy.state());
-// nothing sticks out sideways, and every button is big enough for a child
+// nothing sticks out sideways, every button is big enough for a child, and a sheet has its X in the top right corner
 const fits = page => page.evaluate(() => {
   const root = document.querySelector('#sheet:not([hidden]) .card') || document.querySelector('#setup');
   const small = [...root.querySelectorAll('button, .easy')].filter(e => e.offsetWidth && (e.offsetWidth < 44 || e.offsetHeight < 48) && !e.classList.contains('performer'));
-  return { wide: root.scrollWidth <= root.clientWidth + 1, small: small.map(e => e.textContent.trim() || e.className) };
+  const x = root.querySelector('.close-x'), c = root.getBoundingClientRect(), r = x && x.getBoundingClientRect();
+  const cross = !root.matches('.card') || !!r && r.top - c.top < 16 && c.right - r.right < 32 && x.getAttribute('aria-label') !== '';
+  return { cross, wide: root.scrollWidth <= root.clientWidth + 1, small: small.map(e => e.textContent.trim() || e.className) };
 });
-const looksRight = async (page, tag) => { const f = await fits(page); ok(f.wide, tag + ' is not wider than the screen'); ok(!f.small.length, tag + ' small targets ' + f.small); };
+const looksRight = async (page, tag) => { const f = await fits(page); ok(f.wide, tag + ' is not wider than the screen'); ok(f.cross, tag + ' has an X in the top right'); ok(!f.small.length, tag + ' small targets ' + f.small); };
 
 for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, false]]) {
   const { ctx, page, errs } = await open(b, w, h, { touch });
@@ -106,12 +108,12 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.locator('input[name=lefty][value="1"]').evaluate(e => e.click());
   let v = await saved(page);
   ok(!v.music && !v.ghost && !v.skills && v.nexts === 1 && !v.skits && v.muted && v.arr === 'grid' && v.pads[1].side === 'right' && v.rounds === 1, 'settings are kept ' + JSON.stringify(v));
-  await page.click('#openPads'); await page.click('[data-act=padsDone]');
+  await page.click('#openPads'); await page.click('#sheetCard [data-act=close]');
   ok(await shown(page, '#openPads'), 'the buttons sheet leads back to Settings');
   await page.click('#openLanguages'); ok(await page.locator('.tongues button').first().textContent() === 'English', 'English first');
-  await page.click('[data-lang=el]'); ok(await shown(page, '#settingsDone'), 'language leads back');
+  await page.click('[data-lang=el]'); ok(await shown(page, '#sheetCard [data-act=close]'), 'language leads back');
   await page.click('#openLanguages'); await page.click('[data-lang=en]');
-  await page.click('#settingsDone');
+  await page.click('#sheetCard [data-act=close]');
   await page.click('#openInfo'); await looksRight(page, 'info');
   ok(/Made by petroliaschristopher@gmail\.com/.test(await page.locator('.card.info').textContent()) && /Version \d/.test(await page.locator('#about').textContent()), 'maker and version');
   await page.locator('.performer').first().click();
@@ -149,14 +151,14 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await next('Fill the gap to clear the row.', () => key('ArrowDown'));
   await next('Tap the bomb!', async () => { await key('ArrowLeft'); await page.waitForTimeout(100); await key('ArrowLeft'); await page.waitForTimeout(100); await key('ArrowDown'); });
   await next('Well done! Now you can play.', () => page.click('.tut-keys .bomb', { force: true }));
-  await page.click('.tutorial .leave');
+  await page.click('#sheetCard [data-act=close]');
   ok(await shown(page, '.how-all'), tag + ' the tutorial leads back');
   await page.keyboard.press('Escape');
   await toCards(page, {}); await page.click('[data-game=clock]');
   ok(await shown(page, '.card.how') && await page.locator('#sheetTitle').textContent() === 'Beat the clock', tag + ' first time card');
   await looksRight(page, tag + ' first time');
-  await page.click('.card.how .btn.big');
-  ok(await shown(page, '[data-blocks=bricks]'), tag + ' Got it leads on');
+  await page.click('.card.how [data-act=close]');
+  ok(await shown(page, '[data-blocks=bricks]'), tag + ' closing the first time card leads on');
   await page.click('#back'); await page.click('[data-game=clock]');
   ok(!(await shown(page, '#sheet')), tag + ' only the first time');
   ok(!errs.length, tag + ' errors ' + errs);

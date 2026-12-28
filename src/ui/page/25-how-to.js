@@ -31,7 +31,9 @@
     sheet.at = null;
     card.textContent = '';
     card.className = 'card how-all';
-    el('h2', '', card, 'Tutorial').id = 'sheetTitle';
+    var title = el('h2', '', card, 'Tutorial');
+    title.id = 'sheetTitle';
+    closeX(card, title);
     var games = el('div', 'how-tiles', card);
     if (SKILLS.length) el('h3', '', card, 'Skills');
     var skills = el('div', 'how-tiles', card);
@@ -47,7 +49,6 @@
     var practice = button('btn', row, 'Try it');
     practice.id = 'openTutorial';
     practice.addEventListener('click', function () { openTutorial(practice); });
-    button('btn ink', row, 'Close').addEventListener('click', closeSheet);
     card.scrollTop = 0;
     tiles[focusAt].focus({ preventScroll: focusAt === 0 });
   }
@@ -57,6 +58,7 @@
     card.textContent = '';
     card.className = 'card how';
     howFace(card, list[at]);
+    var x = closeX(card);
     var turn = el('div', 'how-turn', card);
     function arrow(cls, name, by) {
       var b = button('btn icon ' + cls, turn);
@@ -74,10 +76,8 @@
     var all = button('btn', row, 'Back');
     all.id = 'howBack';
     all.addEventListener('click', function () { renderHowAll(at); });
-    var done = button('btn ink', row, 'Close');
-    done.addEventListener('click', closeSheet);
     var f = focusAt === 'left' ? prev : focusAt === 'right' ? next : null;
-    (f && !f.disabled ? f : next.disabled ? done : next).focus({ preventScroll: true });
+    (f && !f.disabled ? f : next.disabled ? x : next).focus({ preventScroll: true });
   }
 
   function turnHow(by) {
@@ -94,13 +94,12 @@
     card.textContent = '';
     card.className = 'card how';
     howFace(card, howCards().filter(function (c) { return c.id === mode; })[0]);
-    var done = button('btn ink big wide', card, 'Got it');
-    done.addEventListener('click', function () {
-      closeSheet();
+    var x = closeX(card);
+    x.addEventListener('click', function () { // after closeSheet: on to the game card that was chosen
       var b = $('step').querySelector('[aria-pressed=true]') || $('step').querySelector('.pick');
       if (b) b.focus({ preventScroll: true });
     });
-    done.focus({ preventScroll: true });
+    x.focus({ preventScroll: true });
   }
 
   // registered before the sheet's own key listener, which stops every key from going further

@@ -71,7 +71,9 @@
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card picker p' + seat;
-    el('h2', '', card, 'Player ' + (seat + 1) + ', who are you?').id = 'sheetTitle';
+    var title = el('h2', '', card, 'Player ' + (seat + 1) + ', who are you?');
+    title.id = 'sheetTitle';
+    var x = closeX(card, title);
     // two sections: one neighbour for every brick, then the other neighbours
     var grids = {}, chosen = null;
     ['brick', 'other'].forEach(function (g) {
@@ -120,7 +122,5 @@
         perform(pic, c.id, chosen);
       });
     });
-    var done = button('btn wide', card, 'Close');
-    done.addEventListener('click', closeSheet);
-    (focus || done).focus();
+    (focus || x).focus();
   }

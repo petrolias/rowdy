@@ -29,7 +29,9 @@
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card skills';
-    el('h2', '', card, 'Skills').id = 'sheetTitle';
+    var title = el('h2', '', card, 'Skills');
+    title.id = 'sheetTitle';
+    closeX(card, title); // leaves without starting the game, like Escape
     var list = el('ul', '', card);
     ids.forEach(function (id) { skillFace(el('li', '', list), id, 56, 'h3'); });
     var ok = button('btn ink wide', card, 'Got it');

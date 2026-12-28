@@ -19,7 +19,9 @@
     var card = $('sheetCard'), sets = keySets(), top = card.scrollTop;
     card.textContent = '';
     card.className = 'card keys';
-    el('h2', '', card, 'Keys').id = 'sheetTitle';
+    var title = el('h2', '', card, 'Keys');
+    title.id = 'sheetTitle';
+    var x = closeX(card, title);
     var note = el('p', 'keys-note', card, sheet.note || 'Click an action, then press the key you want for it.');
     note.setAttribute('role', 'status');
     var blocks = el('div', 'blocks', card);
@@ -56,9 +58,6 @@
       saveSettings();
       renderKeys();
     });
-    var done = button('btn ink', row, 'Done');
-    done.setAttribute('data-act', 'keysDone');
-    done.addEventListener('click', closeSheet);
     card.scrollTop = top;
-    (focus || done).focus({ preventScroll: !!sheet.wait });
+    (focus || x).focus({ preventScroll: !!sheet.wait });
   }

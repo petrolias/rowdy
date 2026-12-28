@@ -58,7 +58,9 @@
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card scores';
-    el('h2', '', card, 'Best scores').id = 'sheetTitle';
+    var title = el('h2', '', card, 'Best scores');
+    title.id = 'sheetTitle';
+    var x = closeX(card, title);
     var games = el('div', 'games', card);
     function scoreRows(part, list) {
       if (!list.length) { el('p', 'none', part, 'No scores yet. Play a game!'); return; }
@@ -85,8 +87,6 @@
         scoreRows(sub_, readBoard(m.id, n));
       });
     });
-    var done = button('btn ink wide', card, 'Close');
-    done.addEventListener('click', closeSheet);
-    done.focus({ preventScroll: true });
+    x.focus({ preventScroll: true });
     card.scrollTop = 0;
   }

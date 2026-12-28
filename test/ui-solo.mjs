@@ -15,7 +15,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await page.keyboard.press('Escape');
   await page.locator('#openSettings').evaluate(e => e.click());
   await page.locator('input[name=kind][value=' + (touch ? 'touch' : 'keys') + ']').evaluate(e => e.click());
-  await page.locator('#settingsDone').evaluate(e => e.click());
+  await page.locator('#sheetCard [data-act=close]').evaluate(e => e.click());
   await hit('#wayCpu');
   ok(await page.locator('.cpu-tag').count() === 1, tag + ' computer seat');
   ok(await page.locator('[data-cpu]').count() === 4 && await page.locator('input[name=easy]').count() === 1, tag + ' levels for the computer, easy only for you');
@@ -51,7 +51,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   ok((await st(page)).screen === 'countdown' && !(await st(page)).paused, tag + ' keep playing');
   await hit('#bar .back'); await hit('#panel [data-act=yes]');
   ok((await st(page)).screen === 'setup', tag + ' home');
-  const nexts = async (v) => { await page.locator('#openSettings').evaluate(e => e.click()); await page.locator(`input[name=nexts][value="${v}"]`).evaluate(e => e.click()); await page.locator('#settingsDone').evaluate(e => e.click()); };
+  const nexts = async (v) => { await page.locator('#openSettings').evaluate(e => e.click()); await page.locator(`input[name=nexts][value="${v}"]`).evaluate(e => e.click()); await page.locator('#sheetCard [data-act=close]').evaluate(e => e.click()); };
   await nexts(0);
   await cards(); await page.evaluate(() => window.__rowdy.tick(400));
   const ink = () => page.evaluate(() => { const c = document.querySelector('.mod.p0 canvas.next'); if (!c || !c.width) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; });
@@ -73,7 +73,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await page.keyboard.press('Escape'); // a finger has touched the page
   await hit('#openSettings');
   await hit('input[name=kind][value=touch]');
-  await hit('#settingsDone');
+  await hit('#sheetCard [data-act=close]');
   for (const sel of ['#waySolo', '#back']) await tap(sel);
   await toCards(page, { game: 'solo' }); // one player also has Together, so the game is asked for
   await tap('[data-blocks="bricks"]');
