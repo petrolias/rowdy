@@ -1,6 +1,6 @@
 # Deploy
 
-- The web page goes live from `main`; after a release, tag it `v<version>`; releases and versions: [WORKFLOW.md](../WORKFLOW.md).
+- The web page goes live from `main`; the tag of a release is made by itself; releases and versions: [WORKFLOW.md](../WORKFLOW.md).
 - Before publishing anywhere, follow [PLATFORMS.md](../tech/PLATFORMS.md).
 - The host is Cloudflare Workers (free plan), project `rowdy-bricks`:
   https://rowdy-bricks.petroliaschristopher.workers.dev

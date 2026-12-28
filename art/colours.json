@@ -78,10 +78,10 @@
    "ink": "#0E3B32"
   },
   {
-   "id": "grumbo",
-   "name": "Grumbo",
-   "color": "#B6E03A",
-   "light": "#D8F288",
+   "id": "zumzo",
+   "name": "Zumzo",
+   "color": "#B9A4F0",
+   "light": "#D9CCFA",
    "ink": "#0E3B32"
   },
   {
@@ -134,8 +134,8 @@
    "ink": "#0E3B32"
   },
   {
-   "id": "zirelda",
-   "name": "Zirelda",
+   "id": "zizela",
+   "name": "Zizela",
    "color": "#2B7FA3",
    "light": "#63ACCB",
    "ink": "#FFFFFF"
