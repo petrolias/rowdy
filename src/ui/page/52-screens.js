@@ -255,7 +255,7 @@
         newBest();
       }
       var after = [{ label: 'Home', act: 'setup', fn: function () { if (ui.wall - ui.matchEndAt >= 600) quit(); } }];
-      if (!net || !net.seat) after.unshift({ label: 'Rematch', act: 'rematch', cls: 'ink', fn: rematch });
+      if (!isGuest()) after.unshift({ label: 'Rematch', act: 'rematch', cls: 'ink', fn: rematch });
       panelButtons(panel, after);
     } else if (ui.confirm) {
       var restart = ui.confirm === 'restart';

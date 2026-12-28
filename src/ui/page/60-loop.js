@@ -85,7 +85,7 @@
     } else if (screen === 'roundEnd') {
       var before = Math.ceil((3000 - ui.phaseT) / 1000);
       ui.phaseT += dt;
-      if (ui.phaseT >= 3000 && !(net && net.seat)) { newRound(); startCountdown(); } // a guest waits for the starter
+      if (ui.phaseT >= 3000 && !isGuest()) { newRound(); startCountdown(); } // a guest waits for the starter
       else if (Math.ceil((3000 - ui.phaseT) / 1000) !== before) renderShutters();
     }
   }

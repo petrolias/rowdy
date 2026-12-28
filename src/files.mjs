@@ -15,6 +15,8 @@ export const themes = ['themes/_kit.js', 'themes/_country.js', ...folders.flatMa
 export const drawings = [...characters, ...themes, 'drawing/art.js'];
 // the target comes first; build.mjs swaps web.js for the one it is asked for
 export const platforms = all('platforms');
-export const scripts = ['platforms/web.js', ...languages, ...rules, ...drawings, 'core/sound.js', 'core/music.js', 'core/input.js', 'net/link.js', 'ui/layout.js', 'ui/together-layout.js'];
-export const page = all('ui/page');      // joined into one function
-export const styles = all('styles', '.css');
+export const scripts = ['platforms/web.js', ...languages, ...rules, ...drawings, 'core/sound.js', 'core/music.js', 'core/input.js', 'friends/link.js', 'ui/layout.js', 'ui/together-layout.js'];
+// "With friends" (docs/agents/connect.md) lives in friends/; its two page files load before the start
+const pages = all('ui/page'), last = pages.indexOf('ui/page/90-restore.js');
+export const page = [...pages.slice(0, last), 'friends/sheet.js', 'friends/play.js', ...pages.slice(last)];      // joined into one function
+export const styles = [...all('styles', '.css'), 'friends/friends.css'];

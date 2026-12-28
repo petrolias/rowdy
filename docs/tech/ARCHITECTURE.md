@@ -48,9 +48,9 @@ sequenceDiagram
 The match is plain JSON, so it can be saved after a reload, replayed in a test, and one day sent over a network.
 
 ## With friends: phones on one Wi-Fi
-A web page cannot search the local network, so `server/` holds a relay: a Cloudflare Worker with one Durable Object (free plan), at `/together` beside the page. Devices that reach it from the same public address count as one network. It keeps only the open games, in memory, and passes messages on (`server/hub.mjs`, tested in node). `src/net/link.js` is the only file that may open a connection, and only to the page's own address.
+A web page cannot search the local network, so `server/` holds a relay: a Cloudflare Worker with one Durable Object (free plan), at `/together` beside the page. Devices that reach it from the same public address count as one network. It keeps only the open games, in memory, and passes messages on (`server/hub.mjs`, tested in node). `src/friends/link.js` is the only file that may open a connection, and only to the page's own address.
 
-The starter's device orders everybody's presses tick by tick and sends them on; every device runs the same repeatable engine (`ui/page/63-net-play.js`). Only presses travel, never boards. Everything the engine is given (seed, settings, key repeat) comes from the starter. Devices must run the same version.
+The starter's device orders everybody's presses tick by tick and sends them on; every device runs the same repeatable engine (`src/friends/play.js`). Only presses travel, never boards. Everything the engine is given (seed, settings, key repeat) comes from the starter. Devices must run the same version.
 
 ## Where does it go?
 | I want to ... | Folder | Then also |

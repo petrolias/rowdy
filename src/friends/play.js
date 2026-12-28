@@ -5,6 +5,8 @@
 
   var BATCH = 3; // ticks in one message
 
+  function isGuest() { return !!(net && net.seat); }
+
   // the engine needs the same settings on every device; keys or touch is each device's own business
   function friendsStage(shared) {
     var s = copy(settings);

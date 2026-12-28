@@ -335,7 +335,7 @@
   }
 
   function restartMatch() {
-    if (net && net.seat) return; // only the starter deals
+    if (isGuest()) return; // only the starter deals
     stopSkit();
     session.wins = session.wins.map(function () { return 0; });
     session.scores = session.scores.map(function () { return 0; });

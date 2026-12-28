@@ -22,4 +22,22 @@ Approved by the owner. Every way of playing on more than one device follows it; 
 - The relay keeps only open games, in memory, and passes messages on. No names, no chat, nothing stored.
 - It only sends presses; every device runs the same repeatable engine. No paid service.
 
+## Where the code is
+Everything for this lives in two folders; change it there.
+
+| File | What |
+|---|---|
+| `src/friends/sheet.js` | start, join, the three pictures, the lobby |
+| `src/friends/play.js` | the match across devices and each device's layout |
+| `src/friends/link.js` | the only line out of the page |
+| `src/friends/friends.css` | how it looks |
+| `server/hub.mjs` | the relay's rules: games, pictures, seats |
+| `server/worker.mjs` | the Cloudflare shell around the hub |
+
+The other screens call in at a few places. Find them all with:
+`grep -rnwE 'net|isGuest|netAdvance|solveFriends|leaveNet|shareRound|openFriends|canFriends' src/ui`
+Keep those calls one line each; new logic goes in `src/friends/`.
+
+Tests: `test/hub.test.mjs`, `test/ui-friends.mjs`.
+
 How it is built: [ARCHITECTURE.md](../tech/ARCHITECTURE.md). What the players see: [RULES.md](../game/RULES.md), "With friends".
