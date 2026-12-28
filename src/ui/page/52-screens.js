@@ -5,8 +5,11 @@
   var GAME_NAMES = { solo: 'Alone', battle: 'Battle', clock: 'Beat the clock', potato: 'Hot potato', coop: 'Together' };
   var GAME_RULES = {
     battle: 'Clear rows to send them next door.', clock: 'Clear rows to take their time.',
-    potato: 'Clear a row to throw the potato.', solo: 'Fill rows for points.', coop: 'One window for two. Fill rows together.'
+    potato: 'Clear a row to throw the potato next door.', solo: 'Fill rows for points.', coop: 'One window for two. Fill rows together.'
   };
+
+  // Hot potato says where the potato goes, which the blocks decide
+  function gameRule(s) { return s.mode === 'potato' && s.blocks === 'all' ? 'Clear a row: the potato flies to anyone.' : GAME_RULES[s.mode]; }
 
   function setScreen(name) {
     ui.screen = name;
@@ -144,7 +147,7 @@
       var verb = s.kind === 'touch' ? 'Tap' : 'Press';
       if (ui.paused && ui.screen !== 'ready') shutterLines(mod, 'full', ['Paused']);
       else if (ui.screen === 'ready') {
-        var lines = [GAME_NAMES[s.mode], GAME_RULES[s.mode]];
+        var lines = [GAME_NAMES[s.mode], gameRule(s)];
         (shared ? [0, 1] : [p]).forEach(function (i) {
           var text = s.solo && i === 1 ? 'Computer' : session.ready[i] ? 'Ready' : verb + ' Turn when you’re ready';
           lines.push(['go p' + i, shared ? who(i) + ': ' + text : text]);
