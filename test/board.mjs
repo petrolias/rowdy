@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const Game = createRequire(import.meta.url)('../src/core/engine.js');
 // The numbers the rules are checked with. They are frozen here on purpose: src/balance/balance.json can be tuned freely.
 const skillsUsed = ids => Object.fromEntries(['bomb', 'rush', 'cloud', 'press', 'boomerang', 'clock'].map(id => [id, ids.includes(id) ? {} : null]));
-const gameType = (name, players, floorRiseAfterSeconds, bricks, rowdy, mechanics) => ({ name, players,
+const gameType = (name, players, floorRiseAfterSeconds, bricks, rowdy, mechanics) => ({ name, players, sameBricksForAll: false,
   floorRises: floorRiseAfterSeconds ? { floorRiseAfterSeconds } : null, skills: { bricks: skillsUsed(bricks), rowdy: skillsUsed(rowdy) }, mechanics });
 const byPlayers = list => [null, list, list, list];
 const attacks = ['bomb', 'rush', 'cloud', 'press', 'boomerang'];

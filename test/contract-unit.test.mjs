@@ -226,12 +226,14 @@ function sequence(seed, len, n = 2, mode = 'battle') {
   }
   return seq.map(s => s.slice(0, len));
 }
-test('bag: each run of 8 is types 1-8, same for all players, never opens with S/Z/O', () => {
+test('bag: each run of 8 is types 1-8, own order for each player, never opens with S/Z/O', () => {
   for (let seed = 0; seed < 150; seed++) {
     const [a, b, c] = sequence(seed * 7919, 32, 3);
-    assert.deepStrictEqual(a, b); assert.deepStrictEqual(a, c);
-    for (let k = 0; k < 32; k += 8) assert.deepStrictEqual(a.slice(k, k + 8).sort(), [1,2,3,4,5,6,7,8], `seed ${seed * 7919} bag at ${k}: ${a}`);
-    assert.ok(![O, S, Z].includes(a[0]), `seed ${seed * 7919} opens with ${a[0]}`);
+    assert.strictEqual(new Set([a, b, c].map(String)).size, 3, `seed ${seed * 7919} repeats`);
+    for (const q of [a, b, c]) {
+      for (let k = 0; k < 32; k += 8) assert.deepStrictEqual(q.slice(k, k + 8).sort(), [1,2,3,4,5,6,7,8], `seed ${seed * 7919} bag at ${k}: ${q}`);
+      assert.ok(![O, S, Z].includes(q[0]), `seed ${seed * 7919} opens with ${q[0]}`);
+    }
   }
 });
 
@@ -641,6 +643,8 @@ test('mirroring the seats mirrors the result (all modes except the random bomb)'
   for (const mode of ['battle', 'clock']) for (let seed = 1; seed <= 8; seed++) {
     const cfg = { mode, players: [{ easy: false }, { easy: false }], seed };
     const a = E.createMatch(cfg), b = E.createMatch(cfg);
+    // each seat has its own bricks, so they change seats too
+    for (const k of ['piece', 'bag', 'next', 'rngPiece']) [b.players[0][k], b.players[1][k]] = [b.players[1][k], b.players[0][k]];
     let s = seed * 31; const rnd = n => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return (s >>> 9) % n; };
     for (let t = 0; t < 6000 && !a.over; t++) {
       for (let i = 0; i < 2; i++) if (t % 97 === 0 && a.players[i].alive) {

@@ -59,7 +59,7 @@
     }
 
     // A bag piece and, every few pieces, the skill it carries. The skill stream is seeded
-    // alike for everybody, so all players meet the same skills in the same pieces.
+    // alike for everybody, so all players meet the same skills at the same count.
     function drawPiece(player, skills) {
       if (player.bag.length === 0) player.bag = newBag(player);
       var type = player.bag.shift(), m = player.motion, good = null;

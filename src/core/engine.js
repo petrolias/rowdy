@@ -102,9 +102,9 @@
           bestStreak: 0, cellsLocked: 0, cellsAdded: 0, cellsRemoved: 0
         }
       };
-      // In Together the two get different sequences; the board is the shared one.
-      if (match.shared) player.rngPiece = (seed + id * 0x6C8E9CF5) >>> 0;
-      else {
+      // Own bricks for everybody, unless the balance says this game gives all the same.
+      if (!gameTypes[match.mode].sameBricksForAll) player.rngPiece = (seed + id * 0x6C8E9CF5) >>> 0;
+      if (!match.shared) { // in Together the board is the shared one
         var field = emptyField(W);
         Object.keys(field).forEach(function (k) { player[k] = field[k]; });
       }
