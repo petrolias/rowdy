@@ -1,6 +1,0 @@
-{
-  "framework": null,
-  "installCommand": "npm install",
-  "buildCommand": "npm test && node build.mjs",
-  "outputDirectory": "build"
-}
