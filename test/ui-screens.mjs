@@ -75,11 +75,11 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('#back'); await page.click('#back'); await page.click('#back');
   await page.click('#openSettings'); await looksRight(page, 'settings');
   await page.locator('input[name=kind][value=touch]').evaluate(e => e.click());
-  ok(await page.locator('input[name=lives][value="3"]').isChecked(), 'three hearts');
-  for (const [name, value] of [['music', 'off'], ['ghost', 'off'], ['skills', 'off'], ['nexts', '1'], ['lives', '2'], ['skits', 'off'], ['sound', 'off'], ['arr', 'grid']]) await page.locator(`input[name=${name}][value="${value}"]`).evaluate(e => e.click());
+  ok(await page.locator('input[name=lives]').count() === 0, 'no hearts to choose');
+  for (const [name, value] of [['music', 'off'], ['ghost', 'off'], ['skills', 'off'], ['nexts', '1'], ['skits', 'off'], ['sound', 'off'], ['arr', 'grid']]) await page.locator(`input[name=${name}][value="${value}"]`).evaluate(e => e.click());
   await page.locator('input[name=lefty][value="1"]').evaluate(e => e.click());
   let v = await saved(page);
-  ok(!v.music && !v.ghost && !v.skills && v.nexts === 1 && v.lives === 2 && !v.skits && v.muted && v.arr === 'grid' && v.pads[1].side === 'right' && v.rounds === 1, 'settings are kept ' + JSON.stringify(v));
+  ok(!v.music && !v.ghost && !v.skills && v.nexts === 1 && !v.skits && v.muted && v.arr === 'grid' && v.pads[1].side === 'right' && v.rounds === 1, 'settings are kept ' + JSON.stringify(v));
   await page.click('#openPads'); await page.click('[data-act=padsDone]');
   ok(await shown(page, '#openPads'), 'the buttons sheet leads back to Settings');
   await page.click('#openLanguages'); ok(await page.locator('.tongues button').first().textContent() === 'English', 'English first');

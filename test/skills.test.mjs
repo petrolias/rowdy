@@ -1,5 +1,5 @@
-// docs/game/RULES.md on the engine: skills, hearts, Together, the two kinds of blocks, score and fuzz.
-// FUZZ=n sets the number of fuzz rounds per mode/players/lives (default 10).
+// docs/game/RULES.md on the engine: skills, going out, Together, the two kinds of blocks, score and fuzz.
+// FUZZ=n sets the number of fuzz rounds per mode/players (default 10, played three times over).
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
@@ -20,7 +20,7 @@ const run = (m, n, spec) => { let ev = []; for (let i = 0; i < n; i++) ev = ev.c
 function mk(mode = 'battle', n = 2, o = {}) {
   if (mode === 'solo') n = 1;
   const m = E.createMatch({
-    mode, seed: o.seed ?? 99, lives: o.lives ?? 1, skills: o.skills ?? false, blocks: o.blocks,
+    mode, seed: o.seed ?? 99, skills: o.skills ?? false, blocks: o.blocks,
     players: Array.from({ length: n }, (_, i) => ({ easy: !!(o.easy || []).includes(i) }))
   });
   run(m, 8);
@@ -179,7 +179,7 @@ test('press: the ceiling comes down two rows and goes back, but never into the p
   assert.strictEqual(of(ev, 'effectEnd', 1).length, 1);
 });
 
-test('press never costs a heart by itself', () => {
+test('press never puts anybody out by itself', () => {
   for (let top = 4; top < 14; top++) {
     const make = pressed => {
       const m = mk(), v = m.players[1];
@@ -187,7 +187,7 @@ test('press never costs a heart by itself', () => {
       for (let y = top; y < H; y++) setRow(v, y, [y % W]);
       if (pressed) { give(m, 0, 'press'); use(m, 0); } else step(m);
       v.piece = null; v.state = 'wait'; v.timer = 1;
-      return of(step(m), 'lifeLost').length;
+      return of(step(m), 'out').length;
     };
     assert.strictEqual(make(true), make(false), 'pile top at ' + top);
   }
@@ -220,18 +220,6 @@ test('boomerang throws the potato straight back', () => {
   const ev = clear(m, { 0: 1 });
   assert.deepStrictEqual(of(ev, 'boomerang'), [{ type: 'boomerang', p: 1, to: 0, id: 'potato' }]);
   assert.deepStrictEqual([m.bomb.holder, m.players[1].pocket], [0, []]);
-});
-
-test('a shield stops skills, time theft and the potato', () => {
-  let m = mk(); m.players[1].shieldUntil = m.tick + 99;
-  give(m, 0, 'rush');
-  assert.deepStrictEqual(of(use(m, 0), 'blocked'), [{ type: 'blocked', p: 1, kind: 'skill', id: 'rush' }]);
-  assert.strictEqual(m.players[1].effects.rush, null);
-  m = mk('clock'); m.players[1].shieldUntil = m.tick + 99;
-  assert.ok(of(clear(m, { 0: 4 }), 'blocked').some(e => e.kind === 'time'));
-  m = potato(); m.players[1].shieldUntil = m.tick + 99;
-  clear(m, { 0: 1 });
-  assert.strictEqual(m.bomb.holder, 2);
 });
 
 test('clock adds seconds to your own clock', () => {
@@ -297,8 +285,8 @@ test('together: two hooked pieces do not wait for ever', () => {
   assert.ok(a.piece.y > y && !hooked());
 });
 
-test('together: shared score, rows, level, pocket and hearts', () => {
-  const m = duo({ lives: 2 }), f = m.shared;
+test('together: shared score, rows, level and pocket', () => {
+  const m = duo(), f = m.shared;
   const fill = () => { f.board.fill(0); f.links.fill(0); for (let x = 1; x < 14; x++) f.board[(H - 1) * 14 + x] = 1; };
   m.rows = 9;
   fill();
@@ -315,19 +303,16 @@ test('together: shared score, rows, level, pocket and hearts', () => {
   assert.strictEqual(filled(f.board), 3);
   assert.strictEqual(of(use(m, 0), 'bomb').length, 1, 'either player may use it');
   assert.strictEqual(filled(f.board), 0);
-  for (let left = 1; left >= 0; left--) {
-    for (let y = 3; y < H; y++) for (let x = 1; x < 14; x++) f.board[y * 14 + x] = 1;
-    for (const p of m.players) { p.piece = null; p.state = 'wait'; p.timer = 1; }
-    const out = step(m);
-    assert.deepStrictEqual(of(out, 'lifeLost').map(e => e.left), [left]);
-    assert.strictEqual(m.over, left === 0);
-    if (left) { assert.deepStrictEqual(m.players.map(p => p.lives), [1, 1]); run(m, 60); } else assert.deepStrictEqual(of(out, 'matchEnd'), [{ type: 'matchEnd', p: null, winner: null }]);
-  }
+  for (let y = 3; y < H; y++) for (let x = 1; x < 14; x++) f.board[y * 14 + x] = 1;
+  for (const p of m.players) { p.piece = null; p.state = 'wait'; p.timer = 1; }
+  const out = step(m);
+  assert.strictEqual(m.over, true);
+  assert.deepStrictEqual(of(out, 'matchEnd'), [{ type: 'matchEnd', p: null, winner: null }]);
 });
 
 test('together: random presses never make the pieces overlap, and replay the same', () => {
   for (let seed = 1; seed <= 40; seed++) {
-    const cfg = { mode: 'coop', seed, players: 2, lives: 3 };
+    const cfg = { mode: 'coop', seed, players: 2 };
     const m = E.createMatch(cfg), log = [];
     let s = seed; const rnd = n => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return (s >>> 9) % n; };
     for (let t = 0; t < 8000 && !m.over; t++) {
@@ -376,55 +361,42 @@ test('every piece turns at both walls and on the floor', () => {
   }
 });
 
-// ---------- hearts ----------
+// ---------- going out ----------
 
-test('a heart lost instead of going out: the solid rows and the 4 above them stay', () => {
-  const m = mk('battle', 2, { lives: 2 });
+test('a full window puts you out', () => {
+  const m = mk();
   const pl = m.players[0];
   pl.queue = [{ rows: 2, from: 1, ready: 1e9 }]; pl.stats.created = 2;
-  pl.board.fill(0); pl.links.fill(0);
-  setRow(pl, H - 1, [], E.CELL.SOLID);
-  for (let y = 3; y < H - 1; y++) setRow(pl, y, [0]);
-  put(m, 0, O, 0, 4, 1);
-  const ev = step(m, { 0: press(A.SLAM) });
-  assert.deepStrictEqual(of(ev, 'lifeLost'), [{ type: 'lifeLost', p: 0, left: 1 }]);
-  assert.strictEqual(of(ev, 'out').length, 0);
-  assert.deepStrictEqual([pl.lives, m.hearts, pl.state, pl.timer, pl.queue.length, pl.shieldUntil], [1, 2, 'wait', 30, 0, m.tick + 180]);
-  assert.strictEqual(pl.board.filter(v => v).length, W + 4 * 9);
-  assert.strictEqual(of(run(m, 30), 'spawn', 0).length, 1);
-  run(m, 8);
-  const again = topOut(m, 0);
-  assert.strictEqual(of(again, 'out').length, 1);
-  assert.strictEqual(m.winner, 1);
+  const ev = topOut(m, 0);
+  assert.deepStrictEqual(of(ev, 'out'), [{ type: 'out', p: 0, place: 2 }]);
+  assert.deepStrictEqual([pl.alive, pl.state, pl.queue.length, pl.stats.voided], [false, 'out', 0, 2]);
+  assert.deepStrictEqual([m.over, m.winner], [true, 1]);
 });
 
-test('a heart lost on the same tick as somebody else goes out', () => {
+test('two who go out on the same tick leave the third as the winner', () => {
   for (const saved of [0, 1, 2]) {
     const m = mk('battle', 3);
-    const dead = (saved + 1) % 3;
-    m.players[saved].lives = 2;
-    const ev = topOut(m, saved, dead);
-    assert.strictEqual(of(ev, 'lifeLost', saved).length, 1);
-    assert.deepStrictEqual(of(ev, 'out'), [{ type: 'out', p: dead, place: 3 }]);
-    assert.strictEqual(m.players[saved].score, 500);
-    assert.strictEqual(m.over, false);
+    const dead = [0, 1, 2].filter(i => i !== saved);
+    const ev = topOut(m, ...dead);
+    assert.deepStrictEqual(of(ev, 'out').map(e => [e.p, e.place]), dead.map(i => [i, 2]));
+    assert.strictEqual(m.players[saved].score, 2 * 500 + 1000);
+    assert.deepStrictEqual([m.over, m.winner], [true, saved]);
   }
 });
 
-test('hearts with solid rows filling the board still end the round', () => {
-  const m = mk('battle', 2, { lives: 3 });
+test('solid rows filling the board end the round', () => {
+  const m = mk();
   for (const p of m.players) for (let y = 4; y < H; y++) setRow(p, y, [], E.CELL.SOLID);
   let n = 0;
   const ev = [];
   while (!m.over) { ev.push(...step(m)); assert.ok(++n < 2000); }
-  assert.strictEqual(of(ev, 'lifeLost').length, 6);
+  assert.strictEqual(of(ev, 'out').length, 2);
 });
 
-test('potato: the holder keeps it through a lost heart', () => {
+test('potato: it is taken away when its holder goes out', () => {
   const m = potato();
-  m.players[0].lives = 2;
   topOut(m, 0);
-  assert.deepStrictEqual([m.bomb.live, m.bomb.holder], [true, 0]);
+  assert.deepStrictEqual([m.players[0].alive, m.bomb.live, m.over], [false, false, false]);
 });
 
 // ---------- score ----------
@@ -449,8 +421,7 @@ test('score: clears, streak, slam, rival out and win', () => {
 // ---------- fuzz ----------
 
 const SEEN = {};
-const NEW = ['gotSkill', 'useSkill', 'effectStart', 'effectEnd', 'boomerang', 'bomb', 'lifeLost', 'blocked:junk', 'blocked:time', 'blocked:potato', 'blocked:skill',
-  'boom:shielded'];
+const NEW = ['gotSkill', 'useSkill', 'effectStart', 'effectEnd', 'boomerang', 'bomb', 'out', 'blocked:junk'];
 
 function plan(m, pl) {
   const pc = pl.piece;
@@ -486,7 +457,7 @@ function makeBot(rnd, { pace = 7, think = 25, err = 0.08, items = 0.01 } = {}) {
     const use = pl.pocket.length && rnd() < items ? (rnd() * pl.pocket.length) | 0 : null;
     const send = bits => ({ held: 0, pressed: bits, use });
     if (!pl.piece) { key = null; return send(0); }
-    const id = pl.stats.pieces + ':' + pl.lives + ':' + pl.boardRev;
+    const id = pl.stats.pieces + ':' + pl.boardRev;
     if (key !== id) {
       key = id; wait = think; tries = 0;
       goal = plan(m, pl);
@@ -535,30 +506,27 @@ function check(m, ev, scores) {
     for (const k in s) assert.ok(Number.isInteger(s[k]) && s[k] >= 0, `stats.${k}=${s[k]}`);
     assert.strictEqual(filled, s.cellsLocked + s.cellsAdded - s.cellsRemoved, 'cell accounting');
     assert.strictEqual(s.created, s.landed + s.blocked + s.voided + rowsOf(pl.queue), 'junk accounting ' + i);
-    assert.ok(Number.isInteger(pl.lives) && pl.lives >= 0 && pl.lives <= 3, 'lives');
     assert.ok(pl.pocket.length <= 3 && pl.pocket.every(id => E.SKILLS.some(s => s.id === id)), 'pocket');
     assert.ok(Number.isInteger(pl.score) && pl.score >= scores[i], 'score fell');
     scores[i] = pl.score;
     assert.strictEqual(pl.next.length, 2);
     assert.strictEqual(pl.nextGoods.length, 2);
-    assert.ok(Number.isInteger(pl.shieldUntil));
     if (m.mode === 'clock' && pl.alive) assert.ok(pl.clock > 0);
   });
   for (const e of ev) {
     SEEN[e.type] = 1;
     if (e.type === 'blocked') SEEN['blocked:' + e.kind] = 1;
-    if (e.type === 'boom' && !e.rows) SEEN['boom:shielded'] = 1;
     if (e.type === 'attack' || e.type === 'sentRows') assert.ok(e.to !== e.p && m.players[e.to], 'attack target');
   }
 }
 
-for (const mode of ['battle', 'clock', 'potato']) for (const count of [2, 3, 4]) for (const lives of [1, 2, 3]) {
-  test(`fuzz ${mode} ${count}p lives=${lives} x${ROUNDS}`, () => {
-    for (let round = 0; round < ROUNDS; round++) {
-      let s = (Math.imul(round * 36 + E.MODES.indexOf(mode) * 9 + count * 3 + lives + 1, 2654435761)) >>> 0;
+for (const mode of ['battle', 'clock', 'potato']) for (const count of [2, 3, 4]) {
+  test(`fuzz ${mode} ${count}p x${3 * ROUNDS}`, () => {
+    for (let round = 0; round < 3 * ROUNDS; round++) {
+      let s = (Math.imul(round * 36 + E.MODES.indexOf(mode) * 9 + count * 3 + 1, 2654435761)) >>> 0;
       const rnd = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
       const seed = (rnd() * 4294967296) >>> 0;
-      const config = { mode, seed, lives, players: Array.from({ length: count }, (_, i) => ({ easy: i === 1 && round % 2 === 1 })) };
+      const config = { mode, seed, players: Array.from({ length: count }, (_, i) => ({ easy: i === 1 && round % 2 === 1 })) };
       // a quick clean bot makes big clears; a sloppy one tops out often
       const bots = config.players.map(() => makeBot(rnd, round % 3 === 0 ? { pace: 3, think: 4, err: 0.02, items: 0.01 } : { err: round % 3 === 1 ? 0.08 : 0.3 }));
       const m = E.createMatch(config), log = [], scores = config.players.map(() => 0);
@@ -574,7 +542,7 @@ for (const mode of ['battle', 'clock', 'potato']) for (const count of [2, 3, 4])
         for (const inputs of log) E.step(again, JSON.parse(JSON.stringify(inputs)));
         assert.strictEqual(E.hash(again), E.hash(m), 'replay differs');
       } catch (err) {
-        err.message = `[${mode} ${count}p lives=${lives} round ${round} seed ${seed} tick ${m.tick}] ${err.message}`;
+        err.message = `[${mode} ${count}p round ${round} seed ${seed} tick ${m.tick}] ${err.message}`;
         throw err;
       }
     }

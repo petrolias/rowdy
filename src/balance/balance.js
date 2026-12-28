@@ -28,9 +28,6 @@
       clock: 120         // Beat the clock: seconds at the start
     },
 
-    /* ---- hearts ---- */
-    lives: { most: 3, shield: 3, pause: 0.5, keepRows: 4 },   // after losing one: safe for, waits for, rows that stay
-
     /* ---- skills ---- */
     skills: {
       every: 5,          // one in this many pieces carries one
@@ -57,7 +54,6 @@
       start: 90,
       steal: [0, 3, 7, 12, 18],    // seconds taken for 1, 2, 3, 4 rows
       safe: 5,                     // nobody is taken below this
-      life: 30,                    // the clock after a heart was lost to it
       suddenDeath: 150, suddenStep: 30 // clocks run double from here, faster every step
     },
 

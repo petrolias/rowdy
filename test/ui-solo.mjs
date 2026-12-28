@@ -38,11 +38,11 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   ok(await page.locator('.mod.cpu button:visible').count() === 0, tag + ' no buttons on the computer side');
   ok(await page.locator('.mod.flip').count() === 0, tag + ' both boards upright');
   // junk of every kind on show
-  await page.evaluate(() => { const r = window.__rowdy, m = r.state().match; m.players[0].board = m.players[0].board.map(() => 0); m.players[0].links = m.players[0].board.slice(); m.players[0].goods = m.players[0].board.slice(); m.players[0].queue = [{ rows: 3, from: 1, ready: 0 }]; m.players[0].stats.created += 3; m.players[0].shieldUntil = 0; r.load(m); while (true) { const q = r.state().match, pl = q.players[0]; if (pl.piece && q.tick - pl.motion.spawnTick > 8 && pl.piece.y < 8) break; r.tick(1); } });
+  await page.evaluate(() => { const r = window.__rowdy, m = r.state().match; m.players[0].board = m.players[0].board.map(() => 0); m.players[0].links = m.players[0].board.slice(); m.players[0].goods = m.players[0].board.slice(); m.players[0].queue = [{ rows: 3, from: 1, ready: 0 }]; m.players[0].stats.created += 3; r.load(m); while (true) { const q = r.state().match, pl = q.players[0]; if (pl.piece && q.tick - pl.motion.spawnTick > 8 && pl.piece.y < 8) break; r.tick(1); } });
   if (touch) await page.locator('.mod.p0 .slam').tap(); else await page.keyboard.press('Space');
   await page.evaluate(() => window.__rowdy.tick(12));
   await page.waitForTimeout(320); await page.evaluate(() => window.__rowdy.tick(1));
-  { const pl = (await st(page)).match.players[0], n = pl.board.filter(v => v >= 21 && v < 25).length; ok(n >= 22, tag + ' three loads land ' + JSON.stringify([n, pl.queue, pl.state, pl.stats, pl.shieldUntil, pl.lives])); }
+  { const pl = (await st(page)).match.players[0], n = pl.board.filter(v => v >= 21 && v < 25).length; ok(n >= 22, tag + ' three loads land ' + JSON.stringify([n, pl.queue, pl.state, pl.stats])); }
   if (shots) await page.screenshot({ path: `${shots}/play-${tag}.png` });
   const bar = await page.locator('#bar .back').boundingBox();
   ok(bar && bar.x >= 0 && bar.y >= 0 && bar.x + bar.width <= w && bar.y + bar.height <= h, tag + ' home fits');

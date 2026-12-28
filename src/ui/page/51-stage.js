@@ -14,7 +14,7 @@
     var s = session.settings, players = [];
     for (var i = 0; i < s.players; i++) players.push({ easy: s.easy[i] && !(s.solo && i === 1) }); // the computer has levels of its own
     return Engine.createMatch({
-      mode: s.mode, blocks: s.blocks, players: players, seed: newSeed(), lives: clamp(s.lives || 3, 1, 3), skills: skillsOn(s),
+      mode: s.mode, blocks: s.blocks, players: players, seed: newSeed(), skills: skillsOn(s),
       handling: s.kind === 'touch' ? { das: 12, arr: 3 } : { das: 10, arr: 2 }
     });
   }
@@ -79,8 +79,6 @@
     var r1 = el('div', 'r1', text), r2 = el('div', 'r2', text);
     mod.rows = [text, r1, r2];
     el('b', 'name', r1, who(p));
-    mod.lives = el('span', 'lives', r1);
-    mod.lives.setAttribute('role', 'img');
     var score = el('span', 'points', r2);
     el('small', '', score, 'Score ');
     mod.score = el('b', '', score, '0');

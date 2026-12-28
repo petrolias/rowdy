@@ -113,7 +113,7 @@
       else if (id === 'clock') { if (me.clock < 45 * 60 || full) return i; }
       else if (id !== 'boomerang') {
         var rival = me.target === null ? null : match.players[me.target];
-        if (rival && match.tick >= rival.shieldUntil && !rival.effects[id]) return i;
+        if (rival && !rival.effects[id]) return i;
       }
     }
     return -1;

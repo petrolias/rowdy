@@ -1,11 +1,9 @@
-/* The pocket, using skills, the effects they leave behind, and hearts. */
+/* The pocket, using skills, and the effects they leave behind. */
 (function () {
   'use strict';
 
   function add(K) {
     var B = K.B, sec = K.sec;
-
-    function isShielded(match, player) { return match.tick < player.shieldUntil; }
 
     function nextRival(match, self, after) {
       var n = match.players.length;
@@ -76,9 +74,7 @@
       uses.forEach(function (use) {
         var sender = match.players[use.p], victim = match.players[use.to], skill = K.SKILLS[use.id];
         if (!victim.alive) return;
-        if (isShielded(match, victim)) {
-          events.push({ type: 'blocked', p: victim.id, kind: 'skill', id: use.id });
-        } else if (boomerang(match, victim, sender.id, use.id, events)) {
+        if (boomerang(match, victim, sender.id, use.id, events)) {
           skill.use(match, sender, victim.id, events); // flown back: it cannot fly back again
         } else {
           skill.use(match, victim, sender.id, events);
@@ -117,14 +113,6 @@
       Object.keys(player.effects).forEach(function (id) { endEffect(match, player, id, events); });
     }
 
-    // One heart is lost. Returns true when it was the last one.
-    function loseHeart(match, player, events) {
-      player.lives--;
-      events.push({ type: 'lifeLost', p: player.id, left: player.lives });
-      return player.lives <= 0;
-    }
-
-    K.isShielded = isShielded;
     K.nextRival = nextRival;
     K.moveTargetOn = moveTargetOn;
     K.skillsIn = skillsIn;
@@ -135,7 +123,6 @@
     K.startEffect = startEffect;
     K.tickEffects = tickEffects;
     K.endEffects = endEffects;
-    K.loseHeart = loseHeart;
   }
 
   var RowdyCore = globalThis.RowdyCore = globalThis.RowdyCore || {};

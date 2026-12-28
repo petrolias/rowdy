@@ -1,8 +1,7 @@
-/* Beat the clock: every row you clear takes time from a rival. An empty clock costs a heart. No rows fly. Bricks: only bombs and clocks. Rowdy: all skills. */
+/* Beat the clock: every row you clear takes time from a rival. An empty clock puts you out. No rows fly. Bricks: only bombs and clocks. Rowdy: all skills. */
 RowdyModes.add('clock', 2, function (K) {
   'use strict';
   var B = K.B, sec = K.sec, C = B.clock;
-  var base = RowdyModes.rivals(K);
   var FLOOR = sec(C.safe), SUDDEN_DEATH = sec(C.suddenDeath), SUDDEN_STEP = sec(C.suddenStep);
 
   // The living rival with the most time; ties go to the next seat after `self`.
@@ -29,10 +28,6 @@ RowdyModes.add('clock', 2, function (K) {
         var victim = richestRival(match, clear.p, clocks);
         if (victim === null) return;
         var ticks = sec(C.steal[clear.n]);
-        if (K.isShielded(match, match.players[victim])) {
-          events.push({ type: 'blocked', p: victim, kind: 'time', amount: ticks });
-          return;
-        }
         asked[victim] += ticks;
         takes.push({ p: clear.p, victim: victim, ticks: ticks });
       });
@@ -59,11 +54,6 @@ RowdyModes.add('clock', 2, function (K) {
       // keep `target` showing who the next clear would take from
       var clocks = clocksOf(match);
       match.players.forEach(function (p) { if (p.alive) p.target = richestRival(match, p.id, clocks); });
-    },
-    // A full window is swept like everywhere. An empty clock is wound up again and the board left alone.
-    revive: function (match, player, events) {
-      if (player.motion.overflow) base.revive(match, player, events);
-      if (player.clock <= 0) player.clock = sec(C.life);
     }
   };
 });

@@ -22,7 +22,7 @@ Rowdy Bricks is a noisy apartment block. Every board is an open window, the piec
 9. Letters: Gasoek One for titles, Atkinson Hyperlegible for the rest. Sentence case. Nothing under 13 px.
 10. Buttons are paper white with a thick outline and a hard shadow below, and sink when pressed.
 
-**On the stage** the theme must stay recognisable in every layout: names, scores and hearts stand directly on it, each letter with a thin hard edge and no panel behind. Yellow behind a word means "something just happened" and goes away.
+**On the stage** the theme must stay recognisable in every layout: names and scores stand directly on it, each letter with a thin hard edge and no panel behind. Yellow behind a word means "something just happened" and goes away.
 
 ## A theme is a small world
 How artists make a new one: `docs/game/THEMES.md`.

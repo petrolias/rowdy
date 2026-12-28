@@ -356,7 +356,6 @@
     K.idleInput = idleInput;
     K.fallingInput = fallingInput;
     K.spawn = spawn;
-    K.rest = rest;
     K.unstick = unstick;
     K.CLEAR_TICKS = CLEAR_TICKS;
   }

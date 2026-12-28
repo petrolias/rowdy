@@ -1,7 +1,7 @@
 /* Hot potato: one potato, one fuse. Clear a row to throw it next door. No rows fly. Bricks: only bombs. Rowdy: all skills. */
 RowdyModes.add('potato', 3, function (K) {
   'use strict';
-  var B = K.B, H = K.H, W = K.W, isShielded = K.isShielded, randomInt = K.randomInt, sec = K.sec;
+  var B = K.B, H = K.H, W = K.W, randomInt = K.randomInt, sec = K.sec;
 
   var FIRST_BOMB = sec(B.potato.first), BOMB_GAP = sec(B.potato.gap), FUSE_START = sec(B.potato.fuse), FUSE_MIN = sec(B.potato.fuseLeast);
 
@@ -9,8 +9,6 @@ RowdyModes.add('potato', 3, function (K) {
 
   function chooseBombHolder(match) {
     var living = match.players.filter(function (p) { return p.alive; });
-    var open = living.filter(function (p) { return !isShielded(match, p); });
-    if (open.length) living = open;
     if (match.bomb.nextTick !== FIRST_BOMB) { // every later bomb goes to the lowest stack
       var low = Math.min.apply(null, living.map(stackHeight));
       living = living.filter(function (p) { return stackHeight(p) === low; });
@@ -33,18 +31,12 @@ RowdyModes.add('potato', 3, function (K) {
     player.stats.created += rows;
     player.stats.voided += rows - accepted;
     bomb.booms++;
-    if (isShielded(match, player)) {
-      player.stats.blocked += accepted;
-      events.push({ type: 'boom', p: player.id, rows: 0 });
-      events.push({ type: 'blocked', p: player.id, kind: 'junk', amount: accepted });
-    } else {
-      K.queueJunk(player, accepted, null, match.tick);
-      events.push({ type: 'boom', p: player.id, rows: accepted });
-    }
+    K.queueJunk(player, accepted, null, match.tick);
+    events.push({ type: 'boom', p: player.id, rows: accepted });
     removeBomb(match);
   }
 
-  // To the next living rival without a shield; if there is none it stays where it is.
+  // To the next living rival.
   // A boomerang throws it straight back.
   function passBomb(match, holder, events) {
     var bomb = match.bomb, n = match.players.length;
@@ -52,10 +44,6 @@ RowdyModes.add('potato', 3, function (K) {
     for (var k = 1; k < n; k++) {
       var j = (holder + k) % n, rival = match.players[j];
       if (!rival.alive) continue;
-      if (isShielded(match, rival)) {
-        events.push({ type: 'blocked', p: j, kind: 'potato', amount: bomb.fuse });
-        continue;
-      }
       match.players[holder].stats.sent++;
       events.push({ type: 'attack', p: holder, to: j, kind: 'potato', amount: bomb.fuse });
       if (!K.boomerang(match, rival, holder, 'potato', events)) bomb.holder = j;

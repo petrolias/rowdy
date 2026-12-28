@@ -29,7 +29,7 @@
     var K = {
       game: game, B: B, sec: sec, ACTION: ACTION, W: game.w, H: game.h, HIDDEN: 4, TICK_HZ: 60,
       SOLID: CELL.SOLID, JUNK_BASE: CELL.JUNK, POTATO_JUNK: CELL.POTATO,
-      WAIT_TICKS: 6, CLEAR_TICKS: 18, LIFE_WAIT_TICKS: sec(B.lives.pause)
+      WAIT_TICKS: 6, CLEAR_TICKS: 18
     };
     K.addScore = function (match, player, points) {
       if (match.shared) match.score += points;
@@ -49,7 +49,7 @@
     modeList.forEach(function (mode) { RULES[mode.id] = mode; });
     var MODES = modeList.map(function (mode) { return mode.id; });
 
-    var H = K.H, W = K.W, HIDDEN = K.HIDDEN, LEVEL_TICKS = sec(B.fall.levelEvery), MAX_LIVES = B.lives.most;
+    var H = K.H, W = K.W, HIDDEN = K.HIDDEN, LEVEL_TICKS = sec(B.fall.levelEvery);
 
     // ---------- match ----------
 
@@ -78,7 +78,7 @@
       var seed = match.seed;
       var player = {
         id: id, alive: true, place: null, easy: easy,
-        score: 0, lives: match.hearts, nextGoods: [], shieldUntil: 0,
+        score: 0, nextGoods: [],
         effects: { rush: null, cloud: null, press: null },
         piece: null, next: [], state: 'wait', timer: 0,
         clearRows: [], streak: 0, target: match.shared ? null : (id + 1) % count,
@@ -86,7 +86,7 @@
         motion: {
           fall: 0, lock: 0, resets: B.fall.lockMoves, lowest: 0, spawnTick: 0, lockTick: 0,
           softArmed: false, down: 0, dir: 0, charge: 0, buffer: 0, slot: null,
-          doomed: false, overflow: false,
+          doomed: false,
           plain: match.blocks === 'plain', drawn: 0, rngGood: (seed ^ 0x2545F491) >>> 0
         },
         bag: [], rngPiece: seed >>> 0, rngHole: (seed ^ 0x9E3779B9) >>> 0,
@@ -113,20 +113,17 @@
       if (typeof list === 'number') list = Array.apply(null, Array(list)).map(function () { return {}; });
       if (!Array.isArray(list) || list.length < rules.seats[0] || list.length > rules.seats[1]) fail(rules.seats.join(' to ') + ' players');
       if (!isWhole(config.seed, 4294967295)) fail('seed must be a uint32');
-      var lives = config.lives === undefined ? MAX_LIVES : config.lives;
-      if (!isWhole(lives, MAX_LIVES) || lives < 1) fail('lives must be 1 to ' + MAX_LIVES);
       var match = {
         v: 2, mode: config.mode, seed: config.seed, tick: 0, level: 0, over: false, winner: null,
         squeeze: false, nextSqueezeTick: rules.squeezeAt || -1,
         handling: readHandling(config.handling), skills: config.skills !== false,
-        blocks: config.blocks === 'plain' ? 'plain' : 'all', hearts: lives,
+        blocks: config.blocks === 'plain' ? 'plain' : 'all',
         rngMode: (config.seed ^ 0x5851F42D) >>> 0,
         bomb: null, shared: null, score: 0, rows: 0, players: []
       };
       if (rules.together) {
         match.shared = emptyField(B.coop.cols);
         match.shared.cols = B.coop.cols;
-        match.shared.lives = lives;
         match.shared.clearRows = [];
         match.shared.timer = 0;
         match.shared.clearBy = 0;
@@ -236,7 +233,7 @@
       rules.onTick(match, events);
       squeezeTimer(match, events);
       finishTimers(match, events);
-      rules.judge(match, events); // who lost a heart, who is out, is it over
+      rules.judge(match, events); // who is out, is it over
       return events;
     }
 

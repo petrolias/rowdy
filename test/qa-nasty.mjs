@@ -11,7 +11,7 @@ const clean = async (page, errs, tag) => { const e = await page.evaluate(() => w
 // end the current round now: every player but `win` is topped out by the engine itself
 const finish = async (p, win) => {
   await p.evaluate((w) => { const r = window.__rowdy, m = r.state().match;
-    m.players.forEach((q, i) => { if (i !== w) { q.motion.doomed = true; q.lives = 0; q.clock = q.clock === null ? null : 0; } }); r.load(m); }, win);
+    m.players.forEach((q, i) => { if (i !== w) { q.motion.doomed = true; q.clock = q.clock === null ? null : 0; } }); r.load(m); }, win);
   await tick(p, 1);
 };
 
