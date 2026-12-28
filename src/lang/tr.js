@@ -1,5 +1,4 @@
 RowdyLang.add('tr', 'Türkçe', {
-  'How to play': 'Nasıl oynanır',
   'Settings': 'Ayarlar',
   'Info': 'Bilgi',
   'Who plays?': 'Kimler oynuyor?',
@@ -17,7 +16,6 @@ RowdyLang.add('tr', 'Türkçe', {
   'Countries': 'Ülkeler',
   'Press': 'Pres',
   'Previous': 'Geri',
-  'Practice': 'Alıştırma',
   'Got it': 'Anladım',
   'Tap an arrow to move.': 'Hareket için bir oka dokun.',
   'Now turn the piece.': 'Şimdi parçayı döndür.',
@@ -160,7 +158,6 @@ RowdyLang.add('tr', 'Türkçe', {
   'Best on this device: {0}': 'Bu cihazdaki en iyi: {0}',
   'Score {0}': 'Skor {0}',
   'Level {0}': 'Seviye {0}',
-  'With friends': 'Arkadaşlarla',
   'Start a game': 'Oyun başlat',
   'Join a game': 'Oyuna katıl',
   'Your friends tap these pictures.': 'Arkadaşların bu resimlere dokunsun.',
@@ -171,5 +168,16 @@ RowdyLang.add('tr', 'Türkçe', {
   'That game is full.': 'O oyun dolu.',
   'Reload the page first.': 'Önce sayfayı yenile.',
   'The game has ended.': 'Oyun bitti.',
-  'No connection. Check the Wi-Fi.': 'Bağlantı yok. Wi-Fi’ye bak.'
+  'No connection. Check the Wi-Fi.': 'Bağlantı yok. Wi-Fi’ye bak.',
+  'Solo': 'Tek başına',
+  'Vs Computer': 'Bilgisayara karşı',
+  'Party Play': 'Parti oyunu',
+  'Link Play': 'Bağlantılı oyun',
+  'Just you': 'Sadece sen',
+  'You against the computer': 'Sen bilgisayara karşı',
+  '2 to 4 on this screen': 'Bu ekranda 2 ila 4 kişi',
+  'Each on their own device': 'Herkes kendi cihazında',
+  'Tutorial': 'Öğretici',
+  'Try it': 'Dene',
+  'How tough?': 'Ne kadar zor?'
 });

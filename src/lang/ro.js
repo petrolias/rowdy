@@ -1,5 +1,4 @@
 RowdyLang.add('ro', 'Română', {
-  'How to play': 'Cum se joacă',
   'Settings': 'Setări',
   'Info': 'Informații',
   'Who plays?': 'Cine joacă?',
@@ -17,7 +16,6 @@ RowdyLang.add('ro', 'Română', {
   'Countries': 'Țări',
   'Press': 'Presă',
   'Previous': 'Înapoi',
-  'Practice': 'Antrenament',
   'Got it': 'Am înțeles',
   'Tap an arrow to move.': 'Atinge o săgeată ca să miști.',
   'Now turn the piece.': 'Acum rotește piesa.',
@@ -160,7 +158,6 @@ RowdyLang.add('ro', 'Română', {
   'Best on this device: {0}': 'Cel mai bun pe acest dispozitiv: {0}',
   'Score {0}': 'Scor {0}',
   'Level {0}': 'Nivel {0}',
-  'With friends': 'Cu prietenii',
   'Start a game': 'Începe un joc',
   'Join a game': 'Intră într-un joc',
   'Your friends tap these pictures.': 'Prietenii tăi ating aceste poze.',
@@ -171,5 +168,16 @@ RowdyLang.add('ro', 'Română', {
   'That game is full.': 'Jocul acela e plin.',
   'Reload the page first.': 'Întâi reîncarcă pagina.',
   'The game has ended.': 'Jocul s-a terminat.',
-  'No connection. Check the Wi-Fi.': 'Fără conexiune. Verifică Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Fără conexiune. Verifică Wi-Fi.',
+  'Solo': 'Solo',
+  'Vs Computer': 'Contra calculatorului',
+  'Party Play': 'Joc în grup',
+  'Link Play': 'Joc conectat',
+  'Just you': 'Doar tu',
+  'You against the computer': 'Tu contra calculatorului',
+  '2 to 4 on this screen': 'De la 2 la 4 pe acest ecran',
+  'Each on their own device': 'Fiecare pe dispozitivul lui',
+  'Tutorial': 'Tutorial',
+  'Try it': 'Încearcă',
+  'How tough?': 'Cât de greu?'
 });

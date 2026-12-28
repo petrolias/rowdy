@@ -1,5 +1,4 @@
 RowdyLang.add('fi', 'Suomi', {
-  'How to play': 'Näin pelaat',
   'Settings': 'Asetukset',
   'Info': 'Tietoa',
   'Who plays?': 'Ketkä pelaavat?',
@@ -17,7 +16,6 @@ RowdyLang.add('fi', 'Suomi', {
   'Countries': 'Maat',
   'Press': 'Prässi',
   'Previous': 'Edellinen',
-  'Practice': 'Harjoitus',
   'Got it': 'Selvä',
   'Tap an arrow to move.': 'Napauta nuolta ja liiku.',
   'Now turn the piece.': 'Käännä nyt palikkaa.',
@@ -160,7 +158,6 @@ RowdyLang.add('fi', 'Suomi', {
   'Best on this device: {0}': 'Tämän laitteen paras: {0}',
   'Score {0}': 'Pisteet {0}',
   'Level {0}': 'Taso {0}',
-  'With friends': 'Kavereiden kanssa',
   'Start a game': 'Aloita peli',
   'Join a game': 'Liity peliin',
   'Your friends tap these pictures.': 'Kaverisi napauttavat näitä kuvia.',
@@ -171,5 +168,16 @@ RowdyLang.add('fi', 'Suomi', {
   'That game is full.': 'Peli on täynnä.',
   'Reload the page first.': 'Lataa ensin sivu uudelleen.',
   'The game has ended.': 'Peli päättyi.',
-  'No connection. Check the Wi-Fi.': 'Ei yhteyttä. Tarkista Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Ei yhteyttä. Tarkista Wi-Fi.',
+  'Solo': 'Yksin',
+  'Vs Computer': 'Tietokonetta vastaan',
+  'Party Play': 'Porukkapeli',
+  'Link Play': 'Linkkipeli',
+  'Just you': 'Vain sinä',
+  'You against the computer': 'Sinä vastaan tietokone',
+  '2 to 4 on this screen': '2–4 tällä näytöllä',
+  'Each on their own device': 'Jokainen omalla laitteellaan',
+  'Tutorial': 'Opas',
+  'Try it': 'Kokeile',
+  'How tough?': 'Kuinka vaikea?'
 });

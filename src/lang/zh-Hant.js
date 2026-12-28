@@ -1,5 +1,4 @@
 RowdyLang.add('zh-Hant', '繁體中文', {
-  'How to play': '玩法',
   'Settings': '設定',
   'Info': '說明',
   'Who plays?': '誰來玩？',
@@ -17,7 +16,6 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'Countries': '國家',
   'Press': '壓板',
   'Previous': '上一步',
-  'Practice': '練習',
   'Got it': '知道了',
   'Tap an arrow to move.': '點箭頭移動。',
   'Now turn the piece.': '現在轉動方塊。',
@@ -160,7 +158,6 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'Best on this device: {0}': '本機最高分：{0}',
   'Score {0}': '分數 {0}',
   'Level {0}': '關卡 {0}',
-  'With friends': '和朋友玩',
   'Start a game': '開一局',
   'Join a game': '加入遊戲',
   'Your friends tap these pictures.': '讓朋友點這些圖片。',
@@ -171,5 +168,16 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'That game is full.': '這局已經滿了。',
   'Reload the page first.': '請先重新整理頁面。',
   'The game has ended.': '遊戲結束了。',
-  'No connection. Check the Wi-Fi.': '連不上線，請檢查 Wi-Fi。'
+  'No connection. Check the Wi-Fi.': '連不上線，請檢查 Wi-Fi。',
+  'Solo': '單人',
+  'Vs Computer': '對戰電腦',
+  'Party Play': '派對同樂',
+  'Link Play': '連線同樂',
+  'Just you': '只有你',
+  'You against the computer': '你對戰電腦',
+  '2 to 4 on this screen': '2 到 4 人共用這個畫面',
+  'Each on their own device': '每人用自己的裝置',
+  'Tutorial': '教學',
+  'Try it': '試試看',
+  'How tough?': '要多難？'
 });

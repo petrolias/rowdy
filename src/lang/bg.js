@@ -1,5 +1,4 @@
 RowdyLang.add('bg', 'Български', {
-  'How to play': 'Как се играе',
   'Settings': 'Настройки',
   'Info': 'Информация',
   'Who plays?': 'Кой играе?',
@@ -17,7 +16,6 @@ RowdyLang.add('bg', 'Български', {
   'Countries': 'Държави',
   'Press': 'Преса',
   'Previous': 'Назад',
-  'Practice': 'Упражнение',
   'Got it': 'Разбрах',
   'Tap an arrow to move.': 'Докосни стрелка, за да местиш.',
   'Now turn the piece.': 'Сега завърти блокчето.',
@@ -160,7 +158,6 @@ RowdyLang.add('bg', 'Български', {
   'Best on this device: {0}': 'Най-добър на това устройство: {0}',
   'Score {0}': 'Точки {0}',
   'Level {0}': 'Ниво {0}',
-  'With friends': 'С приятели',
   'Start a game': 'Започни игра',
   'Join a game': 'Влез в игра',
   'Your friends tap these pictures.': 'Приятелите ти докосват тези картинки.',
@@ -171,5 +168,16 @@ RowdyLang.add('bg', 'Български', {
   'That game is full.': 'Тази игра е пълна.',
   'Reload the page first.': 'Първо презареди страницата.',
   'The game has ended.': 'Играта свърши.',
-  'No connection. Check the Wi-Fi.': 'Няма връзка. Провери Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Няма връзка. Провери Wi-Fi.',
+  'Solo': 'Соло',
+  'Vs Computer': 'Срещу компютъра',
+  'Party Play': 'Парти игра',
+  'Link Play': 'Свързана игра',
+  'Just you': 'Само ти',
+  'You against the computer': 'Ти срещу компютъра',
+  '2 to 4 on this screen': '2 до 4 на този екран',
+  'Each on their own device': 'Всеки на своето устройство',
+  'Tutorial': 'Урок',
+  'Try it': 'Опитай',
+  'How tough?': 'Колко трудно?'
 });

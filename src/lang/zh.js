@@ -1,5 +1,4 @@
 RowdyLang.add('zh', '简体中文', {
-  'How to play': '玩法',
   'Settings': '设置',
   'Info': '说明',
   'Who plays?': '谁来玩？',
@@ -17,7 +16,6 @@ RowdyLang.add('zh', '简体中文', {
   'Countries': '国家',
   'Press': '压板',
   'Previous': '上一步',
-  'Practice': '练习',
   'Got it': '知道了',
   'Tap an arrow to move.': '点箭头移动。',
   'Now turn the piece.': '现在转动方块。',
@@ -160,7 +158,6 @@ RowdyLang.add('zh', '简体中文', {
   'Best on this device: {0}': '本机最高分：{0}',
   'Score {0}': '分数 {0}',
   'Level {0}': '关卡 {0}',
-  'With friends': '和朋友玩',
   'Start a game': '开一局',
   'Join a game': '加入游戏',
   'Your friends tap these pictures.': '让朋友点这些图片。',
@@ -171,5 +168,16 @@ RowdyLang.add('zh', '简体中文', {
   'That game is full.': '这局已经满了。',
   'Reload the page first.': '请先刷新页面。',
   'The game has ended.': '游戏结束了。',
-  'No connection. Check the Wi-Fi.': '连接不上，请检查 Wi-Fi。'
+  'No connection. Check the Wi-Fi.': '连接不上，请检查 Wi-Fi。',
+  'Solo': '单人',
+  'Vs Computer': '对战电脑',
+  'Party Play': '聚会同乐',
+  'Link Play': '联机同乐',
+  'Just you': '只有你',
+  'You against the computer': '你对战电脑',
+  '2 to 4 on this screen': '2 到 4 人共用这个屏幕',
+  'Each on their own device': '每人用自己的设备',
+  'Tutorial': '教学',
+  'Try it': '试一试',
+  'How tough?': '要多难？'
 });

@@ -18,8 +18,16 @@ export async function open(browser, w, h, opts = {}) {
 }
 // walks the cards from Home as far as the choices given: { players, place, game, blocks }. With blocks, the match opens
 export async function toCards(page, c = {}) {
-  await page.locator('#play').click();
-  if (c.players) await page.locator(`[data-players="${c.players}"]`).click();
+  // the card of Home: by the players asked for, else the one of the last choices
+  const now = await page.evaluate(() => {
+    if (window.__rowdy) return window.__rowdy.state().settings;
+    let kept = {};
+    try { kept = JSON.parse(localStorage.getItem('rowdy.v1')) || {}; } catch { /* broken storage: the first choices */ }
+    return Object.assign({ solo: true, cpu: 'easy' }, kept);
+  });
+  const one = c.players ? c.players === 1 : now.solo;
+  await page.locator(one ? (now.cpu === 'none' ? '#waySolo' : '#wayCpu') : '#wayParty').click();
+  if (c.players > 1) await page.locator(`[data-players="${c.players}"]`).click();
   await page.locator('#next').click();
   const place = c.place || 'city';
   if (!await page.locator(`.pick[data-place="${place}"]`).count()) {

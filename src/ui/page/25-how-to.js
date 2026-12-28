@@ -31,7 +31,7 @@
     sheet.at = null;
     card.textContent = '';
     card.className = 'card how-all';
-    el('h2', '', card, 'How to play').id = 'sheetTitle';
+    el('h2', '', card, 'Tutorial').id = 'sheetTitle';
     var games = el('div', 'how-tiles', card);
     if (SKILLS.length) el('h3', '', card, 'Skills');
     var skills = el('div', 'how-tiles', card);
@@ -44,7 +44,7 @@
       tiles.push(b);
     });
     var row = el('div', 'actions row', card);
-    var practice = button('btn', row, 'Practice');
+    var practice = button('btn', row, 'Try it');
     practice.id = 'openTutorial';
     practice.addEventListener('click', function () { openTutorial(practice); });
     button('btn ink', row, 'Close').addEventListener('click', closeSheet);

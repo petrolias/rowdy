@@ -1,5 +1,4 @@
 RowdyLang.add('ru', 'Русский', {
-  'How to play': 'Как играть',
   'Settings': 'Настройки',
   'Info': 'Инфо',
   'Who plays?': 'Кто играет?',
@@ -17,7 +16,6 @@ RowdyLang.add('ru', 'Русский', {
   'Countries': 'Страны',
   'Press': 'Пресс',
   'Previous': 'Назад',
-  'Practice': 'Тренировка',
   'Got it': 'Понятно',
   'Tap an arrow to move.': 'Нажми стрелку, чтобы двигать.',
   'Now turn the piece.': 'Теперь поверни фигуру.',
@@ -160,7 +158,6 @@ RowdyLang.add('ru', 'Русский', {
   'Best on this device: {0}': 'Лучший на этом устройстве: {0}',
   'Score {0}': 'Счёт {0}',
   'Level {0}': 'Уровень {0}',
-  'With friends': 'С друзьями',
   'Start a game': 'Начать игру',
   'Join a game': 'Войти в игру',
   'Your friends tap these pictures.': 'Друзья нажимают на эти картинки.',
@@ -171,5 +168,16 @@ RowdyLang.add('ru', 'Русский', {
   'That game is full.': 'Эта игра заполнена.',
   'Reload the page first.': 'Сначала обнови страницу.',
   'The game has ended.': 'Игра закончилась.',
-  'No connection. Check the Wi-Fi.': 'Нет связи. Проверь Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Нет связи. Проверь Wi-Fi.',
+  'Solo': 'Соло',
+  'Vs Computer': 'Против компьютера',
+  'Party Play': 'Игра компанией',
+  'Link Play': 'Игра по сети',
+  'Just you': 'Только ты',
+  'You against the computer': 'Ты против компьютера',
+  '2 to 4 on this screen': 'От 2 до 4 на этом экране',
+  'Each on their own device': 'Каждый на своём устройстве',
+  'Tutorial': 'Обучение',
+  'Try it': 'Попробуй',
+  'How tough?': 'Насколько сложно?'
 });

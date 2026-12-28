@@ -28,7 +28,7 @@ const scene = (page, settings, play = true) => page.evaluate(([s, go]) => {
   await page.locator('#openSettings').click();
   await shot(page, 'setup-more-1280x720');
   await page.locator('#settingsDone').click();
-  await page.locator('#play').click();
+  await page.locator('#wayParty').click();
   await page.locator('[data-players="4"]').click();
   await page.locator('.who-card[data-seat="0"]').click();
   await page.locator('.card.picker').waitFor();
@@ -44,7 +44,7 @@ const scene = (page, settings, play = true) => page.evaluate(([s, go]) => {
   await page.locator('#openKeys').tap();
   await shot(page, 'keys-390x700');
   await page.goto(page_url);
-  await page.locator('#play').tap();
+  await page.locator('#wayParty').tap();
   await page.locator('[data-players="3"]').tap();
   await page.locator('.who-card[data-seat="2"]').tap();
   await page.locator('.card.picker').waitFor();

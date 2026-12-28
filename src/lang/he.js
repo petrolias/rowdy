@@ -1,5 +1,4 @@
 RowdyLang.add('he', 'עברית', {
-  'How to play': 'איך משחקים',
   'Settings': 'הגדרות',
   'Info': 'מידע',
   'Who plays?': 'מי משחק?',
@@ -17,7 +16,6 @@ RowdyLang.add('he', 'עברית', {
   'Countries': 'מדינות',
   'Press': 'מכבש',
   'Previous': 'הקודם',
-  'Practice': 'תרגול',
   'Got it': 'הבנתי',
   'Tap an arrow to move.': 'געו בחץ כדי לזוז.',
   'Now turn the piece.': 'עכשיו סובבו את החלק.',
@@ -160,7 +158,6 @@ RowdyLang.add('he', 'עברית', {
   'Best on this device: {0}': 'השיא במכשיר הזה: {0}',
   'Score {0}': 'ניקוד {0}',
   'Level {0}': 'שלב {0}',
-  'With friends': 'עם חברים',
   'Start a game': 'התחלת משחק',
   'Join a game': 'הצטרפות למשחק',
   'Your friends tap these pictures.': 'החברים לוחצים על התמונות האלה.',
@@ -171,5 +168,16 @@ RowdyLang.add('he', 'עברית', {
   'That game is full.': 'המשחק הזה מלא.',
   'Reload the page first.': 'קודם טענו מחדש את הדף.',
   'The game has ended.': 'המשחק נגמר.',
-  'No connection. Check the Wi-Fi.': 'אין חיבור. בדקו את ה-Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'אין חיבור. בדקו את ה-Wi-Fi.',
+  'Solo': 'סולו',
+  'Vs Computer': 'נגד המחשב',
+  'Party Play': 'משחק מסיבה',
+  'Link Play': 'משחק מקושר',
+  'Just you': 'רק אתם',
+  'You against the computer': 'אתם נגד המחשב',
+  '2 to 4 on this screen': '2 עד 4 על המסך הזה',
+  'Each on their own device': 'כל אחד במכשיר שלו',
+  'Tutorial': 'הדרכה',
+  'Try it': 'נסו',
+  'How tough?': 'כמה קשה?'
 });

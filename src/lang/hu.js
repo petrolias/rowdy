@@ -1,5 +1,4 @@
 RowdyLang.add('hu', 'Magyar', {
-  'How to play': 'Hogyan játsszunk',
   'Settings': 'Beállítások',
   'Info': 'Infó',
   'Who plays?': 'Ki játszik?',
@@ -17,7 +16,6 @@ RowdyLang.add('hu', 'Magyar', {
   'Countries': 'Országok',
   'Press': 'Prés',
   'Previous': 'Előző',
-  'Practice': 'Gyakorlás',
   'Got it': 'Értem',
   'Tap an arrow to move.': 'Koppints egy nyílra a mozgáshoz.',
   'Now turn the piece.': 'Most fordítsd el a kockát.',
@@ -160,7 +158,6 @@ RowdyLang.add('hu', 'Magyar', {
   'Best on this device: {0}': 'Legjobb ezen az eszközön: {0}',
   'Score {0}': 'Pont {0}',
   'Level {0}': 'Szint {0}',
-  'With friends': 'Barátokkal',
   'Start a game': 'Játék indítása',
   'Join a game': 'Csatlakozás',
   'Your friends tap these pictures.': 'A barátaid ezekre a képekre koppintanak.',
@@ -171,5 +168,16 @@ RowdyLang.add('hu', 'Magyar', {
   'That game is full.': 'Ez a játék megtelt.',
   'Reload the page first.': 'Előbb töltsd újra az oldalt.',
   'The game has ended.': 'A játék véget ért.',
-  'No connection. Check the Wi-Fi.': 'Nincs kapcsolat. Nézd meg a Wi-Fi-t.'
+  'No connection. Check the Wi-Fi.': 'Nincs kapcsolat. Nézd meg a Wi-Fi-t.',
+  'Solo': 'Egyedül',
+  'Vs Computer': 'Gép ellen',
+  'Party Play': 'Parti játék',
+  'Link Play': 'Összekötött játék',
+  'Just you': 'Csak te',
+  'You against the computer': 'Te a gép ellen',
+  '2 to 4 on this screen': '2–4 játékos ezen a képernyőn',
+  'Each on their own device': 'Mindenki a saját eszközén',
+  'Tutorial': 'Útmutató',
+  'Try it': 'Próbáld ki',
+  'How tough?': 'Milyen nehéz?'
 });

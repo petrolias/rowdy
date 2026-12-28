@@ -1,5 +1,4 @@
 RowdyLang.add('ja', '日本語', {
-  'How to play': 'あそびかた',
   'Settings': 'せってい',
   'Info': 'じょうほう',
   'Who plays?': 'だれがあそぶ？',
@@ -17,7 +16,6 @@ RowdyLang.add('ja', '日本語', {
   'Countries': 'くに',
   'Press': 'プレス',
   'Previous': 'まえへ',
-  'Practice': 'れんしゅう',
   'Got it': 'わかった',
   'Tap an arrow to move.': 'やじるしをタップして動かそう。',
   'Now turn the piece.': 'つぎはピースを回そう。',
@@ -160,7 +158,6 @@ RowdyLang.add('ja', '日本語', {
   'Best on this device: {0}': 'この端末のベスト: {0}',
   'Score {0}': 'スコア {0}',
   'Level {0}': 'レベル {0}',
-  'With friends': 'ともだちと',
   'Start a game': 'ゲームをはじめる',
   'Join a game': 'ゲームにはいる',
   'Your friends tap these pictures.': 'ともだちにこの絵をおしてもらおう。',
@@ -171,5 +168,16 @@ RowdyLang.add('ja', '日本語', {
   'That game is full.': 'そのゲームはいっぱいです。',
   'Reload the page first.': 'ページを読みこみなおしてね。',
   'The game has ended.': 'ゲームはおわりました。',
-  'No connection. Check the Wi-Fi.': 'つながりません。Wi-Fiを見てね。'
+  'No connection. Check the Wi-Fi.': 'つながりません。Wi-Fiを見てね。',
+  'Solo': 'ひとり',
+  'Vs Computer': 'コンピューター戦',
+  'Party Play': 'パーティープレイ',
+  'Link Play': 'リンクプレイ',
+  'Just you': 'きみだけ',
+  'You against the computer': 'きみ対コンピューター',
+  '2 to 4 on this screen': 'この画面で2～4人',
+  'Each on their own device': 'それぞれの端末で',
+  'Tutorial': 'チュートリアル',
+  'Try it': 'ためす',
+  'How tough?': 'つよさは？'
 });

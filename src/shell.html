@@ -15,14 +15,20 @@
   <section id="home">
     <h1>Rowdy Bricks</h1>
     <div class="facade" id="facade" aria-hidden="true"></div>
-    <button type="button" class="btn ink big" id="play">Play</button>
+    <div class="ways">
+      <button type="button" class="way" id="waySolo"><span class="art"></span><b>Solo</b><small>Just you</small></button>
+      <button type="button" class="way" id="wayCpu"><span class="art"></span><b>Vs Computer</b><small>You against the computer</small></button>
+      <button type="button" class="way" id="wayParty"><span class="art"></span><b>Party Play</b><small>2 to 4 on this screen</small></button>
+      <button type="button" class="way" id="openFriends" hidden><span class="art"></span><b>Link Play</b><small>Each on their own device</small></button>
+    </div>
     <div class="homerow">
-      <button type="button" class="btn" id="openFriends" hidden>With friends</button>
-      <button type="button" class="btn" id="quick">Quick play</button>
-      <button type="button" class="btn" id="openHow">How to play</button>
-      <button type="button" class="btn icon-only" id="openScores" aria-label="Best scores"><i data-icon="trophy"></i></button>
-      <button type="button" class="btn" id="openSettings"><i data-icon="gear"></i>Settings</button>
-      <button type="button" class="btn" id="openInfo"><i data-icon="question"></i>Info</button>
+      <button type="button" class="btn" id="quick"><i data-pic="quick"></i><span>Quick play</span></button>
+      <button type="button" class="btn" id="openHow"><i data-pic="tutorial"></i><span>Tutorial</span></button>
+    </div>
+    <div class="homerow">
+      <button type="button" class="btn icon-only" id="openScores" aria-label="Best scores"><i data-pic="trophy"></i></button>
+      <button type="button" class="btn icon-only" id="openSettings" aria-label="Settings"><i data-pic="wrench"></i></button>
+      <button type="button" class="btn icon-only" id="openInfo" aria-label="Info"><i data-pic="info"></i></button>
     </div>
   </section>
   <section id="cards" hidden>

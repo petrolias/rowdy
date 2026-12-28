@@ -198,27 +198,8 @@
       pathsSvg([symbolD(i)]) + '</svg>';
   }
 
-  function potSvg(bloom) {
-    var s = '';
-    if (bloom) {
-      s += '<path d="M12 13V8" stroke="' + INK + '" stroke-width="2.4" fill="none"/>' +
-        '<path d="M12 12Q7 12.5 6.5 8.5Q11 8 12 12Z" fill="#2F8F74" stroke="' + INK + '" stroke-width="1.2" stroke-linejoin="round"/>' +
-        '<g fill="#F78FC4" stroke="' + INK + '" stroke-width="1.3">' +
-        '<circle cx="12" cy="3.6" r="2.7"/><circle cx="15.2" cy="6" r="2.7"/><circle cx="14" cy="9.4" r="2.7"/>' +
-        '<circle cx="10" cy="9.4" r="2.7"/><circle cx="8.8" cy="6" r="2.7"/></g>' +
-        '<circle cx="12" cy="6.7" r="2.3" fill="#FFDD55" stroke="' + INK + '" stroke-width="1.2"/>';
-    }
-    s += '<g stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round">' +
-      '<path d="M5.5 15.5H18.5L16.8 23H7.2Z" fill="#D9713F"/>' +
-      '<path d="M4 12.2H20V15.8H4Z" fill="#EE9460"/></g>';
-    return s;
-  }
-
   function icon(name, size) {
     var n = +size || 24;
-    if (name === 'pot' || name === 'bloom') {
-      return svgOpen('0 0 24 24', n, n) + potSvg(name === 'bloom') + '</svg>';
-    }
     // a skill may have a flat icon too: its own paths, or the name of one above
     var own = looks().skill[name], paths = own && own.flat ? (typeof own.flat === 'string' ? ICONS[own.flat] : own.flat) : ICONS[name];
     return svgOpen('0 0 24 24', n, n, ' fill="currentColor"') + pathsSvg(paths || ICONS.box) + '</svg>';

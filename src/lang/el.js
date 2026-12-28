@@ -1,5 +1,4 @@
 RowdyLang.add('el', 'Ελληνικά', {
-  'How to play': 'Πώς παίζεται',
   'Settings': 'Ρυθμίσεις',
   'Info': 'Πληροφορίες',
   'Who plays?': 'Ποιοι παίζουν;',
@@ -17,7 +16,6 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Countries': 'Χώρες',
   'Press': 'Πρέσα',
   'Previous': 'Προηγούμενο',
-  'Practice': 'Εξάσκηση',
   'Got it': 'Το κατάλαβα',
   'Tap an arrow to move.': 'Πάτα ένα βέλος για να κινηθείς.',
   'Now turn the piece.': 'Τώρα γύρισε το κομμάτι.',
@@ -160,7 +158,6 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Best on this device: {0}': 'Καλύτερο σε αυτή τη συσκευή: {0}',
   'Score {0}': 'Σκορ {0}',
   'Level {0}': 'Επίπεδο {0}',
-  'With friends': 'Με φίλους',
   'Start a game': 'Ξεκίνα παιχνίδι',
   'Join a game': 'Μπες σε παιχνίδι',
   'Your friends tap these pictures.': 'Οι φίλοι σου πατάνε αυτές τις εικόνες.',
@@ -171,5 +168,16 @@ RowdyLang.add('el', 'Ελληνικά', {
   'That game is full.': 'Αυτό το παιχνίδι είναι γεμάτο.',
   'Reload the page first.': 'Φόρτωσε πρώτα ξανά τη σελίδα.',
   'The game has ended.': 'Το παιχνίδι τελείωσε.',
-  'No connection. Check the Wi-Fi.': 'Δεν υπάρχει σύνδεση. Δες το Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Δεν υπάρχει σύνδεση. Δες το Wi-Fi.',
+  'Solo': 'Σόλο',
+  'Vs Computer': 'Με υπολογιστή',
+  'Party Play': 'Party Play',
+  'Link Play': 'Link Play',
+  'Just you': 'Μόνο εσύ',
+  'You against the computer': 'Εσύ εναντίον του υπολογιστή',
+  '2 to 4 on this screen': '2 έως 4 σε αυτή την οθόνη',
+  'Each on their own device': 'Ο καθένας στη συσκευή του',
+  'Tutorial': 'Tutorial',
+  'Try it': 'Δοκίμασέ το',
+  'How tough?': 'Πόσο δύσκολα;'
 });
