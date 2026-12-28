@@ -1,0 +1,39 @@
+// The house rules that need only text to decide. tools/guard.mjs runs them on the repository, test/guard.test.mjs on bad examples.
+
+// Branch names of docs/WORKFLOW.md
+export function badBranch(name) {
+  if (/^(main|develop)$|^(feature|hotfix)\/\d+-[a-z0-9-]+$|^release\/\d+\.\d+\.\d+$/.test(name)) return null;
+  return `the branch "${name}" is not named feature/<issue>-<name>, hotfix/<issue>-<name> or release/<version>`;
+}
+
+// Every registration call lives in the folder of its kind
+const HOMES = [['RowdyCast.add(', 'src/characters/'], ['RowdyScenes.add(', 'src/themes/'], ['RowdyScenes.addTune(', 'src/themes/'],
+  ['RowdySkills.add(', 'src/skills/'], ['RowdyModes.add(', 'src/modes/']];
+export function misplaced(file, code) {
+  const wrong = HOMES.filter(([call, home]) => code.includes(call) && !file.startsWith(home)).map(([call, home]) => `calls ${call}…): move it to ${home}`);
+  if (file.startsWith('src/characters/') && !/^src\/characters\/(\d\d-[a-z]+\.js|_kit\.js|_template\.js\.txt)$/.test(file)) wrong.push('only <nn>-<id>.js files belong in src/characters/');
+  return wrong;
+}
+
+export const CHARACTER_GROUPS = ['brick', 'other'];
+export function badGroup(group, allowed) {
+  return allowed.includes(group) ? null : `has group "${group}": use one of ${allowed.join(', ')}`;
+}
+
+// English everywhere but the translations: the line numbers that hold Greek letters
+export function greekLines(file, text) {
+  if (file.startsWith('src/lang/') || !/\.(js|mjs|css|html|md)$/.test(file)) return [];
+  return text.split('\n').flatMap((line, i) => /[\u0370-\u03FF]/.test(line) ? [i + 1] : []);
+}
+
+// Links of a Markdown file that point to nothing. `exists` takes a path from the root of the repository.
+export function brokenLinks(file, text, exists) {
+  const prose = text.replace(/```[\s\S]*?```|`[^`\n]*`/g, '');
+  const links = [...prose.matchAll(/\]\(\s*<?([^)\s>]+)|\b(?:src|href)="([^"]+)"/g)].map(m => m[1] || m[2]);
+  return links.filter(link => {
+    if (/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(link)) return false;
+    const path = decodeURIComponent(link.split(/[#?]/)[0]);
+    const at = new URL(path.startsWith('/') ? '.' + path : path, 'file:///' + file).pathname.slice(1);
+    return !exists(at);
+  });
+}

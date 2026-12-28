@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { runInThisContext } from 'node:vm';
 import { scripts, page, styles, characters, themes, languages, rules, platforms } from '../src/files.mjs';
 import { checkSettings } from './settings-shape.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, CHARACTER_GROUPS } from './checks.mjs';
 
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
 const no = (file, what) => wrong.push(`${file}: ${what}`);
@@ -49,6 +50,8 @@ for (const [kind, call] of [['skills', 'RowdySkills.add'], ['modes', 'RowdyModes
   else if (!name.startsWith('_') && f !== 'src/modes/rivals.js' && added(f, call) + '.js' !== name) no(f, 'is named after the id it adds with ' + call);
 }
 
+for (const f of code) if (f.endsWith('.js') || f.endsWith('.txt')) for (const what of misplaced(f, strip(read(f)))) no(f, what);
+
 // 3. Nothing from other sites, nothing about the player leaves the device
 for (const f of code) if (f.endsWith('.js') || f.endsWith('.css') || f.endsWith('.html')) {
   const text = strip(read(f)).replace(/http:\/\/www\.w3\.org\/\S+/g, '');
@@ -73,10 +76,12 @@ for (const f of [...languages, 'core/music.js', ...characters, ...themes]) {
 if (raw.theme.length !== globalThis.RowdyScenes.LIST.length || raw.character.length !== globalThis.RowdyCast.LIST.length) no('tools/guard.mjs', 'did not see every theme and character');
 const NEEDS = {
   theme: 'id name group tokens look pet back front backdrop picture closed winnerBack winnerFront junk solid',
-  character: 'id name color light ink pattern symbol figure'
+  character: 'id name group color light ink pattern symbol figure'
 };
 for (const kind in NEEDS) for (const d of raw[kind]) for (const k of NEEDS[kind].split(' ')) if (d[k] === undefined) no(kind + ' ' + d.id, 'has no "' + k + '"');
 const S = globalThis.RowdyScenes, Cast = globalThis.RowdyCast, Music = globalThis.RowdyMusic;
+const GROUPS = { theme: S.GROUPS.map(g => g.id), character: CHARACTER_GROUPS };
+for (const kind in GROUPS) for (const d of raw[kind]) { const what = badGroup(d.group, GROUPS[kind]); if (what) no(kind + ' ' + d.id, what); }
 const light = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
 const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const seen = new Set();
@@ -101,7 +106,18 @@ let settings = null;
 try { settings = JSON.parse(read('src/balance/balance.json')); } catch (e) { no('src/balance/balance.json', 'does not parse: ' + e.message); }
 if (settings) for (const what of checkSettings(settings, read('src/balance/README.md'))) no('src/balance/balance.json', what);
 
-// 8. The version is written down
+// 8. English everywhere but src/lang, and every link in a Markdown file leads somewhere
+const all = readdirSync(root, { withFileTypes: true }).filter(e => !['node_modules', '.git', 'build', '.vercel'].includes(e.name))
+  .flatMap(e => e.isDirectory() ? walk(e.name) : [e.name]).filter(f => !f.includes('node_modules/'));
+for (const f of all) if (/\.(js|mjs|css|html|md)$/.test(f)) {
+  const text = read(f);
+  for (const line of greekLines(f, text)) no(f + ':' + line, 'Greek letters: write English, or move the words to src/lang/');
+  if (f.endsWith('.md')) for (const link of brokenLinks(f, text, at => existsSync(new URL(at, root)))) no(f, 'links to a file that is not there: ' + link);
+}
+// On a GitHub pull request the branch has a name to check
+if (process.env.GITHUB_HEAD_REF && badBranch(process.env.GITHUB_HEAD_REF)) no('branch', badBranch(process.env.GITHUB_HEAD_REF));
+
+// 9. The version is written down
 const version = JSON.parse(read('package.json')).version;
 if (!read('CHANGELOG.md').includes('## ' + version)) no('CHANGELOG.md', 'says nothing about version ' + version);
 if (walk('.').some(f => /\.bundle$/.test(f) && !f.includes('node_modules'))) no('.', 'the old-versions bundle must not go to GitHub');

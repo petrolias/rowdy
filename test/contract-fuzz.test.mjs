@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
 import { E } from './board.mjs';
+import { isMainThread } from 'node:worker_threads';
+import { sideBySide } from './pool.mjs';
 
 const ROUNDS = Math.max(1, +(process.env.FUZZ || 40));
 const L = 1, R = 2, SOFT = 4, SLAM = 8, TURN = 16;
@@ -22,7 +24,7 @@ const SHAPES = BOX.map(b => {
   return out;
 });
 const EVENTS = ['spawn','move','turn','slam','lock','clear','attack','sentRows','blocked','junkLand','gotSkill','useSkill','effectStart','effectEnd','boomerang','bomb','bombNew','fuseCut','boom','squeezeStart','squeezeRow','levelUp','out','matchEnd'];
-const seen = {}, kinds = {};
+const seen = {}, kinds = {}, seenAll = {}, kindsAll = {};
 
 function collides(board, type, rot, x, y) {
   for (const [dx, dy] of SHAPES[type][rot]) {
@@ -35,9 +37,9 @@ function walk(v, path) {
   if (typeof v === 'number') { if (!Number.isFinite(v)) assert.fail('non-finite at ' + path); return; }
   if (v === null || typeof v === 'boolean' || typeof v === 'string') return;
   if (typeof v !== 'object') assert.fail(typeof v + ' at ' + path);
-  if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) walk(v[i], path); return; }
+  if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) { const x = v[i]; if (typeof x !== 'number' || x - x !== 0) walk(x, path); } return; }
   if (Object.getPrototypeOf(v) !== Object.prototype) assert.fail('class instance at ' + path);
-  for (const k in v) walk(v[k], k);
+  for (const k in v) { const x = v[k]; if (typeof x !== 'number' || x - x !== 0) walk(x, k); }
 }
 
 // greedy bot: best (rot, x) by a simple board score
@@ -138,10 +140,10 @@ function check(m, ev, prev) {
       if (!(Number.isInteger(l) && l >= 0 && l < 32 && (v || !l))) assert.fail(`links ${l} on cell ${v} at ${c % 10},${c / 10 | 0}`);
       if (l & 15) {
         const x = c % 10, y = c / 10 | 0;
-        if (l & 1) assert.ok(y > 0 && pl.links[c - 10] & 4 && pl.board[c - 10], `bad up link ${x},${y}`);
-        if (l & 2) assert.ok(x < 9 && pl.links[c + 1] & 8 && pl.board[c + 1], `bad right link ${x},${y}`);
-        if (l & 4) assert.ok(y < 21 && pl.links[c + 10] & 1 && pl.board[c + 10], `bad down link ${x},${y}`);
-        if (l & 8) assert.ok(x > 0 && pl.links[c - 1] & 2 && pl.board[c - 1], `bad left link ${x},${y}`);
+        if (l & 1) if (!(y > 0 && pl.links[c - 10] & 4 && pl.board[c - 10])) assert.fail(`bad up link ${x},${y}`);
+        if (l & 2) if (!(x < 9 && pl.links[c + 1] & 8 && pl.board[c + 1])) assert.fail(`bad right link ${x},${y}`);
+        if (l & 4) if (!(y < 21 && pl.links[c + 10] & 1 && pl.board[c + 10])) assert.fail(`bad down link ${x},${y}`);
+        if (l & 8) if (!(x > 0 && pl.links[c - 1] & 2 && pl.board[c - 1])) assert.fail(`bad left link ${x},${y}`);
       }
     }
     assert.ok(['falling', 'wait', 'clearing', 'out'].includes(pl.state), 'state ' + pl.state);
@@ -149,7 +151,7 @@ function check(m, ev, prev) {
       assert.ok(pl.piece, 'falling without a piece');
       const q = pl.piece;
       assert.ok(q.type >= 1 && q.type <= 9 && q.type >= 1 && q.rot >= 0 && q.rot <= 3, 'piece');
-      assert.ok(!collides(pl.board, q.type, q.rot, q.x, q.y), `piece overlaps or out of bounds ${JSON.stringify(q)}`);
+      if (collides(pl.board, q.type, q.rot, q.x, q.y)) assert.fail(`piece overlaps or out of bounds ${JSON.stringify(q)}`);
       for (let y = 0; y < 22; y++) {
         let full = true;
         for (let x = 0; x < 10; x++) { const v = pl.board[y * 10 + x]; if (!v || v === 20) { full = false; break; } }
@@ -165,13 +167,13 @@ function check(m, ev, prev) {
       assert.ok(pl.boardRev >= was.boardRev);
     }
     const s = pl.stats;
-    for (const k in s) assert.ok(Number.isInteger(s[k]) && s[k] >= 0, `stats.${k} = ${s[k]}`);
+    for (const k in s) if (!(Number.isInteger(s[k]) && s[k] >= 0)) assert.fail(`stats.${k} = ${s[k]}`);
     const queued = pl.queue.reduce((a, q) => a + q.rows, 0);
-    for (const q of pl.queue) assert.ok(q.rows > 0 && (q.from === null || isP(q.from, n)), 'queue entry ' + JSON.stringify(q));
-    assert.strictEqual(s.created, s.landed + s.blocked + s.voided + queued, `junk accounting of ${i}: ${JSON.stringify(s)} queued ${queued}`);
+    for (const q of pl.queue) if (!(q.rows > 0 && (q.from === null || isP(q.from, n)))) assert.fail('queue entry ' + JSON.stringify(q));
+    if (s.created !== s.landed + s.blocked + s.voided + queued) assert.fail(`junk accounting of ${i}: ${JSON.stringify(s)} queued ${queued}`);
     assert.ok(pl.pocket.length <= 3, 'pocket');
     if (m.mode === 'battle') assert.ok(queued <= 12, 'queue over cap');
-    assert.strictEqual(filled, s.cellsLocked + s.cellsAdded - s.cellsRemoved, `cell accounting of ${i}: filled ${filled} ${JSON.stringify(s)}`);
+    if (filled !== s.cellsLocked + s.cellsAdded - s.cellsRemoved) assert.fail(`cell accounting of ${i}: filled ${filled} ${JSON.stringify(s)}`);
     if (m.over && pl.alive) assert.strictEqual(pl.place, 1, 'survivor place');
     else assert.strictEqual(pl.alive, pl.place === null, 'alive/place');
     if (!pl.alive) {
@@ -199,40 +201,46 @@ function check(m, ev, prev) {
 }
 const snap = m => m.players.map(p => ({ board: p.board.slice(), boardRev: p.boardRev, state: p.state, alive: p.alive, place: p.place }));
 
+const cases = [];
+for (const mode of ['battle', 'clock', 'potato']) for (const count of [2, 3, 4]) for (const easy of [false, true]) cases.push({ mode, count, easy });
 let totalRounds = 0, totalTicks = 0, longest = 0;
-for (const mode of ['battle', 'clock', 'potato']) for (const count of [2, 3, 4]) for (const easy of [false, true]) {
-  test(`fuzz ${mode} ${count}p easy=${easy} x${ROUNDS}`, () => {
-    for (let round = 0; round < ROUNDS; round++) {
-      const seed = (Math.imul(round + 1, 2654435761) ^ Math.imul(count * 8 + mode.length * 2 + (easy ? 1 : 0), 40503)) >>> 0;
-      let s = seed; const rnd = n => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return (s >>> 9) % n; };
-      // drivers: mostly greedy, some all-random, all-idle and mixed tables
-      const style = ['greedy', 'slow', 'random', 'idle', 'mixed'][round % 5];
-      const drivers = [];
-      for (let i = 0; i < count; i++) drivers.push(makeDriver(style === 'mixed' ? ['greedy', 'random', 'idle'][rnd(3)] : style, rnd));
-      const handling = round % 3 === 0 ? { das: 6 + rnd(10), arr: 1 + rnd(4) } : undefined;
-      const cfg = { mode, players: Array.from({ length: count }, (_, i) => ({ easy: easy && (i % 2 === 0 || round % 2 === 0) })), seed };
-      if (handling) cfg.handling = handling;
-      const where = () => `${mode} ${count}p easy=${easy} round ${round} seed ${seed} ${style} tick ${m.tick}`;
-      const m = E.createMatch(cfg);
-      try {
-        while (!m.over) {
-          const prev = snap(m);
-          const ev = E.step(m, drivers.map((d, i) => ({ ...d(m, i), use: rnd(40) === 0 ? rnd(3) : null })));
-          check(m, ev, prev);
-          assert.ok(m.tick <= 40000, 'round did not end');
-        }
-        assert.deepStrictEqual(E.step(m, []), []);
-      } catch (err) {
-        err.message = `[${where()}] ${err.message}`;
-        throw err;
+const add = (into, from) => { for (const k in from) into[k] = (into[k] || 0) + from[k]; };
+sideBySide(import.meta.url, cases, ({ mode, count, easy }) => `fuzz ${mode} ${count}p easy=${easy} x${ROUNDS}`, ({ mode, count, easy }) => {
+  let ticks = 0, most = 0;
+  for (let round = 0; round < ROUNDS; round++) {
+    const seed = (Math.imul(round + 1, 2654435761) ^ Math.imul(count * 8 + mode.length * 2 + (easy ? 1 : 0), 40503)) >>> 0;
+    let s = seed; const rnd = n => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return (s >>> 9) % n; };
+    // drivers: mostly greedy, some all-random, all-idle and mixed tables
+    const style = ['greedy', 'slow', 'random', 'idle', 'mixed'][round % 5];
+    const drivers = [];
+    for (let i = 0; i < count; i++) drivers.push(makeDriver(style === 'mixed' ? ['greedy', 'random', 'idle'][rnd(3)] : style, rnd));
+    const handling = round % 3 === 0 ? { das: 6 + rnd(10), arr: 1 + rnd(4) } : undefined;
+    const cfg = { mode, players: Array.from({ length: count }, (_, i) => ({ easy: easy && (i % 2 === 0 || round % 2 === 0) })), seed };
+    if (handling) cfg.handling = handling;
+    const where = () => `${mode} ${count}p easy=${easy} round ${round} seed ${seed} ${style} tick ${m.tick}`;
+    const m = E.createMatch(cfg);
+    try {
+      while (!m.over) {
+        const prev = snap(m);
+        const ev = E.step(m, drivers.map((d, i) => ({ ...d(m, i), use: rnd(40) === 0 ? rnd(3) : null })));
+        check(m, ev, prev);
+        assert.ok(m.tick <= 40000, 'round did not end');
       }
-      totalRounds++; totalTicks += m.tick; longest = Math.max(longest, m.tick);
+      assert.deepStrictEqual(E.step(m, []), []);
+    } catch (err) {
+      err.message = `[${where()}] ${err.message}`;
+      throw err;
     }
-  });
-}
-test('every event type and attack kind occurred', t => {
+    ticks += m.tick; most = Math.max(most, m.tick);
+  }
+  return { rounds: ROUNDS, ticks, most, seen, kinds };
+}, r => {
+  totalRounds += r.rounds; totalTicks += r.ticks; longest = Math.max(longest, r.most);
+  add(seenAll, r.seen); add(kindsAll, r.kinds);
+});
+if (isMainThread) test('every event type and attack kind occurred', t => {
   t.diagnostic(`rounds ${totalRounds}, ticks ${totalTicks}, longest ${longest}`);
-  t.diagnostic(JSON.stringify(seen) + ' ' + JSON.stringify(kinds));
-  assert.deepStrictEqual(EVENTS.filter(e => !seen[e]), []);
-  assert.deepStrictEqual(['time', 'potato'].filter(k => !kinds[k]), []);
+  t.diagnostic(JSON.stringify(seenAll) + ' ' + JSON.stringify(kindsAll));
+  assert.deepStrictEqual(EVENTS.filter(e => !seenAll[e]), []);
+  assert.deepStrictEqual(['time', 'potato'].filter(k => !kindsAll[k]), []);
 });

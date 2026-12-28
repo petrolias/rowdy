@@ -1,6 +1,6 @@
 {
   "framework": null,
   "installCommand": "npm install",
-  "buildCommand": "node tools/guard.mjs && node --test test/*.test.mjs && node build.mjs",
+  "buildCommand": "npm test && node build.mjs",
   "outputDirectory": "build"
 }
