@@ -1,6 +1,16 @@
-# Τι έχει φτιαχτεί
+# What has been built
 
-Κάθε νέο πράγμα φτιάχνεται σε δικό του branch με όνομα `feature/...`. Μπαίνει στο `main`, άρα και online, μόνο όταν το εγκρίνει ο ιδιοκτήτης. Ό,τι είναι σε `feature/...` branch περιμένει έγκριση. Η έκδοση φαίνεται στο κάτω μέρος της αρχικής σελίδας, και οι δοκιμαστικές εκδόσεις γράφουν δίπλα και το branch τους.
+Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page; test versions also show their branch next to it.
+
+## 4.4.0
+- No hearts: one game is one run. A rematch keeps the score on the end screen.
+- New skills are explained before a game starts.
+- Bigger score, and best scores.
+- A character for every brick shape, new and renamed characters, and famimu the dinosaur, in two sections.
+- Hot potato: with Bricks it goes to the next player, with Rowdy to a random one. The game says so before it starts.
+- The faint China picture inside the player windows is drawn again.
+- All settings for how the game feels are in one file.
+- For the builders: faster tests, more checks, clearer documents, GitHub Flow instead of git flow, a list of everything we use and the font licences.
 
 ## 4.3.1
 - Beat the clock and Hot potato: cleared rows no longer fall on a rival.
@@ -41,19 +51,18 @@
 - Language packs for 30 languages, English first.
 - Rules, architecture, aesthetics, workflow and checks are documented, and the checks run before every commit and build.
 
-
-## 3.2.0, branch `feature/balance` (περιέχει και το 3.1.0)
-- Όλοι οι αριθμοί της ισορροπίας και της στρατηγικής του υπολογιστή είναι στο `src/balance.js`, με εξηγήσεις.
-- `node tools/balance.mjs` παίζει εκατοντάδες γύρους και δείχνει διάρκεια, ανατροπές και ποιος κερδίζει. Με `--set junk.rows=0,1,2,4,6` δοκιμάζεις αριθμούς χωρίς να τους αποθηκεύσεις.
-- Junk: 1, 2, 3, 4 γραμμές στέλνουν 1, 3, 5, 8 φορτία (πριν 1, 2, 3, 5).
-- Το πάτωμα αρχίζει να ανεβαίνει νωρίτερα, ώστε ο γύρος να κρατά περίπου 2 με 3 λεπτά (πριν έως 4,5).
-- Οι βαθμοί δυσκολίας του υπολογιστή είναι πιο κοντά ο ένας στον άλλο.
+## 3.2.0, branch `feature/balance` (includes 3.1.0)
+- Every number of the balance and of the computer's strategy is in `src/balance.js`, with explanations.
+- `node tools/balance.mjs` plays hundreds of rounds and shows length, comebacks and who wins. With `--set junk.rows=0,1,2,4,6` you try numbers without saving them.
+- Junk: 1, 2, 3, 4 rows send 1, 3, 5, 8 loads (before 1, 2, 3, 5).
+- The floor starts rising earlier, so a round lasts about 2 to 3 minutes (before up to 4.5).
+- The computer levels are closer to each other.
 
 ## 3.1.0, branch `feature/neighbours-and-levels`
-- Έξι νέοι χαρακτήρες: Bruno, Diva, Gus, Lola, Tex, Tiny. Κάθε σχήμα του παιχνιδιού έχει τώρα δικό του χαρακτήρα.
-- Κάθε χαρακτήρας έχει δική του κίνηση, στην επιλογή και όταν τον πατάς στην αρχική σελίδα.
-- Ο υπολογιστής έχει τέσσερις βαθμούς δυσκολίας και παίζει πιο ανθρώπινα.
-- Καλύτερες αστείες σκηνές.
+- Six new characters: Bruno, Diva, Gus, Lola, Tex, Tiny. Every shape of the game now has its own character.
+- Every character has its own movement, in the choice screen and when you tap it on the home page.
+- The computer has four levels and plays more like a person.
+- Better funny scenes.
 
-## 3.0.0, στο `main` από 2026-12-26
-- Δικά μας κομμάτια και ταμπλό, σκουπίδια που πέφτουν, ένας παίκτης με τον υπολογιστή, χειριστήρια, επιλογή για αριστερόχειρα, πέντε νέα μέρη, 31 γλώσσες, αστείες σκηνές.
+## 3.0.0, on `main` since 2026-12-26
+- Our own pieces and board, falling junk, one player against the computer, controllers, a choice for left-handed players, five new places, 31 languages, funny scenes.

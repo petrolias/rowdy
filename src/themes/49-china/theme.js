@@ -4,7 +4,7 @@ RowdyScenes.addCountry(function (K, H) {
   var P = K.P, L = K.L, R = K.R, C = K.C, E = K.E, G = K.G;
   var INK = '#173A2E', W = '#FFFFFF', HILL = '#77BD5E', HILL2 = '#549C55', WALL = '#D9C3A0', WALL2 = '#B59A74', RED = '#E4483F', GOLD = '#FFD34D', BLUE = '#3C78D8', PANDA = '#2B2B3A';
   function wall(d) {
-    return L(d, K.ink(), 30, ' stroke-linecap="butt"') + L(d, WALL, 24) + L(d, K.ink(), 2, ' stroke-dasharray="2 14"') +
+    return L(d, K.ink(), 30) + L(d, WALL, 24) + L(d, K.ink(), 2, ' stroke-dasharray="2 14"') +
       G(0, -16, 1, L(d, K.ink(), 12, ' stroke-dasharray="11 7"') + L(d, WALL, 6, ' stroke-dasharray="8 10" stroke-dashoffset="-1"'));
   }
   function tower(x, y, s) {

@@ -20,15 +20,8 @@
 - Do not add an option, setting or word that nobody asked for.
 - Fix the cause, not the test. Never weaken a check to get a green result.
 
-## Folders and templates
-- One subject, one folder. Keep the folder structure for each kind of element: characters, themes, skills, modes, languages, platforms, screens.
-- Add a new element only by copying the template of its folder: the nearest neighbour (a country theme copies `src/themes/40-greece`). Never a new branch in an `if`.
-- What each kind of file must contain: [src/README.md](../../src/README.md). `node tools/guard.mjs` checks names, files and required keys.
-
-## Game mechanics and numbers
-- The game mechanics are described in one JSON file, `src/balance/balance.json`. The build puts it into the page. `tools/guard.mjs` checks its keys (`tools/settings-shape.mjs`).
-- Every number that changes how the game feels is in that file and nowhere else.
-- Each game type in the JSON has a short `description`.
-- Every key in the JSON has a line in the `README.md` next to it.
-- Names in code match the JSON keys.
-- A key removed from the JSON is removed from the code too.
+## Folders, templates, numbers
+- One subject, one folder: characters, themes, skills, modes, languages, platforms, screens.
+- Add a new element only by copying the nearest neighbour of its folder (a country theme copies `src/themes/40-greece`). Never a new branch in an `if`.
+- What each kind of file must contain: [src/README.md](../../src/README.md).
+- Every number that changes how the game feels is in `src/balance/balance.json` and nowhere else; its `README.md` explains each key. Names in code match the keys, and a removed key leaves the code too.

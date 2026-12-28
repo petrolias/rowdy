@@ -42,7 +42,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   if (touch) await page.locator('.mod.p0 .slam').tap(); else await page.keyboard.press('Space');
   await page.evaluate(() => window.__rowdy.tick(12));
   await page.waitForTimeout(320); await page.evaluate(() => window.__rowdy.tick(1));
-  { const pl = (await st(page)).match.players[0], n = pl.board.filter(v => v >= 21 && v < 25).length; ok(n >= 22, tag + ' three loads land ' + JSON.stringify([n, pl.queue, pl.state, pl.stats])); }
+  { const pl = (await st(page)).match.players[0], n = pl.board.filter(v => v >= 21 && v < 25).length; ok(n >= 21, tag + ' at least three rows of 8 land, each may lose one cell that would fill a line ' + JSON.stringify([n, pl.queue, pl.state, pl.stats])); }
   if (shots) await page.screenshot({ path: `${shots}/play-${tag}.png` });
   const bar = await page.locator('#bar .back').boundingBox();
   ok(bar && bar.x >= 0 && bar.y >= 0 && bar.x + bar.width <= w && bar.y + bar.height <= h, tag + ' home fits');

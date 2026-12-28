@@ -1,0 +1,50 @@
+// Every check of tools/checks.mjs finds its bad example and passes a good one.
+import { test } from 'node:test';
+import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, CHARACTER_GROUPS } from '../tools/checks.mjs';
+import { checkSettings } from '../tools/settings-shape.mjs';
+
+test('branch names', () => {
+  for (const bad of ['fix/thing', 'feature/pirates', 'develop', 'release/4.1.0', 'claude/']) assert.ok(badBranch(bad), bad);
+  for (const good of ['main', 'feature/12-pirates', 'fix/3-crash', 'claude/sleepy-mayer-a2v8kt']) assert.strictEqual(badBranch(good), null, good);
+});
+
+test('a file in the folder of another kind', () => {
+  assert.strictEqual(misplaced('src/ui/a.js', "RowdyCast.add(make)").length, 1);
+  assert.strictEqual(misplaced('src/core/a.js', "RowdyModes.add('x')").length, 1);
+  assert.strictEqual(misplaced('src/characters/notes.js', '').length, 1);
+  assert.deepStrictEqual(misplaced('src/skills/bomb.js', "RowdySkills.add('bomb')"), []);
+});
+
+test('a group that is not allowed', () => {
+  assert.ok(badGroup('villain', CHARACTER_GROUPS));
+  assert.strictEqual(badGroup('brick', CHARACTER_GROUPS), null);
+});
+
+test('a game type without a description, a key without a line in the README', () => {
+  const read = f => readFileSync(new URL('../src/balance/' + f, import.meta.url), 'utf8');
+  const settings = JSON.parse(read('balance.json')), notes = read('README.md');
+  assert.deepStrictEqual(checkSettings(settings, notes), []);
+  assert.ok(checkSettings(settings, notes.replaceAll('lockSeconds', 'x')).some(w => w.includes('lockSeconds')));
+  settings.gameTypes[0].description = ' ';
+  assert.ok(checkSettings(settings, notes).some(w => w.includes('description')));
+});
+
+test('Greek letters outside the translations', () => {
+  const text = 'one\n// \u03b3\u03b5\u03b9\u03b1\n';
+  assert.deepStrictEqual(greekLines('src/ui/a.js', text), [2]);
+  assert.deepStrictEqual(greekLines('src/lang/el.js', text), []);
+  assert.deepStrictEqual(greekLines('src/ui/a.js', 'plain'), []);
+});
+
+test('a Markdown link to a file that is not there', () => {
+  const exists = f => ['docs/a.md', 'README.md'].includes(f);
+  assert.deepStrictEqual(brokenLinks('docs/a.md', '[x](gone.md) <img src="gone.svg">', exists), ['gone.md', 'gone.svg']);
+  assert.deepStrictEqual(brokenLinks('docs/a.md', '[a](a.md#top) [r](../README.md) [w](https://x.y) `[c](no.md)`', exists), []);
+});
+
+test('a drawing that is not well-formed SVG', () => {
+  for (const bad of ['<svg><path d="M0 0" stroke-linecap="round" stroke-linecap="butt"/></svg>', '<svg><g></svg>', '<g/></g>', '<svg><rect x="1></svg>', '<svg>a & b</svg>']) assert.ok(badSvg(bad), bad);
+  assert.strictEqual(badSvg(`<svg viewBox="0 0 1 1"><g transform='scale(2)'><path d="M0 0"/></g></svg>`), null);
+});

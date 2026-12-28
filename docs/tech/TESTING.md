@@ -1,18 +1,36 @@
 # Checks: how we know it works
 
+## How to work (no plugin needed)
+- Write or update a test that shows the problem before you fix it. Find the cause before you change code; do not guess.
+- Run `npm ci` once. While building, run `npm test` (guard and rule tests; it prints only failures). Then the commands below for what you changed.
+- Look at a picture of every screen you changed, on a phone size and a desktop size.
+- The tester did not write the code being tested.
+- Say a task is done only after the checks have run and passed.
+
 ## Commands
-| When | Command | Proves |
-|---|---|---|
-| all the time | `node tools/guard.mjs` | house rules: words, layers, complete themes, contrast, translations, version |
-| after rules or balance | `node --test test/*.test.mjs` | the game follows `docs/game/RULES.md`, same presses give the same game |
-| after balance | `node tools/balance.mjs` | length of rounds, fairness of seats, strength of computer levels |
-| after screens | `node build.mjs` then `node test/run-ui.mjs` | every browser test |
-| after a theme | `node test/theme-shot.mjs <id> out.png` | look at it |
+- always: `npm test` (guard; the game follows `docs/game/RULES.md`; same presses, same game)
+- after balance: `node tools/balance.mjs` (round length, fair seats, computer levels)
+- after screens: `node build.mjs`, then `node test/run-ui.mjs`
+- after a theme: `node test/theme-shot.mjs <id> out.png`, and look at it
 
 Browser tests need `playwright` with Chromium (`npm i --no-save playwright && npx playwright install chromium`).
 
+## What the guard checks
+Bad examples for the newer ones: `test/guard.test.mjs`.
+- words: no other company's names
+- layers: rules never touch the page or chance, drawings never the match; every file loads, under 420 lines
+- folders: each element is in the folder of its kind, named after its id
+- complete: themes and characters have their keys and an allowed `group`, draw, and read well
+- drawings: every theme and character drawing is well-formed SVG (no attribute twice, every tag closed)
+- privacy: nothing talks to another site
+- `balance.json`: every key and no other, a description per game type, a README line per key
+- languages: every visible name is translated; no Greek letters outside `src/lang/`
+- links: every Markdown link leads to a file
+- a pull request branch is named as [WORKFLOW.md](../WORKFLOW.md) says
+- `CHANGELOG.md` has the version of `package.json`
+
 ## Before a pull request
-- [ ] Guard, rule tests, build and browser tests pass. The output was read, not assumed.
+- [ ] `npm test`, build and browser tests pass, run once at the end. The output was read, not assumed.
 - [ ] Bricks deals only the seven simple shapes.
 - [ ] Each game starts from the cards, runs, ends and names the winner.
 - [ ] Each skill can be won, chosen by a tap, used, and seen by the rival.
@@ -22,8 +40,5 @@ Browser tests need `playwright` with Chromium (`npm i --no-save playwright && np
 - [ ] No text is cut in German, Greek and Arabic.
 - [ ] Nothing moves with "reduce motion" on.
 - [ ] No errors in the console.
-
-## By hand before a release
-A real iPhone and Android phone (sound, two people touching at once), a real controller, one child who has never seen it: can they start a game without help?
 
 Say what was not checked. "Should work" is not a result.
