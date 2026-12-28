@@ -1,6 +1,6 @@
 # Deploy
 
-- The web page goes live from `main`; the tag of a release is made by itself; releases and versions: [WORKFLOW.md](../WORKFLOW.md).
+- The web page goes live from `main`. After a merge, the release robot raises the version, commits it to `main` and tags it; Cloudflare builds that commit. Nobody changes the version by hand, except a new major. Releases and versions: [WORKFLOW.md](../WORKFLOW.md).
 - Before publishing anywhere, follow [PLATFORMS.md](../tech/PLATFORMS.md).
 - The host is Cloudflare Workers (free plan), project `rowdy-bricks`:
   https://rowdy-bricks.petroliaschristopher.workers.dev
@@ -19,6 +19,12 @@ the Worker is `rowdy-bricks` and it serves the `build` folder as static assets.
 | Deploy command | `npx wrangler deploy` |
 | Preview command | `npx wrangler preview` |
 | Root directory | `/` |
+| Production build watch paths: include | `package.json` |
+| Production build watch paths: exclude | (empty) |
+| Preview build watch paths: include | `*` |
+| Preview build watch paths: exclude | (empty) |
+
+The production watch path is what makes each merge build once: the merge commit does not touch `package.json`, so Cloudflare skips it; the release robot's commit does, so Cloudflare builds and publishes the new version. Preview builds watch everything, so every branch push still gets its preview. These watch paths live in Cloudflare's build settings, not in `wrangler.jsonc`.
 
 ## Trying another branch
 Preview builds are on. Push any branch that is not `main` and Cloudflare builds

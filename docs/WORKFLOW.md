@@ -18,7 +18,7 @@ gitGraph
   merge feature/12-pirates tag: "v4.5.0"
 ```
 
-- Nobody commits to `main` directly. A branch lives for days, not weeks, and is deleted after the merge.
+- Nobody commits to `main` directly. The one exception is the release robot below, which commits the new version after a merge. A branch lives for days, not weeks, and is deleted after the merge.
 - Merge with **squash**: one pull request, one commit on `main`.
 - To try something before it is live, open the Cloudflare preview of its branch.
 - Behind `main`? Merge `main` into the branch. Never rewrite a branch that somebody else uses.
@@ -28,7 +28,7 @@ gitGraph
 2. **Look first.** Is it done already? Search the code. For a big or unclear story, write which files change and what could break, and ask one short question if something cannot be guessed.
 3. **Build** from `main`. Bugs get a test that fails first. Big stories are split.
 4. **Check** with [TESTING.md](tech/TESTING.md).
-5. **Pull request** to `main` that says `Closes #<issue>`: what changes for the player, how it was checked, what is doubtful.
+5. **Pull request** to `main` that says `Closes #<issue>`: what changes for the player, how it was checked, what is doubtful. A title that starts with `feat:` means a new feature for the player and raises the middle version number; any other title raises the last one. "What changes for the player" becomes the `CHANGELOG.md` entry, so write it for the player.
 6. **Merge** when the list below is met. Check that the issue is closed.
 
 ## Helpers
@@ -41,20 +41,27 @@ All of these, checked by `.github/workflows/check.yml` unless marked *(person)*:
 - the description names an issue and has the checklist filled in;
 - `node tools/guard.mjs`: the house rules a machine can check;
 - `node --test`: the rules of the game;
-- the page builds, and the browser tests pass (skipped when only documents changed);
+- the page builds, and the browser (screen) tests pass. They run on the pull request only, not again on `main`, and are skipped when only documents changed;
 - `docs/game/RULES.md` changed too, if the rules changed *(person)*;
 - it looks right on a phone and follows `docs/game/AESTHETICS.md` *(person)*;
 - the owner has said it may go live *(person)*.
 
 ## Where the rules are enforced
 1. **On the computer**: `.githooks/pre-commit` runs the guard. Switch on once with `git config core.hooksPath .githooks`.
-2. **On GitHub**: the `check` workflow runs on every pull request and on `main`.
+2. **On GitHub**: the `check` workflow runs on every pull request and on `main`. The screen tests run on the pull request only.
 3. **On Cloudflare**: the build runs the guard and the rule tests first. If they fail, nothing goes live.
 
 GitHub can also *block* the merge button until the checks are green (for a private repository it needs GitHub Pro): Settings, Rules, New ruleset for `main`: require a pull request and the check `check`, block force pushes.
 
 ## Versions
-`MAJOR.MINOR.PATCH` in `package.json`, shown in the game. New game rules or screens: minor. Fixes: patch. A different game: major. Each version has an entry in `CHANGELOG.md`. The `check` workflow tags `main` with `v<version>` by itself when the checks pass.
+`MAJOR.MINOR.PATCH` in `package.json`, shown at the bottom of the home page. Nobody changes the version or `CHANGELOG.md` by hand, with one exception: a different game (a new major) is set by hand in its pull request, with its changelog entry, and the robot only tags it.
+
+After a pull request is merged and `check` on `main` is green, the `release` job of the same workflow does the rest by itself, as `github-actions[bot]`:
+
+1. A title that starts with `feat:` raises the middle number (`4.6.0` to `4.7.0`); any other title raises the last one (`4.6.0` to `4.6.1`). Documents only: no new version.
+2. It writes the `CHANGELOG.md` entry from the pull request's "What changes for the player" (`tools/release.mjs`).
+3. It commits `package.json`, `package-lock.json` and `CHANGELOG.md` to `main` — the one exception to "nobody commits to `main`" — and tags it `v<version>`. Two merges close together wait for each other in a queue; neither is dropped.
+4. Cloudflare builds that commit, and the new version is live. Production builds watch only `package.json` (see [deploy.md](agents/deploy.md)), so the merge commit itself is not built and each merge is built once. If the robot fails, nothing new is published and the old version stays live: fix it and run the job again.
 
 ## Learning from corrections
 If the owner has to say something twice, it becomes a rule: in `tools/guard.mjs` when a machine can check it, otherwise one line in `AGENTS.md` or `docs/agents/`. Remove rules that no longer apply.
