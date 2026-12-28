@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.6.2
+- Playing alone on a wide upright phone, the board is big and in the middle again, not small and low.
+
 ## 4.6.1
 - Nothing in the game itself. The version at the bottom of the home page now goes up by itself after a merge.
 
