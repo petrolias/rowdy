@@ -19,7 +19,7 @@ async function session() {
   page.on('pageerror', (e) => errs.push(e.message));
   await page.exposeFunction('__va', (...a) => calls.push(a));
   await page.addInitScript(() => { window.va = (...a) => window.__va(...a); });
-  await page.addInitScript(() => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3, players: 2, solo: false, lives: 1, seen: ['battle'] })));
+  await page.addInitScript(() => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3, players: 2, solo: false, seen: ['battle'] })));
   await page.goto(page_url);
   await toCards(page, { blocks: 'plain' });
   await page.locator('#bar .start').waitFor();

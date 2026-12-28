@@ -11,7 +11,7 @@ const clean = async (page, errs, tag) => { const e = await page.evaluate(() => w
 // end the current round now: every player but `win` is topped out by the engine itself
 const finish = async (p, win) => {
   await p.evaluate((w) => { const r = window.__rowdy, m = r.state().match;
-    m.players.forEach((q, i) => { if (i !== w) { q.motion.doomed = true; q.lives = 0; q.clock = q.clock === null ? null : 0; } }); r.load(m); }, win);
+    m.players.forEach((q, i) => { if (i !== w) { q.motion.doomed = true; q.clock = q.clock === null ? null : 0; } }); r.load(m); }, win);
   await tick(p, 1);
 };
 
@@ -110,7 +110,7 @@ const finish = async (p, win) => {
   for (let i = 0; i < 10; i++) {
     await finish(page, i % 4);
     let s = await st(page); ok(s.screen === 'matchEnd' && s.match.winner === i % 4, 'winner ' + i + ' ' + s.screen);
-    ok((await page.locator('#panel h2').textContent()).startsWith('Winner: ' + ['Moon', 'Bolt', 'Clover', 'Fish'][i % 4]), 'title ' + i);
+    ok((await page.locator('#panel h2').textContent()).startsWith('Winner: ' + ['Moon', 'Volta', 'Clover', 'Fish'][i % 4]), 'title ' + i);
     ok(JSON.stringify(s.wins) === JSON.stringify([0, 1, 2, 3].map((p) => +(p === i % 4))), 'wins reset each match ' + s.wins);
     await tick(page, 60); await page.locator('#panel [data-act=rematch]').click(); await tick(page, 175);
     if (i === 1) first = await measure();

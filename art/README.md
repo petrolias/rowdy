@@ -7,17 +7,17 @@ All drawings and tunes are our own and are written as code. This page is made by
 | Character | Waiting | Happy | Sad |
 |---|---|---|---|
 | Moon | <img src="characters/moon-idle.svg" width="90" alt="Moon, idle"> | <img src="characters/moon-happy.svg" width="90" alt="Moon, happy"> | <img src="characters/moon-sad.svg" width="90" alt="Moon, sad"> |
-| Bolt | <img src="characters/bolt-idle.svg" width="90" alt="Bolt, idle"> | <img src="characters/bolt-happy.svg" width="90" alt="Bolt, happy"> | <img src="characters/bolt-sad.svg" width="90" alt="Bolt, sad"> |
+| Volta | <img src="characters/volta-idle.svg" width="90" alt="Volta, idle"> | <img src="characters/volta-happy.svg" width="90" alt="Volta, happy"> | <img src="characters/volta-sad.svg" width="90" alt="Volta, sad"> |
 | Clover | <img src="characters/clover-idle.svg" width="90" alt="Clover, idle"> | <img src="characters/clover-happy.svg" width="90" alt="Clover, happy"> | <img src="characters/clover-sad.svg" width="90" alt="Clover, sad"> |
 | Fish | <img src="characters/fish-idle.svg" width="90" alt="Fish, idle"> | <img src="characters/fish-happy.svg" width="90" alt="Fish, happy"> | <img src="characters/fish-sad.svg" width="90" alt="Fish, sad"> |
 | Yiayia | <img src="characters/yiayia-idle.svg" width="90" alt="Yiayia, idle"> | <img src="characters/yiayia-happy.svg" width="90" alt="Yiayia, happy"> | <img src="characters/yiayia-sad.svg" width="90" alt="Yiayia, sad"> |
 | Robo | <img src="characters/robo-idle.svg" width="90" alt="Robo, idle"> | <img src="characters/robo-happy.svg" width="90" alt="Robo, happy"> | <img src="characters/robo-sad.svg" width="90" alt="Robo, sad"> |
 | Yeti | <img src="characters/yeti-idle.svg" width="90" alt="Yeti, idle"> | <img src="characters/yeti-happy.svg" width="90" alt="Yeti, happy"> | <img src="characters/yeti-sad.svg" width="90" alt="Yeti, sad"> |
 | Spike | <img src="characters/spike-idle.svg" width="90" alt="Spike, idle"> | <img src="characters/spike-happy.svg" width="90" alt="Spike, happy"> | <img src="characters/spike-sad.svg" width="90" alt="Spike, sad"> |
-| Inky | <img src="characters/inky-idle.svg" width="90" alt="Inky, idle"> | <img src="characters/inky-happy.svg" width="90" alt="Inky, happy"> | <img src="characters/inky-sad.svg" width="90" alt="Inky, sad"> |
+| Octi | <img src="characters/octi-idle.svg" width="90" alt="Octi, idle"> | <img src="characters/octi-happy.svg" width="90" alt="Octi, happy"> | <img src="characters/octi-sad.svg" width="90" alt="Octi, sad"> |
 | Donut | <img src="characters/donut-idle.svg" width="90" alt="Donut, idle"> | <img src="characters/donut-happy.svg" width="90" alt="Donut, happy"> | <img src="characters/donut-sad.svg" width="90" alt="Donut, sad"> |
 | Kiki | <img src="characters/kiki-idle.svg" width="90" alt="Kiki, idle"> | <img src="characters/kiki-happy.svg" width="90" alt="Kiki, happy"> | <img src="characters/kiki-sad.svg" width="90" alt="Kiki, sad"> |
-| Zog | <img src="characters/zog-idle.svg" width="90" alt="Zog, idle"> | <img src="characters/zog-happy.svg" width="90" alt="Zog, happy"> | <img src="characters/zog-sad.svg" width="90" alt="Zog, sad"> |
+| Grumbo | <img src="characters/grumbo-idle.svg" width="90" alt="Grumbo, idle"> | <img src="characters/grumbo-happy.svg" width="90" alt="Grumbo, happy"> | <img src="characters/grumbo-sad.svg" width="90" alt="Grumbo, sad"> |
 | Bruno | <img src="characters/bruno-idle.svg" width="90" alt="Bruno, idle"> | <img src="characters/bruno-happy.svg" width="90" alt="Bruno, happy"> | <img src="characters/bruno-sad.svg" width="90" alt="Bruno, sad"> |
 | Diva | <img src="characters/diva-idle.svg" width="90" alt="Diva, idle"> | <img src="characters/diva-happy.svg" width="90" alt="Diva, happy"> | <img src="characters/diva-sad.svg" width="90" alt="Diva, sad"> |
 | Gus | <img src="characters/gus-idle.svg" width="90" alt="Gus, idle"> | <img src="characters/gus-happy.svg" width="90" alt="Gus, happy"> | <img src="characters/gus-sad.svg" width="90" alt="Gus, sad"> |
@@ -25,6 +25,9 @@ All drawings and tunes are our own and are written as code. This page is made by
 | Tex | <img src="characters/tex-idle.svg" width="90" alt="Tex, idle"> | <img src="characters/tex-happy.svg" width="90" alt="Tex, happy"> | <img src="characters/tex-sad.svg" width="90" alt="Tex, sad"> |
 | Tiny | <img src="characters/tiny-idle.svg" width="90" alt="Tiny, idle"> | <img src="characters/tiny-happy.svg" width="90" alt="Tiny, happy"> | <img src="characters/tiny-sad.svg" width="90" alt="Tiny, sad"> |
 | Poopy | <img src="characters/poop-idle.svg" width="90" alt="Poopy, idle"> | <img src="characters/poop-happy.svg" width="90" alt="Poopy, happy"> | <img src="characters/poop-sad.svg" width="90" alt="Poopy, sad"> |
+| Zirelda | <img src="characters/zirelda-idle.svg" width="90" alt="Zirelda, idle"> | <img src="characters/zirelda-happy.svg" width="90" alt="Zirelda, happy"> | <img src="characters/zirelda-sad.svg" width="90" alt="Zirelda, sad"> |
+| Mizabu | <img src="characters/mizabu-idle.svg" width="90" alt="Mizabu, idle"> | <img src="characters/mizabu-happy.svg" width="90" alt="Mizabu, happy"> | <img src="characters/mizabu-sad.svg" width="90" alt="Mizabu, sad"> |
+| Famimu | <img src="characters/famimu-idle.svg" width="90" alt="Famimu, idle"> | <img src="characters/famimu-happy.svg" width="90" alt="Famimu, happy"> | <img src="characters/famimu-sad.svg" width="90" alt="Famimu, sad"> |
 
 ## Themes: Cute
 

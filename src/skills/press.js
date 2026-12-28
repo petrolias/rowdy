@@ -2,7 +2,7 @@
  * It stays `room` rows above the pile, so it only takes away space and never knocks anybody out. */
 RowdySkills.add('press', 4, function (K) {
   'use strict';
-  var P = K.B.skills.press;
+  var P = K.common.skills.press;
 
   function fit(match, player) {
     var space = K.topRow(player) - K.HIDDEN - P.room;
@@ -10,7 +10,7 @@ RowdySkills.add('press', 4, function (K) {
   }
 
   return {
-    name: 'Press', on: 'rival', games: ['battle', 'clock', 'potato'],
+    name: 'Press',
     use: function (match, player, from, events) { K.startEffect(match, player, 'press', from, P.seconds, events); },
     start: fit,
     tick: fit

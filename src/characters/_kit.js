@@ -1,5 +1,5 @@
 /* Rowdy characters: the shared pencils. Everybody has a file of their own in this folder, and add() puts them in the list.
-   Plain SVG markup, no ids, no gradients. The look is described in docs/ART.md, the personalities in docs/BRAND.md. */
+   Plain SVG markup, no ids, no gradients. The look is described in docs/game/AESTHETICS.md. */
 (function () {
   'use strict';
 
@@ -7,7 +7,7 @@
 
   // ink = text colour on color; light = the second colour of the awning pattern
   var LIST = [];
-  var DEFAULT = ['moon', 'bolt', 'clover', 'fish'];
+  var DEFAULT = ['moon', 'volta', 'clover', 'fish'];
   var BY_ID = {};
 
   function get(id) { return Object.prototype.hasOwnProperty.call(BY_ID, id) ? BY_ID[id] : LIST[0]; }
@@ -219,7 +219,7 @@
     var c = make(KIT);
     SYMBOLS[c.id] = c.symbol;
     FIGURES[c.id] = c.figure;
-    BY_ID[c.id] = { id: c.id, name: c.name, color: c.color, ink: c.ink, light: c.light, pattern: c.pattern };
+    BY_ID[c.id] = { id: c.id, name: c.name, group: c.group, color: c.color, ink: c.ink, light: c.light, pattern: c.pattern };
     LIST.push(BY_ID[c.id]);
   }
 

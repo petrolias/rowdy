@@ -16,6 +16,8 @@ let html = read('shell.html');
 const css = squeezeCss(styles.map(read).join('\n'));
 const wrap = (name, s) => {
   if (/<\/script/i.test(s)) throw new Error(name + ' contains a closing script tag');
+  // the numbers are data: they go into the page as the value of one global
+  if (name.endsWith('.json')) s = `globalThis.RowdyBalance = ${JSON.stringify(JSON.parse(s))};`;
   return `/* ---------- ${name} ---------- */\n${squeezeJs(s)}`;
 };
 const js = [...scripts.map(f => f === 'platforms/web.js' ? `platforms/${target}.js` : f).map(f => wrap(f, read(f))),
@@ -34,7 +36,7 @@ if (process.env.VERCEL && platform.counts) {
     '<script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>\n';
   html = html.replace('</head>', () => va + '</head>');
 }
-if (/tetris/i.test(html)) throw new Error('forbidden word in the page');
+if (/tetri[s]/i.test(html)) throw new Error('forbidden word in the page');
 const out = new URL(target === 'web' ? 'build/' : `build/${target}/`, import.meta.url);
 mkdirSync(out, { recursive: true });
 writeFileSync(new URL('index.html', out), html);

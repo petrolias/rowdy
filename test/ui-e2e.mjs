@@ -382,7 +382,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await page.locator('#openSettings').tap();
   for (const a of ['row', 'grid', 'facing']) await tapInput('arr', a);
   await tapInput('kind', 'keys'); await tapInput('kind', 'touch');
-  for (const [n, v] of [['ghost', 'off'], ['ghost', 'on'], ['skills', 'off'], ['skills', 'on'], ['lives', 2], ['lives', 3], ['lives', 1]]) await tapInput(n, v);
+  for (const [n, v] of [['ghost', 'off'], ['ghost', 'on'], ['skills', 'off'], ['skills', 'on']]) await tapInput(n, v);
   await targets('#sheet button, #sheet label');
   await page.locator('#openPads').scrollIntoViewIfNeeded(); await page.locator('#openPads').tap();
   ok(await page.locator('#sheet').isVisible(), 'phone: touch buttons opens');
@@ -401,7 +401,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await easy.scrollIntoViewIfNeeded(); await easy.tap();
   ok(await easy.isChecked(), 'phone: easy in the card');
   await page.locator('.who-card[data-seat="1"]').tap(); await page.locator('.card.picker').waitFor();
-  ok(await page.locator('.card.picker').isVisible() && (await page.locator('.face-pick').count()) === 19, 'phone: picker with 19');
+  ok(await page.locator('.card.picker').isVisible() && (await page.locator('.face-pick').count()) === 22, 'phone: picker with 22');
   await page.locator('.face-pick[data-id=yeti]').tap(); await page.locator('.card.picker').waitFor({ state: 'hidden' });
   ok((await page.locator('.who-card[data-seat="1"]').textContent()).includes('Yeti'), 'phone: Yeti picked');
   ok((await R(page, () => document.activeElement.getAttribute('data-seat'))) === '1', 'focus returns to the card');
@@ -540,13 +540,13 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ players: 2, kind: 'keys', mode: 'clock', rounds: 2, easy: [true, false, false, false], seating: 'side', muted: true })));
   await page.reload();
   let s = await st(page);
-  ok(s.settings.mode === 'clock' && s.settings.easy[0] && s.settings.arr === 'row' && s.settings.lives === 3 && s.settings.ghost && s.settings.skills, 'version 1 settings load ' + JSON.stringify(s.settings));
+  ok(s.settings.mode === 'clock' && s.settings.easy[0] && s.settings.arr === 'row' && s.settings.ghost && s.settings.skills, 'version 1 settings load ' + JSON.stringify(s.settings));
   await page.locator('#play').click();
   await page.locator('.who-card[data-seat="0"]').click(); await page.locator('.card.picker').waitFor();
   ok((await R(page, () => document.activeElement.getAttribute('data-id'))) === 'moon', 'picker focuses the current one');
-  await page.locator('.face-pick[data-id=bolt]').click(); await page.locator('.card.picker').waitFor({ state: 'hidden' });
+  await page.locator('.face-pick[data-id=volta]').click(); await page.locator('.card.picker').waitFor({ state: 'hidden' });
   s = await st(page);
-  ok(s.settings.cast[0] === 'bolt' && s.settings.cast[1] === 'moon', 'swap on duplicate ' + s.settings.cast);
+  ok(s.settings.cast[0] === 'volta' && s.settings.cast[1] === 'moon', 'swap on duplicate ' + s.settings.cast);
   await page.locator('.who-card[data-seat="0"]').click(); await page.locator('.card.picker').waitFor();
   await page.keyboard.press('Escape');
   ok(!(await page.locator('#sheet').isVisible()), 'Escape closes picker');
@@ -606,20 +606,20 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await ctx.close();
 }
 
-/* ---- heads with huge scores and three hearts never spill, at any size ---- */
+/* ---- heads with huge scores never spill, at any size ---- */
 for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touch'], [844, 340, 3, 'touch'], [932, 380, 4, 'touch'], [844, 340, 4, 'touch'], [667, 320, 3, 'touch'], [768, 1024, 4, 'touch'], [1280, 720, 4, 'keys'], [667, 320, 4, 'keys'], [390, 700, 4, 'keys'], [390, 600, 2, 'touch']]) {
   const { ctx, page, errs } = await open(b, w, h, { touch: kind === 'touch' });
-  await toPlay(page, { players, kind, mode: 'battle', rounds: 5, lives: 3, skills: true, arr: null });
-  await R(page, () => { const r = window.__rowdy, m = r.state().match; m.players.forEach((p) => { p.score = 99999; p.lives = 3; p.pocket = ['bomb', 'cloud']; }); r.load(m); r.tick(1); });
+  await toPlay(page, { players, kind, mode: 'battle', rounds: 5, skills: true, arr: null });
+  await R(page, () => { const r = window.__rowdy, m = r.state().match; m.players.forEach((p) => { p.score = 99999; p.pocket = ['bomb', 'cloud']; }); r.load(m); r.tick(1); });
   const cut = () => R(page, () => [...document.querySelectorAll('.mod')].map((mod) => {
-    return ['.points', '.level', '.lives'].filter((q) => {
+    return ['.points', '.level'].filter((q) => {
       const e = mod.querySelector(q), box = e.closest('.head, .tally'), hb = box.getBoundingClientRect(), r = e.getBoundingClientRect();
       const out = (a) => !a.width || a.left < hb.left - 1 || a.right > hb.right + 1 || a.top < hb.top - 1 || a.bottom > hb.bottom + 1;
       return out(r) || e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0 || [...e.children].some((c) => c.getBoundingClientRect().width && out(c.getBoundingClientRect()));
     }).join();
   }).filter(Boolean));
   let spill = await cut();
-  ok(!spill.length, `head ${w}x${h} ${players}p ${kind}: score, level or hearts cut ${spill}`);
+  ok(!spill.length, `head ${w}x${h} ${players}p ${kind}: score or level cut ${spill}`);
   ok((await R(page, () => [...document.querySelectorAll('.points, .level')].every((e) => /^(Score|Level|Lv)\s*[\d,]+$/.test(e.innerText.replace(/\n/g, ' '))))), `head ${w}x${h}: words ` + await R(page, () => document.querySelector('.level').innerText + '|' + document.querySelector('.points').innerText));
   await R(page, () => { const r = window.__rowdy, m = r.state().match; m.tick = 1200 * 11 - 1; r.load(m); r.tick(2); });
   ok((await R(page, () => [...document.querySelectorAll('.level.is-faster')].map((e) => e.innerText.trim()))).join() === Array(players).fill('Faster!').join(), `head ${w}x${h}: Faster!`);

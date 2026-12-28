@@ -4,7 +4,7 @@
   'use strict';
 
   function add(K) {
-    var B = K.B, H = K.H, HIDDEN = K.HIDDEN, RIGHT_LINK = 2, LEFT_LINK = 8;
+    var junkMaxWidth = K.common.junkMaxWidth, H = K.H, HIDDEN = K.HIDDEN, RIGHT_LINK = 2, LEFT_LINK = 8;
 
     function queuedRows(player) {
       var n = 0;
@@ -18,7 +18,6 @@
 
     function overflow(player) {
       player.motion.doomed = true;
-      player.motion.overflow = true;
     }
 
     // Where a thing of this width comes to rest when it falls from the top with its left end in column x.
@@ -54,13 +53,13 @@
       player.boardRev++;
     }
 
-    // [x, width] of the things of one row: everything but one gap, in widths of 1 to junk.widest
+    // [x, width] of the things of one row: everything but one gap, in widths of 1 to junkMaxWidth
     function rowThings(player) {
       var W = K.W, gap = K.randomInt(player, 'rngHole', W), things = [];
       [[0, gap], [gap + 1, W]].forEach(function (part) {
         var widths = [], left = part[1] - part[0], x = part[0];
         while (left > 0) {
-          var w = Math.min(left, B.junk.widest);
+          var w = Math.min(left, junkMaxWidth);
           if (left - w === 1 && w > 2) w--;
           widths.push(w);
           left -= w;
@@ -75,7 +74,7 @@
 
     // Ready junk falls, oldest first, a few rows at most. Potato junk (from null) ignores that limit.
     function dropJunk(match, player, events) {
-      var budget = B.junk.atOnce, waiting = [];
+      var budget = K.gameTypes.battle.mechanics.rowClear.sendJunk.junkDropAtOnce, waiting = [];
       for (var i = 0; i < player.queue.length; i++) {
         var entry = player.queue[i];
         var fromPotato = entry.from === null;

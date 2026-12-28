@@ -1,8 +1,8 @@
-/* Together: two pieces fall into one wide window. Score, rows, level, pocket and hearts are shared.
+/* Together: two pieces fall into one wide window. Score, rows, level and pocket are shared.
  * A piece that is only blocked by the other falling piece waits (src/core/falling.js). Skill: bomb. */
 RowdyModes.add('coop', 4, function (K) {
   'use strict';
-  var B = K.B, HIDDEN = K.HIDDEN;
+  var score = K.common.score, mechanics = K.gameTypes.coop.mechanics, HIDDEN = K.HIDDEN;
 
   function onLock(match, player, cells, events) {
     var field = match.shared, full = K.fullRows(field);
@@ -14,14 +14,14 @@ RowdyModes.add('coop', 4, function (K) {
       return;
     }
     var n = fresh.length;
-    match.score += B.score.rows[n];
+    match.score += score.rowPoints[n];
     match.rows += n;
     player.stats.lines += n;
     events.push({ type: 'clear', p: player.id, rows: fresh, n: n, streak: 1 });
     field.clearRows = full;
     field.clearBy = player.id;
     field.timer = K.CLEAR_TICKS;
-    var level = Math.floor(match.rows / B.coop.rowsPerLevel);
+    var level = Math.floor(match.rows / mechanics.coopRowsPerLevel);
     if (level !== match.level) {
       match.level = level;
       events.push({ type: 'coopLevel', p: null, level: level });
@@ -42,7 +42,7 @@ RowdyModes.add('coop', 4, function (K) {
   }
 
   return {
-    name: 'Together', together: true, seats: [2, 2],
+    name: 'Together', together: true,
     onLock: onLock,
     onTick: function (match, events) {
       var field = match.shared;
@@ -55,23 +55,10 @@ RowdyModes.add('coop', 4, function (K) {
       match.players.forEach(function (p) { K.unstick(match, p); });
     },
     judge: function (match, events) {
-      var doomed = match.players.filter(function (p) { return p.motion.doomed; })[0];
-      if (!doomed) return;
-      var field = match.shared;
-      field.lives--;
-      events.push({ type: 'lifeLost', p: doomed.id, left: field.lives });
-      match.players.forEach(function (p) {
-        p.lives = field.lives;
-        p.motion.doomed = p.motion.overflow = false;
-      });
-      if (field.lives <= 0) {
-        match.over = true;
-        events.push({ type: 'matchEnd', p: null, winner: null });
-        return;
-      }
-      K.sweep(field, B.lives.keepRows, doomed.stats);
-      field.clearRows = [];
-      match.players.forEach(function (p) { K.rest(p, K.LIFE_WAIT_TICKS); });
+      if (!match.players.some(function (p) { return p.motion.doomed; })) return;
+      match.players.forEach(function (p) { p.motion.doomed = false; });
+      match.over = true;
+      events.push({ type: 'matchEnd', p: null, winner: null });
     }
   };
 });

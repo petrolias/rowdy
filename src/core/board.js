@@ -116,19 +116,6 @@
       return lost;
     }
 
-    // Empty everything above the solid rows and the few rows resting on them.
-    function sweep(field, keepRows, stats) {
-      var keep = Math.max(0, H - solidRowCount(field) - keepRows), W = colsOf(field);
-      for (var c = 0; c < keep * W; c++) {
-        if (field.board[c] !== 0) stats.cellsRemoved++;
-        field.board[c] = 0;
-        field.links[c] = 0;
-        field.goods[c] = 0;
-      }
-      cutLinks(field, keep, UP);
-      field.boardRev++;
-    }
-
     K.colsOf = colsOf;
     K.collides = collides;
     K.random = random;
@@ -139,7 +126,6 @@
     K.fullRows = fullRows;
     K.removeRows = removeRows;
     K.insertRow = insertRow;
-    K.sweep = sweep;
   }
 
   var RowdyCore = globalThis.RowdyCore = globalThis.RowdyCore || {};

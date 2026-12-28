@@ -42,8 +42,8 @@
     session.fxLive = true;
   }
 
-  // a heart, seconds or rows were taken: say it big on that window, so nobody misses it
-  function loss(p, kind, label, left) {
+  // seconds or rows were taken: say it big on that window, so nobody misses it
+  function loss(p, kind, label) {
     var mod = session.mods[p] || session.mods[0], win = screenOf(p);
     if (!mod || !win || !layout || !layout.ok) return;
     var sr = $('stage').getBoundingClientRect(), r = win.win.getBoundingClientRect();
@@ -52,23 +52,11 @@
     box.style.top = (r.top + r.height * 0.45 - sr.top) + 'px';
     var big = el('span', 'big', box);
     svg(big, icon(kind, 96));
-    if (kind === 'heart') svg(big, icon(kind, 96));
     el('b', '', box, label);
-    if (left !== undefined) {
-      var row = el('span', 'left', box), slots = Math.max(session.match.hearts || 3, left);
-      for (var h = 0; h < slots; h++) svg(row, icon(h < left ? 'heart' : 'heartEmpty', 30));
-    }
     mod.root.classList.remove('hurt');
     void mod.root.offsetWidth; // start the shake again
     mod.root.classList.add('hurt');
     setTimeout(function () { box.remove(); mod.root.classList.remove('hurt'); }, 1800);
-  }
-
-  // after the funny scene, so that the heart is not hidden behind it
-  function lostHeart(p, left) {
-    if (session.match.oneTry) return; // one try: there are no hearts to count
-    var here = session, round = session.match, wait = here.skitUntil ? Math.max(0, here.skitUntil - ui.wall) : 0;
-    setTimeout(function () { if (session === here && session.match === round) loss(p, 'heart', '\u22121', left); }, wait);
   }
 
   function handle(events, now) {
@@ -128,15 +116,14 @@
           say(who(p) + ' sent it back!');
           cheer(p);
           break;
-        case 'blocked': Sound.play('shield'); break;
-        case 'lifeLost': playSkit(culprit(p), p); lostHeart(p, ev.left); Sound.play('lifeLost'); if (!m.oneTry) say(who(p) + ' lost a life.'); cheer(p); break;
+        case 'blocked': Sound.play('blocked'); break;
         case 'levelUp': renderMusic(); session.fasterUntil = ui.clock + 1200; say('Faster! Level ' + (ev.level + 1) + '.'); break;
         case 'coopLevel':
           Art.setLevel(ev.level);
           forgetDrawn();
           renderMusic();
           session.fasterUntil = ui.clock + 1200;
-          Sound.play('lifeUp');
+          Sound.play('levelUp');
           say('Faster! Level ' + (ev.level + 1) + '.');
           cheer(0);
           break;
@@ -146,7 +133,13 @@
           session.screens.forEach(function (mod) { mod.squeezeUntil = ui.clock + 3000; });
           say('Squeeze! The floor is rising.');
           break;
-        case 'out': Sound.play('out'); say(who(p) + ' is out.'); renderShutters(); break;
+        case 'out':
+          Sound.play('out');
+          say(who(p) + ' is out.');
+          if (!m.over) playSkit(culprit(p), p); // at the end of the game the winner has a scene of its own
+          cheer(p);
+          renderShutters();
+          break;
       }
     });
   }

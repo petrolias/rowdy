@@ -1,4 +1,4 @@
-// The screens of a match: pocket, hearts, winner, Together, sound, turning the phone. node test/ui-match.mjs
+// The screens of a match: pocket, going out, winner, Together, sound, turning the phone. node test/ui-match.mjs
 import { chromium, open } from './ui-lib.mjs';
 const b = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required'] });
 let fails = 0, passes = 0;
@@ -30,7 +30,7 @@ const SIZES = [[390, 780], [844, 390], [1280, 720]];
 for (const [w, h] of SIZES) for (const mode of ['battle', 'coop']) {
   const tag = `${w}x${h} ${mode}`;
   const { ctx, page, errs } = await open(b, w, h, { touch: true });
-  await play(page, { kind: 'touch', players: 2, solo: false, mode, theme: 'aquarium', lives: 3, rounds: 3, blocks: 'all' });
+  await play(page, { kind: 'touch', players: 2, solo: false, mode, theme: 'aquarium', rounds: 3, blocks: 'all' });
   let t = await targets(page);
   ok(t.filter((x) => x.c.includes('slot')).length === 6, tag + ' six pocket places');
   ok(t.every((x) => !x.out), tag + ' buttons on screen ' + JSON.stringify(t.filter((x) => x.out)));
@@ -54,14 +54,10 @@ for (const [w, h] of SIZES) for (const mode of ['battle', 'coop']) {
     await page.locator('#mods .p0 .slot').nth(1).tap();
     await R(page, () => window.__rowdy.tick(70));
     await shot(page, `effects-${w}`);
-    // a lost heart stays as an outline
-    await give(page, (m) => { const f = m.players[0]; for (let i = 0; i < f.board.length; i++) f.board[i] = i % 9 ? 3 : 0; f.effects.press = f.effects.cloud = null; f.boardRev++; });
-    await R(page, () => window.__rowdy.tick(90));
-    ok((await st(page)).match.players[0].lives === 2, tag + ' a heart is lost');
-    ok(await page.locator('#mods .p0 .lives .svg').count() === 3, tag + ' three hearts stay');
-    // the winner
-    await give(page, (m) => { const f = m.players[1]; f.lives = 1; f.shieldUntil = 0; for (let i = 0; i < f.board.length; i++) f.board[i] = i % 9 ? 3 : 0; f.boardRev++; });
+    // a full window puts that player out, and the other one wins
+    await give(page, (m) => { const f = m.players[1]; m.players[0].effects.press = m.players[0].effects.cloud = null; for (let i = 0; i < f.board.length; i++) f.board[i] = i % 9 ? 3 : 0; f.boardRev++; });
     await R(page, () => window.__rowdy.tick(120));
+    ok((await st(page)).match.players[1].alive === false, tag + ' a full window puts a player out');
     s = await st(page);
     ok(s.screen === 'roundEnd' || s.screen === 'matchEnd', tag + ' round ends ' + s.screen);
     ok((await page.locator('#mods .shutter-text').first().textContent()).includes('Winner:'), tag + ' says Winner');
@@ -77,7 +73,7 @@ for (const [w, h] of SIZES) for (const mode of ['battle', 'coop']) {
     await page.locator('#mods .p1 .slot').first().tap();
     await R(page, () => window.__rowdy.tick(20));
     ok((await st(page)).match.shared.pocket.length === 0, tag + ' either player uses the shared pocket');
-    await give(page, (m) => { m.shared.lives = 1; m.match = 0; for (let i = 0; i < m.shared.board.length; i++) m.shared.board[i] = i % 14 ? 3 : 0; m.shared.boardRev++; });
+    await give(page, (m) => { m.match = 0; for (let i = 0; i < m.shared.board.length; i++) m.shared.board[i] = i % 14 ? 3 : 0; m.shared.boardRev++; });
     await R(page, () => window.__rowdy.tick(300));
     const s = await st(page);
     ok(s.screen === 'matchEnd', tag + ' ends ' + s.screen);
@@ -86,6 +82,23 @@ for (const [w, h] of SIZES) for (const mode of ['battle', 'coop']) {
     await page.waitForTimeout(400);
     await shot(page, `coop-end-${w}`);
   }
+  await noErr(page, errs, tag);
+  await ctx.close();
+}
+
+/* ---- one game is one run: when both go out together it ends too, with the score kept ---- */
+for (const [w, h] of SIZES) {
+  const { ctx, page, errs } = await open(b, w, h, { touch: true }), tag = `${w}x${h} draw`;
+  await play(page, { kind: 'touch', players: 2, solo: false, mode: 'battle', theme: 'city', rounds: 1 });
+  await give(page, (m) => { m.players.forEach((q) => { q.score = 1234; q.motion.doomed = true; }); });
+  await R(page, () => window.__rowdy.tick(400));
+  ok((await st(page)).screen === 'matchEnd', tag + ' ends');
+  ok((await page.locator('#panel h2').textContent()).startsWith('Nobody wins'), tag + ' says nobody wins');
+  ok((await page.locator('#panel').textContent()).includes('1,234'), tag + ' keeps the score');
+  ok(await page.locator('#panel [data-act=rematch]').isVisible() && await page.locator('#panel [data-act=setup]').isVisible(), tag + ' rematch and home');
+  await shot(page, `draw-${w}`);
+  await page.locator('#panel [data-act=rematch]').tap();
+  ok((await st(page)).match.players.every((q) => q.score === 0) && (await st(page)).scores.every((n) => n === 0), tag + ' a new count from zero');
   await noErr(page, errs, tag);
   await ctx.close();
 }

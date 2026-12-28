@@ -21,7 +21,7 @@ const SHAPES = BOX.map(b => {
   }
   return out;
 });
-const EVENTS = ['spawn','move','turn','slam','lock','clear','attack','sentRows','blocked','junkLand','gotSkill','useSkill','effectStart','effectEnd','boomerang','bomb','bombNew','fuseCut','boom','squeezeStart','squeezeRow','levelUp','lifeLost','out','matchEnd'];
+const EVENTS = ['spawn','move','turn','slam','lock','clear','attack','sentRows','blocked','junkLand','gotSkill','useSkill','effectStart','effectEnd','boomerang','bomb','bombNew','fuseCut','boom','squeezeStart','squeezeRow','levelUp','out','matchEnd'];
 const seen = {}, kinds = {};
 
 function collides(board, type, rot, x, y) {
@@ -158,10 +158,10 @@ function check(m, ev, prev) {
     } else if (pl.state !== 'out') assert.strictEqual(pl.piece, null, 'piece while ' + pl.state);
     assert.strictEqual(pl.next.length, 2);
     if (changed) {
-      const allowed = ev.some(e => (e.type === 'lock' || e.type === 'bomb' || e.type === 'lifeLost') && e.p === i) || (was.state === 'clearing' && pl.state !== 'clearing');
+      const allowed = ev.some(e => (e.type === 'lock' || e.type === 'bomb') && e.p === i) || (was.state === 'clearing' && pl.state !== 'clearing');
       assert.ok(allowed, `board of ${i} changed without lock/clear end/bomb (state ${was.state} -> ${pl.state})`);
       assert.ok(pl.boardRev > was.boardRev, 'boardRev not bumped');
-    } else if (!ev.some(e => (e.type === 'lock' || e.type === 'bomb' || e.type === 'lifeLost') && e.p === i)) {
+    } else if (!ev.some(e => (e.type === 'lock' || e.type === 'bomb') && e.p === i)) {
       assert.ok(pl.boardRev >= was.boardRev);
     }
     const s = pl.stats;
@@ -169,7 +169,7 @@ function check(m, ev, prev) {
     const queued = pl.queue.reduce((a, q) => a + q.rows, 0);
     for (const q of pl.queue) assert.ok(q.rows > 0 && (q.from === null || isP(q.from, n)), 'queue entry ' + JSON.stringify(q));
     assert.strictEqual(s.created, s.landed + s.blocked + s.voided + queued, `junk accounting of ${i}: ${JSON.stringify(s)} queued ${queued}`);
-    assert.ok(pl.pocket.length <= 3 && pl.lives >= 0 && pl.lives <= 3, 'pocket and hearts');
+    assert.ok(pl.pocket.length <= 3, 'pocket');
     if (m.mode === 'battle') assert.ok(queued <= 12, 'queue over cap');
     assert.strictEqual(filled, s.cellsLocked + s.cellsAdded - s.cellsRemoved, `cell accounting of ${i}: filled ${filled} ${JSON.stringify(s)}`);
     if (m.over && pl.alive) assert.strictEqual(pl.place, 1, 'survivor place');
@@ -210,7 +210,7 @@ for (const mode of ['battle', 'clock', 'potato']) for (const count of [2, 3, 4])
       const drivers = [];
       for (let i = 0; i < count; i++) drivers.push(makeDriver(style === 'mixed' ? ['greedy', 'random', 'idle'][rnd(3)] : style, rnd));
       const handling = round % 3 === 0 ? { das: 6 + rnd(10), arr: 1 + rnd(4) } : undefined;
-      const cfg = { mode, players: Array.from({ length: count }, (_, i) => ({ easy: easy && (i % 2 === 0 || round % 2 === 0) })), seed, lives: 1 + round % 3 };
+      const cfg = { mode, players: Array.from({ length: count }, (_, i) => ({ easy: easy && (i % 2 === 0 || round % 2 === 0) })), seed };
       if (handling) cfg.handling = handling;
       const where = () => `${mode} ${count}p easy=${easy} round ${round} seed ${seed} ${style} tick ${m.tick}`;
       const m = E.createMatch(cfg);

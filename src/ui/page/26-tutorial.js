@@ -13,18 +13,21 @@
     ['slam', 'slam', 'Slam', ACT.SLAM], ['bomb', 'bomb', 'Bomb', 0]];
   var tut = null;
 
+  function practiceMatch() {
+    var match = Engine.createMatch({ mode: 'battle', blocks: 'plain', players: [{}, {}], seed: 7, skills: false });
+    var rest = match.players[1]; // nobody plays the other window
+    rest.piece = null; rest.timer = 1e9;
+    match.nextSqueezeTick = 1e9;
+    return match;
+  }
+
   function openTutorial(opener) {
     openSheet({ type: 'tutorial', opener: opener });
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card tutorial';
     el('h2', 'sr', card, 'Practice').id = 'sheetTitle';
-    var match = Engine.createMatch({ mode: 'battle', blocks: 'plain', players: [{}, {}], seed: 7, lives: 3, skills: false });
-    var rest = match.players[1]; // nobody plays the other window
-    rest.piece = null; rest.timer = 1e9;
-    match.nextSqueezeTick = 1e9;
-
-    var t = tut = { match: match, step: 0, pressed: 0, use: null, wait: 0, acc: 0, last: null, sheet: sheet, buttons: {} };
+    var t = tut = { match: practiceMatch(), step: 0, pressed: 0, use: null, wait: 0, acc: 0, last: null, sheet: sheet, buttons: {} };
     t.win = el('div', 'tut-win', card);
     t.canvas = el('canvas', '', t.win);
     var side = el('div', 'tut-side', card);
@@ -115,7 +118,10 @@
   }
 
   function tutTick(now) {
-    var t = tut, match = t.match, p = match.players[0];
+    var t = tut;
+    // a practice window that filled up starts again, on the same lesson
+    if (t.match.over) { t.match = practiceMatch(); t.fresh = !t.wait && t.step < LESSONS.length; t.miss = 0; }
+    var match = t.match, p = match.players[0];
     if (t.wait > 0) {
       t.wait--;
       if (!t.wait) tutLesson(t.step + 1);

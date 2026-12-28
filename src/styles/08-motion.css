@@ -18,7 +18,7 @@
 .perform .arm.r { animation: wave-r .2s .16s 5 alternate ease-in-out; }
 .face > svg.burst { position: absolute; inset: 0; border-radius: 0; pointer-events: none; }
 .burst g { transform-origin: 60px 60px; transform: rotate(var(--a)) translateY(-20px) scale(0); animation: burst .75s .2s cubic-bezier(.15, .7, .4, 1) both; }
-.perform[data-move=bolt] .fig { animation-name: mv-zap; }
+.perform[data-move=volta] .fig { animation-name: mv-zap; }
 .perform[data-move=clover] .fig { animation-name: mv-twirl; }
 .perform[data-move=fish] .fig { animation-name: mv-flop; }
 .perform[data-move=yiayia] .fig { animation-name: mv-scold; }
@@ -29,10 +29,10 @@
 .perform[data-move=yeti] .fig { animation-name: mv-stomp; }
 .perform[data-move=yeti] { animation: quake 1.2s both; }
 .perform[data-move=spike] .fig { animation-name: mv-shimmy; }
-.perform[data-move=inky] .fig { animation-name: mv-jelly; }
+.perform[data-move=octi] .fig { animation-name: mv-jelly; }
 .perform[data-move=donut] .fig { transform-origin: 60px 66px; animation-name: mv-roll; }
 .perform[data-move=kiki] .fig { animation-name: mv-pop; }
-.perform[data-move=zog] .fig { animation-name: mv-float; }
+.perform[data-move=grumbo] .fig { animation-name: mv-float; }
 .perform[data-move=bruno] .fig { animation-name: mv-dash; }
 .perform[data-move=bruno] .arm.l { animation: wag .1s 12 alternate ease-in-out; }
 .perform[data-move=bruno] .arm.r { animation: wave-r .16s 7 alternate ease-in-out; }
@@ -42,6 +42,9 @@
 .perform[data-move=tex] .fig { animation-name: mv-draw; }
 .perform[data-move=tex] .arm.r { animation: lasso .3s 4 linear; }
 .perform[data-move=tiny] .fig { animation-name: mv-flex; }
+.perform[data-move=zirelda] .fig { animation-name: mv-stretch; }
+.perform[data-move=mizabu] .fig { animation-name: mv-shimmy; }
+.perform[data-move=famimu] .fig { animation-name: mv-stomp; }
 
 /* two more moves for everybody: which two is in src/ui/page/31-pick-neighbour.js */
 .perform[data-move^=x-] .fig { animation-name: mx-spin; }

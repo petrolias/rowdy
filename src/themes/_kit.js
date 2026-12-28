@@ -1,5 +1,5 @@
 /* Rowdy themes: the shared pencils and the frame every theme fills in. Each theme has a file of its own in this folder.
-   Flat posters, thick outlines, light from the top left. No blur, no glow, no ids. See docs/ART.md and src/README.md. */
+   Flat posters, thick outlines, light from the top left. No blur, no glow, no ids. See docs/game/AESTHETICS.md and src/README.md. */
 (function (root) {
   'use strict';
 
@@ -161,7 +161,7 @@
   
 
   // the tops of shut windows keep the four original colours
-  var SHUT_CHAR = ['moon', 'bolt', 'clover', 'fish'];
+  var SHUT_CHAR = ['moon', 'volta', 'clover', 'fish'];
   function n4(x) { return Math.max(0, Math.min(3, Math.floor(x / 170))); }
 
   // x,y,w,h is the opening; charId null = shut

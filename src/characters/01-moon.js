@@ -4,7 +4,7 @@ RowdyCast.add(function (K) {
   'use strict';
   var body = K.body, arm = K.arm, eyes = K.eyes, mouth = K.mouth, cheeks = K.cheeks, tear = K.tear, WHITE = K.WHITE;
   return {
-    id: 'moon', name: 'Moon',
+    id: 'moon', name: 'Moon', group: 'brick',
     color: '#1D4FB8', light: '#4F7ED6', ink: WHITE, pattern: 'stripes', // the card and the awning
     symbol: 'M15.5 2.2A10.2 10.2 0 1 0 21.8 17.6A8.6 8.6 0 0 1 15.5 2.2Z',
     figure: function (mood) {
