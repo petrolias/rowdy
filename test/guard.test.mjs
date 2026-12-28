@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, CHARACTER_GROUPS } from '../tools/checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, CHARACTER_GROUPS } from '../tools/checks.mjs';
 import { checkSettings } from '../tools/settings-shape.mjs';
 import numbers from '../src/balance/read.js';
 
@@ -55,4 +55,11 @@ test('the pre-push hook refuses main and nothing else', () => {
   const push = ref => spawnSync('sh', ['.githooks/pre-push'], { input: `refs/heads/x 1 ${ref} 2\n` }).status;
   assert.equal(push('refs/heads/main'), 1);
   assert.equal(push('refs/heads/feature/1-x'), 0);
+});
+
+test('a structural change needs a document', () => {
+  assert.ok(undocumented(['A\tsrc/mechanics/x.js']));
+  assert.ok(undocumented(['M\tbuild.mjs']));
+  assert.strictEqual(undocumented(['A\tsrc/mechanics/x.js', 'M\tdocs/tech/ARCHITECTURE.md']), null);
+  assert.strictEqual(undocumented(['A\tsrc/themes/99-moonbase/theme.js', 'M\tsrc/core/engine.js']), null);
 });

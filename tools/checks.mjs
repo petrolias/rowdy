@@ -26,6 +26,17 @@ export function greekLines(file, text) {
   return text.split('\n').flatMap((line, i) => /[\u0370-\u03FF]/.test(line) ? [i + 1] : []);
 }
 
+// A structural change (AGENTS.md) comes with its documents. `changes` are lines of `git diff --name-status`.
+const CONTRACTS = /^(src\/files\.mjs|build\.mjs)$/;
+const CONTENT = /^src\/(themes|characters|lang)\/|\.md$/;
+export function undocumented(changes) {
+  const rows = changes.map(line => line.split('\t'));
+  if (rows.some(([, ...paths]) => paths.some(p => p.endsWith('.md')))) return null;
+  const structural = rows.flatMap(([how, ...paths]) => paths.filter(p =>
+    CONTRACTS.test(p) || (how[0] !== 'M' && p.startsWith('src/') && !CONTENT.test(p))));
+  return structural.length ? `a structural change without any document: ${structural.join(', ')}` : null;
+}
+
 // Links of a Markdown file that point to nothing. `exists` takes a path from the root of the repository.
 export function brokenLinks(file, text, exists) {
   const prose = text.replace(/```[\s\S]*?```|`[^`\n]*`/g, '');

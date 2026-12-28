@@ -21,6 +21,7 @@ jobs:
           HEAD: ${{ github.head_ref }}
           BASE: ${{ github.base_ref }}
           BODY: ${{ github.event.pull_request.body }}
+          FROM: ${{ github.event.pull_request.base.sha }}
         run: node tools/pr-check.mjs
       - run: npm install
       - name: House rules

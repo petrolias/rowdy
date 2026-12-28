@@ -111,7 +111,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('#openLanguages'); await page.click('[data-lang=en]');
   await page.click('#settingsDone');
   await page.click('#openInfo'); await looksRight(page, 'info');
-  ok(/Made by petrolias/.test(await page.locator('.card.info').textContent()) && /Version \d/.test(await page.locator('#about').textContent()), 'maker and version');
+  ok(/Made by petroliaschristopher@gmail\.com/.test(await page.locator('.card.info').textContent()) && /Version \d/.test(await page.locator('#about').textContent()), 'maker and version');
   await page.locator('.performer').first().click();
   ok(await page.locator('.performer .face.perform').count() === 1, 'a neighbour performs');
   await page.keyboard.press('Escape');
