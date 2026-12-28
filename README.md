@@ -22,7 +22,7 @@ git config core.hooksPath .githooks   # once: checks before every commit
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | branches, issues, pull requests, releases |
 | [docs/TESTING.md](docs/TESTING.md) | checks that prove it works |
 | [docs/ENGINE_API.md](docs/ENGINE_API.md) | contract between rules and screens |
-| [docs/DECISIONS.md](docs/DECISIONS.md), [docs/IDEAS.md](docs/IDEAS.md), [CHANGELOG.md](CHANGELOG.md) | why, what next, what changed |
+| [docs/DECISIONS.md](docs/DECISIONS.md), [CHANGELOG.md](CHANGELOG.md) | why, what changed (ideas are issues) |
 
 ## Folders
 ```
