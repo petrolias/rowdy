@@ -51,6 +51,7 @@ src/
   characters/  one folder per character: drawing and move
   graphics/    how a block cell is painted
   drawing/     draws the boards and keeps what the looks add
+  effects/     one file per effect: rows sliding away, a window shaking
   computer/    the computer player
   ui/          the screens
   friends/     playing together from several devices

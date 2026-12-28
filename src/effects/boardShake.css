@@ -1,0 +1,4 @@
+/* Board shake: the window of a player, while it has the class hurt. Started by boardShake.js. */
+.mod.hurt .win { animation: hurt .5s 2 ease-in-out; }
+@keyframes hurt { 25% { transform: translateX(-7px); filter: saturate(.3) brightness(.8); } 75% { transform: translateX(7px); } }
+@media (prefers-reduced-motion: reduce) { .mod.hurt .win { animation: none !important; } }

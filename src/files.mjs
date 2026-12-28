@@ -22,15 +22,17 @@ export const characters = ['characters/_kit.js', ...characterFolders.map(d => d 
 export const themes = ['themes/_kit.js', 'themes/_country.js', ...themeFolders.flatMap(d => [d + '/theme.js', d + '/music.js'])];
 // the block cells on the canvas; piece.js first, the others use its kit
 export const graphics = ['piece', 'face', 'junk', 'solid'].map(f => `graphics/blocks/${f}.js`);
+// what the board or a window does when rows clear or a rival hits it: one file per effect, the kit first (src/effects/README.md)
+export const effects = ['effects/_kit.js', ...all('effects')];
 export const drawings = [...characters, ...themes, ...graphics, 'drawing/art.js'];
 // what the screens show of each skill, mode and mechanic
 export const looks = ['drawing/looks.js', ...elements.filter(d => existsSync(new URL(d + '/look.js', here))).map(d => d + '/look.js')];
 // the target comes first; build.mjs swaps web.js for the one it is asked for
 export const platforms = all('platforms');
-export const scripts = ['platforms/web.js', ...languages, ...words, ...rules, ...drawings, ...looks, 'core/sound.js', 'core/music.js', 'core/input.js', 'friends/link.js', 'ui/layout.js', 'ui/together-layout.js'];
+export const scripts = ['platforms/web.js', ...languages, ...words, ...rules, ...effects, ...drawings, ...looks, 'core/sound.js', 'core/music.js', 'core/input.js', 'friends/link.js', 'ui/layout.js', 'ui/together-layout.js'];
 // "With friends" (docs/agents/connect.md) lives in friends/; its two page files load before the start
 const pages = all('ui/page'), last = pages.indexOf('ui/page/90-restore.js');
 export const page = [...pages.slice(0, last), 'friends/sheet.js', 'friends/play.js', ...pages.slice(last)];      // joined into one function
 // the moves of the characters load right after the shared motion, before anything that may override them
 const sheets = all('styles', '.css'), after = sheets.indexOf('styles/08-motion.css') + 1;
-export const styles = [...sheets.slice(0, after), ...characterFolders.map(d => d + '/move.css'), ...sheets.slice(after), 'friends/friends.css'];
+export const styles = [...sheets.slice(0, after), ...characterFolders.map(d => d + '/move.css'), ...sheets.slice(after), ...all('effects', '.css'), 'friends/friends.css'];
