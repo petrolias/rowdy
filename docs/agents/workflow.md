@@ -2,7 +2,7 @@
 
 Branches, issues, pull requests and releases: [WORKFLOW.md](../WORKFLOW.md).
 
-1. **Story.** Every task is a GitHub issue. If the owner asks in chat, open the issue yourself with the template: why, what, "done when".
+1. **Story.** Every task is a GitHub issue. If the owner asks in chat, open the issue yourself with the template: why, what, "done when". Keep it close to the owner's words; if it would grow beyond what he described, ask him first (see `.claude/skills/new-issue`).
 2. **Plan with the strongest model** (Opus). Write which files change, which rules apply, what could break. Settle unclear points in one short question.
 3. **Build with cheaper models** (Sonnet; Haiku for mechanical work). Split by role, one owner per folder, never two agents in one file:
    - *Rules engineer*: `src/core`, `src/skills`, `src/modes`, `src/balance`, `src/computer`
