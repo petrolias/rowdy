@@ -11,7 +11,8 @@ const code = walk('src'), notes = [...walk('docs'), ...['README.md', 'AGENTS.md'
 
 // 1. Words that must not appear anywhere: other people's names
 const FORBIDDEN = [/tetri[s]/i, /tetrimin[o]/i, /super\s?-?hero(?!\w*\.)/i];
-for (const f of new Set([...code, ...notes])) {
+const rest = [...['test', 'tools', 'art', '.github'].flatMap(walk), 'build.mjs', 'package.json'];
+for (const f of new Set([...code, ...notes, ...rest])) {
   const text = read(f);
   for (const w of FORBIDDEN) if (w.test(text)) no(f, 'a forbidden word: ' + text.match(w)[0]);
   if (/['"`>][^'"`<]*\bclassic\b/i.test(text) && f.startsWith('src/')) no(f, 'the word "classic" is not used in the game');
