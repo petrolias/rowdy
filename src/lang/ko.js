@@ -1,5 +1,4 @@
 RowdyLang.add('ko', '한국어', {
-  'How to play': '게임 방법',
   'Settings': '설정',
   'Info': '정보',
   'Who plays?': '누가 할까?',
@@ -17,7 +16,6 @@ RowdyLang.add('ko', '한국어', {
   'Countries': '나라',
   'Press': '프레스',
   'Previous': '이전',
-  'Practice': '연습',
   'Got it': '알겠어',
   'Tap an arrow to move.': '화살표를 눌러 움직여요.',
   'Now turn the piece.': '이제 조각을 돌려요.',
@@ -160,7 +158,6 @@ RowdyLang.add('ko', '한국어', {
   'Best on this device: {0}': '이 기기의 최고 기록: {0}',
   'Score {0}': '점수 {0}',
   'Level {0}': '레벨 {0}',
-  'With friends': '친구들과',
   'Start a game': '게임 만들기',
   'Join a game': '게임 들어가기',
   'Your friends tap these pictures.': '친구들이 이 그림들을 누르면 돼요.',
@@ -171,5 +168,16 @@ RowdyLang.add('ko', '한국어', {
   'That game is full.': '그 게임은 꽉 찼어요.',
   'Reload the page first.': '먼저 페이지를 새로고침해요.',
   'The game has ended.': '게임이 끝났어요.',
-  'No connection. Check the Wi-Fi.': '연결이 안 돼요. Wi-Fi를 확인해요.'
+  'No connection. Check the Wi-Fi.': '연결이 안 돼요. Wi-Fi를 확인해요.',
+  'Solo': '혼자 하기',
+  'Vs Computer': '컴퓨터 대전',
+  'Party Play': '파티 플레이',
+  'Link Play': '링크 플레이',
+  'Just you': '나 혼자',
+  'You against the computer': '나 대 컴퓨터',
+  '2 to 4 on this screen': '이 화면에서 2~4명',
+  'Each on their own device': '각자 자기 기기로',
+  'Tutorial': '튜토리얼',
+  'Try it': '해 보기',
+  'How tough?': '얼마나 어렵게?'
 });

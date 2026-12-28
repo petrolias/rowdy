@@ -18,7 +18,7 @@ const tune = page => page.evaluate(() => RowdyMusic.now());
 for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, true]]) {
   const { ctx, page, errs } = await open(w, h, { touch });
   const ids = await page.evaluate(() => RowdyScenes.LIST.map(s => s.id));
-  await page.click('#play'); await page.click('#next');
+  await page.click('#wayCpu'); await page.click('#next');
   for (const id of ids) {
     const group = await page.evaluate(i => RowdyScenes.LIST.find(s => s.id === i).group, id);
     await page.click(`[data-tab="${group}"]`);

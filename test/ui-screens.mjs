@@ -17,17 +17,18 @@ const looksRight = async (page, tag) => { const f = await fits(page); ok(f.wide,
 for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, false]]) {
   const { ctx, page, errs } = await open(b, w, h, { touch });
   const tag = `${w}x${h}`;
-  ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === 'play,quick,openHow,openScores,openSettings,openInfo', tag + ' Home has six buttons');
+  ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === 'waySolo,wayCpu,wayParty,quick,openHow,openScores,openSettings,openInfo', tag + ' Home: the ways (no Link Play from a file) and five buttons');
   await looksRight(page, tag + ' home');
   ok(await page.evaluate(() => {
     const scores = document.getElementById('openScores'), info = document.getElementById('openInfo');
     return scores.textContent.trim() === '' && scores.getAttribute('aria-label') === 'Best scores' && !!scores.querySelector('svg') &&
-      info.textContent.trim() === 'Info' && !!info.querySelector('svg');
-  }), tag + ' trophy with no words, Info with a question mark');
-  await page.click('#play');
-  ok(await shown(page, '#cards') && await page.locator('[data-players="1"]').getAttribute('aria-pressed') === 'true', tag + ' one player at first');
-  ok(await page.locator('[data-cpu]').count() === 5 && await page.locator('input[name=easy]').count() === 1, tag + ' alone and four faces, Easy only for you');
+      info.getAttribute('aria-label') === 'Info' && !!info.querySelector('svg');
+  }), tag + ' trophy and Info are pictures with a name');
+  await page.click('#wayCpu');
+  ok(await shown(page, '#cards') && await page.locator('[data-players]').count() === 0, tag + ' no count to choose against the computer');
+  ok(await page.locator('[data-cpu]').count() === 4 && await page.locator('input[name=easy]').count() === 1, tag + ' four faces, Easy only for you');
   await looksRight(page, tag + ' who');
+  await page.click('#back'); await page.click('#wayParty');
   await page.click('[data-players="4"]');
   ok(await page.locator('.who-card').count() === 4 && await page.locator('[data-cpu]').count() === 0, tag + ' four neighbours');
   await looksRight(page, tag + ' who, four');
@@ -53,15 +54,14 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 
 { // Together for one person with no computer, and for four
   const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
-  await page.click('#play');
-  await page.click('[data-cpu="none"]'); await page.click('#next'); await page.click('[data-place=tour]');
+  await page.click('#waySolo'); await page.click('#next'); await page.click('[data-place=tour]');
   ok(await page.locator('[data-game]').count() === 2 && await page.locator('[data-game=solo]').count() === 1 &&
     await page.locator('[data-game=coop]').count() === 1, 'one person chooses Alone or Together');
   await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]');
   let s = await state(page);
   ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.players.length === 1 && s.match.shared.cols === 14, 'Together for one starts');
   await page.reload(); await page.waitForTimeout(150);
-  await page.click('#play'); await page.click('[data-players="4"]'); await page.click('#next'); await page.click('[data-place=tour]');
+  await page.click('#wayParty'); await page.click('[data-players="4"]'); await page.click('#next'); await page.click('[data-place=tour]');
   ok(await page.locator('[data-game=coop]').count() === 1, 'Together with four');
   await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]');
   s = await state(page);
@@ -72,14 +72,14 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 
 { // keyboard: Enter all the way, Escape back, choices remembered
   const { ctx, page, errs } = await open(b, 1280, 720);
-  await page.locator('#play').focus();
+  await page.locator('#wayCpu').focus();
   for (let i = 0; i < 5; i++) await page.keyboard.press('Enter');
   const s = await state(page);
   ok(s.screen === 'ready' && s.settings.solo && s.settings.cpu === 'easy' && s.match.mode === 'battle' && s.match.blocks === 'bricks' && s.settings.theme === 'city', 'Enter, Enter, Enter plays the first choices ' + JSON.stringify([s.screen, s.match?.mode]));
   await page.reload(); await page.waitForTimeout(150);
-  await page.click('#play'); await page.keyboard.press('Escape');
+  await page.click('#wayCpu'); await page.keyboard.press('Escape');
   ok(await shown(page, '#home'), 'Escape goes back');
-  await page.click('#play');
+  await page.click('#wayCpu');
   await page.click('.who-card[data-seat="0"]'); await page.waitForTimeout(500);
   ok(await page.locator('.face-pick').first().getAttribute('data-id') === 'zizela', 'the brick shapes come first');
   await page.click('.face-pick[data-id=zumzo]'); await page.click('.face-pick[data-id=zumzo]');
@@ -177,11 +177,11 @@ for (const junk of ['{', 'null', '7', '"x"', '[]', '{"players":99,"mode":"x","ro
 }
 { // impatient fingers
   const { ctx, page, errs } = await open(b, 1280, 720);
-  await page.locator('#play').dblclick();
+  await page.locator('#wayCpu').dblclick();
   ok((await state(page)).screen === 'setup' && await shown(page, '#cards'), 'a double click on Play starts nothing');
-  await page.click('#back'); await page.locator('#play').focus();
+  await page.click('#back'); await page.locator('#wayCpu').focus();
   await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
-  ok(await page.locator('#ask').textContent() === 'Who plays?', 'a held Enter goes one card');
+  ok(await page.locator('#ask').textContent() === 'How tough?', 'a held Enter goes one card');
   ok(!errs.length, 'errors ' + errs);
   await ctx.close();
 }

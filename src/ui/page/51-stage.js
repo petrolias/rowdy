@@ -330,7 +330,7 @@
     show($('setup'), true);
     ui.screen = 'setup';
     renderSetup();
-    $('play').focus({ preventScroll: true });
+    $(wayButton()).focus({ preventScroll: true });
   }
 
   function restartMatch() {

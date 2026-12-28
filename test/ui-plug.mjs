@@ -48,8 +48,7 @@ const howToPlay = async page => {
 
 {
   const game = addDummies(), { page, errs } = await pageOf(game);
-  await page.locator('#play').click();
-  await page.locator('[data-players="1"]').click();
+  await page.locator('#wayCpu').click();
   await page.locator('[data-seat="0"]').click();
   await page.locator('[data-id="dummyhero"]').click();
   await page.waitForTimeout(900);

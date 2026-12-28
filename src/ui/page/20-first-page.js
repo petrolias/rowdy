@@ -26,7 +26,7 @@
     if (Music && step < 0) Music.stop();
     renderSetup();
     $('setup').scrollTop = 0;
-    var mark = step < 0 ? $('play') : step === 0 ? $('next') : $('step').querySelector('[aria-pressed=true]:not([role=tab])') || $('step').querySelector('.pick');
+    var mark = step < 0 ? $(wayButton()) : step === 0 ? $('next') : $('step').querySelector('[aria-pressed=true]:not([role=tab])') || $('step').querySelector('.pick');
     if (mark) mark.focus({ preventScroll: true });
   }
 
@@ -36,9 +36,24 @@
     if (fresh.length) explainSkills(fresh, then); else then();
   }
 
-  function play() {
+  // the card of Home that matches the last choices
+  function wayNow() { return !settings.solo ? 'party' : settings.cpu === 'none' ? 'one' : 'cpu'; }
+  function wayButton() { return { one: 'waySolo', cpu: 'wayCpu', party: 'wayParty' }[wayNow()]; }
+
+  // a card of Home was tapped: it settles who plays, the four cards ask the rest
+  function play(way) {
     Sound.unlock();
     Sound.play('ready');
+    settings.solo = way !== 'party';
+    if (way === 'one') {
+      settings.cpu = 'none';
+      if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = firstGame('alone');
+    } else {
+      if (way === 'cpu' && settings.cpu === 'none') settings.cpu = 'easy';
+      if (way === 'party') settings.players = Math.max(2, settings.players);
+      if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = firstGame('rivals');
+    }
+    saveSettings();
     go(0);
   }
 
@@ -55,7 +70,10 @@
   function buildSetup() {
     var icons = document.querySelectorAll('#setup [data-icon]');
     for (var i = 0; i < icons.length; i++) icons[i].innerHTML = icon(icons[i].getAttribute('data-icon'), 22);
-    $('play').addEventListener('click', function () { if (ui.screen === 'setup') play(); });
+    drawHomePictures();
+    ['one', 'cpu', 'party'].forEach(function (way) {
+      $({ one: 'waySolo', cpu: 'wayCpu', party: 'wayParty' }[way]).addEventListener('click', function () { if (ui.screen === 'setup') play(way); });
+    });
     show($('openFriends'), canFriends());
     $('openFriends').addEventListener('click', function () { Sound.unlock(); openFriends(); });
     $('quick').addEventListener('click', function () { if (ui.screen === 'setup') playNow(); });
@@ -83,6 +101,7 @@
     if (home) {
       var look = shownPlace + '|' + shownCast + '|' + settings.players;
       if (changed('facade', look)) $('facade').innerHTML = Art.facade(settings.players);
+      if (changed('ways', settings.cast.join())) drawWays();
     } else renderCard();
     renderPadNote();
     renderTools();

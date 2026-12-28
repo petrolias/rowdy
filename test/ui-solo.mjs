@@ -16,10 +16,9 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await page.locator('#openSettings').evaluate(e => e.click());
   await page.locator('input[name=kind][value=' + (touch ? 'touch' : 'keys') + ']').evaluate(e => e.click());
   await page.locator('#settingsDone').evaluate(e => e.click());
-  await hit('#play');
-  await hit('[data-players="1"]');
+  await hit('#wayCpu');
   ok(await page.locator('.cpu-tag').count() === 1, tag + ' computer seat');
-  ok(await page.locator('[data-cpu]').count() === 5 && await page.locator('input[name=easy]').count() === 1, tag + ' levels for the computer, easy only for you');
+  ok(await page.locator('[data-cpu]').count() === 4 && await page.locator('input[name=easy]').count() === 1, tag + ' levels for the computer, easy only for you');
   await page.locator('[data-cpu=hard]').evaluate(e => e.click());
   ok((await st(page)).settings.cpu === 'hard' && await page.evaluate(() => JSON.stringify(localStorage).includes('hard')), tag + ' level kept');
   if (shots) await page.screenshot({ path: `${shots}/setup-${tag}.png`, fullPage: false });
@@ -75,7 +74,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await hit('#openSettings');
   await hit('input[name=kind][value=touch]');
   await hit('#settingsDone');
-  for (const sel of ['#play', '[data-players="1"]', '[data-cpu=none]', '#back']) await tap(sel);
+  for (const sel of ['#waySolo', '#back']) await tap(sel);
   await toCards(page, { game: 'solo' }); // one player also has Together, so the game is asked for
   await tap('[data-blocks="bricks"]');
   const box = await page.locator('.mod.p0 .awning').first().boundingBox().catch(() => null);

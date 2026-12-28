@@ -67,7 +67,7 @@
   function padStart() {
     if (ui.screen === 'setup') { // Start presses what is marked, on Home and on the cards
       var on = document.activeElement;
-      if (on && on.tagName === 'BUTTON' && $('setup').contains(on)) on.click(); else $('play').click();
+      if (on && on.tagName === 'BUTTON' && $('setup').contains(on)) on.click(); else $(wayButton()).click();
     }
     else if (ui.screen === 'matchEnd') rematch();
     else if (ui.paused) resume();

@@ -1,5 +1,4 @@
 RowdyLang.add('nl', 'Nederlands', {
-  'How to play': 'Zo speel je',
   'Settings': 'Instellingen',
   'Info': 'Info',
   'Who plays?': 'Wie speelt er?',
@@ -17,7 +16,6 @@ RowdyLang.add('nl', 'Nederlands', {
   'Countries': 'Landen',
   'Press': 'Pers',
   'Previous': 'Vorige',
-  'Practice': 'Oefenen',
   'Got it': 'Snap ik',
   'Tap an arrow to move.': 'Tik op een pijl om te bewegen.',
   'Now turn the piece.': 'Draai nu het blok.',
@@ -160,7 +158,6 @@ RowdyLang.add('nl', 'Nederlands', {
   'Best on this device: {0}': 'Beste op dit apparaat: {0}',
   'Score {0}': 'Score {0}',
   'Level {0}': 'Level {0}',
-  'With friends': 'Met vrienden',
   'Start a game': 'Start een spel',
   'Join a game': 'Doe mee met een spel',
   'Your friends tap these pictures.': 'Je vrienden tikken op deze plaatjes.',
@@ -171,5 +168,16 @@ RowdyLang.add('nl', 'Nederlands', {
   'That game is full.': 'Dat spel is vol.',
   'Reload the page first.': 'Herlaad eerst de pagina.',
   'The game has ended.': 'Het spel is afgelopen.',
-  'No connection. Check the Wi-Fi.': 'Geen verbinding. Kijk naar de wifi.'
+  'No connection. Check the Wi-Fi.': 'Geen verbinding. Kijk naar de wifi.',
+  'Solo': 'Solo',
+  'Vs Computer': 'Tegen de computer',
+  'Party Play': 'Feestspel',
+  'Link Play': 'Verbonden spel',
+  'Just you': 'Alleen jij',
+  'You against the computer': 'Jij tegen de computer',
+  '2 to 4 on this screen': '2 tot 4 op dit scherm',
+  'Each on their own device': 'Ieder op een eigen apparaat',
+  'Tutorial': 'Uitleg',
+  'Try it': 'Probeer het',
+  'How tough?': 'Hoe moeilijk?'
 });

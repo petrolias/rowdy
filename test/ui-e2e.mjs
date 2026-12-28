@@ -28,11 +28,11 @@ async function toPlay(page, settings) {
 {
   const { ctx, page, errs } = await open(b, 1280, 720);
   // setup by real clicks
-  ok((await R(page, () => { const r = document.querySelector('#play').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })), 'Play visible at 1280x720');
+  ok((await R(page, () => { const r = document.querySelector('#wayCpu').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })), 'Play visible at 1280x720');
   await page.locator('#openSettings').click();
   await page.locator('input[name=kind][value=keys]').click();
   await page.locator('#settingsDone').click();
-  await page.locator('#play').click();
+  await page.locator('#wayParty').click();
   await page.locator('[data-players="4"]').click();
   await page.locator('#back').click();
   await page.locator('#openSettings').click();
@@ -198,7 +198,7 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
   await page.locator('#openSettings').tap();
   ok((await R(page, () => document.querySelector('input[name=kind]:checked').value)) === 'touch', tag + ' touch default');
   await page.locator('#settingsDone').tap();
-  await page.locator('#play').tap();
+  await page.locator('#wayCpu').tap();
   ok((await R(page, () => [...document.querySelectorAll('[data-players]')].every((i) => !i.disabled))), tag + ' no disabled player counts');
   await R(page, (s) => window.__rowdy.start(s), { players, kind: 'touch', mode: 'battle', rounds: 2, arr: players === 4 ? 'facing' : null });
   await page.screenshot({ path: `${root}shots/ui-ready-${w}x${h}-${players}p.png` });
@@ -318,11 +318,11 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
   ok(await page.evaluate(() => window.__rowdy === undefined), 'no test hook by default');
   await toCards(page, { game: 'potato' });
   await page.goto(page_url);
-  await page.locator('#play').click();
+  await page.locator('#wayCpu').click();
   await page.locator('input[name=easy][value="0"]').click();
   await page.reload();
   ok(await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('rowdy.v1')); return d.mode === 'potato' && d.easy[0] === true; }), 'choices stored');
-  await page.locator('#play').click();
+  await page.locator('#wayCpu').click();
   ok(await page.locator('input[name=easy][value="0"]').isChecked(), 'choices remembered');
   await page.evaluate(() => localStorage.setItem('rowdy.v1', '{"players":9,"mode":5,"easy":"x"'));
   await page.reload();
@@ -390,7 +390,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await page.locator('#settingsDone').scrollIntoViewIfNeeded(); await page.locator('#settingsDone').tap();
   ok(!(await page.locator('#sheet').isVisible()), 'phone: settings closes');
 
-  await page.locator('#play').tap();
+  await page.locator('#wayParty').tap();
   for (const v of [4, 2, 3]) {
     await page.locator(`[data-players="${v}"]`).tap();
     ok((await page.locator(`[data-players="${v}"]`).getAttribute('aria-pressed')) === 'true', `phone: ${v} players selected`);
@@ -464,7 +464,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
 /* ---- too small either way: it says so, next to the buttons ---- */
 {
   const { ctx, page, errs } = await open(b, 390, 600, { touch: true });
-  await page.locator('#play').tap();
+  await page.locator('#wayParty').tap();
   await page.locator('[data-players="3"]').tap();
   ok((await page.locator('#crowdNote').textContent()) === 'This needs a bigger screen.', 'small phone says why');
   await page.locator('#back').tap();
@@ -541,7 +541,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await page.reload();
   let s = await st(page);
   ok(s.settings.mode === 'clock' && s.settings.easy[0] && s.settings.arr === 'row' && s.settings.ghost && s.settings.skills, 'version 1 settings load ' + JSON.stringify(s.settings));
-  await page.locator('#play').click();
+  await page.locator('#wayCpu').click();
   await page.locator('.who-card[data-seat="0"]').click(); await page.locator('.card.picker').waitFor();
   ok((await R(page, () => document.activeElement.getAttribute('data-id'))) === 'moon', 'picker focuses the current one');
   await page.locator('.face-pick[data-id=volta]').click(); await page.locator('.card.picker').waitFor({ state: 'hidden' });

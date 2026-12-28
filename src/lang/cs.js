@@ -1,5 +1,4 @@
 RowdyLang.add('cs', 'Čeština', {
-  'How to play': 'Jak hrát',
   'Settings': 'Nastavení',
   'Info': 'Informace',
   'Who plays?': 'Kdo hraje?',
@@ -17,7 +16,6 @@ RowdyLang.add('cs', 'Čeština', {
   'Countries': 'Země',
   'Press': 'Lis',
   'Previous': 'Předchozí',
-  'Practice': 'Trénink',
   'Got it': 'Rozumím',
   'Tap an arrow to move.': 'Ťukni na šipku a pohni se.',
   'Now turn the piece.': 'Teď kostku otoč.',
@@ -160,7 +158,6 @@ RowdyLang.add('cs', 'Čeština', {
   'Best on this device: {0}': 'Nejlepší na tomto zařízení: {0}',
   'Score {0}': 'Skóre {0}',
   'Level {0}': 'Úroveň {0}',
-  'With friends': 'S kamarády',
   'Start a game': 'Založit hru',
   'Join a game': 'Přidat se ke hře',
   'Your friends tap these pictures.': 'Kamarádi ťuknou na tyhle obrázky.',
@@ -171,5 +168,16 @@ RowdyLang.add('cs', 'Čeština', {
   'That game is full.': 'Tahle hra je plná.',
   'Reload the page first.': 'Nejdřív obnov stránku.',
   'The game has ended.': 'Hra skončila.',
-  'No connection. Check the Wi-Fi.': 'Bez připojení. Zkontroluj Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Bez připojení. Zkontroluj Wi-Fi.',
+  'Solo': 'Sólo',
+  'Vs Computer': 'Proti počítači',
+  'Party Play': 'Párty hra',
+  'Link Play': 'Propojená hra',
+  'Just you': 'Jen ty',
+  'You against the computer': 'Ty proti počítači',
+  '2 to 4 on this screen': '2 až 4 na této obrazovce',
+  'Each on their own device': 'Každý na svém zařízení',
+  'Tutorial': 'Návod',
+  'Try it': 'Vyzkoušej',
+  'How tough?': 'Jak těžké?'
 });

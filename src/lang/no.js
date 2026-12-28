@@ -1,5 +1,4 @@
 RowdyLang.add('no', 'Norsk', {
-  'How to play': 'Slik spiller du',
   'Settings': 'Innstillinger',
   'Info': 'Info',
   'Who plays?': 'Hvem spiller?',
@@ -17,7 +16,6 @@ RowdyLang.add('no', 'Norsk', {
   'Countries': 'Land',
   'Press': 'Presse',
   'Previous': 'Forrige',
-  'Practice': 'Øving',
   'Got it': 'Skjønner',
   'Tap an arrow to move.': 'Trykk på en pil for å flytte.',
   'Now turn the piece.': 'Snu brikken nå.',
@@ -160,7 +158,6 @@ RowdyLang.add('no', 'Norsk', {
   'Best on this device: {0}': 'Best på denne enheten: {0}',
   'Score {0}': 'Poeng {0}',
   'Level {0}': 'Nivå {0}',
-  'With friends': 'Med venner',
   'Start a game': 'Start et spill',
   'Join a game': 'Bli med i et spill',
   'Your friends tap these pictures.': 'Vennene dine trykker på disse bildene.',
@@ -171,5 +168,16 @@ RowdyLang.add('no', 'Norsk', {
   'That game is full.': 'Det spillet er fullt.',
   'Reload the page first.': 'Last inn siden på nytt først.',
   'The game has ended.': 'Spillet er slutt.',
-  'No connection. Check the Wi-Fi.': 'Ingen forbindelse. Sjekk Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Ingen forbindelse. Sjekk Wi-Fi.',
+  'Solo': 'Solo',
+  'Vs Computer': 'Mot datamaskinen',
+  'Party Play': 'Festspill',
+  'Link Play': 'Koblet spill',
+  'Just you': 'Bare deg',
+  'You against the computer': 'Du mot datamaskinen',
+  '2 to 4 on this screen': '2 til 4 på denne skjermen',
+  'Each on their own device': 'Hver på sin egen enhet',
+  'Tutorial': 'Veiledning',
+  'Try it': 'Prøv',
+  'How tough?': 'Hvor vanskelig?'
 });

@@ -1,5 +1,4 @@
 RowdyLang.add('fr', 'Français', {
-  'How to play': 'Comment jouer',
   'Settings': 'Réglages',
   'Info': 'Infos',
   'Who plays?': 'Qui joue ?',
@@ -17,7 +16,6 @@ RowdyLang.add('fr', 'Français', {
   'Countries': 'Pays',
   'Press': 'Presse',
   'Previous': 'Précédent',
-  'Practice': 'Entraînement',
   'Got it': 'Compris',
   'Tap an arrow to move.': 'Touche une flèche pour bouger.',
   'Now turn the piece.': 'Maintenant, tourne la pièce.',
@@ -160,7 +158,6 @@ RowdyLang.add('fr', 'Français', {
   'Best on this device: {0}': 'Record sur cet appareil : {0}',
   'Score {0}': 'Score {0}',
   'Level {0}': 'Niveau {0}',
-  'With friends': 'Avec des amis',
   'Start a game': 'Lancer une partie',
   'Join a game': 'Rejoindre une partie',
   'Your friends tap these pictures.': 'Tes amis touchent ces images.',
@@ -171,5 +168,16 @@ RowdyLang.add('fr', 'Français', {
   'That game is full.': 'Cette partie est complète.',
   'Reload the page first.': 'Recharge d’abord la page.',
   'The game has ended.': 'La partie est finie.',
-  'No connection. Check the Wi-Fi.': 'Pas de connexion. Vérifie le Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Pas de connexion. Vérifie le Wi-Fi.',
+  'Solo': 'Solo',
+  'Vs Computer': 'Contre la machine',
+  'Party Play': 'Jeu en groupe',
+  'Link Play': 'Jeu relié',
+  'Just you': 'Rien que toi',
+  'You against the computer': 'Toi contre l’ordinateur',
+  '2 to 4 on this screen': 'De 2 à 4 sur cet écran',
+  'Each on their own device': 'Chacun sur son appareil',
+  'Tutorial': 'Tutoriel',
+  'Try it': 'Essaie',
+  'How tough?': 'Quelle difficulté ?'
 });

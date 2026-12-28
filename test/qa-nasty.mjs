@@ -236,15 +236,15 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
   console.log('tab order', seen.join(' '));
   // every card answers the keyboard, down to the match
   const enter = async (sel) => { await page.locator(sel).focus(); await page.keyboard.press('Enter'); };
-  await enter('#play'); await enter('[data-players="3"]');
+  await enter('#wayParty'); await enter('[data-players="3"]');
   ok((await page.locator('[data-players="3"]').getAttribute('aria-pressed')) === 'true', 'Enter chooses the players');
   await enter('#next'); await enter('.pick[data-place="tour"]'); await enter('[data-game="battle"]');
   await page.locator('[data-blocks="bricks"]').dblclick();
   ok((await st(page)).screen === 'ready', 'double click on the last card ' + (await st(page)).screen);
   await page.locator('#bar .back').click(); ok((await st(page)).screen === 'setup', 'back');
   // Enter held down on a focused Play must not run through the cards
-  await page.locator('#play').focus(); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
-  ok((await st(page)).screen === 'setup' && await page.locator('#cards').isVisible() && await page.locator('[data-players]').first().isVisible(), 'held Enter stays on the first card');
+  await page.locator('#wayCpu').focus(); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
+  ok((await st(page)).screen === 'setup' && await page.locator('#cards').isVisible() && await page.locator('[data-cpu]').first().isVisible(), 'held Enter stays on the first card');
   await clean(page, errs, 'setup');
   await ctx.close();
 }
@@ -252,7 +252,7 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
 {
   const { ctx, page, errs } = await open(b, 390, 844, { touch: true });
   await page.locator('#openSettings').tap(); await page.locator('input[name=kind][value=touch]').tap(); await page.locator('#settingsDone').tap();
-  await page.locator('#play').tap(); await page.locator('#next').tap(); await page.locator('.pick[data-place="city"]').tap();
+  await page.locator('#wayCpu').tap(); await page.locator('#next').tap(); await page.locator('.pick[data-place="city"]').tap();
   await page.locator('[data-game="battle"]').tap(); await page.locator('[data-blocks="bricks"]').tap();
   ok((await st(page)).screen === 'ready', 'tap Play -> ready');
   await page.locator('#bar .start').tap(); await tick(page, 175); ok((await st(page)).screen === 'play', 'tap Start now');

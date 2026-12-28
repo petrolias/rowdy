@@ -1,5 +1,4 @@
 RowdyLang.add('th', 'ไทย', {
-  'How to play': 'วิธีเล่น',
   'Settings': 'ตั้งค่า',
   'Info': 'ข้อมูล',
   'Who plays?': 'ใครเล่น?',
@@ -17,7 +16,6 @@ RowdyLang.add('th', 'ไทย', {
   'Countries': 'ประเทศ',
   'Press': 'เครื่องกด',
   'Previous': 'ก่อนหน้า',
-  'Practice': 'ฝึกเล่น',
   'Got it': 'เข้าใจแล้ว',
   'Tap an arrow to move.': 'แตะลูกศรเพื่อเลื่อน',
   'Now turn the piece.': 'ตอนนี้หมุนชิ้นส่วน',
@@ -160,7 +158,6 @@ RowdyLang.add('th', 'ไทย', {
   'Best on this device: {0}': 'ดีที่สุดในเครื่องนี้: {0}',
   'Score {0}': 'คะแนน {0}',
   'Level {0}': 'เลเวล {0}',
-  'With friends': 'เล่นกับเพื่อน',
   'Start a game': 'เริ่มเกม',
   'Join a game': 'เข้าร่วมเกม',
   'Your friends tap these pictures.': 'ให้เพื่อนแตะรูปเหล่านี้',
@@ -171,5 +168,16 @@ RowdyLang.add('th', 'ไทย', {
   'That game is full.': 'เกมนี้เต็มแล้ว',
   'Reload the page first.': 'โหลดหน้าใหม่ก่อน',
   'The game has ended.': 'เกมจบแล้ว',
-  'No connection. Check the Wi-Fi.': 'เชื่อมต่อไม่ได้ ตรวจสอบ Wi-Fi'
+  'No connection. Check the Wi-Fi.': 'เชื่อมต่อไม่ได้ ตรวจสอบ Wi-Fi',
+  'Solo': 'เล่นเดี่ยว',
+  'Vs Computer': 'แข่งกับคอมพิวเตอร์',
+  'Party Play': 'เล่นปาร์ตี้',
+  'Link Play': 'เล่นผ่านลิงก์',
+  'Just you': 'แค่คุณ',
+  'You against the computer': 'คุณแข่งกับคอมพิวเตอร์',
+  '2 to 4 on this screen': '2 ถึง 4 คนบนจอนี้',
+  'Each on their own device': 'แต่ละคนใช้เครื่องของตัวเอง',
+  'Tutorial': 'บทสอน',
+  'Try it': 'ลองดู',
+  'How tough?': 'ยากแค่ไหน?'
 });
