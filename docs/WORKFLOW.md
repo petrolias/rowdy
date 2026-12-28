@@ -20,6 +20,7 @@ gitGraph
 ```
 
 - Nobody commits to `main` directly. The one exception is the release robot below, which commits the new version after a merge. A branch lives for days, not weeks, and is deleted after the merge.
+- Nobody — person or agent — force-pushes `main`, deletes `main`, or rewrites its history. Changes reach `main` only by squash-merging a pull request (plus the release robot's version commit). Without a force push, the history of `main` cannot be replaced or lost; a force push is exactly what could replace it.
 - Merge with **squash**: one pull request, one commit on `main`.
 - To try something before it is live, open the Cloudflare preview of its branch, or throw it on `beta`.
 - `beta` is disposable: reset or force-push it to any commit, branch or version at any time. Nothing on `beta` is precious, it is never merged into `main`, and no pull request is opened from it. Work that should live is copied to a `feature/...` or `fix/...` branch and goes through a pull request. Putting code on `beta` raises no version, writes no changelog and makes no tag; that happens only on `main`. Commands and the beta address: [deploy.md](agents/deploy.md).
@@ -53,7 +54,7 @@ All of these, checked by `.github/workflows/check.yml` unless marked *(person)*:
 2. **On GitHub**: the `check` workflow runs on every pull request and on `main`. The screen tests run on the pull request only.
 3. **On Cloudflare**: the build runs the guard and the rule tests first. If they fail, nothing goes live.
 
-GitHub can also *block* the merge button until the checks are green (for a private repository it needs GitHub Pro): Settings, Rules, New ruleset for `main`: require a pull request and the check `check`, block force pushes.
+GitHub rulesets and branch protection are not enforced on this private repository on the free plan (checked 2026-12-28: GitHub asks for a Team or Enterprise organization account, or a public repository). So the no-force-push, no-delete rule for `main` above is a rule for people and agents, not a GitHub block. If the plan ever allows it, add a ruleset for `main` with only restrict deletions and block force pushes — no required pull request, because the release robot commits the version directly to `main`.
 
 ## Versions
 `MAJOR.MINOR.PATCH` in `package.json`, shown at the bottom of the home page. Nobody changes the version or `CHANGELOG.md` by hand, with one exception: a different game (a new major) is set by hand in its pull request, with its changelog entry, and the robot only tags it.
