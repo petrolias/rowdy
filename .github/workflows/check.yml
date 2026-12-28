@@ -34,21 +34,94 @@ jobs:
       - name: Rules of the game
         run: node --test test/*.test.mjs
       - run: node build.mjs
-      - if: steps.changed.outputs.code == 'true'
+      # The screen tests are slow, so they run on the pull request only, not again on main.
+      - if: github.event_name == 'pull_request' && steps.changed.outputs.code == 'true'
         run: npm install --no-save playwright && npx playwright install --with-deps chromium
       - name: Screens
-        if: steps.changed.outputs.code == 'true'
+        if: github.event_name == 'pull_request' && steps.changed.outputs.code == 'true'
         run: node test/run-ui.mjs
 
-  # a green main with a new version in package.json gets its tag
-  tag:
+  # After a merge and a green check on main, the robot raises the version, writes
+  # CHANGELOG.md, commits that one commit to main and tags it. Cloudflare builds
+  # only that commit in production (its watch path is package.json).
+  release:
     needs: check
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Two merges close together wait for each other; none is dropped.
+    concurrency:
+      group: release-main
+      queue: max
     permissions:
       contents: write
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          tag="v$(node -p "require('./package.json').version")"
-          if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then echo "$tag is there already"; else git tag "$tag" && git push origin "$tag"; fi
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Which pull request landed, and does it need a new version?
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: |
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" \
+            --jq '[.[] | select(.merged_at != null and .base.ref == "main")] | first // empty')
+          if [ -z "$pr" ]; then
+            echo "No merged pull request for $SHA: no new version."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf '%s' "$pr" | jq -r '.body // ""' > /tmp/pr-body.md
+          {
+            echo "number=$(printf '%s' "$pr" | jq -r .number)"
+            echo "title=$(printf '%s' "$pr" | jq -r .title)"
+          } >> "$GITHUB_OUTPUT"
+
+          files=$(git diff --name-only "$SHA^" "$SHA")
+          version=$(git show "$SHA:package.json" | node -pe "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
+          before=$(git show "$SHA^:package.json" | node -pe "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
+          if ! grep -qvE '\.md$|^docs/' <<< "$files"; then
+            echo "Documents only: no new version."
+          elif [ "$version" != "$before" ]; then
+            echo "The pull request already set version $version by hand: no second rise."
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Documents only, or a version set by hand (a new major): just make sure
+          # the version on main has its tag.
+          echo "release=false" >> "$GITHUB_OUTPUT"
+          tag="v$version"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then
+            echo "$tag is there already"
+          else
+            git tag "$tag" "$SHA"
+            git push origin "refs/tags/$tag"
+          fi
+      - name: Raise the version, write the changelog, commit and tag
+        if: steps.plan.outputs.release == 'true'
+        env:
+          NUMBER: ${{ steps.plan.outputs.number }}
+          TITLE: ${{ steps.plan.outputs.title }}
+        run: |
+          git fetch origin main --tags
+          git checkout -B main origin/main
+          if git log --format=%B origin/main | grep -qx "Release-PR: #$NUMBER"; then
+            echo "Pull request #$NUMBER already has its release commit."
+            exit 0
+          fi
+          version=$(node tools/release.mjs --title "$TITLE" --body-file /tmp/pr-body.md)
+          if git rev-parse "v$version" > /dev/null 2>&1; then
+            echo "Tag v$version is there already, but no release commit for #$NUMBER. Stopping."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json CHANGELOG.md
+          git commit -m "release: version $version" -m "Release-PR: #$NUMBER"
+          git tag "v$version"
+          git push --atomic origin HEAD:main "refs/tags/v$version"
+          echo "Version $version is on main with tag v$version."
