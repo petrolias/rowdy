@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page; test versions also show their branch next to it.
 
+## 4.5.0
+- How to play and Skills are one button on Home. It opens one page with a picture of every game and every skill; a tap on one explains it.
+
 ## 4.4.0
 - No hearts: one game is one run. A rematch keeps the score on the end screen.
 - New skills are explained before a game starts.

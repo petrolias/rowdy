@@ -17,7 +17,7 @@ const looksRight = async (page, tag) => { const f = await fits(page); ok(f.wide,
 for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, false]]) {
   const { ctx, page, errs } = await open(b, w, h, { touch });
   const tag = `${w}x${h}`;
-  ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === 'play,quick,openHow,openSkills,openScores,openSettings,openInfo', tag + ' Home has seven buttons');
+  ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === 'play,quick,openHow,openScores,openSettings,openInfo', tag + ' Home has six buttons');
   await looksRight(page, tag + ' home');
   await page.click('#play');
   ok(await shown(page, '#cards') && await page.locator('[data-players="1"]').getAttribute('aria-pressed') === 'true', tag + ' one player at first');
@@ -101,13 +101,20 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   const tag = `${w}x${h}`;
   await page.evaluate(() => { window.__ROWDY_HOWTO__ = true; });
   await page.click('#openHow');
-  const cards = await page.locator('.how-dots i').count();
-  ok(cards === 11, tag + ' a card for every game and skill ' + cards);
+  const cards = await page.locator('.how-tiles .pick').count();
+  ok(cards === 11, tag + ' a picture for every game and skill ' + cards);
+  await page.waitForTimeout(300); await looksRight(page, tag + ' how, all');
+  ok(await page.evaluate(() => { const c = document.getElementById('sheetCard'); return c.scrollHeight <= c.clientHeight + 1; }), tag + ' all pictures without scrolling'); await page.screenshot({ path: `/tmp/h/how-all-${w}.png` });
+  await page.click('[data-how=bomb]');
+  ok(await page.locator('#sheetTitle').textContent() === 'Bomb', tag + ' a picture opens its card');
+  await page.click('#howBack');
+  ok(await page.evaluate(() => document.activeElement.dataset.how) === 'bomb', tag + ' Back leads to the same picture');
+  await page.locator('.how-tiles .pick').first().click();
   for (let i = 1; i < cards; i++) { await page.click('.how-turn .right'); await looksRight(page, tag + ' how ' + i); }
   ok(await page.locator('.how-turn .right').isDisabled(), tag + ' the last card');
   await page.keyboard.press('ArrowLeft');
   ok(await page.locator('#sheetTitle').textContent() === 'Boomerang', tag + ' arrows turn the cards');
-  await page.click('#openTutorial'); await page.waitForTimeout(400); await looksRight(page, tag + ' tutorial');
+  await page.click('#howBack'); await page.click('#openTutorial'); await page.waitForTimeout(400); await looksRight(page, tag + ' tutorial');
   const says = () => page.locator('.tut-bubble b').textContent();
   const next = async (text, act) => { await act(); await page.waitForFunction(t => document.querySelector('.tut-bubble b').textContent === t, text, { timeout: 8000 }).catch(() => {}); ok(await says() === text, tag + ' lesson: ' + text + ' / ' + await says()); await page.waitForTimeout(500); };
   const key = k => page.keyboard.press(k);
@@ -117,7 +124,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await next('Tap the bomb!', async () => { await key('ArrowLeft'); await page.waitForTimeout(100); await key('ArrowLeft'); await page.waitForTimeout(100); await key('ArrowDown'); });
   await next('Well done! Now you can play.', () => page.click('.tut-keys .bomb', { force: true }));
   await page.click('.tutorial .leave');
-  ok(await shown(page, '.how-turn'), tag + ' the tutorial leads back');
+  ok(await shown(page, '.how-all'), tag + ' the tutorial leads back');
   await page.keyboard.press('Escape');
   await toCards(page, {}); await page.click('[data-game=clock]');
   ok(await shown(page, '.card.how') && await page.locator('#sheetTitle').textContent() === 'Beat the clock', tag + ' first time card');

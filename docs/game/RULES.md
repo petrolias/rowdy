@@ -65,7 +65,7 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 - The lists are kept in this browser only (`localStorage`, key `rowdy.board`). No names, no account, nothing leaves the device.
 
 ## 6. How a game starts
-Home has one big Play button, plus How to play, Skills, Best scores, Settings and Info. Play opens cards, one question each, with big pictures and a Back button:
+Home has one big Play button, plus How to play, Best scores, Settings and Info. Play opens cards, one question each, with big pictures and a Back button:
 1. **Who plays?** 1 (Alone, or against the computer), 2, 3, 4 and the characters.
 2. **Where?** The theme, in groups.
 3. **Which game?** Battle, Beat the clock, Hot potato, Together. Alone skips this question.
@@ -76,7 +76,7 @@ Then the theme says hello, everybody gets ready, and **3, 2, 1** starts the game
 In Beat the clock a full window puts you out too. In Together, pieces that lock into each other in the air land as one after half a second.
 
 ## 7. Learning
-- **How to play** has one card for each game and each skill: a moving picture and one short sentence.
+- **How to play** opens one page with a picture of every game and every skill. A tap on one opens its card: a moving picture and one short sentence.
 - **Tutorial**: a short practice window: move, turn, slam, clear a row, use a bomb. It can be left at any time.
 
 ## 8. Fair play

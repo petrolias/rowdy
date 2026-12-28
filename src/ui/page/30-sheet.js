@@ -8,7 +8,7 @@
     // a sheet opened from Settings or How to play leads back to it
     var from = sheet && sheet.type;
     if (from === 'settings' && data.type !== 'settings') data.back = function () { openSettings(data.type); };
-    if (from === 'how' && data.type === 'tutorial') data.back = function () { openHow(0); };
+    if (from === 'how' && data.type === 'tutorial') data.back = function () { openHow(null); };
     sheet = data;
     show($('sheet'), true);
     $('setup').inert = true;

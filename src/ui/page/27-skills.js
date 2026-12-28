@@ -1,4 +1,4 @@
-/* The skills explained: a help screen from Home, and the new skills of a game shown before it starts.
+/* The skills explained: the new skills of a game, shown before it starts.
    The names and sentences are the ones of How to play, so a skill is explained in one way only. */
 
   /* ================= skills ================= */
@@ -11,20 +11,6 @@
     svg(parent, Art.skill(id, size)).classList.add('skill-pic');
     el(title, '', parent, s[1]);
     el('p', '', parent, s[2]);
-  }
-
-  function openSkills(opener) {
-    openSheet({ type: 'skills', opener: opener });
-    var card = $('sheetCard');
-    card.textContent = '';
-    card.className = 'card skills';
-    el('h2', '', card, 'Skills').id = 'sheetTitle';
-    var list = el('ul', '', card);
-    HOW_SKILLS.forEach(function (s) { skillFace(el('li', '', list), s[0], 56, 'h3'); });
-    var done = button('btn ink wide', card, 'Close');
-    done.addEventListener('click', closeSheet);
-    done.focus({ preventScroll: true });
-    card.scrollTop = 0;
   }
 
   /* ---------- before the first game with a skill ---------- */
