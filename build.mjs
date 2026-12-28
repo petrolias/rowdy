@@ -34,7 +34,7 @@ if (process.env.VERCEL && platform.counts) {
     '<script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>\n';
   html = html.replace('</head>', () => va + '</head>');
 }
-if (/tetris/i.test(html)) throw new Error('forbidden word in the page');
+if (/tetri[s]/i.test(html)) throw new Error('forbidden word in the page');
 const out = new URL(target === 'web' ? 'build/' : `build/${target}/`, import.meta.url);
 mkdirSync(out, { recursive: true });
 writeFileSync(new URL('index.html', out), html);
