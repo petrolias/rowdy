@@ -14,3 +14,4 @@ Only what still matters. One line of what, one of why. Older history is in git.
 | 2026-12-27 | Skills: bomb, rush, cloud, press, boomerang, clock. Cherries, umbrella, heart, flip and clunkers are gone | fewer, clearer, chosen by a tap |
 | 2026-12-27 | One cleared row sends one row | a child can count it |
 | 2026-12-27 | Git flow, stories as GitHub issues, plan with Opus and build with cheaper models | the owner's way of working |
+| 2026-12-28 | No hearts: one game is one run, a full window or an empty clock puts you out (issue #24) | hearts added rules nobody needed (shield, pause, kept rows) |

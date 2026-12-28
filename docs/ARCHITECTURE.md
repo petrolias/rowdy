@@ -42,7 +42,7 @@ sequenceDiagram
   participant S as screen, sound
   I->>U: keys, touches, sticks
   U->>E: step(match, inputs)
-  E-->>U: events (cleared, skill used, heart lost ...)
+  E-->>U: events (cleared, skill used, somebody out ...)
   U->>S: draw the match, react to events
 ```
 The match is plain JSON, so it can be saved after a reload, replayed in a test, and one day sent over a network.

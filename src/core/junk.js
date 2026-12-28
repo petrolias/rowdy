@@ -18,7 +18,6 @@
 
     function overflow(player) {
       player.motion.doomed = true;
-      player.motion.overflow = true;
     }
 
     // Where a thing of this width comes to rest when it falls from the top with its left end in column x.

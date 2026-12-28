@@ -1,4 +1,4 @@
-/* Together: two pieces fall into one wide window. Score, rows, level, pocket and hearts are shared.
+/* Together: two pieces fall into one wide window. Score, rows, level and pocket are shared.
  * A piece that is only blocked by the other falling piece waits (src/core/falling.js). Skill: bomb. */
 RowdyModes.add('coop', 4, function (K) {
   'use strict';
@@ -55,23 +55,10 @@ RowdyModes.add('coop', 4, function (K) {
       match.players.forEach(function (p) { K.unstick(match, p); });
     },
     judge: function (match, events) {
-      var doomed = match.players.filter(function (p) { return p.motion.doomed; })[0];
-      if (!doomed) return;
-      var field = match.shared;
-      field.lives--;
-      events.push({ type: 'lifeLost', p: doomed.id, left: field.lives });
-      match.players.forEach(function (p) {
-        p.lives = field.lives;
-        p.motion.doomed = p.motion.overflow = false;
-      });
-      if (field.lives <= 0) {
-        match.over = true;
-        events.push({ type: 'matchEnd', p: null, winner: null });
-        return;
-      }
-      K.sweep(field, B.lives.keepRows, doomed.stats);
-      field.clearRows = [];
-      match.players.forEach(function (p) { K.rest(p, K.LIFE_WAIT_TICKS); });
+      if (!match.players.some(function (p) { return p.motion.doomed; })) return;
+      match.players.forEach(function (p) { p.motion.doomed = false; });
+      match.over = true;
+      events.push({ type: 'matchEnd', p: null, winner: null });
     }
   };
 });

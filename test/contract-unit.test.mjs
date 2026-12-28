@@ -43,7 +43,7 @@ function settle(m, extra = 8) {
 }
 function mk(mode = 'battle', n = 2, o = {}) {
   const players = Array.from({ length: n }, (_, i) => ({ easy: !!(o.easy && o.easy.includes(i)) }));
-  const cfg = { mode, players, seed: o.seed ?? 12345, lives: o.lives ?? 1, skills: false };
+  const cfg = { mode, players, seed: o.seed ?? 12345, skills: false };
   if (o.handling) cfg.handling = o.handling;
   const m = E.createMatch(cfg);
   settle(m);
@@ -701,21 +701,16 @@ test('several takes on one tick share in proportion (floor)', () => {
   assert.deepStrictEqual(got, [[0, 2, Math.floor(751 * 1080 / 1500)], [1, 2, Math.floor(751 * 420 / 1500)]]);
   assert.deepStrictEqual([a.clock, b.clock, c.clock], [600 + 540 - 1, 600 + 210 - 1, 1051 - 750 - 1]);
 });
-test('a full window costs a heart and is swept; an empty clock costs a heart and is wound up', () => {
-  const m = mk('clock', 2, { lives: 3 });
+test('a full window puts you out', () => {
+  const m = mk('clock', 3);
   const a = m.players[0];
   a.clock = 3000;
   kill(a);
-  step(m);
-  assert.deepStrictEqual([a.alive, a.lives, a.state], [true, 2, 'wait']);
-  assert.strictEqual(count(a.board), 36, 'four rows stay');
-  clearBoard(a); settle(m);
-  a.clock = 1;
-  const board = a.board.slice(), ev = step(m);
-  assert.strictEqual(ofType(ev, 'lifeLost', 0)[0].left, 1);
-  assert.deepStrictEqual([a.clock, a.board], [900, board]);
+  const ev = step(m);
+  assert.strictEqual(ofType(ev, 'out', 0).length, 1);
+  assert.deepStrictEqual([a.alive, a.state, m.over], [false, 'out', false]);
 });
-test('an empty clock with the last heart eliminates', () => {
+test('an empty clock eliminates', () => {
   const m = mk('clock', 2);
   m.players[0].clock = 3;
   const ev = run(m, 3);
@@ -876,7 +871,7 @@ test('a finished match does nothing', () => {
 });
 test('bad config throws RangeError', () => {
   const two = [{ easy: false }, { easy: false }];
-  const bad = [undefined, {}, { mode: 'nope', players: two, seed: 1 }, { mode: 'coop', players: [...two, two[0]], seed: 1 }, { mode: 'battle', players: two, seed: 1, lives: 0 }, { mode: 'battle', players: two, seed: 1, lives: 4 }, { mode: 'battle', players: [two[0]], seed: 1 },
+  const bad = [undefined, {}, { mode: 'nope', players: two, seed: 1 }, { mode: 'coop', players: [...two, two[0]], seed: 1 }, { mode: 'battle', players: [two[0]], seed: 1 },
     { mode: 'battle', players: [...two, ...two, two[0]], seed: 1 }, { mode: 'battle', seed: 1 }, { mode: 'battle', players: two },
     { mode: 'battle', players: two, seed: -1 }, { mode: 'battle', players: two, seed: 1.5 }, { mode: 'battle', players: two, seed: 4294967296 },
     { mode: 'battle', players: two, seed: NaN }, { mode: 'battle', players: two, seed: '1' }];

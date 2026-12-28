@@ -64,7 +64,7 @@
   function endRound() {
     var m = session.match;
     releaseEverything();
-    if (m.shared || m.oneTry) { // nobody to beat: a score and the best one
+    if (m.shared || m.mode === 'solo') { // nobody to beat: a score and the best one
       var reached = (m.shared ? m.score : m.players[0].score) || 0;
       if (reached > session.best) { session.best = reached; writeBest(m.mode, reached); }
       session.newBest = session.best > session.bestBefore;
@@ -81,14 +81,15 @@
     var top = Math.max.apply(null, session.settings.solo ? [session.scores[0]] : session.scores);
     if (top > session.best) { session.best = top; writeBest(session.settings.mode, top); }
     session.newBest = session.best > session.bestBefore;
-    var champion = m.winner !== null && session.wins[m.winner] >= session.settings.rounds;
+    // one game is one run: a draw ends it too, unless several rounds are played
+    var champion = session.settings.rounds === 1 || (m.winner !== null && session.wins[m.winner] >= session.settings.rounds);
     winSkit();
     if (champion) {
       ui.matchEndAt = ui.wall;
       count('/finished/' + session.settings.mode);
       setScreen('matchEnd');
-      say('Winner: ' + who(m.winner), true);
-      cheer(m.winner);
+      say(m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner), true);
+      if (m.winner !== null) cheer(m.winner);
     } else {
       setScreen('roundEnd');
       say(m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner), true);
@@ -156,8 +157,8 @@
         if (m.winner !== null && !mod.shutter.querySelector('.podium')) podium(mod.shutter, m.winner);
       } else if (ui.screen === 'matchEnd') {
         if (shared) shutterLines(mod, 'full result', ['Level ' + (m.level + 1)]);
-        else if (m.oneTry) shutterLines(mod, 'full result', ['Score ' + points(pl.score)]);
-        else shutterLines(mod, 'full result', ['Winner: ' + who(m.winner), m.winner === p ? 'That’s you!' : 'Good game']);
+        else if (m.mode === 'solo') shutterLines(mod, 'full result', ['Score ' + points(pl.score)]);
+        else shutterLines(mod, 'full result', [m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner), m.winner === p ? 'That’s you!' : 'Good game']);
       } else if (!pl.alive) {
         shutterLines(mod, 'full out', ['Out', pl.place ? ordinal(pl.place) + ' place' : '']);
       } else shutterLines(mod, 'up', []);
@@ -211,7 +212,7 @@
       var m = session.match, w = m.winner;
       // face to face: keep it short, so both players can read their own shutter above and below it
       panel.className = 'card match' + (w === null ? '' : ' p' + w) + (layout && layout.seating === 'face' ? ' faceoff' : '');
-      if (m.oneTry) {
+      if (m.mode === 'solo') {
         title = el('h2', 'big', panel, 'Score ' + points(m.players[0].score));
         var top = session.top || { list: [], at: -1 };
         if (!top.list.length) podium(panel, 0);
@@ -232,8 +233,8 @@
         el('p', 'best', panel, 'Score ' + points(m.score));
         el('p', 'best', panel, 'Best score ' + points(session.best) + (session.newBest ? ' (new!)' : ''));
       } else {
-        title = el('h2', 'big', panel, 'Winner: ' + who(w));
-        podium(panel, w);
+        title = el('h2', 'big', panel, w === null ? 'Nobody wins this round' : 'Winner: ' + who(w));
+        if (w !== null) podium(panel, w);
         var score = el('div', 'score', panel);
         session.wins.forEach(function (n, p) {
           var row = el('div', 'row p' + p, score);

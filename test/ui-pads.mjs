@@ -217,7 +217,7 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
 const sink = (o, p) => o.page.evaluate((p) => {
   const r = window.__rowdy, m = r.state().match, q = m.players[p], w = 9;
   q.board = q.board.map((v, i) => (i % w ? 12 : 0)); q.links = q.board.map(() => 0); q.goods = q.board.map(() => 0);
-  q.piece = null; q.state = 'wait'; q.timer = 1; q.shieldUntil = 0;
+  q.piece = null; q.state = 'wait'; q.timer = 1;
   r.load(m);
 }, p);
 const skitOn = (o) => o.page.locator('#skit').isVisible();
@@ -235,11 +235,14 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true]]) {
   const s = { ...KEYS, kind: touch ? 'touch' : 'keys', rounds: 1 };
   const go = async (more) => {
     await o.start({ ...s, ...more });
-    if (touch) { await page.locator('.mod.p0 .turn').tap(); await page.locator('.mod.p1 .turn').tap(); }
+    if ((more.players || 2) > 2) await page.locator('#bar .start').click();
+    else if (touch) { await page.locator('.mod.p0 .turn').tap(); await page.locator('.mod.p1 .turn').tap(); }
     else { await page.keyboard.press('KeyW'); await page.keyboard.press('ArrowUp'); }
     await o.tick(200);
     ok((await o.st()).screen === 'play', tag + ' game started');
   };
+  // with three players one can go out while the others play on
+  const three = { players: 3, kind: 'keys' }; // keys: three windows also fit the phone size
   const seen = [];
   const shot = async () => {
     const kind = await page.locator('#skit .scene').evaluate((e) => e.classList[1]);
@@ -248,28 +251,23 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true]]) {
     await page.evaluate(() => document.querySelector('#skit').getAnimations({ subtree: true }).forEach((a) => { a.pause(); a.currentTime = 850; }));
     await page.screenshot({ path: `/tmp/skit-${kind}-${tag}.png` });
   };
-  // life lost, four times over to see all four scenes
-  await go({ lives: 3 });
+  // somebody goes out, four times over to see all four scenes
   for (let i = 0; i < 4; i++) {
-    if (i === 3) await go({ lives: 3 }); // lives to spare
+    await go({});
     await sink(o, 1);
-    ok(await until(o), tag + ' life lost shows a scene ' + i);
+    ok(await until(o), tag + ' going out shows a scene ' + i);
     if (i === 0) {
       ok(await page.locator('#skit .doll').count() === 2, tag + ' two characters');
       const box = await page.locator('#skit .scene').boundingBox();
       ok(box && Math.abs(box.x + box.width / 2 - w / 2) < 4 && Math.abs(box.y + box.height / 2 - h / 2) < h * 0.08 && box.x >= 0 && box.x + box.width <= w, tag + ' in the middle ' + JSON.stringify(box));
-      const t = (await o.st()).match.tick;
-      await o.tick(30);
-      ok((await o.st()).match.tick === t && await skitOn(o), tag + ' the match waits');
-      await shot();
-      await through(o);
-      ok(!await skitOn(o) && (await o.st()).match.tick > t, tag + ' then play goes on');
-    } else { await shot(); await through(o); }
+    }
+    await shot();
+    await through(o);
     await o.tick(200);
   }
   // the start is random, the rotation is not: after the restart take any kind still missing
   for (let i = 0; i < 12 && new Set(seen).size < 4; i++) {
-    await go({ lives: 3 }); await sink(o, 1); await until(o);
+    await go({}); await sink(o, 1); await until(o);
     const kind = await page.locator('#skit .scene').evaluate((e) => e.classList[1]);
     if (!seen.includes(kind)) await shot();
     await through(o);
@@ -277,14 +275,14 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true]]) {
   ok(new Set(seen).size === 4, tag + ' all four scenes ' + seen);
 
   // round end
-  await go({ lives: 1, rounds: 2 }); await sink(o, 1);
+  await go({ rounds: 2 }); await sink(o, 1);
   ok(await until(o) && (await o.st()).screen === 'roundEnd', tag + ' round end scene');
   await through(o);
   ok(!await skitOn(o) && (await o.st()).screen === 'roundEnd', tag + ' round end goes on');
   await o.tick(200);
   ok(['countdown', 'play'].includes((await o.st()).screen), tag + ' next round ' + (await o.st()).screen);
   // match end
-  await go({ lives: 1 }); await sink(o, 1);
+  await go({}); await sink(o, 1);
   ok(await until(o) && (await o.st()).screen === 'matchEnd', tag + ' match end scene');
   ok(!await page.locator('#panel [data-act=rematch]').isVisible(), tag + ' no Rematch during the scene');
   await through(o);
@@ -292,12 +290,20 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true]]) {
 
   // Start on a controller during the match-end scene must not skip to a rematch under it
   await o.plug(0, 1);
-  await go({ lives: 1 }); await sink(o, 1); await until(o); await o.tick(45); await o.tap(0, 9);
+  await go({}); await sink(o, 1); await until(o); await o.tick(45); await o.tap(0, 9);
   ok((await o.st()).screen === 'matchEnd' || !await skitOn(o), tag + ' Start during the scene: ' + (await o.st()).screen + ' with the scene still up');
   await through(o);
 
+  // mid-game: the match waits for the scene
+  await go(three); await sink(o, 1); await until(o);
+  const before = (await o.st()).match.tick;
+  await o.tick(30);
+  ok((await o.st()).match.tick === before && await skitOn(o), tag + ' the match waits');
+  await through(o);
+  ok(!await skitOn(o) && (await o.st()).match.tick > before, tag + ' then play goes on');
+
   // pause and restart during a scene
-  await go({ lives: 3 }); await sink(o, 1); await until(o);
+  await go(three); await sink(o, 1); await until(o);
   await o.tap(0, 9);
   ok((await o.st()).paused, tag + ' can pause during a scene');
   await page.locator('#panel [data-act=restart]').click(); await page.locator('#panel [data-act=yes]').click();
@@ -305,17 +311,17 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true]]) {
   await through(o);
 
   // home during a scene
-  await go({ lives: 3 }); await sink(o, 1); await until(o);
+  await go(three); await sink(o, 1); await until(o);
   await page.locator('#bar .back').click(); await page.locator('#panel [data-act=yes]').click();
   ok((await o.st()).screen === 'setup' && !await skitOn(o) && await page.locator('#veil').isHidden(), tag + ' home during a scene');
-  await go({ lives: 3 }); await o.tick(10);
+  await go({}); await o.tick(10);
   ok(!await skitOn(o) && (await o.st()).screen === 'play', tag + ' the next game is clean');
   const t = (await o.st()).match.tick; await o.tick(5);
   ok((await o.st()).match.tick === t + 5, tag + ' and runs');
 
   // reduced motion
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await go({ lives: 3 }); await sink(o, 1);
+  await go({}); await sink(o, 1);
   ok(await until(o) && await page.locator('#skit .scene.still').count() === 1, tag + ' reduced motion scene');
   ok(await page.evaluate(() => document.querySelector('#skit').getAnimations({ subtree: true }).length) === 0, tag + ' reduced motion: nothing moves');
   await page.screenshot({ path: `/tmp/still-${tag}.png` });
@@ -323,9 +329,9 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true]]) {
   ok(!await skitOn(o), tag + ' reduced motion scene ends');
 
   // off
-  await go({ lives: 3, skits: false }); await sink(o, 1); await o.tick(40);
-  ok(!await skitOn(o) && (await o.st()).match.players[1].lives === 2, tag + ' skits off: a life lost, no scene');
-  await go({ lives: 1, skits: false }); await sink(o, 1); await o.tick(40);
+  await go({ ...three, skits: false }); await sink(o, 1); await o.tick(40);
+  ok(!await skitOn(o) && (await o.st()).match.players[1].alive === false, tag + ' skits off: somebody out, no scene');
+  await go({ skits: false }); await sink(o, 1); await o.tick(40);
   ok(!await skitOn(o) && await page.locator('#panel [data-act=rematch]').isVisible(), tag + ' skits off: match end at once');
   ok(!errs.length, tag + ' errors ' + errs.join(' / '));
   await o.ctx.close();

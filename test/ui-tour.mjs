@@ -93,7 +93,7 @@ for (const [w, h] of sizes) {
   else runs.push(['keys', 4, 'clock'], ['keys', 4, 'battle'], ['keys', 3, 'potato']);
   for (const [kind, players, mode] of runs) {
     const tag = `${kind}${players}-${mode}`;
-    await page.evaluate((s) => window.__rowdy.start(s), { kind, players, mode, rounds: 5, lives: 1 });
+    await page.evaluate((s) => window.__rowdy.start(s), { kind, players, mode, rounds: 5 });
     const L = await page.evaluate(() => window.__rowdy.layout());
     if (!L.ok) { await shot(`toosmall-${tag}`); continue; }
     await shot(`ready-${tag}`);

@@ -6,7 +6,7 @@ const need = createRequire(import.meta.url);
 const E = need('../src/core/engine.js'), Bot = need('../src/computer/bot.js');
 
 function play(mode, levels, seed, blocks, max = 60 * 60 * 12) {
-  const m = E.createMatch({ mode, seed, blocks, lives: 2, players: levels.map(() => ({ easy: false })) });
+  const m = E.createMatch({ mode, seed, blocks, players: levels.map(() => ({ easy: false })) });
   const brains = levels.map(level => ({ level }));
   const before = () => JSON.stringify(m);
   while (!m.over && m.tick < max) {
@@ -28,9 +28,13 @@ test('the pieces: 9 wide, seven of four squares and five of furniture', () => {
 const order = Bot.LEVELS, show = process.env.SHOW;
 for (const mode of E.MODES) for (const blocks of ['all', 'plain']) test(`every level plays ${mode} ${blocks} to the end`, () => {
   order.forEach((level, k) => {
-    const m = play(mode, mode === 'solo' ? [level] : [level, order[(k + 1) % 4]], 77 + k, blocks, 60 * 60 * (mode === 'coop' || mode === 'solo' ? 4 : 20));
-    if (mode !== 'coop' && mode !== 'solo') assert.ok(m.over, level + ': the round ends'); // two computers together can go on for hours
-    assert.ok(m.players[0].stats.lines > 2, level + ' clears rows');
+    let lines = 0;
+    for (const seed of [77 + k, 177 + k]) { // one game is one board, so count the rows of two
+      const m = play(mode, mode === 'solo' ? [level] : [level, order[(k + 1) % 4]], seed, blocks, 60 * 60 * (mode === 'coop' || mode === 'solo' ? 4 : 20));
+      if (mode !== 'coop' && mode !== 'solo') assert.ok(m.over, level + ': the round ends'); // two computers together can go on for hours
+      lines += m.players[0].stats.lines;
+    }
+    assert.ok(lines > 2, level + ' clears rows');
   });
 });
 test('each level beats the one below it', () => {
@@ -47,7 +51,7 @@ test('each level beats the one below it', () => {
 });
 test('it presses keys like a person: pauses, slides, corrections, both ways of dropping', () => {
   for (const level of order) {
-    const m = E.createMatch({ mode: 'battle', seed: 9, blocks: 'all', lives: 2, players: [{ easy: false }, { easy: false }] });
+    const m = E.createMatch({ mode: 'battle', seed: 9, blocks: 'all', players: [{ easy: false }, { easy: false }] });
     const brain = { level }, seen = { slam: 0, down: 0, slide: 0, turn: 0 }; let quick = 0, last = -99;
     while (!m.over && m.tick < 60 * 90) {
       const i = Bot.think(m, 0, brain), A = E.ACTION;

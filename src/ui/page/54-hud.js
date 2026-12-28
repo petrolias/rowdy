@@ -1,4 +1,4 @@
-/* score, lives, items, warnings */
+/* score, items, warnings */
 
   /* ================= HUD: only write what changed ================= */
 
@@ -63,18 +63,6 @@
       ariaLabel(mod.level, 'Level ' + ((m.level || 0) + 1));
       setClass(mod.level, 'is-faster', faster);
     }
-    var have = Math.max(0, (shared ? shared.lives : pl.lives) || 0), slots = Math.max(m.hearts || 3, have);
-    if (c.lives !== have + '/' + slots) {
-      var was = c.lives === undefined ? have : parseInt(c.lives, 10);
-      c.lives = have + '/' + slots;
-      refit = true;
-      mod.lives.textContent = '';
-      for (var h = 0; h < slots; h++) {
-        var heart = svg(mod.lives, icon(h < have ? 'heart' : 'heartEmpty', 26));
-        if (h >= have && h < was) heart.classList.add('broke');
-      }
-      ariaLabel(mod.lives, have + (have === 1 ? ' life' : ' lives'));
-    }
     renderPocket(mod);
     if (mod.pots && c.wins !== wins) {
       c.wins = wins;
@@ -118,25 +106,23 @@
   }
 
   // drop things from the head until what is left fits
-  var SQUEEZE = ['compact', 'shortlv', 'nobadge', 'tinypots', 'smallhearts', 'notgt', 'nopots', 'noname', 'nolevel'];
+  var SQUEEZE = ['compact', 'shortlv', 'nobadge', 'tinypots', 'notgt', 'nopots', 'noname', 'nolevel'];
   function fitHead(mod) {
     var head = mod.head;
     SQUEEZE.forEach(function (c) { head.classList.remove(c); });
-    head.classList.add('measuring'); // a heart that is breaking is drawn large; do not squeeze for it
     if (mod.level.parentNode === mod.r1) mod.r2.insertBefore(mod.level, mod.stats[0].nextSibling);
     function over() {
       if (head.scrollWidth > head.clientWidth + 1 || head.scrollHeight > head.clientHeight + 1) return true;
       return mod.rows.some(function (r) { return r.clientWidth > 0 && r.scrollWidth > r.clientWidth + 1; });
     }
     for (var i = 0; i < SQUEEZE.length && over(); i++) {
-      // before the level is given up, it tries the line with the lives
+      // before the level is given up, it tries the line with the name
       if (SQUEEZE[i] === 'nolevel' && mod.level.parentNode === mod.r2) {
         mod.r1.appendChild(mod.level);
         if (!over()) break;
       }
       head.classList.add(SQUEEZE[i]);
     }
-    head.classList.remove('measuring');
     setClass(mod.root, 'sym-away', head.classList.contains('nobadge'));
   }
 
@@ -155,7 +141,7 @@
       var sig = (view === m ? '' : 'ready|') + field.boardRev + '|' + Art.version() + '|' + who_.map(function (pl) {
         var pc = pl.piece, e = pl.effects;
         return pl.state + (pc ? pc.type + ',' + pc.rot + ',' + pc.x + ',' + pc.y : '') + '|' + (e.cloud ? 'c' : '') + (e.press ? e.press.rows : '') +
-          (e.rush ? 'r' : '') + (pl.alive ? 1 : 0) + (m.tick < pl.shieldUntil ? 's' : '');
+          (e.rush ? 'r' : '') + (pl.alive ? 1 : 0);
       }).join(';');
       if (mod.dirty || mod.animating || mod.sig !== sig) {
         mod.sig = sig;

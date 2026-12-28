@@ -1,4 +1,4 @@
-/* What the games against each other share: clearing on your own board, hearts, going out and winning. */
+/* What the games against each other share: clearing on your own board, going out and winning. */
 RowdyModes.rivals = function (K) {
   'use strict';
   var B = K.B, HIDDEN = K.HIDDEN;
@@ -30,17 +30,11 @@ RowdyModes.rivals = function (K) {
     var aimed = victim.easy ? Math.ceil(rows * B.easy.attacks) : rows;
     sender.stats.sent += rows;
     victim.stats.created += rows;
-    if (K.isShielded(match, victim)) {
-      victim.stats.voided += rows - aimed;
-      victim.stats.blocked += aimed;
-      events.push({ type: 'blocked', p: victim.id, kind: 'junk', amount: aimed });
-    } else {
-      var accepted = Math.max(0, Math.min(aimed, B.junk.waiting - K.queuedRows(victim)));
-      victim.stats.voided += rows - accepted;
-      if (accepted > 0) {
-        K.queueJunk(victim, accepted, sender.id, match.tick + K.sec(B.junk.warning));
-        events.push({ type: 'sentRows', p: sender.id, to: victim.id, n: accepted });
-      }
+    var accepted = Math.max(0, Math.min(aimed, B.junk.waiting - K.queuedRows(victim)));
+    victim.stats.voided += rows - accepted;
+    if (accepted > 0) {
+      K.queueJunk(victim, accepted, sender.id, match.tick + K.sec(B.junk.warning));
+      events.push({ type: 'sentRows', p: sender.id, to: victim.id, n: accepted });
     }
     K.moveTargetOn(match, sender);
   }
@@ -79,12 +73,6 @@ RowdyModes.rivals = function (K) {
     }
   }
 
-  // The pile reached the ceiling: most of it is swept away.
-  function revive(match, player) {
-    K.sweep(player, B.lives.keepRows, player.stats);
-    K.rest(player, K.LIFE_WAIT_TICKS);
-  }
-
   function retire(player) {
     player.alive = false;
     player.stats.voided += K.queuedRows(player);
@@ -104,20 +92,10 @@ RowdyModes.rivals = function (K) {
   }
 
   function eliminate(match, rules, events) {
-    var gone = [];
-    match.players.forEach(function (player) {
-      if (!player.alive || !player.motion.doomed) return;
+    var gone = match.players.filter(function (p) { return p.alive && p.motion.doomed; });
+    gone.forEach(function (player) {
       player.motion.doomed = false;
-      var last = K.loseHeart(match, player, events);
-      player.stats.voided += K.queuedRows(player);
-      player.queue = [];
       K.endEffects(match, player, events);
-      if (last) gone.push(player);
-      else {
-        player.shieldUntil = Math.max(player.shieldUntil, match.tick + K.sec(B.lives.shield));
-        rules.revive(match, player, events);
-      }
-      player.motion.overflow = false;
     });
     if (!gone.length) return gone;
     gone.forEach(function (player) { rules.onOut(match, player); });
@@ -136,7 +114,7 @@ RowdyModes.rivals = function (K) {
   function judge(match, events) {
     var gone = eliminate(match, this, events);
     var living = match.players.filter(function (p) { return p.alive; });
-    if (living.length > (match.players.length > 1 ? 1 : 0)) return; // alone, the match ends with the last heart
+    if (living.length > (match.players.length > 1 ? 1 : 0)) return; // alone, the match ends when you are out
     var winner = null;
     if (living.length === 1) {
       winner = living[0];
@@ -154,6 +132,6 @@ RowdyModes.rivals = function (K) {
   return {
     seats: [2, 4], together: false, squeezeAt: 0,
     init: nothing, onLock: onLock, onClears: nothing, onTick: nothing, judge: judge,
-    onTopOut: nothing, revive: revive, onOut: nothing
+    onTopOut: nothing, onOut: nothing
   };
 };
