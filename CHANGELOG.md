@@ -10,7 +10,7 @@ Every new thing is built in its own `feature/...` branch. It reaches `main`, and
 - Hot potato: with Bricks it goes to the next player, with Rowdy to a random one. The game says so before it starts.
 - The faint China picture inside the player windows is drawn again.
 - All settings for how the game feels are in one file.
-- For the builders: faster tests, more checks, clearer documents, a list of everything we use and the font licences.
+- For the builders: faster tests, more checks, clearer documents, GitHub Flow instead of git flow, a list of everything we use and the font licences.
 
 ## 4.3.1
 - Beat the clock and Hot potato: cleared rows no longer fall on a rival.

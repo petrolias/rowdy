@@ -6,8 +6,8 @@ import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, CHARAC
 import { checkSettings } from '../tools/settings-shape.mjs';
 
 test('branch names', () => {
-  for (const bad of ['fix/thing', 'feature/pirates', 'release/4', 'hotfix/x-y']) assert.ok(badBranch(bad), bad);
-  for (const good of ['main', 'develop', 'feature/12-pirates', 'hotfix/3-crash', 'release/4.1.0']) assert.strictEqual(badBranch(good), null, good);
+  for (const bad of ['fix/thing', 'feature/pirates', 'develop', 'release/4.1.0', 'claude/']) assert.ok(badBranch(bad), bad);
+  for (const good of ['main', 'feature/12-pirates', 'fix/3-crash', 'claude/sleepy-mayer-a2v8kt']) assert.strictEqual(badBranch(good), null, good);
 });
 
 test('a file in the folder of another kind', () => {

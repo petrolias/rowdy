@@ -2,8 +2,8 @@
 
 // Branch names of docs/WORKFLOW.md
 export function badBranch(name) {
-  if (/^(main|develop)$|^(feature|hotfix)\/\d+-[a-z0-9-]+$|^release\/\d+\.\d+\.\d+$/.test(name)) return null;
-  return `the branch "${name}" is not named feature/<issue>-<name>, hotfix/<issue>-<name> or release/<version>`;
+  if (/^main$|^(feature|fix)\/\d+-[a-z0-9-]+$|^claude\/[a-z0-9-]+$/.test(name)) return null;
+  return `the branch "${name}" is not named feature/<issue>-<name>, fix/<issue>-<name> or claude/<name>`;
 }
 
 // Every registration call lives in the folder of its kind
