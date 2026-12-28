@@ -69,8 +69,8 @@ The starter's device orders everybody's presses tick by tick and sends them on; 
 | add a mechanic | `src/mechanics` (see its README) | balance README, tests |
 | add a skill | `src/skills/<id>/` (see its README) | `docs/game/RULES.md` §4, balance, tests |
 | add a game | `gameTypes` in `src/balance/balance.json` and `src/modes/<id>/` | `docs/game/RULES.md` §3, tests |
-| add a theme | `src/themes/<nn>-<name>/` | translate its name; `node test/theme-shot.mjs <id> out.png` |
-| add a character | `src/characters` | a move in `src/styles/08-motion.css`, translate nothing |
+| add a theme | `src/themes/<nn>-<name>/` | its name in its `words.json`; `node test/theme-shot.mjs <id> out.png` |
+| add a character | `src/characters/<nn>-<name>/` | its `move.css` in the same folder, translate nothing |
 | change a screen | `src/ui/page`, `src/styles` | a browser test |
 | add a language | `src/lang` | nothing, it is found by itself |
 
@@ -81,9 +81,10 @@ The starter's device orders everybody's presses tick by tick and sends them on; 
 
 | Kind | File in `src/` | Required keys | `group` | Template |
 |---|---|---|---|---|
-| Character | `characters/<nn>-<id>.js` | `id, name, group, color, light, ink, pattern, symbol, figure` | `brick` or `other` | `characters/_template.js.txt` |
-| Theme | `themes/<nn>-<id>/theme.js` | `id, name, group, tokens, look, pet, back, front, backdrop, picture, closed, winnerBack, winnerFront, junk, solid` | `cute`, `fun`, `adventure` or `countries` | `themes/_template.theme.txt` |
-| Tune | `themes/<nn>-<id>/music.js` | `RowdyScenes.addTune(id, {...})` | none | `themes/_template.music.txt` |
+| Character | `characters/<nn>-<id>/character.js`, `move.css` | `id, name, group, color, light, ink, pattern, symbol, figure` | `brick` or `other` | `characters/_template/` |
+| Theme | `themes/<nn>-<id>/theme.js` | `id, name, group, tokens, look, pet, back, front, backdrop, picture, closed, winnerBack, winnerFront, junk, solid` | `cute`, `fun`, `adventure` or `countries` | `themes/_template/theme.js` |
+| Tune | `themes/<nn>-<id>/music.js` | `RowdyScenes.addTune(id, {...})` | none | `themes/_template/music.js` |
+| Name | `themes/<nn>-<id>/words.json` | every language, the name only | none | `themes/_template/words.json` |
 
 ## Choices and why
 | Choice | Why | Price |

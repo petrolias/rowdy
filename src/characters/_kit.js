@@ -7,7 +7,7 @@
 
   // ink = text colour on color; light = the second colour of the awning pattern
   var LIST = [];
-  var DEFAULT = ['moon', 'volta', 'clover', 'fish'];
+  var DEFAULT = []; // the first four, by folder number: what the seats start with
   var BY_ID = {};
 
   function get(id) { return Object.prototype.hasOwnProperty.call(BY_ID, id) ? BY_ID[id] : LIST[0]; }
@@ -221,6 +221,7 @@
     FIGURES[c.id] = c.figure;
     BY_ID[c.id] = { id: c.id, name: c.name, group: c.group, color: c.color, ink: c.ink, light: c.light, pattern: c.pattern };
     LIST.push(BY_ID[c.id]);
+    if (DEFAULT.length < 4) DEFAULT.push(c.id);
   }
 
   var RowdyCast = {

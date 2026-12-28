@@ -20,7 +20,7 @@ Browser tests need `playwright` with Chromium (`npm i --no-save playwright && np
 Bad examples for the newer ones: `test/guard.test.mjs`.
 - words: no other company's names
 - layers: rules never touch the page or chance, drawings never the match; every file loads, under 420 lines
-- folders: each element is in the folder of its kind, named after its id
+- folders: each element is in the folder of its kind, named after its id; a theme folder holds `theme.js`, `music.js`, `words.json`, a character folder `character.js`, `move.css` (which moves only that character)
 - complete: themes and characters have their keys and an allowed `group`, draw, and read well
 - drawings: every theme and character drawing is well-formed SVG (no attribute twice, every tag closed)
 - privacy: nothing talks to another site

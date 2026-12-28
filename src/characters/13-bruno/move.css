@@ -1,0 +1,6 @@
+/* The move of Bruno. */
+.perform[data-move=bruno] .fig { animation-name: mv-dash; }
+.perform[data-move=bruno] .arm.l { animation: wag .1s 12 alternate ease-in-out; }
+.perform[data-move=bruno] .arm.r { animation: wave-r .16s 7 alternate ease-in-out; }
+@keyframes mv-dash { 10% { transform: translateX(5px) scale(.88, 1.1); } 24% { transform: translateX(-20px) scale(1.1, .92) rotate(3deg); } 34% { transform: translateX(-16px) scale(.92, 1.06); } 52% { transform: translate(20px, -9px) scale(1.12, .9) rotate(-5deg); } 62% { transform: translateX(16px) scale(.9, 1.08); } 80% { transform: translate(-3px, -7px) rotate(3deg); } 90% { transform: scale(1.04, .95); } 100% { transform: none; } }
+@keyframes wag { from { transform: rotate(-22deg); } to { transform: rotate(24deg); } }

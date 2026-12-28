@@ -6,11 +6,14 @@ Characters and themes have one fixed shape; `test/shape.test.mjs` checks it. To 
 
 | Kind | File | Required keys | `group` | Template |
 |---|---|---|---|---|
-| Character | `characters/<nn>-<id>.js` | `id, name, group, color, light, ink, pattern, symbol, figure` | `brick` (the one neighbour of a piece) or `other` | `characters/_template.js.txt` |
-| Theme | `themes/<nn>-<id>/theme.js` | `id, name, group, tokens, look, pet, back, front, backdrop, picture, closed, winnerBack, winnerFront, junk, solid` | `cute`, `fun`, `adventure` or `countries` | `themes/_template.theme.txt` |
-| Tune | `themes/<nn>-<id>/music.js` | `RowdyScenes.addTune(id, {...})` | none | `themes/_template.music.txt` |
+| Character | `characters/<nn>-<id>/character.js` | `id, name, group, color, light, ink, pattern, symbol, figure` | `brick` (the one neighbour of a piece) or `other` | `characters/_template/` |
+| Theme | `themes/<nn>-<id>/theme.js` | `id, name, group, tokens, look, pet, back, front, backdrop, picture, closed, winnerBack, winnerFront, junk, solid` | `cute`, `fun`, `adventure` or `countries` | `themes/_template/theme.js` |
+| Tune | `themes/<nn>-<id>/music.js` | `RowdyScenes.addTune(id, {...})` | none | `themes/_template/music.js` |
+| Name of a theme | `themes/<nn>-<id>/words.json` | every language, the name and nothing else | none | `themes/_template/words.json` |
 
-**Character:** `RowdyCast.add(function (K) { return {...}; })`. First line of the file: the name, then the personality. Its move is `mv-<id>` in `styles/08-motion.css`.
+Folders are listed by their number, two or three digits. What each folder holds: [characters/README.md](characters/README.md), [themes/README.md](themes/README.md).
+
+**Character:** `RowdyCast.add(function (K) { return {...}; })`. First line of the file: the name, then the personality. Its move is in `move.css` next to it.
 
 **Theme:** `RowdyScenes.add(function (K) { return {...}; })`; optional keys `awningHeight` (50), `confetti`, `awningEdge, awningTop, awningDrop, sillTop, frame, tilt, emblemAt`. `K` holds the pencils of `themes/_kit.js`; `K.live('spin'|'flap'|'wag'|'bob', part)` marks a moving part. Countries use the shared frame `themes/_country.js`, which fills the keys, so copy `themes/40-greece`.
 Best example: `themes/13-aquarium`.
@@ -21,4 +24,4 @@ Best example: `themes/13-aquarium`.
 
 **Skill** `skills/<id>/`: see [skills/README.md](skills/README.md). **Mode** `modes/<id>/`: see [modes/README.md](modes/README.md). **Mechanic** `mechanics/<id>.js`, or a folder when it shows something: see [mechanics/README.md](mechanics/README.md). Each folder holds `rules.js`, `look.js` and `words.json`. A **game type** is an entry of `gameTypes` in `balance/balance.json`, made of mechanics, with a folder in `modes/`. Rules in `docs/game/RULES.md`, numbers in `balance/balance.json`, explained in `balance/README.md`.
 
-**Screen** `ui/page/<nn>-<name>.js`: one screen or one job. The files are joined in order into one function. Visible words go through `t()` and into `lang/keys.json`, or into the `words.json` of the skill, mode or mechanic that says them. A screen never names a skill or a mode.
+**Screen** `ui/page/<nn>-<name>.js`: one screen or one job. The files are joined in order into one function. Visible words go through `t()` and into `lang/keys.json`, or into the `words.json` of the skill, mode, mechanic or theme that says them. A screen never names a skill or a mode.

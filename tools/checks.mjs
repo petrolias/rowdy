@@ -12,7 +12,7 @@ const HOMES = [['RowdyCast.add(', 'src/characters/'], ['RowdyScenes.add(', 'src/
   ["Looks.add('skill'", 'src/skills/'], ["Looks.add('mode'", 'src/modes/'], ["Looks.add('mechanic'", 'src/mechanics/']];
 export function misplaced(file, code) {
   const wrong = HOMES.filter(([call, home]) => code.includes(call) && !file.startsWith(home)).map(([call, home]) => `calls ${call}…): move it to ${home}`);
-  if (file.startsWith('src/characters/') && !/^src\/characters\/(\d\d-[a-z]+\.js|_kit\.js|_template\.js\.txt)$/.test(file)) wrong.push('only <nn>-<id>.js files belong in src/characters/');
+  if (file.startsWith('src/characters/') && !/^src\/characters\/(_kit\.js|(\d{2,3}-[a-z]+|_template)\/(character\.js|move\.css))$/.test(file)) wrong.push('only <nn>-<id>/character.js and move.css belong in src/characters/');
   return wrong;
 }
 
@@ -21,6 +21,24 @@ export const ELEMENT_FILES = ['look.js', 'rules.js', 'words.json'];
 export function badFolder(kind, path, files) {
   if (path.endsWith('.js') && !files) return kind === 'mechanics' ? null : `${kind} are folders with ${ELEMENT_FILES.join(', ')}`;
   return files && files.join() !== ELEMENT_FILES.join() ? `holds ${ELEMENT_FILES.join(', ')} and nothing else` : null;
+}
+
+// A theme and a character are folders named <number>-<id>, each with its own files and nothing else
+export const CONTENT_FILES = { themes: ['music.js', 'theme.js', 'words.json'], characters: ['character.js', 'move.css'] };
+export function badContent(kind, folder, files) {
+  if (!/^\d{2,3}-[a-z]+$/.test(folder)) return `${kind} folders are named <number>-<id>, two or three digits`;
+  return files.join() !== CONTENT_FILES[kind].join() ? `holds ${CONTENT_FILES[kind].join(', ')} and nothing else` : null;
+}
+// a theme says its own name, and only that; badWords then checks every language
+export function badThemeWords(name, byCode) {
+  return Object.values(byCode).every(w => Object.keys(w).join() === name) ? null : `says the name "${name}" in every language, and nothing else`;
+}
+// move.css of a character moves that character only; its keyframes are not defined anywhere else
+export function badMoves(id, css, others) {
+  const wrong = [...css.matchAll(/\[data-move\^?=["']?([\w-]+)/g)].filter(m => m[1] !== id).map(m => `moves "${m[1]}", not only "${id}"`);
+  for (const line of css.replace(/\/\*[\s\S]*?\*\//g, '').split('\n')) if (line.trim() && !line.startsWith(`.perform[data-move=${id}]`) && !line.startsWith('@keyframes ')) wrong.push(`only .perform[data-move=${id}] rules and keyframes belong here: ${line.slice(0, 40)}`);
+  for (const [, name] of css.matchAll(/@keyframes ([\w-]+)/g)) if (others.includes(name)) wrong.push(`the keyframes "${name}" are defined somewhere else too`);
+  return wrong;
 }
 
 // The one fixed interface of each kind: the keys that must be there, and the ones that may be. No other.

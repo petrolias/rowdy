@@ -1,0 +1,6 @@
+/* The move of Robo. */
+.perform[data-move=robo] .fig { animation: mv-robot 1.2s steps(1, end) both; }
+.perform[data-move=robo] .arm.l { animation: robo-arm .3s .1s 4 steps(2, jump-none) alternate; }
+.perform[data-move=robo] .arm.r { animation: robo-arm .3s .1s 4 steps(2, jump-none) alternate-reverse; }
+@keyframes mv-robot { 0% { transform: rotate(-9deg); } 14% { transform: translateY(-5px) rotate(9deg); } 28% { transform: rotate(-9deg); } 42% { transform: translateY(-5px) scaleX(-1); } 56% { transform: scaleX(-1) rotate(8deg); } 70% { transform: translateY(-5px); } 82% { transform: rotate(6deg); } 92%, 100% { transform: none; } }
+@keyframes robo-arm { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }

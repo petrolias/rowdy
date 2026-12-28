@@ -1,0 +1,4 @@
+/* The move of Yeti. mv-stomp is shared with others: styles/08-motion.css. */
+.perform[data-move=yeti] .fig { animation-name: mv-stomp; }
+.perform[data-move=yeti] { animation: quake 1.2s both; }
+@keyframes quake { 0%, 34%, 46%, 70%, 84%, 100% { transform: none; } 37%, 73% { transform: translate(-3px, 4px); } 41%, 78% { transform: translate(3px, -3px); } }

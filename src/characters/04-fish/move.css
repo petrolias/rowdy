@@ -1,0 +1,3 @@
+/* The move of Fish. */
+.perform[data-move=fish] .fig { animation-name: mv-flop; }
+@keyframes mv-flop { 10% { transform: scale(1.1, .86); } 24% { transform: translate(-13px, -18px) rotate(-26deg); } 38% { transform: translateX(-10px) scale(1.12, .86); } 54% { transform: translate(12px, -20px) rotate(26deg); } 68% { transform: translateX(8px) scale(1.12, .86); } 82% { transform: translate(2px, -8px) rotate(-9deg); } 100% { transform: none; } }

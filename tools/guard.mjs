@@ -6,7 +6,7 @@ import { runInThisContext } from 'node:vm';
 import { scripts, page, styles, characters, themes, graphics, languages, rules, platforms, words, looks } from '../src/files.mjs';
 import numbers from '../src/balance/read.js';
 import { checkSettings } from './settings-shape.mjs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, badFolder, badShape, badWords, CHARACTER_GROUPS } from './checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, badFolder, badShape, badWords, badContent, badThemeWords, badMoves, CHARACTER_GROUPS } from './checks.mjs';
 
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
 const no = (file, what) => wrong.push(`${file}: ${what}`);
@@ -29,7 +29,7 @@ for (const f of rules) if (/Math\.random|Date\.now/.test(strip(read('src/' + f))
 for (const f of graphics) if (/\b(localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
 for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
 const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles].map(f => 'src/' + f));
-for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
+for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && !f.includes('/_template/') && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
 for (const f of code) {
   const lines = read(f).split('\n').length, big = /art\.js|fonts|shell/.test(f);
   if (!big && lines > 420) no(f, lines + ' lines: split it, so it can be changed without reading everything');
@@ -37,15 +37,20 @@ for (const f of code) {
 
 // Every kind of element keeps its folder shape, and a file is named after what it adds (src/README.md)
 const added = (f, call) => (read(f).match(new RegExp(call + "\\('([\\w-]+)'")) || [])[1];
-for (const d of readdirSync(new URL('src/themes/', root), { withFileTypes: true }).filter(e => e.isDirectory())) {
-  const dir = 'src/themes/' + d.name, id = (d.name.match(/^\d\d-([a-z]+)$/) || [])[1];
-  if (walk(dir).sort().join() !== [dir + '/music.js', dir + '/theme.js'].join()) no(dir, 'a theme folder holds theme.js and music.js, nothing else');
-  else if (!id) no(dir, 'a theme folder is named <nn>-<id>');
+const foldersOf = kind => readdirSync(new URL(`src/${kind}/`, root), { withFileTypes: true }).filter(e => e.isDirectory() && !e.name.startsWith('_')).map(e => e.name);
+const filesIn = dir => walk(dir).map(f => f.slice(dir.length + 1)).sort();
+for (const name of foldersOf('themes')) {
+  const dir = 'src/themes/' + name, id = name.replace(/^\d+-/, ''), bad = badContent('themes', name, filesIn(dir));
+  if (bad) no(dir, bad);
   else if (added(dir + '/music.js', 'addTune') !== id || !new RegExp(`\\bid: '${id}'`).test(read(dir + '/theme.js'))) no(dir, `theme.js and music.js must use the id "${id}"`);
 }
-for (const f of characters.filter(f => !f.includes('/_'))) {
-  const id = (f.match(/^characters\/\d\d-([a-z]+)\.js$/) || [])[1];
-  if (!id || !new RegExp(`\\bid: '${id}'`).test(read('src/' + f))) no('src/' + f, 'a character file is named <nn>-<id>.js after its id');
+const keyframes = f => [...read(f).matchAll(/@keyframes ([\w-]+)/g)].map(m => m[1]);
+for (const name of foldersOf('characters')) {
+  const dir = 'src/characters/' + name, id = name.replace(/^\d+-/, ''), bad = badContent('characters', name, filesIn(dir));
+  if (bad) { no(dir, bad); continue; }
+  if (!new RegExp(`\\bid: '${id}'`).test(read(dir + '/character.js'))) no(dir, `character.js must use the id "${id}"`);
+  const others = styles.filter(f => 'src/' + f !== dir + '/move.css').flatMap(f => keyframes('src/' + f));
+  for (const what of badMoves(id, read(dir + '/move.css'), others)) no(dir + '/move.css', what);
 }
 for (const [kind, call, look] of [['skills', 'RowdySkills.add', 'skill'], ['modes', 'RowdyModes.add', 'mode'], ['mechanics', 'RowdyMechanics.add', 'mechanic']]) {
   for (const e of readdirSync(new URL(`src/${kind}/`, root), { withFileTypes: true })) {
@@ -114,7 +119,7 @@ for (const c of Cast.LIST) for (const mood of ['idle', 'happy', 'sad']) {
 // 6. Every word is in every language
 const keys = JSON.parse(read('src/lang/keys.json'));
 for (const set of Object.values(numbers.load().blockSets)) if (!keys.includes(set.name)) no('src/lang/keys.json', `"${set.name}" is not translated yet`);
-for (const w of [...S.LIST.map(s => s.name), ...(S.GROUPS || []).map(g => g.name)]) if (!keys.includes(w)) no('src/lang/keys.json', `"${w}" is not translated yet`);
+for (const w of (S.GROUPS || []).map(g => g.name)) if (!keys.includes(w)) no('src/lang/keys.json', `"${w}" is not translated yet`);
 
 // 7. The numbers parse, have every key and no other, and each key is explained next to them
 let settings = null;
@@ -130,6 +135,11 @@ const byFile = {};
 for (const f of lines) try { byFile['src/' + f] = JSON.parse(read('src/' + f)); } catch (e) { no('src/' + f, 'does not parse: ' + e.message); }
 const codes = languages.slice(1).map(f => f.slice('lang/'.length, -'.js'.length));
 for (const what of badWords(codes, keys, byFile)) no('words', what);
+for (const f of themes.filter(f => f.endsWith('/theme.js'))) {
+  const name = S.LIST.find(s => f.endsWith(`-${s.id}/theme.js`))?.name, file = 'src/' + f.replace('theme.js', 'words.json');
+  const bad = name && byFile[file] && badThemeWords(name, byFile[file]);
+  if (bad) no(file, bad);
+}
 const known = new Set([...keys, ...Object.values(byFile).flatMap(w => Object.values(w).flatMap(Object.keys))]);
 const said = (at, w) => { if (w !== undefined && !known.has(w)) no(at, `"${w}" is not translated yet`); };
 if (settings) {
@@ -176,4 +186,4 @@ if (!read('CHANGELOG.md').includes('## ' + version)) no('CHANGELOG.md', 'says no
 if (walk('.').some(f => /\.bundle$/.test(f) && !f.includes('node_modules'))) no('.', 'the old-versions bundle must not go to GitHub');
 
 if (wrong.length) { console.error('The house rules are broken in ' + wrong.length + (wrong.length === 1 ? ' place:\n- ' : ' places:\n- ') + wrong.join('\n- ')); process.exit(1); }
-console.log(`House rules: all good (${S.LIST.length} themes, ${Cast.LIST.length} characters, ${keys.length} lines in ${languages.length - 1} languages).`);
+console.log(`House rules: all good (${S.LIST.length} themes, ${Cast.LIST.length} characters, ${keys.length} lines shared, in ${languages.length - 1} languages).`);

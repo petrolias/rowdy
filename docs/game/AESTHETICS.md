@@ -27,7 +27,7 @@ Rowdy Bricks is a noisy apartment block. Every board is an open window, the piec
 ## A theme is a small world
 How artists make a new one: `docs/game/THEMES.md`.
 
-A folder `src/themes/<nn>-<name>/` with `theme.js` and `music.js`. It brings:
+A folder `src/themes/<nn>-<name>/` with `theme.js`, `music.js` and `words.json` (its name in every language). It brings:
 - its **colours**, street, backdrop, shutters, awnings, junk box, confetti;
 - its **pet**: one lovable creature with its own way of moving. It crosses the screen when the theme is chosen, waits in the window with the player before the game, and joins in when something big happens;
 - its **own tune**;

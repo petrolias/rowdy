@@ -45,8 +45,9 @@ function theme(d, at, groups) {
 test('every character file', () => {
   const { one } = load();
   for (const f of characters.filter(f => !/\/_/.test(f))) {
-    const d = one(f);
-    assert.match(f, new RegExp(`^characters/\\d\\d-${d.id}\\.js$`));
+    const d = one(f), folder = f.replace('/character.js', '');
+    assert.match(f, new RegExp(`^characters/\\d{2,3}-${d.id}/character\\.js$`));
+    assert.deepStrictEqual(readdirSync(new URL(folder + '/', src)).sort(), ['character.js', 'move.css'], folder);
     assert.ok(read(f).startsWith(`/* ${d.name}. `), f + ': the first line says the personality');
     character(d, f);
   }
@@ -55,20 +56,23 @@ test('every character file', () => {
 test('every theme folder', () => {
   const { one, win } = load(), groups = win.RowdyScenes.GROUPS.map(g => g.id);
   const folders = readdirSync(new URL('themes/', src), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
-  for (const folder of folders) {
-    assert.deepStrictEqual(readdirSync(new URL(`themes/${folder}/`, src)).sort(), ['music.js', 'theme.js'], folder);
+  for (const folder of folders.filter(f => !f.startsWith('_'))) {
+    assert.deepStrictEqual(readdirSync(new URL(`themes/${folder}/`, src)).sort(), ['music.js', 'theme.js', 'words.json'], folder);
     const d = one(`themes/${folder}/theme.js`);
-    assert.match(folder, new RegExp(`^\\d\\d-${d.id}$`));
+    assert.match(folder, new RegExp(`^\\d{2,3}-${d.id}$`));
     theme(d, folder, groups);
+    for (const w of Object.values(JSON.parse(read(`themes/${folder}/words.json`)))) assert.deepStrictEqual(Object.keys(w), [d.name], folder);
   }
 });
 
 test('the templates are complete and draw', () => {
   const { one, run, win } = load(), S = win.RowdyScenes, C = win.RowdyCast;
-  character(one('characters/_template.js.txt'), 'character template');
-  theme(one('themes/_template.theme.txt'), 'theme template', S.GROUPS.map(g => g.id));
-  run('themes/_template.music.txt');
+  character(one('characters/_template/character.js'), 'character template');
+  theme(one('themes/_template/theme.js'), 'theme template', S.GROUPS.map(g => g.id));
+  run('themes/_template/music.js');
   assert.ok(S.tune('myid'));
+  for (const w of Object.values(JSON.parse(read('themes/_template/words.json')))) assert.deepStrictEqual(Object.keys(w), ['Name']);
+  assert.match(read('characters/_template/move.css'), /\[data-move=myid\]/);
   for (const x of [C.portrait('myid', 'happy'), S.facade('myid', ['myid']), S.picture('myid'), S.backdrop('myid'),
     S.winner('myid', 'myid'), S.awning('myid', 'myid', 170, 30), S.pet('myid')]) assert.ok(!/NaN|undefined/.test(x));
 });

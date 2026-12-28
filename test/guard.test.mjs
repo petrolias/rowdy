@@ -3,7 +3,8 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, badFolder, badShape, badWords, CHARACTER_GROUPS } from '../tools/checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, badFolder, badShape, badWords, CHARACTER_GROUPS, badContent, badThemeWords, badMoves } from '../tools/checks.mjs';
+import { byNumber } from '../src/files.mjs';
 import { checkSettings } from '../tools/settings-shape.mjs';
 import numbers from '../src/balance/read.js';
 
@@ -16,6 +17,7 @@ test('a file in the folder of another kind', () => {
   assert.strictEqual(misplaced('src/ui/a.js', "RowdyCast.add(make)").length, 1);
   assert.strictEqual(misplaced('src/core/a.js', "RowdyMechanics.add('x')").length, 1);
   assert.strictEqual(misplaced('src/characters/notes.js', '').length, 1);
+  assert.deepStrictEqual(misplaced('src/characters/100-owl/character.js', 'RowdyCast.add('), []);
   assert.deepStrictEqual(misplaced('src/skills/bomb.js', "RowdySkills.add('bomb')"), []);
 });
 
@@ -90,4 +92,16 @@ test('words that are not in every language, or said twice', () => {
   assert.strictEqual(badWords(['el', 'fr'], [], { a: { el: good.el } }).length, 1);
   assert.strictEqual(badWords(['el', 'fr'], [], { a: good, b: { ...good, fr: { 'Go {0}': 'z {0}' } } }).length, 1);
   assert.strictEqual(badWords(['el'], ['Play'], { a: { el: { Play: 'x' } } }).length, 1);
+});
+
+test('themes and characters are folders, numbered past 99', () => {
+  assert.strictEqual(badContent('themes', '100-peru', ['music.js', 'theme.js', 'words.json']), null);
+  assert.ok(badContent('themes', '100-peru', ['theme.js']));
+  assert.ok(badContent('characters', 'owl', ['character.js', 'move.css']));
+  assert.deepStrictEqual(['themes/100-peru', 'themes/99-mali', 'themes/09-cafe'].sort(byNumber), ['themes/09-cafe', 'themes/99-mali', 'themes/100-peru']);
+  assert.strictEqual(badThemeWords('Peru', { el: { Peru: 'x' } }), null);
+  assert.ok(badThemeWords('Peru', { el: { Other: 'x' } }));
+  assert.deepStrictEqual(badMoves('owl', '.perform[data-move=owl] .fig { animation-name: mv-owl; }\n@keyframes mv-owl { to { transform: none; } }', []), []);
+  assert.ok(badMoves('owl', '.perform[data-move=moon] .fig { animation-name: mv-owl; }', []).length);
+  assert.ok(badMoves('owl', '@keyframes mv-hop { }', ['mv-hop']).length);
 });

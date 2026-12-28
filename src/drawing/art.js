@@ -44,9 +44,14 @@
     shutterA: SHUTTER, shutterB: '#48A78B', junk: CARD, junkEdge: '#9D7044', solidA: INK, solidB: BRICK,
     fog: '#F7FBF9', button: WHITE, buttonInk: INK, chosen: INK, chosenInk: WHITE, dark: false
   };
-  var themeId = 'city';
+  var themeId = firstPlace();
   var generation = 1;               // goes up when theme or cast change: sprite caches follow it
   var tokenCache = null, tokenFrom = null, tokenGen = 0;
+
+  function firstPlace() {
+    var S0 = typeof globalThis !== 'undefined' ? globalThis.RowdyScenes : null;
+    return S0 && S0.LIST.length ? S0.LIST[0].id : '';
+  }
 
   function scenes(fn) {
     var S0 = typeof globalThis !== 'undefined' ? globalThis.RowdyScenes : null;
@@ -64,7 +69,7 @@
   }
 
   function setTheme(id) {
-    id = id || 'city';
+    id = id || firstPlace();
     if (id !== themeId) { themeId = id; generation++; }
     T();
   }

@@ -194,7 +194,7 @@
   function placeFor(round) {
     var t = session.settings.theme;
     if (t !== 'tour') return t;
-    return PLACES.length ? PLACES[(round - 1) % PLACES.length].id : 'city';
+    return PLACES[(round - 1) % PLACES.length].id;
   }
 
   function paintAwning(mod) {
