@@ -576,7 +576,7 @@
       s += arm('M' + (x + 98) + ' 222Q' + (x + 120) + ' 206 ' + (x + 112) + ' 154', x + 112, 150, 3, 1);
     }
     if (n > 1) {
-      // Bolt window: purple L who sees it coming
+      // Volta window: purple L who sees it coming
       x = TENANT_X[1];
       s += blockBody([[0, 0], [0, 1], [0, 2], [1, 2]], 7, x + 50, 138, 34, 3.5);
       s += bigFace(x + 67, 154, 1.02, 'gasp', 7, -2, -2);

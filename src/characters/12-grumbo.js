@@ -1,10 +1,10 @@
-/* Zog. From very far away. Came for the duck.
- * Built like: a stack of its own. The move is mv-... in src/styles/motion.css, under [data-move=zog]. */
+/* Grumbo. From very far away. Came for the duck.
+ * Built like: a stack of its own. The move is mv-... in src/styles/motion.css, under [data-move=grumbo]. */
 RowdyCast.add(function (K) {
   'use strict';
   var P = K.P, L = K.L, R = K.R, C = K.C, E = K.E, G = K.G, body = K.body, arm = K.arm, limb = K.limb, eyes = K.eyes, mouth = K.mouth, cheeks = K.cheeks, tear = K.tear, INK = K.INK;
   return {
-    id: 'zog', name: 'Zog', group: 'other',
+    id: 'grumbo', name: 'Grumbo', group: 'other',
     color: '#B6E03A', light: '#D8F288', ink: INK, pattern: 'rings', // the card and the awning
     symbol: 'M7 10C7 5.5 9 3 12 3S17 5.5 17 10C20.5 11 23 12.5 23 14.5C23 17 18 18.6 12 18.6S1 17 1 14.5C1 12.5 3.5 11 7 10ZM4.6 14.3a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM10.5 15.4a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM16.4 14.3a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM5.5 19.5L8 19.8L6.5 22.5H3.8ZM16 19.8L18.5 19.5L20.2 22.5H17.5Z',
     figure: function (mood) {

@@ -7,7 +7,7 @@
 
   // ink = text colour on color; light = the second colour of the awning pattern
   var LIST = [];
-  var DEFAULT = ['moon', 'bolt', 'clover', 'fish'];
+  var DEFAULT = ['moon', 'volta', 'clover', 'fish'];
   var BY_ID = {};
 
   function get(id) { return Object.prototype.hasOwnProperty.call(BY_ID, id) ? BY_ID[id] : LIST[0]; }

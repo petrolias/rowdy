@@ -8,8 +8,8 @@
    "ink": "#FFFFFF"
   },
   {
-   "id": "bolt",
-   "name": "Bolt",
+   "id": "volta",
+   "name": "Volta",
    "color": "#FFC928",
    "light": "#FFE27F",
    "ink": "#0E3B32"
@@ -57,8 +57,8 @@
    "ink": "#FFFFFF"
   },
   {
-   "id": "inky",
-   "name": "Inky",
+   "id": "octi",
+   "name": "Octi",
    "color": "#F27A2A",
    "light": "#FFA766",
    "ink": "#0E3B32"
@@ -78,8 +78,8 @@
    "ink": "#0E3B32"
   },
   {
-   "id": "zog",
-   "name": "Zog",
+   "id": "grumbo",
+   "name": "Grumbo",
    "color": "#B6E03A",
    "light": "#D8F288",
    "ink": "#0E3B32"

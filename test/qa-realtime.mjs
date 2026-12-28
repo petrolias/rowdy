@@ -125,7 +125,7 @@ async function run({ name, players, mode, kind, w, h, throttle = 1, raf = 0, lim
     blooms: [...document.querySelectorAll('.mod')].map((m) => m.querySelector('.pots').getAttribute('aria-label')),
     frames: (() => { const f = window.__frames.slice().sort((a, c) => a - c); return { avg: f.reduce((a, c) => a + c, 0) / f.length, p95: f[Math.floor(f.length * 0.95)], max: f[f.length - 1] }; })()
   }));
-  const s = end.st, names = ['Moon', 'Bolt', 'Clover', 'Fish'];
+  const s = end.st, names = ['Moon', 'Volta', 'Clover', 'Fish'];
   if (s.screen !== 'matchEnd') bad(`${name}: match did not end (${s.screen}, tick ${s.match.tick})`);
   else {
     if (end.title !== 'Winner: ' + names[s.match.winner]) bad(`${name}: title ${end.title} winner ${s.match.winner}`);

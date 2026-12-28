@@ -37,7 +37,7 @@
   ];
   var BEST = 'rowdy.best';
   var PLACES = Scenes ? Scenes.LIST : [];
-  var CAST_IDS = Cast ? Cast.LIST.map(function (c) { return c.id; }) : ['moon', 'bolt', 'clover', 'fish'];
+  var CAST_IDS = Cast ? Cast.LIST.map(function (c) { return c.id; }) : ['moon', 'volta', 'clover', 'fish'];
   var ARR_NAMES = { row: 'side by side', facing: 'face to face', grid: 'in two rows' };
   var COUNT_WORDS = { 2: 'Two', 3: 'Three', 4: 'Four' };
 

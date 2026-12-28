@@ -88,7 +88,7 @@ for (const s of S.LIST) {
   if (!S.pet(s.id)) no(at, 'has no pet'); if (!/^(fly|swim|drive|float|hop|fall)$/.test(S.petMove(s.id))) no(at, 'its pet does not know how to move');
   if (!S.tune(s.id)) no(at, 'has no music'); else try { Music.read(S.tune(s.id)); } catch (e) { no(at, 'music: ' + e.message); }
   for (const part of ['picture', 'backdrop', 'porch']) { const x = S[part](s.id); if (/NaN|undefined/.test(x)) no(at, part + ' has a broken number'); }
-  for (const x of [S.facade(s.id, ['moon', 'bolt', 'donut']), S.winner(s.id, 'moon'), S.awning(s.id, 'moon', 200, 40), S.pet(s.id)]) if (/NaN|undefined/.test(x)) no(at, 'a drawing has a broken number');
+  for (const x of [S.facade(s.id, ['moon', 'volta', 'donut']), S.winner(s.id, 'moon'), S.awning(s.id, 'moon', 200, 40), S.pet(s.id)]) if (/NaN|undefined/.test(x)) no(at, 'a drawing has a broken number');
 }
 for (const c of Cast.LIST) for (const mood of ['idle', 'happy', 'sad']) if (/NaN|undefined/.test(Cast.figure(c.id, mood)) || Cast.figure(c.id, mood).length < 200) no('character ' + c.id, 'the drawing for "' + mood + '" is broken');
 

@@ -61,7 +61,7 @@ Drawings are code: `src/characters`, `src/themes`, `src/drawing/art.js`. `node t
 | Shutter | #2F8F74 |
 | White | #FFFFFF |
 
-Players: 0 Moon #1D4FB8 crescent, wide awning stripes, white text. 1 Bolt #FFC928 zigzag bolt, chevrons, ink text. 2 Clover #7FE0C0 three circles and a stem, dots, ink text. 3 Fish #D93A2B ellipse and tail, scallops, white text.
+Players: 0 Moon #1D4FB8 crescent, wide awning stripes, white text. 1 Volta #FFC928 zigzag volta, chevrons, ink text. 2 Clover #7FE0C0 three circles and a stem, dots, ink text. 3 Fish #D93A2B ellipse and tail, scallops, white text.
 Piece colours are in `src/drawing/art.js`: strong, different in light and dark, the same in every theme. In Together each level shifts them a little.
 Type: display "Gasoek One" (never below 18px), text "Atkinson Hyperlegible" 400/700. Both are embedded by the build as @font-face, just use the family names with fallbacks `"Arial Black",Impact,sans-serif` / `Verdana,sans-serif`. Sentence case. Nothing under 13px.
 
