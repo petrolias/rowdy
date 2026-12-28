@@ -10,6 +10,7 @@
 ## Commands
 - always: `npm test` (guard; the game follows `docs/game/RULES.md`; same presses, same game)
 - after balance: `node tools/balance.mjs` (round length, fair seats, computer levels)
+- `test/replay.test.mjs` replays recorded matches. Only when the owner changes numbers or rules: `node test/replay/record.mjs`. Never to make a refactor pass.
 - after screens: `node build.mjs`, then `node test/run-ui.mjs`
 - after a theme: `node test/theme-shot.mjs <id> out.png`, and look at it
 
