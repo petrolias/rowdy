@@ -1,6 +1,6 @@
 # The numbers of the game: balance.json
 
-Every number that decides how the game feels is in `balance.json`, and nowhere else. The build puts the file into the page; the game never fetches it. Plain JSON has no comments, so every key is explained here. Times are in seconds. Factors are decimals (0.5 = half). `null` means: off in this game.
+Every number that decides how the game feels is in `balance.json`, and nowhere else. The build puts the file into the page; the game never fetches it. The file has `//` comments, so it is read with `read.js`, not with plain `JSON.parse`. Every key is also explained here. Times are in seconds. Factors are decimals (0.5 = half). `null` means: off in this game.
 
 After a change run `node tools/guard.mjs`, `node --test test/*.test.mjs` and `node tools/balance.mjs`. Try a number without saving it with `--set`, for example `node tools/balance.mjs --mode battle --set gameTypes.battle.floorRises.floorRiseAfterSeconds=120`.
 

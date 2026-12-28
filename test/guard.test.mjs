@@ -4,6 +4,7 @@ import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, CHARACTER_GROUPS } from '../tools/checks.mjs';
 import { checkSettings } from '../tools/settings-shape.mjs';
+import numbers from '../src/balance/read.js';
 
 test('branch names', () => {
   for (const bad of ['fix/thing', 'feature/pirates', 'develop', 'release/4.1.0', 'claude/']) assert.ok(badBranch(bad), bad);
@@ -24,7 +25,7 @@ test('a group that is not allowed', () => {
 
 test('a game type without a description, a key without a line in the README', () => {
   const read = f => readFileSync(new URL('../src/balance/' + f, import.meta.url), 'utf8');
-  const settings = JSON.parse(read('balance.json')), notes = read('README.md');
+  const settings = numbers.parse(read('balance.json')), notes = read('README.md');
   assert.deepStrictEqual(checkSettings(settings, notes), []);
   assert.ok(checkSettings(settings, notes.replaceAll('lockSeconds', 'x')).some(w => w.includes('lockSeconds')));
   settings.gameTypes[0].description = ' ';
