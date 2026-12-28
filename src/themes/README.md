@@ -1,6 +1,6 @@
 # Themes
 
-The places a match is played in. One folder each: `<number>-<id>/`, the id is the folder's after the number. The build finds them by itself and lists them by number (two or three digits: 56 comes before 100). 01 to 39 are places and parties, 40 and up countries.
+The places a match is played in. One folder each: `<number>-<id>/`, the id is the folder's after the number. The build finds them by itself and lists them by number (two or three digits: 56 comes before 100). 01 to 39 are places and parties, 40 and up countries. In "Where?" the countries are listed alphabetically in the player's language (the group marked `abc` in `_kit.js`).
 
 | File | What it holds |
 |---|---|
