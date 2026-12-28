@@ -16,6 +16,7 @@ test('clearing more rows is never worth less', () => {
   }
 });
 test('junk fits in the board, and pieces get faster', () => {
+  assert.strictEqual(typeof B.common.sameBricksForAll, 'boolean');
   assert.ok(Number.isInteger(B.common.junkMaxWidth) && B.common.junkMaxWidth >= 1 && B.common.junkMaxWidth < 9);
   assert.ok(B.common.fall.levelTimeFactor > 0.5 && B.common.fall.levelTimeFactor < 1 && B.common.fall.fastestSecondsPerRow < B.common.fall.secondsPerRow);
 });

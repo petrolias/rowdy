@@ -10,6 +10,7 @@
     },
     "easy": { "fall": 1.5, "lock": 0.8, "attacks": 0.5, "effects": 0.5, "clock": 120 },
     "skillsPocket": { "slots": 3, "appearAfterPieces": 5 },
+    "sameBricksForAll": false,
     "junkMaxWidth": 3,
     "floorRiseSeconds": 8,
     "skills": {

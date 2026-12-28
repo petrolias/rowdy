@@ -24,6 +24,7 @@ After a change run `node tools/guard.mjs`, `node --test test/*.test.mjs` and `no
 | `skillsPocket` | the skills a player keeps |
 | `slots` | how many skills fit |
 | `appearAfterPieces` | one in this many pieces carries a skill |
+| `sameBricksForAll` | `false` = in the games against each other every player gets their own bricks; `true` = all get the same, in the same order. Together always gives own bricks |
 | `junkMaxWidth` | widest solid thing in a junk row, in cells |
 | `floorRiseSeconds` | once the floor rises, one row this often |
 

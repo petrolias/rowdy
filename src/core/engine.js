@@ -102,8 +102,8 @@
           bestStreak: 0, cellsLocked: 0, cellsAdded: 0, cellsRemoved: 0
         }
       };
-      // Everybody gets their own bricks.
-      player.rngPiece = (seed + id * 0x6C8E9CF5) >>> 0;
+      // Own bricks for everybody, unless the balance says otherwise. Together always has own bricks.
+      if (match.shared || !common.sameBricksForAll) player.rngPiece = (seed + id * 0x6C8E9CF5) >>> 0;
       if (!match.shared) { // in Together the board is the shared one
         var field = emptyField(W);
         Object.keys(field).forEach(function (k) { player[k] = field[k]; });
