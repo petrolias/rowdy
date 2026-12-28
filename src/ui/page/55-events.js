@@ -43,7 +43,7 @@
   }
 
   // seconds or rows were taken: say it big on that window, so nobody misses it
-  function loss(p, kind, label) {
+  function loss(p, kind, picture, label) {
     var mod = session.mods[p] || session.mods[0], win = screenOf(p);
     if (!mod || !win || !layout || !layout.ok) return;
     var sr = $('stage').getBoundingClientRect(), r = win.win.getBoundingClientRect();
@@ -51,12 +51,31 @@
     box.style.left = (r.left + r.width / 2 - sr.left) + 'px';
     box.style.top = (r.top + r.height * 0.45 - sr.top) + 'px';
     var big = el('span', 'big', box);
-    svg(big, icon(kind, 96));
+    svg(big, icon(picture, 96));
     el('b', '', box, label);
     mod.root.classList.remove('hurt');
     void mod.root.offsetWidth; // start the shake again
     mod.root.classList.add('hurt');
     setTimeout(function () { box.remove(); mod.root.classList.remove('hurt'); }, 1800);
+  }
+
+  // what the looks of the skills and mechanics may do on the stage
+  function onStage(now) {
+    return {
+      now: now, Art: Art, Sound: Sound, el: el, svg: svg, show: show, setClass: setClass, hoverText: hoverText,
+      who: who, say: say, fly: fly, loss: loss, cheer: cheer, inFlight: inFlight, renderMusic: renderMusic, forgetDrawn: forgetDrawn,
+      screens: function () { return session.screens; },
+      clock: function () { return ui.clock; },
+      faster: function () { session.fasterUntil = ui.clock + 1200; },
+      playing: function () { return ui.screen === 'play' && !ui.paused; }
+    };
+  }
+  // the parts of a mechanic look that a window is built with
+  function atMechanics(mode, hook, mod) {
+    mechanicLooks(mode).forEach(function (look) { if (look[hook]) look[hook](mod, onStage(0)); });
+  }
+  function windowName(mode) {
+    return mechanicLooks(mode).map(function (look) { return look.label; }).filter(Boolean)[0];
   }
 
   function handle(events, now) {
@@ -80,59 +99,26 @@
           fly(p, ev.to, 'junk', ev.n, undefined, now);
           say(who(p) + ' sent ' + ev.n + (ev.n === 1 ? ' row' : ' rows') + ' to ' + who(ev.to) + '.');
           break;
-        case 'attack':
-          session.lastHit[ev.to] = p;
-          if (ev.kind === 'time') {
-            Sound.play('steal');
-            fly(ev.to, p, 'steal', 1, undefined, now);
-            loss(ev.to, 'clock', '\u2212' + Math.round(ev.amount / 60));
-            say(who(p) + ' stole ' + Math.round(ev.amount / 60) + ' seconds from ' + who(ev.to) + '.');
-          } else if (ev.kind === 'potato') {
-            Sound.play('throw');
-            fly(p, ev.to, 'bomb', 1, undefined, now);
-            say(who(ev.to) + ' has the potato.');
-          }
-          break;
-        case 'bombNew': Sound.play('prank'); say(who(p) + ' has the potato.'); break;
+        case 'attack': session.lastHit[ev.to] = p; break;
         case 'gotSkill':
           Sound.play('item');
           flyToPocket(p, ev.id, now);
-          say(who(p) + ' got a ' + SKILL_WORDS[ev.id].toLowerCase() + '.');
+          say(who(p) + ' got a ' + skillOf(ev.id).name.toLowerCase() + '.');
           break;
         case 'useSkill':
-          if (ev.id !== 'bomb') Sound.play(ev.id === 'clock' ? 'clockUp' : 'use');
-          say(who(p) + ' used the ' + SKILL_WORDS[ev.id].toLowerCase() + '.');
+          var sound = Looks.skill[ev.id].useSound;
+          if (sound !== null) Sound.play(sound || 'use');
+          say(who(p) + ' used the ' + skillOf(ev.id).name.toLowerCase() + '.');
           cheer(p);
           break;
-        case 'bomb': Sound.play('bomb'); break;
         case 'effectStart':
           session.lastHit[p] = ev.from;
           Sound.play(ev.id);
           fly(ev.from, p, 'skill', 1, ev.id, now);
           break;
-        case 'boomerang': // there and back again
-          Sound.play('boomerang');
-          fly(p, ev.to, 'skill', 1, 'boomerang', now);
-          say(who(p) + ' sent it back!');
-          cheer(p);
-          break;
         case 'blocked': Sound.play('blocked'); break;
         case 'levelUp': renderMusic(); session.fasterUntil = ui.clock + 1200; say('Faster! Level ' + (ev.level + 1) + '.'); break;
-        case 'coopLevel':
-          Art.setLevel(ev.level);
-          forgetDrawn();
-          renderMusic();
-          session.fasterUntil = ui.clock + 1200;
-          Sound.play('levelUp');
-          say('Faster! Level ' + (ev.level + 1) + '.');
-          cheer(0);
-          break;
         case 'junkLand': Sound.play('drop'); break;
-        case 'boom': if (ev.rows) loss(p, 'bomb', '+' + ev.rows); Sound.play('boom'); say('Boom! ' + who(p) + ' gets ' + ev.rows + ' rows.'); break;
-        case 'squeezeStart':
-          session.screens.forEach(function (mod) { mod.squeezeUntil = ui.clock + 3000; });
-          say('Squeeze! The floor is rising.');
-          break;
         case 'out':
           Sound.play('out');
           say(who(p) + ' is out.');
@@ -141,5 +127,9 @@
           renderShutters();
           break;
       }
+      // then the skill of that name, and what the mechanics of this game show
+      if (Looks.skill[ev.type] && Looks.skill[ev.type].event) Looks.skill[ev.type].event(ev, onStage(now));
+      var key = ev.type === 'attack' ? 'attack:' + ev.kind : ev.type;
+      mechanicLooks(m.mode).forEach(function (look) { if (look.events && look.events[key]) look.events[key](ev, onStage(now)); });
     });
   }

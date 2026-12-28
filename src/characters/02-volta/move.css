@@ -1,0 +1,3 @@
+/* The move of Volta. */
+.perform[data-move=volta] .fig { animation-name: mv-zap; }
+@keyframes mv-zap { 14% { transform: scale(1.24, .66); } 25%, 60% { transform: translateY(-4px) scale(.84, 1.26); } 30%, 40%, 50% { transform: translate(-4px, -6px) scale(.84, 1.28) rotate(-2deg); } 35%, 45%, 55% { transform: translate(4px, -3px) scale(.84, 1.24) rotate(2deg); } 74% { transform: scale(1.12, .88); } 87% { transform: scale(.97, 1.04); } 100% { transform: none; } }

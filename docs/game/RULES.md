@@ -51,7 +51,7 @@ A piece sometimes carries a skill in one cell. Clear that row and the skill goes
 | Boomerang | Works by itself: while it is in your pocket, the next skill sent at you flies back to the sender. Used up once. A skill that has flown back does not fly back again. | Protection |
 | Clock | Adds seconds to your own clock. | You |
 
-There are no other skills, no cherries, no umbrellas, no extra lives in a piece. A new skill needs: a row in this table, a file in `src/skills/`, a balance entry, a card in How to play, an icon, tests.
+There are no other skills, no cherries, no umbrellas, no extra lives in a piece. A new skill needs: a row in this table, a folder in `src/skills/` (rules, icon, How to play card, words), a balance entry, tests.
 
 ## 5. Winning
 - One game is one run. There are no lives and no second chance inside a game.

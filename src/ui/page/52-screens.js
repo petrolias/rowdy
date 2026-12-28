@@ -2,14 +2,11 @@
 
   /* ================= the one place that changes screens ================= */
 
-  var GAME_NAMES = { solo: 'Alone', battle: 'Battle', clock: 'Beat the clock', potato: 'Hot potato', coop: 'Together' };
-  var GAME_RULES = {
-    battle: 'Clear rows to send them next door.', clock: 'Clear rows to take their time.',
-    potato: 'Clear a row to throw the potato next door.', solo: 'Fill rows for points.', coop: 'Fill rows together.'
-  };
-
-  // Hot potato says where the potato goes, which the block set decides
-  function gameRule(s) { return s.mode === 'potato' && blockSet(s.blocks).potatoTo === 'anyone' ? 'Clear a row: the potato flies to anyone.' : GAME_RULES[s.mode]; }
+  // the short rule of the ready window; a mode may say it differently for a block set
+  function gameRule(s) {
+    var rule = gameOf(s.mode).shortRule;
+    return typeof rule === 'function' ? rule(blockSet(s.blocks)) : rule;
+  }
 
   function setScreen(name) {
     ui.screen = name;
@@ -67,10 +64,10 @@
   function endRound() {
     var m = session.match;
     releaseEverything();
-    if (m.shared || m.mode === 'solo') { // nobody to beat: a score and the best one
+    if (m.shared || gameOf(m.mode).alone) { // nobody to beat: a score and the best one
       var reached = (m.shared ? m.score : m.players[0].score) || 0;
       var key = scoreKey(m.mode, m.players.length);
-      session.top = recordScore(key, m.shared ? { score: reached } : { score: reached, level: m.level + 1, who: session.settings.cast[0] });
+      session.top = recordScore(m.mode, m.players.length, m.shared ? { score: reached } : { score: reached, level: m.level + 1, who: session.settings.cast[0] });
       if (reached > session.best) { session.best = reached; writeBest(key, reached); }
       ui.matchEndAt = ui.wall;
       count('/finished/' + m.mode);
@@ -84,7 +81,7 @@
     var top = Math.max.apply(null, session.settings.solo ? [session.scores[0]] : session.scores);
     // one game is one run: a draw ends it too, unless several rounds are played
     var champion = session.settings.rounds === 1 || (m.winner !== null && session.wins[m.winner] >= session.settings.rounds);
-    if (champion) session.top = recordScore(session.settings.mode, { score: top });
+    if (champion) session.top = recordScore(session.settings.mode, m.players.length, { score: top });
     if (top > session.best) { session.best = top; writeBest(session.settings.mode, top); }
     winSkit();
     if (champion) {
@@ -148,7 +145,7 @@
       var verb = s.kind === 'touch' ? 'Tap' : 'Press';
       if (ui.paused && ui.screen !== 'ready') shutterLines(mod, 'full', ['Paused']);
       else if (ui.screen === 'ready') {
-        var lines = [GAME_NAMES[s.mode], gameRule(s)];
+        var lines = [gameOf(s.mode).name, gameRule(s)];
         (shared ? m.players.map(function (pl) { return pl.id; }) : [p]).forEach(function (i) {
           var text = s.solo && i === 1 ? 'Computer' : session.ready[i] ? 'Ready' : verb + ' Turn when you’re ready';
           lines.push(['go p' + i, shared ? who(i) + ': ' + text : text]);
@@ -160,7 +157,7 @@
         if (m.winner !== null && !mod.shutter.querySelector('.podium')) podium(mod.shutter, m.winner);
       } else if (ui.screen === 'matchEnd') {
         if (shared) shutterLines(mod, 'full result', ['Level ' + (m.level + 1)]);
-        else if (m.mode === 'solo') shutterLines(mod, 'full result', ['Score ' + points(pl.score)]);
+        else if (gameOf(m.mode).alone) shutterLines(mod, 'full result', ['Score ' + points(pl.score)]);
         else shutterLines(mod, 'full result', [m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner), m.winner === p ? 'That’s you!' : 'Good game']);
       } else if (!pl.alive) {
         shutterLines(mod, 'full out', ['Out', pl.place ? ordinal(pl.place) + ' place' : '']);
@@ -217,12 +214,15 @@
       panel.className = 'card match' + (w === null ? '' : ' p' + w) + (layout && layout.seating === 'face' ? ' faceoff' : '');
       var top = session.top || { list: [], at: -1 };
       var newBest = function () { if (top.at >= 0) el('p', 'newbest', panel, 'New best!'); };
-      if (m.mode === 'solo') {
+      if (gameOf(m.mode).alone) {
         title = el('h2', 'big', panel, 'Score ' + points(m.players[0].score));
         newBest();
         if (!top.list.length) podium(panel, 0);
-        var got = RowdyBalance.gameTypes.filter(function (g) { return g.id === 'solo'; })[0].stars.filter(function (s) { return session.match.players[0].score >= s; }).length;
-        el('p', 'stars', panel, '★★★'.slice(0, got) + '☆☆☆'.slice(got));
+        var stars = gameOf(m.mode).stars;
+        if (stars) {
+          var got = stars.filter(function (at) { return session.match.players[0].score >= at; }).length;
+          el('p', 'stars', panel, '★★★'.slice(0, got) + '☆☆☆'.slice(got));
+        }
         var table = el('ol', 'top', panel);
         top.list.forEach(function (r, i) {
           var row = el('li', i === top.at ? 'mine' : '', table);

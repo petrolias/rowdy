@@ -14,7 +14,7 @@
 .p1, .from1 { --c: var(--c1); --on: var(--on1); }
 .p2, .from2 { --c: var(--c2); --on: var(--on2); }
 .p3, .from3 { --c: var(--c3); --on: var(--on3); }
-.from-bomb { --c: var(--ink); --on: var(--button); }
+.from-none { --c: var(--ink); --on: var(--button); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }

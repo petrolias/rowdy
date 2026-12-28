@@ -1,0 +1,152 @@
+{
+ "ar": {
+  "Clock": "ساعة",
+  "clock": "ساعة",
+  "It adds time to your clock.": "تضيف وقتًا إلى ساعتك."
+ },
+ "bg": {
+  "Clock": "Часовник",
+  "clock": "часовник",
+  "It adds time to your clock.": "Добавя време към часовника ти."
+ },
+ "cs": {
+  "Clock": "Hodiny",
+  "clock": "hodiny",
+  "It adds time to your clock.": "Přidá čas tvým hodinám."
+ },
+ "da": {
+  "Clock": "Ur",
+  "clock": "ur",
+  "It adds time to your clock.": "Den giver dit ur mere tid."
+ },
+ "de": {
+  "Clock": "Uhr",
+  "clock": "Uhr",
+  "It adds time to your clock.": "Sie gibt deiner Uhr mehr Zeit."
+ },
+ "el": {
+  "Clock": "Ρολόι",
+  "clock": "ρολόι",
+  "It adds time to your clock.": "Προσθέτει χρόνο στο ρολόι σου."
+ },
+ "es": {
+  "Clock": "Reloj",
+  "clock": "reloj",
+  "It adds time to your clock.": "Suma tiempo a tu reloj."
+ },
+ "fi": {
+  "Clock": "Kello",
+  "clock": "kello",
+  "It adds time to your clock.": "Se lisää aikaa kelloosi."
+ },
+ "fr": {
+  "Clock": "Horloge",
+  "clock": "horloge",
+  "It adds time to your clock.": "Elle ajoute du temps à ton horloge."
+ },
+ "he": {
+  "Clock": "שעון",
+  "clock": "שעון",
+  "It adds time to your clock.": "מוסיף זמן לשעון שלך."
+ },
+ "hi": {
+  "Clock": "घड़ी",
+  "clock": "घड़ी",
+  "It adds time to your clock.": "यह तुम्हारी घड़ी में समय जोड़ती है।"
+ },
+ "hu": {
+  "Clock": "Óra",
+  "clock": "óra",
+  "It adds time to your clock.": "Időt ad az órádhoz."
+ },
+ "id": {
+  "Clock": "Jam",
+  "clock": "jam",
+  "It adds time to your clock.": "Menambah waktu di jammu."
+ },
+ "it": {
+  "Clock": "Orologio",
+  "clock": "orologio",
+  "It adds time to your clock.": "Aggiunge tempo al tuo orologio."
+ },
+ "ja": {
+  "Clock": "とけい",
+  "clock": "とけい",
+  "It adds time to your clock.": "とけいに時間をたすよ。"
+ },
+ "ko": {
+  "Clock": "시계",
+  "clock": "시계",
+  "It adds time to your clock.": "내 시계에 시간을 더해요."
+ },
+ "nl": {
+  "Clock": "Klok",
+  "clock": "klok",
+  "It adds time to your clock.": "Hij geeft je klok meer tijd."
+ },
+ "no": {
+  "Clock": "Klokke",
+  "clock": "klokke",
+  "It adds time to your clock.": "Den gir klokka di mer tid."
+ },
+ "pl": {
+  "Clock": "Zegar",
+  "clock": "zegar",
+  "It adds time to your clock.": "Dodaje czas do twojego zegara."
+ },
+ "pt": {
+  "Clock": "Relógio",
+  "clock": "relógio",
+  "It adds time to your clock.": "Junta tempo ao teu relógio."
+ },
+ "ro": {
+  "Clock": "Ceas",
+  "clock": "ceas",
+  "It adds time to your clock.": "Adaugă timp la ceasul tău."
+ },
+ "ru": {
+  "Clock": "Часы",
+  "clock": "часы",
+  "It adds time to your clock.": "Добавляет время на твои часы."
+ },
+ "sr": {
+  "Clock": "Сат",
+  "clock": "сат",
+  "It adds time to your clock.": "Додаје време на твој сат."
+ },
+ "sv": {
+  "Clock": "Klocka",
+  "clock": "klocka",
+  "It adds time to your clock.": "Den ger mer tid på din klocka."
+ },
+ "th": {
+  "Clock": "นาฬิกา",
+  "clock": "นาฬิกา",
+  "It adds time to your clock.": "เพิ่มเวลาให้นาฬิกาของคุณ"
+ },
+ "tr": {
+  "Clock": "Saat",
+  "clock": "saat",
+  "It adds time to your clock.": "Saatine zaman ekler."
+ },
+ "uk": {
+  "Clock": "Годинник",
+  "clock": "годинник",
+  "It adds time to your clock.": "Додає час на твій годинник."
+ },
+ "vi": {
+  "Clock": "Đồng hồ",
+  "clock": "đồng hồ",
+  "It adds time to your clock.": "Thêm thời gian vào đồng hồ của bạn."
+ },
+ "zh-Hant": {
+  "Clock": "時鐘",
+  "clock": "時鐘",
+  "It adds time to your clock.": "幫你的時鐘加時間。"
+ },
+ "zh": {
+  "Clock": "时钟",
+  "clock": "时钟",
+  "It adds time to your clock.": "给你的时钟加时间。"
+ }
+}

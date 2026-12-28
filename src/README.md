@@ -1,16 +1,23 @@
 # What each kind of file must contain
 
-Copy the nearest neighbour; all files of one kind have the same shape. `src/files.mjs` finds new themes, characters, skills, mechanics and languages by itself.
+This is the index of `src/`. Every kind of element has its own folder and README: [blocks](blocks/README.md), [mechanics](mechanics/README.md), [modes](modes/README.md), [skills](skills/README.md), [themes](themes/README.md), [characters](characters/README.md), [graphics](graphics/README.md); the numbers are in [balance](balance/README.md). The tree of all folders is in the [root README](../README.md).
+
+The folder name (or the key in `blocks.json`) is the id. Core and screens never write one: they ask what exists and what it needs.
+
+Copy the nearest neighbour; all files of one kind have the same shape. `src/files.mjs` finds new themes, characters, skills, modes, mechanics and languages by itself.
 
 Characters and themes have one fixed shape; `test/shape.test.mjs` checks it. To make a new one, copy the template and rename it.
 
 | Kind | File | Required keys | `group` | Template |
 |---|---|---|---|---|
-| Character | `characters/<nn>-<id>.js` | `id, name, group, color, light, ink, pattern, symbol, figure` | `brick` (the one neighbour of a piece) or `other` | `characters/_template.js.txt` |
-| Theme | `themes/<nn>-<id>/theme.js` | `id, name, group, tokens, look, pet, back, front, backdrop, picture, closed, winnerBack, winnerFront, junk, solid` | `cute`, `fun`, `adventure` or `countries` | `themes/_template.theme.txt` |
-| Tune | `themes/<nn>-<id>/music.js` | `RowdyScenes.addTune(id, {...})` | none | `themes/_template.music.txt` |
+| Character | `characters/<nn>-<id>/character.js` | `id, name, group, color, light, ink, pattern, symbol, figure` | `brick` (the one neighbour of a piece) or `other` | `characters/_template/` |
+| Theme | `themes/<nn>-<id>/theme.js` | `id, name, group, tokens, look, pet, back, front, backdrop, picture, closed, winnerBack, winnerFront, junk, solid` | `cute`, `fun`, `adventure` or `countries` | `themes/_template/theme.js` |
+| Tune | `themes/<nn>-<id>/music.js` | `RowdyScenes.addTune(id, {...})` | none | `themes/_template/music.js` |
+| Name of a theme | `themes/<nn>-<id>/words.json` | every language, the name and nothing else | none | `themes/_template/words.json` |
 
-**Character:** `RowdyCast.add(function (K) { return {...}; })`. First line of the file: the name, then the personality. Its move is `mv-<id>` in `styles/08-motion.css`.
+Folders are listed by their number, two or three digits. What each folder holds: [characters/README.md](characters/README.md), [themes/README.md](themes/README.md).
+
+**Character:** `RowdyCast.add(function (K) { return {...}; })`. First line of the file: the name, then the personality. Its move is in `move.css` next to it.
 
 **Theme:** `RowdyScenes.add(function (K) { return {...}; })`; optional keys `awningHeight` (50), `confetti`, `awningEdge, awningTop, awningDrop, sillTop, frame, tilt, emblemAt`. `K` holds the pencils of `themes/_kit.js`; `K.live('spin'|'flap'|'wag'|'bob', part)` marks a moving part. Countries use the shared frame `themes/_country.js`, which fills the keys, so copy `themes/40-greece`.
 Best example: `themes/13-aquarium`.
@@ -19,6 +26,6 @@ Best example: `themes/13-aquarium`.
 
 **Block** an entry of `blocks/blocks.json`, painted by `graphics/blocks/`: see [blocks/README.md](blocks/README.md).
 
-**Skill** `skills/<id>.js`: see `skills/_list.js`. **Mechanic** `mechanics/<id>.js`: see [mechanics/README.md](mechanics/README.md). A **game type** is an entry of `gameTypes` in `balance/balance.json`, made of mechanics. Rules in `docs/game/RULES.md`, numbers in `balance/balance.json`, explained in `balance/README.md`.
+**Skill** `skills/<id>/`: see [skills/README.md](skills/README.md). **Mode** `modes/<id>/`: see [modes/README.md](modes/README.md). **Mechanic** `mechanics/<id>.js`, or a folder when it shows something: see [mechanics/README.md](mechanics/README.md). Each folder holds `rules.js`, `look.js` and `words.json`. A **game type** is an entry of `gameTypes` in `balance/balance.json`, made of mechanics, with a folder in `modes/`. Rules in `docs/game/RULES.md`, numbers in `balance/balance.json`, explained in `balance/README.md`.
 
-**Screen** `ui/page/<nn>-<name>.js`: one screen or one job. The files are joined in order into one function. Visible words go through `t()` and into `lang/keys.json`.
+**Screen** `ui/page/<nn>-<name>.js`: one screen or one job. The files are joined in order into one function. Visible words go through `t()` and into `lang/keys.json`, or into the `words.json` of the skill, mode, mechanic or theme that says them. A screen never names a block, a mechanic, a skill or a mode (the guard checks it).

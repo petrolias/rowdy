@@ -10,7 +10,7 @@ Marks: **ours** (made for this project), **PD** (public domain or generic, free 
 | Game name "Rowdy Bricks", modes "Rowdy" and "Bricks" | `src/shell.html` | ours; a web search on 2026-12-28 found no game or toy of this name (not a trademark check) |
 | 23 character names: Moon, Volta, Clover, Fish, Yiayia, Robo, Yeti, Spike, Octi, Donut, Kiki, Zumzo, Bruno, Rita, Gus, Lola, Tex, Tiny, Poopy, Mizabu, Famimu, Zizela, Klak | `src/characters/` | ours (made up, or everyday words and first names) |
 | 49 place names (City block ... Dragon festival, and 17 countries) | `src/themes/` | PD (ordinary words) |
-| Mode, skill and screen words, and their translations | `src/mechanics/`, `src/skills/`, `src/ui/`, `src/lang/` | ours |
+| Mode, skill and screen words, and their translations | `src/mechanics/`, `src/skills/`, `src/modes/`, `src/ui/`, `src/lang/` | ours |
 | Portal and host names (CrazyGames, Cloudflare) | `docs/`, `src/platforms/` | only to say where the game is published |
 
 ## Logos
@@ -43,7 +43,7 @@ Licence text: [00-fonts-OFL.txt](../../src/styles/00-fonts-OFL.txt). The built p
 ## Sounds
 | Item | Where | Mark |
 |---|---|---|
-| All effects (move, turn, clear, bomb, win and the rest), synthesised by code | `src/core/sound.js` | ours |
+| All effects (move, turn, clear, bomb, win and the rest), synthesised by code | `src/core/sound.js`, `look.js` of skills and mechanics | ours |
 | Recorded sound files | none | - |
 
 ## Pictures

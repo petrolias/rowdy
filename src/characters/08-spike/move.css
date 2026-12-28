@@ -1,0 +1,2 @@
+/* The move of Spike. mv-shimmy is shared with others: styles/08-motion.css. */
+.perform[data-move=spike] .fig { animation-name: mv-shimmy; }

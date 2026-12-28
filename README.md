@@ -28,22 +28,49 @@ The game is on Cloudflare Workers (it was on Vercel before). After a merge to `m
 | [docs/tech/ENGINE_API.md](docs/tech/ENGINE_API.md) | contract between rules and screens |
 | [docs/DECISIONS.md](docs/DECISIONS.md), [CHANGELOG.md](CHANGELOG.md) | why, what changed (ideas are issues) |
 
-## Folders
+## How the code is built
+The core does not know what it will play. It puts a match together from what the folders of `src/` hold and what [balance.json](src/balance/balance.json) asks for.
+
+```mermaid
+flowchart LR
+  folders["folders: blocks, mechanics, skills, modes, themes, characters"] --> build["build.mjs: one page"]
+  build --> balance["balance.json: what each game is made of"]
+  balance --> core["core: puts the match together and runs it"]
+  core --> screen["drawing and screens"]
 ```
-src/core         the engine, sound, music player, keys and controllers
-src/skills       bomb, rush, cloud, press, boomerang, clock: one file each
-src/mechanics    what a game type is made of: one file each
-src/balance      every number of the game, in one JSON file
-src/computer     the computer player
-src/themes       one folder per theme: theme.js, music.js
-src/characters   one file per character
-src/drawing      blocks and icons
-src/ui           screens
-src/styles       looks of the screens
-src/lang         one file per language
-test, tools      checks, simulator, picture export
-art              the pictures as SVG
+
 ```
+src/
+  core/        the engine: puts a match together, plays it; also sound and keys
+  balance/     balance.json: every number, and what each game type is made of
+  blocks/      blocks.json: shape, colour and face of every block
+  mechanics/   the parts a game type is made of
+  modes/       one folder per game type: name, words, pictures
+  skills/      one folder per power: rules, look, words
+  themes/      one folder per place: drawing, tune, name
+  characters/  one folder per character: drawing and move
+  graphics/    how a block cell is painted
+  drawing/     draws the boards and keeps what the looks add
+  computer/    the computer player
+  ui/          the screens
+  friends/     playing together from several devices
+  lang/        the shared words, one file per language
+  styles/      how the screens look
+  platforms/   what differs between web and game portals
+```
+
+| I want to add... | Where | Touches `balance.json`? |
+|---|---|---|
+| a block | an entry at the end of [src/blocks/blocks.json](src/blocks/README.md) | yes: a block set |
+| a game type | [src/modes/](src/modes/README.md)`<id>/` | yes: `gameTypes` |
+| a mechanic (a new rule of play) | [src/mechanics/](src/mechanics/README.md) | yes: the game types that use it |
+| a skill | [src/skills/](src/skills/README.md)`<id>/` | yes: `common.skills` and the game types |
+| a theme, country or party | [src/themes/](src/themes/README.md)`<nn>-<id>/` | no |
+| a character | [src/characters/](src/characters/README.md)`<nn>-<id>/` | no |
+| a language | [src/lang/](src/README.md), and a line in every `words.json` | no |
+| a game portal | [src/platforms/](docs/tech/PLATFORMS.md) | no |
+
+A new key in `balance.json` also gets its line in [src/balance/README.md](src/balance/README.md). Nothing else is filled in by hand: the folder name (or the key in `blocks.json`) is the id, and core and screens never write one. More: [src/README.md](src/README.md), [ARCHITECTURE](docs/tech/ARCHITECTURE.md), [ENGINE_API](docs/tech/ENGINE_API.md).
 
 ## Assets
 
@@ -52,12 +79,12 @@ Everything is made for this game and is drawn or composed in code.
 
 | Asset | Source | As files |
 |---|---|---|
-| Characters, three moods each | `src/characters` | `art/characters/*.svg` |
+| Characters, three moods each | `src/characters/*/character.js` | `art/characters/*.svg` |
 | Themes: street, backdrop, card, winner, pet | `src/themes/*/theme.js` | `art/places/*.svg` |
 | Colours | `src/themes`, `src/characters` | `art/colours.json` |
-| Blocks and icons | `src/drawing/art.js` | |
+| Blocks and icons | `src/graphics`, `src/drawing/art.js`, `src/skills/*/look.js` | |
 | Tunes | `src/themes/*/music.js` | |
-| Sound effects | `src/core/sound.js` | |
+| Sound effects | `src/core/sound.js`, `look.js` of skills and mechanics | |
 | Fonts: Gasoek One, Atkinson Hyperlegible | SIL Open Font License 1.1 | `src/styles/00-fonts.css` |
 
 `node tools/export-art.mjs` refreshes `art/`.

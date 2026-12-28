@@ -175,7 +175,9 @@
       for (var i = 0; i < match.level && speed > 1; i++) speed *= common.fall.levelTimeFactor;
       var ticks = Math.max(sec(common.fall.fastestSecondsPerRow), Math.round(speed));
       if (player.easy) ticks = Math.round(ticks * common.easy.fall);
-      if (player.effects.rush) ticks = Math.max(3, Math.round(ticks * common.skills.rush.speed));
+      K.LASTING.forEach(function (skill) {
+        if (skill.gravity && player.effects[skill.id]) ticks = skill.gravity(ticks, player);
+      });
       return ticks;
     }
 
@@ -289,7 +291,7 @@
       K.RULES[match.mode].lock(match, player, cells, events, locks);
     }
 
-    // a new piece at the top; with a pressed ceiling it starts lower, if there is room
+    // a new piece at the top; a lasting skill may start it lower
     function spawn(match, player, events) {
       var m = player.motion, field = fieldOf(match, player);
       var type = player.next[0]; // only taken from the sequence once it actually fits
@@ -297,8 +299,9 @@
       var part = match.shared ? Math.floor(field.cols / match.players.length) : W;
       var x = (match.shared ? player.id * part : 0) + Math.floor((part - size) / 2);
       var y = 3 - K.bottomRow(type, 0, 0);
-      var press = player.effects.press;
-      if (press && !K.collides(field, type, 0, x, y + press.rows)) y += press.rows;
+      K.LASTING.forEach(function (skill) {
+        if (skill.spawnY && player.effects[skill.id]) y = skill.spawnY(match, player, field, type, x, y);
+      });
       player.timer = 0;
       if (K.collides(field, type, 0, x, y)) {
         K.overflow(player);

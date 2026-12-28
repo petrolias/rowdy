@@ -1,0 +1,122 @@
+{
+ "ar": {
+  "Together": "معًا",
+  "Fill rows together.": "املآ الصفوف معًا."
+ },
+ "bg": {
+  "Together": "Заедно",
+  "Fill rows together.": "Редете редове заедно."
+ },
+ "cs": {
+  "Together": "Spolu",
+  "Fill rows together.": "Plňte řady spolu."
+ },
+ "da": {
+  "Together": "Sammen",
+  "Fill rows together.": "Fyld rækkerne sammen."
+ },
+ "de": {
+  "Together": "Zusammen",
+  "Fill rows together.": "Füllt die Reihen zusammen."
+ },
+ "el": {
+  "Together": "Μαζί",
+  "Fill rows together.": "Γεμίστε γραμμές μαζί."
+ },
+ "es": {
+  "Together": "Juntos",
+  "Fill rows together.": "Llenad filas juntos."
+ },
+ "fi": {
+  "Together": "Yhdessä",
+  "Fill rows together.": "Täyttäkää rivit yhdessä."
+ },
+ "fr": {
+  "Together": "Ensemble",
+  "Fill rows together.": "Remplissez les lignes ensemble."
+ },
+ "he": {
+  "Together": "ביחד",
+  "Fill rows together.": "ממלאים שורות ביחד."
+ },
+ "hi": {
+  "Together": "साथ-साथ",
+  "Fill rows together.": "साथ में लाइनें भरो।"
+ },
+ "hu": {
+  "Together": "Együtt",
+  "Fill rows together.": "Töltsétek együtt a sorokat."
+ },
+ "id": {
+  "Together": "Bersama",
+  "Fill rows together.": "Isi baris bersama."
+ },
+ "it": {
+  "Together": "Insieme",
+  "Fill rows together.": "Riempite le righe insieme."
+ },
+ "ja": {
+  "Together": "いっしょに",
+  "Fill rows together.": "いっしょに列をつくろう。"
+ },
+ "ko": {
+  "Together": "함께",
+  "Fill rows together.": "함께 줄을 채워요."
+ },
+ "nl": {
+  "Together": "Samen",
+  "Fill rows together.": "Vul samen de rijen."
+ },
+ "no": {
+  "Together": "Sammen",
+  "Fill rows together.": "Fyll radene sammen."
+ },
+ "pl": {
+  "Together": "Razem",
+  "Fill rows together.": "Układajcie rzędy razem."
+ },
+ "pt": {
+  "Together": "Juntos",
+  "Fill rows together.": "Encham as linhas juntos."
+ },
+ "ro": {
+  "Together": "Împreună",
+  "Fill rows together.": "Umpleți rândurile împreună."
+ },
+ "ru": {
+  "Together": "Вместе",
+  "Fill rows together.": "Заполняйте ряды вместе."
+ },
+ "sr": {
+  "Together": "Заједно",
+  "Fill rows together.": "Пуните редове заједно."
+ },
+ "sv": {
+  "Together": "Tillsammans",
+  "Fill rows together.": "Fyll raderna tillsammans."
+ },
+ "th": {
+  "Together": "ด้วยกัน",
+  "Fill rows together.": "ช่วยกันเติมแถว"
+ },
+ "tr": {
+  "Together": "Birlikte",
+  "Fill rows together.": "Sıraları birlikte doldurun."
+ },
+ "uk": {
+  "Together": "Разом",
+  "Fill rows together.": "Заповнюйте ряди разом."
+ },
+ "vi": {
+  "Together": "Cùng nhau",
+  "Fill rows together.": "Cùng nhau xếp hàng."
+ },
+ "zh-Hant": {
+  "Together": "合作",
+  "Fill rows together.": "一起填行。"
+ },
+ "zh": {
+  "Together": "合作",
+  "Fill rows together.": "一起填行。"
+ }
+}

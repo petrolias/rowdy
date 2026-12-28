@@ -3,6 +3,7 @@
 import { createRequire } from 'node:module';
 const need = createRequire(import.meta.url);
 const SKILLS = need('../src/skills/_list.js').list, MECHANICS = need('../src/mechanics/_list.js').list;
+const MODES = need('../src/modes/_list.js').list;
 const BLOCKS = Object.keys(need('../src/blocks/blocks.json'));
 
 const keys = names => Object.fromEntries((Array.isArray(names) ? names : names.split(' ').filter(Boolean)).map(k => [k, true]));
@@ -46,6 +47,7 @@ export function checkSettings(settings, notes) {
   if (!types.length) wrong.push('gameTypes is empty');
   for (const type of types) {
     const at = 'gameTypes.' + type.id;
+    if (!MODES[type.id]) wrong.push(at + ' has no folder in src/modes/');
     // only a game with stars has that key
     check(type, keys('id description players sameBricksForAll skills mechanics' + ('stars' in type ? ' stars' : '')), at);
     if (!String(type.description ?? '').trim()) wrong.push(at + '.description is empty: say in one line what the game is');

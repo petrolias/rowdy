@@ -43,5 +43,5 @@ function report(mode, who, blocks) {
 const rows = {};
 if (args.includes('--solo')) {
   for (const you of ['easy', 'normal', 'hard']) for (const cpu of levels) { const r = report(one('mode', 'battle'), [you, cpu]); rows[`you ${you}, computer ${cpu}`] = { 'you win': r['seat 1 wins'], round: r.round, comebacks: r.comebacks }; }
-} else for (const mode of all('mode').length ? all('mode') : E.MODES.filter(x => x !== 'coop' && x !== 'solo')) for (const level of (one('level') ? [one('level')] : ['easy', 'normal', 'hard'])) rows[mode + ', two ' + level] = report(mode, [level, level]);
+} else for (const mode of all('mode').length ? all('mode') : E.GAMES.filter(g => g.players[0] > 1).map(g => g.id)) for (const level of (one('level') ? [one('level')] : ['easy', 'normal', 'hard'])) rows[mode + ', two ' + level] = report(mode, [level, level]);
 console.table(rows);

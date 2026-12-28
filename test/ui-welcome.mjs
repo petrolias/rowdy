@@ -58,8 +58,10 @@ for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, tr
   ok(!(await page.evaluate(() => document.querySelector('.p0 .shutter').classList.contains('ready'))), 'that key does not make anybody ready');
   await page.keyboard.press('KeyW'); await page.waitForTimeout(150);
   ok(await page.evaluate(() => document.querySelector('.p0 .shutter').classList.contains('ready') && document.querySelector('.p0 .company').classList.contains('yay')), 'ready: the pet jumps');
-  await page.keyboard.press('ArrowUp'); await page.waitForTimeout(400);
-  ok(await page.evaluate(() => [...document.querySelectorAll('.company')].every(k => k.classList.contains('gone') && getComputedStyle(k).visibility === 'hidden')), 'the company leaves before the game starts');
+  await page.keyboard.press('ArrowUp');
+  // a CSS transition hides them: wait for the end of it, however slow the machine is, but never into the match
+  const left = await page.waitForFunction(() => __rowdy.state().screen !== 'play' && [...document.querySelectorAll('.company')].every(k => k.classList.contains('gone') && getComputedStyle(k).visibility === 'hidden'), null, { timeout: 3000 }).then(() => true, () => false);
+  ok(left, 'the company leaves before the game starts');
   await page.waitForTimeout(3600);
   ok((await page.evaluate(() => __rowdy.state().screen)) === 'play', 'the game runs');
   const a = await tune(page); await page.waitForTimeout(700); const z = await tune(page);

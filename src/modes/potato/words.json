@@ -1,0 +1,212 @@
+{
+ "ar": {
+  "Hot potato": "البطاطا الساخنة",
+  "Clear a row to throw the potato.": "املأ صفًا لترمي البطاطا.",
+  "Clear a row to throw the potato next door.": "املأ صفًا لترمي البطاطا إلى الجار.",
+  "Clear a row: the potato flies to anyone.": "املأ صفًا: البطاطا تطير إلى أي لاعب.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: إلى الجار، قنابل فقط. Rowdy: لأي لاعب، كل القوى."
+ },
+ "bg": {
+  "Hot potato": "Горещ картоф",
+  "Clear a row to throw the potato.": "Изчисти ред, за да хвърлиш картофа.",
+  "Clear a row to throw the potato next door.": "Изчисти ред и хвърли картофа на съседа.",
+  "Clear a row: the potato flies to anyone.": "Изчисти ред: картофът лети при когото и да е.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: при съседа, само бомби. Rowdy: при всеки, всички сили."
+ },
+ "cs": {
+  "Hot potato": "Horký brambor",
+  "Clear a row to throw the potato.": "Slož řadu a hoď bramboru.",
+  "Clear a row to throw the potato next door.": "Slož řadu a hoď bramboru sousedovi.",
+  "Clear a row: the potato flies to anyone.": "Slož řadu: brambora letí ke komukoli.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: sousedovi, jen bomby. Rowdy: komukoli, všechny síly."
+ },
+ "da": {
+  "Hot potato": "Varm kartoffel",
+  "Clear a row to throw the potato.": "Fyld en række og kast kartoflen.",
+  "Clear a row to throw the potato next door.": "Fyld en række og kast kartoflen til naboen.",
+  "Clear a row: the potato flies to anyone.": "Fyld en række: kartoflen flyver til hvem som helst.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: til naboen, kun bomber. Rowdy: til hvem som helst, alle kræfter."
+ },
+ "de": {
+  "Hot potato": "Heiße Kartoffel",
+  "Clear a row to throw the potato.": "Räum eine Reihe ab und wirf die Kartoffel weiter.",
+  "Clear a row to throw the potato next door.": "Räum eine Reihe ab und wirf die Kartoffel nach nebenan.",
+  "Clear a row: the potato flies to anyone.": "Räum eine Reihe ab: Die Kartoffel fliegt zu irgendwem.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: nach nebenan, nur Bomben. Rowdy: zu irgendwem, alle Kräfte."
+ },
+ "el": {
+  "Hot potato": "Καυτή πατάτα",
+  "Clear a row to throw the potato.": "Καθάρισε μια γραμμή για να πετάξεις την πατάτα.",
+  "Clear a row to throw the potato next door.": "Καθάρισε μια γραμμή για να πετάξεις την πατάτα δίπλα.",
+  "Clear a row: the potato flies to anyone.": "Καθάρισε μια γραμμή: η πατάτα πετάει σε όποιον να’ναι.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: στον διπλανό, μόνο βόμβες. Rowdy: σε όποιον να’ναι, όλες οι δυνάμεις."
+ },
+ "es": {
+  "Hot potato": "Patata caliente",
+  "Clear a row to throw the potato.": "Completa una fila para lanzar la patata.",
+  "Clear a row to throw the potato next door.": "Completa una fila y lanza la patata al de al lado.",
+  "Clear a row: the potato flies to anyone.": "Completa una fila: la patata vuela a cualquiera.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: al de al lado, solo bombas. Rowdy: a cualquiera, todos los poderes."
+ },
+ "fi": {
+  "Hot potato": "Kuuma peruna",
+  "Clear a row to throw the potato.": "Tyhjennä rivi ja heitä peruna.",
+  "Clear a row to throw the potato next door.": "Tyhjennä rivi ja heitä peruna naapurille.",
+  "Clear a row: the potato flies to anyone.": "Tyhjennä rivi: peruna lentää kenelle vain.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: naapurille, vain pommit. Rowdy: kenelle vain, kaikki voimat."
+ },
+ "fr": {
+  "Hot potato": "Patate chaude",
+  "Clear a row to throw the potato.": "Remplis une ligne pour lancer la patate.",
+  "Clear a row to throw the potato next door.": "Remplis une ligne pour lancer la patate à côté.",
+  "Clear a row: the potato flies to anyone.": "Remplis une ligne : la patate vole chez n’importe qui.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks : à côté, bombes seules. Rowdy : à n’importe qui, tous les pouvoirs."
+ },
+ "he": {
+  "Hot potato": "תפוח אדמה לוהט",
+  "Clear a row to throw the potato.": "מלאו שורה כדי לזרוק את תפוח האדמה.",
+  "Clear a row to throw the potato next door.": "מלאו שורה כדי לזרוק את תפוח האדמה לשכן.",
+  "Clear a row: the potato flies to anyone.": "מלאו שורה: תפוח האדמה עף לכל אחד.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: לשכן, רק פצצות. Rowdy: לכל אחד, כל הכוחות."
+ },
+ "hi": {
+  "Hot potato": "गरम आलू",
+  "Clear a row to throw the potato.": "आलू फेंकने के लिए एक लाइन भरो।",
+  "Clear a row to throw the potato next door.": "एक लाइन भरो और आलू बगल में फेंको।",
+  "Clear a row: the potato flies to anyone.": "एक लाइन भरो: आलू किसी के भी पास उड़ जाता है।",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: बगल में, सिर्फ़ बम। Rowdy: किसी को भी, सारी शक्तियाँ।"
+ },
+ "hu": {
+  "Hot potato": "Forró krumpli",
+  "Clear a row to throw the potato.": "Tölts ki egy sort a krumpli eldobásához.",
+  "Clear a row to throw the potato next door.": "Tölts ki egy sort, és dobd át a krumplit.",
+  "Clear a row: the potato flies to anyone.": "Tölts ki egy sort: a krumpli bárkihez repülhet.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: a szomszédnak, csak bombák. Rowdy: bárkinek, minden erő."
+ },
+ "id": {
+  "Hot potato": "Kentang panas",
+  "Clear a row to throw the potato.": "Penuhi satu baris untuk melempar kentang.",
+  "Clear a row to throw the potato next door.": "Penuhi satu baris untuk melempar kentang ke sebelah.",
+  "Clear a row: the potato flies to anyone.": "Penuhi satu baris: kentang terbang ke siapa saja.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: ke sebelah, hanya bom. Rowdy: ke siapa saja, semua kekuatan."
+ },
+ "it": {
+  "Hot potato": "Patata bollente",
+  "Clear a row to throw the potato.": "Completa una riga per lanciare la patata.",
+  "Clear a row to throw the potato next door.": "Completa una riga e lancia la patata al vicino.",
+  "Clear a row: the potato flies to anyone.": "Completa una riga: la patata vola a chiunque.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: al vicino, solo bombe. Rowdy: a chiunque, tutti i poteri."
+ },
+ "ja": {
+  "Hot potato": "熱々ポテト",
+  "Clear a row to throw the potato.": "1列けして、ポテトを投げよう。",
+  "Clear a row to throw the potato next door.": "1列けして、ポテトをとなりへ投げよう。",
+  "Clear a row: the potato flies to anyone.": "1列けすと、ポテトはだれかのところへ飛ぶよ。",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks：となりへ、ボムだけ。Rowdy：だれかへ、ぜんぶのパワー。"
+ },
+ "ko": {
+  "Hot potato": "뜨거운 감자",
+  "Clear a row to throw the potato.": "한 줄을 지워 감자를 던져요.",
+  "Clear a row to throw the potato next door.": "한 줄을 지워 감자를 옆집에 던져요.",
+  "Clear a row: the potato flies to anyone.": "한 줄을 지우면 감자가 아무에게나 날아가요.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: 옆집으로, 폭탄만. Rowdy: 아무에게나, 모든 능력."
+ },
+ "nl": {
+  "Hot potato": "Hete aardappel",
+  "Clear a row to throw the potato.": "Maak een rij vol en gooi de aardappel.",
+  "Clear a row to throw the potato next door.": "Maak een rij vol en gooi de aardappel naar de buren.",
+  "Clear a row: the potato flies to anyone.": "Maak een rij vol: de aardappel vliegt naar wie dan ook.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: naar de buren, alleen bommen. Rowdy: naar wie dan ook, alle krachten."
+ },
+ "no": {
+  "Hot potato": "Varm potet",
+  "Clear a row to throw the potato.": "Fyll en rad og kast poteten.",
+  "Clear a row to throw the potato next door.": "Fyll en rad og kast poteten til naboen.",
+  "Clear a row: the potato flies to anyone.": "Fyll en rad: poteten flyr til hvem som helst.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: til naboen, bare bomber. Rowdy: til hvem som helst, alle krefter."
+ },
+ "pl": {
+  "Hot potato": "Gorący ziemniak",
+  "Clear a row to throw the potato.": "Ułóż rząd, żeby rzucić ziemniaka.",
+  "Clear a row to throw the potato next door.": "Ułóż rząd i rzuć ziemniaka obok.",
+  "Clear a row: the potato flies to anyone.": "Ułóż rząd: ziemniak leci do kogokolwiek.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: obok, tylko bomby. Rowdy: do kogokolwiek, wszystkie moce."
+ },
+ "pt": {
+  "Hot potato": "Batata quente",
+  "Clear a row to throw the potato.": "Completa uma linha para atirar a batata.",
+  "Clear a row to throw the potato next door.": "Completa uma linha para atirar a batata ao lado.",
+  "Clear a row: the potato flies to anyone.": "Completa uma linha: a batata voa para qualquer um.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: para o lado, só bombas. Rowdy: para qualquer um, todos os poderes."
+ },
+ "ro": {
+  "Hot potato": "Cartoful fierbinte",
+  "Clear a row to throw the potato.": "Completează un rând ca să arunci cartoful.",
+  "Clear a row to throw the potato next door.": "Completează un rând și aruncă cartoful vecinului.",
+  "Clear a row: the potato flies to anyone.": "Completează un rând: cartoful zboară la oricine.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: la vecin, doar bombe. Rowdy: la oricine, toate puterile."
+ },
+ "ru": {
+  "Hot potato": "Горячая картошка",
+  "Clear a row to throw the potato.": "Убери ряд, чтобы бросить картошку.",
+  "Clear a row to throw the potato next door.": "Убери ряд и брось картошку соседу.",
+  "Clear a row: the potato flies to anyone.": "Убери ряд: картошка летит кому угодно.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: соседу, только бомбы. Rowdy: кому угодно, все силы."
+ },
+ "sr": {
+  "Hot potato": "Врућ кромпир",
+  "Clear a row to throw the potato.": "Очисти ред да бациш кромпир.",
+  "Clear a row to throw the potato next door.": "Очисти ред и баци кромпир комшији.",
+  "Clear a row: the potato flies to anyone.": "Очисти ред: кромпир лети било коме.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: комшији, само бомбе. Rowdy: било коме, све моћи."
+ },
+ "sv": {
+  "Hot potato": "Heta potatisen",
+  "Clear a row to throw the potato.": "Fyll en rad och kasta potatisen.",
+  "Clear a row to throw the potato next door.": "Fyll en rad och kasta potatisen till grannen.",
+  "Clear a row: the potato flies to anyone.": "Fyll en rad: potatisen flyger till vem som helst.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: till grannen, bara bomber. Rowdy: till vem som helst, alla krafter."
+ },
+ "th": {
+  "Hot potato": "เผือกร้อน",
+  "Clear a row to throw the potato.": "เคลียร์หนึ่งแถวเพื่อโยนมันฝรั่ง",
+  "Clear a row to throw the potato next door.": "เคลียร์หนึ่งแถวเพื่อโยนมันฝรั่งให้ข้างบ้าน",
+  "Clear a row: the potato flies to anyone.": "เคลียร์หนึ่งแถว: มันฝรั่งจะลอยไปหาใครก็ได้",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: ไปข้างบ้าน มีแค่ระเบิด Rowdy: ไปหาใครก็ได้ มีพลังครบ"
+ },
+ "tr": {
+  "Hot potato": "Sıcak patates",
+  "Clear a row to throw the potato.": "Patatesi atmak için bir sıra doldur.",
+  "Clear a row to throw the potato next door.": "Bir sıra doldur, patatesi yana at.",
+  "Clear a row: the potato flies to anyone.": "Bir sıra doldur: patates herhangi birine uçar.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: yana gider, yalnız bomba. Rowdy: herkese gidebilir, tüm güçler."
+ },
+ "uk": {
+  "Hot potato": "Гаряча картопля",
+  "Clear a row to throw the potato.": "Прибери ряд, щоб кинути картоплину.",
+  "Clear a row to throw the potato next door.": "Прибери ряд і кинь картоплину сусідові.",
+  "Clear a row: the potato flies to anyone.": "Прибери ряд: картоплина летить будь-кому.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: сусідові, лише бомби. Rowdy: будь-кому, усі сили."
+ },
+ "vi": {
+  "Hot potato": "Khoai nóng",
+  "Clear a row to throw the potato.": "Xóa một hàng để ném khoai.",
+  "Clear a row to throw the potato next door.": "Xóa một hàng để ném khoai sang bên.",
+  "Clear a row: the potato flies to anyone.": "Xóa một hàng: khoai bay tới bất kỳ ai.",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks: sang bên cạnh, chỉ có bom. Rowdy: tới bất kỳ ai, đủ mọi sức mạnh."
+ },
+ "zh-Hant": {
+  "Hot potato": "燙手山芋",
+  "Clear a row to throw the potato.": "消掉一行丟出馬鈴薯。",
+  "Clear a row to throw the potato next door.": "消掉一行，把馬鈴薯丟給鄰居。",
+  "Clear a row: the potato flies to anyone.": "消掉一行：馬鈴薯會飛向任何人。",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks：丟給鄰居，只有炸彈。Rowdy：丟給任何人，全部能力。"
+ },
+ "zh": {
+  "Hot potato": "烫手山芋",
+  "Clear a row to throw the potato.": "消掉一行扔出土豆。",
+  "Clear a row to throw the potato next door.": "消掉一行，把土豆扔给邻居。",
+  "Clear a row: the potato flies to anyone.": "消掉一行：土豆会飞向任何人。",
+  "Bricks: next door, only bombs. Rowdy: anyone, all powers.": "Bricks：扔给邻居，只有炸弹。Rowdy：扔给任何人，全部能力。"
+ }
+}

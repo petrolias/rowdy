@@ -8,10 +8,77 @@ export function badBranch(name) {
 
 // Every registration call lives in the folder of its kind
 const HOMES = [['RowdyCast.add(', 'src/characters/'], ['RowdyScenes.add(', 'src/themes/'], ['RowdyScenes.addTune(', 'src/themes/'],
-  ['RowdySkills.add(', 'src/skills/'], ['RowdyMechanics.add(', 'src/mechanics/']];
+  ['RowdySkills.add(', 'src/skills/'], ['RowdyMechanics.add(', 'src/mechanics/'], ['RowdyModes.add(', 'src/modes/'],
+  ["Looks.add('skill'", 'src/skills/'], ["Looks.add('mode'", 'src/modes/'], ["Looks.add('mechanic'", 'src/mechanics/']];
 export function misplaced(file, code) {
   const wrong = HOMES.filter(([call, home]) => code.includes(call) && !file.startsWith(home)).map(([call, home]) => `calls ${call}…): move it to ${home}`);
-  if (file.startsWith('src/characters/') && !/^src\/characters\/(\d\d-[a-z]+\.js|_kit\.js|_template\.js\.txt)$/.test(file)) wrong.push('only <nn>-<id>.js files belong in src/characters/');
+  if (file.startsWith('src/characters/') && !/^src\/characters\/(_kit\.js|(\d{2,3}-[a-z]+|_template)\/(character\.js|move\.css))$/.test(file)) wrong.push('only <nn>-<id>/character.js and move.css belong in src/characters/');
+  return wrong;
+}
+
+// A skill, a mode and a mechanic with a screen part are folders: these three files, and nothing else
+export const ELEMENT_FILES = ['look.js', 'rules.js', 'words.json'];
+export function badFolder(kind, path, files) {
+  if (path.endsWith('.js') && !files) return kind === 'mechanics' ? null : `${kind} are folders with ${ELEMENT_FILES.join(', ')}`;
+  return files && files.join() !== ELEMENT_FILES.join() ? `holds ${ELEMENT_FILES.join(', ')} and nothing else` : null;
+}
+
+// A theme and a character are folders named <number>-<id>, each with its own files and nothing else
+export const CONTENT_FILES = { themes: ['music.js', 'theme.js', 'words.json'], characters: ['character.js', 'move.css'] };
+export function badContent(kind, folder, files) {
+  if (!/^\d{2,3}-[a-z]+$/.test(folder)) return `${kind} folders are named <number>-<id>, two or three digits`;
+  return files.join() !== CONTENT_FILES[kind].join() ? `holds ${CONTENT_FILES[kind].join(', ')} and nothing else` : null;
+}
+// a theme says its own name, and only that; badWords then checks every language
+export function badThemeWords(name, byCode) {
+  return Object.values(byCode).every(w => Object.keys(w).join() === name) ? null : `says the name "${name}" in every language, and nothing else`;
+}
+// move.css of a character moves that character only; its keyframes are not defined anywhere else
+export function badMoves(id, css, others) {
+  const wrong = [...css.matchAll(/\[data-move\^?=["']?([\w-]+)/g)].filter(m => m[1] !== id).map(m => `moves "${m[1]}", not only "${id}"`);
+  for (const line of css.replace(/\/\*[\s\S]*?\*\//g, '').split('\n')) if (line.trim() && !line.startsWith(`.perform[data-move=${id}]`) && !line.startsWith('@keyframes ')) wrong.push(`only .perform[data-move=${id}] rules and keyframes belong here: ${line.slice(0, 40)}`);
+  for (const [, name] of css.matchAll(/@keyframes ([\w-]+)/g)) if (others.includes(name)) wrong.push(`the keyframes "${name}" are defined somewhere else too`);
+  return wrong;
+}
+
+// The one fixed interface of each kind: the keys that must be there, and the ones that may be. No other.
+export const INTERFACES = {
+  'skill rules': ['id name needs target games use start tick end', 'lasting gravity spawnY wobble bot'],
+  'skill look': ['line icon picture', 'flat useSound sounds event lesson spin board'],
+  'skill board': ['step', 'event pile piece over top'],
+  'skill lesson': ['words key heard pile', ''],
+  'mode rules': ['name', ''],
+  'mode look': ['rule shortRule picture', 'more oldScores'],
+  'mechanic rules': ['', 'board start lock clear tick rise out end dropAtOnce'],
+  'mechanic look': ['', 'events sounds flights coming awning inWindow over tick label']
+};
+export function badShape(what, thing) {
+  if (!thing || typeof thing !== 'object') return [`has no ${what}`];
+  const [must, may] = INTERFACES[what].map(s => s.split(' ').filter(Boolean)), has = Object.keys(thing);
+  const wrong = [...must.filter(k => thing[k] === undefined).map(k => `${what} has no "${k}"`),
+    ...has.filter(k => !must.includes(k) && !may.includes(k)).map(k => `${what} has the unknown key "${k}"`)];
+  return wrong.length || has.length ? wrong : [`${what} is empty`];
+}
+
+// The words.json of each folder, on top of the language packs: every language, the same lines and gaps, no line twice.
+export function badWords(codes, shared, files) {
+  const wrong = [], seen = new Map(), gaps = s => (String(s).match(/\{\d\}/g) || []).sort().join('');
+  for (const [file, byCode] of Object.entries(files)) {
+    const lines = [...new Set(Object.values(byCode).flatMap(Object.keys))];
+    for (const code of Object.keys(byCode)) if (!codes.includes(code)) wrong.push(`${file}: there is no language "${code}"`);
+    for (const line of lines) {
+      for (const code of codes) {
+        const said = byCode[code]?.[line];
+        if (typeof said !== 'string' || !said.trim()) wrong.push(`${file}: ${code} does not say "${line}"`);
+        else if (gaps(said) !== gaps(line)) wrong.push(`${file}: ${code} "${line}" has other gaps`);
+        else if (/[<>]/.test(said)) wrong.push(`${file}: ${code} "${line}" holds markup`);
+      }
+      if (shared.includes(line)) wrong.push(`${file}: "${line}" is in src/lang/ too`);
+      const other = seen.get(line);
+      if (other && JSON.stringify(codes.map(c => files[other][c]?.[line])) !== JSON.stringify(codes.map(c => byCode[c]?.[line]))) wrong.push(`${file}: "${line}" says something else in ${other}`);
+      seen.set(line, file);
+    }
+  }
   return wrong;
 }
 
@@ -32,6 +99,42 @@ export function badBlocks(blocks) {
     }
   }
   return wrong;
+}
+
+// Core and screens never write the id of a block, mechanic, mode or skill: they ask what exists and what it needs.
+// A quoted id, a class name made with one, or a key or property named like one counts.
+// These ids are everyday words too, so as a plain key or property they mean the everyday thing:
+export const ORDINARY = {
+  bar: 'the button bar of the page', step: 'a step of the engine, a menu or a tune', square: 'the shape',
+  mat: 'a variable name', clock: 'the time counter of the screen and of a player', press: 'a key press',
+  solo: 'the stored setting "one player"'
+};
+const WAVE_FILES = /^src\/core\/(sound|music)\.js$/; // Web Audio calls one of its waves "square"
+export function ownIds(file, code, ids) {
+  const found = new Set();
+  const text = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}(),])\/\/[^\n]*/g, '$1');
+  for (const m of text.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
+    const said = m[1] ?? m[2] ?? m[3];
+    const words = /^[.#]|^[\w-]+( [.#][\w-]+)+$/.test(said) ? said.split(/[ .#>]+/) : [said];
+    for (const id of ids) {
+      if (!words.some(w => w === id || w.startsWith(id + '-') || w.endsWith('-' + id))) continue;
+      // $('bar') is an element of shell.html; 'step' + n is the start of a longer name
+      if (said === id && (/\$\($/.test(text.slice(0, m.index)) || /^\s*\+/.test(text.slice(m.index + m[0].length)))) continue;
+      if (id === 'square' && said === id && WAVE_FILES.test(file)) continue;
+      found.add(id);
+    }
+  }
+  const bare = text.replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, "''");
+  for (const id of ids) {
+    if (new RegExp(`\\b(effects|skills|mechanics|modes|blocks|gameTypes)\\.${id}\\b`).test(bare)) found.add(id);
+    else if (!ORDINARY[id] && new RegExp(`\\.${id}\\b|[{,]\\s*${id}\\s*:`).test(bare)) found.add(id);
+  }
+  return [...found];
+}
+
+// The root README.md shows the tree of src/: every folder there is named in it
+export function unnamedFolders(readme, folders) {
+  return folders.filter(f => !new RegExp(`(^|[^\\w-])${f}/`, 'm').test(readme));
 }
 
 export const CHARACTER_GROUPS = ['brick', 'other'];

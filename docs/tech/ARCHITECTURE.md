@@ -9,13 +9,13 @@ flowchart TD
   subgraph Rules["Rules: pure, repeatable, no page"]
     balance[balance.json<br/>all numbers] --> core[core<br/>board, pieces, one tick]
     blocks[blocks.json<br/>shape and look of every block] --> core
-    skills[skills<br/>one file each] --> core
-    mechanics[mechanics<br/>one file each] --> core
+    skills[skills and modes<br/>one folder each] --> core
+    mechanics[mechanics<br/>a file or folder each] --> core
     computer[computer<br/>the machine player] --> core
   end
   subgraph Content["Content: files that all look alike"]
     themes[themes<br/>one folder each:<br/>theme.js, music.js]
-    characters[characters<br/>one file each]
+    characters[characters<br/>one folder each:<br/>character.js, move.css]
     lang[lang<br/>one file each]
   end
   subgraph Machine["Machines that use the content"]
@@ -53,6 +53,13 @@ The match is plain JSON, so it can be saved after a reload, replayed in a test, 
 ## How a match is put together
 The core knows no game by name. When the engine is built it reads `balance.json`: each game type names its mechanics, and `core/mechanics.js` calls their hooks in that order (start, lock, clear, tick, rise, out, end; see [src/mechanics](../../src/mechanics/README.md)). Block sets say which blocks are dealt. A skill that `needs` something no mechanic of a game type `gives` stops the build of the engine, and the guard.
 
+The screens know none by name either. A skill, a mode or a mechanic with a screen part is one folder: `rules.js` (the match), `look.js` (pictures, sounds, what the screen does; it registers in `drawing/looks.js`) and `words.json`. The drawing, the sound and the screens go through what is registered and what `E.GAMES` and `E.SKILLS` say, so menus, How to play, the practice window and the first explanations show only what the settings define.
+
+### No ids in core and screens
+`core`, `drawing`, `graphics`, `ui`, `computer` and `friends` never write the id of a block, mechanic, mode or skill: not as a text, a class name, a key or a property. They ask what exists and what it needs. The guard fails otherwise (`ownIds` in `tools/checks.mjs`). Some ids are everyday words too (`bar`, `step`, `square`, `mat`, `clock`, `press`, `solo`); `ORDINARY` there gives the reason for each, and they still count as a quoted id or on a list (`effects.press`).
+
+So a thing comes in, or goes out, through its folder, `blocks.json` and `balance.json`. `test/plug.test.mjs` proves it on a copy of the game: a new block, game type, skill, character and theme build and play, and the game builds and plays without a skill and a game type.
+
 ## With friends: phones on one Wi-Fi
 A web page cannot search the local network, so `server/` holds a relay: a Cloudflare Worker with one Durable Object (free plan), at `/together` beside the page. Devices that reach it from the same public address count as one network. It keeps only the open games, in memory, and passes messages on (`server/hub.mjs`, tested in node). `src/friends/link.js` is the only file that may open a connection, and only to the page's own address.
 
@@ -65,10 +72,10 @@ The starter's device orders everybody's presses tick by tick and sends them on; 
 | change a block: shape, colour, face | `src/blocks/blocks.json` (see its README; append only) | `node build.mjs`, look at it |
 | change how a block cell is painted | `src/graphics/blocks` | look at it |
 | add a mechanic | `src/mechanics` (see its README) | balance README, tests |
-| add a skill | `src/skills` | `docs/game/RULES.md` §4, icon, How to play card, tests |
-| add a game | `gameTypes` in `src/balance/balance.json`, made of mechanics | `docs/game/RULES.md` §3, picture, How to play card, tests |
-| add a theme | `src/themes/<nn>-<name>/` | translate its name; `node test/theme-shot.mjs <id> out.png` |
-| add a character | `src/characters` | a move in `src/styles/08-motion.css`, translate nothing |
+| add a skill | `src/skills/<id>/` (see its README) | `docs/game/RULES.md` §4, balance, tests |
+| add a game | `gameTypes` in `src/balance/balance.json` and `src/modes/<id>/` | `docs/game/RULES.md` §3, tests |
+| add a theme | `src/themes/<nn>-<name>/` | its name in its `words.json`; `node test/theme-shot.mjs <id> out.png` |
+| add a character | `src/characters/<nn>-<name>/` | its `move.css` in the same folder, translate nothing |
 | change a screen | `src/ui/page`, `src/styles` | a browser test |
 | add a language | `src/lang` | nothing, it is found by itself |
 
@@ -79,9 +86,10 @@ The starter's device orders everybody's presses tick by tick and sends them on; 
 
 | Kind | File in `src/` | Required keys | `group` | Template |
 |---|---|---|---|---|
-| Character | `characters/<nn>-<id>.js` | `id, name, group, color, light, ink, pattern, symbol, figure` | `brick` or `other` | `characters/_template.js.txt` |
-| Theme | `themes/<nn>-<id>/theme.js` | `id, name, group, tokens, look, pet, back, front, backdrop, picture, closed, winnerBack, winnerFront, junk, solid` | `cute`, `fun`, `adventure` or `countries` | `themes/_template.theme.txt` |
-| Tune | `themes/<nn>-<id>/music.js` | `RowdyScenes.addTune(id, {...})` | none | `themes/_template.music.txt` |
+| Character | `characters/<nn>-<id>/character.js`, `move.css` | `id, name, group, color, light, ink, pattern, symbol, figure` | `brick` or `other` | `characters/_template/` |
+| Theme | `themes/<nn>-<id>/theme.js` | `id, name, group, tokens, look, pet, back, front, backdrop, picture, closed, winnerBack, winnerFront, junk, solid` | `cute`, `fun`, `adventure` or `countries` | `themes/_template/theme.js` |
+| Tune | `themes/<nn>-<id>/music.js` | `RowdyScenes.addTune(id, {...})` | none | `themes/_template/music.js` |
+| Name | `themes/<nn>-<id>/words.json` | every language, the name only | none | `themes/_template/words.json` |
 
 ## Choices and why
 | Choice | Why | Price |

@@ -7,19 +7,19 @@ Read this when the owner asks for a new theme (a place, a country, a party, a se
 |---|---|---|
 | Planner (strongest model) | takes the names, gives each theme an id, a number, a group, a short idea; opens the issue | the issue |
 | Artist (cheaper model) | draws one theme and writes its tune; up to four themes per artist | `src/themes/<nn>-<id>/` |
-| Translator | adds the display names to every language | `src/lang/` |
+| Translator | writes the display name in every language | `src/themes/<nn>-<id>/words.json` |
 | Planner again | looks at the pictures, runs the checks, reports to the owner | the rest |
 
 Several artists may work at the same time, never on the same folder. Artists do not commit.
 
 ## 2. Before drawing
-- **Number:** 01 to 39 for places and parties, 40 and up for countries.
+- **Number:** 01 to 39 for places and parties, 40 and up for countries. After 99 comes 100; the list follows the number.
 - **Group:** `cute`, `fun`, `adventure` or `countries`.
 - **Idea, one line:** the big thing behind, three or four small things, the pet and the funny scene.
 - Only ask the owner when the name can mean two very different things. Otherwise choose, and say what was chosen.
 
 ## 3. The folder
-- `theme.js` and `music.js`, the same shape as the neighbours. A country copies `40-greece` and uses `_country.js`; anything else copies a close neighbour and uses `_kit.js`. The build finds new folders by itself.
+- `theme.js`, `music.js` and `words.json`, the same shape as the neighbours. A country copies `40-greece` and uses `_country.js`; anything else copies a close neighbour and uses `_kit.js`. The build finds new folders by itself.
 - It needs: id, name, group, colour tokens (boards stay pale, words readable), a card picture, a backdrop, the window front, the porch, the winner scene, a pet that knows how to move, a funny scene, a tune of its own.
 
 ## 4. Rules

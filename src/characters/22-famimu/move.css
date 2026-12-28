@@ -1,0 +1,2 @@
+/* The move of Famimu. mv-stomp is shared with others: styles/08-motion.css. */
+.perform[data-move=famimu] .fig { animation-name: mv-stomp; }

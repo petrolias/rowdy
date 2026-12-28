@@ -59,12 +59,14 @@
       }
     }
 
-    // True when the victim holds a boomerang: it is used up now.
-    function boomerang(match, victim, from, id, events) {
-      var pocket = K.fieldOf(match, victim).pocket, at = pocket.indexOf('boomerang');
-      if (at < 0) return false;
-      pocket.splice(at, 1);
-      events.push({ type: 'boomerang', p: victim.id, to: from, id: id });
+    // True when the victim holds a skill that guards: it is used up now. The event has its name.
+    function guard(match, victim, from, id, events) {
+      var pocket = K.fieldOf(match, victim).pocket;
+      for (var at = 0; at < pocket.length; at++) {
+        if (K.SKILLS[pocket[at]] && K.SKILLS[pocket[at]].target === 'guard') break;
+      }
+      if (at === pocket.length) return false;
+      events.push({ type: pocket.splice(at, 1)[0], p: victim.id, to: from, id: id });
       return true;
     }
 
@@ -73,7 +75,7 @@
       uses.forEach(function (use) {
         var sender = match.players[use.p], victim = match.players[use.to], skill = K.SKILLS[use.id];
         if (!victim.alive) return;
-        if (boomerang(match, victim, sender.id, use.id, events)) {
+        if (guard(match, victim, sender.id, use.id, events)) {
           skill.use(match, sender, victim.id, events); // flown back: it cannot fly back again
         } else {
           skill.use(match, victim, sender.id, events);
@@ -118,7 +120,7 @@
     K.collectSkills = collectSkills;
     K.useSkill = useSkill;
     K.sendSkills = sendSkills;
-    K.boomerang = boomerang;
+    K.guard = guard;
     K.startEffect = startEffect;
     K.tickEffects = tickEffects;
     K.endEffects = endEffects;

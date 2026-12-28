@@ -1,0 +1,2 @@
+/* The move of Zizela. mv-stretch is shared with others: styles/08-motion.css. */
+.perform[data-move=zizela] .fig { animation-name: mv-stretch; }

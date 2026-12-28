@@ -26,18 +26,30 @@
   var STEP = 1000 / 60;
   var COUNT = [['3', 700], ['2', 700], ['1', 700], ['Shove!', 500]];
   var FLIGHT_MS = 450;
-  var MODES = [
-    { id: 'battle', name: 'Battle', rule: 'Clear a row and it lands on a rival.' },
-    { id: 'clock', name: 'Beat the clock', rule: 'Clear rows to take time from a rival.',
-      more: 'Bricks: only bombs and clocks. Rowdy: all powers.' },
-    { id: 'potato', name: 'Hot potato', rule: 'Clear a row to throw the potato.',
-      more: 'Bricks: next door, only bombs. Rowdy: anyone, all powers.' },
-    { id: 'coop', name: 'Together', rule: 'Fill rows together.' },
-    { id: 'solo', name: 'Alone', rule: 'Fill rows for points.' }
-  ];
+  // What can be played and won: from balance.json (Engine) and from the look of each folder. No screen names one.
+  var Looks = window.RowdyLooks;
+  var MODES = Engine.GAMES.map(function (game) {
+    var look = Looks.mode[game.id];
+    return {
+      id: game.id, name: game.name, rule: look.rule, more: look.more, shortRule: look.shortRule, picture: look.picture, oldScores: look.oldScores || {},
+      stars: game.stars, mechanics: game.mechanics, skills: game.skills,
+      alone: game.players[1] === 1,      // one person, no rival
+      rivals: game.players[0] > 1,       // only against somebody
+      together: game.board               // everybody shares one window
+    };
+  });
+  function gameOf(id) { return MODES.filter(function (m) { return m.id === id; })[0]; }
+  function firstGame(kind) { return (MODES.filter(function (m) { return m[kind]; })[0] || MODES[0]).id; }
+  // the looks of the mechanics a game type is made of
+  function mechanicLooks(mode) {
+    return gameOf(mode).mechanics.map(function (id) { return Looks.mechanic[id]; }).filter(Boolean);
+  }
+  // the skills some game type uses, in their order
+  var SKILLS = Engine.SKILLS.filter(function (s) { return s.games.length; });
+  function skillOf(id) { return SKILLS.filter(function (s) { return s.id === id; })[0]; }
   var BEST = 'rowdy.best';
   var PLACES = Scenes ? Scenes.LIST : [];
-  var CAST_IDS = Cast ? Cast.LIST.map(function (c) { return c.id; }) : ['moon', 'volta', 'clover', 'fish'];
+  var CAST_IDS = Cast ? Cast.LIST.map(function (c) { return c.id; }) : [];
   var ARR_NAMES = { row: 'side by side', facing: 'face to face', grid: 'in two rows' };
   var COUNT_WORDS = { 2: 'Two', 3: 'Three', 4: 'Four' };
 

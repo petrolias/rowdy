@@ -4,13 +4,13 @@
 
   // a first visit: one player against the easy computer, Battle, Bricks, City block
   var settings = {
-    v: 3, players: 2, solo: true, cpu: 'easy', kind: 'keys', mode: 'battle', blocks: Engine.BLOCK_SETS[0].id, rounds: 1, easy: [false, false, false, false], arr: null, muted: false,
-    theme: 'city', ghost: true, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, skills: true, cast: CAST_IDS.slice(0, 4), keys: null, pads: null,
+    v: 3, players: 2, solo: true, cpu: 'easy', kind: 'keys', mode: firstGame('rivals'), blocks: Engine.BLOCK_SETS[0].id, rounds: 1, easy: [false, false, false, false], arr: null, muted: false,
+    theme: PLACES[0].id, ghost: true, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, skills: true, cast: CAST_IDS.slice(0, 4), keys: null, pads: null,
     seen: []
   };
   var chosen = { kind: false, rounds: true };
 
-  function validTheme(id) { return id === 'tour' || id === 'city' || PLACES.some(function (s) { return s.id === id; }); }
+  function validTheme(id) { return id === 'tour' || PLACES.some(function (s) { return s.id === id; }); }
   function validCast(list) {
     return Array.isArray(list) && list.length === 4 && list.every(function (id, i) {
       return CAST_IDS.indexOf(id) >= 0 && list.indexOf(id) === i;
@@ -92,7 +92,7 @@
 
   function currentPlace() {
     if (session) return session.place;
-    return settings.theme === 'tour' ? (PLACES[0] ? PLACES[0].id : 'city') : settings.theme;
+    return settings.theme === 'tour' ? PLACES[0].id : settings.theme;
   }
 
   // colours, drawing and people; true when anything changed

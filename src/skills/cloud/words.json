@@ -1,0 +1,152 @@
+{
+ "ar": {
+  "Cloud": "غيمة",
+  "cloud": "غيمة",
+  "A cloud hides part of a rival’s window.": "غيمة تخفي جزءًا من نافذة المنافس."
+ },
+ "bg": {
+  "Cloud": "Облак",
+  "cloud": "облак",
+  "A cloud hides part of a rival’s window.": "Облак скрива част от прозореца на съперник."
+ },
+ "cs": {
+  "Cloud": "Mrak",
+  "cloud": "mrak",
+  "A cloud hides part of a rival’s window.": "Mrak zakryje část soupeřova okna."
+ },
+ "da": {
+  "Cloud": "Sky",
+  "cloud": "sky",
+  "A cloud hides part of a rival’s window.": "En sky skjuler noget af en modspillers vindue."
+ },
+ "de": {
+  "Cloud": "Wolke",
+  "cloud": "Wolke",
+  "A cloud hides part of a rival’s window.": "Eine Wolke verdeckt einen Teil vom Fenster eines Gegners."
+ },
+ "el": {
+  "Cloud": "Σύννεφο",
+  "cloud": "σύννεφο",
+  "A cloud hides part of a rival’s window.": "Ένα σύννεφο κρύβει μέρος από το παράθυρο του αντιπάλου."
+ },
+ "es": {
+  "Cloud": "Nube",
+  "cloud": "nube",
+  "A cloud hides part of a rival’s window.": "Una nube tapa parte de la ventana de un rival."
+ },
+ "fi": {
+  "Cloud": "Pilvi",
+  "cloud": "pilvi",
+  "A cloud hides part of a rival’s window.": "Pilvi peittää osan vastustajan ikkunasta."
+ },
+ "fr": {
+  "Cloud": "Nuage",
+  "cloud": "nuage",
+  "A cloud hides part of a rival’s window.": "Un nuage cache une partie de la fenêtre d’un rival."
+ },
+ "he": {
+  "Cloud": "ענן",
+  "cloud": "ענן",
+  "A cloud hides part of a rival’s window.": "ענן מסתיר חלק מהחלון של יריב."
+ },
+ "hi": {
+  "Cloud": "बादल",
+  "cloud": "बादल",
+  "A cloud hides part of a rival’s window.": "बादल विरोधी की खिड़की का हिस्सा छिपाता है।"
+ },
+ "hu": {
+  "Cloud": "Felhő",
+  "cloud": "felhő",
+  "A cloud hides part of a rival’s window.": "Egy felhő eltakarja az ellenfél ablakának egy részét."
+ },
+ "id": {
+  "Cloud": "Awan",
+  "cloud": "awan",
+  "A cloud hides part of a rival’s window.": "Awan menutupi sebagian jendela lawan."
+ },
+ "it": {
+  "Cloud": "Nuvola",
+  "cloud": "nuvola",
+  "A cloud hides part of a rival’s window.": "Una nuvola nasconde parte della finestra di un rivale."
+ },
+ "ja": {
+  "Cloud": "くも",
+  "cloud": "くも",
+  "A cloud hides part of a rival’s window.": "くもがあいてのまどを少しかくすよ。"
+ },
+ "ko": {
+  "Cloud": "구름",
+  "cloud": "구름",
+  "A cloud hides part of a rival’s window.": "구름이 상대 창의 일부를 가려요."
+ },
+ "nl": {
+  "Cloud": "Wolk",
+  "cloud": "wolk",
+  "A cloud hides part of a rival’s window.": "Een wolk verbergt een stuk van het venster van een rivaal."
+ },
+ "no": {
+  "Cloud": "Sky",
+  "cloud": "sky",
+  "A cloud hides part of a rival’s window.": "En sky skjuler litt av vinduet til en motspiller."
+ },
+ "pl": {
+  "Cloud": "Chmura",
+  "cloud": "chmura",
+  "A cloud hides part of a rival’s window.": "Chmura zasłania część okna rywala."
+ },
+ "pt": {
+  "Cloud": "Nuvem",
+  "cloud": "nuvem",
+  "A cloud hides part of a rival’s window.": "Uma nuvem esconde parte da janela de um rival."
+ },
+ "ro": {
+  "Cloud": "Nor",
+  "cloud": "nor",
+  "A cloud hides part of a rival’s window.": "Un nor ascunde o parte din fereastra unui rival."
+ },
+ "ru": {
+  "Cloud": "Облако",
+  "cloud": "облако",
+  "A cloud hides part of a rival’s window.": "Облако прячет часть окна соперника."
+ },
+ "sr": {
+  "Cloud": "Облак",
+  "cloud": "облак",
+  "A cloud hides part of a rival’s window.": "Облак сакрива део прозора противника."
+ },
+ "sv": {
+  "Cloud": "Moln",
+  "cloud": "moln",
+  "A cloud hides part of a rival’s window.": "Ett moln gömmer en del av en motspelares fönster."
+ },
+ "th": {
+  "Cloud": "เมฆ",
+  "cloud": "เมฆ",
+  "A cloud hides part of a rival’s window.": "เมฆบังหน้าต่างของคู่แข่งบางส่วน"
+ },
+ "tr": {
+  "Cloud": "Bulut",
+  "cloud": "bulut",
+  "A cloud hides part of a rival’s window.": "Bir bulut rakibin penceresinin bir kısmını kapatır."
+ },
+ "uk": {
+  "Cloud": "Хмара",
+  "cloud": "хмара",
+  "A cloud hides part of a rival’s window.": "Хмара ховає частину вікна суперника."
+ },
+ "vi": {
+  "Cloud": "Mây",
+  "cloud": "mây",
+  "A cloud hides part of a rival’s window.": "Đám mây che một phần cửa sổ của đối thủ."
+ },
+ "zh-Hant": {
+  "Cloud": "烏雲",
+  "cloud": "烏雲",
+  "A cloud hides part of a rival’s window.": "烏雲擋住對手窗戶的一部分。"
+ },
+ "zh": {
+  "Cloud": "乌云",
+  "cloud": "乌云",
+  "A cloud hides part of a rival’s window.": "乌云挡住对手窗户的一部分。"
+ }
+}

@@ -9,13 +9,13 @@
 
 ## Lists
 - `E.PIECES`: `[{ id, name, shape: ['X..','XXX','...'], plain }]`, ids 1..12: 1 bar, 2 square, 3 step, 4 corner J, 5 corner L, 6 zigzag S, 7 zigzag Z, 8 mat, 9 shelf, 10 bath, 11 sofa, 12 broom. `plain` is true for the blocks of the first set. The list comes from `src/blocks/blocks.json`: the id is the position of the key. `E.cellsOf(id, rot)`; `E.eyeCell(id)` is the index in that list of the cell that wears the face.
-- `E.SKILLS`: `[{ id, name, target: 'self'|'rival'|'guard', games }]`. `E.MODES`: the ids of `gameTypes`, in order: `['battle','clock','potato','coop','solo']`.
+- `E.SKILLS`: `[{ id, name, target: 'self'|'rival'|'guard', games, bot, wobble }]` (the last two are for the computer). `E.GAMES`: `[{ id, name, players, stars, board, mechanics, skills: { set: [ids] } }]`, what the screens ask instead of naming a game. `E.MODES`: the ids of `gameTypes`, in order: `['battle','clock','potato','coop','solo']`.
 - `E.BLOCK_SETS`: `[{ id, name, potatoTo: 'next'|'anyone', blocks: [piece ids in bag order] }]`. `E.setId(value)` turns any saved value into an id.
 - `E.upgrade(match)`: a match saved by an older version, changed in place; call it before playing one on.
 - Board codes `E.CELL`: `0` empty, `1..12` piece id, `SOLID: 20` (risen floor), `JUNK: 21` + sender's seat (21..24), `BLAST: 25` (what a blast drops).
 
 ## The match
-`v: 2, mode, tick, level, over, winner, blocks, skills, squeeze, bomb (the potato), players, shared, rows, score`.
+`v: 2, mode, tick, level, over, winner, blocks, skills, squeeze, bomb (the potato; only in a game type with `hotPotato`), players, shared, rows, score`.
 
 `player.board`, `links`, `goods` are flat arrays, `y * cols + x`. `goods` holds the skill id in that cell or `0`. `piece`: `{ type, rot, x, y, good: {id, cell} | null }`; `nextGoods` the same beside `next`.
 `player.pocket`: skill ids, oldest first, at most 3. `player.clock`: ticks (clock mode).
@@ -32,4 +32,4 @@ Coop: `match.shared` is `{ cols: 14, board, links, goods, boardRev, pocket, clea
 - Rest: `out {p, place}`, `coopLevel {level}`, `levelUp {level}`, `squeezeStart`, `squeezeRow {p}`, `matchEnd {winner|null}` (coop: always `null`).
 
 ## Adding a skill, a mechanic or a game
-A skill is a file in `src/skills/` (`RowdySkills.add(id, { order, keys, needs }, make)`), a mechanic one in `src/mechanics/` (`RowdyMechanics.add(id, { keys, gives }, make)`); the shape is written at the top of each `_list.js`. The page loads them by itself (`src/files.mjs`). A game type is only an entry of `gameTypes` in `src/balance/balance.json`. Numbers are explained in `src/balance/README.md`. The screens still name the games and skills themselves (issue #81, step 5).
+A skill is a folder in `src/skills/`, a game type an entry of `gameTypes` in `src/balance/balance.json` with a folder in `src/modes/`, a mechanic a file or folder in `src/mechanics/`; each folder's `README.md` gives the interface. The page loads them by itself (`src/files.mjs`). Numbers are explained in `src/balance/README.md`. `player.effects` has one entry per lasting skill, in their order. An event of a guarding skill and of the bomb has the skill's id as its type.

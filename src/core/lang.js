@@ -1,5 +1,6 @@
 /* Rowdy lang: the words of the page in other languages. English is written in the code itself and is the key.
  * A pack is one file in src/lang/: RowdyLang.add('es', 'Español', { 'Play': 'Jugar', '{0} wins the round': '{0} gana la ronda' }).
+ * The words of a skill, mode or mechanic are next to it, in its words.json: { "es": { "Play": "Jugar" } }.
  * Whatever a pack does not have stays in English, so a missing line never breaks anything. */
 (function () {
   'use strict';
@@ -7,6 +8,8 @@
   var now = 'en', known = Object.create(null), shapes = [];
 
   function add(code, name, words) { packs[code] = { name: name, words: words }; order.push(code); }
+  // the words of one skill, mode or mechanic, from its words.json, on top of the pack of that language
+  function more(code, words) { if (packs[code]) Object.assign(packs[code].words, words); }
 
   function set(code) {
     now = packs[code] ? code : 'en';
@@ -54,7 +57,7 @@
   }
 
   var RowdyLang = {
-    add: add, set: set, tr: tr, guess: guess,
+    add: add, more: more, set: set, tr: tr, guess: guess,
     current: function () { return now; },
     list: function () { return order.map(function (c) { return { code: c, name: packs[c].name }; }); }
   };

@@ -10,41 +10,30 @@
     return n;
   }
 
-  function fmtClock(ticks) {
-    if (ticks < 600) return (Math.floor(ticks / 6) / 10).toFixed(1);
-    var s = Math.ceil(ticks / 60);
-    return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60);
-  }
-
+  // over a window: what a mechanic puts there, or else the rows on the way
   function renderComing(mod) {
-    var m = session.match, pl = m.players[mod.p], mode = m.mode, key = '', data = null;
-    if (pl.alive && (mode === 'battle' || mode === 'potato')) {
+    var m = session.match, pl = m.players[mod.p], key = '', data = null, own = null;
+    if (pl.alive) {
       var rows = [];
       pl.queue.forEach(function (q) { for (var i = 0; i < q.rows; i++) rows.push(q.from); });
       var shown = Math.max(0, rows.length - inFlight(mod.p, 'junk'));
       rows = rows.slice(0, shown);
-      var bomb = m.bomb && m.bomb.live && m.bomb.holder === mod.p && !inFlight(mod.p, 'bomb');
-      if (bomb) { data = { bomb: Math.ceil(m.bomb.fuse / 60) }; key = 'b' + data.bomb; }
+      mechanicLooks(m.mode).forEach(function (look) { if (look.coming) own = own || look.coming(m, mod.p, onStage(0)); });
+      if (own) key = own.key;
       else if (rows.length) { data = { rows: rows }; key = 'r' + rows.join(','); }
     }
     if (mod.cache.coming === key) return;
     mod.cache.coming = key;
     mod.coming.textContent = '';
     mod.coming.removeAttribute('title');
+    if (own) own.draw(mod.coming);
     if (!data) return;
-    if (data.rows) {
-      data.rows.slice(0, 8).forEach(function (from) {
-        var box = el('i', 'box ' + (from === null ? 'from-bomb' : 'from' + from), mod.coming);
-        el('i', 'tape', box);
-      });
-      if (data.rows.length > 8) el('b', 'many', mod.coming, String(data.rows.length));
-      hoverText(mod.coming, data.rows.length + (data.rows.length === 1 ? ' row' : ' rows') + ' on the way');
-    } else {
-      var potato = el('span', 'potato', mod.coming);
-      svg(potato, Art.icon('bomb', 24));
-      el('b', '', potato, String(data.bomb));
-      hoverText(mod.coming, 'You have the potato');
-    }
+    data.rows.slice(0, 8).forEach(function (from) {
+      var box = el('i', 'box ' + (from === null ? 'from-none' : 'from' + from), mod.coming);
+      el('i', 'tape', box);
+    });
+    if (data.rows.length > 8) el('b', 'many', mod.coming, String(data.rows.length));
+    hoverText(mod.coming, data.rows.length + (data.rows.length === 1 ? ' row' : ' rows') + ' on the way');
   }
 
   function renderHud(mod) {
@@ -101,15 +90,12 @@
     }
   }
 
-  // what hangs over a window: rows on the way, the potato, the clock, the warning
+  // what hangs over a window: rows on the way, and what the mechanics show
   function renderOver(mod) {
     var m = session.match, pl = m.players[mod.p];
-    if (mod.clock && pl.clock !== null) {
-      var text = fmtClock(Math.max(0, pl.clock));
-      if (mod.cache.clock !== text) { mod.cache.clock = text; mod.clock.textContent = text; setClass(mod.clock, 'low', pl.clock < 600); }
-    }
     renderComing(mod);
-    show(mod.squeeze, mod.squeezeUntil > ui.clock && pl.alive && ui.screen === 'play' && !ui.paused);
+    var at = onStage(0);
+    mechanicLooks(m.mode).forEach(function (look) { if (look.over) look.over(mod, pl, at); });
   }
 
   // drop things from the head until what is left fits
@@ -147,8 +133,8 @@
       var who_ = m.shared ? m.players : [m.players[mod.p]];
       var sig = (view === m ? '' : 'ready|') + field.boardRev + '|' + Art.version() + '|' + who_.map(function (pl) {
         var pc = pl.piece, e = pl.effects;
-        return pl.state + (pc ? pc.type + ',' + pc.rot + ',' + pc.x + ',' + pc.y : '') + '|' + (e.cloud ? 'c' : '') + (e.press ? e.press.rows : '') +
-          (e.rush ? 'r' : '') + (pl.alive ? 1 : 0);
+        var lasting = Object.keys(e).map(function (id) { return e[id] ? id + (e[id].rows === undefined ? '' : e[id].rows) : ''; }).join();
+        return pl.state + (pc ? pc.type + ',' + pc.rot + ',' + pc.x + ',' + pc.y : '') + '|' + lasting + (pl.alive ? 1 : 0);
       }).join(';');
       if (mod.dirty || mod.animating || mod.sig !== sig) {
         mod.sig = sig;

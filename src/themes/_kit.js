@@ -10,7 +10,7 @@
   // everything a theme file gave to add(), by id
   var MORE = {};
 
-  function theme(id) { return TOKENS.hasOwnProperty(id) ? id : 'city'; }
+  function theme(id) { return TOKENS.hasOwnProperty(id) ? id : LIST[0].id; }
   function tokens(id) {
     var t = TOKENS[theme(id)], out = {}, k;
     for (k in t) out[k] = t[k];

@@ -2,19 +2,10 @@
 
   /* ================= how to play ================= */
 
-  var HOW_SKILLS = [
-    ['bomb', 'Bomb', 'It clears your three lowest rows.'],
-    ['rush', 'Rush', 'A rival’s pieces fall much faster.'],
-    ['cloud', 'Cloud', 'A cloud hides part of a rival’s window.'],
-    ['press', 'Press', 'A rival’s ceiling comes down for a while.'],
-    ['boomerang', 'Boomerang', 'The next skill sent at you flies back.'],
-    ['clock', 'Clock', 'It adds time to your clock.']
-  ];
-
   function howCards() {
     return MODES.map(function (m) { return { id: m.id, name: m.name, line: m.rule, more: m.more, picture: function () { return gamePicture(m.id); } }; })
-      .concat(HOW_SKILLS.map(function (s) {
-        return { id: s[0], name: s[1], line: s[2], skill: true, picture: function () { return skillPicture(s[0]); } };
+      .concat(SKILLS.map(function (s) {
+        return { id: s.id, name: s.name, line: Looks.skill[s.id].line, skill: true, picture: function () { return skillPicture(s.id); } };
       }));
   }
 
@@ -42,7 +33,7 @@
     card.className = 'card how-all';
     el('h2', '', card, 'How to play').id = 'sheetTitle';
     var games = el('div', 'how-tiles', card);
-    el('h3', '', card, 'Skills');
+    if (SKILLS.length) el('h3', '', card, 'Skills');
     var skills = el('div', 'how-tiles', card);
     howCards().forEach(function (c, i) {
       var b = button('pick', c.skill ? skills : games);

@@ -1,0 +1,5 @@
+/* The move of Tex. */
+.perform[data-move=tex] .fig { animation-name: mv-draw; }
+.perform[data-move=tex] .arm.r { animation: lasso .3s 4 linear; }
+@keyframes mv-draw { 14% { transform: rotate(-9deg) scale(1.03, .96); } 30% { transform: translateY(-14px) rotate(6deg); } 42% { transform: scale(1.1, .88) rotate(2deg); } 56% { transform: rotate(-6deg); } 72% { transform: rotate(5deg); } 86% { transform: scale(1.03, .96); } 100% { transform: none; } }
+@keyframes lasso { 25% { transform: rotate(7deg) translateY(-4px); } 50% { transform: rotate(12deg); } 75% { transform: rotate(5deg) translateY(4px); } }

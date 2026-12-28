@@ -1,0 +1,182 @@
+{
+ "ar": {
+  "Beat the clock": "سباق مع الوقت",
+  "Clear rows to take time from a rival.": "املأ الصفوف لتأخذ وقتًا من منافس.",
+  "Clear rows to take their time.": "املأ الصفوف لتأخذ وقتهم.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: قنابل وساعات فقط. Rowdy: كل القوى."
+ },
+ "bg": {
+  "Beat the clock": "Срещу часовника",
+  "Clear rows to take time from a rival.": "Чисти редове и вземай време от съперник.",
+  "Clear rows to take their time.": "Чисти редове и им вземай време.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: само бомби и часовници. Rowdy: всички сили."
+ },
+ "cs": {
+  "Beat the clock": "Závod s časem",
+  "Clear rows to take time from a rival.": "Skládej řady a ber soupeři čas.",
+  "Clear rows to take their time.": "Skládej řady a ber jim čas.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: jen bomby a hodiny. Rowdy: všechny síly."
+ },
+ "da": {
+  "Beat the clock": "Mod uret",
+  "Clear rows to take time from a rival.": "Fyld rækker og tag tid fra en modspiller.",
+  "Clear rows to take their time.": "Fyld rækker og tag deres tid.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: kun bomber og ure. Rowdy: alle kræfter."
+ },
+ "de": {
+  "Beat the clock": "Gegen die Uhr",
+  "Clear rows to take time from a rival.": "Räum Reihen ab und nimm einem Gegner Zeit weg.",
+  "Clear rows to take their time.": "Räum Reihen ab und nimm ihnen Zeit.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: nur Bomben und Uhren. Rowdy: alle Kräfte."
+ },
+ "el": {
+  "Beat the clock": "Κόντρα στο ρολόι",
+  "Clear rows to take time from a rival.": "Καθάρισε γραμμές για να πάρεις χρόνο από τον αντίπαλο.",
+  "Clear rows to take their time.": "Καθάρισε γραμμές για να τους πάρεις χρόνο.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: μόνο βόμβες και ρολόγια. Rowdy: όλες οι δυνάμεις."
+ },
+ "es": {
+  "Beat the clock": "Contra el reloj",
+  "Clear rows to take time from a rival.": "Completa filas para quitarle tiempo a un rival.",
+  "Clear rows to take their time.": "Completa filas para quitarles tiempo.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: solo bombas y relojes. Rowdy: todos los poderes."
+ },
+ "fi": {
+  "Beat the clock": "Kilpaa kellon kanssa",
+  "Clear rows to take time from a rival.": "Tyhjennä rivejä ja vie vastustajalta aikaa.",
+  "Clear rows to take their time.": "Tyhjennä rivejä ja vie heidän aikansa.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: vain pommit ja kellot. Rowdy: kaikki voimat."
+ },
+ "fr": {
+  "Beat the clock": "Contre la montre",
+  "Clear rows to take time from a rival.": "Remplis des lignes pour prendre du temps à un rival.",
+  "Clear rows to take their time.": "Remplis des lignes pour prendre leur temps.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks : seulement bombes et horloges. Rowdy : tous les pouvoirs."
+ },
+ "he": {
+  "Beat the clock": "נגד השעון",
+  "Clear rows to take time from a rival.": "מלאו שורות כדי לקחת זמן מיריב.",
+  "Clear rows to take their time.": "מלאו שורות כדי לקחת להם זמן.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: רק פצצות ושעונים. Rowdy: כל הכוחות."
+ },
+ "hi": {
+  "Beat the clock": "घड़ी से दौड़",
+  "Clear rows to take time from a rival.": "लाइनें भरो और विरोधी से समय लो।",
+  "Clear rows to take their time.": "लाइनें भरो और उनका समय लो।",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: सिर्फ़ बम और घड़ी। Rowdy: सारी शक्तियाँ।"
+ },
+ "hu": {
+  "Beat the clock": "Versenyben az órával",
+  "Clear rows to take time from a rival.": "Tölts ki sorokat, és vegyél el időt az ellenféltől.",
+  "Clear rows to take their time.": "Tölts ki sorokat, és vedd el az idejüket.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: csak bombák és órák. Rowdy: minden erő."
+ },
+ "id": {
+  "Beat the clock": "Balapan dengan jam",
+  "Clear rows to take time from a rival.": "Penuhi baris untuk mengambil waktu lawan.",
+  "Clear rows to take their time.": "Penuhi baris untuk mengambil waktu mereka.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: hanya bom dan jam. Rowdy: semua kekuatan."
+ },
+ "it": {
+  "Beat the clock": "Contro il tempo",
+  "Clear rows to take time from a rival.": "Completa righe per togliere tempo a un rivale.",
+  "Clear rows to take their time.": "Completa righe per prendere il loro tempo.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: solo bombe e orologi. Rowdy: tutti i poteri."
+ },
+ "ja": {
+  "Beat the clock": "じかんしょうぶ",
+  "Clear rows to take time from a rival.": "列をけして、あいての時間をもらおう。",
+  "Clear rows to take their time.": "列をけして、時間をもらおう。",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks：爆弾と時計だけ。Rowdy：すべてのパワー。"
+ },
+ "ko": {
+  "Beat the clock": "시간 싸움",
+  "Clear rows to take time from a rival.": "줄을 지워 상대의 시간을 가져와요.",
+  "Clear rows to take their time.": "줄을 지워 시간을 가져와요.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: 폭탄과 시계만. Rowdy: 모든 능력."
+ },
+ "nl": {
+  "Beat the clock": "Tegen de klok",
+  "Clear rows to take time from a rival.": "Maak rijen vol en pak tijd van een rivaal.",
+  "Clear rows to take their time.": "Maak rijen vol en pak hun tijd.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: alleen bommen en klokken. Rowdy: alle krachten."
+ },
+ "no": {
+  "Beat the clock": "Mot klokka",
+  "Clear rows to take time from a rival.": "Fyll rader og ta tid fra en motspiller.",
+  "Clear rows to take their time.": "Fyll rader og ta tiden deres.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: bare bomber og klokker. Rowdy: alle krefter."
+ },
+ "pl": {
+  "Beat the clock": "Wyścig z czasem",
+  "Clear rows to take time from a rival.": "Układaj rzędy i zabieraj rywalowi czas.",
+  "Clear rows to take their time.": "Układaj rzędy i zabieraj im czas.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: tylko bomby i zegary. Rowdy: wszystkie moce."
+ },
+ "pt": {
+  "Beat the clock": "Contra o relógio",
+  "Clear rows to take time from a rival.": "Completa linhas para tirar tempo a um rival.",
+  "Clear rows to take their time.": "Completa linhas para lhes tirar tempo.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: só bombas e relógios. Rowdy: todos os poderes."
+ },
+ "ro": {
+  "Beat the clock": "Contra cronometru",
+  "Clear rows to take time from a rival.": "Completează rânduri ca să iei timp unui rival.",
+  "Clear rows to take their time.": "Completează rânduri ca să le iei timpul.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: doar bombe și ceasuri. Rowdy: toate puterile."
+ },
+ "ru": {
+  "Beat the clock": "Наперегонки со временем",
+  "Clear rows to take time from a rival.": "Убирай ряды и забирай время у соперника.",
+  "Clear rows to take their time.": "Убирай ряды и забирай их время.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: только бомбы и часы. Rowdy: все силы."
+ },
+ "sr": {
+  "Beat the clock": "Трка са сатом",
+  "Clear rows to take time from a rival.": "Чисти редове и узми противнику време.",
+  "Clear rows to take their time.": "Чисти редове и узимај им време.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: само бомбе и сатови. Rowdy: све моћи."
+ },
+ "sv": {
+  "Beat the clock": "Mot klockan",
+  "Clear rows to take time from a rival.": "Fyll rader och ta tid från en motspelare.",
+  "Clear rows to take their time.": "Fyll rader och ta deras tid.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: bara bomber och klockor. Rowdy: alla krafter."
+ },
+ "th": {
+  "Beat the clock": "แข่งกับเวลา",
+  "Clear rows to take time from a rival.": "เคลียร์แถวเพื่อเอาเวลาจากคู่แข่ง",
+  "Clear rows to take their time.": "เคลียร์แถวเพื่อเอาเวลาของเขา",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: มีแค่ระเบิดกับนาฬิกา Rowdy: ทุกพลัง"
+ },
+ "tr": {
+  "Beat the clock": "Zamana karşı",
+  "Clear rows to take time from a rival.": "Sıra doldur, rakipten zaman al.",
+  "Clear rows to take their time.": "Sıra doldur, zamanlarını al.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: yalnızca bombalar ve saatler. Rowdy: tüm güçler."
+ },
+ "uk": {
+  "Beat the clock": "Наввипередки з часом",
+  "Clear rows to take time from a rival.": "Прибирай ряди й забирай час у суперника.",
+  "Clear rows to take their time.": "Прибирай ряди й забирай їхній час.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: лише бомби й годинники. Rowdy: усі сили."
+ },
+ "vi": {
+  "Beat the clock": "Đua với đồng hồ",
+  "Clear rows to take time from a rival.": "Xóa hàng để lấy thời gian của đối thủ.",
+  "Clear rows to take their time.": "Xóa hàng để lấy thời gian của họ.",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks: chỉ có bom và đồng hồ. Rowdy: mọi sức mạnh."
+ },
+ "zh-Hant": {
+  "Beat the clock": "和時間賽跑",
+  "Clear rows to take time from a rival.": "消行可以拿走對手的時間。",
+  "Clear rows to take their time.": "消行拿走他們的時間。",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks：只有炸彈和時鐘。Rowdy：全部能力。"
+ },
+ "zh": {
+  "Beat the clock": "和时间赛跑",
+  "Clear rows to take time from a rival.": "消行可以拿走对手的时间。",
+  "Clear rows to take their time.": "消行拿走他们的时间。",
+  "Bricks: only bombs and clocks. Rowdy: all powers.": "Bricks：只有炸弹和时钟。Rowdy：全部能力。"
+ }
+}

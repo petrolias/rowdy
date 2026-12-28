@@ -27,7 +27,7 @@ After a change run `node tools/guard.mjs`, `node --test test/*.test.mjs` and `no
 | `junkMaxWidth` | widest solid thing in a junk row, in cells |
 
 ### `common.skills`
-One entry per skill: `bomb`, `rush`, `cloud`, `press`, `boomerang`, `clock`. Which games use it is in `gameTypes`. A skill file in `src/skills/` names its own keys besides `target` and `weight`, and what it `needs` (the clock skill needs a game with a clock).
+One entry per skill: `bomb`, `rush`, `cloud`, `press`, `boomerang`, `clock`. Which games use it is in `gameTypes`. The `rules.js` of a skill folder names its own keys besides `target` and `weight`, and what it `needs` (the clock skill needs a game with a clock).
 
 | Key | Meaning |
 |---|---|

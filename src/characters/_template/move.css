@@ -1,0 +1,4 @@
+/* The move of Name. One rule for the figure (and arms if they do something), and the keyframes only this one uses.
+ * With no rule it does the shared hop. */
+.perform[data-move=myid] .fig { animation-name: mv-myid; }
+@keyframes mv-myid { 30% { transform: translateY(-24px); } 60% { transform: scale(1.1, .88); } 100% { transform: none; } }

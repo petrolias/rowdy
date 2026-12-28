@@ -106,8 +106,8 @@
       ariaLabel(code, codeWords(net.code));
       crowd(card);
       var games = el('div', 'picks games', card);
-      var list = MODES.filter(function (m) { return m.id !== 'solo'; });
-      if (!list.some(function (m) { return m.id === settings.mode; })) settings.mode = 'battle';
+      var list = MODES.filter(function (m) { return !m.alone; });
+      if (!list.some(function (m) { return m.id === settings.mode; })) settings.mode = firstGame('rivals');
       list.forEach(function (m) {
         var b = pick(games, m.id, settings.mode === m.id, gamePicture(m.id), m.name, function () { settings.mode = m.id; saveSettings(); drawFriends(); });
         b.setAttribute('data-game', m.id);

@@ -1,0 +1,182 @@
+{
+ "ar": {
+  "Bomb": "قنبلة",
+  "bomb": "قنبلة",
+  "It clears your three lowest rows.": "تمسح أسفل ثلاثة صفوف لديك.",
+  "Tap the bomb!": "المس القنبلة!"
+ },
+ "bg": {
+  "Bomb": "Бомба",
+  "bomb": "бомба",
+  "It clears your three lowest rows.": "Изчиства трите ти най-долни реда.",
+  "Tap the bomb!": "Докосни бомбата!"
+ },
+ "cs": {
+  "Bomb": "Bomba",
+  "bomb": "bomba",
+  "It clears your three lowest rows.": "Smaže tvé tři spodní řady.",
+  "Tap the bomb!": "Ťukni na bombu!"
+ },
+ "da": {
+  "Bomb": "Bombe",
+  "bomb": "bombe",
+  "It clears your three lowest rows.": "Den fjerner dine tre nederste rækker.",
+  "Tap the bomb!": "Tryk på bomben!"
+ },
+ "de": {
+  "Bomb": "Bombe",
+  "bomb": "Bombe",
+  "It clears your three lowest rows.": "Sie räumt deine drei untersten Reihen ab.",
+  "Tap the bomb!": "Tipp auf die Bombe!"
+ },
+ "el": {
+  "Bomb": "Βόμβα",
+  "bomb": "βόμβα",
+  "It clears your three lowest rows.": "Καθαρίζει τις τρεις κάτω γραμμές σου.",
+  "Tap the bomb!": "Πάτα τη βόμβα!"
+ },
+ "es": {
+  "Bomb": "Bomba",
+  "bomb": "bomba",
+  "It clears your three lowest rows.": "Borra tus tres filas de abajo.",
+  "Tap the bomb!": "¡Toca la bomba!"
+ },
+ "fi": {
+  "Bomb": "Pommi",
+  "bomb": "pommi",
+  "It clears your three lowest rows.": "Se tyhjentää kolme alinta riviäsi.",
+  "Tap the bomb!": "Napauta pommia!"
+ },
+ "fr": {
+  "Bomb": "Bombe",
+  "bomb": "bombe",
+  "It clears your three lowest rows.": "Elle efface tes trois lignes du bas.",
+  "Tap the bomb!": "Touche la bombe !"
+ },
+ "he": {
+  "Bomb": "פצצה",
+  "bomb": "פצצה",
+  "It clears your three lowest rows.": "מנקה את שלוש השורות התחתונות שלך.",
+  "Tap the bomb!": "געו בפצצה!"
+ },
+ "hi": {
+  "Bomb": "बम",
+  "bomb": "बम",
+  "It clears your three lowest rows.": "यह तुम्हारी नीचे की तीन लाइनें साफ़ करता है।",
+  "Tap the bomb!": "बम दबाओ!"
+ },
+ "hu": {
+  "Bomb": "Bomba",
+  "bomb": "bomba",
+  "It clears your three lowest rows.": "Eltünteti a három alsó sorodat.",
+  "Tap the bomb!": "Koppints a bombára!"
+ },
+ "id": {
+  "Bomb": "Bom",
+  "bomb": "bom",
+  "It clears your three lowest rows.": "Menghapus tiga baris terbawahmu.",
+  "Tap the bomb!": "Ketuk bomnya!"
+ },
+ "it": {
+  "Bomb": "Bomba",
+  "bomb": "bomba",
+  "It clears your three lowest rows.": "Toglie le tue tre righe più in basso.",
+  "Tap the bomb!": "Tocca la bomba!"
+ },
+ "ja": {
+  "Bomb": "ばくだん",
+  "bomb": "ばくだん",
+  "It clears your three lowest rows.": "下の3列をけすよ。",
+  "Tap the bomb!": "ばくだんをタップ！"
+ },
+ "ko": {
+  "Bomb": "폭탄",
+  "bomb": "폭탄",
+  "It clears your three lowest rows.": "맨 아래 세 줄을 지워요.",
+  "Tap the bomb!": "폭탄을 눌러요!"
+ },
+ "nl": {
+  "Bomb": "Bom",
+  "bomb": "bom",
+  "It clears your three lowest rows.": "Hij ruimt je drie onderste rijen op.",
+  "Tap the bomb!": "Tik op de bom!"
+ },
+ "no": {
+  "Bomb": "Bombe",
+  "bomb": "bombe",
+  "It clears your three lowest rows.": "Den fjerner de tre nederste radene dine.",
+  "Tap the bomb!": "Trykk på bomben!"
+ },
+ "pl": {
+  "Bomb": "Bomba",
+  "bomb": "bomba",
+  "It clears your three lowest rows.": "Usuwa twoje trzy najniższe rzędy.",
+  "Tap the bomb!": "Stuknij bombę!"
+ },
+ "pt": {
+  "Bomb": "Bomba",
+  "bomb": "bomba",
+  "It clears your three lowest rows.": "Apaga as tuas três linhas de baixo.",
+  "Tap the bomb!": "Toca na bomba!"
+ },
+ "ro": {
+  "Bomb": "Bombă",
+  "bomb": "bombă",
+  "It clears your three lowest rows.": "Șterge cele trei rânduri de jos.",
+  "Tap the bomb!": "Atinge bomba!"
+ },
+ "ru": {
+  "Bomb": "Бомба",
+  "bomb": "бомба",
+  "It clears your three lowest rows.": "Убирает три твоих нижних ряда.",
+  "Tap the bomb!": "Нажми на бомбу!"
+ },
+ "sr": {
+  "Bomb": "Бомба",
+  "bomb": "бомба",
+  "It clears your three lowest rows.": "Чисти твоја три најдоња реда.",
+  "Tap the bomb!": "Додирни бомбу!"
+ },
+ "sv": {
+  "Bomb": "Bomb",
+  "bomb": "bomb",
+  "It clears your three lowest rows.": "Den tar bort dina tre nedersta rader.",
+  "Tap the bomb!": "Tryck på bomben!"
+ },
+ "th": {
+  "Bomb": "ระเบิด",
+  "bomb": "ระเบิด",
+  "It clears your three lowest rows.": "ล้างสามแถวล่างสุดของคุณ",
+  "Tap the bomb!": "แตะระเบิด!"
+ },
+ "tr": {
+  "Bomb": "Bomba",
+  "bomb": "bomba",
+  "It clears your three lowest rows.": "En alttaki üç sıranı temizler.",
+  "Tap the bomb!": "Bombaya dokun!"
+ },
+ "uk": {
+  "Bomb": "Бомба",
+  "bomb": "бомба",
+  "It clears your three lowest rows.": "Прибирає три твої нижні ряди.",
+  "Tap the bomb!": "Торкнися бомби!"
+ },
+ "vi": {
+  "Bomb": "Bom",
+  "bomb": "bom",
+  "It clears your three lowest rows.": "Xóa ba hàng dưới cùng của bạn.",
+  "Tap the bomb!": "Chạm vào bom!"
+ },
+ "zh-Hant": {
+  "Bomb": "炸彈",
+  "bomb": "炸彈",
+  "It clears your three lowest rows.": "清掉你最下面的三行。",
+  "Tap the bomb!": "點一下炸彈！"
+ },
+ "zh": {
+  "Bomb": "炸弹",
+  "bomb": "炸弹",
+  "It clears your three lowest rows.": "清掉你最下面的三行。",
+  "Tap the bomb!": "点一下炸弹！"
+ }
+}

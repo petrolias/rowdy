@@ -1,11 +1,12 @@
 // node tools/guard.mjs: the house rules a machine can check. Runs before every commit, on GitHub and before every Cloudflare build.
 // The rules in words are in docs/agents/. Add a rule here as soon as somebody has to repeat it.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { runInThisContext } from 'node:vm';
-import { scripts, page, styles, characters, themes, graphics, languages, rules, platforms } from '../src/files.mjs';
+import { scripts, page, styles, characters, themes, graphics, languages, rules, platforms, words, looks } from '../src/files.mjs';
 import numbers from '../src/balance/read.js';
 import { checkSettings } from './settings-shape.mjs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, CHARACTER_GROUPS } from './checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, badFolder, badShape, badWords, badContent, badThemeWords, badMoves, ownIds, unnamedFolders, CHARACTER_GROUPS } from './checks.mjs';
 
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
 const no = (file, what) => wrong.push(`${file}: ${what}`);
@@ -28,7 +29,7 @@ for (const f of rules) if (/Math\.random|Date\.now/.test(strip(read('src/' + f))
 for (const f of graphics) if (/\b(localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
 for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
 const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles].map(f => 'src/' + f));
-for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
+for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && !f.includes('/_template/') && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
 for (const f of code) {
   const lines = read(f).split('\n').length, big = /art\.js|fonts|shell/.test(f);
   if (!big && lines > 420) no(f, lines + ' lines: split it, so it can be changed without reading everything');
@@ -36,23 +37,39 @@ for (const f of code) {
 
 // Every kind of element keeps its folder shape, and a file is named after what it adds (src/README.md)
 const added = (f, call) => (read(f).match(new RegExp(call + "\\('([\\w-]+)'")) || [])[1];
-for (const d of readdirSync(new URL('src/themes/', root), { withFileTypes: true }).filter(e => e.isDirectory())) {
-  const dir = 'src/themes/' + d.name, id = (d.name.match(/^\d\d-([a-z]+)$/) || [])[1];
-  if (walk(dir).sort().join() !== [dir + '/music.js', dir + '/theme.js'].join()) no(dir, 'a theme folder holds theme.js and music.js, nothing else');
-  else if (!id) no(dir, 'a theme folder is named <nn>-<id>');
+const foldersOf = kind => readdirSync(new URL(`src/${kind}/`, root), { withFileTypes: true }).filter(e => e.isDirectory() && !e.name.startsWith('_')).map(e => e.name);
+const filesIn = dir => walk(dir).map(f => f.slice(dir.length + 1)).sort();
+for (const name of foldersOf('themes')) {
+  const dir = 'src/themes/' + name, id = name.replace(/^\d+-/, ''), bad = badContent('themes', name, filesIn(dir));
+  if (bad) no(dir, bad);
   else if (added(dir + '/music.js', 'addTune') !== id || !new RegExp(`\\bid: '${id}'`).test(read(dir + '/theme.js'))) no(dir, `theme.js and music.js must use the id "${id}"`);
 }
-for (const f of characters.filter(f => !f.includes('/_'))) {
-  const id = (f.match(/^characters\/\d\d-([a-z]+)\.js$/) || [])[1];
-  if (!id || !new RegExp(`\\bid: '${id}'`).test(read('src/' + f))) no('src/' + f, 'a character file is named <nn>-<id>.js after its id');
+const keyframes = f => [...read(f).matchAll(/@keyframes ([\w-]+)/g)].map(m => m[1]);
+for (const name of foldersOf('characters')) {
+  const dir = 'src/characters/' + name, id = name.replace(/^\d+-/, ''), bad = badContent('characters', name, filesIn(dir));
+  if (bad) { no(dir, bad); continue; }
+  if (!new RegExp(`\\bid: '${id}'`).test(read(dir + '/character.js'))) no(dir, `character.js must use the id "${id}"`);
+  const others = styles.filter(f => 'src/' + f !== dir + '/move.css').flatMap(f => keyframes('src/' + f));
+  for (const what of badMoves(id, read(dir + '/move.css'), others)) no(dir + '/move.css', what);
 }
-for (const [kind, call] of [['skills', 'RowdySkills.add'], ['mechanics', 'RowdyMechanics.add']]) for (const f of walk('src/' + kind)) {
-  const name = f.slice(f.lastIndexOf('/') + 1);
-  if (f !== `src/${kind}/${name}`) no(f, kind + ' are single files, without folders');
-  else if (!name.startsWith('_') && name !== 'README.md' && added(f, call) + '.js' !== name) no(f, 'is named after the id it adds with ' + call);
+for (const [kind, call, look] of [['skills', 'RowdySkills.add', 'skill'], ['modes', 'RowdyModes.add', 'mode'], ['mechanics', 'RowdyMechanics.add', 'mechanic']]) {
+  for (const e of readdirSync(new URL(`src/${kind}/`, root), { withFileTypes: true })) {
+    if (e.name.startsWith('_') || e.name === 'README.md') continue;
+    const path = `src/${kind}/${e.name}`, files = e.isDirectory() ? walk(path).map(f => f.slice(path.length + 1)).sort() : null;
+    const bad = badFolder(kind, path, files);
+    if (bad) no(path, bad);
+    else if (!files) { if (added(path, call) + '.js' !== e.name) no(path, 'is named after the id it adds with ' + call); }
+    else if (added(path + '/rules.js', call) !== e.name || !read(path + '/look.js').includes(`RowdyLooks.add('${look}', '${e.name}'`) && !read(path + '/look.js').includes(`Looks.add('${look}', '${e.name}'`)) no(path, `rules.js and look.js add the id "${e.name}"`);
+  }
 }
-
 for (const f of code) if (f.endsWith('.js') || f.endsWith('.txt')) for (const what of misplaced(f, strip(read(f)))) no(f, what);
+
+// Core and screens know no id (issue #81): the ids are the keys of blocks.json and the names in the three folders
+const ids = [...Object.keys(JSON.parse(read('src/blocks/blocks.json'))),
+  ...['skills', 'modes', 'mechanics'].flatMap(kind => readdirSync(new URL(`src/${kind}/`, root)).filter(n => !n.startsWith('_') && n !== 'README.md').map(n => n.replace(/\.js$/, '')))];
+for (const f of code) if (/^src\/(core|drawing|graphics|ui|computer|friends)\/.*\.js$/.test(f)) for (const id of ownIds(f, read(f), ids)) no(f, `writes the id "${id}": ask what exists and what it needs`);
+const srcFolders = readdirSync(new URL('src/', root), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name);
+for (const name of unnamedFolders(read('README.md'), srcFolders)) no('README.md', `does not name the folder src/${name}/`);
 
 // 3. Nothing from other sites, nothing about the player leaves the device
 for (const f of code) if (f.endsWith('.js') || f.endsWith('.css') || f.endsWith('.html')) {
@@ -109,12 +126,52 @@ for (const c of Cast.LIST) for (const mood of ['idle', 'happy', 'sad']) {
 // 6. Every word is in every language
 const keys = JSON.parse(read('src/lang/keys.json'));
 for (const set of Object.values(numbers.load().blockSets)) if (!keys.includes(set.name)) no('src/lang/keys.json', `"${set.name}" is not translated yet`);
-for (const w of [...S.LIST.map(s => s.name), ...(S.GROUPS || []).map(g => g.name)]) if (!keys.includes(w)) no('src/lang/keys.json', `"${w}" is not translated yet`);
+for (const w of (S.GROUPS || []).map(g => g.name)) if (!keys.includes(w)) no('src/lang/keys.json', `"${w}" is not translated yet`);
 
 // 7. The numbers parse, have every key and no other, and each key is explained next to them
 let settings = null;
 try { settings = numbers.parse(read('src/balance/balance.json')); } catch (e) { no('src/balance/balance.json', 'does not parse: ' + e.message); }
 if (settings) for (const what of checkSettings(settings, read('src/balance/README.md'))) no('src/balance/balance.json', what);
+
+// every skill, mode and mechanic has the keys of its kind, and what it says is in every language
+const need = createRequire(import.meta.url);
+const Looks = need('../src/drawing/looks.js');
+for (const f of looks.slice(1)) runInThisContext(read('src/' + f), { filename: f });
+const lines = words.filter(f => existsSync(new URL('src/' + f, root)));
+const byFile = {};
+for (const f of lines) try { byFile['src/' + f] = JSON.parse(read('src/' + f)); } catch (e) { no('src/' + f, 'does not parse: ' + e.message); }
+const codes = languages.slice(1).map(f => f.slice('lang/'.length, -'.js'.length));
+for (const what of badWords(codes, keys, byFile)) no('words', what);
+for (const f of themes.filter(f => f.endsWith('/theme.js'))) {
+  const name = S.LIST.find(s => f.endsWith(`-${s.id}/theme.js`))?.name, file = 'src/' + f.replace('theme.js', 'words.json');
+  const bad = name && byFile[file] && badThemeWords(name, byFile[file]);
+  if (bad) no(file, bad);
+}
+const known = new Set([...keys, ...Object.values(byFile).flatMap(w => Object.values(w).flatMap(Object.keys))]);
+const said = (at, w) => { if (w !== undefined && !known.has(w)) no(at, `"${w}" is not translated yet`); };
+if (settings) {
+  const K = { common: settings.common, gameTypes: {}, H: 0, sec: s => s * 60, randomInt: () => 0 };
+  const skills = need('../src/skills/_list.js').list, modes = need('../src/modes/_list.js').list, mechanics = need('../src/mechanics/_list.js').list;
+  for (const file of skills) {
+    const at = 'src/skills/' + file.id, skill = file.make(K), look = Looks.skill[file.id];
+    for (const what of [...badShape('skill rules', skill), ...badShape('skill look', look),
+      ...(look?.board ? badShape('skill board', look.board) : []), ...(look?.lesson ? badShape('skill lesson', look.lesson) : [])]) no(at, what);
+    said(at, skill.name); said(at, look?.line); said(at, look?.lesson?.words);
+  }
+  for (const [id, mode] of Object.entries(modes)) {
+    const at = 'src/modes/' + id, look = Looks.mode[id];
+    for (const what of [...badShape('mode rules', mode), ...badShape('mode look', look)]) no(at, what);
+    said(at, mode.name); said(at, look?.rule); said(at, look?.more);
+    if (typeof look?.shortRule === 'string') said(at, look.shortRule);
+    else for (const set of Object.values(settings.blockSets)) said(at, look?.shortRule?.(set));
+  }
+  const numbersOf = id => settings.gameTypes.map(t => t.mechanics[id]).find(Boolean) || {};
+  for (const [id, file] of Object.entries(mechanics)) {
+    const at = 'src/mechanics/' + id, look = Looks.mechanic[id];
+    for (const what of [...badShape('mechanic rules', file.make(K, numbersOf(id))), ...(look ? badShape('mechanic look', look) : [])]) no(at, what);
+    said(at, look?.label);
+  }
+}
 
 // the blocks have their keys, one face cell each, and codes below the solid and junk cells
 try { for (const what of badBlocks(JSON.parse(read('src/blocks/blocks.json')))) no('src/blocks/blocks.json', what); } catch (e) { no('src/blocks/blocks.json', 'does not parse: ' + e.message); }
@@ -136,4 +193,4 @@ if (!read('CHANGELOG.md').includes('## ' + version)) no('CHANGELOG.md', 'says no
 if (walk('.').some(f => /\.bundle$/.test(f) && !f.includes('node_modules'))) no('.', 'the old-versions bundle must not go to GitHub');
 
 if (wrong.length) { console.error('The house rules are broken in ' + wrong.length + (wrong.length === 1 ? ' place:\n- ' : ' places:\n- ') + wrong.join('\n- ')); process.exit(1); }
-console.log(`House rules: all good (${S.LIST.length} themes, ${Cast.LIST.length} characters, ${keys.length} lines in ${languages.length - 1} languages).`);
+console.log(`House rules: all good (${S.LIST.length} themes, ${Cast.LIST.length} characters, ${keys.length} lines shared, in ${languages.length - 1} languages).`);

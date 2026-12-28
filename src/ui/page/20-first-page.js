@@ -13,9 +13,9 @@
   // two to four people get the rival games and Together
   function oneNoCpu() { return settings.solo && settings.cpu === 'none'; }
   function gamesNow() {
-    if (oneNoCpu()) return MODES.filter(function (m) { return m.id === 'solo' || m.id === 'coop'; });
-    if (settings.solo) return MODES.filter(function (m) { return m.id !== 'solo' && m.id !== 'coop'; });
-    return MODES.filter(function (m) { return m.id !== 'solo'; });
+    if (oneNoCpu()) return MODES.filter(function (m) { return m.alone || m.together; });
+    if (settings.solo) return MODES.filter(function (m) { return m.rivals; });
+    return MODES.filter(function (m) { return !m.alone; });
   }
 
 
@@ -45,7 +45,7 @@
   // the last card was tapped
   function playNow() {
     Sound.unlock();
-    if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = oneNoCpu() ? 'solo' : 'battle';
+    if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = firstGame(oneNoCpu() ? 'alone' : 'rivals');
     saveSettings();
     view.step = -1;
     view.key = '';

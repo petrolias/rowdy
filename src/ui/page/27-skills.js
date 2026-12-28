@@ -3,14 +3,11 @@
 
   /* ================= skills ================= */
 
-  function skillText(id) { return HOW_SKILLS.filter(function (s) { return s[0] === id; })[0]; }
-
   // the picture, the name and the sentence of one skill
   function skillFace(parent, id, size, title) {
-    var s = skillText(id);
     svg(parent, Art.skill(id, size)).classList.add('skill-pic');
-    el(title, '', parent, s[1]);
-    el('p', '', parent, s[2]);
+    el(title, '', parent, skillOf(id).name);
+    el('p', '', parent, Looks.skill[id].line);
   }
 
   /* ---------- before the first game with a skill ---------- */
@@ -20,11 +17,9 @@
   // the skills the game type uses that this device has not explained yet
   function newSkillsFor(mode) {
     if (TESTING && window.__ROWDY_HOWTO__ !== true) return []; // tests that are not about this go straight on
-    var g = RowdyBalance.gameTypes.filter(function (x) { return x.id === mode; })[0];
-    if (!g || !g.skills) return [];
-    return HOW_SKILLS.map(function (s) { return s[0]; }).filter(function (id) {
-      var used = Object.keys(g.skills).some(function (set) { return g.skills[set][id] != null; });
-      return used && !skillSeen(id);
+    var used = gameOf(mode).skills;
+    return SKILLS.map(function (s) { return s.id; }).filter(function (id) {
+      return Object.keys(used).some(function (set) { return used[set].indexOf(id) >= 0; }) && !skillSeen(id);
     });
   }
 

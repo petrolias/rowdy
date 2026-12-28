@@ -1,0 +1,5 @@
+/* The move of Yiayia. */
+.perform[data-move=yiayia] .fig { animation-name: mv-scold; }
+.perform[data-move=yiayia] .arm.r { animation: slipper .26s .16s 4 ease-in-out; }
+@keyframes mv-scold { 12% { transform: rotate(-8deg); } 26% { transform: rotate(9deg) translateX(3px); } 38% { transform: rotate(-3deg); } 50% { transform: rotate(9deg) translateX(3px); } 62% { transform: rotate(-3deg); } 76% { transform: rotate(8deg) translateX(3px); } 90% { transform: scale(1.03, .96); } 100% { transform: none; } }
+@keyframes slipper { 0%, 100% { transform: rotate(-16deg); } 55% { transform: rotate(46deg); } }

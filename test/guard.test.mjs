@@ -3,7 +3,8 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, CHARACTER_GROUPS } from '../tools/checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, badFolder, badShape, badWords, CHARACTER_GROUPS, badContent, badThemeWords, badMoves, ownIds, unnamedFolders } from '../tools/checks.mjs';
+import { byNumber } from '../src/files.mjs';
 import { checkSettings } from '../tools/settings-shape.mjs';
 import numbers from '../src/balance/read.js';
 
@@ -16,6 +17,7 @@ test('a file in the folder of another kind', () => {
   assert.strictEqual(misplaced('src/ui/a.js', "RowdyCast.add(make)").length, 1);
   assert.strictEqual(misplaced('src/core/a.js', "RowdyMechanics.add('x')").length, 1);
   assert.strictEqual(misplaced('src/characters/notes.js', '').length, 1);
+  assert.deepStrictEqual(misplaced('src/characters/100-owl/character.js', 'RowdyCast.add('), []);
   assert.deepStrictEqual(misplaced('src/skills/bomb.js', "RowdySkills.add('bomb')"), []);
 });
 
@@ -72,4 +74,47 @@ test('a block with a wrong key, shape, face or code', () => {
   for (const bad of [{ ...good, plain: true }, { ...good, shape: ['XX', 'XX'] }, { ...good, shape: ['EE', 'XX'] },
     { ...good, shape: ['EX'] }, { ...good, color: 'red' }, { ...good, sleep: 'grin' }]) assert.strictEqual(badBlocks({ square: bad }).length, 1, JSON.stringify(bad));
   assert.strictEqual(badBlocks(Object.fromEntries(Array.from({ length: 20 }, (_, i) => ['b' + i, good]))).length, 1);
+});
+
+test('a skill, mode or mechanic that does not keep the shape of its folder', () => {
+  assert.ok(badFolder('skills', 'src/skills/x.js', null));
+  assert.ok(badFolder('modes', 'src/modes/x', ['look.js', 'rules.js']));
+  assert.strictEqual(badFolder('mechanics', 'src/mechanics/x.js', null), null);
+  assert.strictEqual(badFolder('skills', 'src/skills/x', ['look.js', 'rules.js', 'words.json']), null);
+  assert.strictEqual(badShape('mode look', { rule: 'a', shortRule: 'b', picture: 1 }).length, 0);
+  assert.strictEqual(badShape('mode look', { rule: 'a', picture: 1, colour: 2 }).length, 2);
+  assert.ok(badShape('mechanic look', {}).length);
+});
+
+test('words that are not in every language, or said twice', () => {
+  const good = { el: { 'Go {0}': 'x {0}' }, fr: { 'Go {0}': 'y {0}' } };
+  assert.deepStrictEqual(badWords(['el', 'fr'], ['Play'], { a: good }), []);
+  assert.strictEqual(badWords(['el', 'fr'], [], { a: { el: good.el } }).length, 1);
+  assert.strictEqual(badWords(['el', 'fr'], [], { a: good, b: { ...good, fr: { 'Go {0}': 'z {0}' } } }).length, 1);
+  assert.strictEqual(badWords(['el'], ['Play'], { a: { el: { Play: 'x' } } }).length, 1);
+});
+
+test('themes and characters are folders, numbered past 99', () => {
+  assert.strictEqual(badContent('themes', '100-peru', ['music.js', 'theme.js', 'words.json']), null);
+  assert.ok(badContent('themes', '100-peru', ['theme.js']));
+  assert.ok(badContent('characters', 'owl', ['character.js', 'move.css']));
+  assert.deepStrictEqual(['themes/100-peru', 'themes/99-mali', 'themes/09-cafe'].sort(byNumber), ['themes/09-cafe', 'themes/99-mali', 'themes/100-peru']);
+  assert.strictEqual(badThemeWords('Peru', { el: { Peru: 'x' } }), null);
+  assert.ok(badThemeWords('Peru', { el: { Other: 'x' } }));
+  assert.deepStrictEqual(badMoves('owl', '.perform[data-move=owl] .fig { animation-name: mv-owl; }\n@keyframes mv-owl { to { transform: none; } }', []), []);
+  assert.ok(badMoves('owl', '.perform[data-move=moon] .fig { animation-name: mv-owl; }', []).length);
+  assert.ok(badMoves('owl', '@keyframes mv-hop { }', ['mv-hop']).length);
+});
+
+test('core or a screen that writes an id of a block, mechanic, mode or skill', () => {
+  const ids = ['square', 'bar', 'press', 'potato', 'bomb'];
+  for (const bad of ["x === 'potato'", "el('i', 'from-bomb')", "$('.tut-keys .bomb')", 'm.bomb = 1', '({ bomb: null })', 'p.effects.press', "add('bar')", "type: 'square'"]) {
+    assert.strictEqual(ownIds('src/ui/a.js', bad, ids).length, 1, bad);
+  }
+  for (const good of ["$('bar').hidden = 1", "'step' + n", 'input.press(1)', "'Then press any button.'", "// the 'potato'"]) assert.deepStrictEqual(ownIds('src/ui/a.js', good, ids), [], good);
+  assert.deepStrictEqual(ownIds('src/core/sound.js', "type: 'square'", ids), []);
+});
+
+test('a folder of src/ that README.md does not name', () => {
+  assert.deepStrictEqual(unnamedFolders('src/\n  core/   the engine\n', ['core', 'ui']), ['ui']);
 });

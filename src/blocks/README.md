@@ -12,5 +12,10 @@ What every block is and how it looks. The rules take the shapes from here, the d
 | `mouth` | awake: `smile` or `frown` |
 | `sleep` | asleep: `o`, `flat`, `wave`, `frown` or `smile` |
 
-The names become `E.PIECES[].name` in capitals. Which blocks a player is dealt is still in `core/pieces.js`: Bricks has the first seven, Rowdy all of them.
-The cells are painted by `graphics/blocks/`. `tools/guard.mjs` checks this file.
+The names become `E.PIECES[].name` in capitals. Which blocks a player is dealt is in `blockSets` of [balance.json](../balance/balance.json). The cells are painted by [graphics/blocks/](../graphics/README.md).
+
+## Add, remove
+Add an entry at the end and list its name in a block set. To stop dealing a block, take it out of the block sets and keep its entry here: its position is its code. The practice window lays the first block of this file to clear a row, so that one stays a flat bar.
+
+## Checks
+The guard: exactly these keys, a square grid with one `E`, fewer than 20 blocks, no name written in core or screens. `test/plug.test.mjs` adds one and plays it.

@@ -27,7 +27,7 @@ Rowdy Bricks is a noisy apartment block. Every board is an open window, the piec
 ## A theme is a small world
 How artists make a new one: `docs/game/THEMES.md`.
 
-A folder `src/themes/<nn>-<name>/` with `theme.js` and `music.js`. It brings:
+A folder `src/themes/<nn>-<name>/` with `theme.js`, `music.js` and `words.json` (its name in every language). It brings:
 - its **colours**, street, backdrop, shutters, awnings, junk box, confetti;
 - its **pet**: one lovable creature with its own way of moving. It crosses the screen when the theme is chosen, waits in the window with the player before the game, and joins in when something big happens;
 - its **own tune**;
@@ -48,7 +48,7 @@ Each has a personality in one sentence (top of its file) and one signature move 
 - Effects are short and round: wood, bells, soft thuds. Nothing shrill, no failure buzzers.
 
 ## Where it is kept
-Drawings are code: `src/characters`, `src/themes`, `src/drawing/art.js`. `node tools/export-art.mjs` writes them as SVG with a colour list to `art/`; run it after changing drawings. See a theme with `node test/theme-shot.mjs <id> out.png`.
+Drawings are code: `src/characters`, `src/themes`, `src/graphics`, `src/drawing/art.js` and the `look.js` of skills, modes and mechanics. `node tools/export-art.mjs` writes them as SVG with a colour list to `art/`; run it after changing drawings. See a theme with `node test/theme-shot.mjs <id> out.png`.
 
 ## Details of the first theme, City block
 | Role | Hex |
@@ -62,7 +62,7 @@ Drawings are code: `src/characters`, `src/themes`, `src/drawing/art.js`. `node t
 | White | #FFFFFF |
 
 Players: 0 Moon #1D4FB8 crescent, wide awning stripes, white text. 1 Volta #FFC928 zigzag volta, chevrons, ink text. 2 Clover #7FE0C0 three circles and a stem, dots, ink text. 3 Fish #D93A2B ellipse and tail, scallops, white text.
-Piece colours are in `src/drawing/art.js`: strong, different in light and dark, the same in every theme. In Together each level shifts them a little.
+Piece colours are in `src/blocks/blocks.json`: strong, different in light and dark, the same in every theme. In Together each level shifts them a little.
 Type: display "Gasoek One" (never below 18px), text "Atkinson Hyperlegible" 400/700. Both are embedded by the build as @font-face, just use the family names with fallbacks `"Arial Black",Impact,sans-serif` / `Verdana,sans-serif`. Sentence case. Nothing under 13px.
 
 ## Blocks
@@ -80,7 +80,7 @@ At 32px cells: outline 3px; awake eyes two white ovals 9x11 with 4px ink pupils 
 
 ## Pictures (SVG strings; ids must be unique per call, or avoid ids)
 - `facade(n)`: the setup screen hero, viewBox 0 0 720 300, `preserveAspectRatio="xMidYMax slice"`-friendly. A pink apartment wall with cornice, drainpipe and four windows with awnings in the four players' patterns; first n are open with tenants (chunky joined-block characters with awake faces, each a different piece shape and colour, leaning out, one lobbing a taped box to the next window along a dashed arc); the rest have green slatted shutters closed. Plants, a string of laundry or a sleeping cat on a sill are welcome. Must look hand-made and lively, no text in it.
-- `modePicture(mode)`: small scenes, 160x96, readable at 110px wide.
+- `picture(H)` of a mode's and a skill's `look.js`: small scenes, 160x96, readable at 110px wide.
 - `awning(i,w,h)`: pattern + scalloped lower edge + ink outline, exact pixel size given.
 - `symbol(i,size,color?)`, `icon(name,size)`: single-colour (currentColor) solid shapes on a 24 grid, chunky and simple, same weight everywhere. `slam` = down arrow hitting a floor line; `down` = down arrow; `turn` = clockwise circular arrow. pot = empty flowerpot, bloom = pot with a flower (these two may use colour).
 - `createFx.fly`: taped boxes (kind junk), a small sign with the prank's icon (prank), a clock (steal), the potato (bomb) travel on an arc for 450ms with a flat 6px dashed trail in the attacker's colour that disappears on landing. n>1 junk = up to 4 boxes slightly staggered. Reduced motion: no flight, a still dashed line between the two windows for 600ms with the object at the target end.
