@@ -245,4 +245,16 @@ RowdyLang.add('th', 'ไทย', {
   'Best on this device: {0}': 'ดีที่สุดในเครื่องนี้: {0}',
   'Score {0}': 'คะแนน {0}',
   'Level {0}': 'เลเวล {0}',
+  'With friends': 'เล่นกับเพื่อน',
+  'Start a game': 'เริ่มเกม',
+  'Join a game': 'เข้าร่วมเกม',
+  'Your friends tap these pictures.': 'ให้เพื่อนแตะรูปเหล่านี้',
+  'Wait for the start.': 'รอเริ่มเกม',
+  'Looking for games…': 'กำลังหาเกม…',
+  'Or tap the three pictures.': 'หรือแตะรูปทั้งสาม',
+  'No game with these pictures.': 'ไม่มีเกมที่ใช้รูปเหล่านี้',
+  'That game is full.': 'เกมนี้เต็มแล้ว',
+  'Reload the page first.': 'โหลดหน้าใหม่ก่อน',
+  'The game has ended.': 'เกมจบแล้ว',
+  'No connection. Check the Wi-Fi.': 'เชื่อมต่อไม่ได้ ตรวจสอบ Wi-Fi'
 });

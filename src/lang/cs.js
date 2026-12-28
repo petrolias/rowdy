@@ -245,4 +245,16 @@ RowdyLang.add('cs', 'Čeština', {
   'Best on this device: {0}': 'Nejlepší na tomto zařízení: {0}',
   'Score {0}': 'Skóre {0}',
   'Level {0}': 'Úroveň {0}',
+  'With friends': 'S kamarády',
+  'Start a game': 'Založit hru',
+  'Join a game': 'Přidat se ke hře',
+  'Your friends tap these pictures.': 'Kamarádi ťuknou na tyhle obrázky.',
+  'Wait for the start.': 'Počkej na začátek.',
+  'Looking for games…': 'Hledám hry…',
+  'Or tap the three pictures.': 'Nebo ťukni na tři obrázky.',
+  'No game with these pictures.': 'S těmito obrázky žádná hra není.',
+  'That game is full.': 'Tahle hra je plná.',
+  'Reload the page first.': 'Nejdřív obnov stránku.',
+  'The game has ended.': 'Hra skončila.',
+  'No connection. Check the Wi-Fi.': 'Bez připojení. Zkontroluj Wi-Fi.'
 });

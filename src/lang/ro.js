@@ -245,4 +245,16 @@ RowdyLang.add('ro', 'Română', {
   'Best on this device: {0}': 'Cel mai bun pe acest dispozitiv: {0}',
   'Score {0}': 'Scor {0}',
   'Level {0}': 'Nivel {0}',
+  'With friends': 'Cu prietenii',
+  'Start a game': 'Începe un joc',
+  'Join a game': 'Intră într-un joc',
+  'Your friends tap these pictures.': 'Prietenii tăi ating aceste poze.',
+  'Wait for the start.': 'Așteaptă startul.',
+  'Looking for games…': 'Caut jocuri…',
+  'Or tap the three pictures.': 'Sau atinge cele trei poze.',
+  'No game with these pictures.': 'Niciun joc cu aceste poze.',
+  'That game is full.': 'Jocul acela e plin.',
+  'Reload the page first.': 'Întâi reîncarcă pagina.',
+  'The game has ended.': 'Jocul s-a terminat.',
+  'No connection. Check the Wi-Fi.': 'Fără conexiune. Verifică Wi-Fi.'
 });

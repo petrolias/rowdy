@@ -245,4 +245,16 @@ RowdyLang.add('ja', '日本語', {
   'Best on this device: {0}': 'この端末のベスト: {0}',
   'Score {0}': 'スコア {0}',
   'Level {0}': 'レベル {0}',
+  'With friends': 'ともだちと',
+  'Start a game': 'ゲームをはじめる',
+  'Join a game': 'ゲームにはいる',
+  'Your friends tap these pictures.': 'ともだちにこの絵をおしてもらおう。',
+  'Wait for the start.': 'はじまるのをまってね。',
+  'Looking for games…': 'ゲームをさがしています…',
+  'Or tap the three pictures.': 'または3つの絵をおしてね。',
+  'No game with these pictures.': 'その絵のゲームはありません。',
+  'That game is full.': 'そのゲームはいっぱいです。',
+  'Reload the page first.': 'ページを読みこみなおしてね。',
+  'The game has ended.': 'ゲームはおわりました。',
+  'No connection. Check the Wi-Fi.': 'つながりません。Wi-Fiを見てね。'
 });

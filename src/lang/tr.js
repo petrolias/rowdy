@@ -245,4 +245,16 @@ RowdyLang.add('tr', 'Türkçe', {
   'Best on this device: {0}': 'Bu cihazdaki en iyi: {0}',
   'Score {0}': 'Skor {0}',
   'Level {0}': 'Seviye {0}',
+  'With friends': 'Arkadaşlarla',
+  'Start a game': 'Oyun başlat',
+  'Join a game': 'Oyuna katıl',
+  'Your friends tap these pictures.': 'Arkadaşların bu resimlere dokunsun.',
+  'Wait for the start.': 'Başlamayı bekle.',
+  'Looking for games…': 'Oyun aranıyor…',
+  'Or tap the three pictures.': 'Ya da üç resme dokun.',
+  'No game with these pictures.': 'Bu resimlerle oyun yok.',
+  'That game is full.': 'O oyun dolu.',
+  'Reload the page first.': 'Önce sayfayı yenile.',
+  'The game has ended.': 'Oyun bitti.',
+  'No connection. Check the Wi-Fi.': 'Bağlantı yok. Wi-Fi’ye bak.'
 });

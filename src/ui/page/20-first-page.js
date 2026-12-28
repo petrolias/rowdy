@@ -56,6 +56,8 @@
     var icons = document.querySelectorAll('#setup [data-icon]');
     for (var i = 0; i < icons.length; i++) icons[i].innerHTML = icon(icons[i].getAttribute('data-icon'), 22);
     $('play').addEventListener('click', function () { if (ui.screen === 'setup') play(); });
+    show($('openFriends'), canFriends());
+    $('openFriends').addEventListener('click', function () { Sound.unlock(); openFriends(); });
     $('quick').addEventListener('click', function () { if (ui.screen === 'setup') playNow(); });
     $('back').addEventListener('click', function () { go(view.step - 1); });
     $('openHow').addEventListener('click', function () { Sound.unlock(); openHow(null, this); });

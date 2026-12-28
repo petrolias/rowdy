@@ -245,4 +245,16 @@ RowdyLang.add('hi', 'हिन्दी', {
   'Best on this device: {0}': 'इस डिवाइस पर सबसे अच्छा: {0}',
   'Score {0}': 'स्कोर {0}',
   'Level {0}': 'लेवल {0}',
+  'With friends': 'दोस्तों के साथ',
+  'Start a game': 'खेल शुरू करो',
+  'Join a game': 'खेल में शामिल हो',
+  'Your friends tap these pictures.': 'तुम्हारे दोस्त ये तस्वीरें दबाएँ।',
+  'Wait for the start.': 'शुरू होने का इंतज़ार करो।',
+  'Looking for games…': 'खेल खोज रहे हैं…',
+  'Or tap the three pictures.': 'या तीनों तस्वीरें दबाओ।',
+  'No game with these pictures.': 'इन तस्वीरों वाला कोई खेल नहीं।',
+  'That game is full.': 'यह खेल भर गया है।',
+  'Reload the page first.': 'पहले पेज दोबारा खोलो।',
+  'The game has ended.': 'खेल ख़त्म हो गया।',
+  'No connection. Check the Wi-Fi.': 'कनेक्शन नहीं है। वाई-फ़ाई देखो।'
 });

@@ -245,4 +245,16 @@ RowdyLang.add('zh', '简体中文', {
   'Best on this device: {0}': '本机最高分：{0}',
   'Score {0}': '分数 {0}',
   'Level {0}': '关卡 {0}',
+  'With friends': '和朋友玩',
+  'Start a game': '开一局',
+  'Join a game': '加入游戏',
+  'Your friends tap these pictures.': '让朋友点这些图片。',
+  'Wait for the start.': '等待开始。',
+  'Looking for games…': '正在找游戏…',
+  'Or tap the three pictures.': '或者点那三张图片。',
+  'No game with these pictures.': '没有这些图片的游戏。',
+  'That game is full.': '这局已经满了。',
+  'Reload the page first.': '请先刷新页面。',
+  'The game has ended.': '游戏结束了。',
+  'No connection. Check the Wi-Fi.': '连接不上，请检查 Wi-Fi。'
 });

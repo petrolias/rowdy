@@ -245,4 +245,16 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Best on this device: {0}': 'Καλύτερο σε αυτή τη συσκευή: {0}',
   'Score {0}': 'Σκορ {0}',
   'Level {0}': 'Επίπεδο {0}',
+  'With friends': 'Με φίλους',
+  'Start a game': 'Ξεκίνα παιχνίδι',
+  'Join a game': 'Μπες σε παιχνίδι',
+  'Your friends tap these pictures.': 'Οι φίλοι σου πατάνε αυτές τις εικόνες.',
+  'Wait for the start.': 'Περίμενε την εκκίνηση.',
+  'Looking for games…': 'Ψάχνω παιχνίδια…',
+  'Or tap the three pictures.': 'Ή πάτα τις τρεις εικόνες.',
+  'No game with these pictures.': 'Δεν υπάρχει παιχνίδι με αυτές τις εικόνες.',
+  'That game is full.': 'Αυτό το παιχνίδι είναι γεμάτο.',
+  'Reload the page first.': 'Φόρτωσε πρώτα ξανά τη σελίδα.',
+  'The game has ended.': 'Το παιχνίδι τελείωσε.',
+  'No connection. Check the Wi-Fi.': 'Δεν υπάρχει σύνδεση. Δες το Wi-Fi.'
 });

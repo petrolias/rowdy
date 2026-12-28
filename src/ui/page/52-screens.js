@@ -44,7 +44,7 @@
     if (!session || ui.screen === 'setup') return;
     if (ui.screen === 'matchEnd') return;
     if (ui.screen === 'ready' && reason !== 'focus') { releaseEverything(); return; }
-    if (ui.paused) return;
+    if (ui.paused || (net && reason !== 'user')) return; // the others do not stop
     ui.paused = true;
     ui.pauseReason = reason;
     ui.confirm = null;
@@ -60,7 +60,7 @@
     ui.confirm = null;
     releaseEverything();
     blurFocus();
-    if (ui.screen === 'play' || ui.screen === 'countdown') startCountdown();
+    if (!net && (ui.screen === 'play' || ui.screen === 'countdown')) startCountdown();
     else renderChrome();
   }
 
@@ -179,7 +179,7 @@
     show(session.backButton, ui.screen !== 'matchEnd');
     setClass(session.backButton, 'icon', !ready);
     show(session.startButton, ready);
-    show(session.pauseButton, !ready && ui.screen !== 'matchEnd');
+    show(session.pauseButton, !net && !ready && ui.screen !== 'matchEnd');
     if (session.fullButton) show(session.fullButton, !(layout && layout.kind === 'touch' && (ready || layout.barVertical)));
     setClass(session.startButton, 'waiting', ready);
   }
@@ -254,8 +254,9 @@
         el('p', 'best', panel, 'Best on this device: ' + points(session.best));
         newBest();
       }
-      panelButtons(panel, [{ label: 'Rematch', act: 'rematch', cls: 'ink', fn: rematch },
-        { label: 'Home', act: 'setup', fn: function () { if (ui.wall - ui.matchEndAt >= 600) quit(); } }]);
+      var after = [{ label: 'Home', act: 'setup', fn: function () { if (ui.wall - ui.matchEndAt >= 600) quit(); } }];
+      if (!net || !net.seat) after.unshift({ label: 'Rematch', act: 'rematch', cls: 'ink', fn: rematch });
+      panelButtons(panel, after);
     } else if (ui.confirm) {
       var restart = ui.confirm === 'restart';
       title = el('h2', '', panel, (restart ? 'Restart this match?' : 'Leave this match?'));
@@ -303,7 +304,7 @@
   function fitArgs(w, h) {
     var s = session.settings;
     return { w: w, h: h, players: s.players, kind: s.kind, arr: s.arr, safe: safeArea(), item: skillsOn(s), long: longSide(), pads: settings.pads,
-      together: together(), cols: session.cols };
+      together: together(), cols: session.cols, me: net ? net.me : null };
   }
 
   function renderSmall() {

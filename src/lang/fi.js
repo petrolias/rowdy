@@ -245,4 +245,16 @@ RowdyLang.add('fi', 'Suomi', {
   'Best on this device: {0}': 'Tämän laitteen paras: {0}',
   'Score {0}': 'Pisteet {0}',
   'Level {0}': 'Taso {0}',
+  'With friends': 'Kavereiden kanssa',
+  'Start a game': 'Aloita peli',
+  'Join a game': 'Liity peliin',
+  'Your friends tap these pictures.': 'Kaverisi napauttavat näitä kuvia.',
+  'Wait for the start.': 'Odota aloitusta.',
+  'Looking for games…': 'Etsitään pelejä…',
+  'Or tap the three pictures.': 'Tai napauta kolme kuvaa.',
+  'No game with these pictures.': 'Näillä kuvilla ei ole peliä.',
+  'That game is full.': 'Peli on täynnä.',
+  'Reload the page first.': 'Lataa ensin sivu uudelleen.',
+  'The game has ended.': 'Peli päättyi.',
+  'No connection. Check the Wi-Fi.': 'Ei yhteyttä. Tarkista Wi-Fi.'
 });

@@ -35,7 +35,7 @@
 
   function snapshot() {
     return copy({
-      v: 1, settings: settings, screen: ui.screen, stage: session ? session.settings : null,
+      v: 1, settings: settings, screen: net ? 'setup' : ui.screen, stage: session && !net ? session.settings : null,
       wins: session ? session.wins : [], scores: session ? session.scores : [], round: session ? session.round : 0,
       match: session ? session.match : null
     });

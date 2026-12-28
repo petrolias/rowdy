@@ -75,6 +75,14 @@ Then the theme says hello, everybody gets ready, and **3, 2, 1** starts the game
 
 In Beat the clock a full window puts you out too. In Together, pieces that lock into each other in the air land as one after half a second.
 
+### With friends (2 to 4 devices on one Wi-Fi)
+- Home, **With friends**: one player starts a game, the others join it. No names, no typing, no camera.
+- A game is named by three pictures out of eight. Devices on the same Wi-Fi see it listed; anyone can also tap its three pictures.
+- Each player keeps their own character; if two are the same, the later one gets the next free one.
+- The starter picks the game (Battle, Beat the clock, Hot potato, Together) and taps Play. Their last place, blocks and skills count. Nobody joins a match that has started.
+- Each device shows its own window big with its buttons and the others small; Together shows the one shared window.
+- There is no pause. Only the starter can ask for a rematch. A guest who leaves is left out; if the starter leaves, the match ends for all.
+
 ## 7. Learning
 - **How to play** opens one page with a picture of every game and every skill. A tap on one opens its card: a moving picture and one short sentence.
 - **Tutorial**: a short practice window: move, turn, slam, clear a row, use a bomb. It can be left at any time.

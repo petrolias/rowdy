@@ -14,8 +14,8 @@
     var s = session.settings, players = [];
     for (var i = 0; i < s.players; i++) players.push({ easy: s.easy[i] && !(s.solo && i === 1) }); // the computer has levels of its own
     return Engine.createMatch({
-      mode: s.mode, blocks: s.blocks, players: players, seed: newSeed(), skills: skillsOn(s),
-      handling: s.kind === 'touch' ? { das: 12, arr: 3 } : { das: 10, arr: 2 }
+      mode: s.mode, blocks: s.blocks, players: players, seed: net ? net.seed : newSeed(), skills: skillsOn(s),
+      handling: s.handling || (s.kind === 'touch' ? { das: 12, arr: 3 } : { das: 10, arr: 2 })
     });
   }
 
@@ -287,6 +287,7 @@
 
   function newRound() {
     clearLosses();
+    if (net && !net.seat) net.seed = newSeed();
     session.match = freshMatch();
     session.keyUse = [];
     session.tap = [];
@@ -302,6 +303,7 @@
       mod.squeeze.hidden = true;
     });
     paintPlace();
+    shareRound();
   }
 
   function startStage() {
@@ -320,6 +322,7 @@
 
   function quit() {
     closeSheet();
+    leaveNet();
     closeStage();
     ui.paused = false; ui.confirm = null; ui.pauseReason = null;
     show($('stage'), false);
@@ -332,6 +335,7 @@
   }
 
   function restartMatch() {
+    if (net && net.seat) return; // only the starter deals
     stopSkit();
     session.wins = session.wins.map(function () { return 0; });
     session.scores = session.scores.map(function () { return 0; });

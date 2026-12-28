@@ -245,4 +245,16 @@ RowdyLang.add('hu', 'Magyar', {
   'Best on this device: {0}': 'Legjobb ezen az eszközön: {0}',
   'Score {0}': 'Pont {0}',
   'Level {0}': 'Szint {0}',
+  'With friends': 'Barátokkal',
+  'Start a game': 'Játék indítása',
+  'Join a game': 'Csatlakozás',
+  'Your friends tap these pictures.': 'A barátaid ezekre a képekre koppintanak.',
+  'Wait for the start.': 'Várj a rajtra.',
+  'Looking for games…': 'Játékok keresése…',
+  'Or tap the three pictures.': 'Vagy koppints a három képre.',
+  'No game with these pictures.': 'Nincs játék ezekkel a képekkel.',
+  'That game is full.': 'Ez a játék megtelt.',
+  'Reload the page first.': 'Előbb töltsd újra az oldalt.',
+  'The game has ended.': 'A játék véget ért.',
+  'No connection. Check the Wi-Fi.': 'Nincs kapcsolat. Nézd meg a Wi-Fi-t.'
 });

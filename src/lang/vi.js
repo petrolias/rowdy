@@ -245,4 +245,16 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Best on this device: {0}': 'Cao nhất trên máy này: {0}',
   'Score {0}': 'Điểm {0}',
   'Level {0}': 'Cấp độ {0}',
+  'With friends': 'Chơi cùng bạn',
+  'Start a game': 'Mở trò chơi',
+  'Join a game': 'Vào trò chơi',
+  'Your friends tap these pictures.': 'Bạn bè chạm vào các hình này.',
+  'Wait for the start.': 'Chờ bắt đầu.',
+  'Looking for games…': 'Đang tìm trò chơi…',
+  'Or tap the three pictures.': 'Hoặc chạm vào ba hình.',
+  'No game with these pictures.': 'Không có trò chơi với các hình này.',
+  'That game is full.': 'Trò chơi đó đã đầy.',
+  'Reload the page first.': 'Hãy tải lại trang trước.',
+  'The game has ended.': 'Trò chơi đã kết thúc.',
+  'No connection. Check the Wi-Fi.': 'Không có kết nối. Kiểm tra Wi-Fi.'
 });

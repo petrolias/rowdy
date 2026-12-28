@@ -245,4 +245,16 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'Best on this device: {0}': '本機最高分：{0}',
   'Score {0}': '分數 {0}',
   'Level {0}': '關卡 {0}',
+  'With friends': '和朋友玩',
+  'Start a game': '開一局',
+  'Join a game': '加入遊戲',
+  'Your friends tap these pictures.': '讓朋友點這些圖片。',
+  'Wait for the start.': '等待開始。',
+  'Looking for games…': '正在找遊戲…',
+  'Or tap the three pictures.': '或者點那三張圖片。',
+  'No game with these pictures.': '沒有這些圖片的遊戲。',
+  'That game is full.': '這局已經滿了。',
+  'Reload the page first.': '請先重新整理頁面。',
+  'The game has ended.': '遊戲結束了。',
+  'No connection. Check the Wi-Fi.': '連不上線，請檢查 Wi-Fi。'
 });

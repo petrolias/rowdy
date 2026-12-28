@@ -245,4 +245,16 @@ RowdyLang.add('no', 'Norsk', {
   'Best on this device: {0}': 'Best på denne enheten: {0}',
   'Score {0}': 'Poeng {0}',
   'Level {0}': 'Nivå {0}',
+  'With friends': 'Med venner',
+  'Start a game': 'Start et spill',
+  'Join a game': 'Bli med i et spill',
+  'Your friends tap these pictures.': 'Vennene dine trykker på disse bildene.',
+  'Wait for the start.': 'Vent på start.',
+  'Looking for games…': 'Leter etter spill…',
+  'Or tap the three pictures.': 'Eller trykk på de tre bildene.',
+  'No game with these pictures.': 'Ingen spill med de bildene.',
+  'That game is full.': 'Det spillet er fullt.',
+  'Reload the page first.': 'Last inn siden på nytt først.',
+  'The game has ended.': 'Spillet er slutt.',
+  'No connection. Check the Wi-Fi.': 'Ingen forbindelse. Sjekk Wi-Fi.'
 });

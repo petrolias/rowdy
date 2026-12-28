@@ -245,4 +245,16 @@ RowdyLang.add('he', 'עברית', {
   'Best on this device: {0}': 'השיא במכשיר הזה: {0}',
   'Score {0}': 'ניקוד {0}',
   'Level {0}': 'שלב {0}',
+  'With friends': 'עם חברים',
+  'Start a game': 'התחלת משחק',
+  'Join a game': 'הצטרפות למשחק',
+  'Your friends tap these pictures.': 'החברים לוחצים על התמונות האלה.',
+  'Wait for the start.': 'מחכים להתחלה.',
+  'Looking for games…': 'מחפשים משחקים…',
+  'Or tap the three pictures.': 'או לחצו על שלוש התמונות.',
+  'No game with these pictures.': 'אין משחק עם התמונות האלה.',
+  'That game is full.': 'המשחק הזה מלא.',
+  'Reload the page first.': 'קודם טענו מחדש את הדף.',
+  'The game has ended.': 'המשחק נגמר.',
+  'No connection. Check the Wi-Fi.': 'אין חיבור. בדקו את ה-Wi-Fi.'
 });

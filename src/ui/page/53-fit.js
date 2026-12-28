@@ -10,8 +10,12 @@
     };
   }
 
-  function solve(args) { return args.together ? solveTogether(args) : solveLayout(args); }
+  function solve(args) { return args.me != null ? solveFriends(args) : args.together ? solveTogether(args) : solveLayout(args); }
   function fits(args) {
+    if (args.me != null) {
+      if (solveFriends(args).ok) return 'ok';
+      return args.kind === 'touch' && solveFriends(Object.assign({}, args, { w: args.h, h: args.w })).ok ? 'rotate' : 'none';
+    }
     if (!args.together) return fitState(args);
     if (solveTogether(args).ok) return 'ok';
     return args.kind === 'touch' && solveTogether(Object.assign({}, args, { w: args.h, h: args.w })).ok ? 'rotate' : 'none';
@@ -33,9 +37,11 @@
     setClass($('bar'), 'away', !layout.ok);
 
     var shown = layout.ok;
+    session.mods.forEach(function (mod, p) { show(mod.root, !net || layout.modules.some(function (m) { return m.p === p; })); });
     layout.modules.forEach(function (m) {
       var mod = session.mods[m.p], parts = m.parts;
       placeModule(mod, m);
+      setClass(mod.root, 'mini', !!m.mini);
       setClass(mod.root, 'flip', m.flip && !session.settings.solo); // nobody sits behind the computer
       if (!shown || !parts) return;
       show(mod.nextCanvas, !!parts.next);
@@ -60,7 +66,7 @@
         place(mod.nextCanvas, rect(parts.next.x, parts.next.y, nw, nh));
         mod.nextArt.resize(nw, nh, dpr);
       }
-      if (mod.hints) {
+      if (mod.hints && !m.mini) {
         show(mod.hints, !!parts.hints);
         setClass(mod.root, 'no-hints', !parts.hints);
         if (parts.hints) {
@@ -70,7 +76,7 @@
         }
         labelKeys(mod);
       }
-      if (mod.buttons.pad) {
+      if (mod.buttons.pad && !m.mini) {
         var split = m.arr === 'split';
         place(mod.buttons.pad, split ? rect(0, 0, m.w, m.h) : parts.pad);
         ['left', 'right'].forEach(function (name) {

@@ -245,4 +245,16 @@ RowdyLang.add('id', 'Indonesia', {
   'Best on this device: {0}': 'Terbaik di perangkat ini: {0}',
   'Score {0}': 'Skor {0}',
   'Level {0}': 'Level {0}',
+  'With friends': 'Bersama teman',
+  'Start a game': 'Mulai permainan',
+  'Join a game': 'Gabung permainan',
+  'Your friends tap these pictures.': 'Temanmu mengetuk gambar-gambar ini.',
+  'Wait for the start.': 'Tunggu mulai.',
+  'Looking for games…': 'Mencari permainan…',
+  'Or tap the three pictures.': 'Atau ketuk tiga gambarnya.',
+  'No game with these pictures.': 'Tidak ada permainan dengan gambar ini.',
+  'That game is full.': 'Permainan itu penuh.',
+  'Reload the page first.': 'Muat ulang halaman dulu.',
+  'The game has ended.': 'Permainan sudah selesai.',
+  'No connection. Check the Wi-Fi.': 'Tidak ada koneksi. Cek Wi-Fi.'
 });

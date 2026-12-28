@@ -245,4 +245,16 @@ RowdyLang.add('nl', 'Nederlands', {
   'Best on this device: {0}': 'Beste op dit apparaat: {0}',
   'Score {0}': 'Score {0}',
   'Level {0}': 'Level {0}',
+  'With friends': 'Met vrienden',
+  'Start a game': 'Start een spel',
+  'Join a game': 'Doe mee met een spel',
+  'Your friends tap these pictures.': 'Je vrienden tikken op deze plaatjes.',
+  'Wait for the start.': 'Wacht op de start.',
+  'Looking for games…': 'Spellen zoeken…',
+  'Or tap the three pictures.': 'Of tik op de drie plaatjes.',
+  'No game with these pictures.': 'Geen spel met deze plaatjes.',
+  'That game is full.': 'Dat spel is vol.',
+  'Reload the page first.': 'Herlaad eerst de pagina.',
+  'The game has ended.': 'Het spel is afgelopen.',
+  'No connection. Check the Wi-Fi.': 'Geen verbinding. Kijk naar de wifi.'
 });

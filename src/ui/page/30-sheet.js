@@ -23,6 +23,7 @@
     $('sheetCard').textContent = '';
     $('setup').inert = false;
     $('stage').inert = false;
+    if (was.type === 'friends' && net && !net.playing) leaveNet();
     if (session) {
       rebind();
       if (was.type === 'pads') relayout();

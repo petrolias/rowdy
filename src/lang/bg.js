@@ -245,4 +245,16 @@ RowdyLang.add('bg', 'Български', {
   'Best on this device: {0}': 'Най-добър на това устройство: {0}',
   'Score {0}': 'Точки {0}',
   'Level {0}': 'Ниво {0}',
+  'With friends': 'С приятели',
+  'Start a game': 'Започни игра',
+  'Join a game': 'Влез в игра',
+  'Your friends tap these pictures.': 'Приятелите ти докосват тези картинки.',
+  'Wait for the start.': 'Изчакай старта.',
+  'Looking for games…': 'Търсим игри…',
+  'Or tap the three pictures.': 'Или докосни трите картинки.',
+  'No game with these pictures.': 'Няма игра с тези картинки.',
+  'That game is full.': 'Тази игра е пълна.',
+  'Reload the page first.': 'Първо презареди страницата.',
+  'The game has ended.': 'Играта свърши.',
+  'No connection. Check the Wi-Fi.': 'Няма връзка. Провери Wi-Fi.'
 });

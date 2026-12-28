@@ -245,4 +245,16 @@ RowdyLang.add('ko', '한국어', {
   'Best on this device: {0}': '이 기기의 최고 기록: {0}',
   'Score {0}': '점수 {0}',
   'Level {0}': '레벨 {0}',
+  'With friends': '친구들과',
+  'Start a game': '게임 만들기',
+  'Join a game': '게임 들어가기',
+  'Your friends tap these pictures.': '친구들이 이 그림들을 누르면 돼요.',
+  'Wait for the start.': '시작을 기다려요.',
+  'Looking for games…': '게임 찾는 중…',
+  'Or tap the three pictures.': '또는 그림 세 개를 눌러요.',
+  'No game with these pictures.': '이 그림의 게임은 없어요.',
+  'That game is full.': '그 게임은 꽉 찼어요.',
+  'Reload the page first.': '먼저 페이지를 새로고침해요.',
+  'The game has ended.': '게임이 끝났어요.',
+  'No connection. Check the Wi-Fi.': '연결이 안 돼요. Wi-Fi를 확인해요.'
 });

@@ -245,4 +245,16 @@ RowdyLang.add('pt', 'Português', {
   'Best on this device: {0}': 'Melhor neste aparelho: {0}',
   'Score {0}': 'Pontos {0}',
   'Level {0}': 'Nível {0}',
+  'With friends': 'Com amigos',
+  'Start a game': 'Começar jogo',
+  'Join a game': 'Entrar num jogo',
+  'Your friends tap these pictures.': 'Os teus amigos tocam nestas figuras.',
+  'Wait for the start.': 'Espera pela partida.',
+  'Looking for games…': 'À procura de jogos…',
+  'Or tap the three pictures.': 'Ou toca nas três figuras.',
+  'No game with these pictures.': 'Não há jogo com essas figuras.',
+  'That game is full.': 'Esse jogo está cheio.',
+  'Reload the page first.': 'Primeiro recarrega a página.',
+  'The game has ended.': 'O jogo terminou.',
+  'No connection. Check the Wi-Fi.': 'Sem ligação. Vê o Wi-Fi.'
 });

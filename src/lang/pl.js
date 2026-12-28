@@ -245,4 +245,16 @@ RowdyLang.add('pl', 'Polski', {
   'Best on this device: {0}': 'Najlepszy na tym urządzeniu: {0}',
   'Score {0}': 'Wynik {0}',
   'Level {0}': 'Poziom {0}',
+  'With friends': 'Ze znajomymi',
+  'Start a game': 'Załóż grę',
+  'Join a game': 'Dołącz do gry',
+  'Your friends tap these pictures.': 'Znajomi stukają w te obrazki.',
+  'Wait for the start.': 'Czekaj na start.',
+  'Looking for games…': 'Szukam gier…',
+  'Or tap the three pictures.': 'Albo stuknij trzy obrazki.',
+  'No game with these pictures.': 'Nie ma gry z tymi obrazkami.',
+  'That game is full.': 'Ta gra jest pełna.',
+  'Reload the page first.': 'Najpierw odśwież stronę.',
+  'The game has ended.': 'Gra się skończyła.',
+  'No connection. Check the Wi-Fi.': 'Brak połączenia. Sprawdź Wi-Fi.'
 });
