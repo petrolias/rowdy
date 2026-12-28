@@ -141,6 +141,13 @@
     return found && found.group;
   }
 
+  // a group marked abc (countries) is listed by the name the player reads
+  function placesOf(group) {
+    var list = PLACES.filter(function (s) { return s.group === group.id; });
+    if (group.abc) list.sort(function (a, b) { return Lang.tr(a.name).localeCompare(Lang.tr(b.name), Lang.current()); });
+    return list;
+  }
+
   function choosePlace(id) {
     settings.theme = id;
     saveSettings();
@@ -169,7 +176,7 @@
     surprise.setAttribute('data-place', 'tour');
     surprise.classList.add('tour');
     hoverText(surprise, 'A new place every round');
-    PLACES.filter(function (s) { return s.group === view.tab; }).forEach(function (s) {
+    placesOf(groups.filter(function (g) { return g.id === view.tab; })[0]).forEach(function (s) {
       var b = pick(grid, s.id, settings.theme === s.id, Scenes.picture(s.id), s.name, function () { choosePlace(s.id); });
       b.setAttribute('data-place', s.id);
     });
