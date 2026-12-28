@@ -2,6 +2,12 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.10.0
+- Twenty more countries of Europe to play in: Estonia, Latvia, Lithuania, Belarus, Moldova, Russia, Albania, North Macedonia, Montenegro, Bosnia and Herzegovina, Malta, Luxembourg, Monaco, Andorra, San Marino, Vatican City, Liechtenstein, Georgia, Armenia and Azerbaijan.
+
+## 4.9.0
+- Twenty new countries to play in: Portugal, Ireland, Iceland, Norway, Sweden, Denmark, Finland, Switzerland, Austria, Poland, Czechia, Slovakia, Hungary, Romania, Bulgaria, Croatia, Slovenia, Serbia, Turkey and Ukraine.
+
 ## 4.8.8
 - Nothing: the game looks and plays the same.
 
