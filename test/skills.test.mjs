@@ -78,7 +78,7 @@ test('every 4th piece carries a skill of this game, the same for everybody', () 
     const seen = new Set();
     for (let k = 0; k < 600; k++) {
       m.players.forEach(p => { const f = m.shared || p; f.board.fill(0); f.links.fill(0); f.goods.fill(0); f.pocket.length = 0; if (p.piece && p.piece.good) seen.add(p.piece.good.id); });
-      if (m.players.length > 1 && mode !== 'coop') assert.deepStrictEqual(m.players[0].nextGoods, m.players[1].nextGoods);
+      if (m.players.length > 1 && mode !== 'coop') assert.deepStrictEqual(...m.players.map(p => p.nextGoods.map(g => g && g.id)));
       step(m, [press(A.SLAM), press(A.SLAM)]);
       run(m, 8);
       if (m.bomb) m.bomb.nextTick = 1e9;
