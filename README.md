@@ -12,6 +12,9 @@ npm test              # house rules and rules of the game
 git config core.hooksPath .githooks   # once: checks before every commit
 ```
 
+## Publishing
+The game is on Cloudflare Workers (it was on Vercel before). Cloudflare builds and publishes `main` by itself; every other branch gets its own preview address. Settings and details: [docs/agents/deploy.md](docs/agents/deploy.md).
+
 ## Documents
 | File | For |
 |---|---|

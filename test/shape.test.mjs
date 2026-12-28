@@ -72,3 +72,29 @@ test('the templates are complete and draw', () => {
   for (const x of [C.portrait('myid', 'happy'), S.facade('myid', ['myid']), S.picture('myid'), S.backdrop('myid'),
     S.winner('myid', 'myid'), S.awning('myid', 'myid', 170, 30), S.pet('myid')]) assert.ok(!/NaN|undefined/.test(x));
 });
+
+// pieces turn but never flip, so a mirrored body does not count
+test('every piece has one brick neighbour of its shape', () => {
+  const { run, win } = load(), bodies = [];
+  run('core/pieces.js');
+  const turns = cells => [0, 1, 2, 3].map(() => {
+    cells = cells.map(([x, y]) => [-y, x]);
+    const left = Math.min(...cells.map(c => c[0])), top = Math.min(...cells.map(c => c[1]));
+    return cells.map(([x, y]) => `${x - left},${y - top}`).sort().join(' ');
+  });
+  const add = win.RowdyCast.add;
+  win.RowdyCast.add = make => add(K => {
+    const drawn = [];
+    const d = make({ ...K, body: (cells, ...rest) => { drawn.push(...cells); return K.body(cells, ...rest); } });
+    if (d.group === 'brick') { d.figure('idle'); bodies.push({ id: d.id, shape: turns(drawn)[3] }); drawn.length = 0; }
+    return d;
+  });
+  for (const f of characters.filter(f => !/\/_/.test(f))) run(f);
+  const owners = win.RowdyCore.GAME.pieces.map(p => {
+    const cells = p.shape.flatMap((row, y) => [...row].flatMap((v, x) => v === 'X' ? [[x, y]] : []));
+    const found = bodies.filter(b => turns(cells).includes(b.shape));
+    assert.strictEqual(found.length, 1, `${p.name}: ${found.length} characters have this shape`);
+    return found[0].id;
+  });
+  assert.strictEqual(new Set(owners).size, bodies.length, 'no brick neighbour without a piece');
+});

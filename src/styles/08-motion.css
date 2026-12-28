@@ -36,7 +36,7 @@
 .perform[data-move=bruno] .fig { animation-name: mv-dash; }
 .perform[data-move=bruno] .arm.l { animation: wag .1s 12 alternate ease-in-out; }
 .perform[data-move=bruno] .arm.r { animation: wave-r .16s 7 alternate ease-in-out; }
-.perform[data-move=diva] .fig { animation-name: mv-sing; }
+.perform[data-move=rita] .fig { animation-name: mv-sing; }
 .perform[data-move=gus] .fig { animation-name: mv-slump; }
 .perform[data-move=lola] .fig { animation-name: mv-stretch; }
 .perform[data-move=tex] .fig { animation-name: mv-draw; }
@@ -45,6 +45,7 @@
 .perform[data-move=zizela] .fig { animation-name: mv-stretch; }
 .perform[data-move=mizabu] .fig { animation-name: mv-shimmy; }
 .perform[data-move=famimu] .fig { animation-name: mv-stomp; }
+.perform[data-move=klak] .fig { animation-name: mv-shimmy; }
 
 /* two more moves for everybody: which two is in src/ui/page/31-pick-neighbour.js */
 .perform[data-move^=x-] .fig { animation-name: mx-spin; }

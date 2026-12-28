@@ -8,10 +8,10 @@ Marks: **ours** (made for this project), **PD** (public domain or generic, free 
 | Item | Where | Mark |
 |---|---|---|
 | Game name "Rowdy Bricks", modes "Rowdy" and "Bricks" | `src/shell.html` | ours; a web search on 2026-12-28 found no game or toy of this name (not a trademark check) |
-| 22 character names: Moon, Volta, Clover, Fish, Yiayia, Robo, Yeti, Spike, Octi, Donut, Kiki, Zumzo, Bruno, Diva, Gus, Lola, Tex, Tiny, Poopy, Mizabu, Famimu, Zizela | `src/characters/` | ours (made up, or everyday words and first names) |
+| 23 character names: Moon, Volta, Clover, Fish, Yiayia, Robo, Yeti, Spike, Octi, Donut, Kiki, Zumzo, Bruno, Rita, Gus, Lola, Tex, Tiny, Poopy, Mizabu, Famimu, Zizela, Klak | `src/characters/` | ours (made up, or everyday words and first names) |
 | 49 place names (City block ... Dragon festival, and 17 countries) | `src/themes/` | PD (ordinary words) |
 | Mode, skill and screen words, and their translations | `src/modes/`, `src/skills/`, `src/lang/` | ours |
-| Portal and host names (CrazyGames, Vercel) | `docs/`, `src/platforms/` | only to say where the game is published |
+| Portal and host names (CrazyGames, Cloudflare) | `docs/`, `src/platforms/` | only to say where the game is published |
 
 ## Logos
 | Item | Where | Mark |
@@ -49,7 +49,7 @@ Licence text: [00-fonts-OFL.txt](../../src/styles/00-fonts-OFL.txt). The built p
 ## Pictures
 | Item | Where | Mark |
 |---|---|---|
-| 22 characters in three moods, drawn as code | `src/characters/`, copies in `art/characters/` | ours |
+| 23 characters in three moods, drawn as code | `src/characters/`, copies in `art/characters/` | ours |
 | 49 places: backdrop, house front, picture, pet, winner scene | `src/themes/`, copies in `art/places/` | ours |
 | Monuments and landmarks (Parthenon, pyramids and Sphinx, Eiffel Tower by day, Colosseum, Pisa tower, Westminster clock tower, Statue of Liberty, Taj Mahal, Great Wall and others) | country themes | PD subjects, our drawings |
 | Heroes, pirates, princesses, knights, mummies, zombies | places | PD (generic figures), our drawings |
