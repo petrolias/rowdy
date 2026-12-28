@@ -75,6 +75,8 @@
 
     mod.head = el('div', 'head', root);
     svg(mod.head, Art.symbol(p, 26)).classList.add('badge');
+    mod.face = el('span', 'portrait', mod.head);
+    if (Cast) mod.face.innerHTML = Cast.portrait(s.cast[p], 'idle');
     var text = el('div', 'htext', mod.head);
     var r1 = el('div', 'r1', text), r2 = el('div', 'r2', text);
     mod.rows = [text, r1, r2];
@@ -93,12 +95,18 @@
     // narrow boards have no room in the head: score and level move above the arrows
     mod.tally = el('div', 'tally', root);
     mod.tally.hidden = true;
-    mod.potSpans = [];
-    if (!together()) {
-      mod.pots = el('div', 'pots', r2);
-      for (var i = 0; i < s.rounds; i++) mod.potSpans.push(svg(mod.pots, Art.icon('pot', 17)));
-      mod.potNum = el('b', 'potnum', mod.pots);
-      mod.pots.setAttribute('role', 'img');
+    // two people against each other: the other one's score too, for who sits across
+    if (s.players === 2 && !s.solo && !together()) {
+      mod.rival = el('span', 'rival', r2);
+      svg(mod.rival, Art.symbol(1 - p, 15)).classList.add('badge', 'from' + (1 - p));
+      mod.rivalScore = el('b', '', mod.rival, '0');
+      mod.stats.push(mod.rival);
+    }
+    // one person alone: the best score to beat
+    if (s.players === 1 && !together() && !s.solo) {
+      mod.best = el('span', 'mybest', r2);
+      svg(mod.best, Art.icon('trophy', 16));
+      mod.bestNum = el('b', '', mod.best, '0');
     }
     if (s.players > 2 && !together()) {
       mod.tgt = el('div', 'tgt', r2);
@@ -330,7 +338,7 @@
     show($('setup'), true);
     ui.screen = 'setup';
     renderSetup();
-    $('play').focus({ preventScroll: true });
+    $(wayButton()).focus({ preventScroll: true });
   }
 
   function restartMatch() {

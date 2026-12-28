@@ -1,5 +1,4 @@
 RowdyLang.add('uk', 'Українська', {
-  'How to play': 'Як грати',
   'Settings': 'Налаштування',
   'Info': 'Інфо',
   'Who plays?': 'Хто грає?',
@@ -17,7 +16,6 @@ RowdyLang.add('uk', 'Українська', {
   'Countries': 'Країни',
   'Press': 'Прес',
   'Previous': 'Назад',
-  'Practice': 'Тренування',
   'Got it': 'Зрозуміло',
   'Tap an arrow to move.': 'Торкнися стрілки, щоб рухати.',
   'Now turn the piece.': 'Тепер поверни фігуру.',
@@ -160,7 +158,6 @@ RowdyLang.add('uk', 'Українська', {
   'Best on this device: {0}': 'Найкращий на цьому пристрої: {0}',
   'Score {0}': 'Рахунок {0}',
   'Level {0}': 'Рівень {0}',
-  'With friends': 'З друзями',
   'Start a game': 'Почати гру',
   'Join a game': 'Увійти в гру',
   'Your friends tap these pictures.': 'Друзі натискають ці картинки.',
@@ -171,5 +168,16 @@ RowdyLang.add('uk', 'Українська', {
   'That game is full.': 'Ця гра заповнена.',
   'Reload the page first.': 'Спочатку онови сторінку.',
   'The game has ended.': 'Гра закінчилася.',
-  'No connection. Check the Wi-Fi.': 'Немає зв’язку. Перевір Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Немає зв’язку. Перевір Wi-Fi.',
+  'Solo': 'Соло',
+  'Vs Computer': 'Проти комп’ютера',
+  'Party Play': 'Гра компанією',
+  'Link Play': 'Гра по мережі',
+  'Just you': 'Тільки ти',
+  'You against the computer': 'Ти проти комп’ютера',
+  '2 to 4 on this screen': 'Від 2 до 4 на цьому екрані',
+  'Each on their own device': 'Кожен на своєму пристрої',
+  'Tutorial': 'Навчання',
+  'Try it': 'Спробуй',
+  'How tough?': 'Наскільки складно?'
 });

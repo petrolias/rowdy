@@ -70,18 +70,27 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 - The lists are kept in this browser only (`localStorage`, key `rowdy.board`). No names, no account, nothing leaves the device.
 
 ## 6. How a game starts
-Home has one big Play button, plus Quick play, How to play, the trophy (Best scores), Settings and Info. Play opens cards, one question each, with big pictures and a Back button:
-1. **Who plays?** 1 (Alone or Together, or against the computer), 2, 3, 4 and the characters.
+Home has four big picture cards, the ways to play, then Quick play and Tutorial, and three picture buttons: the trophy (Best scores), a wrench (Settings) and a speech bubble (Info).
+
+| Card | Who plays | The first card after it asks |
+|---|---|---|
+| **Solo** | one person, no computer | the character |
+| **Vs Computer** | one person against the computer | how tough (Easy, Normal, Hard, Expert), and the character |
+| **Party Play** | 2 to 4 on one screen | how many (2, 3, 4) and the characters |
+| **Link Play** | 2 to 4 devices (below); shown only where it can work | start a game or join one |
+
+Then come the other cards, one question each, with big pictures and a Back button:
+1. **Who plays?** (the table above)
 2. **Where?** The theme, in groups.
-3. **Which game?** Battle, Beat the clock, Hot potato, Race and Together for two to four people, and for one person against the computer. One person with no computer chooses Alone or Together.
+3. **Which game?** Battle, Beat the clock, Hot potato, Race and Together for two to four people; Battle, Beat the clock, Hot potato and Race against the computer; after Solo, Alone or Together.
 4. **Which blocks?** Bricks or Rowdy. A game with numbers to pick (Race) shows them here, already marked.
 
 Then the theme says hello, everybody gets ready, and **3, 2, 1** starts the game. The last choices are remembered and marked. Rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.
 
 In Beat the clock a full window puts you out too. In Together, pieces that lock into each other in the air land as one after half a second.
 
-### With friends (2 to 4 devices on one Wi-Fi)
-- Home, **With friends**: one player starts a game, the others join it. No names, no typing, no camera.
+### Link Play (2 to 4 devices on one Wi-Fi)
+- Home, **Link Play**: one player starts a game, the others join it. No names, no typing, no camera.
 - A game is named by three pictures out of eight. Devices on the same Wi-Fi see it listed; anyone can also tap its three pictures.
 - Each player keeps their own character; if two are the same, the later one gets the next free one.
 - The starter picks the game (Battle, Beat the clock, Hot potato, Race, Together) and taps Play. Their last place, blocks, numbers and skills count. Nobody joins a match that has started.
@@ -89,8 +98,8 @@ In Beat the clock a full window puts you out too. In Together, pieces that lock 
 - There is no pause. Only the starter can ask for a rematch. A guest who leaves is left out; if the starter leaves, the match ends for all.
 
 ## 7. Learning
-- **How to play** opens one page with a picture of every game and every skill. A tap on one opens its card: a moving picture and one short sentence.
-- **Tutorial**: a short practice window: move, turn, slam, clear a row, use a bomb. It can be left at any time.
+- **Tutorial** opens one page with a picture of every game and every skill. A tap on one opens its card: a moving picture and one short sentence.
+- **Try it** (a button on that page): a short practice window: move, turn, slam, clear a row, use a bomb. It can be left at any time.
 
 ## 8. Fair play
 - The same start and the same presses always give the same game.

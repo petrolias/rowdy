@@ -1,5 +1,4 @@
 RowdyLang.add('sr', 'Српски', {
-  'How to play': 'Како се игра',
   'Settings': 'Подешавања',
   'Info': 'Инфо',
   'Who plays?': 'Ко игра?',
@@ -17,7 +16,6 @@ RowdyLang.add('sr', 'Српски', {
   'Countries': 'Земље',
   'Press': 'Преса',
   'Previous': 'Назад',
-  'Practice': 'Вежба',
   'Got it': 'Разумем',
   'Tap an arrow to move.': 'Додирни стрелицу за померање.',
   'Now turn the piece.': 'Сад окрени коцку.',
@@ -160,7 +158,6 @@ RowdyLang.add('sr', 'Српски', {
   'Best on this device: {0}': 'Најбоље на овом уређају: {0}',
   'Score {0}': 'Поени {0}',
   'Level {0}': 'Ниво {0}',
-  'With friends': 'Са друговима',
   'Start a game': 'Покрени игру',
   'Join a game': 'Уђи у игру',
   'Your friends tap these pictures.': 'Другови притисну ове сличице.',
@@ -171,5 +168,16 @@ RowdyLang.add('sr', 'Српски', {
   'That game is full.': 'Та игра је пуна.',
   'Reload the page first.': 'Прво поново учитај страницу.',
   'The game has ended.': 'Игра је готова.',
-  'No connection. Check the Wi-Fi.': 'Нема везе. Провери Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Нема везе. Провери Wi-Fi.',
+  'Solo': 'Соло',
+  'Vs Computer': 'Против рачунара',
+  'Party Play': 'Игра у друштву',
+  'Link Play': 'Повезана игра',
+  'Just you': 'Само ти',
+  'You against the computer': 'Ти против рачунара',
+  '2 to 4 on this screen': 'Од 2 до 4 на овом екрану',
+  'Each on their own device': 'Свако на свом уређају',
+  'Tutorial': 'Упутство',
+  'Try it': 'Пробај',
+  'How tough?': 'Колико тешко?'
 });

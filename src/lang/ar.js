@@ -1,5 +1,4 @@
 RowdyLang.add('ar', 'العربية', {
-  'How to play': 'طريقة اللعب',
   'Settings': 'الإعدادات',
   'Info': 'معلومات',
   'Who plays?': 'من يلعب؟',
@@ -17,7 +16,6 @@ RowdyLang.add('ar', 'العربية', {
   'Countries': 'بلدان',
   'Press': 'مكبس',
   'Previous': 'السابق',
-  'Practice': 'تدريب',
   'Got it': 'فهمت',
   'Tap an arrow to move.': 'المس سهمًا للتحرك.',
   'Now turn the piece.': 'الآن أدر القطعة.',
@@ -160,7 +158,6 @@ RowdyLang.add('ar', 'العربية', {
   'Best on this device: {0}': 'الأفضل على هذا الجهاز: {0}',
   'Score {0}': 'النقاط {0}',
   'Level {0}': 'المستوى {0}',
-  'With friends': 'مع الأصدقاء',
   'Start a game': 'ابدأ لعبة',
   'Join a game': 'انضم إلى لعبة',
   'Your friends tap these pictures.': 'أصدقاؤك يضغطون على هذه الصور.',
@@ -171,5 +168,16 @@ RowdyLang.add('ar', 'العربية', {
   'That game is full.': 'هذه اللعبة ممتلئة.',
   'Reload the page first.': 'أعد تحميل الصفحة أولاً.',
   'The game has ended.': 'انتهت اللعبة.',
-  'No connection. Check the Wi-Fi.': 'لا يوجد اتصال. تحقق من الواي فاي.'
+  'No connection. Check the Wi-Fi.': 'لا يوجد اتصال. تحقق من الواي فاي.',
+  'Solo': 'فردي',
+  'Vs Computer': 'ضد الحاسوب',
+  'Party Play': 'لعب جماعي',
+  'Link Play': 'لعب متصل',
+  'Just you': 'أنت فقط',
+  'You against the computer': 'أنت ضد الحاسوب',
+  '2 to 4 on this screen': 'من 2 إلى 4 على هذه الشاشة',
+  'Each on their own device': 'كل واحد على جهازه',
+  'Tutorial': 'دليل اللعب',
+  'Try it': 'جرّب',
+  'How tough?': 'ما مدى الصعوبة؟'
 });

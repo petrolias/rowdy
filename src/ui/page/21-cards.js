@@ -14,7 +14,7 @@
     var at = box.contains(document.activeElement) ? document.activeElement.getAttribute('data-at') : null;
     box.textContent = '';
     box.className = 'step' + step;
-    setText($('ask'), ASK[step]);
+    setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
     var dots = $('dots');
     dots.textContent = '';
     for (var i = 0; i < ASK.length; i++) el('i', i === step ? 'on' : '', dots);
@@ -43,23 +43,23 @@
   /* ---------- 1. who plays ---------- */
 
   function setPlayers(n) {
-    settings.solo = n === 1; // one person plays against the computer in the second window, or Alone, or Together
-    settings.players = Math.max(2, n);
-    if (n > 1 && gameOf(settings.mode).alone) settings.mode = firstGame('rivals');
+    settings.solo = false;
+    settings.players = n;
+    if (gameOf(settings.mode).alone) settings.mode = firstGame('rivals');
     saveSettings();
     Sound.play('ready');
     renderSetup();
   }
 
   function whoCard(box) {
-    var many = el('div', 'picks heads', box);
-    [1, 2, 3, 4].forEach(function (n) {
+    var many = wayNow() === 'party' ? el('div', 'picks heads', box) : null;
+    (many ? [2, 3, 4] : []).forEach(function (n) {
       var heads = '';
       for (var p = 0; p < n; p++) heads += head(p);
       var b = pick(many, 'players' + n, playersShown() === n, heads, String(n), function () { setPlayers(n); });
       b.setAttribute('data-players', n);
       b.classList.add('n' + n);
-      ariaLabel(b, n === 1 ? '1 player' : n + ' players');
+      ariaLabel(b, n + ' players');
     });
     var size = screenSize(), state = fitState({ w: size.w, h: size.h, players: oneNoCpu() ? 1 : settings.players, kind: settings.kind, arr: settings.arr,
       safe: safeArea(), item: settings.skills, long: longSide() });
@@ -71,14 +71,13 @@
     seatsBox.style.setProperty('--n', shown);
     for (var p = 0; p < shown; p++) seatCard(seatsBox, p);
 
-    if (settings.solo) {
+    if (wayNow() === 'cpu') {
       var levels = el('div', 'levels', box);
-      ['none'].concat(window.RowdyBot.LEVELS).forEach(function (level) {
-        var name = level === 'none' ? 'Alone' : level.charAt(0).toUpperCase() + level.slice(1);
-        var b = pick(levels, 'cpu' + level, settings.cpu === level, level === 'none' ? head(0) : levelFace(level), name, function () {
+      window.RowdyBot.LEVELS.forEach(function (level) {
+        var name = level.charAt(0).toUpperCase() + level.slice(1);
+        var b = pick(levels, 'cpu' + level, settings.cpu === level, levelFace(level), name, function () {
           settings.cpu = level;
-          if (level === 'none' && !gameOf(settings.mode).together) settings.mode = firstGame('alone');
-          if (level !== 'none' && !gameOf(settings.mode).rivals) settings.mode = firstGame('rivals');
+          if (!gameOf(settings.mode).rivals) settings.mode = firstGame('rivals');
           saveSettings();
           renderSetup();
         });

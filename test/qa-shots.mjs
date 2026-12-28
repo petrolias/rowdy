@@ -16,7 +16,7 @@ for (const [w,h] of sizes) for (const n of [2,3,4]) for (const mode of ['clock']
   const hits = await page.evaluate(() => {
     const res = [];
     const btns = [...document.querySelectorAll('#bar button')].filter((e) => !e.hidden);
-    const parts = [...document.querySelectorAll('.mod .head .badge, .mod .head .name, .mod .head .pots, .mod .tgt, .mod .next, .mod .awning, .mod .ctl')];
+    const parts = [...document.querySelectorAll('.mod .head .badge, .mod .head .name, .mod .tgt, .mod .next, .mod .awning, .mod .ctl')];
     for (const x of btns) { const a = x.getBoundingClientRect();
       for (const y of parts) { const r = y.getBoundingClientRect();
         if (!r.width) continue;

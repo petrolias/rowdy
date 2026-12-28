@@ -1,5 +1,4 @@
 RowdyLang.add('vi', 'Tiếng Việt', {
-  'How to play': 'Cách chơi',
   'Settings': 'Cài đặt',
   'Info': 'Thông tin',
   'Who plays?': 'Ai chơi?',
@@ -17,7 +16,6 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Countries': 'Các nước',
   'Press': 'Máy ép',
   'Previous': 'Trước',
-  'Practice': 'Tập chơi',
   'Got it': 'Đã hiểu',
   'Tap an arrow to move.': 'Chạm mũi tên để di chuyển.',
   'Now turn the piece.': 'Giờ xoay mảnh.',
@@ -160,7 +158,6 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Best on this device: {0}': 'Cao nhất trên máy này: {0}',
   'Score {0}': 'Điểm {0}',
   'Level {0}': 'Cấp độ {0}',
-  'With friends': 'Chơi cùng bạn',
   'Start a game': 'Mở trò chơi',
   'Join a game': 'Vào trò chơi',
   'Your friends tap these pictures.': 'Bạn bè chạm vào các hình này.',
@@ -171,5 +168,16 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'That game is full.': 'Trò chơi đó đã đầy.',
   'Reload the page first.': 'Hãy tải lại trang trước.',
   'The game has ended.': 'Trò chơi đã kết thúc.',
-  'No connection. Check the Wi-Fi.': 'Không có kết nối. Kiểm tra Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Không có kết nối. Kiểm tra Wi-Fi.',
+  'Solo': 'Chơi một mình',
+  'Vs Computer': 'Đấu với máy',
+  'Party Play': 'Chơi tiệc',
+  'Link Play': 'Chơi liên kết',
+  'Just you': 'Chỉ mình bạn',
+  'You against the computer': 'Bạn đấu với máy',
+  '2 to 4 on this screen': '2 đến 4 người trên màn hình này',
+  'Each on their own device': 'Mỗi người một thiết bị',
+  'Tutorial': 'Hướng dẫn',
+  'Try it': 'Thử xem',
+  'How tough?': 'Khó cỡ nào?'
 });

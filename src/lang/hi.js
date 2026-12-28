@@ -1,5 +1,4 @@
 RowdyLang.add('hi', 'हिन्दी', {
-  'How to play': 'कैसे खेलें',
   'Settings': 'सेटिंग',
   'Info': 'जानकारी',
   'Who plays?': 'कौन खेलेगा?',
@@ -17,7 +16,6 @@ RowdyLang.add('hi', 'हिन्दी', {
   'Countries': 'देश',
   'Press': 'प्रेस',
   'Previous': 'पिछला',
-  'Practice': 'अभ्यास',
   'Got it': 'समझ गया',
   'Tap an arrow to move.': 'हिलाने के लिए तीर दबाओ।',
   'Now turn the piece.': 'अब टुकड़ा घुमाओ।',
@@ -160,7 +158,6 @@ RowdyLang.add('hi', 'हिन्दी', {
   'Best on this device: {0}': 'इस डिवाइस पर सबसे अच्छा: {0}',
   'Score {0}': 'स्कोर {0}',
   'Level {0}': 'लेवल {0}',
-  'With friends': 'दोस्तों के साथ',
   'Start a game': 'खेल शुरू करो',
   'Join a game': 'खेल में शामिल हो',
   'Your friends tap these pictures.': 'तुम्हारे दोस्त ये तस्वीरें दबाएँ।',
@@ -171,5 +168,16 @@ RowdyLang.add('hi', 'हिन्दी', {
   'That game is full.': 'यह खेल भर गया है।',
   'Reload the page first.': 'पहले पेज दोबारा खोलो।',
   'The game has ended.': 'खेल ख़त्म हो गया।',
-  'No connection. Check the Wi-Fi.': 'कनेक्शन नहीं है। वाई-फ़ाई देखो।'
+  'No connection. Check the Wi-Fi.': 'कनेक्शन नहीं है। वाई-फ़ाई देखो।',
+  'Solo': 'अकेले',
+  'Vs Computer': 'कंप्यूटर से',
+  'Party Play': 'पार्टी खेल',
+  'Link Play': 'लिंक खेल',
+  'Just you': 'सिर्फ़ तुम',
+  'You against the computer': 'तुम बनाम कंप्यूटर',
+  '2 to 4 on this screen': 'इस स्क्रीन पर 2 से 4',
+  'Each on their own device': 'हर कोई अपने डिवाइस पर',
+  'Tutorial': 'ट्यूटोरियल',
+  'Try it': 'आज़माओ',
+  'How tough?': 'कितना कठिन?'
 });

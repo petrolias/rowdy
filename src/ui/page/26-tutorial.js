@@ -37,7 +37,7 @@
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card tutorial';
-    el('h2', 'sr', card, 'Practice').id = 'sheetTitle';
+    el('h2', 'sr', card, 'Try it').id = 'sheetTitle';
     var t = tut = { match: practiceMatch(), step: 0, pressed: 0, use: null, wait: 0, acc: 0, last: null, sheet: sheet, buttons: {} };
     t.win = el('div', 'tut-win', card);
     t.canvas = el('canvas', '', t.win);

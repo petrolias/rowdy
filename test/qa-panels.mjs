@@ -12,7 +12,7 @@ const check = (page) => page.evaluate(() => {
   }
   // head items inside one module must not sit on each other
   if (veil.hidden) for (const m of document.querySelectorAll('.mod')) {
-    const list = [...m.querySelectorAll('.head .badge, .head .name, .head .pots, .head .points, .head .tgt, .next')].filter((e) => e.getBoundingClientRect().width && !e.closest('.tgt .tgtsym'));
+    const list = [...m.querySelectorAll('.head .badge, .head .name, .head .points, .head .tgt, .next')].filter((e) => e.getBoundingClientRect().width && !e.closest('.tgt .tgtsym'));
     const rs = list.map((e) => [e.getAttribute('class'), e.getBoundingClientRect()]);
     for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) {
       const a = rs[i][1], c = rs[j][1];

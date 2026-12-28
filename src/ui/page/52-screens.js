@@ -246,9 +246,6 @@
           var row = el('div', 'row p' + p, score);
           svg(row, Art.symbol(p, 18)).classList.add('badge');
           el('b', '', row, who(p));
-          var pots = el('span', 'pots', row);
-          for (var i = 0; i < session.settings.rounds; i++) svg(pots, Art.icon(i < n ? 'bloom' : 'pot', 17));
-          ariaLabel(pots, n + ' rounds won');
           el('span', 'points', row, points(session.scores[p]));
         });
         el('p', 'best', panel, 'Best on this device: ' + points(session.best));

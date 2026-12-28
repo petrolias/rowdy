@@ -1,5 +1,4 @@
 RowdyLang.add('id', 'Indonesia', {
-  'How to play': 'Cara bermain',
   'Settings': 'Pengaturan',
   'Info': 'Info',
   'Who plays?': 'Siapa yang main?',
@@ -17,7 +16,6 @@ RowdyLang.add('id', 'Indonesia', {
   'Countries': 'Negara',
   'Press': 'Pres',
   'Previous': 'Sebelumnya',
-  'Practice': 'Latihan',
   'Got it': 'Mengerti',
   'Tap an arrow to move.': 'Ketuk panah untuk bergerak.',
   'Now turn the piece.': 'Sekarang putar kepingnya.',
@@ -160,7 +158,6 @@ RowdyLang.add('id', 'Indonesia', {
   'Best on this device: {0}': 'Terbaik di perangkat ini: {0}',
   'Score {0}': 'Skor {0}',
   'Level {0}': 'Level {0}',
-  'With friends': 'Bersama teman',
   'Start a game': 'Mulai permainan',
   'Join a game': 'Gabung permainan',
   'Your friends tap these pictures.': 'Temanmu mengetuk gambar-gambar ini.',
@@ -171,5 +168,16 @@ RowdyLang.add('id', 'Indonesia', {
   'That game is full.': 'Permainan itu penuh.',
   'Reload the page first.': 'Muat ulang halaman dulu.',
   'The game has ended.': 'Permainan sudah selesai.',
-  'No connection. Check the Wi-Fi.': 'Tidak ada koneksi. Cek Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Tidak ada koneksi. Cek Wi-Fi.',
+  'Solo': 'Solo',
+  'Vs Computer': 'Lawan Komputer',
+  'Party Play': 'Main Pesta',
+  'Link Play': 'Main Terhubung',
+  'Just you': 'Hanya kamu',
+  'You against the computer': 'Kamu lawan komputer',
+  '2 to 4 on this screen': '2 sampai 4 di layar ini',
+  'Each on their own device': 'Masing-masing di perangkatnya',
+  'Tutorial': 'Tutorial',
+  'Try it': 'Coba',
+  'How tough?': 'Seberapa sulit?'
 });

@@ -34,20 +34,26 @@
   }
 
   // one module for keyboard play
-  function keysParts(mw, cell, hintsH, headH, awnH, sillH, pocketH, side) {
+  var PANEL = 124, PANEL_H = 276; // the card beside a board: character, level, score, next pieces
+  function keysParts(mw, cell, hintsH, headH, awnH, sillH, pocketH, side, panel) {
     var bw = COLS * cell + 2 * FRAME, bh = ROWS * cell + 2 * FRAME;
-    var bx = Math.floor((mw - bw - side) / 2);
+    var bx = Math.floor((mw - bw - side - (panel ? PANEL : 0)) / 2) + (panel === 'left' ? PANEL : 0);
     var nw = Math.min(72, Math.floor(mw * 0.3)), top = headH + awnH;
     var parts = {
       head: rect(0, 0, mw - nw - 4, headH),
       next: rect(mw - nw, 2, nw, headH - 6),
       awning: rect(bx, headH, Math.min(mw, bw), awnH),
       win: rect(bx, top, bw, bh),
-      sill: rect(Math.max(0, bx - 4), top + bh, Math.min(mw, bw + 8), sillH)
+      sill: rect(Math.max(0, bx - 4), top + bh, Math.min(mw - Math.max(0, bx - 4), bw + 8), sillH)
     };
     if (pocketH) parts.pocket = rect(Math.floor((mw - Math.min(164, mw)) / 2), top + bh + sillH + 2, Math.min(164, mw), pocketH - 4);
     if (side) parts.pocket = rect(bx + bw + 4, top, side - 4, Math.min(bh, 3 * side));
     if (hintsH) parts.hints = rect(0, top + bh + sillH + pocketH, mw, hintsH);
+    if (panel) {
+      var px = panel === 'left' ? bx - PANEL : bx + bw + side + 8, high = Math.min(PANEL_H, bh);
+      parts.head = rect(px + 4, top + 4, PANEL - 16, high - 68);
+      parts.next = rect(px + 8, top + high - 62, PANEL - 24, 56);
+    }
     return parts;
   }
 
@@ -63,14 +69,15 @@
     var byW = Math.floor((mwMax - 12) / COLS);
 
     // roomy first, then thinner head, awning and sill for short windows
-    function fit(headH, awnH, sillH, side) {
+    function fit(headH, awnH, sillH, side, panel) {
       var pocketH = item && !side ? (headH < 48 ? 34 : 46) : 0, best = null, variants = [96, 52, 0];
       for (var i = 0; i < variants.length; i++) {
         var hints = variants[i];
         if (hints === 96 && mwMax < 132) continue;
         if (hints === 52 && mwMax < 216) continue;
         var byH = Math.floor((rowH - headH - awnH - sillH - pocketH - 2 * FRAME - hints) / ROWS);
-        var cand = { cell: Math.min(byH, side ? Math.floor((mwMax - 12 - side) / COLS) : byW, 36), hints: hints, headH: headH, awnH: awnH, sillH: sillH, pocketH: pocketH, side: side || 0 };
+        var wide = side || panel ? Math.floor((mwMax - 12 - (side || 0) - (panel ? PANEL : 0)) / COLS) : byW;
+        var cand = { cell: Math.min(byH, wide, 36), hints: hints, headH: headH, awnH: awnH, sillH: sillH, pocketH: pocketH, side: side || 0 };
         if (cand.cell >= 13) return cand;
         if (!best || cand.cell > best.cell) best = cand;
       }
@@ -82,8 +89,16 @@
     // a window too short for a row of slots gets them in a column beside the board
     if (f.cell < MIN_CELL && item) f = fit(36, 18, 6, 34);
 
+    // one or two people: a card beside each board, where that costs the blocks nothing
+    var panel = false;
+    if (n <= 2) {
+      mwMax = Math.max(1, Math.min(340 + PANEL, Math.floor((availW - gap * (cols - 1)) / cols)));
+      var beside = fit(0, 30, 12, 0, true);
+      if (beside.cell >= Math.max(14, f.cell) && ROWS * beside.cell >= 190) { f = beside; panel = true; }
+      else mwMax = Math.max(1, Math.min(340, Math.floor((availW - gap * (cols - 1)) / cols)));
+    }
     var cell = Math.max(1, f.cell);
-    var mw = Math.min(mwMax, Math.max(cell * COLS + 12 + f.side, 260, item ? 164 : 0));
+    var mw = Math.min(mwMax, Math.max(cell * COLS + 12 + f.side + (panel ? PANEL : 0), 260, item ? 164 : 0));
     var mh = f.headH + f.awnH + ROWS * cell + 2 * FRAME + f.sillH + f.pocketH + f.hints;
     var totalH = rows * mh + gap * (rows - 1);
     var y0 = top + Math.max(0, Math.floor((availH - totalH) / 2));
@@ -91,10 +106,20 @@
       var rowW = s.rowCount * mw + (s.rowCount - 1) * gap;
       var m = rect(padL + Math.floor((availW - rowW) / 2) + s.col * (mw + gap), y0 + s.row * (mh + gap), mw, mh);
       m.p = p; m.flip = s.flip; m.arr = 'keys'; m.cell = cell;
-      m.parts = keysParts(mw, cell, f.hints, f.headH, f.awnH, f.sillH, f.pocketH, f.side);
+      // side by side the two cards meet in the middle of the screen; else each card is on its owner's right
+      var at = panel ? (arr === 'row' && n === 2 && p === 1 ? 'left' : 'right') : null;
+      m.parts = keysParts(mw, cell, f.hints, f.headH, f.awnH, f.sillH, f.pocketH, f.side, at);
+      if (panel) m.panel = at;
       return m;
     });
-    return { ok: f.cell >= MIN_CELL, kind: 'keys', arr: arr, cell: cell, w: w, h: h, bar: bar, barVertical: false, modules: modules };
+    var level = null;
+    if (panel && arr === 'row' && n === 2) {
+      var a = modules[0], head = a.parts.head, low = a.parts.next.y + a.parts.next.h;
+      var mid = Math.round((a.x + a.w + modules[1].x) / 2);
+      level = rect(mid - 56, a.y + low + 14, 112, 34);
+      if (head.h < 90) level = null;
+    }
+    return { level: level, ok: f.cell >= MIN_CELL, kind: 'keys', arr: arr, cell: cell, w: w, h: h, bar: bar, barVertical: false, modules: modules };
   }
 
   // Where a player's touch buttons go. The arrows take the bottom of one side with one button above them (near);

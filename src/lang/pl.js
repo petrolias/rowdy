@@ -1,5 +1,4 @@
 RowdyLang.add('pl', 'Polski', {
-  'How to play': 'Jak grać',
   'Settings': 'Ustawienia',
   'Info': 'Informacje',
   'Who plays?': 'Kto gra?',
@@ -17,7 +16,6 @@ RowdyLang.add('pl', 'Polski', {
   'Countries': 'Kraje',
   'Press': 'Prasa',
   'Previous': 'Wstecz',
-  'Practice': 'Ćwiczenie',
   'Got it': 'Rozumiem',
   'Tap an arrow to move.': 'Stuknij strzałkę, żeby przesunąć.',
   'Now turn the piece.': 'Teraz obróć klocek.',
@@ -160,7 +158,6 @@ RowdyLang.add('pl', 'Polski', {
   'Best on this device: {0}': 'Najlepszy na tym urządzeniu: {0}',
   'Score {0}': 'Wynik {0}',
   'Level {0}': 'Poziom {0}',
-  'With friends': 'Ze znajomymi',
   'Start a game': 'Załóż grę',
   'Join a game': 'Dołącz do gry',
   'Your friends tap these pictures.': 'Znajomi stukają w te obrazki.',
@@ -171,5 +168,16 @@ RowdyLang.add('pl', 'Polski', {
   'That game is full.': 'Ta gra jest pełna.',
   'Reload the page first.': 'Najpierw odśwież stronę.',
   'The game has ended.': 'Gra się skończyła.',
-  'No connection. Check the Wi-Fi.': 'Brak połączenia. Sprawdź Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Brak połączenia. Sprawdź Wi-Fi.',
+  'Solo': 'Solo',
+  'Vs Computer': 'Z komputerem',
+  'Party Play': 'Gra w grupie',
+  'Link Play': 'Gra przez sieć',
+  'Just you': 'Tylko ty',
+  'You against the computer': 'Ty kontra komputer',
+  '2 to 4 on this screen': 'Od 2 do 4 na tym ekranie',
+  'Each on their own device': 'Każdy na swoim urządzeniu',
+  'Tutorial': 'Samouczek',
+  'Try it': 'Spróbuj',
+  'How tough?': 'Jak trudno?'
 });

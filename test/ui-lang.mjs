@@ -25,12 +25,12 @@ for (const [w, h, touch] of [[390, 700, true], [1280, 800, false], [844, 390, tr
     out = out.concat(await views());
     await page.click('#openInfo'); out = out.concat(await views()); await page.keyboard.press('Escape');
     await page.click('#openHow'); out = out.concat(await views()); await page.click('[data-how=boomerang]'); out = out.concat(await views()); await page.keyboard.press('Escape');
-    await page.click('#play'); out = out.concat(await views()); await page.click('#next'); out = out.concat(await views());
+    await page.click('#wayCpu'); out = out.concat(await views()); await page.click('#next'); out = out.concat(await views());
     await page.click('.pick[data-place=city]'); out = out.concat(await views()); await page.click('[data-game=battle]'); out = out.concat(await views());
     await page.click('#back'); await page.click('#back'); await page.click('#back'); await page.click('#back');
     ok(!out.length, tag + code + ' too long: ' + out.join(' | '));
     if (code !== 'en') {
-      const left = await R(() => [...document.querySelectorAll('#home .btn')].map(e => e.textContent.trim()).filter(t => ['Play', 'How to play', 'Settings'].includes(t)));
+      const left = await R(() => [...document.querySelectorAll('#home .btn')].map(e => e.textContent.trim()).filter(t => ['Quick play', 'Just you'].includes(t)));
       ok(!left.length, tag + code + ' still English: ' + left);
       await R(k => { const r = window.__rowdy; r.manual(true); r.start({ players: 2, solo: true, kind: k, mode: 'battle' }); r.tick(2); document.querySelector('#bar .start').dispatchEvent(new MouseEvent('click', { detail: 0 })); r.tick(260); }, touch ? 'touch' : 'keys');
       const wide = () => R(() => [...document.querySelectorAll('#stage .ctl .lbl, #panel .btn, #stage .key + .what, #bar .btn')].filter(e => e.offsetWidth && (e.scrollWidth > e.clientWidth + 3 && getComputedStyle(e).display !== 'inline' || e.getBoundingClientRect().right > innerWidth + 1)).map(e => e.textContent.slice(0, 24)));
@@ -43,16 +43,16 @@ for (const [w, h, touch] of [[390, 700, true], [1280, 800, false], [844, 390, tr
     }
   }
   await pickLanguage('en');
-  ok(await R(() => document.querySelector('#play').textContent) === 'Play' && english.includes('Play'), tag + 'back to English');
+  ok(await R(() => document.querySelector('#waySolo b').textContent) === 'Solo', tag + 'back to English');
   if (codes.includes('ja')) { await pickLanguage('ja'); await page.reload(); ok(await R(() => document.documentElement.lang) === 'ja', tag + 'remembered'); }
   ok(!errs.length, tag + 'errors ' + errs.join(' / '));
   await ctx.close();
 }
 // the neighbours move: in the street, on their card, when chosen
-{ const { page, ctx } = await open(b, 1280, 800);
+{ const { page, ctx } = await open(b, 1280, 1100); // tall: the street is on Home
   await page.locator('#facade .lodger').first().click(); ok(await page.locator('#facade .lodger.perform').count() === 1, 'the one tapped in the street moves');
   await page.waitForTimeout(1400); ok(await page.locator('#facade .perform').count() === 0, 'and settles');
-  await page.click('#play');
+  await page.click('#wayCpu');
   for (const id of await page.evaluate(() => RowdyCast.LIST.map(c => c.id))) {
     await page.locator('.who-card').first().click(); await page.locator(`.face-pick[data-id=${id}]`).click();
     const move = await page.evaluate(id => { const f = document.querySelector(`.face-pick[data-id=${id}] .face.perform[data-move] .fig, .face.perform[data-move=${id}] .fig`); return f ? getComputedStyle(f).animationName : ''; }, id);

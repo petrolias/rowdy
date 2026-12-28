@@ -46,6 +46,10 @@
       if (!shown || !parts) return;
       show(mod.nextCanvas, !!parts.next);
       place(mod.head, parts.head);
+      setClass(mod.head, 'panel', !!m.panel);
+      setClass(mod.head, 'shared-level', !!layout.level);
+      setClass(mod.root, 'with-rival', !!mod.rival && layout.arr === 'facing');
+      placePlate(mod, m);
       show(mod.tally, !!parts.tally);
       if (parts.tally) {
         place(mod.tally, parts.tally);
@@ -93,6 +97,15 @@
       placeModule(shared, Object.assign({ arr: 'together', cell: layout.cell }, layout.shared));
       placeScreen(shared, layout.shared.parts, layout.cell, dpr);
     }
+    var chip = $('midLevel');
+    if (!chip) {
+      chip = el('div', '', $('mods'));
+      chip.id = 'midLevel';
+      el('small', '', chip, 'Level ');
+      el('b', '', chip, '1');
+    }
+    show(chip, !!layout.level && shown);
+    if (layout.level) place(chip, layout.level);
     forgetDrawn();
     paintFloor(w, h);
 
@@ -117,6 +130,21 @@
       show($('toast'), true);
       session.toastUntil = ui.wall + 5000;
     } else show($('toast'), false);
+  }
+
+  // the white card behind the head and the next pieces, where the two stand together
+  function placePlate(mod, m) {
+    var h = m.parts.head, n = m.parts.next;
+    if (!mod.plate) { mod.plate = el('div', 'plate', mod.root); mod.root.insertBefore(mod.plate, mod.root.firstChild); }
+    var beside = n && Math.abs(n.y - h.y) < 8 && Math.min(Math.abs(n.x - h.x - h.w), Math.abs(h.x - n.x - n.w)) < 10;
+    var one = m.panel || beside;
+    setClass(mod.root, 'carded', !one);
+    show(mod.plate, !!one);
+    if (!one) return;
+    var x = Math.min(h.x, n.x), y = Math.min(h.y, n.y);
+    var right = Math.max(h.x + h.w, n.x + n.w), low = Math.max(h.y + h.h, n.y + n.h);
+    var pad = m.panel ? 4 : 0;
+    place(mod.plate, rect(x - pad, y - pad, right - x + 2 * pad, low - y + 2 * pad));
   }
 
   function placeModule(mod, m) {

@@ -40,4 +40,4 @@ Keep those calls one line each; new logic goes in `src/friends/`.
 
 Tests: `test/hub.test.mjs`, `test/ui-friends.mjs`.
 
-How it is built: [ARCHITECTURE.md](../tech/ARCHITECTURE.md). What the players see: [RULES.md](../game/RULES.md), "With friends".
+How it is built: [ARCHITECTURE.md](../tech/ARCHITECTURE.md). What the players see: [RULES.md](../game/RULES.md), "Link Play".

@@ -86,7 +86,7 @@
     if (!sheet || sheet.type !== 'friends') return;
     var card = $('sheetCard'), top = card.scrollTop;
     card.textContent = '';
-    el('h2', '', card, 'With friends').id = 'sheetTitle';
+    el('h2', '', card, 'Link Play').id = 'sheetTitle';
     if (net.note) el('p', 'note', card, net.note).setAttribute('role', 'status');
     function big(label, cls, act, fn) {
       var b = button('btn wide ' + cls, card, label);

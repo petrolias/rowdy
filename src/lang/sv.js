@@ -1,5 +1,4 @@
 RowdyLang.add('sv', 'Svenska', {
-  'How to play': 'Så spelar du',
   'Settings': 'Inställningar',
   'Info': 'Info',
   'Who plays?': 'Vem spelar?',
@@ -17,7 +16,6 @@ RowdyLang.add('sv', 'Svenska', {
   'Countries': 'Länder',
   'Press': 'Press',
   'Previous': 'Föregående',
-  'Practice': 'Övning',
   'Got it': 'Jag förstår',
   'Tap an arrow to move.': 'Tryck på en pil för att flytta.',
   'Now turn the piece.': 'Vrid nu biten.',
@@ -160,7 +158,6 @@ RowdyLang.add('sv', 'Svenska', {
   'Best on this device: {0}': 'Bäst på den här enheten: {0}',
   'Score {0}': 'Poäng {0}',
   'Level {0}': 'Nivå {0}',
-  'With friends': 'Med kompisar',
   'Start a game': 'Starta ett spel',
   'Join a game': 'Gå med i ett spel',
   'Your friends tap these pictures.': 'Dina kompisar trycker på de här bilderna.',
@@ -171,5 +168,16 @@ RowdyLang.add('sv', 'Svenska', {
   'That game is full.': 'Det spelet är fullt.',
   'Reload the page first.': 'Ladda om sidan först.',
   'The game has ended.': 'Spelet är slut.',
-  'No connection. Check the Wi-Fi.': 'Ingen anslutning. Kolla Wi-Fi.'
+  'No connection. Check the Wi-Fi.': 'Ingen anslutning. Kolla Wi-Fi.',
+  'Solo': 'Solo',
+  'Vs Computer': 'Mot datorn',
+  'Party Play': 'Festspel',
+  'Link Play': 'Länkat spel',
+  'Just you': 'Bara du',
+  'You against the computer': 'Du mot datorn',
+  '2 to 4 on this screen': '2 till 4 på den här skärmen',
+  'Each on their own device': 'Var och en på sin enhet',
+  'Tutorial': 'Handledning',
+  'Try it': 'Prova',
+  'How tough?': 'Hur svårt?'
 });

@@ -38,7 +38,7 @@
 
   function renderHud(mod) {
     var m = session.match, pl = m.players[mod.p], c = mod.cache, shared = m.shared;
-    var wins = session.wins[mod.p], refit = false;
+    var refit = false;
     var won = shared ? m.score : pl.score, score = points(won);
     // yellow for a moment, only when the number goes up
     if (won > mod.lastScore) mod.wonUntil = ui.clock + WON_MS;
@@ -51,6 +51,9 @@
       mod.score.textContent = score;
     }
     var faster = session.fasterUntil > ui.clock;
+    // one level for all sits between the boards, when there is room; a level of one's own stays on the card
+    var between = !!layout.level && !pl.goal;
+    if (mod.head.classList.contains('shared-level') !== between) { setClass(mod.head, 'shared-level', between); refit = true; }
     // a player with a level of their own shows it with the level to reach
     var shown = pl.goal ? pl.level + '/' + pl.goal : String((m.level || 0) + 1);
     var level = shown + (faster ? '!' : '');
@@ -62,12 +65,13 @@
       setClass(mod.level, 'is-faster', faster);
     }
     renderPocket(mod);
-    if (mod.pots && c.wins !== wins) {
-      c.wins = wins;
-      refit = true;
-      mod.potSpans.forEach(function (span, i) { span.innerHTML = Art.icon(i < wins ? 'bloom' : 'pot', 17); });
-      mod.potNum.textContent = wins + '/' + session.settings.rounds;
-      ariaLabel(mod.pots, wins + ' of ' + session.settings.rounds + ' rounds won');
+    if (mod.rival) {
+      var other = points(m.players[1 - mod.p].score);
+      if (c.rival !== other) { c.rival = other; refit = true; mod.rivalScore.textContent = other; }
+    }
+    if (mod.best) {
+      var best = points(Math.max(session.best || 0, won));
+      if (c.best !== best) { c.best = best; refit = true; mod.bestNum.textContent = best; }
     }
     if (mod.tgt) {
       var t = pl.alive && pl.target !== null ? pl.target : -1;
@@ -101,9 +105,11 @@
   }
 
   // drop things from the head until what is left fits
-  var SQUEEZE = ['compact', 'shortlv', 'nobadge', 'tinypots', 'notgt', 'nopots', 'noname', 'smallscore', 'nolevel'];
+  var SQUEEZE = ['compact', 'shortlv', 'nobadge', 'notgt', 'noname', 'smallscore', 'norival', 'nolevel'];
   function fitHead(mod) {
     var head = mod.head;
+    // a card beside the board has room for everything, one thing on a line
+    if (head.classList.contains('panel')) { SQUEEZE.forEach(function (c) { head.classList.remove(c); }); return; }
     SQUEEZE.forEach(function (c) { head.classList.remove(c); });
     if (mod.level.parentNode === mod.r1) mod.r2.insertBefore(mod.level, mod.stats[0].nextSibling);
     function over() {
@@ -129,6 +135,11 @@
       view = Object.assign({}, m, { players: m.players.map(function (pl) { return Object.assign({}, pl, { piece: null }); }) });
     }
     session.mods.forEach(renderHud);
+    var level = $('midLevel');
+    if (level) {
+      show(level, !!layout.level && !m.players[0].goal);
+      setText(level.querySelector('b'), String((m.level || 0) + 1));
+    }
     session.screens.forEach(function (mod) {
       renderOver(mod);
       var field = m.shared || m.players[mod.p];
