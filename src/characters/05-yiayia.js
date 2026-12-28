@@ -4,7 +4,7 @@ RowdyCast.add(function (K) {
   'use strict';
   var P = K.P, L = K.L, R = K.R, C = K.C, G = K.G, body = K.body, arm = K.arm, limb = K.limb, eyes = K.eyes, mouth = K.mouth, cheeks = K.cheeks, tear = K.tear, INK = K.INK, WHITE = K.WHITE;
   return {
-    id: 'yiayia', name: 'Yiayia',
+    id: 'yiayia', name: 'Yiayia', group: 'brick',
     color: '#7A3E8E', light: '#9E62B3', ink: WHITE, pattern: 'checks', // the card and the awning
     symbol: 'M1.5 15.5C1.5 11.5 5 10.2 8.5 10C11 6 16 4 19.5 7C23 10 23 14 22.5 16.5H1.5ZM11.5 10.6C13.5 8.4 16.5 7.8 18.6 9.4C16.5 11.4 13.6 11.8 11.5 10.6ZM1.5 18.5H22.5V21.5H1.5Z',
     figure: function (mood) {

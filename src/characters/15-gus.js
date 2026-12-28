@@ -4,7 +4,7 @@ RowdyCast.add(function (K) {
   'use strict';
   var P = K.P, L = K.L, R = K.R, C = K.C, G = K.G, body = K.body, arm = K.arm, limb = K.limb, eyes = K.eyes, mouth = K.mouth, tear = K.tear, INK = K.INK, WHITE = K.WHITE;
   return {
-    id: 'gus', name: 'Gus',
+    id: 'gus', name: 'Gus', group: 'brick',
     color: '#C9B458', light: '#E8DA97', ink: INK, pattern: 'checks', // the card and the awning
     symbol: 'M4.5 10V7Q4.5 4 7.5 4H16.5Q19.5 4 19.5 7V10H20Q23 10 23 13V19H20.5V21.5H17.5V19H6.5V21.5H3.5V19H1V13Q1 10 4 10ZM7 8.5V14H17V8.5Q17 6.5 15 6.5H9Q7 6.5 7 8.5Z',
     figure: function (mood) {

@@ -4,7 +4,7 @@ RowdyCast.add(function (K) {
   'use strict';
   var P = K.P, L = K.L, C = K.C, E = K.E, G = K.G, body = K.body, limb = K.limb, eyes = K.eyes, mouth = K.mouth, cheeks = K.cheeks, tear = K.tear, INK = K.INK, WHITE = K.WHITE, n1 = K.n1;
   return {
-    id: 'spike', name: 'Spike',
+    id: 'spike', name: 'Spike', group: 'other',
     color: '#3F8F3A', light: '#67B05F', ink: WHITE, pattern: 'diagonal', // the card and the awning
     symbol: 'M8.5 22.5V16H6C3.5 16 2 14.5 2 12V8.5C2 6 6 6 6 8.5V12H8.5V5C8.5 .5 15.5 .5 15.5 5V9.5H18V6C18 3.5 22 3.5 22 6V9.5C22 12 20.5 13.5 18 13.5H15.5V22.5Z',
     figure: function (mood) {

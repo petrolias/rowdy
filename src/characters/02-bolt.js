@@ -4,7 +4,7 @@ RowdyCast.add(function (K) {
   'use strict';
   var body = K.body, arm = K.arm, eyes = K.eyes, mouth = K.mouth, tear = K.tear, INK = K.INK, WHITE = K.WHITE;
   return {
-    id: 'bolt', name: 'Bolt',
+    id: 'bolt', name: 'Bolt', group: 'brick',
     color: '#FFC928', light: '#FFE27F', ink: INK, pattern: 'chevrons', // the card and the awning
     symbol: 'M13.5 1.5L4 13.8H10.2L8.5 22.5L20 9.6H13.2L17 1.5Z',
     figure: function (mood) {

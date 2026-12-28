@@ -219,7 +219,7 @@
     var c = make(KIT);
     SYMBOLS[c.id] = c.symbol;
     FIGURES[c.id] = c.figure;
-    BY_ID[c.id] = { id: c.id, name: c.name, color: c.color, ink: c.ink, light: c.light, pattern: c.pattern };
+    BY_ID[c.id] = { id: c.id, name: c.name, group: c.group, color: c.color, ink: c.ink, light: c.light, pattern: c.pattern };
     LIST.push(BY_ID[c.id]);
   }
 
