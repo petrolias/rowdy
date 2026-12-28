@@ -240,14 +240,39 @@ test('rival skills of one tick are flown in random order, both arrive', () => {
 function duo(o = {}) { return mk('coop', 2, o); }
 const overlap = m => {
   const cells = m.players.filter(p => p.piece).map(p => E.cellsOf(p.piece.type, p.piece.rot).map(([x, y]) => (p.piece.x + x) + ',' + (p.piece.y + y)));
-  return cells.length === 2 && cells[0].some(c => cells[1].includes(c));
+  return cells.some((a, i) => cells.slice(i + 1).some(b => a.some(c => b.includes(c))));
 };
 
-test('together: one window 14 wide, two pieces, two players only', () => {
-  const m = duo();
-  assert.deepStrictEqual([m.shared.cols, m.shared.board.length, m.players[0].board], [14, 14 * H, undefined]);
-  assert.ok(m.players[0].piece && m.players[1].piece && !overlap(m));
-  assert.throws(() => E.createMatch({ mode: 'coop', seed: 1, players: 3 }), RangeError);
+test('together: one to four people, one shared window, wider for three and four', () => {
+  for (const [n, cols] of [[1, 14], [2, 14], [3, 21], [4, 28]]) {
+    const m = mk('coop', n);
+    assert.deepStrictEqual([m.shared.cols, m.shared.board.length, m.players[0].board], [cols, cols * H, undefined], n + ' people');
+    assert.ok(m.players.every(p => p.piece) && !overlap(m), n + ' pieces fall at once');
+    const part = Math.floor(cols / n);
+    m.players.forEach((p, i) => assert.ok(p.piece.x >= i * part - 2 && p.piece.x < (i + 1) * part, 'piece ' + i + ' starts in its part'));
+  }
+  assert.throws(() => E.createMatch({ mode: 'coop', seed: 1, players: 5 }), RangeError);
+  assert.throws(() => E.createMatch({ mode: 'coop', seed: 1, players: 0 }), RangeError);
+});
+
+test('together: shared score, pocket and end for one, three and four people', () => {
+  for (const n of [1, 3, 4]) {
+    const m = mk('coop', n), f = m.shared, cols = f.cols;
+    for (let x = 1; x < cols; x++) f.board[(H - 1) * cols + x] = 1;
+    f.goods[(H - 1) * cols + cols - 1] = 'bomb';
+    m.players[n - 1].piece = { type: I, rot: 1, x: -2, y: 6, good: null };
+    const ev = step(m, { [n - 1]: press(A.SLAM) });
+    assert.strictEqual(of(ev, 'clear')[0].n, 1, n + ' people clear together');
+    assert.ok(m.score > 100 && m.rows === 1);
+    run(m, 18);
+    assert.deepStrictEqual(f.pocket, ['bomb']);
+    assert.strictEqual(of(use(m, 0), 'bomb').length, 1, 'the first player may use the shared bomb');
+    for (let y = 3; y < H; y++) for (let x = 1; x < cols; x++) f.board[y * cols + x] = 1;
+    for (const p of m.players) { p.piece = null; p.state = 'wait'; p.timer = 1; }
+    const out = step(m);
+    assert.strictEqual(m.over, true);
+    assert.deepStrictEqual(of(out, 'matchEnd'), [{ type: 'matchEnd', p: null, winner: null }]);
+  }
 });
 
 test('together: a piece held only by the other one waits, it does not lock or pass through', () => {
@@ -281,6 +306,18 @@ test('together: two hooked pieces do not wait for ever', () => {
   const y = a.piece.y;
   for (let t = 0; t < 120; t++) Game.step(m, []);
   assert.ok(a.piece.y > y && !hooked());
+});
+
+test('together: a hooked pair falls as one even when a third piece is free', () => {
+  const Game = createRequire(import.meta.url)('../src/core/engine.js');
+  const m = Game.createMatch({ mode: 'coop', seed: 3, players: 3 }), [a, b, c] = m.players;
+  a.piece = { type: 1, rot: 0, x: 4, y: 8, good: null };
+  b.piece = { type: 10, rot: 1, x: 2, y: 8, good: null };
+  c.piece = { type: 2, rot: 0, x: 17, y: 20, good: null }; // resting on the floor, not hooked
+  c.motion.lock = -10000;
+  const y = a.piece.y;
+  for (let t = 0; t < 120; t++) Game.step(m, []);
+  assert.ok(a.piece.y > y && b.piece.y > 8, 'the hooked pair moved down together');
 });
 
 test('together: shared score, rows, level and pocket', () => {
@@ -324,6 +361,14 @@ test('together: random presses never make the pieces overlap, and replay the sam
     for (const inp of log) E.step(again, inp);
     assert.strictEqual(E.hash(again), E.hash(m));
     assert.deepStrictEqual(JSON.parse(JSON.stringify(m)), m);
+  }
+  for (const n of [1, 3, 4]) for (let seed = 1; seed <= 8; seed++) {
+    const m = E.createMatch({ mode: 'coop', seed, players: n });
+    let s = seed * 7 + n; const rnd = k => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return (s >>> 9) % k; };
+    for (let t = 0; t < 3000 && !m.over; t++) {
+      E.step(m, m.players.map(() => ({ held: rnd(5) === 0 ? rnd(128) : 0, pressed: rnd(8) === 0 ? rnd(128) : 0, use: rnd(60) === 0 ? rnd(3) : null })));
+      assert.ok(!overlap(m), n + ' people, seed ' + seed + ' tick ' + m.tick);
+    }
   }
 });
 

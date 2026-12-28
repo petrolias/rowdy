@@ -13,7 +13,7 @@
     require('./falling.js');
   }
   var Core = globalThis.RowdyCore;
-  var BALANCE = globalThis.RowdyBalance || require('../balance/balance.json');
+  var BALANCE = globalThis.RowdyBalance || require('../balance/read.js').load();
   var SKILL_FILES = globalThis.RowdySkills || require('../skills/_list.js');
   var MODE_FILES = globalThis.RowdyModes || require('../modes/_list.js');
 
@@ -129,7 +129,8 @@
         bomb: null, shared: null, score: 0, rows: 0, players: []
       };
       if (rules.together) {
-        var coopColumns = gameTypes[config.mode].mechanics.coopColumns;
+        var widths = gameTypes[config.mode].mechanics.coopColumns;
+        var coopColumns = Array.isArray(widths) ? widths[list.length - 1] : widths;
         match.shared = emptyField(coopColumns);
         match.shared.cols = coopColumns;
         match.shared.clearRows = [];

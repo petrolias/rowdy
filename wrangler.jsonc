@@ -1,5 +1,5 @@
 {
-  // The live web page on Cloudflare: a Worker that only serves the built page.
+  // The live web page on Cloudflare: a Worker that serves the built page.
   // Settings and branch previews: docs/agents/deploy.md
   "name": "rowdy-bricks",
   "compatibility_date": "2026-12-17",
@@ -7,5 +7,11 @@
     "directory": "./build"
   },
   "preview_urls": true,
-  "previews": {}
+  "previews": {
+    "durable_objects": { "bindings": [{ "name": "TOGETHER", "class_name": "Together" }] }
+  },
+  // the small relay that joins phones on one Wi-Fi (server/); everything else is the static page
+  "main": "server/worker.mjs",
+  "durable_objects": { "bindings": [{ "name": "TOGETHER", "class_name": "Together" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Together"] }]
 }

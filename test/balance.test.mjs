@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
-const B = createRequire(import.meta.url)('../src/balance/balance.json');
+const B = createRequire(import.meta.url)('../src/balance/read.js').load();
 const game = name => B.gameTypes.find(g => g.name === name).mechanics;
 test('every skill has a chance to turn up', () => {
   for (const id of ['bomb', 'rush', 'cloud', 'press', 'boomerang', 'clock']) assert.ok(B.common.skills[id].weight > 0, id);
@@ -14,6 +14,9 @@ test('clearing more rows is never worth less', () => {
     assert.strictEqual(list.length, 5); assert.strictEqual(list[0], 0);
     for (let i = 1; i < 5; i++) assert.ok(list[i] >= list[i - 1]);
   }
+});
+test('together widths grow with the people, two players as before', () => {
+  assert.deepStrictEqual(game('coop').coopColumns, [14, 14, 21, 28]);
 });
 test('junk fits in the board, and pieces get faster', () => {
   for (const g of B.gameTypes) assert.strictEqual(typeof g.sameBricksForAll, 'boolean', g.name);

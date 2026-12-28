@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { transformSync } from 'esbuild';
 import { scripts, page, styles, platforms } from './src/files.mjs';
+import numbers from './src/balance/read.js';
 // NO_MINIFY=1 node build.mjs keeps the readable source for debugging
 const minify = !process.env.NO_MINIFY;
 // Whitespace and syntax only: names are kept, so the page reads the same to tests and to the globals.
@@ -17,7 +18,7 @@ const css = squeezeCss(styles.map(read).join('\n'));
 const wrap = (name, s) => {
   if (/<\/script/i.test(s)) throw new Error(name + ' contains a closing script tag');
   // the numbers are data: they go into the page as the value of one global
-  if (name.endsWith('.json')) s = `globalThis.RowdyBalance = ${JSON.stringify(JSON.parse(s))};`;
+  if (name.endsWith('.json')) s = `globalThis.RowdyBalance = ${JSON.stringify(numbers.parse(s))};`;
   return `/* ---------- ${name} ---------- */\n${squeezeJs(s)}`;
 };
 const js = [...scripts.map(f => f === 'platforms/web.js' ? `platforms/${target}.js` : f).map(f => wrap(f, read(f))),

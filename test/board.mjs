@@ -24,7 +24,7 @@ const NUMBERS = {
       clockStartSeconds: 90, clockSafeSeconds: 5, clockDoubleSpeedAfter: 240, clockSpeedUpEverySeconds: 60 }),
     gameType('potato', [2, 4], 180, ['bomb'], attacks, { rowClear: { hotPotato: { rivalFuseSecondsCut: byPlayers([0, 1, 2, 3, 4]) } },
       potatoGapSeconds: 3, potatoFuseSeconds: 15, potatoMinFuseSeconds: 5, blast: { firstBlastRows: 4, extraRowsPerBlast: 1, maxRowsPerBlast: 8 } }),
-    gameType('coop', [2, 2], 0, ['bomb'], ['bomb'], { coopColumns: 14, coopRowsPerLevel: 10 }),
+    gameType('coop', [1, 4], 0, ['bomb'], ['bomb'], { coopColumns: [14, 14, 21, 28], coopRowsPerLevel: 10 }),
     gameType('solo', [1, 1], 0, ['bomb'], ['bomb'], { soloStars: [1000, 3000, 8000] })
   ]
 };
