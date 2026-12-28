@@ -401,7 +401,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await easy.scrollIntoViewIfNeeded(); await easy.tap();
   ok(await easy.isChecked(), 'phone: easy in the card');
   await page.locator('.who-card[data-seat="1"]').tap(); await page.locator('.card.picker').waitFor();
-  ok(await page.locator('.card.picker').isVisible() && (await page.locator('.face-pick').count()) === 19, 'phone: picker with 19');
+  ok(await page.locator('.card.picker').isVisible() && (await page.locator('.face-pick').count()) === 22, 'phone: picker with 22');
   await page.locator('.face-pick[data-id=yeti]').tap(); await page.locator('.card.picker').waitFor({ state: 'hidden' });
   ok((await page.locator('.who-card[data-seat="1"]').textContent()).includes('Yeti'), 'phone: Yeti picked');
   ok((await R(page, () => document.activeElement.getAttribute('data-seat'))) === '1', 'focus returns to the card');

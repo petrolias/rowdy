@@ -6,7 +6,7 @@ Characters and themes have one fixed shape; `test/shape.test.mjs` checks it. To 
 
 | Kind | File | Required keys | `group` | Template |
 |---|---|---|---|---|
-| Character | `characters/<nn>-<id>.js` | `id, name, group, color, light, ink, pattern, symbol, figure` | `brick` (shaped like a piece) or `other` | `characters/_template.js.txt` |
+| Character | `characters/<nn>-<id>.js` | `id, name, group, color, light, ink, pattern, symbol, figure` | `brick` (the one neighbour of a piece) or `other` | `characters/_template.js.txt` |
 | Theme | `themes/<nn>-<id>/theme.js` | `id, name, group, tokens, look, pet, back, front, backdrop, picture, closed, winnerBack, winnerFront, junk, solid` | `cute`, `fun`, `adventure` or `countries` | `themes/_template.theme.txt` |
 | Tune | `themes/<nn>-<id>/music.js` | `RowdyScenes.addTune(id, {...})` | none | `themes/_template.music.txt` |
 
