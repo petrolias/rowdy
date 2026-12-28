@@ -2,6 +2,10 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.8.0
+- Play with friends: 2 to 4 children on the same Wi-Fi, each on their own phone or computer. One starts a game, the others join by three pictures; no typing, no camera. Together can now be played by one to four people. The boomerang is easier to recognise, Best scores is a trophy on Home, and Info has a question mark.
+- The owner tried all of this on `beta` and said to put it on `main`. It contains the work of #61 and #62, plus a fix for the check that failed on #62 (in the waiting screen a player's window turned ready only when everybody was).
+
 ## 4.7.1
 - Nothing. The comments are back inside `src/balance/balance.json`, for whoever tunes the numbers.
 
