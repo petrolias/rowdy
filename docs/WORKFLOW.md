@@ -29,7 +29,7 @@ gitGraph
 - Behind `main`? Merge `main` into the branch. Never rewrite a branch that somebody else uses.
 
 ## How a task runs
-1. **Story.** Every task is a GitHub issue: why, what the player will see, "done when". If the owner asks in chat, open it (`.claude/skills/new-issue`).
+1. **Story.** No branch without an issue first: every change, however small, by any person or agent, has its issue before a branch is made (`beta` takes only copies, so it needs none). Every task is a GitHub issue: why, what the player will see, "done when". If the owner asks in chat, open it (`.claude/skills/new-issue`).
 2. **Look first.** Is it done already? Search the code. For a big or unclear story, write which files change and what could break, and ask one short question if something cannot be guessed.
 3. **Build** from `main`. Bugs get a test that fails first. Big stories are split.
 4. **Check** with [TESTING.md](tech/TESTING.md).
