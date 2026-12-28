@@ -7,7 +7,7 @@
   function renderCard() {
     var step = view.step, box = $('step');
     var key = [step, view.tab, settings.players, settings.solo, settings.cast.join(), settings.easy.join(), settings.cpu, settings.theme,
-      settings.mode, settings.blocks, settings.kind, window.innerWidth, window.innerHeight, Lang.current()].join('|');
+      settings.mode, settings.blocks, JSON.stringify(settings.choices), settings.kind, window.innerWidth, window.innerHeight, Lang.current()].join('|');
     if (view.key === key) return;
     view.key = key;
     // keep the finger's place when the card is drawn again
@@ -205,7 +205,28 @@
 
   /* ---------- 4. which blocks ---------- */
 
+  // the numbers a game lets the players pick, one row each; what is marked is used when nothing is touched
+  function choiceRows(parent, mode, redraw) {
+    gameOf(mode).choices.forEach(function (c) {
+      var row = el('div', 'choice', parent), now = c.pick.indexOf(settings.choices[c.key]) >= 0 ? settings.choices[c.key] : c.first;
+      el('b', '', row, c.label);
+      c.pick.forEach(function (value) {
+        var b = button('btn' + (value === now ? ' ink' : ''), row, String(value));
+        b.setAttribute('aria-pressed', String(value === now));
+        b.setAttribute('data-choice', c.key);
+        b.setAttribute('data-at', c.key + value);
+        b.addEventListener('click', function () {
+          Sound.unlock(); Sound.play('tick');
+          settings.choices[c.key] = value;
+          saveSettings();
+          redraw();
+        });
+      });
+    });
+  }
+
   function blocksCard(box) {
+    choiceRows(box, settings.mode, renderSetup);
     var grid = el('div', 'picks blockpicks', box);
     Engine.BLOCK_SETS.forEach(function (set) {
       var b = pick(grid, set.id, settings.blocks === set.id, blocksPicture(set.id), set.name, function () {

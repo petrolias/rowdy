@@ -39,14 +39,14 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('[data-tab=countries]');
   ok(await page.evaluate(() => { const names = [...document.querySelectorAll('.places [data-place]:not([data-place=tour]) b')].map(b => b.textContent); return names.length > 1 && names.join() === [...names].sort((a, b) => a.localeCompare(b, document.documentElement.lang)).join(); }), tag + ' countries from A to Z');
   await page.click('[data-tab=cute]'); await page.click('[data-place=candy]');
-  ok(await page.locator('[data-game]').count() === 4, tag + ' Together with two');
+  ok(await page.locator('[data-game]').count() === 5, tag + ' Together with two');
   await looksRight(page, tag + ' game');
   await page.click('[data-game=coop]');
   await looksRight(page, tag + ' blocks');
   ok(await page.locator('[data-blocks]').count() === 2, tag + ' two kinds of blocks');
   await page.click('#back'); await page.click('#back'); await page.click('#back');
   await page.click('[data-players="3"]'); await page.click('#next'); await page.click('[data-place=tour]');
-  ok(await page.locator('[data-game]').count() === 4 && await page.locator('[data-game=coop]').count() === 1, tag + ' Together with three');
+  ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, tag + ' Together with three');
   await page.click('[data-game=coop]'); await page.click('[data-blocks=rowdy]');
   const s = await state(page);
   ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.blocks === 'rowdy' && s.match.players.length === 3 && s.match.shared.cols === 21 && s.settings.theme === 'tour', tag + ' the cards start Together for three');
@@ -77,7 +77,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('#openSettings'); await page.locator('input[name=kind][value=touch]').evaluate(e => e.click()); await page.click('#settingsDone');
   await page.click('#wayParty'); await page.click('[data-players="4"]'); await page.click('#back'); // four were here before
   await page.click('#wayCpu'); await page.click('#next'); await page.click('[data-place=tour]');
-  ok(await page.locator('[data-game]').count() === 4 && await page.locator('[data-game=coop]').count() === 1, 'Together against the computer');
+  ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, 'Together against the computer');
   await page.click('[data-game=coop]'); await page.click('#back'); await page.click('#back'); await page.click('#back');
   await page.click('[data-cpu=hard]'); await page.click('#next'); await page.click('[data-place=tour]');
   ok(await page.locator('[data-game=coop]').getAttribute('aria-pressed') === 'true', 'a new level keeps Together');
@@ -89,6 +89,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.evaluate(() => window.__rowdy.tick(1500));
   s = await state(page);
   ok(s.screen === 'play' && s.match.players[1].stats.pieces > 0 && await page.locator('.mod.cpu button:visible').count() === 0, 'the computer plays its own pieces');
+  ok(await page.locator('.mod.p1.arr-together').count() === 1, 'the computer has its place beside the shared window');
   // the end: one person played, so the score goes in the list of one
   await page.evaluate(() => { const r = window.__rowdy, m = r.state().match; m.score = 500; m.players.forEach(pl => { pl.motion.doomed = true; }); r.load(m); for (let i = 0; i < 20000 && r.state().screen === 'play'; i++) r.tick(1); });
   const lists = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('rowdy.board') || '{}')));
@@ -153,7 +154,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.evaluate(() => { window.__ROWDY_HOWTO__ = true; });
   await page.click('#openHow');
   const cards = await page.locator('.how-tiles .pick').count();
-  ok(cards === 11, tag + ' a picture for every game and skill ' + cards);
+  ok(cards === 12, tag + ' a picture for every game and skill ' + cards);
   await page.waitForTimeout(300); await looksRight(page, tag + ' how, all');
   ok(await page.evaluate(() => { const c = document.getElementById('sheetCard'); return c.scrollHeight <= c.clientHeight + 1; }), tag + ' all pictures without scrolling'); await page.screenshot({ path: `/tmp/h/how-all-${w}.png` });
   await page.click('[data-how=bomb]');

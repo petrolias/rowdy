@@ -14,7 +14,7 @@
     var s = session.settings, players = [];
     for (var i = 0; i < s.players; i++) players.push({ easy: s.easy[i] && !(s.solo && i === 1) }); // the computer has levels of its own
     return Engine.createMatch({
-      mode: s.mode, blocks: s.blocks, players: players, seed: net ? net.seed : newSeed(), skills: skillsOn(s),
+      mode: s.mode, blocks: s.blocks, choices: s.choices, players: players, seed: net ? net.seed : newSeed(), skills: skillsOn(s),
       handling: s.handling || (s.kind === 'touch' ? { das: 12, arr: 3 } : { das: 10, arr: 2 })
     });
   }

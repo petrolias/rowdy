@@ -28,6 +28,18 @@
       }
     }
 
+    // a player leaves the game; what that means for the others is the mechanic's business
+    K.retire = function (player) {
+      player.alive = false;
+      player.stats.voided += K.queuedRows(player);
+      player.queue = [];
+      player.piece = null;
+      player.clearRows = [];
+      player.solidOwed = 0;
+      player.state = 'out';
+      player.timer = 0;
+    };
+
     function assemble(type, files) {
       var gives = [], parts = Object.keys(type.mechanics).map(function (id) {
         var file = files.list[id];

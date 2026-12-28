@@ -1,0 +1,182 @@
+{
+ "ar": {
+  "Minutes": "الدقائق",
+  "Start level": "مستوى البداية",
+  "Finish level": "مستوى النهاية",
+  "{0} is on level {1}.": "{0} في المستوى {1}."
+ },
+ "bg": {
+  "Minutes": "Минути",
+  "Start level": "Начално ниво",
+  "Finish level": "Крайно ниво",
+  "{0} is on level {1}.": "{0} е на ниво {1}."
+ },
+ "cs": {
+  "Minutes": "Minuty",
+  "Start level": "Počáteční úroveň",
+  "Finish level": "Cílová úroveň",
+  "{0} is on level {1}.": "{0} je na úrovni {1}."
+ },
+ "da": {
+  "Minutes": "Minutter",
+  "Start level": "Startniveau",
+  "Finish level": "Målniveau",
+  "{0} is on level {1}.": "{0} er på niveau {1}."
+ },
+ "de": {
+  "Minutes": "Minuten",
+  "Start level": "Start-Level",
+  "Finish level": "Ziel-Level",
+  "{0} is on level {1}.": "{0} ist auf Level {1}."
+ },
+ "el": {
+  "Minutes": "Λεπτά",
+  "Start level": "Level εκκίνησης",
+  "Finish level": "Level τερματισμού",
+  "{0} is on level {1}.": "{0}: level {1}."
+ },
+ "es": {
+  "Minutes": "Minutos",
+  "Start level": "Nivel de salida",
+  "Finish level": "Nivel de meta",
+  "{0} is on level {1}.": "{0} está en el nivel {1}."
+ },
+ "fi": {
+  "Minutes": "Minuutit",
+  "Start level": "Lähtötaso",
+  "Finish level": "Maalitaso",
+  "{0} is on level {1}.": "{0} on tasolla {1}."
+ },
+ "fr": {
+  "Minutes": "Minutes",
+  "Start level": "Niveau de départ",
+  "Finish level": "Niveau d’arrivée",
+  "{0} is on level {1}.": "{0} est au niveau {1}."
+ },
+ "he": {
+  "Minutes": "דקות",
+  "Start level": "שלב התחלה",
+  "Finish level": "שלב סיום",
+  "{0} is on level {1}.": "{0} בשלב {1}."
+ },
+ "hi": {
+  "Minutes": "मिनट",
+  "Start level": "शुरू का लेवल",
+  "Finish level": "आखिरी लेवल",
+  "{0} is on level {1}.": "{0} लेवल {1} पर है।"
+ },
+ "hu": {
+  "Minutes": "Perc",
+  "Start level": "Kezdő szint",
+  "Finish level": "Célszint",
+  "{0} is on level {1}.": "{0} a(z) {1}. szinten van."
+ },
+ "id": {
+  "Minutes": "Menit",
+  "Start level": "Level awal",
+  "Finish level": "Level finis",
+  "{0} is on level {1}.": "{0} ada di level {1}."
+ },
+ "it": {
+  "Minutes": "Minuti",
+  "Start level": "Livello di partenza",
+  "Finish level": "Livello del traguardo",
+  "{0} is on level {1}.": "{0} è al livello {1}."
+ },
+ "ja": {
+  "Minutes": "分",
+  "Start level": "スタートレベル",
+  "Finish level": "ゴールレベル",
+  "{0} is on level {1}.": "{0}はレベル{1}。"
+ },
+ "ko": {
+  "Minutes": "분",
+  "Start level": "시작 레벨",
+  "Finish level": "결승 레벨",
+  "{0} is on level {1}.": "{0}: 레벨 {1}."
+ },
+ "nl": {
+  "Minutes": "Minuten",
+  "Start level": "Startlevel",
+  "Finish level": "Finishlevel",
+  "{0} is on level {1}.": "{0} zit op level {1}."
+ },
+ "no": {
+  "Minutes": "Minutter",
+  "Start level": "Startnivå",
+  "Finish level": "Målnivå",
+  "{0} is on level {1}.": "{0} er på nivå {1}."
+ },
+ "pl": {
+  "Minutes": "Minuty",
+  "Start level": "Poziom startu",
+  "Finish level": "Poziom mety",
+  "{0} is on level {1}.": "{0} jest na poziomie {1}."
+ },
+ "pt": {
+  "Minutes": "Minutos",
+  "Start level": "Nível de largada",
+  "Finish level": "Nível da meta",
+  "{0} is on level {1}.": "{0} está no nível {1}."
+ },
+ "ro": {
+  "Minutes": "Minute",
+  "Start level": "Nivel de start",
+  "Finish level": "Nivel de sosire",
+  "{0} is on level {1}.": "{0} e la nivelul {1}."
+ },
+ "ru": {
+  "Minutes": "Минуты",
+  "Start level": "Уровень старта",
+  "Finish level": "Уровень финиша",
+  "{0} is on level {1}.": "{0}: уровень {1}."
+ },
+ "sr": {
+  "Minutes": "Минути",
+  "Start level": "Почетни ниво",
+  "Finish level": "Циљни ниво",
+  "{0} is on level {1}.": "{0} је на нивоу {1}."
+ },
+ "sv": {
+  "Minutes": "Minuter",
+  "Start level": "Startnivå",
+  "Finish level": "Målnivå",
+  "{0} is on level {1}.": "{0} är på nivå {1}."
+ },
+ "th": {
+  "Minutes": "นาที",
+  "Start level": "เลเวลเริ่มต้น",
+  "Finish level": "เลเวลเส้นชัย",
+  "{0} is on level {1}.": "{0} อยู่เลเวล {1}"
+ },
+ "tr": {
+  "Minutes": "Dakika",
+  "Start level": "Başlangıç seviyesi",
+  "Finish level": "Bitiş seviyesi",
+  "{0} is on level {1}.": "{0} {1}. seviyede."
+ },
+ "uk": {
+  "Minutes": "Хвилини",
+  "Start level": "Рівень старту",
+  "Finish level": "Рівень фінішу",
+  "{0} is on level {1}.": "{0}: рівень {1}."
+ },
+ "vi": {
+  "Minutes": "Phút",
+  "Start level": "Cấp xuất phát",
+  "Finish level": "Cấp đích",
+  "{0} is on level {1}.": "{0} đang ở cấp {1}."
+ },
+ "zh": {
+  "Minutes": "分钟",
+  "Start level": "起始级别",
+  "Finish level": "终点级别",
+  "{0} is on level {1}.": "{0}到了第{1}级。"
+ },
+ "zh-Hant": {
+  "Minutes": "分鐘",
+  "Start level": "起始級別",
+  "Finish level": "終點級別",
+  "{0} is on level {1}.": "{0}到了第{1}級。"
+ }
+}

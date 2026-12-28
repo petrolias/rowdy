@@ -298,10 +298,13 @@
     if (b) b.focus();
   }
 
+  // one person against the computer: the person's window is shown like one's own on Link Play
+  function against(s) { return s.solo && s.players === 2; }
+
   function fitArgs(w, h) {
     var s = session.settings;
     return { w: w, h: h, players: s.players, kind: s.kind, arr: s.arr, safe: safeArea(), item: skillsOn(s), long: longSide(), pads: settings.pads,
-      together: together(), cols: session.cols, me: net ? net.me : null };
+      together: together(), cols: session.cols, me: net ? net.me : against(s) && !together() ? 0 : null }; // Together has one window
   }
 
   function renderSmall() {
