@@ -51,12 +51,17 @@
       mod.score.textContent = score;
     }
     var faster = session.fasterUntil > ui.clock;
-    var level = (m.level || 0) + 1 + (faster ? '!' : '');
+    // one level for all sits between the boards, when there is room; a level of one's own stays on the card
+    var between = !!layout.level && !pl.goal;
+    if (mod.head.classList.contains('shared-level') !== between) { setClass(mod.head, 'shared-level', between); refit = true; }
+    // a player with a level of their own shows it with the level to reach
+    var shown = pl.goal ? pl.level + '/' + pl.goal : String((m.level || 0) + 1);
+    var level = shown + (faster ? '!' : '');
     if (c.level !== level) {
       c.level = level;
       refit = true;
-      mod.levelNum.textContent = (m.level || 0) + 1;
-      ariaLabel(mod.level, 'Level ' + ((m.level || 0) + 1));
+      mod.levelNum.textContent = shown;
+      ariaLabel(mod.level, 'Level ' + (pl.goal ? pl.level : shown));
       setClass(mod.level, 'is-faster', faster);
     }
     renderPocket(mod);
@@ -131,7 +136,10 @@
     }
     session.mods.forEach(renderHud);
     var level = $('midLevel');
-    if (level && !level.hidden) setText(level.querySelector('b'), String((m.level || 0) + 1));
+    if (level) {
+      show(level, !!layout.level && !m.players[0].goal);
+      setText(level.querySelector('b'), String((m.level || 0) + 1));
+    }
     session.screens.forEach(function (mod) {
       renderOver(mod);
       var field = m.shared || m.players[mod.p];

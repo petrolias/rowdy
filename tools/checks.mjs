@@ -50,7 +50,7 @@ export const INTERFACES = {
   'mode rules': ['name', ''],
   'mode look': ['rule shortRule picture', 'more oldScores'],
   'mechanic rules': ['', 'board start lock clear tick rise out end dropAtOnce'],
-  'mechanic look': ['', 'events sounds flights coming awning inWindow over tick label']
+  'mechanic look': ['', 'events sounds flights coming awning inWindow over tick label choices']
 };
 export function badShape(what, thing) {
   if (!thing || typeof thing !== 'object') return [`has no ${what}`];

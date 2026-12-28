@@ -29,6 +29,9 @@ Every player gets their own random bricks, the computer too. The skills come to 
 - **Bricks (simple):** only the bomb, and in Beat the clock also the clock.
 - **Rowdy (full):** all skills are in play: bomb, rush, cloud, press, boomerang (it also throws the potato back), and in Beat the clock the clock.
 
+4. **Race.** Nobody can hurt anybody: every row is points, nothing more. The only skill is the bomb. The race ends when the time is up or when somebody reaches the finish level, and **the most points win**; equal points, nobody wins. A player goes up one level for every 5 rows of their own. Who is out keeps their points and can still win. When only one is left and already has the most points, the race ends.
+   Before the start the players may pick, under **Which blocks?**: **Minutes** 2, 3 or 5 (3), **Start level** 1, 2 or 3 (1; higher = faster pieces from the start) and **Finish level** 5, 7 or 10 (5). The numbers are in `balance.json`.
+
 Battle always has everything, with either kind of blocks.
 
 ### Alone (1 player)
@@ -55,10 +58,10 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 
 ## 5. Winning
 - One game is one run. There are no lives and no second chance inside a game.
-- The pile reaches the ceiling: you are out. The last one in the window wins. The end screen says **"Winner: <name>"**. If the last ones go out together, the one with the most rows wins; if that is a draw, nobody wins.
+- The pile reaches the ceiling: you are out. The last one in the window wins (in Race the points decide, see above). The end screen says **"Winner: <name>"**. If the last ones go out together, the one with the most rows wins; if that is a draw, nobody wins.
 - The end screen keeps the score of that game, with a button to play again and a button to go Home. Playing again starts the score from zero.
 - **Easy** is a kindness per player: slower pieces, and only half of the junk sent at them arrives (rounded up). It is the one exception to one row for one row.
-- After a while the floor rises for everybody, so a round ends in about two to three minutes.
+- After a while the floor rises for everybody, so a round ends in about two to three minutes (Race has its own time and no rising floor).
 
 ### Score and best scores
 - The score is on screen during play in every game. It flashes yellow when points are won. The points are in `common.score` of `balance.json`.
@@ -79,8 +82,8 @@ Home has four big picture cards, the ways to play, then Quick play and Tutorial,
 Then come the other cards, one question each, with big pictures and a Back button:
 1. **Who plays?** (the table above)
 2. **Where?** The theme, in groups.
-3. **Which game?** Battle, Beat the clock, Hot potato and Together for two to four people; Battle, Beat the clock and Hot potato against the computer; after Solo, Alone or Together.
-4. **Which blocks?** Bricks or Rowdy.
+3. **Which game?** Battle, Beat the clock, Hot potato, Race and Together for two to four people; Battle, Beat the clock, Hot potato and Race against the computer; after Solo, Alone or Together.
+4. **Which blocks?** Bricks or Rowdy. A game with numbers to pick (Race) shows them here, already marked.
 
 Then the theme says hello, everybody gets ready, and **3, 2, 1** starts the game. The last choices are remembered and marked. Rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.
 
@@ -90,7 +93,7 @@ In Beat the clock a full window puts you out too. In Together, pieces that lock 
 - Home, **Link Play**: one player starts a game, the others join it. No names, no typing, no camera.
 - A game is named by three pictures out of eight. Devices on the same Wi-Fi see it listed; anyone can also tap its three pictures.
 - Each player keeps their own character; if two are the same, the later one gets the next free one.
-- The starter picks the game (Battle, Beat the clock, Hot potato, Together) and taps Play. Their last place, blocks and skills count. Nobody joins a match that has started.
+- The starter picks the game (Battle, Beat the clock, Hot potato, Race, Together) and taps Play. Their last place, blocks, numbers and skills count. Nobody joins a match that has started.
 - Each device shows its own window big with its buttons and the others small; Together shows the one shared window.
 - There is no pause. Only the starter can ask for a rematch. A guest who leaves is left out; if the starter leaves, the match ends for all.
 
