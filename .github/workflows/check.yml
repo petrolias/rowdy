@@ -13,12 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - name: Did more than documents change?
-        id: changed
-        env:
-          FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: |
-          if files=$(git diff --name-only "$FROM"...HEAD) && ! grep -qvE '\.md$|^docs/' <<< "$files"; then echo code=false; else echo code=true; fi >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: The pull request follows docs/WORKFLOW.md
@@ -34,12 +28,33 @@ jobs:
       - name: Rules of the game
         run: node --test test/*.test.mjs
       - run: node build.mjs
-      # The screen tests are slow, so they run on the pull request only, not again on main.
-      - if: github.event_name == 'pull_request' && steps.changed.outputs.code == 'true'
-        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+  # The screen tests are slow, so they run on the pull request only, not again on main,
+  # and in two halves on two machines, side by side with the job above.
+  screens:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Did more than documents change?
+        id: changed
+        env:
+          FROM: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if files=$(git diff --name-only "$FROM"...HEAD) && ! grep -qvE '\.md$|^docs/' <<< "$files"; then echo code=false; else echo code=true; fi >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.changed.outputs.code == 'true'
+        with: { node-version: 22 }
+      - if: steps.changed.outputs.code == 'true'
+        run: npm install && node build.mjs && npm install --no-save playwright && npx playwright install --with-deps chromium
       - name: Screens
-        if: github.event_name == 'pull_request' && steps.changed.outputs.code == 'true'
-        run: node test/run-ui.mjs
+        if: steps.changed.outputs.code == 'true'
+        run: node test/run-ui.mjs ${{ matrix.part }}/2
 
   # After a merge and a green check on main, the robot raises the version, writes
   # CHANGELOG.md, commits that one commit to main and tags it. Cloudflare builds

@@ -205,6 +205,8 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
   await touch('touchStart', pts);
   ok(JSON.stringify(await held()) === '[5,5,5,5]', '8 fingers ' + JSON.stringify(await held()));
   await touch('touchCancel', []);
+  // the page hears of a cancel a moment later: wait for it, the check below still fails if it never comes
+  await page.waitForFunction(() => window.__rowdy.held().every((h) => !h), null, { timeout: 2000 }).catch(() => {});
   ok(JSON.stringify(await held()) === '[0,0,0,0]', 'touchcancel releases ' + JSON.stringify(await held()));
   // slide off a button and lift elsewhere
   const t = await at(0, 'turn');
