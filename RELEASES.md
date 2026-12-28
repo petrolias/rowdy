@@ -1,0 +1,29 @@
+# Releases
+
+Every release to `main`, newest first. Written by the release robot in the same commit as the version (`tools/release.mjs`). The time is UTC. Rows for the releases before this file existed show the time the release commit was made.
+
+To go back to one of these versions, use the rollback action (see [deploy.md](docs/agents/deploy.md)).
+
+| Version | Released (UTC) | Tag | Pull request |
+|---|---|---|---|
+| 4.12.0 | 2026-12-28 22:26 | v4.12.0 | #103 feat: four ways to play on Home and a card for score, level and next pieces (#103) |
+| 4.11.4 | 2026-12-28 22:25 | v4.11.4 | #106 test: check the effects of cleared rows and the window shake (#106) |
+| 4.11.3 | 2026-12-28 22:09 | v4.11.3 | #102 refactor: put the effects of cleared rows in their own files (#102) |
+| 4.11.2 | 2026-12-28 21:56 | v4.11.2 | #99 Countries are listed alphabetically in the player's language (#99) |
+| 4.11.1 | 2026-12-28 21:51 | v4.11.1 | #94 test: short fuzz rounds in npm test, full fuzz in npm run test:fuzz (#94) |
+| 4.11.0 | 2026-12-28 21:46 | v4.11.0 | #92 feat: well-known countries of the world to play in (#92) |
+| 4.10.0 | 2026-12-28 21:29 | v4.10.0 | #91 feat: the rest of Europe to play in (#91) |
+| 4.9.0 | 2026-12-28 21:11 | v4.9.0 | #90 feat: twenty European countries to play in (#90) |
+| 4.8.8 | 2026-12-28 20:47 | v4.8.8 | #88 Plug and play: modes, skills, themes and characters own their folders (#88) |
+| 4.8.7 | 2026-12-28 19:33 | v4.8.7 | #86 Game types are composed from mechanics in balance.json (#86) |
+| 4.8.6 | 2026-12-28 19:22 | v4.8.6 | #85 Blocks are data: blocks.json and their own drawing files (#85) |
+| 4.8.5 | 2026-12-28 19:10 | v4.8.5 | #83 Test: recorded matches that must give the same game (#83) |
+| 4.8.4 | 2026-12-28 19:02 | v4.8.4 | #82 Guards for structural changes; the maker is shown by email (#82) |
+| 4.8.3 | 2026-12-28 18:21 | v4.8.3 | #79 Guards for new collaborators (#79) |
+| 4.8.2 | 2026-12-28 18:20 | v4.8.2 | #71 Each collaborator gets their own beta branch and address (#71) |
+| 4.8.1 | 2026-12-28 18:14 | v4.8.1 | #78 Faster checks: screen tests on two machines (#78) |
+| 4.8.0 | 2026-12-28 16:59 | v4.8.0 | #67 feat: play with friends on one Wi-Fi, and Together for one to four (#67) |
+| 4.7.1 | 2026-12-28 16:38 | v4.7.1 | #72 Put the comments back into balance.json (#72) |
+| 4.7.0 | 2026-12-28 15:54 | v4.7.0 | #66 feat: every player gets their own random bricks (#66) |
+| 4.6.2 | 2026-12-28 15:47 | v4.6.2 | #65 fix: one player alone gets one board in the middle (#65) |
+| 4.6.1 | 2026-12-28 14:08 | v4.6.1 | #57 The version goes up by itself after a merge (#57) |

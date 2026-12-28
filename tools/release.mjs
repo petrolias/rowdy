@@ -58,6 +58,22 @@ export function setVersion(json, version) {
   return `${JSON.stringify(data, null, 2)}\n`;
 }
 
+// RELEASES.md: one row per release, newest first. The date and time are UTC.
+export const RELEASES_TABLE_END = '|---|---|---|---|\n';
+
+export function releaseTime(date = new Date()) {
+  return date.toISOString().slice(0, 16).replace('T', ' ');
+}
+
+export function addReleaseRow(releases, version, when, pullRequest) {
+  if (releases.includes(`| ${version} |`)) throw new Error(`RELEASES.md already has version ${version}`);
+  const at = releases.indexOf(RELEASES_TABLE_END);
+  if (at === -1) throw new Error('RELEASES.md has no table');
+  const end = at + RELEASES_TABLE_END.length;
+  const row = `| ${version} | ${when} | v${version} | ${pullRequest.replaceAll('|', '/')} |\n`;
+  return releases.slice(0, end) + row + releases.slice(end);
+}
+
 function argument(name) {
   const at = process.argv.indexOf(name);
   return at === -1 ? '' : process.argv[at + 1] || '';
@@ -74,5 +90,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   write('package.json', setVersion(read('package.json'), version));
   write('package-lock.json', setVersion(read('package-lock.json'), version));
   write('CHANGELOG.md', addChangelogEntry(read('CHANGELOG.md'), version, playerChanges(body, title)));
+  const number = argument('--number');
+  write('RELEASES.md', addReleaseRow(read('RELEASES.md'), version, releaseTime(), `#${number} ${title}`));
   console.log(version);
 }

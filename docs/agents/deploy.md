@@ -76,5 +76,30 @@ the comment Cloudflare leaves on the pull request. A branch build says its
 branch name next to the version in the game, so a preview cannot be mistaken
 for the live page.
 
+## Publish a branch to beta from GitHub
+Actions, `beta-publish`, Run workflow: type the branch (for example
+`feature/12-pirates`) and pick `beta` or `beta-tassosk`. The workflow force-pushes
+that branch onto the chosen beta branch, and Cloudflare builds it at that beta
+address. It refuses `main` and any branch that does not exist on origin, and it
+can write only to the two beta branches. Source: `.github/workflows/beta-publish.yml`.
+
+## Roll back the live page to an earlier version
+Actions, `rollback`, Run workflow.
+1. Leave the tag empty and run it. It lists the version tags of `main`, newest first, with their dates (the list is in the run's summary). Every version is in `RELEASES.md` in the root too.
+2. Run it again and type one tag, for example `v4.11.4`. It builds that tag the way Cloudflare does (`npm test && node build.mjs`) and deploys it to the live Worker `rowdy-bricks`.
+
+After a rollback the live page is that old version, and `main` is not changed. The next release that goes live from `main` replaces it, so a rollback lasts only until then. Needs two secrets in the repository settings, set by the owner: `CLOUDFLARE_API_TOKEN` (permission to edit Workers) and `CLOUDFLARE_ACCOUNT_ID`. Source: `.github/workflows/rollback.yml`.
+
+## Release log
+Every release to `main` adds one row to `RELEASES.md` in the root: version, date and time (UTC), tag and pull request. The release robot writes it in the same commit as the version (`tools/release.mjs`). Nobody edits it by hand.
+
+## Rules for the GitHub actions
+These rules are written here and checked by `test/workflows.test.mjs`, which runs in `npm test`. Change a rule only together with that test.
+- The beta action writes only to `beta` and `beta-tassosk`, and never to `main`.
+- The rollback action deploys only a version tag that is on `main`, and pushes nothing to git.
+- No action forces a push to `main`, and none deletes a branch or a tag.
+- Only the release robot in `check.yml` commits to `main`, and only the version, the changelog and the release log.
+- The actions read the branch and the tag from their inputs through environment variables, never by putting them straight into a command.
+
 ## By hand before a release
 A real iPhone and Android phone (sound, two people touching at once), a real controller, one child who has never seen it: can they start a game without help?

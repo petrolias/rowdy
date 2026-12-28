@@ -65,8 +65,8 @@ GitHub rulesets and branch protection are not enforced on this private repositor
 After a pull request is merged and `check` on `main` is green, the `release` job of the same workflow does the rest by itself, as `github-actions[bot]`:
 
 1. A title that starts with `feat:` raises the middle number (`4.6.0` to `4.7.0`); any other title raises the last one (`4.6.0` to `4.6.1`). Documents only: no new version.
-2. It writes the `CHANGELOG.md` entry from the pull request's "What changes for the player" (`tools/release.mjs`).
-3. It commits `package.json`, `package-lock.json` and `CHANGELOG.md` to `main` — the one exception to "nobody commits to `main`" — and tags it `v<version>`. Two merges close together wait for each other in a queue; neither is dropped.
+2. It writes the `CHANGELOG.md` entry from the pull request's "What changes for the player", and a row in `RELEASES.md` with the version, the date and time (UTC) and the pull request (`tools/release.mjs`).
+3. It commits `package.json`, `package-lock.json`, `CHANGELOG.md` and `RELEASES.md` to `main` — the one exception to "nobody commits to `main`" — and tags it `v<version>`. Two merges close together wait for each other in a queue; neither is dropped.
 4. Cloudflare builds that commit, and the new version is live. Production builds watch only `package.json` (see [deploy.md](agents/deploy.md)), so the merge commit itself is not built and each merge is built once. If the robot fails, nothing new is published and the old version stays live: fix it and run the job again.
 
 ## Learning from corrections
