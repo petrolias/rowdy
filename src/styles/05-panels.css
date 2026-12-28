@@ -18,8 +18,7 @@
 .score { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 8px; }
 .score .row { display: flex; align-items: center; gap: 8px; }
 .score .row .badge { width: 26px; height: 26px; }
-.score .row .pots { margin-left: auto; }
-.score .row .points { min-width: 3.5em; text-align: right; }
+.score .row .points { margin-left: auto; min-width: 3.5em; text-align: right; }
 .card .best { font-weight: 700; }
 .actions.row { flex-direction: row; justify-content: center; }
 .btn.small { font-size: 14px; }
@@ -108,7 +107,7 @@
   .card.faceoff h2 { font-size: 19px; margin-top: 4px; }
   .card.faceoff .score { grid-template-columns: 1fr 1fr; column-gap: 10px; margin-top: 4px; }
   .card.faceoff .score .row { flex-wrap: wrap; column-gap: 5px; row-gap: 0; }
-  .card.faceoff .score .row .pots { margin-left: 0; width: 100%; justify-content: center; }
+  
   .card.faceoff .actions { flex-direction: row; gap: 8px; margin-top: 8px; }
   .card.faceoff .actions .btn { flex: 1; padding: 4px 6px; white-space: normal; line-height: 1.1; }
 }

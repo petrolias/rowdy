@@ -26,8 +26,8 @@
 .mod.flip { transform: rotate(180deg); }
 .mod > * { position: absolute; margin: 0; }
 
-/* head: who / score, rounds won, target. No plate: the theme shows behind the words.
-   A thin hard edge around each letter keeps them readable over any drawing. Yellow is only for "something happened". */
+/* head: who / score, target. A white card holds it with the next pieces; a thin edge around each letter keeps
+   the words readable where there is no card. Yellow is only for "something happened". */
 .head {
   display: flex; align-items: center; justify-content: center; gap: 6px; overflow: hidden;
   color: var(--wall-ink); line-height: 1.1;
@@ -42,9 +42,6 @@
 .r1, .r2 { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
 .head .name { font-size: 16px; }
 .points { font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
-.pots { display: inline-flex; gap: 0; align-items: center; }
-.pots svg { display: block; }
-.potnum { display: none; font-size: 13px; }
 .tgt { display: inline-flex; align-items: center; gap: 1px; }
 .tgtsym { line-height: 0; }
 .tgt .badge { width: 19px; height: 19px; border-width: 1px; }
@@ -64,7 +61,6 @@
 .arr-split .head .badge { width: 22px; height: 22px; }
 .arr-split .head .badge svg { width: 14px; height: 14px; }
 .arr-split .head .name { display: none; }
-.arr-split .pots svg { width: 12px; height: 12px; }
 .mod.arr-split .awning .clock { font-size: 15px; padding: 0 4px; border-width: 2px; }
 
 /* score and level */
@@ -100,14 +96,11 @@
 .head.smallscore .points { font-size: 13px; }
 .head.compact .level { font-size: 13px; }
 .head.compact .level, .head.compact .points { gap: 2px; }
-.head.compact .pots svg { width: 11px; height: 11px; }
 .head.compact .tgt > .svg { display: none; }
 .head.compact .tgt .badge { width: 15px; height: 15px; }
 .head.compact .tgt .badge svg { width: 10px; height: 10px; }
 .head.nobadge > .badge { display: none; }
 .head.noname .name { display: none; }
-.head.tinypots .pots > .svg { display: none; }
-.head.tinypots .potnum { display: inline; }
 .head.notgt .tgt { display: none; }
 
 /* time thief: the clock hangs in the middle of the awning */
@@ -219,7 +212,7 @@
 .shutter-text .go.p1 { border-top-color: var(--c1); }
 .arr-together .count { font-size: max(96px, calc(var(--cell, 20px) * 5)); }
 .count { font-size: max(72px, calc(var(--cell, 20px) * 4.4)); }
-.head.nopots .pots, .head.nolevel .level { display: none; }
+.head.nolevel .level { display: none; }
 .card.match .podium { width: auto; height: min(150px, 22vh); }
 .card.match .duo .podium { width: 96px; height: min(120px, 20vh); }
 .card.match .duo.n3 .podium, .card.match .duo.n4 .podium { width: 72px; height: min(90px, 16vh); }
@@ -246,10 +239,48 @@
 
 /* alone: no rounds to win and nobody to aim at */
 /* and one window, so the score and the level take the room, big */
-.mode-solo .head .pots, .mode-solo .head .tgt, .mode-solo .head .name, .mode-solo .head .r1, .mode-solo .head > .badge { display: none; }
+.mode-solo .head .tgt, .mode-solo .head .name, .mode-solo .head .r1, .mode-solo .head > .badge { display: none; }
 .mode-solo .head .r2 { gap: 10px; line-height: 1.25; }
 .mode-solo .head .htext { padding-left: 1px; padding-right: 1px; }
 .mode-solo .head .points { font-size: 26px; }
 .mode-solo .head .level { font-size: 20px; }
 .mode-solo .head.compact .points { font-size: 22px; }
 .mode-solo .head.compact .level { font-size: 17px; }
+
+/* ---------- the card of a player ---------- */
+.plate { background: var(--button); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 var(--ink); }
+.plate ~ .head, .plate ~ .tally { color: var(--button-ink); text-shadow: none; }
+.mod:not(.carded) > .plate ~ .head { color: var(--button-ink); text-shadow: none; }
+.carded > .head, .carded > .next { background: var(--button); border-radius: 8px; }
+.carded > .head { color: var(--button-ink); text-shadow: none; box-shadow: inset 0 0 0 2px var(--ink); }
+.carded > .next { box-shadow: inset 0 0 0 2px var(--ink); }
+.portrait { display: none; }
+.mybest { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.mybest svg, .mybest .svg { display: block; }
+/* the other one's score, shown to whoever sits across */
+.rival { display: none; align-items: center; gap: 3px; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+.with-rival .rival { display: inline-flex; border-left: 3px solid currentColor; padding-left: 5px; }
+.rival .badge { width: 19px; height: 19px; border-width: 1px; }
+.rival .badge svg { width: 12px; height: 12px; }
+.head.compact .rival, .tally .rival { font-size: 16px; }
+
+/* beside the board: character, level, score, one thing on a line */
+.head.panel { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 4px; }
+.head.panel > .badge { display: none; }
+.head.panel .portrait { display: block; width: 58px; height: 58px; flex: none; line-height: 0; }
+.head.panel .portrait > svg { width: 100%; height: 100%; }
+.head.panel .htext, .head.panel .r2 { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.head.panel .r1 { display: flex; justify-content: center; }
+.head.panel .points { flex-direction: column; align-items: center; gap: 0; font: 700 28px/1.05 var(--text); }
+.head.panel .points small { font: 400 12px/1.2 var(--text); }
+.head.panel .mybest svg { width: 18px; height: 18px; }
+.head.panel .rival { flex-direction: row; font-size: 26px; border-left: 0; padding-left: 0; gap: 4px; }
+.head.panel.shared-level .level { display: none; }
+.head.panel .level { background: #FFDD55; color: #0E3B32; border: 2px solid var(--ink); border-radius: 99px; padding: 1px 9px; text-shadow: none; }
+#midLevel { position: absolute; display: flex; align-items: center; justify-content: center; gap: 5px; z-index: 2;
+  background: #FFDD55; color: #0E3B32; border: 3px solid var(--ink); border-radius: 99px; font-weight: 700; font-size: 14px; }
+#midLevel[hidden] { display: none; }
+#midLevel b { font: 700 19px/1 var(--text); }
+.arr-flank.carded > .head { align-content: center; }
+.arr-flank.carded > .head, .arr-flank.carded > .next { box-shadow: inset 0 0 0 2px var(--ink); }
+.head.norival .rival { display: none; }
