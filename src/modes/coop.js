@@ -1,4 +1,4 @@
-/* Together: two pieces fall into one wide window. Score, rows, level and pocket are shared.
+/* Together: one to four pieces fall into one wide window. Score, rows, level and pocket are shared.
  * A piece that is only blocked by the other falling piece waits (src/core/falling.js). Skill: bomb. */
 RowdyModes.add('coop', 4, function (K) {
   'use strict';
@@ -28,16 +28,30 @@ RowdyModes.add('coop', 4, function (K) {
     }
   }
 
-  // Two pieces hooked into each other would wait for ever: after a moment they fall as one.
+  // Pieces hooked into each other would wait for ever: after a moment they fall as one.
+  // Only a hooked group moves; a piece that can fall on its own is left alone.
   function unhook(match) {
     var field = match.shared;
-    var hooked = match.players.every(function (p) {
+    var waiting = match.players.filter(function (p) {
       var q = p.piece;
       return q && !K.collides(field, q.type, q.rot, q.x, q.y + 1) && K.overlapsPiece(match, p, q.type, q.rot, q.x, q.y + 1);
     });
-    field.hooked = hooked ? field.hooked + 1 : 0;
+    // keep only pieces held by another waiting piece, until what is left holds itself up
+    var group = waiting.slice(), changed = true;
+    while (changed) {
+      changed = false;
+      group = group.filter(function (p) {
+        var q = p.piece;
+        var held = group.some(function (other) {
+          return other !== p && K.overlapsPiece({ shared: field, players: [other] }, p, q.type, q.rot, q.x, q.y + 1);
+        });
+        if (!held) changed = true;
+        return held;
+      });
+    }
+    field.hooked = group.length > 1 ? field.hooked + 1 : 0;
     if (field.hooked < K.WAIT_TICKS * 5) return;
-    match.players.forEach(function (p) { p.piece.y++; });
+    group.forEach(function (p) { p.piece.y++; });
     field.hooked = 0;
   }
 

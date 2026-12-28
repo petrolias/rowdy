@@ -6,7 +6,7 @@ All numbers live in `src/balance/balance.json` (explained in the README next to 
 Who it is for: children of 4 to 11 and the grown-ups next to them, on one device. A round should be understood without reading.
 
 ## 1. The window
-- Each player has a window 9 cells wide and 17 high. In Together the two share one window 14 wide.
+- Each player has a window 9 cells wide and 17 high. In Together everybody shares one wide window: 14 cells wide for one or two people, 21 for three and 28 for four.
 - Pieces fall one at a time. Move, turn both ways, go down faster, slam. A full row disappears.
 - A shadow shows where the piece will land (can be switched off). The next one or two pieces are shown (can be switched off).
 
@@ -36,8 +36,8 @@ Battle always has everything, with either kind of blocks.
 - Fill rows for points; the game speeds up with time. A full window ends the game.
 - The five best games are shown at the end (see Best scores). One to three stars for the points. The only skill is the bomb.
 
-### Together (2 players)
-Two pieces fall into one wide window, one for each player. The score is shared. Every 10 rows is a new level: pieces fall faster and the bricks change colour a little. Skill: bomb, in a shared pocket. The game ends when the pile reaches the top. There is no loser: the end screen shows level, score and the best score on this device.
+### Together (1 to 4 players)
+One piece falls into the shared wide window for each player, so one person plays with one piece in the wide window: that is not Alone. The score, the rows, the level and the pocket are shared, and anybody may use what is in the pocket. Every 10 rows is a new level: pieces fall faster and the bricks change colour a little. Skill: bomb, in the shared pocket. The game ends when the pile reaches the top. There is no loser: the end screen shows level, score and the best score on this device for that number of people.
 
 ## 4. Skills
 A piece sometimes carries a skill in one cell. Clear that row and the skill goes into your pocket. The pocket holds three. **You choose which one to use by tapping it.** On a keyboard the item key uses the marked skill and holding it moves the mark to the next one; a controller does the same.
@@ -62,15 +62,15 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 
 ### Score and best scores
 - The score is on screen during play in every game. It flashes yellow when points are won. The points are in `common.score` of `balance.json`.
-- **Best scores**, on Home, lists the five best games of each game type with their dates. A finished game adds one score: in a game against each other, the highest score of a person (never the computer's). A game left early adds nothing.
+- **Best scores** is the trophy button on Home, with no words on it. It lists the five best games of each game type with their dates; Together has one list for each number of people, and the list from before belongs to two people. A finished game adds one score: in a game against each other, the highest score of a person (never the computer's). A game left early adds nothing.
 - The end screen says **"New best!"** when the game enters that list.
 - The lists are kept in this browser only (`localStorage`, key `rowdy.board`). No names, no account, nothing leaves the device.
 
 ## 6. How a game starts
-Home has one big Play button, plus How to play, Best scores, Settings and Info. Play opens cards, one question each, with big pictures and a Back button:
-1. **Who plays?** 1 (Alone, or against the computer), 2, 3, 4 and the characters.
+Home has one big Play button, plus Quick play, How to play, the trophy (Best scores), Settings and Info. Play opens cards, one question each, with big pictures and a Back button:
+1. **Who plays?** 1 (Alone or Together, or against the computer), 2, 3, 4 and the characters.
 2. **Where?** The theme, in groups.
-3. **Which game?** Battle, Beat the clock, Hot potato, Together. Alone skips this question.
+3. **Which game?** Battle, Beat the clock, Hot potato and Together for two to four people, and for one person against the computer. One person with no computer chooses Alone or Together.
 4. **Which blocks?** Bricks or Rowdy.
 
 Then the theme says hello, everybody gets ready, and **3, 2, 1** starts the game. The last choices are remembered and marked. Rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.

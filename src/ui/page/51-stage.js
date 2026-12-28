@@ -67,7 +67,7 @@
   }
 
   // one player: who they are, what comes next, the pocket and the buttons. Their window is part of it,
-  // except in Together, where the two share one window.
+  // except in Together, where everybody shares one window.
   function buildModule(p) {
     var s = session.settings;
     var root = el('div', 'mod p' + p + (s.solo && p === 1 ? ' cpu' : ''), $('mods'));
@@ -100,7 +100,7 @@
       mod.potNum = el('b', 'potnum', mod.pots);
       mod.pots.setAttribute('role', 'img');
     }
-    if (s.players > 2) {
+    if (s.players > 2 && !together()) {
       mod.tgt = el('div', 'tgt', r2);
       svg(mod.tgt, Art.icon('target', 15));
       mod.tgtSym = el('span', 'tgtsym', mod.tgt);
@@ -239,7 +239,7 @@
     closeStage();
     session = {
       settings: s, input: null, wins: [], scores: [], mods: [], screens: [], cols: COLS, keyUse: [], tap: [], match: null, flights: [], ready: [], skits: Math.floor(Math.random() * 4), skitUntil: 0, lastHit: {}, brain: {}, round: 0, place: null,
-      best: readBest(s.mode), top: null, message: null, lastSaid: -10000
+      best: readBest(scoreKey(s.mode, s.players)), top: null, message: null, lastSaid: -10000
     };
     session.place = placeFor(1);
     for (var i = 0; i < s.players; i++) { session.wins.push(0); session.scores.push(0); session.ready.push(false); }
@@ -255,7 +255,7 @@
     $('stage').insertBefore(session.cheer, $('mods'));
     for (var p = 0; p < s.players; p++) session.mods.push(buildModule(p));
     if (together()) {
-      session.cols = Engine.createMatch({ mode: 'coop', players: [{}, {}], seed: 1 }).shared.cols;
+      session.cols = Engine.createMatch({ mode: 'coop', players: s.players, seed: 1 }).shared.cols;
       var shared = { p: 0, root: el('div', 'mod shared', $('mods')), cache: {}, chips: [] };
       buildScreen(shared);
     }
@@ -306,7 +306,7 @@
 
   function startStage() {
     var s = copy(settings);
-    if (alone()) { s.solo = false; s.players = 1; s.mode = 'solo'; }
+    if (oneNoCpu()) { s.solo = false; s.players = 1; if (s.mode !== 'coop') s.mode = 'solo'; }
     count('/play/' + s.mode + '/' + s.players + '-players-' + s.kind);
     openStage(s);
     newRound();

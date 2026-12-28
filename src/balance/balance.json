@@ -98,8 +98,8 @@
     },
     {
       "name": "coop",
-      "description": "Two players share one wide board.",
-      "players": [2, 2],
+      "description": "One to four players share one wide board.",
+      "players": [1, 4],
       "sameBricksForAll": false,
       "floorRises": null,
       "skills": {
@@ -107,7 +107,7 @@
         "rowdy": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null }
       },
       "mechanics": {
-        "coopColumns": 14,
+        "coopColumns": [14, 14, 21, 28],
         "coopRowsPerLevel": 10
       }
     },

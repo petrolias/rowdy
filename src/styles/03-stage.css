@@ -214,7 +214,7 @@
 .shutter .podium { max-height: 46%; }
 .tiny-cell .shutter .podium { width: 84px; height: 105px; }
 .card.match h2.big { font-size: 30px; }
-.duo { display: flex; justify-content: center; gap: 6px; }
+.duo { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
 .duo .podium { width: 96px; height: 120px; }
 .shutter-text .go.p1 { border-top-color: var(--c1); }
 .arr-together .count { font-size: max(96px, calc(var(--cell, 20px) * 5)); }
@@ -222,6 +222,7 @@
 .head.nopots .pots, .head.nolevel .level { display: none; }
 .card.match .podium { width: auto; height: min(150px, 22vh); }
 .card.match .duo .podium { width: 96px; height: min(120px, 20vh); }
+.card.match .duo.n3 .podium, .card.match .duo.n4 .podium { width: 72px; height: min(90px, 16vh); }
 @media (max-height: 420px) { /* short screens: everything on one card without scrolling */
   .card.match { padding: 6px 12px 10px; }
   .card.match h2.big { font-size: 22px; margin: 0; }

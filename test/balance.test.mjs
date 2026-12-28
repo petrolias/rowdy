@@ -15,6 +15,9 @@ test('clearing more rows is never worth less', () => {
     for (let i = 1; i < 5; i++) assert.ok(list[i] >= list[i - 1]);
   }
 });
+test('together widths grow with the people, two players as before', () => {
+  assert.deepStrictEqual(game('coop').coopColumns, [14, 14, 21, 28]);
+});
 test('junk fits in the board, and pieces get faster', () => {
   for (const g of B.gameTypes) assert.strictEqual(typeof g.sameBricksForAll, 'boolean', g.name);
   assert.ok(Number.isInteger(B.common.junkMaxWidth) && B.common.junkMaxWidth >= 1 && B.common.junkMaxWidth < 9);

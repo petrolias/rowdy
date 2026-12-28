@@ -129,7 +129,8 @@
         bomb: null, shared: null, score: 0, rows: 0, players: []
       };
       if (rules.together) {
-        var coopColumns = gameTypes[config.mode].mechanics.coopColumns;
+        var widths = gameTypes[config.mode].mechanics.coopColumns;
+        var coopColumns = Array.isArray(widths) ? widths[list.length - 1] : widths;
         match.shared = emptyField(coopColumns);
         match.shared.cols = coopColumns;
         match.shared.clearRows = [];
