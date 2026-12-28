@@ -48,6 +48,26 @@ git push --force origin v4.6.0:refs/heads/beta              # beta = an old vers
 `beta` is never merged into `main` and no pull request is opened from it.
 Work that should live is copied to a `feature/...` or `fix/...` branch.
 
+## Beta for a collaborator: their own branch, their own address
+Every collaborator is tied to one beta branch, `beta-<github-username>`,
+which Cloudflare builds at its own stable preview address, the branch name
+in front of the worker name. (Not `beta/<username>`: git cannot hold both
+`beta` and `beta/...`.) The owner's is the
+default `beta` above. Current collaborators:
+
+| Person | Branch | Address |
+|---|---|---|
+| Christoforos (owner) | `beta` | https://beta-rowdy-bricks.petroliaschristopher.workers.dev |
+| Tassos Kapernekas (`tassosk`) | `beta-tassosk` | https://beta-tassosk-rowdy-bricks.petroliaschristopher.workers.dev |
+
+The same commands work with the collaborator's branch in place of `beta`,
+for example `git push --force origin <branch-or-commit>:refs/heads/beta-tassosk`.
+Only that collaborator throws code on their beta branch. It is never merged
+into `main` and no pull request is opened from it; work that should live is
+copied to a `feature/...` or `fix/...` branch and goes through a pull
+request to `main`, where everyone may add. A new collaborator gets a new
+`beta-<github-username>` branch from `main` and a row in this table.
+
 ## Trying another branch
 Preview builds are on. Push any branch that is not `main` and Cloudflare builds
 it the same way, then gives it its own preview address, without touching the

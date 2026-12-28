@@ -2,7 +2,8 @@
 import { badBranch } from './checks.mjs';
 const { HEAD = '', BASE = '', BODY = '' } = process.env, wrong = [];
 if (BASE !== 'main') wrong.push(`"${BASE}" is not a branch to merge into: use main`);
-if (HEAD === 'main' || badBranch(HEAD)) wrong.push(badBranch(HEAD) || 'main cannot be merged into itself');
+if (HEAD === 'main' || HEAD === 'beta' || HEAD.startsWith('beta-')) wrong.push(`"${HEAD}" is never merged: copy the work to a feature or fix branch`);
+else if (badBranch(HEAD)) wrong.push(badBranch(HEAD));
 if (!/#\d+/.test(BODY)) wrong.push('the description names no issue (Closes #12)');
 if (/- \[ \]/.test(BODY)) wrong.push('the checklist is not finished');
 if (wrong.length) { console.error('This pull request breaks docs/WORKFLOW.md:\n- ' + wrong.join('\n- ')); process.exit(1); }
