@@ -117,7 +117,7 @@
           fly(ev.from, p, 'skill', 1, ev.id, now);
           break;
         case 'blocked': Sound.play('blocked'); break;
-        case 'levelUp': renderMusic(); session.fasterUntil = ui.clock + 1200; say('Faster! Level ' + (ev.level + 1) + '.'); break;
+        case 'levelUp': renderMusic(); session.fasterUntil = ui.clock + 1200; say(m.players[0].goal ? 'Faster!' : 'Faster! Level ' + (ev.level + 1) + '.'); break; // own levels: the number would mislead
         case 'junkLand': Sound.play('drop'); break;
         case 'out':
           Sound.play('out');

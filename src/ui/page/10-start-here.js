@@ -33,6 +33,7 @@
     return {
       id: game.id, name: game.name, rule: look.rule, more: look.more, shortRule: look.shortRule, picture: look.picture, oldScores: look.oldScores || {},
       stars: game.stars, mechanics: game.mechanics, skills: game.skills,
+      choices: game.choices.map(function (c) { return { key: c.key, pick: c.pick, first: c.first, label: Looks.mechanic[c.mechanic].choices[c.key] }; }),
       alone: game.players[1] === 1,      // one person, no rival
       rivals: game.players[0] > 1,       // only against somebody
       together: game.board               // everybody shares one window

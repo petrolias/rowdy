@@ -4,17 +4,6 @@ RowdyMechanics.add('lastStanding', { keys: [] }, function (K) {
   'use strict';
   var score = K.common.score;
 
-  function retire(player) {
-    player.alive = false;
-    player.stats.voided += K.queuedRows(player);
-    player.queue = [];
-    player.piece = null;
-    player.clearRows = [];
-    player.solidOwed = 0;
-    player.state = 'out';
-    player.timer = 0;
-  }
-
   // Nobody survived: the most lines among those who fell last wins, if only one has that many.
   function breakTie(gone) {
     var most = Math.max.apply(null, gone.map(function (p) { return p.stats.lines; }));
@@ -30,7 +19,7 @@ RowdyMechanics.add('lastStanding', { keys: [] }, function (K) {
     });
     if (!gone.length) return gone;
     gone.forEach(function (player) { rules.out(match, player); });
-    gone.forEach(retire);
+    gone.forEach(K.retire);
     match.players.forEach(function (p) { if (p.alive) p.score += score.rivalOutPoints * gone.length; });
     var left = match.players.filter(function (p) { return p.alive; }).length;
     gone.forEach(function (player) { player.place = left + 1; });

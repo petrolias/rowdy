@@ -193,3 +193,8 @@
 @media (prefers-reduced-motion: reduce) {
   .how-pic [class^=m-], .tut-pet > svg, .tut-keys .btn.glow { animation: none !important; }
 }
+
+/* the numbers a game lets the players pick: a name and its buttons on one line */
+.choice { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 440px; margin: 0 auto; }
+.choice b { flex: 1; text-align: end; font: 400 18px/1.15 var(--display); }
+.choice .btn { min-width: 52px; min-height: 44px; padding: 4px 10px; }

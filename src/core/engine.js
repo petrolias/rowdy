@@ -71,11 +71,17 @@
     // what the screens need to know about each game type, so that they never ask for one by name
     var GAMES = B.gameTypes.map(function (type) {
       if (!MODE_FILES.list[type.id]) throw new Error('there is no mode "' + type.id + '"');
-      var skills = {};
+      var skills = {}, choices = [];
+      Object.keys(type.mechanics).forEach(function (id) {
+        (MECHANIC_FILES.list[id].about.choices || []).forEach(function (key) {
+          var offer = type.mechanics[id][key];
+          choices.push({ key: key, mechanic: id, pick: offer.pick.slice(), first: offer.first });
+        });
+      });
       Object.keys(type.skills).forEach(function (set) { skills[set] = Object.keys(type.skills[set]); });
       return {
         id: type.id, name: MODE_FILES.list[type.id].name, players: type.players.slice(), stars: type.stars || null,
-        board: !!RULES[type.id].board, mechanics: Object.keys(type.mechanics), skills: skills
+        board: !!RULES[type.id].board, mechanics: Object.keys(type.mechanics), skills: skills, choices: choices
       };
     });
 
@@ -162,7 +168,7 @@
         if (!seat || typeof seat !== 'object') fail('bad player');
         match.players.push(newPlayer(match, i, list.length, !!(seat.easy || (config.easy && config.easy[i]))));
       }
-      rules.start(match);
+      rules.start(match, config.choices); // what the players picked of the numbers a mechanic offers
       match.players.forEach(function (player) { K.spawn(match, player, []); });
       return match;
     }
@@ -172,7 +178,7 @@
     function advanceTime(match, events) {
       match.tick++;
       if (match.shared) return; // there the level comes from the rows
-      var level = Math.floor(match.tick / LEVEL_TICKS);
+      var level = Math.floor(match.tick / LEVEL_TICKS) + (match.baseLevel || 0);
       if (level !== match.level) {
         match.level = level;
         events.push({ type: 'levelUp', p: null, level: level });

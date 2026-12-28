@@ -170,6 +170,7 @@ if (settings) {
     const at = 'src/mechanics/' + id, look = Looks.mechanic[id];
     for (const what of [...badShape('mechanic rules', file.make(K, numbersOf(id))), ...(look ? badShape('mechanic look', look) : [])]) no(at, what);
     said(at, look?.label);
+    for (const label of Object.values(look?.choices || {})) said(at, label);
   }
 }
 
