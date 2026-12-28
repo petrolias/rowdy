@@ -10,7 +10,6 @@
     },
     "easy": { "fall": 1.5, "lock": 0.8, "attacks": 0.5, "effects": 0.5, "clock": 120 },
     "skillsPocket": { "slots": 3, "appearAfterPieces": 5 },
-    "sameBricksForAll": false,
     "junkMaxWidth": 3,
     "floorRiseSeconds": 8,
     "skills": {
@@ -36,6 +35,7 @@
       "name": "battle",
       "description": "Clear rows to send junk to rivals. Last one standing wins.",
       "players": [2, 4],
+      "sameBricksForAll": false,
       "floorRises": { "floorRiseAfterSeconds": 90 },
       "skills": {
         "bricks": { "bomb": {}, "rush": {}, "cloud": {}, "press": {}, "boomerang": {}, "clock": null },
@@ -56,6 +56,7 @@
       "name": "clock",
       "description": "Every player has a clock. Clearing rows takes time from rivals.",
       "players": [2, 4],
+      "sameBricksForAll": false,
       "floorRises": null,
       "skills": {
         "bricks": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": {} },
@@ -77,6 +78,7 @@
       "name": "potato",
       "description": "Pass the hot potato before its fuse runs out. Clearing rows shortens rivals' fuses.",
       "players": [2, 4],
+      "sameBricksForAll": false,
       "floorRises": { "floorRiseAfterSeconds": 100 },
       "skills": {
         "bricks": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null },
@@ -98,6 +100,7 @@
       "name": "coop",
       "description": "Two players share one wide board.",
       "players": [2, 2],
+      "sameBricksForAll": false,
       "floorRises": null,
       "skills": {
         "bricks": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null },
@@ -112,6 +115,7 @@
       "name": "solo",
       "description": "One player alone. Earn stars by points.",
       "players": [1, 1],
+      "sameBricksForAll": false,
       "floorRises": null,
       "skills": {
         "bricks": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null },

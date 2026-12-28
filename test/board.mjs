@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const Game = createRequire(import.meta.url)('../src/core/engine.js');
 // The numbers the rules are checked with. They are frozen here on purpose: src/balance/balance.json can be tuned freely.
 const skillsUsed = ids => Object.fromEntries(['bomb', 'rush', 'cloud', 'press', 'boomerang', 'clock'].map(id => [id, ids.includes(id) ? {} : null]));
-const gameType = (name, players, floorRiseAfterSeconds, bricks, rowdy, mechanics) => ({ name, players,
+const gameType = (name, players, floorRiseAfterSeconds, bricks, rowdy, mechanics) => ({ name, players, sameBricksForAll: false,
   floorRises: floorRiseAfterSeconds ? { floorRiseAfterSeconds } : null, skills: { bricks: skillsUsed(bricks), rowdy: skillsUsed(rowdy) }, mechanics });
 const byPlayers = list => [null, list, list, list];
 const attacks = ['bomb', 'rush', 'cloud', 'press', 'boomerang'];
@@ -11,7 +11,7 @@ const NUMBERS = {
   common: {
     fall: { secondsPerRow: 0.8, levelTimeFactor: 0.85, secondsPerLevel: 20, fastestSecondsPerRow: 0.1, lockSeconds: 0.5, lockResetMoves: 12 },
     easy: { fall: 1.5, lock: 0.8, attacks: 0.5, effects: 0.5, clock: 120 },
-    skillsPocket: { slots: 3, appearAfterPieces: 4 }, sameBricksForAll: false, junkMaxWidth: 3, floorRiseSeconds: 8,
+    skillsPocket: { slots: 3, appearAfterPieces: 4 }, junkMaxWidth: 3, floorRiseSeconds: 8,
     skills: { bomb: { target: 'self', weight: 30, rows: 3 }, rush: { target: 'rival', weight: 20, seconds: 6, speed: 0.5 },
       cloud: { target: 'rival', weight: 15, seconds: 6 }, press: { target: 'rival', weight: 15, seconds: 12, rows: 2, room: 4 },
       boomerang: { target: 'guard', weight: 20 }, clock: { target: 'self', weight: 30, seconds: 15 } },
