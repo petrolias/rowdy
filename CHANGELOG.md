@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.15.0
+- Against the computer your window is now the big one, with your buttons, and the computer's window is small at the side, as on Link Play.
+
 ## 4.14.0
 - A new game, **Race**, for two to four players (or one against the computer). Nobody can hurt anybody: the only skill is the bomb. The race ends when the time is up or somebody reaches the finish level, and the most points win. Under "Which blocks?" you can pick the minutes (2, 3, 5), the start level (1, 2, 3) and the finish level (5, 7, 10); 3, 1 and 5 are already marked.
 
