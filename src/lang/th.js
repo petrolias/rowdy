@@ -238,4 +238,11 @@ RowdyLang.add('th', 'ไทย', {
   '{0} wins the round': '{0} ชนะรอบนี้',
   'Alone': 'คนเดียว',
   'Fill rows for points.': 'เติมแถวให้เต็มเพื่อเก็บคะแนน',
+  'Best scores': 'คะแนนสูงสุด',
+  'No scores yet. Play a game!': 'ยังไม่มีคะแนน มาเล่นกันเลย!',
+  'New best!': 'สถิติใหม่!',
+  'Best score {0}': 'คะแนนสูงสุด {0}',
+  'Best on this device: {0}': 'ดีที่สุดในเครื่องนี้: {0}',
+  'Score {0}': 'คะแนน {0}',
+  'Level {0}': 'เลเวล {0}',
 });

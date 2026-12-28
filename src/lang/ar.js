@@ -238,4 +238,11 @@ RowdyLang.add('ar', 'العربية', {
   '{0} wins the round': 'الفوز بالجولة لـ {0}',
   'Alone': 'وحدك',
   'Fill rows for points.': 'املأ الصفوف لتجمع النقاط.',
+  'Best scores': 'أفضل النتائج',
+  'No scores yet. Play a game!': 'لا نتائج بعد. العب مباراة!',
+  'New best!': 'رقم قياسي جديد!',
+  'Best score {0}': 'أفضل نتيجة {0}',
+  'Best on this device: {0}': 'الأفضل على هذا الجهاز: {0}',
+  'Score {0}': 'النقاط {0}',
+  'Level {0}': 'المستوى {0}',
 });

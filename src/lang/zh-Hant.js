@@ -238,4 +238,11 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   '{0} wins the round': '{0} 贏得本回合',
   'Alone': '自己玩',
   'Fill rows for points.': '填滿橫排得分。',
+  'Best scores': '最高分',
+  'No scores yet. Play a game!': '還沒有分數。來玩一局吧！',
+  'New best!': '新紀錄！',
+  'Best score {0}': '最高分 {0}',
+  'Best on this device: {0}': '本機最高分：{0}',
+  'Score {0}': '分數 {0}',
+  'Level {0}': '關卡 {0}',
 });

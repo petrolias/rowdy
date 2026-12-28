@@ -17,7 +17,7 @@ const looksRight = async (page, tag) => { const f = await fits(page); ok(f.wide,
 for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, false]]) {
   const { ctx, page, errs } = await open(b, w, h, { touch });
   const tag = `${w}x${h}`;
-  ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === 'play,quick,openHow,openSkills,openSettings,openInfo', tag + ' Home has six buttons');
+  ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === 'play,quick,openHow,openSkills,openScores,openSettings,openInfo', tag + ' Home has seven buttons');
   await looksRight(page, tag + ' home');
   await page.click('#play');
   ok(await shown(page, '#cards') && await page.locator('[data-players="1"]').getAttribute('aria-pressed') === 'true', tag + ' one player at first');

@@ -238,4 +238,11 @@ RowdyLang.add('sv', 'Svenska', {
   '{0} wins the round': '{0} vinner rundan',
   'Alone': 'Själv',
   'Fill rows for points.': 'Fyll rader och få poäng.',
+  'Best scores': 'Bästa resultat',
+  'No scores yet. Play a game!': 'Inga resultat än. Spela en match!',
+  'New best!': 'Nytt rekord!',
+  'Best score {0}': 'Bästa poäng {0}',
+  'Best on this device: {0}': 'Bäst på den här enheten: {0}',
+  'Score {0}': 'Poäng {0}',
+  'Level {0}': 'Nivå {0}',
 });

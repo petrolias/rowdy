@@ -238,4 +238,11 @@ RowdyLang.add('sr', 'Српски', {
   '{0} wins the round': '{0} добија рунду',
   'Alone': 'Сам',
   'Fill rows for points.': 'Попуњавај редове за поене.',
+  'Best scores': 'Најбољи резултати',
+  'No scores yet. Play a game!': 'Још нема резултата. Одиграј партију!',
+  'New best!': 'Нови рекорд!',
+  'Best score {0}': 'Најбољи резултат {0}',
+  'Best on this device: {0}': 'Најбоље на овом уређају: {0}',
+  'Score {0}': 'Поени {0}',
+  'Level {0}': 'Ниво {0}',
 });

@@ -70,9 +70,8 @@
     releaseEverything();
     if (m.shared || m.mode === 'solo') { // nobody to beat: a score and the best one
       var reached = (m.shared ? m.score : m.players[0].score) || 0;
+      session.top = recordScore(m.mode, m.shared ? { score: reached } : { score: reached, level: m.level + 1, who: session.settings.cast[0] });
       if (reached > session.best) { session.best = reached; writeBest(m.mode, reached); }
-      session.newBest = session.best > session.bestBefore;
-      if (!m.shared) session.top = addScore({ score: reached, level: m.level + 1, who: session.settings.cast[0] });
       ui.matchEndAt = ui.wall;
       count('/finished/' + m.mode);
       setScreen('matchEnd');
@@ -83,10 +82,10 @@
     if (m.winner !== null) session.wins[m.winner]++;
     m.players.forEach(function (pl, p) { session.scores[p] += pl.score || 0; });
     var top = Math.max.apply(null, session.settings.solo ? [session.scores[0]] : session.scores);
-    if (top > session.best) { session.best = top; writeBest(session.settings.mode, top); }
-    session.newBest = session.best > session.bestBefore;
     // one game is one run: a draw ends it too, unless several rounds are played
     var champion = session.settings.rounds === 1 || (m.winner !== null && session.wins[m.winner] >= session.settings.rounds);
+    if (champion) session.top = recordScore(session.settings.mode, { score: top });
+    if (top > session.best) { session.best = top; writeBest(session.settings.mode, top); }
     winSkit();
     if (champion) {
       ui.matchEndAt = ui.wall;
@@ -216,9 +215,11 @@
       var m = session.match, w = m.winner;
       // face to face: keep it short, so both players can read their own shutter above and below it
       panel.className = 'card match' + (w === null ? '' : ' p' + w) + (layout && layout.seating === 'face' ? ' faceoff' : '');
+      var top = session.top || { list: [], at: -1 };
+      var newBest = function () { if (top.at >= 0) el('p', 'newbest', panel, 'New best!'); };
       if (m.mode === 'solo') {
         title = el('h2', 'big', panel, 'Score ' + points(m.players[0].score));
-        var top = session.top || { list: [], at: -1 };
+        newBest();
         if (!top.list.length) podium(panel, 0);
         var got = RowdyBalance.gameTypes.filter(function (g) { return g.name === 'solo'; })[0].mechanics.soloStars.filter(function (s) { return session.match.players[0].score >= s; }).length;
         el('p', 'stars', panel, '★★★'.slice(0, got) + '☆☆☆'.slice(got));
@@ -226,16 +227,17 @@
         top.list.forEach(function (r, i) {
           var row = el('li', i === top.at ? 'mine' : '', table);
           el('span', '', row, (i + 1) + '.');
-          el('b', '', row, Cast ? Cast.get(r.who).name : r.who);
-          el('span', '', row, 'Level ' + r.level);
+          el('b', '', row, CAST_IDS.indexOf(r.who) < 0 ? '' : Cast ? Cast.get(r.who).name : r.who);
+          el('span', '', row, r.level ? 'Level ' + r.level : '');
           el('b', '', row, points(r.score));
         });
       } else if (m.shared) {
         title = el('h2', 'big', panel, 'Level ' + (m.level + 1));
         var both = el('div', 'duo', panel);
         [0, 1].forEach(function (i) { podium(both, i); });
-        el('p', 'best', panel, 'Score ' + points(m.score));
-        el('p', 'best', panel, 'Best score ' + points(session.best) + (session.newBest ? ' (new!)' : ''));
+        el('p', 'best now', panel, 'Score ' + points(m.score));
+        el('p', 'best', panel, 'Best score ' + points(session.best));
+        newBest();
       } else {
         title = el('h2', 'big', panel, w === null ? 'Nobody wins this round' : 'Winner: ' + who(w));
         if (w !== null) podium(panel, w);
@@ -249,7 +251,8 @@
           ariaLabel(pots, n + ' rounds won');
           el('span', 'points', row, points(session.scores[p]));
         });
-        el('p', 'best', panel, 'Best on this device: ' + points(session.best) + (session.newBest ? ' (new!)' : ''));
+        el('p', 'best', panel, 'Best on this device: ' + points(session.best));
+        newBest();
       }
       panelButtons(panel, [{ label: 'Rematch', act: 'rematch', cls: 'ink', fn: rematch },
         { label: 'Home', act: 'setup', fn: function () { if (ui.wall - ui.matchEndAt >= 600) quit(); } }]);

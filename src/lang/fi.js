@@ -238,4 +238,11 @@ RowdyLang.add('fi', 'Suomi', {
   '{0} wins the round': '{0} voittaa erän',
   'Alone': 'Yksin',
   'Fill rows for points.': 'Täytä rivejä ja kerää pisteitä.',
+  'Best scores': 'Parhaat tulokset',
+  'No scores yet. Play a game!': 'Ei vielä tuloksia. Pelaa peli!',
+  'New best!': 'Uusi ennätys!',
+  'Best score {0}': 'Paras tulos {0}',
+  'Best on this device: {0}': 'Tämän laitteen paras: {0}',
+  'Score {0}': 'Pisteet {0}',
+  'Level {0}': 'Taso {0}',
 });

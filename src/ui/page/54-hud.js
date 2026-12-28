@@ -2,6 +2,8 @@
 
   /* ================= HUD: only write what changed ================= */
 
+  var WON_MS = 700;
+
   function inFlight(p, kind) {
     var n = 0;
     session.flights.forEach(function (f) { if (f.to === p && f.kind === kind) n += f.n; });
@@ -48,7 +50,12 @@
   function renderHud(mod) {
     var m = session.match, pl = m.players[mod.p], c = mod.cache, shared = m.shared;
     var wins = session.wins[mod.p], refit = false;
-    var score = points(shared ? m.score : pl.score);
+    var won = shared ? m.score : pl.score, score = points(won);
+    // yellow for a moment, only when the number goes up
+    if (won > mod.lastScore) mod.wonUntil = ui.clock + WON_MS;
+    else if (won < mod.lastScore) mod.wonUntil = 0;
+    mod.lastScore = won;
+    setClass(mod.stats[0], 'won', mod.wonUntil > ui.clock);
     if (c.score !== score) {
       refit = c.score === undefined || c.score.length !== score.length;
       c.score = score;
@@ -106,7 +113,7 @@
   }
 
   // drop things from the head until what is left fits
-  var SQUEEZE = ['compact', 'shortlv', 'nobadge', 'tinypots', 'notgt', 'nopots', 'noname', 'nolevel'];
+  var SQUEEZE = ['compact', 'shortlv', 'nobadge', 'tinypots', 'notgt', 'nopots', 'noname', 'smallscore', 'nolevel'];
   function fitHead(mod) {
     var head = mod.head;
     SQUEEZE.forEach(function (c) { head.classList.remove(c); });

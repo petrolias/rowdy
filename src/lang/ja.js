@@ -238,4 +238,11 @@ RowdyLang.add('ja', '日本語', {
   '{0} wins the round': '{0}がラウンド勝利',
   'Alone': 'ひとり',
   'Fill rows for points.': '列をそろえて点をとろう。',
+  'Best scores': 'ベストスコア',
+  'No scores yet. Play a game!': 'まだ記録がないよ。遊んでみよう！',
+  'New best!': '新記録！',
+  'Best score {0}': 'ベストスコア {0}',
+  'Best on this device: {0}': 'この端末のベスト: {0}',
+  'Score {0}': 'スコア {0}',
+  'Level {0}': 'レベル {0}',
 });

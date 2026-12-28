@@ -238,4 +238,11 @@ RowdyLang.add('he', 'עברית', {
   '{0} wins the round': 'הניצחון בסיבוב הולך ל־{0}',
   'Alone': 'לבד',
   'Fill rows for points.': 'מלאו שורות וצברו נקודות.',
+  'Best scores': 'התוצאות הטובות',
+  'No scores yet. Play a game!': 'אין עדיין תוצאות. בואו לשחק!',
+  'New best!': 'שיא חדש!',
+  'Best score {0}': 'התוצאה הטובה {0}',
+  'Best on this device: {0}': 'השיא במכשיר הזה: {0}',
+  'Score {0}': 'ניקוד {0}',
+  'Level {0}': 'שלב {0}',
 });

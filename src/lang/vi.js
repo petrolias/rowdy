@@ -238,4 +238,11 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   '{0} wins the round': '{0} thắng ván này',
   'Alone': 'Một mình',
   'Fill rows for points.': 'Lấp đầy hàng để ghi điểm.',
+  'Best scores': 'Điểm cao nhất',
+  'No scores yet. Play a game!': 'Chưa có điểm nào. Chơi một ván nhé!',
+  'New best!': 'Kỷ lục mới!',
+  'Best score {0}': 'Điểm cao nhất {0}',
+  'Best on this device: {0}': 'Cao nhất trên máy này: {0}',
+  'Score {0}': 'Điểm {0}',
+  'Level {0}': 'Cấp độ {0}',
 });

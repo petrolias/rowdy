@@ -238,4 +238,11 @@ RowdyLang.add('da', 'Dansk', {
   '{0} wins the round': '{0} vinder runden',
   'Alone': 'Alene',
   'Fill rows for points.': 'Fyld rækker og få point.',
+  'Best scores': 'Bedste resultater',
+  'No scores yet. Play a game!': 'Ingen resultater endnu. Spil et spil!',
+  'New best!': 'Ny rekord!',
+  'Best score {0}': 'Bedste score {0}',
+  'Best on this device: {0}': 'Bedst på denne enhed: {0}',
+  'Score {0}': 'Point {0}',
+  'Level {0}': 'Niveau {0}',
 });

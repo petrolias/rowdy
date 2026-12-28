@@ -238,4 +238,11 @@ RowdyLang.add('cs', 'Čeština', {
   '{0} wins the round': '{0} vyhrává kolo',
   'Alone': 'Sám',
   'Fill rows for points.': 'Plň řady a sbírej body.',
+  'Best scores': 'Nejlepší výsledky',
+  'No scores yet. Play a game!': 'Zatím žádné výsledky. Zahraj si!',
+  'New best!': 'Nový rekord!',
+  'Best score {0}': 'Nejlepší skóre {0}',
+  'Best on this device: {0}': 'Nejlepší na tomto zařízení: {0}',
+  'Score {0}': 'Skóre {0}',
+  'Level {0}': 'Úroveň {0}',
 });

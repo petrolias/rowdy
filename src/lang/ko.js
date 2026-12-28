@@ -238,4 +238,11 @@ RowdyLang.add('ko', '한국어', {
   '{0} wins the round': '{0} 라운드 승리',
   'Alone': '혼자',
   'Fill rows for points.': '줄을 채워 점수를 얻어요.',
+  'Best scores': '최고 점수',
+  'No scores yet. Play a game!': '아직 점수가 없어요. 한 판 해 보세요!',
+  'New best!': '신기록!',
+  'Best score {0}': '최고 점수 {0}',
+  'Best on this device: {0}': '이 기기의 최고 기록: {0}',
+  'Score {0}': '점수 {0}',
+  'Level {0}': '레벨 {0}',
 });

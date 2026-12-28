@@ -238,4 +238,11 @@ RowdyLang.add('nl', 'Nederlands', {
   '{0} wins the round': '{0} wint de ronde',
   'Alone': 'Alleen',
   'Fill rows for points.': 'Vul rijen en scoor punten.',
+  'Best scores': 'Beste scores',
+  'No scores yet. Play a game!': 'Nog geen scores. Speel een potje!',
+  'New best!': 'Nieuw record!',
+  'Best score {0}': 'Beste score {0}',
+  'Best on this device: {0}': 'Beste op dit apparaat: {0}',
+  'Score {0}': 'Score {0}',
+  'Level {0}': 'Level {0}',
 });

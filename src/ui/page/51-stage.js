@@ -239,9 +239,8 @@
     closeStage();
     session = {
       settings: s, input: null, wins: [], scores: [], mods: [], screens: [], cols: COLS, keyUse: [], tap: [], match: null, flights: [], ready: [], skits: Math.floor(Math.random() * 4), skitUntil: 0, lastHit: {}, brain: {}, round: 0, place: null,
-      best: readBest(s.mode), newBest: false, message: null, lastSaid: -10000
+      best: readBest(s.mode), top: null, message: null, lastSaid: -10000
     };
-    session.bestBefore = session.best;
     session.place = placeFor(1);
     for (var i = 0; i < s.players; i++) { session.wins.push(0); session.scores.push(0); session.ready.push(false); }
     show($('setup'), false);
@@ -336,8 +335,7 @@
     stopSkit();
     session.wins = session.wins.map(function () { return 0; });
     session.scores = session.scores.map(function () { return 0; });
-    session.bestBefore = session.best;
-    session.newBest = false;
+    session.top = null;
     ui.paused = false; ui.confirm = null;
     newRound();
     startCountdown();
