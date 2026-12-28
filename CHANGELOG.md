@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.12.1
+- Nothing. The game is not changed; this is for the owner: the publish and rollback actions, the rules of the actions, and the release log.
+
 ## 4.12.0
 - Home has four picture cards: Solo, Vs Computer, Party Play and Link Play, then Quick play and Tutorial, and picture buttons for Best scores, Settings and Info.
 - "How to play" is now "Tutorial"; its practice button is "Try it".
