@@ -370,7 +370,7 @@
 
   root.RowdyScenes = {
     add: add,
-    GROUPS: [{ id: 'cute', name: 'Cute' }, { id: 'fun', name: 'Fun' }, { id: 'adventure', name: 'Adventure' }, { id: 'countries', name: 'Countries' }],
+    GROUPS: [{ id: 'cute', name: 'Cute' }, { id: 'fun', name: 'Fun' }, { id: 'adventure', name: 'Adventure' }, { id: 'countries', name: 'Countries', abc: true }],
     LIST: LIST, tokens: tokens, facade: facade, winner: winner, picture: picture, backdrop: backdrop,
     pet: petOf, petMove: petMove, tune: tuneOf, addTune: addTune, porch: porch, awning: awning, paintJunk: paintJunk, paintSolid: paintSolid
   };
