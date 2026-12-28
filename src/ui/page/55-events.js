@@ -53,10 +53,8 @@
     var big = el('span', 'big', box);
     svg(big, icon(picture, 96));
     el('b', '', box, label);
-    mod.root.classList.remove('hurt');
-    void mod.root.offsetWidth; // start the shake again
-    mod.root.classList.add('hurt');
-    setTimeout(function () { box.remove(); mod.root.classList.remove('hurt'); }, 1800);
+    globalThis.RowdyFx.get('boardShake').start(mod.root, 1800);
+    setTimeout(function () { box.remove(); }, 1800);
   }
 
   // what the looks of the skills and mechanics may do on the stage

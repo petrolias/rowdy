@@ -25,6 +25,7 @@
   // the block cells are painted by graphics/blocks/; their colours are filled in place when the level turns them
   var Gfx = globalThis.RowdyGfx, makeCanvas = Gfx.kit.canvas, roundPath = Gfx.kit.roundPath;
   var PC = Gfx.colors.main;
+  var Fx = globalThis.RowdyFx; // the effects of src/effects/, e.g. the row slide
   function setLevel(level) { if (Gfx.setShade(level)) generation++; }
 
   var PALETTE = {
@@ -557,15 +558,12 @@
       });
 
       if (isClearing) {
-        var slide = reduced ? 0 : Math.max(0, (prog - 0.3) / 0.7);
-        slide = slide * slide;
         var faces = faceCells(field, COLS);
         for (i = 0; i < rows.length; i++) {
           y = rows[i];
           if (y < HID) continue;
           if (reduced && prog > 0.5) continue;
-          var dir = i % 2 ? -1 : 1;
-          var off = Math.round(dir * slide * (COLS + 0.5) * S);
+          var off = Math.round(Fx.get('rowSlide').cells(prog, i, COLS, reduced) * S);
           for (x = 0; x < COLS; x++) {
             var idx = y * COLS + x;
             if (!field.board[idx]) continue;
