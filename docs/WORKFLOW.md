@@ -4,7 +4,7 @@ We use GitHub Flow: one long-lived branch and short branches for the work.
 
 | Branch | Holds | Comes from | Goes to |
 |---|---|---|---|
-| `main` | what players see; every push goes live on Vercel | | |
+| `main` | what players see; every push goes live on Cloudflare | | |
 | `feature/<issue>-<name>` | one story, or a few small ones | `main` | `main` |
 | `fix/<issue>-<name>` | a bug | `main` | `main` |
 | `claude/<name>` | work of a cloud session, which gets its name given | `main` | `main` |
@@ -20,7 +20,7 @@ gitGraph
 
 - Nobody commits to `main` directly. A branch lives for days, not weeks, and is deleted after the merge.
 - Merge with **squash**: one pull request, one commit on `main`.
-- To try something before it is live, open the Vercel preview of its branch.
+- To try something before it is live, open the Cloudflare preview of its branch.
 - Behind `main`? Merge `main` into the branch. Never rewrite a branch that somebody else uses.
 
 ## How a task runs
@@ -49,7 +49,7 @@ All of these, checked by `.github/workflows/check.yml` unless marked *(person)*:
 ## Where the rules are enforced
 1. **On the computer**: `.githooks/pre-commit` runs the guard. Switch on once with `git config core.hooksPath .githooks`.
 2. **On GitHub**: the `check` workflow runs on every pull request and on `main`.
-3. **On Vercel**: the build runs the guard and the rule tests first. If they fail, nothing goes live.
+3. **On Cloudflare**: the build runs the guard and the rule tests first. If they fail, nothing goes live.
 
 GitHub can also *block* the merge button until the checks are green (for a private repository it needs GitHub Pro): Settings, Rules, New ruleset for `main`: require a pull request and the check `check`, block force pushes.
 

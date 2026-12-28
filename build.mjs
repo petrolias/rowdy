@@ -27,15 +27,9 @@ html = html.replace('/*STYLE*/', () => css).replace('/*SCRIPT*/', () => js);
 // version and maker, as written in package.json
 const about = JSON.parse(readFileSync(new URL('package.json', import.meta.url), 'utf8'));
 // a build of any branch but main says which one it is
-const branch = process.env.VERCEL_GIT_COMMIT_REF;
+const branch = process.env.WORKERS_CI_BRANCH;
 const version = about.version + (branch && branch !== 'main' ? ` (${branch.replace(/[^\w./-]/g, '')})` : '');
 html = html.replace('<!--VERSION-->', () => version).replace('<!--AUTHOR-->', () => about.author);
-// visit counts, only on the hosted build: every other build makes no request at all
-if (process.env.VERCEL && platform.counts) {
-  const va = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>' +
-    '<script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>\n';
-  html = html.replace('</head>', () => va + '</head>');
-}
 if (/tetri[s]/i.test(html)) throw new Error('forbidden word in the page');
 const out = new URL(target === 'web' ? 'build/' : `build/${target}/`, import.meta.url);
 mkdirSync(out, { recursive: true });

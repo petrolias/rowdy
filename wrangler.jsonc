@@ -1,0 +1,11 @@
+{
+  // The live web page on Cloudflare: a Worker that only serves the built page.
+  // Settings and branch previews: docs/agents/deploy.md
+  "name": "rowdy-bricks",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./build"
+  },
+  "preview_urls": true,
+  "previews": {}
+}
