@@ -31,6 +31,7 @@ Git: short branch from `main`, pull request, squash merge. Never commit to `main
 | check a change | [TESTING](docs/tech/TESTING.md) |
 | publish | [deploy](docs/agents/deploy.md) |
 | change what the game does | [RULES](docs/game/RULES.md) |
+| anything about joining or playing from two or more devices | [connect](docs/agents/connect.md) |
 | anything that is seen or heard | [AESTHETICS](docs/game/AESTHETICS.md) |
 | a new theme, country or party | [THEMES](docs/game/THEMES.md) |
 | find where code belongs | [ARCHITECTURE](docs/tech/ARCHITECTURE.md) |
