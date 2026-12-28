@@ -5,6 +5,7 @@
 - The host is Cloudflare Workers (free plan), project `rowdy-bricks`:
   https://rowdy-bricks.petroliaschristopher.workers.dev
 - It builds from the GitHub repository by itself: no token, no upload by hand.
+- The same Worker runs the relay for playing with friends (`server/`, one Durable Object, set up in `wrangler.jsonc`). To try it on your computer: `node build.mjs && npx wrangler dev`.
 - What blocks a bad build: the build command below, which runs the tests first.
 
 ## Cloudflare settings

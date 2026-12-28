@@ -1,6 +1,6 @@
 # Architecture
 
-One static HTML page. No server, no accounts, no framework, nothing loaded from elsewhere. That keeps it fast on old phones, free to host, and easy to hand to game portals.
+One static HTML page. No accounts, no framework, nothing loaded from elsewhere. The one server part is a tiny relay for playing with friends (below). That keeps it fast on old phones, free to host, and easy to hand to game portals.
 
 ## The parts
 
@@ -46,6 +46,11 @@ sequenceDiagram
   U->>S: draw the match, react to events
 ```
 The match is plain JSON, so it can be saved after a reload, replayed in a test, and one day sent over a network.
+
+## With friends: phones on one Wi-Fi
+A web page cannot search the local network, so `server/` holds a relay: a Cloudflare Worker with one Durable Object (free plan), at `/together` beside the page. Devices that reach it from the same public address count as one network. It keeps only the open games, in memory, and passes messages on (`server/hub.mjs`, tested in node). `src/friends/link.js` is the only file that may open a connection, and only to the page's own address.
+
+The starter's device orders everybody's presses tick by tick and sends them on; every device runs the same repeatable engine (`src/friends/play.js`). Only presses travel, never boards. Everything the engine is given (seed, settings, key repeat) comes from the starter. Devices must run the same version.
 
 ## Where does it go?
 | I want to ... | Folder | Then also |

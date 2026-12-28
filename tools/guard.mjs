@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { runInThisContext } from 'node:vm';
 import { scripts, page, styles, characters, themes, languages, rules, platforms } from '../src/files.mjs';
+import numbers from '../src/balance/read.js';
 import { checkSettings } from './settings-shape.mjs';
 import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, CHARACTER_GROUPS } from './checks.mjs';
 
@@ -26,7 +27,7 @@ for (const f of rules) if (/\b(document|window\.(?!Rowdy)|RowdyUI|RowdyArt|Rowdy
 for (const f of rules) if (/Math\.random|Date\.now/.test(strip(read('src/' + f)))) no('src/' + f, 'the rules must give the same game every time: use the seeded numbers');
 for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
 const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles].map(f => 'src/' + f));
-for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f)) no(f, 'is in no list in src/files.mjs, so it never loads');
+for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
 for (const f of code) {
   const lines = read(f).split('\n').length, big = /art\.js|fonts|shell/.test(f);
   if (!big && lines > 420) no(f, lines + ' lines: split it, so it can be changed without reading everything');
@@ -55,7 +56,9 @@ for (const f of code) if (f.endsWith('.js') || f.endsWith('.txt')) for (const wh
 // 3. Nothing from other sites, nothing about the player leaves the device
 for (const f of code) if (f.endsWith('.js') || f.endsWith('.css') || f.endsWith('.html')) {
   const text = strip(read(f)).replace(/http:\/\/www\.w3\.org\/\S+/g, '');
-  if (/https?:\/\//.test(text) || /\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon/.test(text)) no(f, 'talks to another site');
+  // friends/link.js alone may open a WebSocket, and only to the address the page itself came from
+  const own = f === 'src/friends/link.js' && read(f).includes("'//' + location.host + '/together'");
+  if (/https?:\/\//.test(text) || /\bfetch\(|XMLHttpRequest|sendBeacon/.test(text) || (/WebSocket/.test(text) && !own)) no(f, 'talks to another site');
 }
 
 // 4. The look: flat paint and thick outlines (docs/game/AESTHETICS.md)
@@ -108,7 +111,7 @@ for (const w of [...S.LIST.map(s => s.name), ...(S.GROUPS || []).map(g => g.name
 
 // 7. The numbers parse, have every key and no other, and each key is explained next to them
 let settings = null;
-try { settings = JSON.parse(read('src/balance/balance.json')); } catch (e) { no('src/balance/balance.json', 'does not parse: ' + e.message); }
+try { settings = numbers.parse(read('src/balance/balance.json')); } catch (e) { no('src/balance/balance.json', 'does not parse: ' + e.message); }
 if (settings) for (const what of checkSettings(settings, read('src/balance/README.md'))) no('src/balance/balance.json', what);
 
 // 8. English everywhere but src/lang, and every link in a Markdown file leads somewhere

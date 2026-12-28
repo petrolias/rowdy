@@ -76,7 +76,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await hit('input[name=kind][value=touch]');
   await hit('#settingsDone');
   for (const sel of ['#play', '[data-players="1"]', '[data-cpu=none]', '#back']) await tap(sel);
-  await toCards(page, {});
+  await toCards(page, { game: 'solo' }); // one player also has Together, so the game is asked for
   await tap('[data-blocks="plain"]');
   const box = await page.locator('.mod.p0 .awning').first().boundingBox().catch(() => null);
   const s = await st(page);

@@ -35,7 +35,7 @@
 
   function snapshot() {
     return copy({
-      v: 1, settings: settings, screen: ui.screen, stage: session ? session.settings : null,
+      v: 1, settings: settings, screen: net ? 'setup' : ui.screen, stage: session && !net ? session.settings : null,
       wins: session ? session.wins : [], scores: session ? session.scores : [], round: session ? session.round : 0,
       match: session ? session.match : null
     });
@@ -46,7 +46,7 @@
       if (!data || data.v !== 1) return;
       takeSettings(data.settings);
       var s = data.stage;
-      if (data.screen === 'setup' || !s || [2, 3, 4].indexOf(s.players) < 0 || (s.kind !== 'keys' && s.kind !== 'touch')) return;
+      if (data.screen === 'setup' || !s || [1, 2, 3, 4].indexOf(s.players) < 0 || (s.kind !== 'keys' && s.kind !== 'touch')) return;
       if (Engine.MODES.indexOf(s.mode) < 0 || [1, 2, 3, 5].indexOf(s.rounds) < 0 || !Array.isArray(s.easy)) return;
       if (!validCast(s.cast) || !validTheme(s.theme)) return;
       if (s.keys) s.keys = Input.cleanSets(s.keys);

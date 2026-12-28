@@ -7,7 +7,7 @@
 import { createRequire } from 'node:module';
 const need = createRequire(import.meta.url), args = process.argv.slice(2);
 const all = k => args.flatMap((a, i) => a === '--' + k ? [args[i + 1]] : []), one = (k, d) => all(k)[0] ?? d;
-const B = need('../src/balance/balance.json');
+const B = need('../src/balance/read.js').load();
 for (const s of all('set')) {
   const [path, v] = s.split('='), keys = path.split('.'), last = keys.pop();
   const at = keys.reduce((o, k) => Array.isArray(o) && isNaN(k) ? o.find(x => x.name === k) : o?.[k], B);

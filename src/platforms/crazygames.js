@@ -2,4 +2,5 @@
 globalThis.RowdyPlatform = {
   name: 'crazygames',
   fullscreen: false, // they have their own button and forbid ours
+  together: false,  // there is no relay beside their copy
 };

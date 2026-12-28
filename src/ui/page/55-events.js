@@ -32,7 +32,7 @@
   // a collected skill flies from the window into the pocket
   function flyToPocket(p, id, now) {
     var mod = session.mods[p], win = screenOf(p);
-    if (!mod || !mod.pocket || !layout || !layout.ok || !fx) return;
+    if (!mod || !mod.pocket || mod.root.classList.contains('mini') || !layout || !layout.ok || !fx) return;
     var sr = $('stage').getBoundingClientRect(), from = win.win.getBoundingClientRect(), to = mod.pocket.getBoundingClientRect();
     fx.fly({
       x0: from.left + from.width / 2 - sr.left, y0: from.top + from.height * 0.7 - sr.top,
