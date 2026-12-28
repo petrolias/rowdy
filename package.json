@@ -1,6 +1,6 @@
 {
   "name": "rowdy",
-  "version": "4.11.3",
+  "version": "4.11.4",
   "description": "A falling-block battle for 2 to 4 people on one device, by keyboard or touch. Clear rows and shove your junk next door.",
   "main": "index.js",
   "directories": {
