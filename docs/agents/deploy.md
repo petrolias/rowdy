@@ -76,5 +76,12 @@ the comment Cloudflare leaves on the pull request. A branch build says its
 branch name next to the version in the game, so a preview cannot be mistaken
 for the live page.
 
+## Publish a branch to beta from GitHub
+Actions, `beta-publish`, Run workflow: type the branch (for example
+`feature/12-pirates`) and pick `beta` or `beta-tassosk`. The workflow force-pushes
+that branch onto the chosen beta branch, and Cloudflare builds it at that beta
+address. It refuses `main` and any branch that does not exist on origin, and it
+can write only to the two beta branches. Source: `.github/workflows/beta-publish.yml`.
+
 ## By hand before a release
 A real iPhone and Android phone (sound, two people touching at once), a real controller, one child who has never seen it: can they start a game without help?

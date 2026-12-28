@@ -1,0 +1,45 @@
+name: beta-publish
+# Run by hand: Actions, beta-publish, Run workflow. Copies one branch onto a beta branch,
+# which Cloudflare then builds at its own beta address (see docs/agents/deploy.md).
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to publish, for example feature/12-pirates'
+        required: true
+        type: string
+      target:
+        description: 'Beta branch to overwrite'
+        required: true
+        type: choice
+        options: [beta, beta-tassosk]
+permissions:
+  contents: write
+concurrency:
+  group: beta-publish-${{ inputs.target }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: The branch exists and is not main
+        env:
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          if [ "$BRANCH" = main ] || [ "$BRANCH" = HEAD ] || ! git check-ref-format --branch "$BRANCH" > /dev/null 2>&1; then
+            echo "Refused: \"$BRANCH\" is not a branch that may be published."; exit 1
+          fi
+          if ! git rev-parse --verify --quiet "refs/remotes/origin/$BRANCH" > /dev/null; then
+            echo "Refused: there is no branch \"$BRANCH\" on origin."; exit 1
+          fi
+          git log --oneline -1 "origin/$BRANCH"
+      - name: Publish the branch to the beta branch
+        env:
+          BRANCH: ${{ inputs.branch }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          git push --force origin "refs/remotes/origin/$BRANCH:refs/heads/$TARGET"
+          echo "Published $BRANCH to $TARGET. Cloudflare builds it now."
