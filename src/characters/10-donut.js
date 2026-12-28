@@ -4,7 +4,7 @@ RowdyCast.add(function (K) {
   'use strict';
   var P = K.P, L = K.L, R = K.R, C = K.C, E = K.E, G = K.G, arm = K.arm, eyes = K.eyes, cheeks = K.cheeks, tear = K.tear, INK = K.INK, WHITE = K.WHITE;
   return {
-    id: 'donut', name: 'Donut',
+    id: 'donut', name: 'Donut', group: 'other',
     color: '#F28BB8', light: '#FFC0DA', ink: INK, pattern: 'hearts', // the card and the awning
     symbol: 'M12 2Q13.6 2 14.9 2.4Q14.6 6 17.6 6.4Q18 9.8 21.7 9.1Q22 10.5 22 12A10 10 0 1 1 12 2ZM8.3 12a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0Z',
     figure: function (mood) {

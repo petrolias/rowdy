@@ -4,7 +4,7 @@ RowdyCast.add(function (K) {
   'use strict';
   var L = K.L, body = K.body, arm = K.arm, eyes = K.eyes, mouth = K.mouth, cheeks = K.cheeks, tear = K.tear, INK = K.INK, WHITE = K.WHITE;
   return {
-    id: 'fish', name: 'Fish',
+    id: 'fish', name: 'Fish', group: 'brick',
     color: '#D93A2B', light: '#EA6E5F', ink: WHITE, pattern: 'scallops', // the card and the awning
     symbol: 'M1.8 12C5 5.5 11 4.2 15.6 9.4L22.4 4.8V19.2L15.6 14.6C11 19.8 5 18.5 1.8 12ZM5.6 10.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z',
     figure: function (mood) {

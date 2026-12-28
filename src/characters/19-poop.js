@@ -4,7 +4,7 @@ RowdyCast.add(function (K) {
   'use strict';
   var P = K.P, L = K.L, C = K.C, E = K.E, arm = K.arm, eyes = K.eyes, mouth = K.mouth, cheeks = K.cheeks, tear = K.tear, INK = K.INK, WHITE = K.WHITE;
   return {
-    id: 'poop', name: 'Poopy',
+    id: 'poop', name: 'Poopy', group: 'other',
     color: '#7FCBF2', light: '#BDE6FB', ink: INK, pattern: 'stars', // the card and the awning
     symbol: 'M13 2Q18 5 16 8.5Q21 9 19.5 14Q24 16 21 21H3Q0 16 4.5 14Q3 9 8 8.5Q8 5 13 2Z',
     figure: function (mood) {

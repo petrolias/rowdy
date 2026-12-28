@@ -4,7 +4,7 @@ RowdyCast.add(function (K) {
   'use strict';
   var P = K.P, L = K.L, R = K.R, E = K.E, G = K.G, body = K.body, arm = K.arm, limb = K.limb, eyes = K.eyes, mouth = K.mouth, tear = K.tear, INK = K.INK, WHITE = K.WHITE;
   return {
-    id: 'yeti', name: 'Yeti',
+    id: 'yeti', name: 'Yeti', group: 'brick',
     color: '#DDF1FA', light: '#A9D6EA', ink: INK, pattern: 'zigzag', // the card and the awning
     symbol: 'M12 9C17 9 19.5 12 18.5 15.5C17.5 18 18 22.5 12.5 22.5C7 22.5 7.5 18.5 6 16C4 12.5 7 9 12 9ZM2 7a2.3 2.6 0 1 0 4.6 0a2.3 2.6 0 1 0 -4.6 0ZM7.2 4a2.3 2.6 0 1 0 4.6 0a2.3 2.6 0 1 0 -4.6 0ZM12.8 4a2.3 2.6 0 1 0 4.6 0a2.3 2.6 0 1 0 -4.6 0ZM18 7a2.1 2.4 0 1 0 4.2 0a2.1 2.4 0 1 0 -4.2 0Z',
     figure: function (mood) {
