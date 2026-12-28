@@ -15,7 +15,7 @@
 - Board codes `E.CELL`: `0` empty, `1..12` piece id, `SOLID: 20` (risen floor), `JUNK: 21` + sender's seat (21..24), `BLAST: 25` (what a blast drops).
 
 ## The match
-`v: 2, mode, tick, level, over, winner, blocks, skills, squeeze, bomb (the potato), players, shared, rows, score`.
+`v: 2, mode, tick, level, over, winner, blocks, skills, squeeze, bomb (the potato; only in a game type with `hotPotato`), players, shared, rows, score`.
 
 `player.board`, `links`, `goods` are flat arrays, `y * cols + x`. `goods` holds the skill id in that cell or `0`. `piece`: `{ type, rot, x, y, good: {id, cell} | null }`; `nextGoods` the same beside `next`.
 `player.pocket`: skill ids, oldest first, at most 3. `player.clock`: ticks (clock mode).

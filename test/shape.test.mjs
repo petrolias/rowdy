@@ -70,7 +70,8 @@ test('the templates are complete and draw', () => {
   character(one('characters/_template/character.js'), 'character template');
   theme(one('themes/_template/theme.js'), 'theme template', S.GROUPS.map(g => g.id));
   run('themes/_template/music.js');
-  assert.ok(S.tune('myid'));
+  run('core/music.js');
+  win.RowdyMusic.read(S.tune('myid')); // throws when the player could not read it
   for (const w of Object.values(JSON.parse(read('themes/_template/words.json')))) assert.deepStrictEqual(Object.keys(w), ['Name']);
   assert.match(read('characters/_template/move.css'), /\[data-move=myid\]/);
   for (const x of [C.portrait('myid', 'happy'), S.facade('myid', ['myid']), S.picture('myid'), S.backdrop('myid'),

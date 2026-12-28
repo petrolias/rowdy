@@ -101,6 +101,42 @@ export function badBlocks(blocks) {
   return wrong;
 }
 
+// Core and screens never write the id of a block, mechanic, mode or skill: they ask what exists and what it needs.
+// A quoted id, a class name made with one, or a key or property named like one counts.
+// These ids are everyday words too, so as a plain key or property they mean the everyday thing:
+export const ORDINARY = {
+  bar: 'the button bar of the page', step: 'a step of the engine, a menu or a tune', square: 'the shape',
+  mat: 'a variable name', clock: 'the time counter of the screen and of a player', press: 'a key press',
+  solo: 'the stored setting "one player"'
+};
+const WAVE_FILES = /^src\/core\/(sound|music)\.js$/; // Web Audio calls one of its waves "square"
+export function ownIds(file, code, ids) {
+  const found = new Set();
+  const text = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}(),])\/\/[^\n]*/g, '$1');
+  for (const m of text.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
+    const said = m[1] ?? m[2] ?? m[3];
+    const words = /^[.#]|^[\w-]+( [.#][\w-]+)+$/.test(said) ? said.split(/[ .#>]+/) : [said];
+    for (const id of ids) {
+      if (!words.some(w => w === id || w.startsWith(id + '-') || w.endsWith('-' + id))) continue;
+      // $('bar') is an element of shell.html; 'step' + n is the start of a longer name
+      if (said === id && (/\$\($/.test(text.slice(0, m.index)) || /^\s*\+/.test(text.slice(m.index + m[0].length)))) continue;
+      if (id === 'square' && said === id && WAVE_FILES.test(file)) continue;
+      found.add(id);
+    }
+  }
+  const bare = text.replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, "''");
+  for (const id of ids) {
+    if (new RegExp(`\\b(effects|skills|mechanics|modes|blocks|gameTypes)\\.${id}\\b`).test(bare)) found.add(id);
+    else if (!ORDINARY[id] && new RegExp(`\\.${id}\\b|[{,]\\s*${id}\\s*:`).test(bare)) found.add(id);
+  }
+  return [...found];
+}
+
+// The root README.md shows the tree of src/: every folder there is named in it
+export function unnamedFolders(readme, folders) {
+  return folders.filter(f => !new RegExp(`(^|[^\\w-])${f}/`, 'm').test(readme));
+}
+
 export const CHARACTER_GROUPS = ['brick', 'other'];
 export function badGroup(group, allowed) {
   return allowed.includes(group) ? null : `has group "${group}": use one of ${allowed.join(', ')}`;

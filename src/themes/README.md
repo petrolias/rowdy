@@ -12,3 +12,6 @@ The places a match is played in. One folder each: `<number>-<id>/`, the id is th
 
 ## Add, remove
 Copy `40-greece` for a country, `_template/` or the closest neighbour for anything else; how the work is shared is in [THEMES.md](../../docs/game/THEMES.md). To remove one, delete the folder. Nothing else names it (the first by number is what a first visit shows).
+
+## Checks
+The guard: these three files and no other, the folder's id in `theme.js` and `music.js`, every key, well-formed drawings, readable colours, a tune that plays, the name in every language. `test/shape.test.mjs`: no unknown key, and the template too. `test/plug.test.mjs` adds one from the template.

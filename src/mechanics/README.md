@@ -46,4 +46,4 @@ A new moment of a match is a structural change: ask the owner.
 Add a file or folder here, give it to a game type in `balance.json` and explain its keys in [balance/README.md](../balance/README.md). To remove one, delete it and its entries.
 
 ## Checks
-The guard: the file or folder is named after its id, a folder has these three files and keys and its words in every language, every game type has exactly its `keys`, every skill's `needs` is given, rules never touch the page or chance. The golden replay: the same matches as before.
+The guard: the file or folder is named after its id, a folder has these three files and keys and its words in every language, every game type has exactly its `keys`, every skill's `needs` is given, rules never touch the page or chance, no id written in core or screens. The golden replay: the same matches as before.

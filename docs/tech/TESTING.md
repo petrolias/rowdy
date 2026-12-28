@@ -8,7 +8,7 @@
 - Say a task is done only after the checks have run and passed.
 
 ## Commands
-- always: `npm test` (guard; the game follows `docs/game/RULES.md`; same presses, same game)
+- always: `npm test` (guard; the game follows `docs/game/RULES.md`; same presses, same game; `plug.test.mjs`: things are added and removed through folders on a copy of the game, and `ui-plug.mjs` looks at it in the browser)
 - after balance: `node tools/balance.mjs` (round length, fair seats, computer levels)
 - `test/replay.test.mjs` replays recorded matches. Only when the owner changes numbers or rules: `node test/replay/record.mjs`. Never to make a refactor pass.
 - after screens: `node build.mjs`, then `node test/run-ui.mjs`
@@ -20,6 +20,8 @@ Browser tests need `playwright` with Chromium (`npm i --no-save playwright && np
 Bad examples for the newer ones: `test/guard.test.mjs`.
 - words: no other company's names
 - layers: rules never touch the page or chance, drawings never the match; every file loads, under 420 lines
+- no ids: core, drawing, graphics, screens, computer and friends write no id of a block, mechanic, mode or skill
+- the root README.md names every folder of `src/`
 - folders: each element is in the folder of its kind, named after its id; a theme folder holds `theme.js`, `music.js`, `words.json`, a character folder `character.js`, `move.css` (which moves only that character)
 - complete: themes and characters have their keys and an allowed `group`, draw, and read well
 - drawings: every theme and character drawing is well-formed SVG (no attribute twice, every tag closed)

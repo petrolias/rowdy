@@ -1,5 +1,5 @@
-/* Name: what the tune feels like. The tune of the place. The notation is at the top of core/music.js. */
-RowdyScenes.addTune('myid', { bpm: 108, wave: 'triangle', key: 'C3',
-  lead: 'E4 - G4 - A4 - G4 E4 D4 - C4 - . . . .',
-  bass: 'C . . . F . . . G . . . C . . .',
-  drums: 'k . h . s . h .' });
+/* Name: what the tune feels like. The tune of the place. The notation is at the top of core/music.js. Always our own melody. */
+RowdyScenes.addTune('myid', { bpm: 108, key: 60, scale: 'major', lead: 'pluck',
+  chords: '1 4 5 1',
+  melody: ['1 . 3 . 5 . 3 .', '4 . 6 . 4 - . .', '5 . 7 . 5 . 2 .', '1 - . . . . . .'],
+  bass: 'r . . . f . . .', drums: 'k . h . s . h .' });

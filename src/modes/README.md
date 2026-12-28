@@ -23,4 +23,4 @@ The screens never name a game type. They ask what it is: one player only (`playe
 Copy the nearest folder and add an entry to `gameTypes`. To remove one, delete both.
 
 ## Checks
-The guard: these three files and no other, one id, these keys and no other, every word in every language, every game type has its folder.
+The guard: these three files and no other, one id, these keys and no other, every word in every language, every game type has its folder, no id written in core or screens. `test/plug.test.mjs` adds one and removes one.

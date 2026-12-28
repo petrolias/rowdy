@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, badFolder, badShape, badWords, CHARACTER_GROUPS, badContent, badThemeWords, badMoves } from '../tools/checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, badFolder, badShape, badWords, CHARACTER_GROUPS, badContent, badThemeWords, badMoves, ownIds, unnamedFolders } from '../tools/checks.mjs';
 import { byNumber } from '../src/files.mjs';
 import { checkSettings } from '../tools/settings-shape.mjs';
 import numbers from '../src/balance/read.js';
@@ -104,4 +104,17 @@ test('themes and characters are folders, numbered past 99', () => {
   assert.deepStrictEqual(badMoves('owl', '.perform[data-move=owl] .fig { animation-name: mv-owl; }\n@keyframes mv-owl { to { transform: none; } }', []), []);
   assert.ok(badMoves('owl', '.perform[data-move=moon] .fig { animation-name: mv-owl; }', []).length);
   assert.ok(badMoves('owl', '@keyframes mv-hop { }', ['mv-hop']).length);
+});
+
+test('core or a screen that writes an id of a block, mechanic, mode or skill', () => {
+  const ids = ['square', 'bar', 'press', 'potato', 'bomb'];
+  for (const bad of ["x === 'potato'", "el('i', 'from-bomb')", "$('.tut-keys .bomb')", 'm.bomb = 1', '({ bomb: null })', 'p.effects.press', "add('bar')", "type: 'square'"]) {
+    assert.strictEqual(ownIds('src/ui/a.js', bad, ids).length, 1, bad);
+  }
+  for (const good of ["$('bar').hidden = 1", "'step' + n", 'input.press(1)', "'Then press any button.'", "// the 'potato'"]) assert.deepStrictEqual(ownIds('src/ui/a.js', good, ids), [], good);
+  assert.deepStrictEqual(ownIds('src/core/sound.js', "type: 'square'", ids), []);
+});
+
+test('a folder of src/ that README.md does not name', () => {
+  assert.deepStrictEqual(unnamedFolders('src/\n  core/   the engine\n', ['core', 'ui']), ['ui']);
 });

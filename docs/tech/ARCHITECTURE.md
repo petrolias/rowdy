@@ -15,7 +15,7 @@ flowchart TD
   end
   subgraph Content["Content: files that all look alike"]
     themes[themes<br/>one folder each:<br/>theme.js, music.js]
-    characters[characters<br/>one file each]
+    characters[characters<br/>one folder each:<br/>character.js, move.css]
     lang[lang<br/>one file each]
   end
   subgraph Machine["Machines that use the content"]
@@ -54,6 +54,11 @@ The match is plain JSON, so it can be saved after a reload, replayed in a test, 
 The core knows no game by name. When the engine is built it reads `balance.json`: each game type names its mechanics, and `core/mechanics.js` calls their hooks in that order (start, lock, clear, tick, rise, out, end; see [src/mechanics](../../src/mechanics/README.md)). Block sets say which blocks are dealt. A skill that `needs` something no mechanic of a game type `gives` stops the build of the engine, and the guard.
 
 The screens know none by name either. A skill, a mode or a mechanic with a screen part is one folder: `rules.js` (the match), `look.js` (pictures, sounds, what the screen does; it registers in `drawing/looks.js`) and `words.json`. The drawing, the sound and the screens go through what is registered and what `E.GAMES` and `E.SKILLS` say, so menus, How to play, the practice window and the first explanations show only what the settings define.
+
+### No ids in core and screens
+`core`, `drawing`, `graphics`, `ui`, `computer` and `friends` never write the id of a block, mechanic, mode or skill: not as a text, a class name, a key or a property. They ask what exists and what it needs. The guard fails otherwise (`ownIds` in `tools/checks.mjs`). Some ids are everyday words too (`bar`, `step`, `square`, `mat`, `clock`, `press`, `solo`); `ORDINARY` there gives the reason for each, and they still count as a quoted id or on a list (`effects.press`).
+
+So a thing comes in, or goes out, through its folder, `blocks.json` and `balance.json`. `test/plug.test.mjs` proves it on a copy of the game: a new block, game type, skill, character and theme build and play, and the game builds and plays without a skill and a game type.
 
 ## With friends: phones on one Wi-Fi
 A web page cannot search the local network, so `server/` holds a relay: a Cloudflare Worker with one Durable Object (free plan), at `/together` beside the page. Devices that reach it from the same public address count as one network. It keeps only the open games, in memory, and passes messages on (`server/hub.mjs`, tested in node). `src/friends/link.js` is the only file that may open a connection, and only to the page's own address.

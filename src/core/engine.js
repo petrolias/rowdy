@@ -150,7 +150,7 @@
         handling: readHandling(config.handling), skills: config.skills !== false,
         blocks: setId(config.blocks),
         rngMode: (config.seed ^ 0x5851F42D) >>> 0,
-        bomb: null, shared: null, score: 0, rows: 0, players: []
+        shared: null, score: 0, rows: 0, players: []
       };
       if (rules.board) {
         var cols = rules.board(match, list.length);

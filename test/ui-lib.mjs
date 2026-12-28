@@ -12,7 +12,7 @@ export async function open(browser, w, h, opts = {}) {
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.type() + ': ' + m.text()); });
   page.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
   await page.addInitScript(() => { window.__ROWDY_TEST__ = true; });
-  await page.goto(page_url);
+  await page.goto(opts.url || page_url);
   await page.waitForTimeout(150);
   return { ctx, page, errs };
 }

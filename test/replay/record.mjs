@@ -19,7 +19,7 @@ const pick = (from, keys) => from && Object.fromEntries(keys.map(k => [k, from[k
 export function view(match) {
   return {
     ...pick(match, ['tick', 'level', 'over', 'winner', 'squeeze', 'score', 'rows', 'rngMode']),
-    bomb: pick(match.bomb, ['live', 'holder', 'fuse', 'booms', 'nextTick']),
+    bomb: pick(match.bomb || null, ['live', 'holder', 'fuse', 'booms', 'nextTick']),
     shared: pick(match.shared, SHARED),
     players: match.players.map(p => ({
       ...pick(p, PLAYER),

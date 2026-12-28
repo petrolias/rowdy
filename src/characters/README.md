@@ -11,3 +11,6 @@ Keyframes that two or more use, the hop and the extra moves stay in `styles/08-m
 
 ## Add, remove
 Copy `_template/` or the closest neighbour. Give the keyframes a name of their own (`mv-<id>`). To remove one, delete the folder.
+
+## Checks
+The guard: these two files and no other, the folder's id in `character.js`, every key, well-formed drawings, a `move.css` that moves only this one. `test/shape.test.mjs`: no unknown key, and the template too. `test/plug.test.mjs` adds one from the template.

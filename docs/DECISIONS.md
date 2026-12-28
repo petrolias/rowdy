@@ -18,6 +18,7 @@ Only what still matters. One line of what, one of why. Older history is in git.
 | 2026-12-28 | A game type is data: `balance.json` names its mechanics (`src/mechanics/`) and its blocks are sets with ids; no `modes` folder (issue #81) | a new game is put together without touching the core |
 | 2026-12-28 | Skills, modes and mechanics with a screen part are folders: rules, look, words; this replaces "no `modes` folder" (issue #81) | screens name none of them; what is removed shows nowhere |
 | 2026-12-28 | Every theme and character is a folder that owns its words or its move; numbers may go past 99 (issue #81) | many more country themes are coming; adding or removing one touches no shared file |
+| 2026-12-28 | Core and screens write no id of a block, mechanic, mode or skill; the guard checks it and `test/plug.test.mjs` adds and removes things through folders (issue #81) | a thing can be added or taken out without touching the core |
 
 ## Cost of work (issue #32), measured on 4 cores
 | | before | after |

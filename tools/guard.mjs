@@ -6,7 +6,7 @@ import { runInThisContext } from 'node:vm';
 import { scripts, page, styles, characters, themes, graphics, languages, rules, platforms, words, looks } from '../src/files.mjs';
 import numbers from '../src/balance/read.js';
 import { checkSettings } from './settings-shape.mjs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, badFolder, badShape, badWords, badContent, badThemeWords, badMoves, CHARACTER_GROUPS } from './checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, badFolder, badShape, badWords, badContent, badThemeWords, badMoves, ownIds, unnamedFolders, CHARACTER_GROUPS } from './checks.mjs';
 
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
 const no = (file, what) => wrong.push(`${file}: ${what}`);
@@ -63,6 +63,13 @@ for (const [kind, call, look] of [['skills', 'RowdySkills.add', 'skill'], ['mode
   }
 }
 for (const f of code) if (f.endsWith('.js') || f.endsWith('.txt')) for (const what of misplaced(f, strip(read(f)))) no(f, what);
+
+// Core and screens know no id (issue #81): the ids are the keys of blocks.json and the names in the three folders
+const ids = [...Object.keys(JSON.parse(read('src/blocks/blocks.json'))),
+  ...['skills', 'modes', 'mechanics'].flatMap(kind => readdirSync(new URL(`src/${kind}/`, root)).filter(n => !n.startsWith('_') && n !== 'README.md').map(n => n.replace(/\.js$/, '')))];
+for (const f of code) if (/^src\/(core|drawing|graphics|ui|computer|friends)\/.*\.js$/.test(f)) for (const id of ownIds(f, read(f), ids)) no(f, `writes the id "${id}": ask what exists and what it needs`);
+const srcFolders = readdirSync(new URL('src/', root), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name);
+for (const name of unnamedFolders(read('README.md'), srcFolders)) no('README.md', `does not name the folder src/${name}/`);
 
 // 3. Nothing from other sites, nothing about the player leaves the device
 for (const f of code) if (f.endsWith('.js') || f.endsWith('.css') || f.endsWith('.html')) {

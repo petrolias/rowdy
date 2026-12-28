@@ -29,7 +29,7 @@
     if (own) own.draw(mod.coming);
     if (!data) return;
     data.rows.slice(0, 8).forEach(function (from) {
-      var box = el('i', 'box ' + (from === null ? 'from-bomb' : 'from' + from), mod.coming);
+      var box = el('i', 'box ' + (from === null ? 'from-none' : 'from' + from), mod.coming);
       el('i', 'tape', box);
     });
     if (data.rows.length > 8) el('b', 'many', mod.coming, String(data.rows.length));

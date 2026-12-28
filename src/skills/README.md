@@ -33,7 +33,7 @@ A skill whose `target` is `guard` works by itself: it sends back what comes, and
 | `lesson` | `{ words, key, heard, pile(x, y, last, W) }`: the last lesson of the practice window |
 
 ## Add, remove
-Copy the nearest folder, give it numbers in `common.skills`, list it in the game types that use it and explain its numbers in [balance/README.md](../balance/README.md); a row in [RULES.md](../../docs/game/RULES.md) section 4. To remove one, delete the folder and its entries. Nothing else names it.
+Copy the nearest folder, give it numbers in `common.skills`, list it in the game types that use it and explain its numbers in [balance/README.md](../balance/README.md); a row in [RULES.md](../../docs/game/RULES.md) section 4. To remove one, delete the folder and its entries. Core and screens never name it.
 
 ## Checks
-The guard: these three files and no other, one id (the folder's), these keys and no other, every word in every language. The golden replay: the same matches as before.
+The guard: these three files and no other, one id (the folder's), these keys and no other, every word in every language, no id written in core or screens. `test/plug.test.mjs` adds one and removes one. The golden replay: the same matches as before.
