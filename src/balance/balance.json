@@ -1,32 +1,47 @@
+// HOW TO READ THIS FILE
+// Times are in seconds. Factors are decimals (0.5 = half).
+// "common" = the defaults for every game.
+// "gameTypes" = one entry per game. Its "mechanics" holds only the settings of that game.
+// "computer" = the four levels of the computer players.
+// null = this is off in this game.
+// Skills of a game: {} = used, with the numbers in common.skills. null = not used.
+// Lists by player count: [1 player, 2 players, 3 players, 4 players].
+//   null in the first place = there is no rival.
+// Comments start with two slashes. README.md next to this file explains every key too.
 {
   "common": {
     "fall": {
-      "secondsPerRow": 0.8,
-      "levelTimeFactor": 0.85,
-      "secondsPerLevel": 20,
-      "fastestSecondsPerRow": 0.1,
-      "lockSeconds": 0.5,
-      "lockResetMoves": 12
+      "secondsPerRow": 0.8,  // seconds per row at level 1; smaller = faster
+      "levelTimeFactor": 0.85,  // each level keeps this share of the time before
+      "secondsPerLevel": 20,  // a new level starts after this long (Together counts rows instead)
+      "fastestSecondsPerRow": 0.1,  // the quickest a row can fall
+      "lockSeconds": 0.5,  // time a landed piece can still be moved
+      "lockResetMoves": 12  // moves that may start the lock time again
     },
+    // the Easy box next to a player: rows take 1.5 times longer, lock is in seconds,
+    // half the junk gets through, effects last half as long, Beat the clock starts with 120
     "easy": { "fall": 1.5, "lock": 0.8, "attacks": 0.5, "effects": 0.5, "clock": 120 },
     "skillsPocket": { "slots": 3, "appearAfterPieces": 5 },
-    "junkMaxWidth": 3,
-    "floorRiseSeconds": 8,
+    "junkMaxWidth": 3,  // widest solid part of a junk row, in cells
+    "floorRiseSeconds": 8,  // once the floor rises, one row this often
+    // target: self = you, rival = the player you aim at, guard = works by itself.
+    // weight: how often it is picked, compared with the other skills the game uses.
+    //   Example (battle, rowdy): bomb 30 + rush 20 + cloud 15 + press 15 + boomerang 20 = 100.
     "skills": {
-      "bomb": { "target": "self", "weight": 30, "rows": 3 },
-      "rush": { "target": "rival", "weight": 20, "seconds": 6, "speed": 0.3 },
-      "cloud": { "target": "rival", "weight": 15, "seconds": 6 },
-      "press": { "target": "rival", "weight": 15, "seconds": 12, "rows": 2, "room": 4 },
-      "boomerang": { "target": "guard", "weight": 20 },
-      "clock": { "target": "self", "weight": 25, "seconds": 10 }
+      "bomb": { "target": "self", "weight": 30, "rows": 3 },  // clears your 3 bottom rows
+      "rush": { "target": "rival", "weight": 20, "seconds": 6, "speed": 0.3 },  // rival's rows take 0.3 of their normal time
+      "cloud": { "target": "rival", "weight": 15, "seconds": 6 },  // hides part of the rival's board
+      "press": { "target": "rival", "weight": 15, "seconds": 12, "rows": 2, "room": 4 },  // rival's ceiling comes down 2 rows, 4 rows always stay free
+      "boomerang": { "target": "guard", "weight": 20 },  // works by itself: sends back the next skill or potato
+      "clock": { "target": "self", "weight": 25, "seconds": 10 }  // adds 10 seconds to your clock
     },
     "score": {
-      "rowPoints": [0, 100, 250, 450, 700],
-      "streakBonusPerClear": 50,
-      "streakBonusMax": 250,
-      "fullPocketSkillPoints": 200,
-      "rivalOutPoints": 500,
-      "winPoints": 1000
+      "rowPoints": [0, 100, 250, 450, 700],  // points for clearing 0, 1, 2, 3, 4 rows at once
+      "streakBonusPerClear": 50,  // extra points per clear after the first in a row
+      "streakBonusMax": 250,  // the streak bonus never goes above this
+      "fullPocketSkillPoints": 200,  // for a skill won while the pocket is full
+      "rivalOutPoints": 500,  // when a rival goes out
+      "winPoints": 1000  // for winning
     }
   },
 
@@ -34,8 +49,8 @@
     {
       "name": "battle",
       "description": "Clear rows to send junk to rivals. Last one standing wins.",
-      "players": [2, 4],
-      "sameBricksForAll": false,
+      "players": [2, 4],  // fewest and most players
+      "sameBricksForAll": false,  // false = every player gets their own bricks
       "floorRises": { "floorRiseAfterSeconds": 90 },
       "skills": {
         "bricks": { "bomb": {}, "rush": {}, "cloud": {}, "press": {}, "boomerang": {}, "clock": null },
@@ -44,10 +59,10 @@
       "mechanics": {
         "rowClear": {
           "sendJunk": {
-            "junkRowsSent": [null, [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]],
-            "junkWarningSeconds": 2,
-            "junkDropAtOnce": 4,
-            "junkMaxQueued": 12
+            "junkRowsSent": [null, [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]],  // junk rows sent for clearing 0 to 4 rows, by number of players
+            "junkWarningSeconds": 2,  // time before the junk may fall
+            "junkDropAtOnce": 4,  // most junk rows that fall together
+            "junkMaxQueued": 12  // most junk rows that can wait
           }
         }
       }
@@ -55,8 +70,8 @@
     {
       "name": "clock",
       "description": "Every player has a clock. Clearing rows takes time from rivals.",
-      "players": [2, 4],
-      "sameBricksForAll": false,
+      "players": [2, 4],  // fewest and most players
+      "sameBricksForAll": false,  // false = every player gets their own bricks
       "floorRises": null,
       "skills": {
         "bricks": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": {} },
@@ -65,20 +80,20 @@
       "mechanics": {
         "rowClear": {
           "cutTime": {
-            "rivalSecondsCut": [null, [0, 3, 7, 12, 18], [0, 3, 7, 12, 18], [0, 3, 7, 12, 18]]
+            "rivalSecondsCut": [null, [0, 3, 7, 12, 18], [0, 3, 7, 12, 18], [0, 3, 7, 12, 18]]  // seconds taken from a rival and given to you, for 0 to 4 rows
           }
         },
-        "clockStartSeconds": 90,
-        "clockSafeSeconds": 5,
-        "clockDoubleSpeedAfter": 150,
-        "clockSpeedUpEverySeconds": 30
+        "clockStartSeconds": 90,  // time on every clock at the start
+        "clockSafeSeconds": 5,  // nobody is taken below this
+        "clockDoubleSpeedAfter": 150,  // from this moment clocks run at double speed
+        "clockSpeedUpEverySeconds": 30  // and one step faster again this often
       }
     },
     {
       "name": "potato",
       "description": "Pass the hot potato before its fuse runs out. Clearing rows shortens rivals' fuses.",
-      "players": [2, 4],
-      "sameBricksForAll": false,
+      "players": [2, 4],  // fewest and most players
+      "sameBricksForAll": false,  // false = every player gets their own bricks
       "floorRises": { "floorRiseAfterSeconds": 100 },
       "skills": {
         "bricks": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null },
@@ -87,46 +102,59 @@
       "mechanics": {
         "rowClear": {
           "hotPotato": {
-            "rivalFuseSecondsCut": [null, [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]]
+            "rivalFuseSecondsCut": [null, [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]]  // fuse seconds burnt by a rival's clear of 0 to 4 rows
           }
         },
-        "potatoGapSeconds": 3,
-        "potatoFuseSeconds": 15,
-        "potatoMinFuseSeconds": 5,
+        "potatoGapSeconds": 3,  // wait after a blast; the first potato comes with the first cleared row
+        "potatoFuseSeconds": 15,  // fuse of a new potato
+        "potatoMinFuseSeconds": 5,  // the least fuse a receiver gets; rivals cannot burn below it
         "blast": { "firstBlastRows": 3, "extraRowsPerBlast": 1, "maxRowsPerBlast": 6 }
       }
     },
     {
       "name": "coop",
       "description": "One to four players share one wide board.",
-      "players": [1, 4],
-      "sameBricksForAll": false,
+      "players": [1, 4],  // fewest and most players
+      "sameBricksForAll": false,  // false = every player gets their own bricks
       "floorRises": null,
       "skills": {
         "bricks": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null },
         "rowdy": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null }
       },
       "mechanics": {
-        "coopColumns": [14, 14, 21, 28],
-        "coopRowsPerLevel": 10
+        "coopColumns": [14, 14, 21, 28],  // width of the shared board for 1, 2, 3 and 4 players
+        "coopRowsPerLevel": 10  // rows to clear for the next level
       }
     },
     {
       "name": "solo",
       "description": "One player alone. Earn stars by points.",
-      "players": [1, 1],
-      "sameBricksForAll": false,
+      "players": [1, 1],  // fewest and most players
+      "sameBricksForAll": false,  // false = every player gets their own bricks
       "floorRises": null,
       "skills": {
         "bricks": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null },
         "rowdy": { "bomb": {}, "rush": null, "cloud": null, "press": null, "boomerang": null, "clock": null }
       },
       "mechanics": {
-        "soloStars": [1000, 3000, 8000]
+        "soloStars": [1000, 3000, 8000]  // points for one, two and three stars
       }
     }
   ],
 
+  // Four levels, same keys each. Pairs are [shortest, longest] seconds; every piece draws its own.
+  // look: time to look at a new piece before the first move
+  // press: time between two key presses
+  // check: last look before the piece is dropped
+  // wobble: how far off its judgement may be
+  // slip: chance to go one column too far, then come back
+  // miss: chance to end one column off
+  // slam: chance to drop the piece at once; otherwise it holds Down
+  // dream: chance to look away for a moment
+  // notice: time it takes to notice danger
+  // next: true = it also plans the next piece
+  // hold: true = it holds a key down for long ways
+  // greed: how much it waits to clear several rows at once (0 = clears at once)
   "computer": {
     "easy": {
       "look": [0.42, 0.9], "press": [0.19, 0.33], "check": [0.2, 0.5],

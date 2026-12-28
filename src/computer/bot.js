@@ -17,7 +17,7 @@
     });
     return out;
   }
-  var LEVELS = levelsOf(root.RowdyBalance || require('../balance/balance.json'));
+  var LEVELS = levelsOf(root.RowdyBalance || require('../balance/read.js').load());
 
   // cheap noise that repeats for the same match, so a round can be replayed
   function noise(a, b, c) {
