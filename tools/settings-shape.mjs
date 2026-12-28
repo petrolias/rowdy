@@ -42,7 +42,7 @@ export function checkSettings(settings, notes) {
   for (const type of types) {
     const at = 'gameTypes.' + type.name;
     if (!MECHANICS[type.name]) { wrong.push(at + ' is not a known game'); continue; }
-    check(type, keys('name description players floorRises skills mechanics'), at);
+    check(type, keys('name description players sameBricksForAll floorRises skills mechanics'), at);
     if (!String(type.description ?? '').trim()) wrong.push(at + '.description is empty: say in one line what the game is');
     if (type.floorRises !== null) check(type.floorRises, keys('floorRiseAfterSeconds'), at + '.floorRises');
     check(type.skills, keys('bricks rowdy'), at + '.skills');

@@ -66,6 +66,23 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   ok(!errs.length, tag + ' errors ' + errs.join(' / '));
   await ctx.close();
 }
+// alone, no computer: the one board stands in the middle of a wide upright phone (issue 63)
+{
+  const { ctx, page } = await open(b, 450, 880, { touch: true });
+  const tap = sel => page.locator(sel).tap(), hit = sel => page.locator(sel).evaluate(e => e.click());
+  await tap('#openInfo');
+  await page.keyboard.press('Escape'); // a finger has touched the page
+  await hit('#openSettings');
+  await hit('input[name=kind][value=touch]');
+  await hit('#settingsDone');
+  for (const sel of ['#play', '[data-players="1"]', '[data-cpu=none]', '#back']) await tap(sel);
+  await toCards(page, {});
+  await tap('[data-blocks="plain"]');
+  const box = await page.locator('.mod.p0 .awning').first().boundingBox().catch(() => null);
+  const s = await st(page);
+  ok(s.settings.kind === 'touch' && s.match.players.length === 1 && box && Math.abs(box.x + box.width / 2 - 225) < 30 && box.width > 200, 'alone, big and in the middle: ' + JSON.stringify([s.match.players.length, box]));
+  await ctx.close();
+}
 await b.close();
 console.log(`${good} passed, ${bad} failed`);
 process.exit(bad ? 1 : 0);

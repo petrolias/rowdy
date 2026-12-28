@@ -18,6 +18,8 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 
 ## 3. The games
 ### Against each other (2 to 4 players, or 1 against the computer)
+Every player gets their own random bricks, the computer too. The skills come to all after the same number of pieces.
+
 1. **Battle.** Every row you clear goes to a rival, one for one. It drops on the pile as a row of junk with one gap. Rows removed by a bomb are not sent. Rows waiting to fall on you are cancelled by rows you clear. Skills: bomb, rush, cloud, press, boomerang.
 2. **Beat the clock.** Everybody has a clock. Every row you clear takes time from a rival. Your clock at zero and you are out.
 3. **Hot potato.** One potato, one fuse. The first potato comes after the first row is cleared, not after a time. Clear a row to throw it: with Bricks to the next player, with Rowdy blocks to a random other player who is still in. The game says which before it starts. Whoever holds it when it goes off gets junk.

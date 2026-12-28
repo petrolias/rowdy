@@ -56,6 +56,7 @@ One entry per skill: `bomb`, `rush`, `cloud`, `press`, `boomerang`, `clock`. Whi
 | `name` | the id of the game: its file in `src/modes/` |
 | `description` | one short sentence for the reader; the game does not show it |
 | `players` | fewest and most players |
+| `sameBricksForAll` | `false` = every player gets their own bricks; `true` = all get the same, in the same order. No effect with one player |
 | `floorRises` | `null`, or when the floor starts to rise |
 | `floorRiseAfterSeconds` | the floor starts to rise after this long |
 | `skills` | the skills of the game, for each kind of blocks |

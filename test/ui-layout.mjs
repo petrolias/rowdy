@@ -1,10 +1,10 @@
-// Layout solver over many screens: every arrangement, 2/3/4 players, keys and touch. node test/ui-layout.mjs
+// Layout solver over many screens: every arrangement, 1-4 players, keys and touch. node test/ui-layout.mjs
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { solveLayout, fitState } = require('../src/ui/layout.js');
 const { solveTogether } = require('../src/ui/together-layout.js');
 
-const sizes = [[1280,720],[1440,900],[700,720],[1024,768],[768,1024],[820,1180],[390,700],[390,600],[360,640],[844,340],[932,380],[667,320]];
+const sizes = [[1280,720],[1440,900],[700,720],[1024,768],[768,1024],[820,1180],[450,880],[390,700],[390,600],[360,640],[844,340],[932,380],[667,320]];
 const inside = (r, W, H) => r.x >= 0 && r.y >= 0 && r.x + r.w <= W && r.y + r.h <= H && r.w > 0 && r.h > 0;
 const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 let fails = 0, n = 0, smallTargets = 0;
@@ -12,7 +12,7 @@ const bad = (msg) => { fails++; console.log('FAIL', msg); };
 const BUTTONS = ['pad', 'left', 'right', 'down', 'slam', 'turnl', 'turn', 'pocket'];
 
 console.log('size      kind  p  row        facing     grid       default');
-for (const [w, h] of sizes) for (const kind of ['keys', 'touch']) for (const players of [2, 3, 4]) {
+for (const [w, h] of sizes) for (const kind of ['keys', 'touch']) for (const players of [1, 2, 3, 4]) {
   const cells = [];
   for (const arr of ['row', 'facing', 'grid', null]) for (const item of [true, false]) {
     const L = solveLayout({ w, h, players, kind, arr, item });
