@@ -232,10 +232,8 @@
 .loss .big .svg { position: absolute; inset: 0; }
 .loss .big svg { width: 100%; height: 100%; }
 .loss b { line-height: 1.1; font-size: 40px; color: #FFFFFF; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; direction: ltr; }
-.mod.hurt .win { animation: hurt .5s 2 ease-in-out; }
 @keyframes loss { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); } 20%, 80% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -30%) scale(.9); } }
-@keyframes hurt { 25% { transform: translateX(-7px); filter: saturate(.3) brightness(.8); } 75% { transform: translateX(7px); } }
-@media (prefers-reduced-motion: reduce) { .loss .big .svg, .mod.hurt .win { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .loss .big .svg { animation: none !important; } }
 
 /* alone: no rounds to win and nobody to aim at */
 /* and one window, so the score and the level take the room, big */
