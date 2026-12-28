@@ -5,7 +5,7 @@ const COMMON = {
   fall: keys('secondsPerRow levelTimeFactor secondsPerLevel fastestSecondsPerRow lockSeconds lockResetMoves'),
   easy: keys('fall lock attacks effects clock'),
   skillsPocket: keys('slots appearAfterPieces'),
-  junkMaxWidth: true, floorRiseSeconds: true,
+  sameBricksForAll: true, junkMaxWidth: true, floorRiseSeconds: true,
   skills: { bomb: keys('target weight rows'), rush: keys('target weight seconds speed'), cloud: keys('target weight seconds'),
     press: keys('target weight seconds rows room'), boomerang: keys('target weight'), clock: keys('target weight seconds') },
   score: keys('rowPoints streakBonusPerClear streakBonusMax fullPocketSkillPoints rivalOutPoints winPoints')
