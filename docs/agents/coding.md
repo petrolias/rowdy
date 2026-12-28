@@ -11,7 +11,7 @@
 
 ## Look
 - The style in [AESTHETICS.md](../game/AESTHETICS.md) is approved by the owner. New things follow it; the style changes only if he asks.
-- Score, name and hearts have no colour behind them. Yellow behind words only means "something just happened".
+- Score and name have no colour behind them. Yellow behind words only means "something just happened".
 
 ## Code
 - Plain JavaScript, no framework, no runtime dependency. One page is built from `src/files.mjs`.
