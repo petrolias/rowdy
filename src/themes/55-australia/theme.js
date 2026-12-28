@@ -6,9 +6,8 @@ RowdyScenes.addCountry(function (K, H) {
     ROO = '#C98448', CREAM = '#FFE6BF', GUM = '#7DA88A', SEA = '#1FA6C9', WOMBAT = '#8B6B57', YEL = '#FFD83D';
 
   function redrock(x, y, s) {
-    return G(x, y, s, P('M-134 0L-118 -54L-96 -104Q-76 -132 -40 -128Q-10 -148 30 -134Q70 -142 96 -108L116 -60L134 0Z', ROCK, 3) +
-      L('M-92 -102l-12 62M-58 -122l-4 30M62 -130l10 46M96 -104l8 66M-28 -38v26M40 -44l4 32', ROCK2, 6) + H.face(0, -80, 2) +
-      E(-104, -6, 26, 13, GUM, 3) + E(108, -5, 22, 11, GUM, 3) + E(70, -3, 14, 8, GUM, 3));
+    return G(x, y, s, P('M-120 0Q-132 -54 -84 -66Q-78 -124 -20 -116Q26 -140 56 -100Q108 -100 104 -52Q134 -34 118 0Z', ROCK, 3) +
+      L('M-72 -56q22 -12 40 4M40 -92q4 24 26 32M-6 -34l20 14 26 -6', ROCK2, 6));
   }
   function koala(x, y, s) {
     return G(x, y, s, P('M2 0L6 -96H22L26 0Z', '#C9A27A', 3) + L('M12 -30l8 -6M10 -64l8 -5', K.ink(), 2.4) +

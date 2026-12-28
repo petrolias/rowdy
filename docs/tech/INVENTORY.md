@@ -7,9 +7,8 @@ Marks: **ours** (made for this project), **PD** (public domain or generic, free 
 ## Names
 | Item | Where | Mark |
 |---|---|---|
-| Game name "Rowdy Bricks", modes "Rowdy" and "Bricks" | `src/shell.html` | ours; **owner**: no name search was made |
-| 21 character names: Moon, Volta, Clover, Fish, Yiayia, Robo, Yeti, Spike, Octi, Donut, Kiki, Grumbo, Bruno, Diva, Gus, Lola, Tex, Tiny, Poopy, Mizabu, Famimu | `src/characters/` | ours (made up, or everyday words and first names) |
-| Character name Zirelda | `src/characters/20-zirelda.js` | **owner**: sounds close to a known game princess, "Zelda" |
+| Game name "Rowdy Bricks", modes "Rowdy" and "Bricks" | `src/shell.html` | ours; a web search on 2026-12-28 found no game or toy of this name (not a trademark check) |
+| 22 character names: Moon, Volta, Clover, Fish, Yiayia, Robo, Yeti, Spike, Octi, Donut, Kiki, Zumzo, Bruno, Diva, Gus, Lola, Tex, Tiny, Poopy, Mizabu, Famimu, Zizela | `src/characters/` | ours (made up, or everyday words and first names) |
 | 49 place names (City block ... Dragon festival, and 17 countries) | `src/themes/` | PD (ordinary words) |
 | Mode, skill and screen words, and their translations | `src/modes/`, `src/skills/`, `src/lang/` | ours |
 | Portal and host names (CrazyGames, Vercel) | `docs/`, `src/platforms/` | only to say where the game is published |
@@ -51,18 +50,13 @@ Licence text: [00-fonts-OFL.txt](../../src/styles/00-fonts-OFL.txt). The built p
 | Item | Where | Mark |
 |---|---|---|
 | 22 characters in three moods, drawn as code | `src/characters/`, copies in `art/characters/` | ours |
-| Grumbo and the little space creature, both one-eyed and green | `src/characters/12-grumbo.js`, `src/themes/05-space/theme.js` | **owner**: faintly like a film character; two eyes would avoid it |
 | 49 places: backdrop, house front, picture, pet, winner scene | `src/themes/`, copies in `art/places/` | ours |
 | Monuments and landmarks (Parthenon, pyramids and Sphinx, Eiffel Tower by day, Colosseum, Pisa tower, Westminster clock tower, Statue of Liberty, Taj Mahal, Great Wall and others) | country themes | PD subjects, our drawings |
 | Heroes, pirates, princesses, knights, mummies, zombies | places | PD (generic figures), our drawings |
-| Uluru, a red rock with a face | `src/themes/55-australia/theme.js` | **owner**: culturally sensitive; a plain rock would avoid it |
 | Icons, symbols, effects and funny scenes | `src/drawing/`, `src/ui/`, `src/styles/` | ours |
 | Photos or picture files from others | none | - |
 
-## Open decisions of the owner
+## Open points (issue #44)
 1. The seven shapes: ask a lawyer before adverts or a portal ([DECISIONS.md](../DECISIONS.md)).
-2. Grumbo and the space creature: keep one eye, or give two.
-3. Uluru: keep the face, or draw a generic rock.
-4. Zirelda: keep the name, or change it.
-5. "Rowdy Bricks": search the name before a portal or a store.
-6. Somebody should listen to the 49 tunes.
+2. Somebody should listen to the 49 tunes.
+3. "Rowdy Bricks": a trademark search before a store.

@@ -2,6 +2,10 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page; test versions also show their branch next to it.
 
+## 4.4.1
+- Grumbo is now Zumzo and is lavender, like the small space creature. Zirelda is now Zizela. A player who had chosen either one chooses again.
+- Australia: the red rock is a plain rock, with no face.
+
 ## 4.4.0
 - No hearts: one game is one run. A rematch keeps the score on the end screen.
 - New skills are explained before a game starts.

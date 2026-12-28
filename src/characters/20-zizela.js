@@ -1,10 +1,10 @@
-/* Zirelda. A giraffe who hears all the gossip from upstairs, and passes it on downstairs.
- * Built like: the bar (four, standing). The move is mv-... in src/styles/08-motion.css, under [data-move=zirelda]. */
+/* Zizela. A giraffe who hears all the gossip from upstairs, and passes it on downstairs.
+ * Built like: the bar (four, standing). The move is mv-... in src/styles/08-motion.css, under [data-move=zizela]. */
 RowdyCast.add(function (K) {
   'use strict';
   var P = K.P, L = K.L, R = K.R, C = K.C, E = K.E, body = K.body, arm = K.arm, eyes = K.eyes, mouth = K.mouth, cheeks = K.cheeks, tear = K.tear, INK = K.INK;
   return {
-    id: 'zirelda', name: 'Zirelda', group: 'brick',
+    id: 'zizela', name: 'Zizela', group: 'brick',
     color: '#2B7FA3', light: '#63ACCB', ink: K.WHITE, pattern: 'dots', // the card and the awning
     symbol: 'M21.5 2.5C22 14 16 21 6.5 19.5L3.5 22.5L1.8 20.8L4.8 17.8C2.5 9 9.5 2 21.5 2.5ZM7 17L16.5 8L15.3 6.8L5.8 15.8Z',
     figure: function (mood) {
