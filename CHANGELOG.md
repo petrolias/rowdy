@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.11.2
+- In "Where?" the countries are in alphabetical order, in your language.
+
 ## 4.11.1
 - Nothing. The checks run faster and the full fuzz is in its own script.
 
