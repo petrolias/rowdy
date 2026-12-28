@@ -8,7 +8,7 @@ import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, CHARAC
 
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
 const no = (file, what) => wrong.push(`${file}: ${what}`);
-const walk = dir => readdirSync(new URL(dir + '/', root), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(dir + '/' + e.name) : [dir + '/' + e.name]);
+const walk = dir => readdirSync(new URL(dir + '/', root), { withFileTypes: true }).flatMap(e => e.name === 'worktrees' ? [] : e.isDirectory() ? walk(dir + '/' + e.name) : [dir + '/' + e.name]);
 const code = walk('src'), notes = [...walk('docs'), ...walk('.claude/skills'), ...['README.md', 'AGENTS.md', 'CLAUDE.md', 'CHANGELOG.md', 'src/README.md'].filter(f => existsSync(new URL(f, root)))];
 
 // 1. Words that must not appear anywhere: other people's names
