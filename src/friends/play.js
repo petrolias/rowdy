@@ -151,12 +151,19 @@
     var side = clamp(Math.round(args.w * 0.2), 72, 190);
     one.w = args.w - side;
     var out = solveLayout(one);
-    out.modules[0].p = me;
+    var mine = out.modules[0];
+    mine.p = me;
     out.w = args.w;
     var top = out.barVertical ? 8 : out.bar.h + 4;
+    var middle = args.w - side + Math.floor(side / 2);
+    if (args.kind === 'touch' && args.w > args.h && args.h < 600 && mine.arr !== 'under') { // a phone held sideways
+      var head = mine.parts.head, over = head.x + head.w > mine.parts.win.x && head.x < mine.parts.win.x;
+      middle = mine.x + toEdge(mine, side);
+      if (over) top = Math.max(top, mine.y + head.y + head.h + 4);
+    }
     var each = Math.min(300, Math.floor((args.h - top - 8) / (n - 1)));
     var cell = Math.max(2, Math.min(14, Math.floor((side - 14) / COLS), Math.floor((each - 40) / ROWS)));
-    var w = cell * COLS + 2 * FRAME, h = cell * ROWS + 2 * FRAME, x = args.w - side + Math.floor((side - w) / 2), k = 0;
+    var w = cell * COLS + 2 * FRAME, h = cell * ROWS + 2 * FRAME, x = middle - Math.floor(w / 2), k = 0;
     for (var p = 0; p < n; p++) {
       if (p === me) continue;
       var m = rect(x, top + k++ * each, w, h + 36);
