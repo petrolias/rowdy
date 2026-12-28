@@ -23,7 +23,7 @@ Read this before touching anything. `CLAUDE.md` holds one line that loads this f
 
 ## What to read
 Before any change, read [coding.md](docs/agents/coding.md) (rules that always hold). Then read only what the task needs.
-Git: short branch from `main`, pull request, squash merge. Never commit to `main` directly; merge only when the owner has said so.
+Git: short branch from `main`, pull request, squash merge. Never commit to `main` directly (the release robot's version commit is the one exception); merge only when the owner has said so. Nobody changes the version or `CHANGELOG.md` by hand, except a new major: a `feat:` pull request title raises the middle number, any other title the last one, after the merge ([WORKFLOW.md](docs/WORKFLOW.md)).
 
 | Your task | Read first |
 |---|---|
