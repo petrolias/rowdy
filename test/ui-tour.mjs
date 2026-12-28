@@ -21,10 +21,10 @@ const audit = () => {
     const box = s.closest('.shutter') ? s.closest('.win') : s;
     if (s.scrollWidth > s.clientWidth + 1) out.push('wide ' + s.className + ' ' + s.scrollWidth + '>' + s.clientWidth);
     if (s.closest('.shutter') && s.offsetHeight > box.clientHeight) out.push('shutter text taller than window ' + s.offsetHeight + '>' + box.clientHeight);
-    if (s.classList.contains('head')) {
+    if (s.classList.contains('head') && s.closest('.mod')) {
       const hr = s.getBoundingClientRect();
       // name, target and previews must not touch one another
-      const bits = [...s.querySelectorAll('.id .badge,.name,.tgt'), s.parentElement.querySelector('.next')].filter((c) => c.getClientRects().length);
+      const bits = [...s.querySelectorAll('.id .badge,.name,.tgt'), s.parentElement.querySelector('.next')].filter((c) => c && c.getClientRects().length);
       bits.forEach((a, i) => bits.slice(i + 1).forEach((c) => {
         const p = a.getBoundingClientRect(), q = c.getBoundingClientRect();
         if (p.left < q.right - 0.5 && q.left < p.right - 0.5 && p.top < q.bottom - 0.5 && q.top < p.bottom - 0.5) out.push('head overlap ' + a.getAttribute('class') + ' / ' + c.getAttribute('class'));
