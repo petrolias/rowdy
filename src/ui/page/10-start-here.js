@@ -32,7 +32,7 @@
       more: 'Bricks: only bombs and clocks. Rowdy: all powers.' },
     { id: 'potato', name: 'Hot potato', rule: 'Clear a row to throw the potato.',
       more: 'Bricks: next door, only bombs. Rowdy: anyone, all powers.' },
-    { id: 'coop', name: 'Together', rule: 'Two players fill rows in one wide window.' },
+    { id: 'coop', name: 'Together', rule: 'Fill rows together.' },
     { id: 'solo', name: 'Alone', rule: 'Fill rows for points.' }
   ];
   var BEST = 'rowdy.best';

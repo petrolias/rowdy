@@ -2,6 +2,7 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { solveLayout, fitState } = require('../src/ui/layout.js');
+const { solveTogether } = require('../src/ui/together-layout.js');
 
 const sizes = [[1280,720],[1440,900],[700,720],[1024,768],[768,1024],[820,1180],[390,700],[390,600],[360,640],[844,340],[932,380],[667,320]];
 const inside = (r, W, H) => r.x >= 0 && r.y >= 0 && r.x + r.w <= W && r.y + r.h <= H && r.w > 0 && r.h > 0;
@@ -83,5 +84,31 @@ for (const [w, h] of [[390, 700], [390, 600], [360, 640]]) for (const players of
   if (players === 3 && long === 'none') bad(`${w}x${h} 3 players: ${s} / ${long}`);
 }
 for (const [w, h, players] of [[844, 340, 3], [932, 380, 4], [844, 340, 4]]) if (fitState({ w, h, players, kind: 'touch' }) !== 'ok') bad(`${w}x${h} ${players}p must fit`);
+// Together: one shared window, one module per player, for one to four people
+for (const [w, h] of sizes) for (const kind of ['keys', 'touch']) for (let players = 1; players <= 4; players++) {
+  const cols = [14, 14, 21, 28][players - 1];
+  const L = solveTogether({ w, h, kind, players, cols, item: true });
+  const tag = `together ${w}x${h} ${kind} ${players}p cell ${L.cell}`;
+  n++;
+  if (!L.ok) continue;
+  if (L.modules.length !== players) bad(tag + ' module count');
+  if (!inside(L.shared, w, h)) bad(tag + ' shared outside');
+  L.modules.forEach((m, i) => {
+    if (!inside(m, w, h)) bad(`${tag} module ${i} outside`);
+    if (overlap(m, L.shared)) bad(`${tag} module ${i} overlaps the shared window`);
+    L.modules.slice(i + 1).forEach((o) => { if (overlap(m, o)) bad(tag + ' modules overlap'); });
+    for (const [name, r] of Object.entries(m.parts)) {
+      if (!inside(r, m.w, m.h)) bad(`${tag} part ${name} outside module`);
+      if (kind === 'touch' && BUTTONS.includes(name) && (r.h < 40 || r.w < 36)) bad(`${tag} button ${name} small ${r.w}x${r.h}`);
+    }
+    if (!m.parts.pocket) bad(tag + ' no pocket');
+    if (kind === 'touch') for (const b of ['pad', 'down', 'slam', 'turnl', 'turn']) if (!m.parts[b]) bad(tag + ' missing ' + b);
+  });
+}
+for (const [w, h, kind, players] of [[390, 780, 'touch', 1], [390, 780, 'touch', 3], [390, 780, 'touch', 4],
+  [844, 390, 'touch', 3], [844, 390, 'touch', 4], [1280, 720, 'keys', 1], [1280, 720, 'keys', 3], [1280, 720, 'keys', 4]]) {
+  const L = solveTogether({ w, h, kind, players, cols: [14, 14, 21, 28][players - 1], item: true });
+  if (!L.ok || L.cell < 10) bad(`together ${w}x${h} ${kind} ${players}p must fit, cell ${L.cell}`);
+}
 console.log(`${n} layouts, ${fails} failures, ${smallTargets} targets between 40 and 44px`);
 process.exit(fails ? 1 : 0);

@@ -46,7 +46,7 @@
       if (!data || data.v !== 1) return;
       takeSettings(data.settings);
       var s = data.stage;
-      if (data.screen === 'setup' || !s || [2, 3, 4].indexOf(s.players) < 0 || (s.kind !== 'keys' && s.kind !== 'touch')) return;
+      if (data.screen === 'setup' || !s || [1, 2, 3, 4].indexOf(s.players) < 0 || (s.kind !== 'keys' && s.kind !== 'touch')) return;
       if (Engine.MODES.indexOf(s.mode) < 0 || [1, 2, 3, 5].indexOf(s.rounds) < 0 || !Array.isArray(s.easy)) return;
       if (!validCast(s.cast) || !validTheme(s.theme)) return;
       if (s.keys) s.keys = Input.cleanSets(s.keys);

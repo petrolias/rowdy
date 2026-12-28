@@ -19,6 +19,11 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   const tag = `${w}x${h}`;
   ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === 'play,quick,openHow,openScores,openSettings,openInfo', tag + ' Home has six buttons');
   await looksRight(page, tag + ' home');
+  ok(await page.evaluate(() => {
+    const scores = document.getElementById('openScores'), info = document.getElementById('openInfo');
+    return scores.textContent.trim() === '' && scores.getAttribute('aria-label') === 'Best scores' && !!scores.querySelector('svg') &&
+      info.textContent.trim() === 'Info' && !!info.querySelector('svg');
+  }), tag + ' trophy with no words, Info with a question mark');
   await page.click('#play');
   ok(await shown(page, '#cards') && await page.locator('[data-players="1"]').getAttribute('aria-pressed') === 'true', tag + ' one player at first');
   ok(await page.locator('[data-cpu]').count() === 5 && await page.locator('input[name=easy]').count() === 1, tag + ' alone and four faces, Easy only for you');
@@ -38,11 +43,30 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   ok(await page.locator('[data-blocks]').count() === 2, tag + ' two kinds of blocks');
   await page.click('#back'); await page.click('#back'); await page.click('#back');
   await page.click('[data-players="3"]'); await page.click('#next'); await page.click('[data-place=tour]');
-  ok(await page.locator('[data-game=coop]').count() === 0, tag + ' no Together with three');
-  await page.click('[data-game=potato]'); await page.click('[data-blocks=all]');
+  ok(await page.locator('[data-game]').count() === 4 && await page.locator('[data-game=coop]').count() === 1, tag + ' Together with three');
+  await page.click('[data-game=coop]'); await page.click('[data-blocks=all]');
   const s = await state(page);
-  ok(s.screen === 'ready' && s.match.mode === 'potato' && s.match.blocks === 'all' && s.match.players.length === 3 && s.settings.theme === 'tour', tag + ' the cards start what was chosen');
+  ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.blocks === 'all' && s.match.players.length === 3 && s.match.shared.cols === 21 && s.settings.theme === 'tour', tag + ' the cards start Together for three');
   ok(!errs.length, tag + ' errors ' + errs);
+  await ctx.close();
+}
+
+{ // Together for one person with no computer, and for four
+  const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
+  await page.click('#play');
+  await page.click('[data-cpu="none"]'); await page.click('#next'); await page.click('[data-place=tour]');
+  ok(await page.locator('[data-game]').count() === 2 && await page.locator('[data-game=solo]').count() === 1 &&
+    await page.locator('[data-game=coop]').count() === 1, 'one person chooses Alone or Together');
+  await page.click('[data-game=coop]'); await page.click('[data-blocks=plain]');
+  let s = await state(page);
+  ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.players.length === 1 && s.match.shared.cols === 14, 'Together for one starts');
+  await page.reload(); await page.waitForTimeout(150);
+  await page.click('#play'); await page.click('[data-players="4"]'); await page.click('#next'); await page.click('[data-place=tour]');
+  ok(await page.locator('[data-game=coop]').count() === 1, 'Together with four');
+  await page.click('[data-game=coop]'); await page.click('[data-blocks=plain]');
+  s = await state(page);
+  ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.players.length === 4 && s.match.shared.cols === 28, 'Together for four starts');
+  ok(!errs.length, 'errors ' + errs);
   await ctx.close();
 }
 

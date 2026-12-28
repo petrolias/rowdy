@@ -15,6 +15,6 @@ export const themes = ['themes/_kit.js', 'themes/_country.js', ...folders.flatMa
 export const drawings = [...characters, ...themes, 'drawing/art.js'];
 // the target comes first; build.mjs swaps web.js for the one it is asked for
 export const platforms = all('platforms');
-export const scripts = ['platforms/web.js', ...languages, ...rules, ...drawings, 'core/sound.js', 'core/music.js', 'core/input.js', 'ui/layout.js'];
+export const scripts = ['platforms/web.js', ...languages, ...rules, ...drawings, 'core/sound.js', 'core/music.js', 'core/input.js', 'ui/layout.js', 'ui/together-layout.js'];
 export const page = all('ui/page');      // joined into one function
 export const styles = all('styles', '.css');
