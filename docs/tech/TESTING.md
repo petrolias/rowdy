@@ -13,7 +13,7 @@
 - after screens: `node build.mjs`, then `node test/run-ui.mjs`
 - after a theme: `node test/theme-shot.mjs <id> out.png`, and look at it
 
-Browser tests need `playwright` with Chromium (`npm i --no-save playwright && npx playwright install chromium`). On GitHub they run on the pull request only, not again on `main`.
+Browser tests need `playwright` with Chromium (`npm i --no-save playwright && npx playwright install chromium`). On GitHub they run on the pull request only, not again on `main`, in two halves on two machines (`node test/run-ui.mjs 1/2` and `2/2`).
 
 ## What the guard checks
 Bad examples for the newer ones: `test/guard.test.mjs`.

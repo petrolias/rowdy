@@ -152,7 +152,11 @@ cases.push({ name: 'cpu4x-touch-4-clock', players: 4, mode: 'clock', kind: 'touc
 cases.push({ name: 'raf120-keys-4-battle', players: 4, mode: 'battle', kind: 'keys', w: 1280, h: 720, raf: 120 });
 cases.push({ name: 'raf30-keys-4-battle', players: 4, mode: 'battle', kind: 'keys', w: 1280, h: 720, raf: 30 });
 const pick = cases.filter((c) => !process.argv[2] || new RegExp(process.argv[2]).test(c.name));
-for (const c of pick) await run(c).catch((e) => bad(c.name + ' ' + e.message));
+// three matches at once: each has its own page, and most of a match is waiting
+const queue = [...pick];
+await Promise.all(Array.from({ length: 3 }, async () => {
+  while (queue.length) { const c = queue.shift(); await run(c).catch((e) => bad(c.name + ' ' + e.message)); }
+}));
 await b.close();
 console.log(fails ? fails + ' failures' : 'all real-time matches ok');
 process.exit(fails ? 1 : 0);
