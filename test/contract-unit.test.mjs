@@ -873,12 +873,13 @@ test('a finished match does nothing', () => {
 });
 test('bad config throws RangeError', () => {
   const two = [{ easy: false }, { easy: false }];
-  const bad = [undefined, {}, { mode: 'nope', players: two, seed: 1 }, { mode: 'coop', players: [...two, two[0]], seed: 1 }, { mode: 'battle', players: [two[0]], seed: 1 },
+  const bad = [undefined, {}, { mode: 'nope', players: two, seed: 1 }, { mode: 'coop', players: [], seed: 1 }, { mode: 'coop', players: [...two, ...two, two[0]], seed: 1 }, { mode: 'battle', players: [two[0]], seed: 1 },
     { mode: 'battle', players: [...two, ...two, two[0]], seed: 1 }, { mode: 'battle', seed: 1 }, { mode: 'battle', players: two },
     { mode: 'battle', players: two, seed: -1 }, { mode: 'battle', players: two, seed: 1.5 }, { mode: 'battle', players: two, seed: 4294967296 },
     { mode: 'battle', players: two, seed: NaN }, { mode: 'battle', players: two, seed: '1' }];
   for (const c of bad) assert.throws(() => E.createMatch(c), RangeError, JSON.stringify(c));
   for (const seed of [0, 4294967295]) E.createMatch({ mode: 'battle', players: two, seed });
+  for (const n of [1, 2, 3, 4]) E.createMatch({ mode: 'coop', players: Array.from({ length: n }, () => ({ easy: false })), seed: 1 });
 });
 test('determinism and JSON round trip mid-match; inputs may be missing', () => {
   for (const mode of ['battle', 'clock', 'potato', 'coop']) {
