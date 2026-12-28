@@ -45,6 +45,7 @@ All of these, checked by `.github/workflows/check.yml` unless marked *(person)*:
 - the branch name and the target fit the table above;
 - the description names an issue and has the checklist filled in;
 - `node tools/guard.mjs`: the house rules a machine can check;
+- a structural change ([AGENTS.md](../AGENTS.md)) changes at least one document in the same pull request;
 - `node --test`: the rules of the game;
 - the page builds, and the browser (screen) tests pass. They run on the pull request only, not again on `main`, and are skipped when only documents changed;
 - `docs/game/RULES.md` changed too, if the rules changed *(person)*;
