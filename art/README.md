@@ -17,7 +17,7 @@ All drawings and tunes are our own and are written as code. This page is made by
 | Octi | <img src="characters/octi-idle.svg" width="90" alt="Octi, idle"> | <img src="characters/octi-happy.svg" width="90" alt="Octi, happy"> | <img src="characters/octi-sad.svg" width="90" alt="Octi, sad"> |
 | Donut | <img src="characters/donut-idle.svg" width="90" alt="Donut, idle"> | <img src="characters/donut-happy.svg" width="90" alt="Donut, happy"> | <img src="characters/donut-sad.svg" width="90" alt="Donut, sad"> |
 | Kiki | <img src="characters/kiki-idle.svg" width="90" alt="Kiki, idle"> | <img src="characters/kiki-happy.svg" width="90" alt="Kiki, happy"> | <img src="characters/kiki-sad.svg" width="90" alt="Kiki, sad"> |
-| Grumbo | <img src="characters/grumbo-idle.svg" width="90" alt="Grumbo, idle"> | <img src="characters/grumbo-happy.svg" width="90" alt="Grumbo, happy"> | <img src="characters/grumbo-sad.svg" width="90" alt="Grumbo, sad"> |
+| Zumzo | <img src="characters/zumzo-idle.svg" width="90" alt="Zumzo, idle"> | <img src="characters/zumzo-happy.svg" width="90" alt="Zumzo, happy"> | <img src="characters/zumzo-sad.svg" width="90" alt="Zumzo, sad"> |
 | Bruno | <img src="characters/bruno-idle.svg" width="90" alt="Bruno, idle"> | <img src="characters/bruno-happy.svg" width="90" alt="Bruno, happy"> | <img src="characters/bruno-sad.svg" width="90" alt="Bruno, sad"> |
 | Diva | <img src="characters/diva-idle.svg" width="90" alt="Diva, idle"> | <img src="characters/diva-happy.svg" width="90" alt="Diva, happy"> | <img src="characters/diva-sad.svg" width="90" alt="Diva, sad"> |
 | Gus | <img src="characters/gus-idle.svg" width="90" alt="Gus, idle"> | <img src="characters/gus-happy.svg" width="90" alt="Gus, happy"> | <img src="characters/gus-sad.svg" width="90" alt="Gus, sad"> |
@@ -25,7 +25,7 @@ All drawings and tunes are our own and are written as code. This page is made by
 | Tex | <img src="characters/tex-idle.svg" width="90" alt="Tex, idle"> | <img src="characters/tex-happy.svg" width="90" alt="Tex, happy"> | <img src="characters/tex-sad.svg" width="90" alt="Tex, sad"> |
 | Tiny | <img src="characters/tiny-idle.svg" width="90" alt="Tiny, idle"> | <img src="characters/tiny-happy.svg" width="90" alt="Tiny, happy"> | <img src="characters/tiny-sad.svg" width="90" alt="Tiny, sad"> |
 | Poopy | <img src="characters/poop-idle.svg" width="90" alt="Poopy, idle"> | <img src="characters/poop-happy.svg" width="90" alt="Poopy, happy"> | <img src="characters/poop-sad.svg" width="90" alt="Poopy, sad"> |
-| Zirelda | <img src="characters/zirelda-idle.svg" width="90" alt="Zirelda, idle"> | <img src="characters/zirelda-happy.svg" width="90" alt="Zirelda, happy"> | <img src="characters/zirelda-sad.svg" width="90" alt="Zirelda, sad"> |
+| Zizela | <img src="characters/zizela-idle.svg" width="90" alt="Zizela, idle"> | <img src="characters/zizela-happy.svg" width="90" alt="Zizela, happy"> | <img src="characters/zizela-sad.svg" width="90" alt="Zizela, sad"> |
 | Mizabu | <img src="characters/mizabu-idle.svg" width="90" alt="Mizabu, idle"> | <img src="characters/mizabu-happy.svg" width="90" alt="Mizabu, happy"> | <img src="characters/mizabu-sad.svg" width="90" alt="Mizabu, sad"> |
 | Famimu | <img src="characters/famimu-idle.svg" width="90" alt="Famimu, idle"> | <img src="characters/famimu-happy.svg" width="90" alt="Famimu, happy"> | <img src="characters/famimu-sad.svg" width="90" alt="Famimu, sad"> |
 

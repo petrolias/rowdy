@@ -32,7 +32,7 @@
 .perform[data-move=octi] .fig { animation-name: mv-jelly; }
 .perform[data-move=donut] .fig { transform-origin: 60px 66px; animation-name: mv-roll; }
 .perform[data-move=kiki] .fig { animation-name: mv-pop; }
-.perform[data-move=grumbo] .fig { animation-name: mv-float; }
+.perform[data-move=zumzo] .fig { animation-name: mv-float; }
 .perform[data-move=bruno] .fig { animation-name: mv-dash; }
 .perform[data-move=bruno] .arm.l { animation: wag .1s 12 alternate ease-in-out; }
 .perform[data-move=bruno] .arm.r { animation: wave-r .16s 7 alternate ease-in-out; }
@@ -42,7 +42,7 @@
 .perform[data-move=tex] .fig { animation-name: mv-draw; }
 .perform[data-move=tex] .arm.r { animation: lasso .3s 4 linear; }
 .perform[data-move=tiny] .fig { animation-name: mv-flex; }
-.perform[data-move=zirelda] .fig { animation-name: mv-stretch; }
+.perform[data-move=zizela] .fig { animation-name: mv-stretch; }
 .perform[data-move=mizabu] .fig { animation-name: mv-shimmy; }
 .perform[data-move=famimu] .fig { animation-name: mv-stomp; }
 

@@ -5,6 +5,10 @@ Every new thing is built in its own `feature/...` branch. It reaches `main`, and
 ## 4.5.0
 - How to play and Skills are one button on Home. It opens one page with a picture of every game and every skill; a tap on one explains it.
 
+## 4.4.1
+- Grumbo is now Zumzo and is lavender, like the small space creature. Zirelda is now Zizela. A player who had chosen either one chooses again.
+- Australia: the red rock is a plain rock, with no face.
+
 ## 4.4.0
 - No hearts: one game is one run. A rematch keeps the score on the end screen.
 - New skills are explained before a game starts.

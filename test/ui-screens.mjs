@@ -57,9 +57,9 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   ok(await shown(page, '#home'), 'Escape goes back');
   await page.click('#play');
   await page.click('.who-card[data-seat="0"]'); await page.waitForTimeout(500);
-  ok(await page.locator('.face-pick').first().getAttribute('data-id') === 'zirelda', 'the brick shapes come first');
-  await page.click('.face-pick[data-id=grumbo]'); await page.click('.face-pick[data-id=grumbo]');
-  ok((await saved(page)).cast[0] === 'grumbo' && await page.locator('.p0 .who-name b').textContent() === 'Grumbo', 'a character is chosen');
+  ok(await page.locator('.face-pick').first().getAttribute('data-id') === 'zizela', 'the brick shapes come first');
+  await page.click('.face-pick[data-id=zumzo]'); await page.click('.face-pick[data-id=zumzo]');
+  ok((await saved(page)).cast[0] === 'zumzo' && await page.locator('.p0 .who-name b').textContent() === 'Zumzo', 'a character is chosen');
   await page.click('input[name=easy][value="0"]', { force: true });
   ok((await saved(page)).easy[0] === true, 'Easy is kept');
   ok(!errs.length, 'errors ' + errs);
