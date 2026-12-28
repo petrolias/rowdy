@@ -23,6 +23,7 @@ Read this before touching anything. `CLAUDE.md` holds one line that loads this f
 
 ## What to read
 Before any change, read [coding.md](docs/agents/coding.md) (rules that always hold). Then read only what the task needs.
+**No branch without an issue first.** Every change, however small, by any person or agent, needs its GitHub issue before a branch is made or anything is pushed to it; no issue yet means open one (`.claude/skills/new-issue`). `beta` takes only copies, so it needs none.
 Git: short branch from `main`, pull request, squash merge. Never commit to `main` directly (the release robot's version commit is the one exception); merge only when the owner has said so. Nobody — person or agent — force-pushes `main`, deletes `main`, or rewrites its history: without a force push the history of `main` cannot be replaced or lost. The free private plan cannot enforce this on GitHub, so this rule is the protection. The `beta` branch is disposable and is never merged; throw anything on it to try it ([deploy.md](docs/agents/deploy.md)). Each collaborator has their own beta branch, `beta-<github-username>`, with its own Cloudflare address, and publishes tests only there; `beta` itself is the owner's. Work for `main` goes through a `feature/...` or `fix/...` branch and a pull request, where everyone may add. Nobody changes the version or `CHANGELOG.md` by hand, except a new major: a `feat:` pull request title raises the middle number, any other title the last one, after the merge ([WORKFLOW.md](docs/WORKFLOW.md)).
 
 | Your task | Read first |
@@ -31,6 +32,7 @@ Git: short branch from `main`, pull request, squash merge. Never commit to `main
 | check a change | [TESTING](docs/tech/TESTING.md) |
 | publish | [deploy](docs/agents/deploy.md) |
 | change what the game does | [RULES](docs/game/RULES.md) |
+| anything about joining or playing from two or more devices | [connect](docs/agents/connect.md) |
 | anything that is seen or heard | [AESTHETICS](docs/game/AESTHETICS.md) |
 | a new theme, country or party | [THEMES](docs/game/THEMES.md) |
 | find where code belongs | [ARCHITECTURE](docs/tech/ARCHITECTURE.md) |
