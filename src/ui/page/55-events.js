@@ -97,6 +97,7 @@
         case 'gotSkill':
           Sound.play('item');
           flyToPocket(p, ev.id, now);
+          noteSkill(p, ev.id);
           say(who(p) + ' got a ' + SKILL_WORDS[ev.id].toLowerCase() + '.');
           break;
         case 'useSkill':
