@@ -17,9 +17,9 @@
     moon: ['flip', 'balloon'], volta: ['spin', 'moonwalk'], clover: ['triple', 'peekaboo'], fish: ['flip', 'dance'],
     yiayia: ['dance', 'spin'], robo: ['peekaboo', 'moonwalk'], yeti: ['balloon', 'triple'], spike: ['cartwheel', 'dance'],
     octi: ['spin', 'balloon'], donut: ['triple', 'peekaboo'], kiki: ['cartwheel', 'flip'], zumzo: ['peekaboo', 'spin'],
-    bruno: ['moonwalk', 'cartwheel'], diva: ['dance', 'flip'], gus: ['balloon', 'moonwalk'], lola: ['cartwheel', 'triple'],
+    bruno: ['moonwalk', 'cartwheel'], rita: ['dance', 'flip'], gus: ['balloon', 'moonwalk'], lola: ['cartwheel', 'triple'],
     tex: ['triple', 'spin'], tiny: ['flip', 'dance'], poop: ['peekaboo', 'dance'],
-    zizela: ['balloon', 'dance'], mizabu: ['flip', 'peekaboo'], famimu: ['cartwheel', 'balloon']
+    zizela: ['balloon', 'dance'], mizabu: ['flip', 'peekaboo'], famimu: ['cartwheel', 'balloon'], klak: ['spin', 'triple']
   }, taken = {};
   function moveOf(id) {
     taken[id] = taken[id] === undefined ? 0 : (taken[id] + 1) % 3;
@@ -59,7 +59,7 @@
 
   // the brick shaped neighbours first, in the order of the pieces (bar, square, step, corners, zigzags, mat, shelf,
   // bath, sofa, broom), then everybody else
-  var PICK_ORDER = ['zizela', 'yeti', 'moon', 'tex', 'volta', 'clover', 'mizabu', 'bruno', 'fish', 'diva', 'gus', 'lola'];
+  var PICK_ORDER = ['zizela', 'yeti', 'moon', 'tex', 'volta', 'clover', 'mizabu', 'bruno', 'fish', 'rita', 'gus', 'lola'];
   function pickOrder() {
     function at(c) { var i = PICK_ORDER.indexOf(c.id); return c.group === 'brick' && i >= 0 ? i : PICK_ORDER.length; }
     return Cast.LIST.slice().sort(function (a, b) { return at(a) - at(b); });

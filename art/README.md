@@ -19,7 +19,7 @@ All drawings and tunes are our own and are written as code. This page is made by
 | Kiki | <img src="characters/kiki-idle.svg" width="90" alt="Kiki, idle"> | <img src="characters/kiki-happy.svg" width="90" alt="Kiki, happy"> | <img src="characters/kiki-sad.svg" width="90" alt="Kiki, sad"> |
 | Zumzo | <img src="characters/zumzo-idle.svg" width="90" alt="Zumzo, idle"> | <img src="characters/zumzo-happy.svg" width="90" alt="Zumzo, happy"> | <img src="characters/zumzo-sad.svg" width="90" alt="Zumzo, sad"> |
 | Bruno | <img src="characters/bruno-idle.svg" width="90" alt="Bruno, idle"> | <img src="characters/bruno-happy.svg" width="90" alt="Bruno, happy"> | <img src="characters/bruno-sad.svg" width="90" alt="Bruno, sad"> |
-| Diva | <img src="characters/diva-idle.svg" width="90" alt="Diva, idle"> | <img src="characters/diva-happy.svg" width="90" alt="Diva, happy"> | <img src="characters/diva-sad.svg" width="90" alt="Diva, sad"> |
+| Rita | <img src="characters/rita-idle.svg" width="90" alt="Rita, idle"> | <img src="characters/rita-happy.svg" width="90" alt="Rita, happy"> | <img src="characters/rita-sad.svg" width="90" alt="Rita, sad"> |
 | Gus | <img src="characters/gus-idle.svg" width="90" alt="Gus, idle"> | <img src="characters/gus-happy.svg" width="90" alt="Gus, happy"> | <img src="characters/gus-sad.svg" width="90" alt="Gus, sad"> |
 | Lola | <img src="characters/lola-idle.svg" width="90" alt="Lola, idle"> | <img src="characters/lola-happy.svg" width="90" alt="Lola, happy"> | <img src="characters/lola-sad.svg" width="90" alt="Lola, sad"> |
 | Tex | <img src="characters/tex-idle.svg" width="90" alt="Tex, idle"> | <img src="characters/tex-happy.svg" width="90" alt="Tex, happy"> | <img src="characters/tex-sad.svg" width="90" alt="Tex, sad"> |
@@ -28,6 +28,7 @@ All drawings and tunes are our own and are written as code. This page is made by
 | Zizela | <img src="characters/zizela-idle.svg" width="90" alt="Zizela, idle"> | <img src="characters/zizela-happy.svg" width="90" alt="Zizela, happy"> | <img src="characters/zizela-sad.svg" width="90" alt="Zizela, sad"> |
 | Mizabu | <img src="characters/mizabu-idle.svg" width="90" alt="Mizabu, idle"> | <img src="characters/mizabu-happy.svg" width="90" alt="Mizabu, happy"> | <img src="characters/mizabu-sad.svg" width="90" alt="Mizabu, sad"> |
 | Famimu | <img src="characters/famimu-idle.svg" width="90" alt="Famimu, idle"> | <img src="characters/famimu-happy.svg" width="90" alt="Famimu, happy"> | <img src="characters/famimu-sad.svg" width="90" alt="Famimu, sad"> |
+| Klak | <img src="characters/klak-idle.svg" width="90" alt="Klak, idle"> | <img src="characters/klak-happy.svg" width="90" alt="Klak, happy"> | <img src="characters/klak-sad.svg" width="90" alt="Klak, sad"> |
 
 ## Themes: Cute
 

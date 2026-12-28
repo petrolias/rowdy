@@ -92,8 +92,8 @@
    "ink": "#FFFFFF"
   },
   {
-   "id": "diva",
-   "name": "Diva",
+   "id": "rita",
+   "name": "Rita",
    "color": "#B81C66",
    "light": "#EE86B7",
    "ink": "#FFFFFF"
@@ -153,6 +153,13 @@
    "color": "#F2735A",
    "light": "#FFA48F",
    "ink": "#0E3B32"
+  },
+  {
+   "id": "klak",
+   "name": "Klak",
+   "color": "#2E7D5B",
+   "light": "#5FA985",
+   "ink": "#FFFFFF"
   }
  ],
  "places": {

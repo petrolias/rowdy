@@ -2,7 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page; test versions also show their branch next to it.
 
-## 4.5.1
+## 4.6.0
+- Klak is new: two wooden swords who duel about everything.
+- Diva is now Rita. A player who had chosen Diva chooses again.
 - Lola is turned the right way: their body is now the broom, not its mirror image, so every piece has its own neighbour.
 
 ## 4.5.0
