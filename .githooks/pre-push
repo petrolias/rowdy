@@ -1,0 +1,8 @@
+#!/bin/sh
+# main changes only by a merged pull request (AGENTS.md). GitHub cannot enforce this on our plan, so this does.
+while read -r _ _ remote_ref _; do
+  if [ "$remote_ref" = refs/heads/main ]; then
+    echo "Refused: never push to main. Push your own branch and open a pull request (CONTRIBUTING.md)." >&2
+    exit 1
+  fi
+done

@@ -8,6 +8,7 @@
     "test": "test"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || exit 0",
     "test": "node tools/guard.mjs && node --test --test-reporter=dot test/*.test.mjs"
   },
   "repository": {

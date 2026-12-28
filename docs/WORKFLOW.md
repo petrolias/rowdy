@@ -50,7 +50,7 @@ All of these, checked by `.github/workflows/check.yml` unless marked *(person)*:
 - the owner has said it may go live *(person)*.
 
 ## Where the rules are enforced
-1. **On the computer**: `.githooks/pre-commit` runs the guard. Switch on once with `git config core.hooksPath .githooks`.
+1. **On the computer**: `npm install` switches on `.githooks/`. Before a commit the guard runs; a push to `main` is refused.
 2. **On GitHub**: the `check` workflow runs on every pull request and on `main`. The screen tests run on the pull request only.
 3. **On Cloudflare**: the build runs the guard and the rule tests first. If they fail, nothing goes live.
 

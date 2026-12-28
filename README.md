@@ -19,6 +19,7 @@ The game is on Cloudflare Workers (it was on Vercel before). After a merge to `m
 | File | For |
 |---|---|
 | [docs/game/RULES.md](docs/game/RULES.md) | how the game is played; the source of truth |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | start here if you are new |
 | [AGENTS.md](AGENTS.md) | how AI agents write code here |
 | [docs/tech/ARCHITECTURE.md](docs/tech/ARCHITECTURE.md) | the parts, diagrams, where things go |
 | [docs/game/AESTHETICS.md](docs/game/AESTHETICS.md) | look, sound and character |
