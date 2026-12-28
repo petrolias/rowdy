@@ -87,7 +87,7 @@ Lists by player count are `[1 player, 2 players, 3 players, 4 players]`; inside 
 | potato | `blast.firstBlastRows` | rows dropped by the first blast |
 | potato | `blast.extraRowsPerBlast` | rows added for each blast after that |
 | potato | `blast.maxRowsPerBlast` | most rows one blast drops |
-| coop | `coopColumns` | width of the shared board |
+| coop | `coopColumns` | width of the shared board for 1, 2, 3 and 4 players |
 | coop | `coopRowsPerLevel` | rows to clear for the next level |
 | solo | `soloStars` | points for one, two and three stars |
 

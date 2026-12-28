@@ -10,7 +10,7 @@
 
     function fieldOf(match, player) { return match.shared || player; }
 
-    // the board, or in Together also the other player's falling piece
+    // the board, or in Together also the other players' falling pieces
     function overlapsPiece(match, player, type, rot, x, y) {
       if (!match.shared) return false;
       var mine = K.cellsRef(type, rot);
@@ -222,7 +222,7 @@
       fall(match, player, held, events, locks);
     }
 
-    // Down to the pile at once. In Together it stops on the other piece and waits there.
+    // Down to the pile at once. In Together it stops on another piece and waits there.
     function slam(match, player, events, locks) {
       var piece = player.piece, y = piece.y;
       while (!blocked(match, player, piece.type, piece.rot, piece.x, y + 1)) y++;
@@ -294,8 +294,8 @@
       var m = player.motion, field = fieldOf(match, player);
       var type = player.next[0]; // only taken from the sequence once it actually fits
       var size = K.game.shapes[type - 1].length;
-      var half = match.shared ? Math.floor(field.cols / 2) : W;
-      var x = (match.shared ? player.id * half : 0) + Math.floor((half - size) / 2);
+      var part = match.shared ? Math.floor(field.cols / match.players.length) : W;
+      var x = (match.shared ? player.id * part : 0) + Math.floor((part - size) / 2);
       var y = 3 - K.bottomRow(type, 0, 0);
       var press = player.effects.press;
       if (press && !K.collides(field, type, 0, x, y + press.rows)) y += press.rows;
