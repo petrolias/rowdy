@@ -32,7 +32,7 @@ The game is on Cloudflare Workers (it was on Vercel before). After a merge to `m
 ```
 src/core         the engine, sound, music player, keys and controllers
 src/skills       bomb, rush, cloud, press, boomerang, clock: one file each
-src/modes        battle, clock, potato, coop: one file each
+src/mechanics    what a game type is made of: one file each
 src/balance      every number of the game, in one JSON file
 src/computer     the computer player
 src/themes       one folder per theme: theme.js, music.js

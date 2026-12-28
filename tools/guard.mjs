@@ -46,10 +46,10 @@ for (const f of characters.filter(f => !f.includes('/_'))) {
   const id = (f.match(/^characters\/\d\d-([a-z]+)\.js$/) || [])[1];
   if (!id || !new RegExp(`\\bid: '${id}'`).test(read('src/' + f))) no('src/' + f, 'a character file is named <nn>-<id>.js after its id');
 }
-for (const [kind, call] of [['skills', 'RowdySkills.add'], ['modes', 'RowdyModes.add']]) for (const f of walk('src/' + kind)) {
+for (const [kind, call] of [['skills', 'RowdySkills.add'], ['mechanics', 'RowdyMechanics.add']]) for (const f of walk('src/' + kind)) {
   const name = f.slice(f.lastIndexOf('/') + 1);
   if (f !== `src/${kind}/${name}`) no(f, kind + ' are single files, without folders');
-  else if (!name.startsWith('_') && f !== 'src/modes/rivals.js' && added(f, call) + '.js' !== name) no(f, 'is named after the id it adds with ' + call);
+  else if (!name.startsWith('_') && name !== 'README.md' && added(f, call) + '.js' !== name) no(f, 'is named after the id it adds with ' + call);
 }
 
 for (const f of code) if (f.endsWith('.js') || f.endsWith('.txt')) for (const what of misplaced(f, strip(read(f)))) no(f, what);
@@ -108,6 +108,7 @@ for (const c of Cast.LIST) for (const mood of ['idle', 'happy', 'sad']) {
 
 // 6. Every word is in every language
 const keys = JSON.parse(read('src/lang/keys.json'));
+for (const set of Object.values(numbers.load().blockSets)) if (!keys.includes(set.name)) no('src/lang/keys.json', `"${set.name}" is not translated yet`);
 for (const w of [...S.LIST.map(s => s.name), ...(S.GROUPS || []).map(g => g.name)]) if (!keys.includes(w)) no('src/lang/keys.json', `"${w}" is not translated yet`);
 
 // 7. The numbers parse, have every key and no other, and each key is explained next to them

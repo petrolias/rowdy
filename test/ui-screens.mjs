@@ -44,9 +44,9 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('#back'); await page.click('#back'); await page.click('#back');
   await page.click('[data-players="3"]'); await page.click('#next'); await page.click('[data-place=tour]');
   ok(await page.locator('[data-game]').count() === 4 && await page.locator('[data-game=coop]').count() === 1, tag + ' Together with three');
-  await page.click('[data-game=coop]'); await page.click('[data-blocks=all]');
+  await page.click('[data-game=coop]'); await page.click('[data-blocks=rowdy]');
   const s = await state(page);
-  ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.blocks === 'all' && s.match.players.length === 3 && s.match.shared.cols === 21 && s.settings.theme === 'tour', tag + ' the cards start Together for three');
+  ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.blocks === 'rowdy' && s.match.players.length === 3 && s.match.shared.cols === 21 && s.settings.theme === 'tour', tag + ' the cards start Together for three');
   ok(!errs.length, tag + ' errors ' + errs);
   await ctx.close();
 }
@@ -57,13 +57,13 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('[data-cpu="none"]'); await page.click('#next'); await page.click('[data-place=tour]');
   ok(await page.locator('[data-game]').count() === 2 && await page.locator('[data-game=solo]').count() === 1 &&
     await page.locator('[data-game=coop]').count() === 1, 'one person chooses Alone or Together');
-  await page.click('[data-game=coop]'); await page.click('[data-blocks=plain]');
+  await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]');
   let s = await state(page);
   ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.players.length === 1 && s.match.shared.cols === 14, 'Together for one starts');
   await page.reload(); await page.waitForTimeout(150);
   await page.click('#play'); await page.click('[data-players="4"]'); await page.click('#next'); await page.click('[data-place=tour]');
   ok(await page.locator('[data-game=coop]').count() === 1, 'Together with four');
-  await page.click('[data-game=coop]'); await page.click('[data-blocks=plain]');
+  await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]');
   s = await state(page);
   ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.players.length === 4 && s.match.shared.cols === 28, 'Together for four starts');
   ok(!errs.length, 'errors ' + errs);
@@ -75,7 +75,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.locator('#play').focus();
   for (let i = 0; i < 5; i++) await page.keyboard.press('Enter');
   const s = await state(page);
-  ok(s.screen === 'ready' && s.settings.solo && s.settings.cpu === 'easy' && s.match.mode === 'battle' && s.match.blocks === 'plain' && s.settings.theme === 'city', 'Enter, Enter, Enter plays the first choices ' + JSON.stringify([s.screen, s.match?.mode]));
+  ok(s.screen === 'ready' && s.settings.solo && s.settings.cpu === 'easy' && s.match.mode === 'battle' && s.match.blocks === 'bricks' && s.settings.theme === 'city', 'Enter, Enter, Enter plays the first choices ' + JSON.stringify([s.screen, s.match?.mode]));
   await page.reload(); await page.waitForTimeout(150);
   await page.click('#play'); await page.keyboard.press('Escape');
   ok(await shown(page, '#home'), 'Escape goes back');
@@ -92,7 +92,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 
 { // old saved settings, Settings, Info
   const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
-  await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 2, players: 3, mode: 'pranks', blocks: 'all', rounds: 3, lives: 1, goodies: false, theme: 'xmas', easy: 'x' })));
+  await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 2, players: 3, mode: 'pranks', blocks: 'rowdy', rounds: 3, lives: 1, goodies: false, theme: 'xmas', easy: 'x' })));
   await page.reload(); await page.waitForTimeout(150);
   await toCards(page, { place: 'xmas' });
   ok(await page.locator('[data-game=battle]').getAttribute('aria-pressed') === 'true', 'an old game becomes Battle');
@@ -154,7 +154,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   ok(await shown(page, '.card.how') && await page.locator('#sheetTitle').textContent() === 'Beat the clock', tag + ' first time card');
   await looksRight(page, tag + ' first time');
   await page.click('.card.how .btn.big');
-  ok(await shown(page, '[data-blocks=plain]'), tag + ' Got it leads on');
+  ok(await shown(page, '[data-blocks=bricks]'), tag + ' Got it leads on');
   await page.click('#back'); await page.click('[data-game=clock]');
   ok(!(await shown(page, '#sheet')), tag + ' only the first time');
   ok(!errs.length, tag + ' errors ' + errs);
@@ -170,7 +170,7 @@ for (const junk of ['{', 'null', '7', '"x"', '[]', '{"players":99,"mode":"x","ro
     else window.localStorage.setItem('rowdy.v1', j);
   }, junk);
   await page.goto(page_url);
-  await toCards(page, { blocks: 'plain' });
+  await toCards(page, { blocks: 'bricks' });
   const s = await state(page);
   ok(s.screen === 'ready' && s.settings.solo && s.match.mode === 'battle' && !errs.length, `storage ${junk}: ${s.screen} ${errs}`);
   await ctx.close();

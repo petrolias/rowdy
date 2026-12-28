@@ -1,5 +1,5 @@
 /* Bomb: clears your three lowest rows at once. Nothing is sent. */
-RowdySkills.add('bomb', 1, function (K) {
+RowdySkills.add('bomb', { order: 1, keys: ['rows'] }, function (K) {
   'use strict';
   return {
     name: 'Bomb',

@@ -72,21 +72,21 @@
       return K.shuffle(things, player, 'rngHole');
     }
 
-    // Ready junk falls, oldest first, a few rows at most. Potato junk (from null) ignores that limit.
+    // Ready junk falls, oldest first, a few rows at most. A blast (from null) ignores that limit.
     function dropJunk(match, player, events) {
-      var budget = K.gameTypes.battle.mechanics.rowClear.sendJunk.junkDropAtOnce, waiting = [];
+      var budget = K.RULES[match.mode].dropAtOnce(), waiting = [];
       for (var i = 0; i < player.queue.length; i++) {
         var entry = player.queue[i];
-        var fromPotato = entry.from === null;
-        var rows = entry.ready > match.tick ? 0 : fromPotato ? entry.rows : Math.min(entry.rows, budget);
+        var fromBlast = entry.from === null;
+        var rows = entry.ready > match.tick ? 0 : fromBlast ? entry.rows : Math.min(entry.rows, budget);
         if (rows > 0) {
           var cells = [];
           for (var k = 0; k < rows; k++) {
             rowThings(player).forEach(function (thing) {
-              if (!player.motion.doomed) throwThing(player, fromPotato ? K.POTATO_JUNK : K.JUNK_BASE + entry.from, thing[0], thing[1], cells);
+              if (!player.motion.doomed) throwThing(player, fromBlast ? K.BLAST_JUNK : K.JUNK_BASE + entry.from, thing[0], thing[1], cells);
             });
           }
-          if (!fromPotato) budget -= rows;
+          if (!fromBlast) budget -= rows;
           entry.rows -= rows;
           player.stats.landed += rows;
           events.push({ type: 'junkLand', p: player.id, rows: rows, from: entry.from, cells: cells });

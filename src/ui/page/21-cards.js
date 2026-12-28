@@ -201,11 +201,11 @@
 
   function blocksCard(box) {
     var grid = el('div', 'picks blockpicks', box);
-    [['plain', 'Bricks'], ['all', 'Rowdy']].forEach(function (c) {
-      var b = pick(grid, c[0], settings.blocks === c[0], blocksPicture(c[0]), c[1], function () {
-        settings.blocks = c[0];
+    Engine.BLOCK_SETS.forEach(function (set) {
+      var b = pick(grid, set.id, settings.blocks === set.id, blocksPicture(set.id), set.name, function () {
+        settings.blocks = set.id;
         playNow();
       });
-      b.setAttribute('data-blocks', c[0]);
+      b.setAttribute('data-blocks', set.id);
     });
   }

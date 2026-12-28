@@ -43,7 +43,7 @@
     // ---------- the sequence ----------
 
     function newBag(player) {
-      return K.shuffle(K.game.bags[player.motion.plain ? 'plain' : 'all'].slice(), player, 'rngPiece');
+      return K.shuffle(K.sets[player.motion.set].bag.slice(), player, 'rngPiece');
     }
 
     function firstBag(player) {
@@ -286,7 +286,7 @@
       m.softArmed = false;
       m.buffer = 0;
       events.push({ type: 'lock', p: player.id, cells: cells, piece: piece.type });
-      K.RULES[match.mode].onLock(match, player, cells, events, locks);
+      K.RULES[match.mode].lock(match, player, cells, events, locks);
     }
 
     // a new piece at the top; with a pressed ceiling it starts lower, if there is room

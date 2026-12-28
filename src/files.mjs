@@ -1,13 +1,12 @@
 // Which files make the page, in the order they load. The build, the tests and the tools all read this list.
-// A new character, theme, mode or language is picked up by itself: just add the file.
+// A new character, theme, skill, mechanic or language is picked up by itself: just add the file.
 import { readdirSync } from 'node:fs';
 const here = new URL('./', import.meta.url);
 const all = (dir, ext = '.js') => readdirSync(new URL(dir + '/', here)).filter(f => f.endsWith(ext) && !f.startsWith('_')).sort().map(f => dir + '/' + f);
 
 export const languages = ['core/lang.js', ...all('lang')];
 export const rules = ['blocks/blocks.json', 'balance/balance.json', ...['pieces', 'board', 'junk', 'pocket', 'falling'].map(f => `core/${f}.js`),
-  'skills/_list.js', ...all('skills'), 'modes/_list.js', 'modes/rivals.js', ...all('modes').filter(f => f !== 'modes/rivals.js'),
-  'core/engine.js', 'computer/bot.js'];
+  'skills/_list.js', ...all('skills'), 'mechanics/_list.js', ...all('mechanics'), 'core/mechanics.js', 'core/engine.js', 'computer/bot.js'];
 export const characters = ['characters/_kit.js', ...all('characters')];
 // every theme is a folder with the same two files
 const folders = readdirSync(new URL('themes/', here), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => 'themes/' + d.name).sort();

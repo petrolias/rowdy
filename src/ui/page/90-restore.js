@@ -18,7 +18,7 @@
 
   function loadMatch(m) {
     if (!session || !validMatch(m, session.settings.players)) return false;
-    session.match = copy(m);
+    session.match = Engine.upgrade(copy(m));
     session.settings.mode = m.mode;
     session.flights = [];
     if (fx) fx.clear();
@@ -52,12 +52,13 @@
       if (s.keys) s.keys = Input.cleanSets(s.keys);
       if (!validMatch(data.match, s.players) || !Array.isArray(data.wins) || data.wins.length !== s.players) return;
       Engine.hash(data.match);
+      s.blocks = Engine.setId(s.blocks);
       openStage(copy(s));
       session.wins = data.wins.map(function (n) { return n | 0; });
       session.round = Math.max(0, (data.round | 0) - 1);
       if (Array.isArray(data.scores) && data.scores.length === s.players) session.scores = data.scores.map(function (n) { return n | 0; });
       newRound();
-      session.match = copy(data.match);
+      session.match = Engine.upgrade(copy(data.match));
       Art.setLevel(session.match.shared ? session.match.level : 0);
       var screen = ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd'].indexOf(data.screen) >= 0 ? data.screen : 'ready';
       if (screen === 'countdown') screen = 'play';

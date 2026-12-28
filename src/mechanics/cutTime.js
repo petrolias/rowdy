@@ -1,10 +1,8 @@
-/* Beat the clock: every row you clear takes time from a rival. An empty clock puts you out. No rows fly. Bricks: only bombs and clocks. Rowdy: all skills. */
-RowdyModes.add('clock', 2, function (K) {
+/* Cut time: every player has a clock; a cleared row takes time from the richest rival. An empty clock marks you doomed. */
+RowdyMechanics.add('cutTime', { keys: ['rivalSecondsCut', 'startSeconds', 'safeSeconds', 'doubleSpeedAfter', 'speedUpEverySeconds'], gives: ['clock'] }, function (K, N) {
   'use strict';
-  var sec = K.sec, easy = K.common.easy, mechanics = K.gameTypes.clock.mechanics;
-  var rivalSecondsCut = mechanics.rowClear.cutTime.rivalSecondsCut;
-  var SAFE = sec(mechanics.clockSafeSeconds), DOUBLE_SPEED_AFTER = sec(mechanics.clockDoubleSpeedAfter);
-  var SPEED_UP_EVERY = sec(mechanics.clockSpeedUpEverySeconds);
+  var sec = K.sec, easy = K.common.easy;
+  var SAFE = sec(N.safeSeconds), DOUBLE_SPEED_AFTER = sec(N.doubleSpeedAfter), SPEED_UP_EVERY = sec(N.speedUpEverySeconds);
 
   // The living rival with the most time; ties go to the next seat after `self`.
   function richestRival(match, self, clocks) {
@@ -19,17 +17,16 @@ RowdyModes.add('clock', 2, function (K) {
   function clocksOf(match) { return match.players.map(function (p) { return p.clock; }); }
 
   return {
-    name: 'Beat the clock',
-    init: function (match) {
-      match.players.forEach(function (p) { p.clock = sec(p.easy ? easy.clock : mechanics.clockStartSeconds); });
+    start: function (match) {
+      match.players.forEach(function (p) { p.clock = sec(p.easy ? easy.clock : N.startSeconds); });
     },
-    onClears: function (match, clears, events) {
+    clear: function (match, clears, events) {
       var clocks = clocksOf(match); // everything is judged on the clocks before any of it
       var asked = [0, 0, 0, 0], takes = [];
       clears.forEach(function (clear) {
         var victim = richestRival(match, clear.p, clocks);
         if (victim === null) return;
-        var ticks = sec(rivalSecondsCut[match.players.length - 1][clear.n]);
+        var ticks = sec(N.rivalSecondsCut[match.players.length - 1][clear.n]);
         asked[victim] += ticks;
         takes.push({ p: clear.p, victim: victim, ticks: ticks });
       });
@@ -44,7 +41,7 @@ RowdyModes.add('clock', 2, function (K) {
         events.push({ type: 'attack', p: t.p, to: t.victim, kind: 'time', amount: taken });
       });
     },
-    onTick: function (match) {
+    tick: function (match) {
       // Clock skills buy time, so a quick table could play forever:
       // after a while clocks run at double speed, and faster again every step after.
       var drain = match.tick >= DOUBLE_SPEED_AFTER ? 2 + Math.floor((match.tick - DOUBLE_SPEED_AFTER) / SPEED_UP_EVERY) : 1;

@@ -36,8 +36,8 @@ const stable = v => JSON.stringify(v, (_, x) => x && typeof x === 'object' && !A
 const hasher = () => createHash('sha1');
 const hashOf = text => hasher().update(text).digest('hex').slice(0, 16);
 
-// A saved match comes back as the screens give it back. If loading ever needs a mapping (old saved values), call it here.
-export const load = saved => JSON.parse(JSON.stringify(saved));
+// A saved match comes back as the screens give it back: through JSON, and old saved values mapped.
+export const load = saved => E.upgrade(JSON.parse(JSON.stringify(saved)));
 
 // Plays on until `cap`. inputsAt(match) gives the inputs of one tick; saw(match, events) may watch.
 function play(match, cap, inputsAt, saw) {

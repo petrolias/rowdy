@@ -2,7 +2,7 @@
 
 Every number that decides how the game feels is in `balance.json`, and nowhere else. The build puts the file into the page; the game never fetches it. The file has `//` comments, so it is read with `read.js`, not with plain `JSON.parse`. Every key is also explained here. Times are in seconds. Factors are decimals (0.5 = half). `null` means: off in this game.
 
-After a change run `node tools/guard.mjs`, `node --test test/*.test.mjs` and `node tools/balance.mjs`. Try a number without saving it with `--set`, for example `node tools/balance.mjs --mode battle --set gameTypes.battle.floorRises.floorRiseAfterSeconds=120`.
+After a change run `node tools/guard.mjs`, `node --test test/*.test.mjs` and `node tools/balance.mjs`. Try a number without saving it with `--set`, for example `node tools/balance.mjs --mode battle --set gameTypes.battle.mechanics.floorRise.afterSeconds=120`.
 
 ## `common`: for every game
 
@@ -25,10 +25,9 @@ After a change run `node tools/guard.mjs`, `node --test test/*.test.mjs` and `no
 | `slots` | how many skills fit |
 | `appearAfterPieces` | one in this many pieces carries a skill |
 | `junkMaxWidth` | widest solid thing in a junk row, in cells |
-| `floorRiseSeconds` | once the floor rises, one row this often |
 
 ### `common.skills`
-One entry per skill: `bomb`, `rush`, `cloud`, `press`, `boomerang`, `clock`. Which games use it is in `gameTypes`.
+One entry per skill: `bomb`, `rush`, `cloud`, `press`, `boomerang`, `clock`. Which games use it is in `gameTypes`. A skill file in `src/skills/` names its own keys besides `target` and `weight`, and what it `needs` (the clock skill needs a game with a clock).
 
 | Key | Meaning |
 |---|---|
@@ -49,48 +48,55 @@ One entry per skill: `bomb`, `rush`, `cloud`, `press`, `boomerang`, `clock`. Whi
 | `rivalOutPoints` | points when a rival goes out |
 | `winPoints` | points for winning |
 
-## `gameTypes`: one entry per game
+## `blockSets`: which blocks are dealt
+One entry per choice of the "Which blocks?" card; the key is its id (`bricks`, `rowdy`). The first one is the choice of a first visit.
 
 | Key | Meaning |
 |---|---|
-| `name` | the id of the game: its file in `src/modes/` |
+| `name` | the name on the card; translated in `src/lang/` |
+| `blocks` | names of [blocks.json](../blocks/blocks.json), in the order of the bag |
+| `potatoTo` | Hot potato: `next` = it flies to the next rival, `anyone` = to any rival |
+
+## `gameTypes`: one entry per game
+Their order is the order of the games.
+
+| Key | Meaning |
+|---|---|
+| `id` | the id of the game |
 | `description` | one short sentence for the reader; the game does not show it |
 | `players` | fewest and most players |
 | `sameBricksForAll` | `false` = every player gets their own bricks; `true` = all get the same, in the same order. No effect with one player |
-| `floorRises` | `null`, or when the floor starts to rise |
-| `floorRiseAfterSeconds` | the floor starts to rise after this long |
-| `skills` | the skills of the game, for each kind of blocks |
-| `bricks`, `rowdy` | per skill: `{}` = used, with the numbers in `common.skills`; `null` = not used. Nothing goes inside `{}` |
-| `mechanics` | what only this game needs |
-| `rowClear` | what clearing rows does to rivals |
-| `sendJunk` | battle: junk rows go to a rival |
-| `cutTime` | Beat the clock: time goes from a rival to you |
-| `hotPotato` | Hot potato: a rival's clears burn the fuse |
-| `blast` | Hot potato: what the potato drops when it goes off |
+| `stars` | only Alone: points for one, two and three stars |
+| `skills` | the skills of the game, for each block set: `bricks`, `rowdy` |
+| `bricks`, `rowdy` | per skill: `{}` = used, with the numbers in `common.skills`. A skill not listed is not used |
+| `mechanics` | what the game is made of ([src/mechanics](../mechanics/README.md)). The order of the keys is the order they act in |
 
-Lists by player count are `[1 player, 2 players, 3 players, 4 players]`; inside each, the value for clearing 0 to 4 rows. `null` for 1 player: there is no rival. The count is the players who started the game.
+### Mechanics and their numbers
+Every mechanic takes exactly these keys. Lists by player count are `[1 player, 2 players, 3 players, 4 players]`; inside each, the value for clearing 0 to 4 rows. `null` for 1 player: there is no rival. The count is the players who started the game.
 
-| Game | Key | Meaning |
+| Mechanic | Key | Meaning |
 |---|---|---|
-| battle | `sendJunk.junkRowsSent` | junk rows sent to a rival (also what you cancel of your own waiting rows) |
-| battle | `sendJunk.junkWarningSeconds` | time before the junk may fall |
-| battle | `sendJunk.junkDropAtOnce` | most junk rows that fall together |
-| battle | `sendJunk.junkMaxQueued` | most junk rows that can wait |
-| clock | `cutTime.rivalSecondsCut` | seconds taken from a rival and given to you |
-| clock | `clockStartSeconds` | time on every clock at the start |
-| clock | `clockSafeSeconds` | nobody is taken below this |
-| clock | `clockDoubleSpeedAfter` | from this moment clocks run at double speed |
-| clock | `clockSpeedUpEverySeconds` | and one step faster again this often |
-| potato | `hotPotato.rivalFuseSecondsCut` | fuse seconds burnt by a rival's rows |
-| potato | `potatoGapSeconds` | wait after a blast before the next potato (the first one comes with the first cleared row) |
-| potato | `potatoFuseSeconds` | fuse of a new potato |
-| potato | `potatoMinFuseSeconds` | the least fuse a receiver gets, and rivals cannot burn below it |
-| potato | `blast.firstBlastRows` | rows dropped by the first blast |
-| potato | `blast.extraRowsPerBlast` | rows added for each blast after that |
-| potato | `blast.maxRowsPerBlast` | most rows one blast drops |
-| coop | `coopColumns` | width of the shared board for 1, 2, 3 and 4 players |
-| coop | `coopRowsPerLevel` | rows to clear for the next level |
-| solo | `soloStars` | points for one, two and three stars |
+| `sendJunk` | `junkRowsSent` | junk rows sent to a rival (also what you cancel of your own waiting rows) |
+| `sendJunk` | `junkWarningSeconds` | time before the junk may fall |
+| `sendJunk` | `junkDropAtOnce` | most junk rows that fall together |
+| `sendJunk` | `junkMaxQueued` | most junk rows that can wait |
+| `cutTime` | `rivalSecondsCut` | seconds taken from a rival and given to you |
+| `cutTime` | `startSeconds` | time on every clock at the start |
+| `cutTime` | `safeSeconds` | nobody is taken below this |
+| `cutTime` | `doubleSpeedAfter` | from this many seconds clocks run at double speed |
+| `cutTime` | `speedUpEverySeconds` | and one step faster again this often |
+| `hotPotato` | `rivalFuseSecondsCut` | fuse seconds burnt by a rival's rows |
+| `hotPotato` | `gapSeconds` | wait after a blast before the next potato (the first one comes with the first cleared row) |
+| `hotPotato` | `fuseSeconds` | fuse of a new potato |
+| `hotPotato` | `minFuseSeconds` | the least fuse a receiver gets, and rivals cannot burn below it |
+| `hotPotato` | `firstBlastRows` | rows dropped by the first blast |
+| `hotPotato` | `extraRowsPerBlast` | rows added for each blast after that |
+| `hotPotato` | `maxRowsPerBlast` | most rows one blast drops |
+| `floorRise` | `afterSeconds` | the floor starts to rise after this long |
+| `floorRise` | `everySeconds` | once it rises, one row this often |
+| `sharedBoard` | `columns` | width of the shared board for 1, 2, 3 and 4 players |
+| `sharedBoard` | `rowsPerLevel` | rows to clear for the next level |
+| `lastStanding` | none | a player who is over the top or out of time leaves; the last one wins |
 
 ## `computer`: the four levels
 `easy`, `normal`, `hard`, `expert` have the same keys. Pairs are `[shortest, longest]` seconds; every piece draws its own.

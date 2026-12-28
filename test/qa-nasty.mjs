@@ -119,14 +119,14 @@ const finish = async (p, win) => {
   ok(JSON.stringify(first) === JSON.stringify(last), `leak ${JSON.stringify(first)} -> ${JSON.stringify(last)}`);
   console.log('after 10 rematches', JSON.stringify(last));
   // quit and reopen ten times
-  for (let i = 0; i < 10; i++) { await page.keyboard.press('Escape'); await page.locator('#panel [data-act=quit]').click(); await page.locator('#panel [data-act=yes]').click(); await toCards(page, { players: 4, game: 'battle', blocks: 'plain' }); await page.locator('#bar .start').click(); await tick(page, 30); }
+  for (let i = 0; i < 10; i++) { await page.keyboard.press('Escape'); await page.locator('#panel [data-act=quit]').click(); await page.locator('#panel [data-act=yes]').click(); await toCards(page, { players: 4, game: 'battle', blocks: 'bricks' }); await page.locator('#bar .start').click(); await tick(page, 30); }
   const re = await measure();
   ok(re.win === last.win && re.doc === last.doc && re.veil === last.veil, `reopen leak ${JSON.stringify(last)} -> ${JSON.stringify(re)}`);
   /* quit during countdown, then 2 on touch */
   await page.keyboard.press('Escape'); await page.locator('#panel [data-act=quit]').click(); await page.locator('#panel [data-act=yes]').click();
   await tick(page, 600); ok((await st(page)).screen === 'setup', 'countdown does not carry on after quit');
   await page.locator('#openSettings').click(); await page.locator('input[name=kind][value=touch]').click(); await page.locator('#settingsDone').click();
-  await toCards(page, { players: 2, game: 'battle', blocks: 'plain' });
+  await toCards(page, { players: 2, game: 'battle', blocks: 'bricks' });
   ok((await page.locator('.mod').count()) === 2 && (await page.locator('.ctl.turn').count()) === 2 && (await page.locator('.hints').count()) === 0, '4 keys -> 2 touch');
   await clean(page, errs, 'rematch');
   await ctx.close();
@@ -166,7 +166,7 @@ for (const junk of ['{', 'null', '7', '"x"', '[]', '{"players":99,"mode":"x","ro
     else window.localStorage.setItem('rowdy.v1', j);
   }, junk);
   await page.goto(page_url);
-  await toCards(page, { game: 'battle', blocks: 'plain' });
+  await toCards(page, { game: 'battle', blocks: 'bricks' });
   const s = await st(page);
   ok(s.screen === 'ready' && s.settings.players === (/"players":4/.test(String(junk)) ? 4 : 2) && !errs.length, `storage ${junk}: ${s.screen} ${s.settings.players} ${errs}`);
   await ctx.close();
@@ -239,7 +239,7 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
   await enter('#play'); await enter('[data-players="3"]');
   ok((await page.locator('[data-players="3"]').getAttribute('aria-pressed')) === 'true', 'Enter chooses the players');
   await enter('#next'); await enter('.pick[data-place="tour"]'); await enter('[data-game="battle"]');
-  await page.locator('[data-blocks="plain"]').dblclick();
+  await page.locator('[data-blocks="bricks"]').dblclick();
   ok((await st(page)).screen === 'ready', 'double click on the last card ' + (await st(page)).screen);
   await page.locator('#bar .back').click(); ok((await st(page)).screen === 'setup', 'back');
   // Enter held down on a focused Play must not run through the cards
@@ -253,7 +253,7 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
   const { ctx, page, errs } = await open(b, 390, 844, { touch: true });
   await page.locator('#openSettings').tap(); await page.locator('input[name=kind][value=touch]').tap(); await page.locator('#settingsDone').tap();
   await page.locator('#play').tap(); await page.locator('#next').tap(); await page.locator('.pick[data-place="city"]').tap();
-  await page.locator('[data-game="battle"]').tap(); await page.locator('[data-blocks="plain"]').tap();
+  await page.locator('[data-game="battle"]').tap(); await page.locator('[data-blocks="bricks"]').tap();
   ok((await st(page)).screen === 'ready', 'tap Play -> ready');
   await page.locator('#bar .start').tap(); await tick(page, 175); ok((await st(page)).screen === 'play', 'tap Start now');
   await page.locator('#bar .pause-b').tap(); await page.locator('[data-act=quit]').tap();

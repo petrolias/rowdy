@@ -1,6 +1,6 @@
 # What each kind of file must contain
 
-Copy the nearest neighbour; all files of one kind have the same shape. `src/files.mjs` finds new themes, characters and languages by itself.
+Copy the nearest neighbour; all files of one kind have the same shape. `src/files.mjs` finds new themes, characters, skills, mechanics and languages by itself.
 
 Characters and themes have one fixed shape; `test/shape.test.mjs` checks it. To make a new one, copy the template and rename it.
 
@@ -19,6 +19,6 @@ Best example: `themes/13-aquarium`.
 
 **Block** an entry of `blocks/blocks.json`, painted by `graphics/blocks/`: see [blocks/README.md](blocks/README.md).
 
-**Skill** `skills/<id>.js` and **game** `modes/<id>.js`: see `_list.js` in each folder. Rules in `docs/game/RULES.md`, numbers in `balance/balance.json`, explained in `balance/README.md`.
+**Skill** `skills/<id>.js`: see `skills/_list.js`. **Mechanic** `mechanics/<id>.js`: see [mechanics/README.md](mechanics/README.md). A **game type** is an entry of `gameTypes` in `balance/balance.json`, made of mechanics. Rules in `docs/game/RULES.md`, numbers in `balance/balance.json`, explained in `balance/README.md`.
 
 **Screen** `ui/page/<nn>-<name>.js`: one screen or one job. The files are joined in order into one function. Visible words go through `t()` and into `lang/keys.json`.

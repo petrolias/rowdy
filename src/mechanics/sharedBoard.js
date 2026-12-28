@@ -1,8 +1,8 @@
-/* Together: one to four pieces fall into one wide window. Score, rows, level and pocket are shared.
- * A piece that is only blocked by the other falling piece waits (src/core/falling.js). Skill: bomb. */
-RowdyModes.add('coop', 4, function (K) {
+/* Shared board: everybody's pieces fall into one wide window. Score, rows, level and pocket are shared.
+ * A piece that is only blocked by another falling piece waits (src/core/falling.js). A full window ends it for all. */
+RowdyMechanics.add('sharedBoard', { keys: ['columns', 'rowsPerLevel'] }, function (K, N) {
   'use strict';
-  var score = K.common.score, mechanics = K.gameTypes.coop.mechanics, HIDDEN = K.HIDDEN;
+  var score = K.common.score, HIDDEN = K.HIDDEN;
 
   function onLock(match, player, cells, events) {
     var field = match.shared, full = K.fullRows(field);
@@ -11,7 +11,7 @@ RowdyModes.add('coop', 4, function (K) {
     player.timer = K.WAIT_TICKS;
     if (!fresh.length) {
       if (cells.every(function (c) { return c[1] < HIDDEN; })) K.overflow(player);
-      return;
+      return true;
     }
     var n = fresh.length;
     match.score += score.rowPoints[n];
@@ -21,11 +21,12 @@ RowdyModes.add('coop', 4, function (K) {
     field.clearRows = full;
     field.clearBy = player.id;
     field.timer = K.CLEAR_TICKS;
-    var level = Math.floor(match.rows / mechanics.coopRowsPerLevel);
+    var level = Math.floor(match.rows / N.rowsPerLevel);
     if (level !== match.level) {
       match.level = level;
       events.push({ type: 'coopLevel', p: null, level: level });
     }
+    return true;
   }
 
   // Pieces hooked into each other would wait for ever: after a moment they fall as one.
@@ -56,9 +57,16 @@ RowdyModes.add('coop', 4, function (K) {
   }
 
   return {
-    name: 'Together', together: true,
-    onLock: onLock,
-    onTick: function (match, events) {
+    board: function (match, count) { return Array.isArray(N.columns) ? N.columns[count - 1] : N.columns; },
+    start: function (match) {
+      var field = match.shared;
+      field.clearRows = [];
+      field.timer = 0;
+      field.clearBy = 0;
+      field.hooked = 0;
+    },
+    lock: onLock,
+    tick: function (match, events) {
       var field = match.shared;
       unhook(match);
       if (!field.clearRows.length || --field.timer > 0) return;
@@ -68,7 +76,7 @@ RowdyModes.add('coop', 4, function (K) {
       field.clearRows = [];
       match.players.forEach(function (p) { K.unstick(match, p); });
     },
-    judge: function (match, events) {
+    end: function (match, events) {
       if (!match.players.some(function (p) { return p.motion.doomed; })) return;
       match.players.forEach(function (p) { p.motion.doomed = false; });
       match.over = true;

@@ -7,18 +7,15 @@
   var KEYS = Object.keys(BLOCKS);
   var LIST = KEYS.map(function (key, i) {
     var shape = BLOCKS[key].shape.map(function (row) { return row.replace('E', 'X'); });
-    return { id: i + 1, name: key.toUpperCase(), shape: shape, plain: i < 7 };
+    return { id: i + 1, name: key.toUpperCase(), shape: shape };
   });
 
   // The board and the pieces of the game. The rules work for any set shaped like this one.
   var GAME = {
     w: 9, h: 21, // the top 4 rows are hidden, 17 show
     pieces: LIST,
+    keys: KEYS, // the names balance.json uses in its block sets
     shapes: KEYS.map(function (key) { return BLOCKS[key].shape; }), // 'E' marks the cell of the face
-    bags: {
-      all: LIST.map(function (p) { return p.id; }),
-      plain: LIST.filter(function (p) { return p.plain; }).map(function (p) { return p.id; })
-    },
     awkward: [] // never the very first piece
   };
 

@@ -14,7 +14,7 @@ test('branch names', () => {
 
 test('a file in the folder of another kind', () => {
   assert.strictEqual(misplaced('src/ui/a.js', "RowdyCast.add(make)").length, 1);
-  assert.strictEqual(misplaced('src/core/a.js', "RowdyModes.add('x')").length, 1);
+  assert.strictEqual(misplaced('src/core/a.js', "RowdyMechanics.add('x')").length, 1);
   assert.strictEqual(misplaced('src/characters/notes.js', '').length, 1);
   assert.deepStrictEqual(misplaced('src/skills/bomb.js', "RowdySkills.add('bomb')"), []);
 });
@@ -29,6 +29,8 @@ test('a game type without a description, a key without a line in the README', ()
   const settings = numbers.parse(read('balance.json')), notes = read('README.md');
   assert.deepStrictEqual(checkSettings(settings, notes), []);
   assert.ok(checkSettings(settings, notes.replaceAll('lockSeconds', 'x')).some(w => w.includes('lockSeconds')));
+  settings.gameTypes[0].skills.bricks.clock = {};
+  assert.ok(checkSettings(settings, notes).some(w => w.includes('needs "clock"')));
   settings.gameTypes[0].description = ' ';
   assert.ok(checkSettings(settings, notes).some(w => w.includes('description')));
 });

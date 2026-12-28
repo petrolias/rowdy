@@ -8,8 +8,8 @@
     potato: 'Clear a row to throw the potato next door.', solo: 'Fill rows for points.', coop: 'Fill rows together.'
   };
 
-  // Hot potato says where the potato goes, which the blocks decide
-  function gameRule(s) { return s.mode === 'potato' && s.blocks === 'all' ? 'Clear a row: the potato flies to anyone.' : GAME_RULES[s.mode]; }
+  // Hot potato says where the potato goes, which the block set decides
+  function gameRule(s) { return s.mode === 'potato' && blockSet(s.blocks).potatoTo === 'anyone' ? 'Clear a row: the potato flies to anyone.' : GAME_RULES[s.mode]; }
 
   function setScreen(name) {
     ui.screen = name;
@@ -221,7 +221,7 @@
         title = el('h2', 'big', panel, 'Score ' + points(m.players[0].score));
         newBest();
         if (!top.list.length) podium(panel, 0);
-        var got = RowdyBalance.gameTypes.filter(function (g) { return g.name === 'solo'; })[0].mechanics.soloStars.filter(function (s) { return session.match.players[0].score >= s; }).length;
+        var got = RowdyBalance.gameTypes.filter(function (g) { return g.id === 'solo'; })[0].stars.filter(function (s) { return session.match.players[0].score >= s; }).length;
         el('p', 'stars', panel, '★★★'.slice(0, got) + '☆☆☆'.slice(got));
         var table = el('ol', 'top', panel);
         top.list.forEach(function (r, i) {

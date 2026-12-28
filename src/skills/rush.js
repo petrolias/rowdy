@@ -1,5 +1,5 @@
 /* Rush: their pieces fall much faster for a few seconds. */
-RowdySkills.add('rush', 2, function (K) {
+RowdySkills.add('rush', { order: 2, keys: ['seconds', 'speed'] }, function (K) {
   'use strict';
   return {
     name: 'Rush',
