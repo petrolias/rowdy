@@ -1,4 +1,4 @@
-// The skills: the help screen from Home, and the card the first time a skill is got.
+// The skills: the help screen from Home, and the new skills explained before a game starts.
 import { chromium, page_url, root } from './ui-lib.mjs';
 let pass = 0, fail = 0;
 const ok = (v, what) => { if (v) pass++; else { fail++; console.log('FAIL', what); } };
@@ -39,43 +39,30 @@ for (const [w, h, touch, lang] of [[390, 700, true, 'en'], [1280, 720, false, 'e
   await page.keyboard.press('Escape');
   ok(await page.evaluate(() => document.getElementById('sheet').hidden), tag + ' the screen closes');
 
-  const start = () => page.evaluate(t => {
-    __rowdy.manual(true);
-    __rowdy.start({ players: 2, solo: false, kind: t ? 'touch' : 'keys', mode: 'battle', blocks: 'all', theme: 'city', rounds: 1 });
-    document.querySelector('#bar .start').dispatchEvent(new MouseEvent('click', { detail: 0 }));
-    __rowdy.tick(200);
-  }, touch);
-  await start();
+  // before the first battle game: the skills of battle are explained, then the game starts
+  await page.evaluate(() => { __rowdy.manual(true); });
+  await page.locator('#quick').click();
+  await page.waitForTimeout(200);
+  ok(await page.locator('#sheet').isVisible() && await page.locator('.card.skills li').count() === 5, tag + ' five skills of battle explained before the game');
+  ok((await state(page)).screen === 'setup', tag + ' the game has not started yet');
+  await page.screenshot({ path: `/tmp/h/skills-before-${w}.png` });
+  await page.locator('.card.skills button').filter({ hasText: 'Got it' }).click();
+  await page.evaluate(() => __rowdy.tick(5));
+  ok((await state(page)).screen === 'countdown' || (await state(page)).screen === 'play', tag + ' then the game starts');
+  await page.evaluate(() => __rowdy.tick(200));
   await win(page, 0, ['rush', 'cloud']);
   await useBomb(page);
-  ok((await state(page)).paused && await page.locator('.card.skill').count() === 1, tag + ' a card comes up');
-  const before = JSON.stringify((await state(page)).match);
+  ok(!(await state(page)).paused && await page.locator('.card.skill').count() === 0, tag + ' no card in the middle of a game');
   await page.evaluate(() => __rowdy.tick(20));
-  await page.locator('.card.skill .btn').click(); // too soon: a tap meant for the game
-  ok((await state(page)).paused, tag + ' an early tap changes nothing');
-  await page.evaluate(() => __rowdy.tick(200));
-  ok(JSON.stringify((await state(page)).match) === before, tag + ' the game waits');
-  await page.waitForTimeout(700);
-  await page.screenshot({ path: `/tmp/h/skills-card-${w}.png` });
-  const first = await page.locator('.card.skill h2').textContent();
-  await page.locator('.card.skill .btn').click();
-  ok(await page.locator('.card.skill').count() === 1 && await page.locator('.card.skill h2').textContent() !== first, tag + ' then the second skill');
-  await page.evaluate(() => __rowdy.tick(60));
-  await page.locator('.card.skill .btn').click();
-  ok(!(await state(page)).paused && (await state(page)).screen === 'countdown', tag + ' then it counts down again');
-  await page.evaluate(() => __rowdy.tick(200));
-  await win(page, 0, ['rush']);
-  await useBomb(page);
-  ok(!(await state(page)).paused, tag + ' a skill is explained once');
-  // a later visit: hand the stored text over, a file:// page does not always keep it through a reload
+  ok(!(await state(page)).paused, tag + ' the game keeps going');
+  // a later game on the same device: nothing new to explain, so it starts at once
   const stored = await page.evaluate(() => localStorage.getItem('rowdy.v1'));
-  ok(['skill:rush', 'skill:cloud'].every(x => JSON.parse(stored).seen.includes(x)), tag + ' kept on the device ' + stored);
+  ok(['skill:rush', 'skill:cloud', 'skill:bomb'].every(x => JSON.parse(stored).seen.includes(x)), tag + ' kept on the device');
   await page.addInitScript(s => localStorage.setItem('rowdy.v1', s), stored);
   await page.reload(); await page.waitForTimeout(150);
-  await start();
-  await win(page, 0, ['cloud']);
-  await useBomb(page);
-  ok(!(await state(page)).paused, tag + ' still once after a reload');
+  await page.locator('#quick').click();
+  await page.waitForTimeout(200);
+  ok(await page.locator('#sheet').isHidden(), tag + ' no explanation a second time after a reload');
   ok(errs.length === 0, `${tag}: no errors ${errs}`);
   await ctx.close();
 }

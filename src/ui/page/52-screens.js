@@ -53,10 +53,6 @@
   function resume() {
     if (!ui.paused || !session) return;
     if (layout && !layout.ok) return;
-    if (ui.pauseReason === 'skill') {
-      if (ui.wall - session.skillAt < SKILL_GUARD || showNewSkill()) return;
-      ui.pauseReason = null;
-    }
     ui.paused = false;
     ui.confirm = null;
     releaseEverything();
@@ -201,7 +197,7 @@
     var small = !!(layout && !layout.ok);
     var key = '';
     if (!small && ui.screen === 'matchEnd' && !session.skitUntil) key = 'match|' + session.match.winner + '|' + session.wins.join(',');
-    else if (!small && ui.paused) key = 'pause|' + ui.pauseReason + '|' + ui.confirm + '|' + ui.screen + '|' + session.skill + '|' + settings.ghost + settings.music;
+    else if (!small && ui.paused) key = 'pause|' + ui.pauseReason + '|' + ui.confirm + '|' + ui.screen + '|' + settings.ghost + settings.music;
     if (small) renderSmall();
     show($('tooSmall'), small);
     show(veil, !!key);
@@ -253,8 +249,6 @@
       }
       panelButtons(panel, [{ label: 'Rematch', act: 'rematch', cls: 'ink', fn: rematch },
         { label: 'Home', act: 'setup', fn: function () { if (ui.wall - ui.matchEndAt >= 600) quit(); } }]);
-    } else if (ui.pauseReason === 'skill') {
-      title = skillPanel(panel);
     } else if (ui.confirm) {
       var restart = ui.confirm === 'restart';
       title = el('h2', '', panel, (restart ? 'Restart this match?' : 'Leave this match?'));

@@ -15,8 +15,7 @@
     handle(events, now);
     if (m.mode === 'clock' && m.tick % 60 === 0 && m.players.some(function (pl) { return pl.alive && pl.clock < 600; })) Sound.play('tick');
     if (m.mode === 'potato' && m.bomb && m.bomb.live && m.bomb.fuse <= 300 && m.bomb.fuse > 0 && m.bomb.fuse % 60 === 0) Sound.play('tick');
-    if (m.over) { session.newSkills = []; endRound(); }
-    else showNewSkill();
+    if (m.over) endRound();
   }
 
   function advance(dt, now) {

@@ -27,10 +27,15 @@
     if (mark) mark.focus({ preventScroll: true });
   }
 
+  // the new skills of the game are explained before it starts
+  function beforeGame(then) {
+    var fresh = newSkillsFor(settings.mode);
+    if (fresh.length) explainSkills(fresh, then); else then();
+  }
+
   function play() {
     Sound.unlock();
-    Sound.play('ready');
-    go(0);
+    beforeGame(function () { Sound.play('ready'); go(0); });
   }
 
   // the last card was tapped
@@ -40,7 +45,7 @@
     saveSettings();
     view.step = -1;
     view.key = '';
-    startStage();
+    beforeGame(startStage);
   }
 
   function buildSetup() {

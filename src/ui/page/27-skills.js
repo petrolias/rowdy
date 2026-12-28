@@ -1,4 +1,4 @@
-/* The skills explained: a help screen from Home, and a card the first time a skill goes into a pocket.
+/* The skills explained: a help screen from Home, and the new skills of a game shown before it starts.
    The names and sentences are the ones of How to play, so a skill is explained in one way only. */
 
   /* ================= skills ================= */
@@ -27,37 +27,36 @@
     card.scrollTop = 0;
   }
 
-  /* ---------- the first time ---------- */
-
-  var SKILL_GUARD = 600; // ms: a tap or key meant for the game must not close the card unread
+  /* ---------- before the first game with a skill ---------- */
 
   function skillSeen(id) { return settings.seen.indexOf('skill:' + id) >= 0; }
 
-  // player p got a skill. The computer needs no card
-  function noteSkill(p, id) {
-    if (TESTING && window.__ROWDY_HOWTO__ !== true) return;
-    if ((session.settings.solo && p === 1) || skillSeen(id)) return;
-    var waiting = session.newSkills || (session.newSkills = []);
-    if (waiting.indexOf(id) < 0) waiting.push(id);
+  // the skills the game type uses that this device has not explained yet
+  function newSkillsFor(mode) {
+    var g = RowdyBalance.gameTypes.filter(function (x) { return x.name === mode; })[0];
+    if (!g || !g.skills) return [];
+    return HOW_SKILLS.map(function (s) { return s[0]; }).filter(function (id) {
+      var used = (g.skills.bricks || {})[id] != null || (g.skills.rowdy || {})[id] != null;
+      return used && !skillSeen(id);
+    });
   }
 
-  // puts the next card up and makes the game wait; false when there is none
-  function showNewSkill() {
-    var id = session.newSkills && session.newSkills.shift();
-    if (!id) return false;
-    session.skill = id;
-    session.skillAt = ui.wall;
-    settings.seen.push('skill:' + id);
-    saveSettings();
-    if (ui.paused) renderChrome(); else pause('skill');
-    return true;
-  }
-
-  function skillPanel(panel) {
-    panel.className = 'card skill';
-    skillFace(panel, session.skill, 96, 'h2');
-    panelButtons(panel, [{ label: 'Got it', act: 'resume', cls: 'ink', fn: resume }]);
-    var done = panel.querySelector('button');
-    setTimeout(function () { if (done.isConnected) done.focus({ preventScroll: true }); }, SKILL_GUARD);
-    return panel.querySelector('h2');
+  // shows the new skills before a game starts; the game starts when the player says Got it
+  function explainSkills(ids, then) {
+    openSheet({ type: 'skills', opener: null });
+    var card = $('sheetCard');
+    card.textContent = '';
+    card.className = 'card skills';
+    el('h2', '', card, 'Skills').id = 'sheetTitle';
+    var list = el('ul', '', card);
+    ids.forEach(function (id) { skillFace(el('li', '', list), id, 56, 'h3'); });
+    var ok = button('btn ink wide', card, 'Got it');
+    ok.addEventListener('click', function () {
+      ids.forEach(function (id) { settings.seen.push('skill:' + id); });
+      saveSettings();
+      closeSheet();
+      then();
+    });
+    ok.focus({ preventScroll: true });
+    card.scrollTop = 0;
   }
