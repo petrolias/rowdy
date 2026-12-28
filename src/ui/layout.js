@@ -348,9 +348,10 @@
     function solve(arr) {
       return kind === 'touch' ? arrangeTouch(o.w, o.h, o.players, arr, safe, item, o.pads) : solveKeys(o.w, o.h, o.players, arr, safe, item);
     }
-    var wanted = ARRS.indexOf(o.arr) >= 0 ? o.arr : defaultArr(kind, o.w, o.h);
+    // one player has nobody to sit across from: one module, whatever was chosen for more
+    var wanted = o.players === 1 ? 'row' : ARRS.indexOf(o.arr) >= 0 ? o.arr : defaultArr(kind, o.w, o.h);
     var out = solve(wanted);
-    if (!out.ok) {
+    if (!out.ok && o.players > 1) {
       ARRS.forEach(function (a) {
         if (a === wanted) return;
         var other = solve(a);
