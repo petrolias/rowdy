@@ -60,7 +60,7 @@ The screens know none by name either. A skill, a mode or a mechanic with a scree
 
 So a thing comes in, or goes out, through its folder, `blocks.json` and `balance.json`. `test/plug.test.mjs` proves it on a copy of the game: a new block, game type, skill, character and theme build and play, and the game builds and plays without a skill and a game type.
 
-## With friends: phones on one Wi-Fi
+## Link Play: phones on one Wi-Fi
 A web page cannot search the local network, so `server/` holds a relay: a Cloudflare Worker with one Durable Object (free plan), at `/together` beside the page. Devices that reach it from the same public address count as one network. It keeps only the open games, in memory, and passes messages on (`server/hub.mjs`, tested in node). `src/friends/link.js` is the only file that may open a connection, and only to the page's own address.
 
 The starter's device orders everybody's presses tick by tick and sends them on; every device runs the same repeatable engine (`src/friends/play.js`). Only presses travel, never boards. Everything the engine is given (seed, settings, key repeat) comes from the starter. Devices must run the same version.
