@@ -6,6 +6,8 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.16.0 | 2026-12-29 00:13 | v4.16.0 | #120 feat: key help shows only the keys and pictures |
+| 4.15.1 | 2026-12-29 00:03 | v4.15.1 | #116 docs: sideways moves before landing are allowed |
 | 4.15.0 | 2026-12-28 23:16 | v4.15.0 | #119 feat: your own window is the big one against the computer |
 | 4.14.0 | 2026-12-28 22:57 | v4.14.0 | #107 feat: Race, a game where the most points win |
 | 4.13.0 | 2026-12-28 22:55 | v4.13.0 | #115 feat: show the app version in the bottom-right corner |

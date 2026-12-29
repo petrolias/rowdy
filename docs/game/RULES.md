@@ -8,6 +8,7 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 ## 1. The window
 - Each player has a window 9 cells wide and 17 high. In Together everybody shares one wide window: 14 cells wide for one or two people, 21 for three and 28 for four.
 - Pieces fall one at a time. Move, turn both ways, go down faster, slam. A full row disappears.
+- While a piece is in the air, also on the last row before it lands, you may move it sideways as often as there is room: these moves do not count, and they do not slow its fall. Once it has landed it can still be moved for half a second (longer on Easy). A move or turn starts that time again, at most 12 times; reaching a lower row gives all 12 back.
 - A shadow shows where the piece will land (can be switched off). The next one or two pieces are shown (can be switched off).
 
 ## 2. The two kinds of blocks

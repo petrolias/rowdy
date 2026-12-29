@@ -43,7 +43,7 @@
 .hints { display: grid; grid-template-columns: repeat(4, minmax(0, 68px)); grid-template-rows: 42px 42px; gap: 6px 4px; justify-content: center; align-content: start; padding-top: 4px; }
 .cap {
   display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0;
-  background: var(--button); color: var(--button-ink); border: 2px solid var(--ink); border-radius: 7px; box-shadow: 0 3px 0 var(--ink); line-height: 1; overflow: hidden;
+  background: var(--button); color: var(--button-ink); border: 2px solid var(--ink); border-radius: 7px; box-shadow: 0 3px 0 var(--ink); line-height: 1; overflow: hidden; position: relative;
 }
 .cap.on { background: var(--c); color: var(--on); transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .key { display: flex; align-items: center; justify-content: center; gap: 4px; height: 19px; font-size: 16px; white-space: nowrap; }
@@ -51,6 +51,8 @@
 .cap.empty .what { opacity: 0.65; }
 .key small { font-size: 13px; }
 .what { display: flex; align-items: center; justify-content: center; gap: 2px; font-size: 13px; }
+/* the action is shown by its picture; the word stays for screen readers */
+.what .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .k-turnl { grid-area: 1 / 1; }
 .k-slam { grid-area: 1 / 2; }
 .k-turn { grid-area: 1 / 3; }
@@ -58,10 +60,6 @@
 .k-left { grid-area: 2 / 1; }
 .k-soft { grid-area: 2 / 2; }
 .k-right { grid-area: 2 / 3; }
-/* little room: the turn keys keep their arrows, the others their words */
-.hints.narrow .what .svg, .hints.narrow .k-turn .word, .hints.narrow .k-turnl .word { display: none; }
-.hints.narrow .k-turn .what .svg, .hints.narrow .k-turnl .what .svg, .hints.narrow .k-use .what .svg { display: flex; }
-.hints.narrow .k-use .word { display: none; }
 .hints.oneline { grid-template-columns: repeat(7, minmax(0, 52px)); grid-template-rows: 42px; gap: 3px; }
 .hints.oneline .k-left { grid-area: 1 / 1; }
 .hints.oneline .k-soft { grid-area: 1 / 2; }
@@ -71,7 +69,6 @@
 .hints.oneline .k-slam { grid-area: 1 / 6; }
 .hints.oneline .k-use { grid-area: 1 / 7; }
 .hints.oneline.noitem { grid-template-columns: repeat(6, minmax(0, 52px)); }
-.hints.oneline .word { display: none; }
 .hints.oneline .key small { display: none; }
 
 #toast {
