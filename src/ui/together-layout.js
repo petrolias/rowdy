@@ -71,6 +71,19 @@
     return { parts: parts, keys: keys };
   }
 
+  // a phone held sideways, one person: held like a console. Arrows under the left thumb, turns under the right.
+  function consoleParts(iw, cw, mh, pocket) {
+    var next = 52, gap = 8, x = iw - cw, half = Math.floor((cw - gap) / 2);
+    var turns = Math.min(140, Math.round((mh - next - 3 * gap) * 0.42));
+    var keys = Math.min(92, Math.floor((mh - next - 3 * gap - turns) / 2));
+    var y1 = mh - turns, y2 = y1 - keys - gap, y3 = y2 - keys - gap;
+    var parts = { head: rect(0, 0, cw, next), next: rect(iw - 64, 0, 64, next - 4),
+      pad: rect(0, y1, cw, turns), turnl: rect(x, y1, half, turns), turn: rect(x + half + gap, y1, cw - half - gap, turns),
+      down: rect(x, y2, cw, keys), slam: rect(x, y3, cw, keys) };
+    if (pocket) parts.pocket = rect(Math.max(0, Math.floor((cw - 172) / 2)), next + gap, Math.min(172, cw), 48);
+    return { parts: parts, keys: Math.min(keys, turns) };
+  }
+
   // upright phones: face to face with the window between. Everything else: columns at the sides.
   function solveTogether(o) {
     var safe = o.safe || { top: 0, right: 0, bottom: 0, left: 0 }, touch = o.kind === 'touch', pocket = o.item !== false;
@@ -117,6 +130,15 @@
           add(p, rect(x, t, mw, ch2), true, uprightHalfParts(mw, pocket, row));
         });
       }
+    } else if (touch && n === 1 && h < 600) {
+      bar = rect(l, t, w - l - r, 44);
+      var under = bar.y + bar.h + 4, room = h - under - b;
+      cell = cellFor(w - l - r - 2 * 150 - 16, room);
+      var col = Math.min(200, Math.floor((w - l - r - cols * Math.max(1, cell) - 2 * FRAME - 16) / 2));
+      var held = consoleParts(w - l - r, col, room, pocket);
+      keys = held.keys;
+      area = rect(l, under, w - l - r, room);
+      add(0, area, false, held.parts);
     } else {
       bar = rect(0, 0, w, 44 + safe.top);
       if (touch) bar = rect(l, t, w - l - r, 44);
@@ -145,7 +167,7 @@
     var bwidth = cols * Math.max(1, cell) + 2 * FRAME, bheight = ROWS * Math.max(1, cell) + 2 * FRAME;
     var wx;
     if (upright) wx = Math.floor(area.x + (area.w - bwidth) / 2);
-    else if (n === 1) {
+    else if (n === 1 && !(touch && h < 600)) {
       var startX = modules[0].x + modules[0].w + 16;
       wx = Math.floor(startX + Math.max(0, (w - r - startX - bwidth) / 2));
     } else wx = Math.floor((w - bwidth) / 2);

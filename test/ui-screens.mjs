@@ -14,6 +14,11 @@ const fits = page => page.evaluate(() => {
   const cross = !root.matches('.card') || !!r && r.top - c.top < 16 && c.right - r.right < 32 && x.getAttribute('aria-label') !== '';
   return { cross, wide: root.scrollWidth <= root.clientWidth + 1, small: small.map(e => e.textContent.trim() || e.className) };
 });
+// the themes of the open group go from A to Z by the names on the screen; Surprise stays first
+const inOrder = page => page.evaluate(() => {
+  const all = [...document.querySelectorAll('.places [data-place]')], names = all.slice(1).map(p => p.querySelector('b').textContent);
+  return all[0].getAttribute('data-place') === 'tour' && names.length > 1 && names.join() === [...names].sort((a, b) => a.localeCompare(b, document.documentElement.lang)).join();
+});
 const looksRight = async (page, tag) => { const f = await fits(page); ok(f.wide, tag + ' is not wider than the screen'); ok(f.cross, tag + ' has an X in the top right'); ok(!f.small.length, tag + ' small targets ' + f.small); };
 
 for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, false]]) {
@@ -37,9 +42,21 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('[data-players="2"]');
   await page.click('#next');
   ok(await page.locator('[data-tab]').count() === 4 && await shown(page, '[data-place=tour]'), tag + ' four groups and Surprise');
-  for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await page.locator('[data-place]').count() > 1, tag + ' places in ' + g); await looksRight(page, tag + ' where ' + g); }
+  for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await page.locator('[data-place]').count() > 1, tag + ' places in ' + g); ok(await inOrder(page), tag + ' A to Z in ' + g); await looksRight(page, tag + ' where ' + g); }
   await page.click('[data-tab=countries]');
-  ok(await page.evaluate(() => { const names = [...document.querySelectorAll('.places [data-place]:not([data-place=tour]) b')].map(b => b.textContent); return names.length > 1 && names.join() === [...names].sort((a, b) => a.localeCompare(b, document.documentElement.lang)).join(); }), tag + ' countries from A to Z');
+  await page.locator('.abc span', { hasText: /^N$/ }).click();
+  ok(await page.evaluate(() => { const card = [...document.querySelectorAll('.places [data-place]:not([data-place=tour])')].find(c => c.textContent.startsWith('N')), r = card.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2 && document.querySelector('.abc').getBoundingClientRect().right > innerWidth - 20; }), tag + ' a letter on the right jumps to its first country');
+  const at = () => page.locator('.abc span.on').textContent();
+  ok(await at() === 'N', tag + ' the letter jumped to is marked');
+  await page.evaluate(() => { document.getElementById('setup').scrollTop = 0; });
+  await page.waitForTimeout(100);
+  ok(await at() === 'A', tag + ' scrolling moves the mark');
+  const box = await page.locator('.abc').boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + 4); await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height - 4, { steps: 4 });
+  ok(await at() === 'V' && await page.locator('.abc b').isVisible() && await page.locator('.abc b').textContent() === 'V', tag + ' a slide shows the letter big');
+  await page.mouse.up();
+  ok(await page.locator('.abc b').isHidden() && await at() === 'V', tag + ' the big letter goes, the mark stays');
   await page.click('[data-tab=cute]'); await page.click('[data-place=candy]');
   ok(await page.locator('[data-game]').count() === 5, tag + ' Together with two');
   await looksRight(page, tag + ' game');
@@ -53,6 +70,16 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   const s = await state(page);
   ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.blocks === 'rowdy' && s.match.players.length === 3 && s.match.shared.cols === 21 && s.settings.theme === 'tour', tag + ' the cards start Together for three');
   ok(!errs.length, tag + ' errors ' + errs);
+  await ctx.close();
+}
+
+{ // another language, another order
+  const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
+  await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ lang: 'el' })));
+  await page.reload(); await page.waitForTimeout(150);
+  await page.click('#wayCpu'); await page.click('#next');
+  for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await inOrder(page), 'Greek order in ' + g); }
+  ok(!errs.length, 'errors ' + errs);
   await ctx.close();
 }
 
@@ -70,6 +97,32 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]');
   s = await state(page);
   ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.players.length === 4 && s.match.shared.cols === 28, 'Together for four starts');
+  ok(!errs.length, 'errors ' + errs);
+  await ctx.close();
+}
+
+{ // Together against the computer: you and the computer in one window
+  const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
+  await page.click('#openSettings'); await page.locator('input[name=kind][value=touch]').evaluate(e => e.click()); await page.click('#sheetCard [data-act=close]');
+  await page.click('#wayParty'); await page.click('[data-players="4"]'); await page.click('#back'); // four were here before
+  await page.click('#wayCpu'); await page.click('#next'); await page.click('[data-place=tour]');
+  ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, 'Together against the computer');
+  await page.click('[data-game=coop]'); await page.click('#back'); await page.click('#back'); await page.click('#back');
+  await page.click('[data-cpu=hard]'); await page.click('#next'); await page.click('[data-place=tour]');
+  ok(await page.locator('[data-game=coop]').getAttribute('aria-pressed') === 'true', 'a new level keeps Together');
+  await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]');
+  let s = await state(page);
+  ok(s.screen === 'ready' && s.settings.solo && s.match.mode === 'coop' && s.match.players.length === 2 && s.match.shared.cols === 14, 'you and the computer share one window ' + JSON.stringify([s.screen, s.match.players.length, s.match.shared?.cols]));
+  await page.evaluate(() => { const r = window.__rowdy; r.manual(true); });
+  await page.locator('.mod.p0 .turn').tap();
+  await page.evaluate(() => window.__rowdy.tick(1500));
+  s = await state(page);
+  ok(s.screen === 'play' && s.match.players[1].stats.pieces > 0 && await page.locator('.mod.cpu button:visible').count() === 0, 'the computer plays its own pieces');
+  ok(await page.locator('.mod.p1.arr-together').count() === 1, 'the computer has its place beside the shared window');
+  // the end: one person played, so the score goes in the list of one
+  await page.evaluate(() => { const r = window.__rowdy, m = r.state().match; m.score = 500; m.players.forEach(pl => { pl.motion.doomed = true; }); r.load(m); for (let i = 0; i < 20000 && r.state().screen === 'play'; i++) r.tick(1); });
+  const lists = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('rowdy.board') || '{}')));
+  ok(lists.join() === 'coop1', 'the score is kept for one person ' + lists);
   ok(!errs.length, 'errors ' + errs);
   await ctx.close();
 }

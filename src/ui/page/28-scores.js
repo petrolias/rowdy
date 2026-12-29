@@ -10,6 +10,7 @@
 
   // A shared window keeps one list for each number of people
   function scoreKey(mode, players) { return gameOf(mode).together ? mode + players : mode; }
+  function peopleOf(s) { return s.solo ? 1 : s.players; } // the computer is not one of them
 
   // best first. A device that played before the lists keeps its old scores, without a date:
   // oldScores of the mode says where they were (see its look.js)
