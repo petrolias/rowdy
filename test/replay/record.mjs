@@ -2,7 +2,7 @@
 // node test/replay/record.mjs   -- only when the owner has changed numbers or rules. Never to make a refactor pass.
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 const need = createRequire(import.meta.url);
 export const E = need('../../src/core/engine.js');
@@ -202,6 +202,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const saved = ['battle all 3p', 'clock plain 3p', 'potato all 3p', 'potato plain 2p', 'coop all 2p', 'solo plain 1p']
     .map(start => { const c = pick(start); return save(c, Math.min(2400, c.ticks >> 1)); });
   const lines = list => list.map(x => JSON.stringify(x)).join(',\n');
-  writeFileSync(new URL('golden.json', import.meta.url), `{"cases":[\n${lines(played)}\n],\n"saved":[\n${lines(saved)}\n]}\n`);
+  // the matches saved before the block sets had ids are kept as they are: they only check that old saves still load
+  const legacy = JSON.parse(readFileSync(new URL('golden.json', import.meta.url), 'utf8')).legacy;
+  writeFileSync(new URL('golden.json', import.meta.url), `{"cases":[\n${lines(played)}\n],\n"saved":[\n${lines(saved)}\n],\n"legacy":[\n${lines(legacy)}\n]}\n`);
   console.log(`${played.length} matches, ${saved.length} saved`);
 }

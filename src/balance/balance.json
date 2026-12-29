@@ -69,7 +69,7 @@
       },
       "mechanics": {
         "sendJunk": {
-          "junkRowsSent": [null, [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]],  // junk rows sent for clearing 0 to 4 rows, by number of players
+          "junkRowsSent": [null, [0, 1, 1, 1, 2], [0, 1, 1, 1, 2], [0, 1, 1, 1, 2]],  // junk rows sent for clearing 0 to 4 rows, by number of players: one row each, four rows at once send two
           "junkWarningSeconds": 2,  // time before the junk may fall
           "junkDropAtOnce": 4,  // most junk rows that fall together
           "junkMaxQueued": 12  // most junk rows that can wait
