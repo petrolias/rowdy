@@ -64,7 +64,7 @@
 /* which game, and the blocks that will fall */
 .games { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 620px; }
 .games b { font: 400 16px/1.1 var(--display); }
-.blocks-note { display: flex; gap: .3em; align-items: center; justify-content: center; margin: 0; }
+.blocks-note { min-height: 48px; display: flex; gap: .3em; align-items: center; justify-content: center; margin: 0; }
 .blocks-note span + span { margin-inline-start: -.3em; }
 
 

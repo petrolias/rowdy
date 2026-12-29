@@ -135,7 +135,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.locator('#wayCpu').focus();
   for (let i = 0; i < 4; i++) await page.keyboard.press('Enter');
   const s = await state(page);
-  ok(s.screen === 'countdown' && s.settings.solo && s.settings.cpu === 'easy' && s.match.mode === 'battle' && s.match.blocks === 'bricks' && s.settings.theme === 'city', 'Enter, Enter, Enter plays the first choices ' + JSON.stringify([s.screen, s.match?.mode]));
+  ok(s.screen === 'countdown' && s.settings.solo && s.settings.cpu === 'easy' && s.match.mode === 'battle' && s.match.blocks === 'rowdy' && s.settings.theme === 'city', 'Enter, Enter, Enter plays the first choices ' + JSON.stringify([s.screen, s.match?.mode]));
   await page.reload(); await page.waitForTimeout(150);
   await page.click('#wayCpu'); await page.keyboard.press('Escape');
   ok(await shown(page, '#home'), 'Escape goes back');
