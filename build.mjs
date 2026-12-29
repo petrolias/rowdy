@@ -20,13 +20,8 @@ const global = (name, parse) => s => `globalThis.${name} = ${JSON.stringify(pars
 const data = { 'balance/balance.json': global('RowdyBalance', numbers.parse), 'blocks/blocks.json': global('RowdyBlocks', JSON.parse) };
 // the branch of the build: none on a computer of one's own, or the branch Cloudflare builds
 const branch = process.env.WORKERS_CI_BRANCH, demo = branch === 'demo';
-// flags.json: the branch demo takes the demo values, every other build the live ones. Outside the live page an address
-// may also choose (?name=value), to try a value without a build (docs/tech/FLAGS.md)
-data['flags.json'] = s => {
-  const flags = Object.entries(JSON.parse(s));
-  return `globalThis.RowdyFlags = ${JSON.stringify({ open: !!branch && branch !== 'main',
-    now: Object.fromEntries(flags.map(([name, f]) => [name, demo ? f.demo : f.live])), values: Object.fromEntries(flags.map(([name, f]) => [name, f.values])) })};`;
-};
+// flags.js decides what a flag is; the build only tells it whether this is the branch demo
+data['flags.js'] = s => `globalThis.RowdyDemoBuild = ${demo};\n${s}`;
 // the settings of a module: modules/<name>/<file>.json, one entry of RowdyConfig
 for (const m of modules.filter(m => m.config)) data[m.dir + '/' + m.config] = s => `(globalThis.RowdyConfig = globalThis.RowdyConfig || {})[${JSON.stringify(m.dir.split('/')[1])}] = ${JSON.stringify(JSON.parse(s))};`;
 // words.json of a skill, mode or mechanic: its lines go into the language packs

@@ -13,7 +13,7 @@ The book button on Home opens three books and says how many of all were found. A
 
 Win or lose counts. A game left early gives nothing. The computer collects nothing. In Link Play each device collects its own player's stickers. No chance, no streaks, no dates, nothing locked.
 
-**Trying it full or empty:** the flag `albumFill` ([FLAGS](../../../docs/tech/FLAGS.md)): on the demo branch, or with `?albumFill=half` on a preview.
+**Trying it full or empty:** the flag `demoAlbumFill` ([FLAGS](../../../docs/tech/FLAGS.md)): on the demo branch, or with `?demoAlbumFill=half` in the address.
 
 ## The parts
 | File | What it is | Touches the page |

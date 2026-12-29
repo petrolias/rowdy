@@ -28,7 +28,7 @@ the Worker is `rowdy-bricks` and it serves the `build` folder as static assets.
 The production watch path is what makes each merge build once: the merge commit does not touch `package.json`, so Cloudflare skips it; the release robot's commit does, so Cloudflare builds and publishes the new version. Preview builds watch everything, so every branch push still gets its preview. These watch paths live in Cloudflare's build settings, not in `wrangler.jsonc`.
 
 ## Demo: main with the test flags
-The `demo` branch follows `main` by itself and shows the demo values of `src/flags.json`. Never push to it by hand. Rules and flags: [FLAGS](../tech/FLAGS.md).
+The `demo` branch follows `main` by itself and shows the demo values of `src/flags.js`. Never push to it by hand. Rules and flags: [FLAGS](../tech/FLAGS.md).
 
 ## Beta: one throwaway branch, one stable address
 The `beta` branch has its own Cloudflare Preview at a stable address:

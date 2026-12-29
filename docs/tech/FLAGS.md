@@ -8,16 +8,19 @@
 - It shows its version as `<version>.demo`, and changes nothing of the live page.
 
 ## Flags
-All flags are in `src/flags.json`: `live` (players), `demo`, `values` (what it can be) and `about`.
+**All flags and their whole logic are in [`src/flags.js`](../../src/flags.js).** Each has `live` (players), `demo`, `values`, `about` and `usedIn` (the files that ask for it). Every name starts with `demo`.
 
 | Flag | live | demo | Values |
 |---|---|---|---|
-| `albumFill` | `real` | `half` | `real`: what was won on this device. `empty`, `half`, `full`: a made-up album, nothing is saved |
+| `demoAlbumFill` | `real` | `half` | `real`: what was won on this device. `empty`, `half`, `full`: a made-up album, nothing is saved |
 
-**Trying a value:** on any build but the live page, add it to the address: `?albumFill=full`. The live page ignores it.
+**Asking:** `RowdyFlags.get('demoAlbumFill')`; a module uses `app.flag('demoAlbumFill')`. Always write the name as a plain string, so it can be searched and checked.
+
+**The switch:** `on: false` in `flags.js` makes every flag as for players: the demo values and the address are ignored.
+
+**Trying a value:** add it to the address of any build, the live page too: `?demoAlbumFill=full`. Several: `?demoA=x&demoB=y`. Anyone who knows the name can do this on the live page. So a flag only changes what is shown: it never saves over what a player has, and never opens anything that is sold or kept secret.
 
 ## Adding and removing a flag
-1. Add it to `flags.json`, with the same behaviour for `live` as before.
-2. Read it with `flag('name')`; a module uses `app.flag('name')`.
-3. Test both values on `main`: `demo` runs no tests.
-4. Add its row above. When the flag is no longer needed, take out the entry, the row and the code of the other value.
+1. **Add:** an entry in `flags.js` (with `live` behaving as before), the code that asks, and a row above.
+2. **Test** both values on `main`: `demo` runs no tests.
+3. **Remove:** take the entry out of `flags.js`. `npm test` then names every file that still asks: keep the code of the value that stays, delete the rest, and delete the row above.

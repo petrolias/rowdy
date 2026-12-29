@@ -187,10 +187,20 @@ for (const m of modules.filter(m => m.check)) {
   check({ read, no, said, S, settings, exists: f => existsSync(new URL(f, root)) });
 }
 
-// every flag says its value for players and for demo, among the values it can take
-for (const [name, f] of Object.entries(JSON.parse(read('src/flags.json')))) {
-  if (!Array.isArray(f.values) || !f.values.includes(f.live) || !f.values.includes(f.demo)) no('src/flags.json', name + ': live and demo are two of its values');
-  if (!f.about) no('src/flags.json', name + ': say what it is in about');
+// every flag (src/flags.js) is named demo..., is complete, has a row in FLAGS.md, and says which files ask for it
+{
+  await import(new URL('src/flags.js', root));
+  const flags = globalThis.RowdyFlags.list;
+  const asking = walk('src').filter(f => f.endsWith('.js') && f !== 'src/flags.js').map(f => [f.slice(4), [...strip(read(f)).matchAll(/(?:\bflag|RowdyFlags\.get)\(\s*'(\w+)'/g)].map(m => m[1])]);
+  for (const [file, names] of asking) for (const name of names) if (!flags[name]) no('src/' + file, `asks for the flag ${name}, which src/flags.js does not have`);
+  for (const [name, f] of Object.entries(flags)) {
+    const at = 'src/flags.js: ' + name, files = asking.filter(([, names]) => names.includes(name)).map(([file]) => file);
+    if (!/^demo[A-Z]/.test(name)) no(at, 'the name of a flag starts with demo, as in demoAlbumFill');
+    if (!f.values?.includes(f.live) || !f.values.includes(f.demo) || !f.about) no(at, 'needs about, values, and live and demo among them');
+    if (!files.length) no(at, 'nobody asks for it: take it out');
+    else if (String([...(f.usedIn || [])].sort()) !== String(files.sort())) no(at, 'usedIn should be: ' + files.join(', '));
+    if (!read('docs/tech/FLAGS.md').includes('`' + name + '`')) no('docs/tech/FLAGS.md', 'has no row for the flag ' + name);
+  }
 }
 
 // the blocks have their keys, one face cell each, and codes below the solid and junk cells

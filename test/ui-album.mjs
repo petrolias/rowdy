@@ -97,14 +97,14 @@ await openBook('pets');
 
 await ctx.close();
 
-// the flag albumFill: the build of demo is half full; outside the live page the address chooses
+// the flag demoAlbumFill: the build of demo is half full; the address chooses on any build
 {
   const game = copy();
   process.env.WORKERS_CI_BRANCH = 'demo';
   game.run(['build.mjs']);
   delete process.env.WORKERS_CI_BRANCH;
   const url = pathToFileURL(join(game.dir, 'build/index.html')).href;
-  for (const [asked, least, most] of [['', 10, 20], ['?albumFill=full', 32, 32], ['?albumFill=empty', 0, 0]]) {
+  for (const [asked, least, most] of [['', 10, 20], ['?demoAlbumFill=full', 32, 32], ['?demoAlbumFill=empty', 0, 0]]) {
     const { ctx, page, errs } = await open(browser, 390, 780, { url: url + asked, keepCards: true });
     await page.locator('#openAlbum').click();
     await page.locator('.album [data-book="pets"]').click();
@@ -116,10 +116,10 @@ await ctx.close();
   game.remove();
 }
 {
-  const { ctx, page } = await open(browser, 390, 780, { url: pathToFileURL(join(root, 'build/index.html')).href + '?albumFill=full', keepCards: true });
+  const { ctx, page } = await open(browser, 390, 780, { url: pathToFileURL(join(root, 'build/index.html')).href + '?demoAlbumFill=full', keepCards: true });
   await page.locator('#openAlbum').click();
   await page.locator('.album [data-book="pets"]').click();
-  ok('a build that is not of a branch ignores the address', await page.locator('.album li.stuck').count() === 0);
+  ok('the live build takes the address too', await page.locator('.album li.stuck').count() === 32 && await page.evaluate(() => localStorage.getItem('rowdy.album')) === null);
   await ctx.close();
 }
 
