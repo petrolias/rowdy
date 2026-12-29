@@ -54,6 +54,14 @@ Read again before every submission. Sources are Google's help pages, read throug
 - **Unclear:** Google's pages disagree on whether new applicants can join the Families Self-Certified Ads SDK program. Check the Play Console Help Center before relying on it.
 - **Not checked yet:** the full Families policy page (`9900633`) and the current payment and subscription rules.
 
+### Apple (iPhone) rules (read 2026-12-29)
+Read again before every submission. Sources were search snippets, not full pages.
+- **No APK on iPhone.** A web app is added to the Home Screen from Safari. It works without the store, but this is not a store app.
+- **Developer Program:** $99 a year. Source: [Apple Developer, membership details](https://developer.apple.com/programs/whats-included/?product=WM).
+- **TestFlight:** Apple's page lists up to 10,000 external testers. A secondary guide says 100 internal testers. Not checked on Apple's own page. Whether internal testers skip beta review is not confirmed. Source: [Apple Developer, membership details](https://developer.apple.com/programs/whats-included/?product=WM).
+- **Guideline 4.2 (minimum functionality):** a site in a wrapper is often rejected unless the app does more than the web page does in Safari. This comes from developer forum threads, not Apple's text. Source: [Apple Developer Forums, thread 835422](https://developer.apple.com/forums/thread/835422). The App Review Guidelines are at [developer.apple.com](https://developer.apple.com/support/downloads/terms/app-review-guidelines/App-Review-Guidelines-English-UK.pdf).
+- **Kids Category rules:** not checked yet.
+
 ### Subscriptions and passes
 - In-app purchases and subscriptions use Google Play Billing, and Google takes a share. This is separate code, not part of the TWA.
 - Google Play Pass and Xbox Game Pass are curated programmes that invite or accept titles. There is no switch to turn on.
