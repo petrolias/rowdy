@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.20.0
+- In Together, the team has a goal of 30 rows cleared together. When it is reached, the game ends with "Goal reached!". Nobody is out and nobody wins alone.
+
 ## 4.19.0
 - There is an Android app now, built as an APK by a GitHub action that the owner runs by hand. One phone can play the game with no internet. Phones on one Wi-Fi still join through the game's relay on Cloudflare, and that needs internet.
 
