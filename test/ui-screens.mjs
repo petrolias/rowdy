@@ -72,6 +72,32 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await ctx.close();
 }
 
+{ // Together against the computer: you and the computer in one window
+  const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
+  await page.click('#openSettings'); await page.locator('input[name=kind][value=touch]').evaluate(e => e.click()); await page.click('#settingsDone');
+  await page.click('#wayParty'); await page.click('[data-players="4"]'); await page.click('#back'); // four were here before
+  await page.click('#wayCpu'); await page.click('#next'); await page.click('[data-place=tour]');
+  ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, 'Together against the computer');
+  await page.click('[data-game=coop]'); await page.click('#back'); await page.click('#back'); await page.click('#back');
+  await page.click('[data-cpu=hard]'); await page.click('#next'); await page.click('[data-place=tour]');
+  ok(await page.locator('[data-game=coop]').getAttribute('aria-pressed') === 'true', 'a new level keeps Together');
+  await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]');
+  let s = await state(page);
+  ok(s.screen === 'ready' && s.settings.solo && s.match.mode === 'coop' && s.match.players.length === 2 && s.match.shared.cols === 14, 'you and the computer share one window ' + JSON.stringify([s.screen, s.match.players.length, s.match.shared?.cols]));
+  await page.evaluate(() => { const r = window.__rowdy; r.manual(true); });
+  await page.locator('.mod.p0 .turn').tap();
+  await page.evaluate(() => window.__rowdy.tick(1500));
+  s = await state(page);
+  ok(s.screen === 'play' && s.match.players[1].stats.pieces > 0 && await page.locator('.mod.cpu button:visible').count() === 0, 'the computer plays its own pieces');
+  ok(await page.locator('.mod.p1.arr-together').count() === 1, 'the computer has its place beside the shared window');
+  // the end: one person played, so the score goes in the list of one
+  await page.evaluate(() => { const r = window.__rowdy, m = r.state().match; m.score = 500; m.players.forEach(pl => { pl.motion.doomed = true; }); r.load(m); for (let i = 0; i < 20000 && r.state().screen === 'play'; i++) r.tick(1); });
+  const lists = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('rowdy.board') || '{}')));
+  ok(lists.join() === 'coop1', 'the score is kept for one person ' + lists);
+  ok(!errs.length, 'errors ' + errs);
+  await ctx.close();
+}
+
 { // keyboard: Enter all the way, Escape back, choices remembered
   const { ctx, page, errs } = await open(b, 1280, 720);
   await page.locator('#wayCpu').focus();

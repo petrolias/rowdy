@@ -77,7 +77,7 @@
         var name = level.charAt(0).toUpperCase() + level.slice(1);
         var b = pick(levels, 'cpu' + level, settings.cpu === level, levelFace(level), name, function () {
           settings.cpu = level;
-          if (!gameOf(settings.mode).rivals) settings.mode = firstGame('rivals');
+          if (gameOf(settings.mode).alone) settings.mode = firstGame('rivals');
           saveSettings();
           renderSetup();
         });
