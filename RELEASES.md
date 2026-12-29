@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.21.1 | 2026-12-29 10:12 | v4.21.1 | #144 Screen tests only when the UI changes |
 | 4.21.0 | 2026-12-29 09:52 | v4.21.0 | #138 feat: country passport, offline play, face reactions |
 | 4.20.0 | 2026-12-29 09:10 | v4.20.0 | #142 feat: Together has a team goal of 30 rows (#134) |
 | 4.19.0 | 2026-12-29 09:07 | v4.19.0 | #136 feat: Android app (Capacitor) with a debug APK action (#127) |
