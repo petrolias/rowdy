@@ -311,6 +311,19 @@
   // arrows next to each other are worth one pixel of block, as long as the blocks are not tiny
   function rank(t) { return t.cell + (t.arr !== 'split' && t.cell >= 12 ? 1 : 0); }
 
+  // A phone held sideways shows the other players in a column. It goes between the window and the right
+  // thumb's keys, so those keys reach the edge of the screen. Widens `m` and returns the middle of the gap.
+  function toEdge(m, side) {
+    var left = m.parts.win.x, board = left + m.parts.win.w, at = m.w;
+    Object.keys(m.parts).forEach(function (k) {
+      var r = m.parts[k];
+      if (r.x >= board) { at = Math.min(at, r.x); r.x += side; }
+      else if (r.x < left && r.x + r.w > board) r.w += side; // the line on top spans the board
+    });
+    m.w += side;
+    return Math.floor((board + at + side) / 2);
+  }
+
   // block size and style do not depend on where a player likes the buttons, so everyone gets the same board
   function touchModule(w, h, tablet, item) {
     var f = flankParts(w, h, tablet, item, PAD), u = underParts(w, h, tablet, item, PAD), s = splitParts(w, h, item, PAD);
@@ -397,7 +410,7 @@
     return 'none';
   }
 
-  var RowdyLayout = { solveLayout: solveLayout, fitState: fitState, defaultArr: defaultArr, cleanPad: cleanPad,
+  var RowdyLayout = { solveLayout: solveLayout, fitState: fitState, defaultArr: defaultArr, cleanPad: cleanPad, toEdge: toEdge,
     COLS: COLS, ROWS: ROWS, FRAME: FRAME, SLOTS: SLOTS, clamp: clamp, rect: rect, seats: seats };
   if (typeof globalThis !== 'undefined') globalThis.RowdyLayout = RowdyLayout;
   if (typeof module !== 'undefined' && module.exports) module.exports = RowdyLayout;
