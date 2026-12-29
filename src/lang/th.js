@@ -79,6 +79,7 @@ RowdyLang.add('th', 'ไทย', {
   'Next two': 'สองชิ้นถัดไป',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'ยังไม่มีจอย เสียบหรือจับคู่ แล้วกดปุ่มใดก็ได้บนจอย',
   'Nobody wins this round': 'รอบนี้ไม่มีใครชนะ',
+  'Goal reached!': 'บรรลุเป้าหมายแล้ว!',
   'Nothing changed.': 'ไม่มีอะไรเปลี่ยน',
   'Nothing': 'ไม่มี',
   'Off you go!': 'ไปเลยไป!',

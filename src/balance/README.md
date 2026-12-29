@@ -100,6 +100,7 @@ Every mechanic takes exactly these keys. Lists by player count are `[1 player, 2
 | `scoreRace` | `finishLevel` | whoever reaches this level ends the race, `pick` and `first` as above |
 | `sharedBoard` | `columns` | width of the shared board for 1, 2, 3 and 4 players |
 | `sharedBoard` | `rowsPerLevel` | rows to clear for the next level |
+| `sharedBoard` | `goalRows` | rows the team clears together to win; the game ends there and nobody is out |
 | `lastStanding` | none | a player who is over the top or out of time leaves; the last one wins |
 
 ## `computer`: the four levels

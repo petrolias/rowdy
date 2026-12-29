@@ -79,6 +79,7 @@ RowdyLang.add('he', 'עברית', {
   'Next two': 'שני הבאים',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'אין בקר עדיין. חברו או צמדו אחד ולחצו בו על כפתור כלשהו.',
   'Nobody wins this round': 'אין מנצח בסיבוב הזה',
+  'Goal reached!': 'היעד הושג!',
   'Nothing changed.': 'שום דבר לא השתנה.',
   'Nothing': 'כלום',
   'Off you go!': 'יאללה, עוף!',

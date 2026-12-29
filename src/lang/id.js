@@ -79,6 +79,7 @@ RowdyLang.add('id', 'Indonesia', {
   'Next two': 'Dua berikut',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Belum ada kontroler. Colok atau pasangkan, lalu tekan tombol apa saja.',
   'Nobody wins this round': 'Ronde ini tanpa pemenang',
+  'Goal reached!': 'Target tercapai!',
   'Nothing changed.': 'Tidak ada yang berubah.',
   'Nothing': 'Tidak ada',
   'Off you go!': 'Pergi sana!',

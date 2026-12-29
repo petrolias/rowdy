@@ -18,6 +18,9 @@ test('clearing more rows is never worth less', () => {
 test('battle: one row sent for each row cleared, four at once send two', () => {
   for (const list of game('battle').sendJunk.junkRowsSent.slice(1)) assert.deepStrictEqual(list, [0, 1, 1, 1, 2]);
 });
+test('together: the team has a goal of rows, a whole number', () => {
+  assert.ok(Number.isInteger(game('coop').sharedBoard.goalRows) && game('coop').sharedBoard.goalRows > 0);
+});
 test('together widths grow with the people, two players as before', () => {
   assert.deepStrictEqual(game('coop').sharedBoard.columns, [14, 14, 21, 28]);
 });

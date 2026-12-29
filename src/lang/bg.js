@@ -79,6 +79,7 @@ RowdyLang.add('bg', 'Български', {
   'Next two': 'Следващите две',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Още няма контролер. Включи или сдвои и натисни някой бутон на него.',
   'Nobody wins this round': 'Никой не печели този рунд',
+  'Goal reached!': 'Целта е постигната!',
   'Nothing changed.': 'Нищо не е променено.',
   'Nothing': 'Нищо',
   'Off you go!': 'Хайде, марш!',

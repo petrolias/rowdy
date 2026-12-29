@@ -79,6 +79,7 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Next two': '2 khối kế',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Chưa có tay cầm. Cắm hoặc ghép đôi rồi bấm nút bất kỳ.',
   'Nobody wins this round': 'Ván này không ai thắng',
+  'Goal reached!': 'Đã đạt mục tiêu!',
   'Nothing changed.': 'Không có gì thay đổi.',
   'Nothing': 'Không',
   'Off you go!': 'Đi nhé!',
