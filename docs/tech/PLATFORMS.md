@@ -40,5 +40,9 @@ Sources: <https://docs.crazygames.com/requirements/gameplay/>, <https://docs.cra
 - **Full launch** (earns money): their SDK is required, with gameplay start/stop, their locale and saved data, and a new player must reach play in at most one click (`Quick play`). The SDK is loaded from their site and shows ads, which breaks two rules of `../agents/coding.md`. Do not add it without the owner's word.
 - Before submitting *(person)*: tried on a real phone or marked desktop only; someone other than the owner has played a whole match.
 
-## Mobile apps (not started)
-The web page wrapped as an app. Needs its own target file, the wrapper in `platforms-extra/`, and the current store rules for children's apps written here first.
+## Mobile apps (Android, TWA: issue #127)
+Status: planned, not built yet. The Android app is a TWA (Trusted Web Activity): it opens the live web page full screen, so each new version of the game reaches the phone without a new APK. The project lives in `platforms-extra/android/`, and the target file is `src/platforms/android.js`.
+
+To build the APK by hand (after #127 is merged): on GitHub, Actions, android-apk, Run workflow. When the run is green, download the APK from its Artifacts and install it on the phone (allow installs from this source). The APK is debug-signed for now.
+
+Offline play and the store (Google Play, AAB, release key, Families rules) are separate issues and are not written here yet.

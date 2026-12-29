@@ -101,5 +101,12 @@ These rules are written here and checked by `test/workflows.test.mjs`, which run
 - Only the release robot in `check.yml` commits to `main`, and only the version, the changelog and the release log.
 - The actions read the branch and the tag from their inputs through environment variables, never by putting them straight into a command.
 
+## Android APK by hand (after #127)
+Status: planned. The workflow `android-apk` does not exist yet.
+1. On GitHub, open Actions, choose android-apk, press Run workflow.
+2. When the run is green, open it and download the APK from Artifacts.
+3. Copy it to the phone and install it. Android asks to allow installs from this source.
+The APK opens the live web page, so a new version of the game needs no new APK. Only a change to the app itself (icon, name, the Android project) needs a new build. See [PLATFORMS.md](../tech/PLATFORMS.md).
+
 ## By hand before a release
 A real iPhone and Android phone (sound, two people touching at once), a real controller, one child who has never seen it: can they start a game without help?
