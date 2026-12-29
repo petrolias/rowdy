@@ -27,6 +27,8 @@ export const effects = ['effects/_kit.js', ...all('effects')];
 export const drawings = [...characters, ...themes, ...graphics, 'drawing/art.js'];
 // what the screens show of each skill, mode and mechanic
 export const looks = ['drawing/looks.js', ...elements.filter(d => existsSync(new URL(d + '/look.js', here))).map(d => d + '/look.js')];
+// the copy for playing offline is a file of its own beside the page, for the targets that allow it
+export const worker = 'offline/sw.js';
 // the target comes first; build.mjs swaps web.js for the one it is asked for
 export const platforms = all('platforms');
 export const scripts = ['platforms/web.js', ...languages, ...words, ...rules, ...effects, ...drawings, ...looks, 'core/sound.js', 'core/music.js', 'core/input.js', 'friends/link.js', 'ui/layout.js', 'ui/together-layout.js'];

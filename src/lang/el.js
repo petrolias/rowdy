@@ -180,5 +180,6 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Each on their own device': 'Ο καθένας στη συσκευή του',
   'Tutorial': 'Tutorial',
   'Try it': 'Δοκίμασέ το',
-  'How tough?': 'Πόσο δύσκολα;'
+  'How tough?': 'Πόσο δύσκολα;',
+  'Passport': 'Διαβατήριο'
 });

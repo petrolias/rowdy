@@ -180,5 +180,6 @@ RowdyLang.add('ar', 'العربية', {
   'Each on their own device': 'كل واحد على جهازه',
   'Tutorial': 'دليل اللعب',
   'Try it': 'جرّب',
-  'How tough?': 'ما مدى الصعوبة؟'
+  'How tough?': 'ما مدى الصعوبة؟',
+  'Passport': 'جواز السفر'
 });

@@ -87,7 +87,10 @@
     var top = Math.max.apply(null, session.settings.solo ? [session.scores[0]] : session.scores);
     // one game is one run: a draw ends it too, unless several rounds are played
     var champion = session.settings.rounds === 1 || (m.winner !== null && session.wins[m.winner] >= session.settings.rounds);
-    if (champion) session.top = recordScore(session.settings.mode, m.players.length, { score: top });
+    if (champion) {
+      session.top = recordScore(session.settings.mode, m.players.length, { score: top });
+      stampPlace(session.place);
+    }
     if (top > session.best) { session.best = top; writeBest(session.settings.mode, top); }
     winSkit();
     if (champion) {

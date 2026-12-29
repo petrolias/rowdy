@@ -180,5 +180,6 @@ RowdyLang.add('hi', 'हिन्दी', {
   'Each on their own device': 'हर कोई अपने डिवाइस पर',
   'Tutorial': 'ट्यूटोरियल',
   'Try it': 'आज़माओ',
-  'How tough?': 'कितना कठिन?'
+  'How tough?': 'कितना कठिन?',
+  'Passport': 'पासपोर्ट'
 });

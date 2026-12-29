@@ -180,5 +180,6 @@ RowdyLang.add('sr', 'Српски', {
   'Each on their own device': 'Свако на свом уређају',
   'Tutorial': 'Упутство',
   'Try it': 'Пробај',
-  'How tough?': 'Колико тешко?'
+  'How tough?': 'Колико тешко?',
+  'Passport': 'Пасош'
 });

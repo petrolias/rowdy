@@ -180,5 +180,6 @@ RowdyLang.add('pl', 'Polski', {
   'Each on their own device': 'Każdy na swoim urządzeniu',
   'Tutorial': 'Samouczek',
   'Try it': 'Spróbuj',
-  'How tough?': 'Jak trudno?'
+  'How tough?': 'Jak trudno?',
+  'Passport': 'Paszport'
 });

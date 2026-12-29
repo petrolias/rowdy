@@ -180,5 +180,6 @@ RowdyLang.add('ko', '한국어', {
   'Each on their own device': '각자 자기 기기로',
   'Tutorial': '튜토리얼',
   'Try it': '해 보기',
-  'How tough?': '얼마나 어렵게?'
+  'How tough?': '얼마나 어렵게?',
+  'Passport': '여권'
 });

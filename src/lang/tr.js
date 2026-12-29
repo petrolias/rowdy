@@ -180,5 +180,6 @@ RowdyLang.add('tr', 'Türkçe', {
   'Each on their own device': 'Herkes kendi cihazında',
   'Tutorial': 'Öğretici',
   'Try it': 'Dene',
-  'How tough?': 'Ne kadar zor?'
+  'How tough?': 'Ne kadar zor?',
+  'Passport': 'Pasaport'
 });

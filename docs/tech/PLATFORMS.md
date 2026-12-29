@@ -26,6 +26,8 @@ Whose every name, tune, font, sound and picture is: [INVENTORY.md](INVENTORY.md)
 
 - Link Play needs the relay beside the page (`server/`), so it is on the web page only (`together` in `platforms/`). Devices meet through it over the internet, even on one Wi-Fi. It stores nothing; the free plan has daily limits, after which new games cannot connect until the next day.
 
+- It plays with no network after it has been opened once (`offline` in `platforms/`, `src/offline/sw.js`). A plain copy opened as a file needs no such thing.
+
 ## CrazyGames (read 2026-12-27)
 Sources: <https://docs.crazygames.com/requirements/gameplay/>, <https://docs.crazygames.com/requirements/technical/>.
 - Works in Chrome and Edge, reaches play within 20 seconds, no errors.
@@ -46,7 +48,7 @@ The relay for "together" (phones on one Wi-Fi) is still the Cloudflare Worker. I
 
 To build the APK by hand (after #127 is merged): on GitHub, Actions, android-apk, Run workflow. When the run is green, download the APK from its Artifacts and install it on the phone (allow installs from this source). The APK is debug-signed for now.
 
-Offline play is a separate issue. The store rules are below.
+The app holds the page inside the APK, so it needs no offline copy of its own; the web page gets one from `src/offline/` (issue #129). The store rules are below.
 
 ### Google Play rules (read 2026-12-29)
 Read again before every submission. Sources are Google's help pages, read through search snippets, not the full pages.

@@ -180,5 +180,6 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Each on their own device': 'Mỗi người một thiết bị',
   'Tutorial': 'Hướng dẫn',
   'Try it': 'Thử xem',
-  'How tough?': 'Khó cỡ nào?'
+  'How tough?': 'Khó cỡ nào?',
+  'Passport': 'Hộ chiếu'
 });

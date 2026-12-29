@@ -180,5 +180,6 @@ RowdyLang.add('he', 'עברית', {
   'Each on their own device': 'כל אחד במכשיר שלו',
   'Tutorial': 'הדרכה',
   'Try it': 'נסו',
-  'How tough?': 'כמה קשה?'
+  'How tough?': 'כמה קשה?',
+  'Passport': 'דרכון'
 });

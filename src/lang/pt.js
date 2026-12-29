@@ -180,5 +180,6 @@ RowdyLang.add('pt', 'Português', {
   'Each on their own device': 'Cada um no seu aparelho',
   'Tutorial': 'Tutorial',
   'Try it': 'Experimente',
-  'How tough?': 'Quão difícil?'
+  'How tough?': 'Quão difícil?',
+  'Passport': 'Passaporte'
 });

@@ -1,7 +1,7 @@
 // Joins src/ into one page: node build.mjs [target]  ->  build/index.html, or build/<target>/index.html
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { transformSync } from 'esbuild';
-import { scripts, page, styles, platforms } from './src/files.mjs';
+import { scripts, page, styles, platforms, worker } from './src/files.mjs';
 import numbers from './src/balance/read.js';
 // NO_MINIFY=1 node build.mjs keeps the readable source for debugging
 const minify = !process.env.NO_MINIFY;
@@ -40,4 +40,5 @@ if (/tetri[s]/i.test(html)) throw new Error('forbidden word in the page');
 const out = new URL(target === 'web' ? 'build/' : `build/${target}/`, import.meta.url);
 mkdirSync(out, { recursive: true });
 writeFileSync(new URL('index.html', out), html);
+if (platform.offline) writeFileSync(new URL('sw.js', out), squeezeJs(read(worker)));
 console.log(target, (html.length / 1024).toFixed(0) + ' KB');

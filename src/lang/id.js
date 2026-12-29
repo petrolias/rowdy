@@ -180,5 +180,6 @@ RowdyLang.add('id', 'Indonesia', {
   'Each on their own device': 'Masing-masing di perangkatnya',
   'Tutorial': 'Tutorial',
   'Try it': 'Coba',
-  'How tough?': 'Seberapa sulit?'
+  'How tough?': 'Seberapa sulit?',
+  'Passport': 'Paspor'
 });

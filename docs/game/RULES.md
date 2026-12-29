@@ -72,8 +72,13 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 - The end screen says **"New best!"** when the game enters that list.
 - The lists are kept in this browser only (`localStorage`, key `rowdy.board`). No names, no account, nothing leaves the device.
 
+### Passport
+- The passport is a button on Home. It shows every country place.
+- A finished game stamps the country it ended in. A game left early stamps nothing. There is nothing to win or lose, no streaks and no dates.
+- The stamps are kept in this browser only (`localStorage`, key `rowdy.passport`).
+
 ## 6. How a game starts
-Home has four big picture cards, the ways to play, then Quick play and Tutorial, and three picture buttons: the trophy (Best scores), a wrench (Settings) and a speech bubble (Info).
+Home has four big picture cards, the ways to play, then Quick play and Tutorial, and four picture buttons: the trophy (Best scores), the passport, a wrench (Settings) and a speech bubble (Info).
 
 | Card | Who plays | The first card after it asks |
 |---|---|---|
