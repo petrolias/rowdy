@@ -2,6 +2,12 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.21.0
+- A new passport button on Home: every country you finish a game in gets a stamp.
+- The web page plays with no internet once it has been opened, and takes the newest version when there is a connection.
+- The character by a window smiles after 3 or more rows and frowns when junk lands.
+- Without Link Play, the cards on Home stay in the middle.
+
 ## 4.20.0
 - In Together, the team has a goal of 30 rows cleared together. When it is reached, the game ends with "Goal reached!". Nobody is out and nobody wins alone.
 
