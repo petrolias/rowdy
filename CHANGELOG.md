@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.18.0
+- In Countries, a letter bar on the right side of the screen: tap or slide on a letter and the list jumps to the first country that starts with it. The letter the list is at is filled in, and shows big beside the finger while it slides. The themes of every group are now listed from A to Z by the name the player reads, in the chosen language. Surprise stays first. The letter bar stays on Countries only: this is a choice.
+
 ## 4.17.1
 - On a phone held sideways, the turn buttons are under the right thumb also against the computer, on Link Play and when playing Together alone. Solo already had it.
 - Where the buttons are: Left and Right at the bottom left, the pocket (skills) above them. The two turns at the bottom right edge, Down and Slam above them. Against the computer and on Link Play, the small windows of the others moved between your window and your right-hand buttons. The pause bar stays where it was.

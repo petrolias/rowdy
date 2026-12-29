@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.18.0 | 2026-12-29 00:56 | v4.18.0 | #122 feat: jump through the countries by letter on the right side |
 | 4.17.1 | 2026-12-29 00:40 | v4.17.1 | #125 Phone held sideways: turn buttons under the right thumb |
 | 4.17.0 | 2026-12-29 00:25 | v4.17.0 | #123 feat: offer Together against the computer |
 | 4.16.0 | 2026-12-29 00:13 | v4.16.0 | #120 feat: key help shows only the keys and pictures |
