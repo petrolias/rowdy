@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.22.0
+- Solo no longer offers Together. After Solo the only game is Alone, and its card stands in the middle.
+
 ## 4.21.2
 - In Party Play the row with 2, 3 and 4 players stands in the middle of the screen.
 

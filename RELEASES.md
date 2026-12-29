@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.22.0 | 2026-12-29 11:57 | v4.22.0 | #150 feat: Solo does not offer Together |
 | 4.21.2 | 2026-12-29 11:23 | v4.21.2 | #151 fix: the Party Play row of 2, 3 and 4 is centred |
 | 4.21.1 | 2026-12-29 10:12 | v4.21.1 | #144 Screen tests only when the UI changes |
 | 4.21.0 | 2026-12-29 09:52 | v4.21.0 | #138 feat: country passport, offline play, face reactions |
