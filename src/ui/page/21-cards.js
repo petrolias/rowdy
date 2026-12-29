@@ -141,10 +141,10 @@
     return found && found.group;
   }
 
-  // a group marked abc (countries) is listed by the name the player reads
+  // every group is listed by the name the player reads; one marked abc (countries) also gets the letter bar
   function placesOf(group) {
     var list = PLACES.filter(function (s) { return s.group === group.id; });
-    if (group.abc) list.sort(function (a, b) { return Lang.tr(a.name).localeCompare(Lang.tr(b.name), Lang.current()); });
+    list.sort(function (a, b) { return Lang.tr(a.name).localeCompare(Lang.tr(b.name), Lang.current()); });
     return list;
   }
 

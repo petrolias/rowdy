@@ -12,6 +12,11 @@ const fits = page => page.evaluate(() => {
   const small = [...root.querySelectorAll('button, .easy')].filter(e => e.offsetWidth && (e.offsetWidth < 44 || e.offsetHeight < 48) && !e.classList.contains('performer'));
   return { wide: root.scrollWidth <= root.clientWidth + 1, small: small.map(e => e.textContent.trim() || e.className) };
 });
+// the themes of the open group go from A to Z by the names on the screen; Surprise stays first
+const inOrder = page => page.evaluate(() => {
+  const all = [...document.querySelectorAll('.places [data-place]')], names = all.slice(1).map(p => p.querySelector('b').textContent);
+  return all[0].getAttribute('data-place') === 'tour' && names.length > 1 && names.join() === [...names].sort((a, b) => a.localeCompare(b, document.documentElement.lang)).join();
+});
 const looksRight = async (page, tag) => { const f = await fits(page); ok(f.wide, tag + ' is not wider than the screen'); ok(!f.small.length, tag + ' small targets ' + f.small); };
 
 for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, false]]) {
@@ -35,9 +40,8 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('[data-players="2"]');
   await page.click('#next');
   ok(await page.locator('[data-tab]').count() === 4 && await shown(page, '[data-place=tour]'), tag + ' four groups and Surprise');
-  for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await page.locator('[data-place]').count() > 1, tag + ' places in ' + g); await looksRight(page, tag + ' where ' + g); }
+  for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await page.locator('[data-place]').count() > 1, tag + ' places in ' + g); ok(await inOrder(page), tag + ' A to Z in ' + g); await looksRight(page, tag + ' where ' + g); }
   await page.click('[data-tab=countries]');
-  ok(await page.evaluate(() => { const names = [...document.querySelectorAll('.places [data-place]:not([data-place=tour]) b')].map(b => b.textContent); return names.length > 1 && names.join() === [...names].sort((a, b) => a.localeCompare(b, document.documentElement.lang)).join(); }), tag + ' countries from A to Z');
   await page.locator('.abc span', { hasText: /^N$/ }).click();
   ok(await page.evaluate(() => { const card = [...document.querySelectorAll('.places [data-place]:not([data-place=tour])')].find(c => c.textContent.startsWith('N')), r = card.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2 && document.querySelector('.abc').getBoundingClientRect().right > innerWidth - 20; }), tag + ' a letter on the right jumps to its first country');
   const at = () => page.locator('.abc span.on').textContent();
@@ -64,6 +68,16 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   const s = await state(page);
   ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.blocks === 'rowdy' && s.match.players.length === 3 && s.match.shared.cols === 21 && s.settings.theme === 'tour', tag + ' the cards start Together for three');
   ok(!errs.length, tag + ' errors ' + errs);
+  await ctx.close();
+}
+
+{ // another language, another order
+  const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
+  await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ lang: 'el' })));
+  await page.reload(); await page.waitForTimeout(150);
+  await page.click('#wayCpu'); await page.click('#next');
+  for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await inOrder(page), 'Greek order in ' + g); }
+  ok(!errs.length, 'errors ' + errs);
   await ctx.close();
 }
 
