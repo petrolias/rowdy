@@ -2,6 +2,13 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.23.0
+- A sticker album, a card shaped like a book on Home, with a Passport of countries, Pets and Friends. It says how many were found.
+- Every finished game wins stickers. A place can also be won during the game, at the end of a road on the awning.
+- A win shows a card that says what was won, with confetti and balloons. A missing sticker says how to win it.
+- Where a theme is chosen, the themes already won have a check mark.
+- Games alone and Together now stamp the passport too.
+
 ## 4.22.0
 - Solo no longer offers Together. After Solo the only game is Alone, and its card stands in the middle.
 
