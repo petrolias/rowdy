@@ -51,3 +51,7 @@ test('the rules are written in the deploy document', () => {
   const doc = readFileSync(new URL('../docs/agents/deploy.md', import.meta.url), 'utf8');
   assert.match(doc, /## Rules for the GitHub actions/);
 });
+
+test('the screen tests run only when the UI changes', () => {
+  assert.match(read('check.yml'), /tools\/screens-needed\.mjs/);
+});

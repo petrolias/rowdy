@@ -54,7 +54,9 @@ jobs:
         run: node --test test/*.test.mjs
       - run: node build.mjs
   # The screen tests are slow, so they run on the pull request only, not again on main,
-  # and in two halves on two machines, side by side with the job above.
+  # in two halves on two machines, side by side with the job above, and only when a
+  # changed file can change what the player sees or touches (tools/screens-needed.mjs).
+  # Rules, tools and documents skip them; the check job above always runs.
   screens:
     if: github.event_name == 'pull_request' && github.event.action != 'edited'
     runs-on: ubuntu-latest
@@ -69,34 +71,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - name: Did more than documents change?
+      - name: Did the UI change?
         id: changed
         env:
           FROM: ${{ github.event.pull_request.base.sha }}
         run: |
-          if files=$(git diff --name-only "$FROM"...HEAD) && ! grep -qvE '\.md$|^docs/' <<< "$files"; then echo code=false; else echo code=true; fi >> "$GITHUB_OUTPUT"
+          if files=$(git diff --name-only "$FROM"...HEAD) && answer=$(printf '%s\n' "$files" | node tools/screens-needed.mjs); then echo "$answer"; else echo ui=true; fi >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
-        if: steps.changed.outputs.code == 'true'
+        if: steps.changed.outputs.ui == 'true'
         with: { node-version: 22, cache: npm }
-      - if: steps.changed.outputs.code == 'true'
+      - if: steps.changed.outputs.ui == 'true'
         run: npm ci && node build.mjs && npm install --no-save playwright
       - name: Which Playwright is this?
         id: playwright
-        if: steps.changed.outputs.code == 'true'
+        if: steps.changed.outputs.ui == 'true'
         run: echo "version=$(npx playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
       - name: The browser, from cache when it is there
         id: browser-cache
-        if: steps.changed.outputs.code == 'true'
+        if: steps.changed.outputs.ui == 'true'
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ steps.playwright.outputs.version }}-${{ runner.os }}
-      - if: steps.changed.outputs.code == 'true' && steps.browser-cache.outputs.cache-hit != 'true'
+      - if: steps.changed.outputs.ui == 'true' && steps.browser-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
-      - if: steps.changed.outputs.code == 'true' && steps.browser-cache.outputs.cache-hit == 'true'
+      - if: steps.changed.outputs.ui == 'true' && steps.browser-cache.outputs.cache-hit == 'true'
         run: npx playwright install chromium
       - name: Screens
-        if: steps.changed.outputs.code == 'true'
+        if: steps.changed.outputs.ui == 'true'
         run: node test/run-ui.mjs ${{ matrix.part }}/2
 
   # After a merge and a green check on main, the robot raises the version, writes

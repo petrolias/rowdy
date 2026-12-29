@@ -61,12 +61,21 @@ const howToPlay = async page => {
   await begin(page);
   let s = await state(page);
   ok(s.screen === 'play' && s.match.mode === 'dummymode' && s.place === 'dummytheme', 'the new game in the new place ' + [s.screen, s.place]);
-  // the computer holds the new skill and uses it
-  await page.evaluate(() => { const r = window.__rowdy, m = r.state().match; m.players[1].pocket = ['dummyskill']; r.load(m); });
+  // the computer holds the new skill and uses it; no new skill may be won meanwhile,
+  // or the pocket can hold a fresh one again at the check (issue #145)
+  await page.evaluate(() => {
+    const r = window.__rowdy, m = r.state().match, cpu = m.players[1];
+    m.skills = false;
+    cpu.pocket = ['dummyskill'];
+    cpu.goods = cpu.goods.map(() => 0);
+    cpu.nextGoods = cpu.nextGoods.map(() => null);
+    if (cpu.piece) cpu.piece.good = null;
+    r.load(m);
+  });
   await page.waitForTimeout(100);
   await page.evaluate(() => window.__rowdy.manual(true));
   if ((await state(page)).paused) await page.locator('#panel button').first().click();
-  await tick(page, 600);
+  for (let waited = 0; waited < 600 && (await state(page)).match.players[1].pocket.includes('dummyskill'); waited += 10) await tick(page, 10);
   s = await state(page);
   ok(!s.match.players[1].pocket.includes('dummyskill') && s.match.players[1].score >= 7, 'the new skill is used ' + JSON.stringify([s.screen, s.match.players[1].pocket]));
   await home(page);
