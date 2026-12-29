@@ -25,7 +25,7 @@ await page.evaluate(id => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3
 await page.reload();
 await page.locator('#quick').click();
 await finish();
-ok('new stickers drop in: the country and one friend', await page.locator('.won li').count() === 2);
+ok('new stickers drop in: the country and one friend', await page.locator('.album-won li').count() === 2);
 if (process.env.SHOTS) { await page.waitForTimeout(900); await page.screenshot({ path: process.env.SHOTS + '/won.png' }); }
 const have = await page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.album')).have);
 ok('the computer collects nothing', have.friends.length === 1 && have.countries.join() === country && !have.places.length);

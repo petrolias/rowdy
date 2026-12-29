@@ -68,7 +68,7 @@
   function celebrate(host, won) {
     clear();
     if (!won.length) return;
-    banner = host.el('div', 'won', document.body);
+    banner = host.el('div', 'album-won', document.body);
     banner.setAttribute('role', 'status');
     host.el('p', '', banner, 'New sticker!');
     var row = host.el('ul', 'stickers', banner);
