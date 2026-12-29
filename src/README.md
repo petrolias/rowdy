@@ -2,6 +2,8 @@
 
 This is the index of `src/`. Every kind of element has its own folder and README: [blocks](blocks/README.md), [mechanics](mechanics/README.md), [modes](modes/README.md), [skills](skills/README.md), [themes](themes/README.md), [characters](characters/README.md), [graphics](graphics/README.md), [effects](effects/README.md) (what happens when rows clear or a window shakes); the numbers are in [balance](balance/README.md). The tree of all folders is in the [root README](../README.md).
 
+The sticker album is a module of its own: [album](album/README.md).
+
 The folder name (or the key in `blocks.json`) is the id. Core and screens never write one: they ask what exists and what it needs.
 
 Copy the nearest neighbour; all files of one kind have the same shape. `src/files.mjs` finds new themes, characters, skills, modes, mechanics and languages by itself.

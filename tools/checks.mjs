@@ -2,12 +2,12 @@
 
 // Branch names of docs/WORKFLOW.md
 export function badBranch(name) {
-  if (/^main$|^beta(-[a-z0-9-]+)?$|^(feature|fix)\/\d+-[a-z0-9-]+$|^claude\/[a-z0-9-]+$/.test(name)) return null;
-  return `the branch "${name}" is not named beta, beta-<username>, feature/<issue>-<name>, fix/<issue>-<name> or claude/<name>`;
+  if (/^main$|^beta(-[a-z0-9-]+)?$|^(feature|fix)\/\d+-[a-z0-9-]+$|^claude\/[a-z0-9-]+$|^feat\/[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) return null;
+  return `the branch "${name}" is not named beta, beta-<username>, feature/<issue>-<name>, fix/<issue>-<name> or claude/<name> or feat/<epic>/<name>`;
 }
 
 // Every registration call lives in the folder of its kind
-const HOMES = [['RowdyCast.add(', 'src/characters/'], ['RowdyScenes.add(', 'src/themes/'], ['RowdyScenes.addTune(', 'src/themes/'],
+const HOMES = [['RowdyAlbum.addBook(', 'src/album/'], ['RowdyCast.add(', 'src/characters/'], ['RowdyScenes.add(', 'src/themes/'], ['RowdyScenes.addTune(', 'src/themes/'],
   ['RowdySkills.add(', 'src/skills/'], ['RowdyMechanics.add(', 'src/mechanics/'], ['RowdyModes.add(', 'src/modes/'],
   ["Looks.add('skill'", 'src/skills/'], ["Looks.add('mode'", 'src/modes/'], ["Looks.add('mechanic'", 'src/mechanics/']];
 export function misplaced(file, code) {

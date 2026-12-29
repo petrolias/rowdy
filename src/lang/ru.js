@@ -180,6 +180,5 @@ RowdyLang.add('ru', 'Русский', {
   'Each on their own device': 'Каждый на своём устройстве',
   'Tutorial': 'Обучение',
   'Try it': 'Попробуй',
-  'How tough?': 'Насколько сложно?',
-  'Passport': 'Паспорт'
+  'How tough?': 'Насколько сложно?'
 });

@@ -71,6 +71,7 @@ src/
 | a character | [src/characters/](src/characters/README.md)`<nn>-<id>/` | no |
 | a language | [src/lang/](src/README.md), and a line in every `words.json` | no |
 | a game portal | [src/platforms/](docs/tech/PLATFORMS.md) | no |
+| a book in the sticker album | [src/album/](src/album/README.md) | no |
 
 A new key in `balance.json` also gets its line in [src/balance/README.md](src/balance/README.md). Nothing else is filled in by hand: the folder name (or the key in `blocks.json`) is the id, and core and screens never write one. More: [src/README.md](src/README.md), [ARCHITECTURE](docs/tech/ARCHITECTURE.md), [ENGINE_API](docs/tech/ENGINE_API.md).
 

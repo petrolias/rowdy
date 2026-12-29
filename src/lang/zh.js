@@ -180,6 +180,5 @@ RowdyLang.add('zh', '简体中文', {
   'Each on their own device': '每人用自己的设备',
   'Tutorial': '教学',
   'Try it': '试一试',
-  'How tough?': '要多难？',
-  'Passport': '护照'
+  'How tough?': '要多难？'
 });

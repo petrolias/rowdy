@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { runInThisContext } from 'node:vm';
-import { scripts, page, styles, characters, themes, graphics, languages, rules, platforms, words, looks, worker } from '../src/files.mjs';
+import { scripts, page, styles, album, characters, themes, graphics, languages, rules, platforms, words, looks, worker } from '../src/files.mjs';
 import numbers from '../src/balance/read.js';
 import { checkSettings } from './settings-shape.mjs';
 import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, badFolder, badShape, badWords, badContent, badThemeWords, badMoves, ownIds, unnamedFolders, CHARACTER_GROUPS } from './checks.mjs';
@@ -28,6 +28,9 @@ for (const f of rules) if (/\b(document|window\.(?!Rowdy)|RowdyUI|RowdyArt|Rowdy
 for (const f of rules) if (/Math\.random|Date\.now/.test(strip(read('src/' + f)))) no('src/' + f, 'the rules must give the same game every time: use the seeded numbers');
 for (const f of graphics) if (/\b(localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
 for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
+// The album is a module: it sees the game only through what ui/page/29-album.js hands it, and its logic never touches the page
+for (const f of album) if (/\bRowdy(Engine|UI|Art|Scenes|Cast|Sound)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'the album reaches the game only through its host');
+for (const f of album.filter(f => f === 'album/album.js' || f.startsWith('album/books/'))) if (/\b(document|window|localStorage)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'the logic of the album may not touch the page');
 const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles, worker].map(f => 'src/' + f));
 for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && !f.includes('/_template/') && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
 for (const f of code) {
@@ -67,7 +70,7 @@ for (const f of code) if (f.endsWith('.js') || f.endsWith('.txt')) for (const wh
 // Core and screens know no id (issue #81): the ids are the keys of blocks.json and the names in the three folders
 const ids = [...Object.keys(JSON.parse(read('src/blocks/blocks.json'))),
   ...['skills', 'modes', 'mechanics'].flatMap(kind => readdirSync(new URL(`src/${kind}/`, root)).filter(n => !n.startsWith('_') && n !== 'README.md').map(n => n.replace(/\.js$/, '')))];
-for (const f of code) if (/^src\/(core|drawing|graphics|ui|computer|friends)\/.*\.js$/.test(f)) for (const id of ownIds(f, read(f), ids)) no(f, `writes the id "${id}": ask what exists and what it needs`);
+for (const f of code) if (/^src\/(core|drawing|graphics|ui|computer|friends|album)\/.*\.js$/.test(f)) for (const id of ownIds(f, read(f), ids)) no(f, `writes the id "${id}": ask what exists and what it needs`);
 const srcFolders = readdirSync(new URL('src/', root), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name);
 for (const name of unnamedFolders(read('README.md'), srcFolders)) no('README.md', `does not name the folder src/${name}/`);
 

@@ -1,4 +1,4 @@
-// The passport is stamped by a finished game, and the page from a web address plays with no network.
+// The page from a web address plays with no network.
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { chromium, root, open } from './ui-lib.mjs';
@@ -6,30 +6,6 @@ import { chromium, root, open } from './ui-lib.mjs';
 let passed = 0, failed = 0;
 const ok = (what, yes) => { if (yes) passed++; else { failed++; console.log('FAIL ' + what); } };
 const browser = await chromium.launch();
-
-// ---- the passport
-{
-  const { ctx, page, errs } = await open(browser, 390, 780);
-  const stamps = () => page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.passport') || '[]'));
-  await page.locator('#openPassport').click();
-  ok('a new passport has countries and no stamp', await page.locator('.passport li').count() > 10 && await page.locator('.passport li.stamped').count() === 0);
-  await page.locator('#sheetCard .btn').click();
-  const country = await page.evaluate(() => RowdyScenes.LIST.find(s => s.group === 'countries').id);
-  await page.evaluate(id => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3, theme: id })), country);
-  await page.reload();
-  await page.locator('#quick').click();
-  await page.evaluate(() => {
-    const r = window.__rowdy; r.manual(true); r.tick(600);
-    const m = r.state().match; m.players.forEach(p => { p.motion.doomed = true; }); r.load(m);
-    for (let i = 0; i < 20000 && r.state().screen === 'play'; i++) r.tick(1);
-  });
-  ok('a finished game stamps its country', (await stamps()).join() === country);
-  await page.reload();
-  await page.locator('#openPassport').click();
-  ok('the stamp shows', await page.locator('.passport li.stamped').count() === 1);
-  ok('no errors with the passport: ' + errs.join(' | '), !errs.length);
-  await ctx.close();
-}
 
 // ---- playing offline
 {

@@ -180,6 +180,5 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'Each on their own device': '每人用自己的裝置',
   'Tutorial': '教學',
   'Try it': '試試看',
-  'How tough?': '要多難？',
-  'Passport': '護照'
+  'How tough?': '要多難？'
 });

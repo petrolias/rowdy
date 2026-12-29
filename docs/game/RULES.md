@@ -72,13 +72,14 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 - The end screen says **"New best!"** when the game enters that list.
 - The lists are kept in this browser only (`localStorage`, key `rowdy.board`). No names, no account, nothing leaves the device.
 
-### Passport
-- The passport is a button on Home. It shows every country place.
-- A finished game stamps the country it ended in. A game left early stamps nothing. There is nothing to win or lose, no streaks and no dates.
-- The stamps are kept in this browser only (`localStorage`, key `rowdy.passport`).
+### Sticker album
+- The album is a button on Home. It holds three books: **Countries** (every country place), **Places** (the pet of every other place) and **Friends** (the characters).
+- A finished game, won or lost, alone or together, gives the sticker of its country or place and of each person's character. The computer collects nothing; in Link Play each device collects its own. A game left early gives nothing.
+- New stickers drop in over the end screen. There is nothing to win or lose, no streaks, no luck and no dates.
+- The album is kept in this browser only (`localStorage`, key `rowdy.album`). Stamps from the old passport stay. How it is built: [src/album](../../src/album/README.md).
 
 ## 6. How a game starts
-Home has four big picture cards, the ways to play, then Quick play and Tutorial, and four picture buttons: the trophy (Best scores), the passport, a wrench (Settings) and a speech bubble (Info).
+Home has four big picture cards, the ways to play, then Quick play and Tutorial, and four picture buttons: the trophy (Best scores), the album, a wrench (Settings) and a speech bubble (Info).
 
 | Card | Who plays | The first card after it asks |
 |---|---|---|
