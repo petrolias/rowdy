@@ -40,8 +40,9 @@ Sources: <https://docs.crazygames.com/requirements/gameplay/>, <https://docs.cra
 - **Full launch** (earns money): their SDK is required, with gameplay start/stop, their locale and saved data, and a new player must reach play in at most one click (`Quick play`). The SDK is loaded from their site and shows ads, which breaks two rules of `../agents/coding.md`. Do not add it without the owner's word.
 - Before submitting *(person)*: tried on a real phone or marked desktop only; someone other than the owner has played a whole match.
 
-## Mobile apps (Android, TWA: issue #127)
-Status: planned, not built yet. The Android app is a TWA (Trusted Web Activity): it opens the live web page full screen, so each new version of the game reaches the phone without a new APK. The project lives in `platforms-extra/android/`, and the target file is `src/platforms/android.js`.
+## Mobile apps (Android, Capacitor: issue #127)
+Status: built by the `android-apk` workflow, not yet tested on a phone. The Android app is a Capacitor shell: `node build.mjs` makes `build/index.html`, and `cap sync` puts that page inside the APK. The game works without internet for one phone. A new version of the game needs a new APK. The project lives in `platforms-extra/android/`.
+The relay for "together" (phones on one Wi-Fi) is still the Cloudflare Worker. In the app, `src/friends/link.js` names it (`APP_RELAY`), and the guard in `tools/guard.mjs` allows only that name.
 
 To build the APK by hand (after #127 is merged): on GitHub, Actions, android-apk, Run workflow. When the run is green, download the APK from its Artifacts and install it on the phone (allow installs from this source). The APK is debug-signed for now.
 
@@ -79,7 +80,7 @@ No code change was needed for children. Any new feature that adds ads, analytics
 Marks: **[x]** checked by an agent in the repo, **[ ]** not yet, **(owner)** only the owner can do it.
 - [ ] (owner) Google Play Console account created and identity verified.
 - [ ] (owner) Signing key created, copied in two places, and stored as GitHub secrets (never in the repo).
-- [ ] `assetlinks.json` contains the Play signing key fingerprint, and the TWA opens full screen.
+- [ ] Release signing key set in the Capacitor build (AAB), and the app's `versionCode` raised for each upload.
 - [ ] AAB builds in CI, with a `versionCode` higher than the last upload.
 - [ ] Closed test running with 12 or more testers opted in, for 14 days before production access is requested. Testers are (owner).
 - [ ] Pre-launch report: no crashes or security warnings.
@@ -94,5 +95,5 @@ Marks: **[x]** checked by an agent in the repo, **[ ]** not yet, **(owner)** onl
 - [ ] Target API level is the one Google currently requires (check in the Console before upload).
 
 ### Subscriptions and passes
-- In-app purchases and subscriptions use Google Play Billing, and Google takes a share. This is separate code, not part of the TWA.
+- In-app purchases and subscriptions use Google Play Billing, and Google takes a share. This is separate code, not part of the Capacitor shell.
 - Google Play Pass and Xbox Game Pass are curated programmes that invite or accept titles. There is no switch to turn on.
