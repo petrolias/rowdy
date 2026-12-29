@@ -76,7 +76,6 @@
         if (parts.hints) {
           place(mod.hints, parts.hints);
           setClass(mod.hints, 'oneline', parts.hints.h < 90);
-          setClass(mod.hints, 'narrow', parts.hints.w < 260);
         }
         labelKeys(mod);
       }
