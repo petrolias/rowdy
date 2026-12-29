@@ -24,4 +24,4 @@
 - One subject, one folder: characters, themes, skills, mechanics, languages, platforms, screens.
 - Add a new element only by copying the nearest neighbour of its folder (a country theme copies `src/themes/40-greece`). Never a new branch in an `if`.
 - What each kind of file must contain: [src/README.md](../../src/README.md).
-- Every number that changes how the game feels is in `src/balance/balance.json` and nowhere else; its `README.md` explains each key. Names in code match the keys, and a removed key leaves the code too.
+- Every number that changes how the game feels is in `src/balance/balance.json` and nowhere else; its `README.md` explains each key. The sticker album is a module of its own and keeps its settings in `src/modules/album/album.json`. Names in code match the keys, and a removed key leaves the code too.

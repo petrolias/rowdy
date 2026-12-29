@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "scripts": [
+    "album.js",
+    "art.js",
+    "screen.js",
+    "main.js"
+  ],
+  "styles": [
+    "album.css"
+  ],
+  "words": "words.json",
+  "config": "album.json",
+  "logic": [
+    "album.js"
+  ],
+  "check": "check.mjs"
+}

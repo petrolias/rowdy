@@ -87,7 +87,6 @@
     $('back').addEventListener('click', function () { go(view.step - 1); });
     $('openHow').addEventListener('click', function () { Sound.unlock(); openHow(null, this); });
     $('openScores').addEventListener('click', function () { Sound.unlock(); openScores(this); });
-    $('openAlbum').addEventListener('click', function () { Sound.unlock(); openAlbum(this); });
     $('openSettings').addEventListener('click', function () { Sound.unlock(); openSettings(); });
     $('openInfo').addEventListener('click', function () { Sound.unlock(); openInfo(this); });
     $('facade').addEventListener('click', wake);

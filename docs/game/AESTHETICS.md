@@ -44,7 +44,7 @@ Each has a personality in one sentence (top of its file) and one signature move 
 - With "reduce motion" nothing moves and nothing is lost.
 
 ## Stickers
-The album has its own page of looks: [the album's design](../../src/album/DESIGN.md).
+The album has its own page of looks: [the album's design](../../src/modules/album/DESIGN.md).
 
 ## Music and sound
 - Every tune is ours. 8 to 16 bars, a melody a child can hum, one idea. The scale and the instruments give the place its flavour; never a known song, carol or anthem.

@@ -1,0 +1,2 @@
+/* Bubbles: one piece. Started by bubbles.js. */
+.fx-bubbles { position: fixed; z-index: 40; pointer-events: none; font-style: normal; line-height: 1; background: #D8F6F4; border: 3px solid #0E3B32; border-radius: 50%; }

@@ -1,5 +1,8 @@
 // The sticker album in the page: the shelf, a finished game that wins stickers, and the books after it.
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { chromium, open } from './ui-lib.mjs';
+import { addDummies } from './plug/copy.mjs';
 
 let passed = 0, failed = 0;
 const ok = (what, yes) => { if (yes) passed++; else { failed++; console.log('FAIL ' + what); } };
@@ -25,8 +28,14 @@ await page.evaluate(id => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3
 await page.reload();
 await page.locator('#quick').click();
 await finish();
-ok('new stickers drop in: the country and one friend', await page.locator('.album-won li').count() === 2);
-if (process.env.SHOTS) { await page.waitForTimeout(900); await page.screenshot({ path: process.env.SHOTS + '/won.png' }); }
+await page.locator('.album-card').waitFor();
+ok('a card says what was won and why', /1 \/ 77/.test(await page.locator('.album-card .where').textContent()) && /\S/.test(await page.locator('.album-card .line').textContent()));
+if (process.env.SHOTS) { await page.waitForTimeout(1300); await page.screenshot({ path: process.env.SHOTS + '/won.png' }); }
+await page.locator('.album-card .btn').click();
+ok('then the friend, on a card of its own', /1 \/ 23/.test(await page.locator('.album-card .where').textContent()));
+await page.locator('.album-card .btn').click();
+if (process.env.SHOTS) { await page.waitForTimeout(400); await page.screenshot({ path: process.env.SHOTS + '/fly.png' }); }
+ok('and the cards are gone', await page.locator('.album-card').count() === 0);
 const have = await page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.album')).have);
 ok('the computer collects nothing', have.friends.length === 1 && have.countries.join() === country && !have.pets.length);
 
@@ -47,6 +56,41 @@ ok('a game alone wins the pet', await page.evaluate(() => JSON.parse(localStorag
 await page.reload();
 await openBook('pets');
 ok('its pet is in the book', await page.locator('.album li.stuck').count() === 1);
+// a shadow answers, a sticker you have opens big
+const shadow = page.locator('.album li.empty').first(), before = await shadow.locator('b').textContent();
+await shadow.locator('.tap').click();
+ok('a shadow says how to win it', await shadow.locator('b').textContent() !== before);
+await page.locator('.album li.stuck .tap').first().click();
+ok('a sticker you have opens big', await page.locator('.album-card .big svg').count() === 1);
+ok('and its card has its full height', await page.locator('.album-card .album-box').evaluate(e => e.offsetHeight > 250));
+if (process.env.SHOTS) { await page.waitForTimeout(1300); await page.screenshot({ path: process.env.SHOTS + '/big.png' }); }
+await page.locator('.album-card .btn').click();
+await close();
+
+// during a game the pet walks as rows are cleared, and at the end of the road it is won at once
+await page.evaluate(() => localStorage.removeItem('rowdy.album'));
+await page.reload();
+await page.locator('#quick').click();
+await page.evaluate(() => { const r = window.__rowdy; r.manual(true); r.tick(600); });
+ok('there is a road to the sticker', await page.locator('.album-road').count() === 1);
+if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/road.png' });
+for (let n = 0; n < 12 && !(await page.locator('.album-road .said').count()); n++) {
+  await page.evaluate(() => {
+    const r = window.__rowdy, m = r.state().match, p = m.players[0];
+    // three full rows but for one cell each, and pieces until something clears
+    const W = window.RowdyEngine.W, H = window.RowdyEngine.H;
+    for (let y = H - 3; y < H; y++) for (let x = 0; x < W; x++) p.board[y * W + x] = window.RowdyEngine.CELL.JUNK;
+    p.board[(H - 3) * W] = 0;
+    r.load(m);
+    for (let i = 0; i < 900; i++) r.tick(1);
+  });
+}
+const road = await page.locator('.album-road .said').count();
+ok('the pet is won on the road, before the game ends', road === 1 && await page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.album')).have.pets.length === 1) && await page.evaluate(() => window.__rowdy.state().screen === 'play'));
+if (process.env.SHOTS) { await page.waitForTimeout(1300); await page.screenshot({ path: process.env.SHOTS + '/won-road.png' }); }
+await page.reload();
+await openBook('pets');
+
 // a preview build of the album shows it half full and saves nothing
 await close();
 const kept = await page.evaluate(() => localStorage.getItem('rowdy.album'));
@@ -68,6 +112,21 @@ if (process.env.SHOTS) {
   await page.screenshot({ path: process.env.SHOTS + '/friends.png' });
 }
 await ctx.close();
+
+// a new theme is in the album by itself: the copy adds one through its folder, and the album is not touched
+{
+  const game = addDummies();
+  game.run(['build.mjs']);
+  const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(game.dir, 'build/index.html')).href });
+  await page.locator('#openAlbum').click();
+  await page.locator('.album [data-book="pets"]').click();
+  const themes = await page.evaluate(() => RowdyScenes.LIST.filter(s => s.group !== 'countries').length);
+  ok('a new theme has its pet in the album', await page.locator('.album .stickers li').count() === themes &&
+    (await page.locator('.album .stickers li b').allTextContents()).includes('Dummyland'));
+  ok('no errors with a new theme: ' + errs.join(' | '), !errs.length);
+  await ctx.close();
+  game.remove();
+}
 
 await browser.close();
 console.log(`${passed} passed, ${failed} failed`);

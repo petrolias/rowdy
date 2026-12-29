@@ -3,8 +3,37 @@
   'use strict';
   var KEY = 'rowdy.album', books = [];
 
-  // a book: { id, title, look, cover, shadow, byName, legacy, items(world), earned(game) }. See README.md
-  function addBook(book) { books.push(book); }
+  // a book is data (album.json): from which list of the world, which of them, and which drawing of each
+  function makeBook(c) {
+    return {
+      id: c.id, title: c.title, cover: c.cover, look: c.look, shadow: c.shadow, byName: c.byName, legacy: c.legacy, why: c.why, how: c.how, effect: c.effect,
+      kind: c.from === 'friends' ? 'friend' : 'place',
+      items: function (world) {
+        return world[c.from].filter(function (x) {
+          return Object.keys(c.only || {}).every(function (k) { return x[k] === c.only[k]; });
+        }).map(function (x) { return { id: x.id, name: x.name, group: x.group, art: x[c.art] }; });
+      },
+      earned: function (game) { return c.from === 'friends' ? game.friends : [game.place]; }
+    };
+  }
+  var set = { win: [], special: [] };
+  function load(config) { books = config.books.map(makeBook); set = config; }
+
+  // "when" of a rule: every key it names fits. A list means one of these
+  function fits(when, now) {
+    return Object.keys(when || {}).every(function (k) { return [].concat(when[k]).indexOf(now[k]) >= 0; });
+  }
+  // how a sticker is won here and now ({place, group, mode}): the rules that fit, the later over the earlier
+  function rule(now) {
+    var out = { finish: true, onlyWinner: false, rows: 0 };
+    (set.win || []).forEach(function (r) { if (fits(r.when, now)) Object.keys(r.then).forEach(function (k) { out[k] = r.then[k]; }); });
+    return out;
+  }
+  // the sign on a special place, or nothing
+  function symbol(now) {
+    var found = (set.special || []).filter(function (r) { return fits(r.when, now); })[0];
+    return found ? found.symbol : '';
+  }
 
   function stored(storage, key) {
     try { return JSON.parse(storage.getItem(key)); } catch (e) { return null; }
@@ -28,9 +57,11 @@
     try { storage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage is not available here */ }
   }
 
-  // called when a game is finished. game: { place, friends: [ids of the people who played on this device] }
+  // what a game wins. game: { place, group, mode, friends: [the people who played on this device], won: one of them won,
+  // road: true when the end of the road was reached during the game }
   function finish(storage, world, game) {
-    var state = read(storage), won = [];
+    var state = read(storage), won = [], r = rule(game);
+    if (!game.road && (!r.finish || (r.onlyWinner && !game.won))) return won;
     books.forEach(function (b) {
       var items = b.items(world);
       b.earned(game).forEach(function (id) {
@@ -58,5 +89,5 @@
     return { have: items.filter(function (i) { return state.have[book.id].indexOf(i.id) >= 0; }).length, of: items.length };
   }
 
-  root.RowdyAlbum = { KEY: KEY, addBook: addBook, books: function () { return books.slice(); }, read: read, finish: finish, look: look, count: count };
+  root.RowdyAlbum = { load: load,  KEY: KEY, books: function () { return books.slice(); }, read: read, finish: finish, look: look, count: count, rule: rule, symbol: symbol };
 })(globalThis);

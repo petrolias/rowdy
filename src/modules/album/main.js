@@ -1,0 +1,98 @@
+/* The sticker album as a module: it listens to the game (src/modules/README.md) and hands its screen what it needs. */
+(function () {
+  'use strict';
+
+  globalThis.RowdyModules.add('album', function (app) {
+    var Album = globalThis.RowdyAlbum, Screen = globalThis.RowdyAlbumScreen, set = app.config;
+    var early = [], halfFull = null, last = { screen: 'setup' };
+    Album.load(set);
+
+    var button = app.homeButton({ id: 'openAlbum', label: 'Album',
+      picture: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + globalThis.RowdyAlbumArt.button + '</svg>',
+      press: function (opener) { Screen.open(host(), opener); } });
+
+    // PREVIEW ONLY (issue #154 makes it a flag): the build of a feat/album/ branch shows the album half full, so it
+    // can be judged. Nothing is saved on the device, and a build of main has no branch in its version
+    function previewStorage(world) {
+      if (!halfFull) {
+        var state = { have: {}, fresh: {} };
+        Album.books().forEach(function (b) {
+          state.have[b.id] = b.items(world).filter(function (item, i) { return i % 2 === 0; }).map(function (item) { return item.id; });
+          state.fresh[b.id] = [];
+        });
+        var kept = JSON.stringify(state);
+        halfFull = { getItem: function (k) { return k === Album.KEY ? kept : null; }, setItem: function (k, v) { kept = v; } };
+      }
+      return halfFull;
+    }
+
+    function fx(id, how) {
+      return function (a, b, c) { var f = app.fx(id); if (f) f[how](a, b, c); };
+    }
+
+    // the host of the screen (screen.js)
+    function host() {
+      return {
+        storage: /\(feat\/album\//.test(app.version()) ? previewStorage(app.world()) : app.storage,
+        el: app.el, button: app.button, closeX: app.closeX, setText: app.setText, compare: app.compare,
+        sheet: function (opener) { var card = app.sheet(opener); return card; },
+        over: app.over, roadAt: app.awning, world: app.world, sound: app.sound, changed: dot,
+        fullBookEffect: set.fullBookEffect,
+        effect: function (name, node, howMany) { var f = app.fx(name); if (f) f.burst(node, howMany); },
+        balloons: fx('balloons', 'rise'), confetti: fx('confetti', 'rain'), fly: fx('flyTo', 'start'),
+        hop: fx('hop', 'start'), wiggle: fx('wiggle', 'start'), popIn: fx('popIn', 'start')
+      };
+    }
+
+    // the yellow dot on the button while something in the album was not looked at yet
+    function dot() {
+      var fresh = Album.read(host().storage).fresh;
+      button.classList.toggle('has-new', Object.keys(fresh).some(function (id) { return fresh[id].length; }));
+    }
+
+    function now(more) {
+      var game = { place: last.place, group: last.group, mode: last.mode };
+      Object.keys(more || {}).forEach(function (k) { game[k] = more[k]; });
+      return game;
+    }
+
+    // the reason names the place, or the friend
+    function why(won) {
+      won.forEach(function (w) { w.why = w.book.kind === 'place' ? last.placeName : w.item.name; });
+      return won;
+    }
+
+    app.on('screen', function (news) {
+      last = news;
+      var h = host();
+      if (news.screen === 'ready') { early = []; Screen.endRoad(); }
+      if (['ready', 'countdown', 'play'].indexOf(news.screen) >= 0 && Album.rule(now()).rows) Screen.startRoad(h, news.place);
+      else Screen.endRoad();
+      if (news.screen !== 'matchEnd') Screen.close();
+      dot();
+    });
+
+    // after rows are cleared the pet walks on, and at the end of the road the place is won there and then
+    app.on('rows', function (news) {
+      last = news;
+      var h = host(), need = Album.rule(now()).rows;
+      if (!need) return;
+      Screen.walk(h, news.rows / need, function () {
+        var won = why(Album.finish(h.storage, h.world(), now({ friends: [], road: true })));
+        early = early.concat(won);
+        dot();
+        return won.length > 0;
+      });
+    });
+
+    app.on('finished', function (news) {
+      last = news;
+      var h = host(), won = why(Album.finish(h.storage, h.world(), now({ friends: news.people, won: news.won })));
+      Screen.celebrate(h, early.concat(won));
+      early = [];
+      dot();
+    });
+
+    dot();
+  });
+})();
