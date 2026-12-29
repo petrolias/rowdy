@@ -45,4 +45,15 @@ Status: planned, not built yet. The Android app is a TWA (Trusted Web Activity):
 
 To build the APK by hand (after #127 is merged): on GitHub, Actions, android-apk, Run workflow. When the run is green, download the APK from its Artifacts and install it on the phone (allow installs from this source). The APK is debug-signed for now.
 
-Offline play and the store (Google Play, AAB, release key, Families rules) are separate issues and are not written here yet.
+Offline play is a separate issue. The store rules are below.
+
+### Google Play rules (read 2026-12-29)
+Read again before every submission. Sources are Google's help pages, read through search snippets, not the full pages.
+- **Personal accounts, created after 13 Nov 2023:** a closed test with at least 12 testers, opted in continuously for the 14 days before applying for production access. Open testing does not count. Source: [Google Play help, 14151465](https://support.google.com/googleplay/android-developer/answer/14151465). Organization accounts are generally exempt but need a D-U-N-S number.
+- **Apps that target children:** if the audience is only children, any ads SDK must be self-certified for Families. Mixed audiences: ads shown to children come only from such SDKs. The mediation group must use only those SDKs. Source: [Families Self-Certified Ads SDK Policy, 12918983](https://support.google.com/googleplay/android-developer/answer/12918983).
+- **Unclear:** Google's pages disagree on whether new applicants can join the Families Self-Certified Ads SDK program. Check the Play Console Help Center before relying on it.
+- **Not checked yet:** the full Families policy page (`9900633`) and the current payment and subscription rules.
+
+### Subscriptions and passes
+- In-app purchases and subscriptions use Google Play Billing, and Google takes a share. This is separate code, not part of the TWA.
+- Google Play Pass and Xbox Game Pass are curated programmes that invite or accept titles. There is no switch to turn on.
