@@ -179,5 +179,6 @@ RowdyLang.add('ro', 'Română', {
   'Each on their own device': 'Fiecare pe dispozitivul lui',
   'Tutorial': 'Tutorial',
   'Try it': 'Încearcă',
-  'How tough?': 'Cât de greu?'
+  'How tough?': 'Cât de greu?',
+  'Passport': 'Pașaport'
 });

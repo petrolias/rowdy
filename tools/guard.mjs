@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { runInThisContext } from 'node:vm';
-import { scripts, page, styles, characters, themes, graphics, languages, rules, platforms, words, looks } from '../src/files.mjs';
+import { scripts, page, styles, characters, themes, graphics, languages, rules, platforms, words, looks, worker } from '../src/files.mjs';
 import numbers from '../src/balance/read.js';
 import { checkSettings } from './settings-shape.mjs';
 import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, badFolder, badShape, badWords, badContent, badThemeWords, badMoves, ownIds, unnamedFolders, CHARACTER_GROUPS } from './checks.mjs';
@@ -28,7 +28,7 @@ for (const f of rules) if (/\b(document|window\.(?!Rowdy)|RowdyUI|RowdyArt|Rowdy
 for (const f of rules) if (/Math\.random|Date\.now/.test(strip(read('src/' + f)))) no('src/' + f, 'the rules must give the same game every time: use the seeded numbers');
 for (const f of graphics) if (/\b(localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
 for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
-const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles].map(f => 'src/' + f));
+const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles, worker].map(f => 'src/' + f));
 for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && !f.includes('/_template/') && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
 for (const f of code) {
   const lines = read(f).split('\n').length, big = /art\.js|fonts|shell/.test(f);
@@ -76,7 +76,9 @@ for (const f of code) if (f.endsWith('.js') || f.endsWith('.css') || f.endsWith(
   const text = strip(read(f)).replace(/http:\/\/www\.w3\.org\/\S+/g, '');
   // friends/link.js alone may open a WebSocket, and only to the address the page itself came from
   const own = f === 'src/friends/link.js' && read(f).includes("'//' + location.host + '/together'");
-  if (/https?:\/\//.test(text) || /\bfetch\(|XMLHttpRequest|sendBeacon/.test(text) || (/WebSocket/.test(text) && !own)) no(f, 'talks to another site');
+  // offline/sw.js alone may fetch, and only the page it was installed for
+  const home = f === 'src/' + worker && read(f).includes('url.origin !== home.origin');
+  if (/https?:\/\//.test(text) || (/\bfetch\(/.test(text) && !home) || /XMLHttpRequest|sendBeacon/.test(text) || (/WebSocket/.test(text) && !own)) no(f, 'talks to another site');
 }
 
 // 4. The look: flat paint and thick outlines (docs/game/AESTHETICS.md)

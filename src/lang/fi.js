@@ -179,5 +179,6 @@ RowdyLang.add('fi', 'Suomi', {
   'Each on their own device': 'Jokainen omalla laitteellaan',
   'Tutorial': 'Opas',
   'Try it': 'Kokeile',
-  'How tough?': 'Kuinka vaikea?'
+  'How tough?': 'Kuinka vaikea?',
+  'Passport': 'Passi'
 });

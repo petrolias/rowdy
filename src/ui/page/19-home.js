@@ -12,6 +12,8 @@
       '<circle cx="42" cy="36" r="4" fill="#FFD93D" ' + INK_LINE + '/>',
     trophy: shape('M14 13H6q0 11 11 12M34 13h8q0 11-11 12', 'none') + shape('M13 7h22v13a11 11 0 0 1-22 0z', '#FFD93D') +
       shape('M21 31h6v8h-6z', '#FFD93D') + shape('M14 39h20v5H14z', '#FF9D86'),
+    passport: '<rect x="9" y="5" width="30" height="38" rx="5" fill="#7EE0C0" ' + INK_LINE + '/><circle cx="24" cy="21" r="8" fill="#FFD93D" ' + INK_LINE + '/>' +
+      shape('M17 35h14', 'none'),
     wrench: shape('M30 5a12 12 0 0 0-11 17L6 35a5 5 0 0 0 7 7l13-13a12 12 0 0 0 17-14l-8 8-7-2-2-7 8-8q-2-1-4-1z', '#9FC4E8') +
       '<circle cx="11" cy="37" r="2" fill="#0E3B32"/>',
     info: shape('M24 5C12 5 4 12 4 21q0 7 7 12l-2 10 11-6h4c12 0 20-7 20-16S36 5 24 5z', '#F78FC4') +

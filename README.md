@@ -58,6 +58,7 @@ src/
   lang/        the shared words, one file per language
   styles/      how the screens look
   platforms/   what differs between web and game portals
+  offline/     the copy kept on the device, for playing with no network
 ```
 
 | I want to add... | Where | Touches `balance.json`? |

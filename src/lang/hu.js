@@ -179,5 +179,6 @@ RowdyLang.add('hu', 'Magyar', {
   'Each on their own device': 'Mindenki a saját eszközén',
   'Tutorial': 'Útmutató',
   'Try it': 'Próbáld ki',
-  'How tough?': 'Milyen nehéz?'
+  'How tough?': 'Milyen nehéz?',
+  'Passport': 'Útlevél'
 });

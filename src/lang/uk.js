@@ -179,5 +179,6 @@ RowdyLang.add('uk', 'Українська', {
   'Each on their own device': 'Кожен на своєму пристрої',
   'Tutorial': 'Навчання',
   'Try it': 'Спробуй',
-  'How tough?': 'Наскільки складно?'
+  'How tough?': 'Наскільки складно?',
+  'Passport': 'Паспорт'
 });

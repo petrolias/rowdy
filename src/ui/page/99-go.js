@@ -18,6 +18,10 @@
     readLayoutMap();
     if (TESTING) { installTestHook(); settings.skits = window.__ROWDY_SKITS__ === true; }
     count('/');
+    // keep a copy for playing offline; a plain file has no worker to run
+    if (RowdyPlatform.offline && navigator.serviceWorker && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* the game works without it */ });
+    }
     restore(data);
     window.requestAnimationFrame(frame);
   }
