@@ -180,6 +180,5 @@ RowdyLang.add('no', 'Norsk', {
   'Each on their own device': 'Hver på sin egen enhet',
   'Tutorial': 'Veiledning',
   'Try it': 'Prøv',
-  'How tough?': 'Hvor vanskelig?',
-  'Passport': 'Pass'
+  'How tough?': 'Hvor vanskelig?'
 });

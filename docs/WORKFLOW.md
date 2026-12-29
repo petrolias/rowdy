@@ -10,6 +10,8 @@ We use GitHub Flow: one long-lived branch and short branches for the work.
 | `feature/<issue>-<name>` | one story, or a few small ones | `main` | `main` |
 | `fix/<issue>-<name>` | a bug | `main` | `main` |
 | `claude/<name>` | work of a cloud session, which gets its name given | `main` | `main` |
+| `feat/<epic>/main` | a big story made of several stories | `main` | `main`, once, when the owner says so |
+| `feat/<epic>/<name>` | one story of that big one | `feat/<epic>/main` | `feat/<epic>/main` |
 
 ```mermaid
 gitGraph
@@ -22,6 +24,7 @@ gitGraph
 
 - Nobody commits to `main` directly. The one exception is the release robot below, which commits the new version after a merge. A branch lives for days, not weeks, and is deleted after the merge.
 - Nobody — person or agent — force-pushes `main`, deletes `main`, or rewrites its history. Changes reach `main` only by squash-merging a pull request (plus the release robot's version commit). Without a force push, the history of `main` cannot be replaced or lost; a force push is exactly what could replace it.
+- A big story has one issue and its own main, `feat/<epic>/main`. Its stories each have an issue, or are named in that one. Take `main` into it often, so that the last merge is small.
 - Merge with **squash**: one pull request, one commit on `main`.
 - To try something before it is live, open the Cloudflare preview of its branch, or throw it on `beta`.
 - `beta` is disposable: reset or force-push it to any commit, branch or version at any time. Nothing on `beta` is precious, it is never merged into `main`, and no pull request is opened from it. Work that should live is copied to a `feature/...` or `fix/...` branch and goes through a pull request. Putting code on `beta` raises no version, writes no changelog and makes no tag; that happens only on `main`. Commands and the beta address: [deploy.md](agents/deploy.md).

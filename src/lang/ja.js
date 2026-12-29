@@ -180,6 +180,5 @@ RowdyLang.add('ja', '日本語', {
   'Each on their own device': 'それぞれの端末で',
   'Tutorial': 'チュートリアル',
   'Try it': 'ためす',
-  'How tough?': 'つよさは？',
-  'Passport': 'パスポート'
+  'How tough?': 'つよさは？'
 });

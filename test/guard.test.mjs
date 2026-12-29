@@ -9,8 +9,8 @@ import { checkSettings } from '../tools/settings-shape.mjs';
 import numbers from '../src/balance/read.js';
 
 test('branch names', () => {
-  for (const bad of ['fix/thing', 'feature/pirates', 'develop', 'release/4.1.0', 'claude/']) assert.ok(badBranch(bad), bad);
-  for (const good of ['main', 'beta', 'beta-tassosk', 'feature/12-pirates', 'fix/3-crash', 'claude/sleepy-mayer-a2v8kt']) assert.strictEqual(badBranch(good), null, good);
+  for (const bad of ['fix/thing', 'feature/pirates', 'develop', 'release/4.1.0', 'claude/', 'feat/album', 'feat/album/a/b']) assert.ok(badBranch(bad), bad);
+  for (const good of ['main', 'beta', 'beta-tassosk', 'feature/12-pirates', 'fix/3-crash', 'claude/sleepy-mayer-a2v8kt', 'feat/album/main', 'feat/album/133-first-books']) assert.strictEqual(badBranch(good), null, good);
 });
 
 test('a file in the folder of another kind', () => {

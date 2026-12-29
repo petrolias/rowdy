@@ -180,6 +180,5 @@ RowdyLang.add('cs', 'Čeština', {
   'Each on their own device': 'Každý na svém zařízení',
   'Tutorial': 'Návod',
   'Try it': 'Vyzkoušej',
-  'How tough?': 'Jak těžké?',
-  'Passport': 'Pas'
+  'How tough?': 'Jak těžké?'
 });
