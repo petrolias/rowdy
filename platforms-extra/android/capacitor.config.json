@@ -1,0 +1,8 @@
+{
+  "appId": "app.rowdy.game",
+  "appName": "Rowdy",
+  "webDir": "../../build",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -19,9 +19,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname !== '/together') return new Response('Not found', { status: 404 });
     if (request.headers.get('Upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
-    // only our own page may use it
+    // only our own page may use it, and the Android app, whose page is served from localhost on the phone
     const from = request.headers.get('Origin');
-    if (from && new URL(from).host !== url.host) return new Response('Forbidden', { status: 403 });
+    if (from && ![url.host, 'localhost'].includes(new URL(from).host)) return new Response('Forbidden', { status: 403 });
     return env.TOGETHER.get(env.TOGETHER.idFromName('all')).fetch(request);
   }
 };
