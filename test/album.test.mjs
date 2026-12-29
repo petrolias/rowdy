@@ -79,3 +79,9 @@ test('the rules of a win: per game or place, the later over the earlier', () => 
   assert.strictEqual(A.symbol({ place: 'land' }), '');
   A.load(globalThis.RowdyAlbumConfig);
 });
+
+test('the won places, for the check marks', () => {
+  const s = storage();
+  A.finish(s, world, { place: 'land', friends: ['ann'] });
+  assert.deepStrictEqual(A.wonPlaces(s), ['land']);
+});
