@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.21.2
+- In Party Play the row with 2, 3 and 4 players stands in the middle of the screen.
+
 ## 4.21.1
 - Screen tests only when the UI changes.
 
