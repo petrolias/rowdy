@@ -22,7 +22,7 @@
 .pick .pic > svg { display: block; width: 100%; height: auto; }
 
 /* who */
-.heads { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 520px; }
+.heads { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 390px; }
 .heads .pic { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; aspect-ratio: 1; }
 .heads .head { width: 50%; line-height: 0; }
 .heads .head > svg { display: block; width: 100%; height: auto; }
