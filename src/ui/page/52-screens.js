@@ -20,6 +20,7 @@
     ui.phaseT = 0;
     $('stage').setAttribute('data-screen', name);
     renderChrome();
+    albumScreen(name);
   }
 
   function releaseEverything() {

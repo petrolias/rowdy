@@ -3,7 +3,7 @@
   'use strict';
   var KEY = 'rowdy.album', books = [];
 
-  // a book: { id, title, look, cover, shadow, byName, legacy, items(world), earned(game) }. See README.md
+  // a book: { id, title, look, tint, play, why, how, shadow, byName, legacy, items(world), earned(game) }. See README.md
   function addBook(book) { books.push(book); }
 
   function stored(storage, key) {
@@ -58,5 +58,17 @@
     return { have: items.filter(function (i) { return state.have[book.id].indexOf(i.id) >= 0; }).length, of: items.length };
   }
 
-  root.RowdyAlbum = { KEY: KEY, addBook: addBook, books: function () { return books.slice(); }, read: read, finish: finish, look: look, count: count };
+  // the one sticker to go for now: the first missing one of the book that is nearest to full. null: nothing is missing
+  function goal(state, world) {
+    var best = null, part = -1;
+    books.forEach(function (b) {
+      var n = count(state, b, world);
+      if (n.have >= n.of || n.have / n.of <= part) return;
+      part = n.have / n.of;
+      best = { book: b, item: b.items(world).filter(function (i) { return state.have[b.id].indexOf(i.id) < 0; })[0] };
+    });
+    return best;
+  }
+
+  root.RowdyAlbum = { goal: goal,  KEY: KEY, addBook: addBook, books: function () { return books.slice(); }, read: read, finish: finish, look: look, count: count };
 })(globalThis);

@@ -25,8 +25,13 @@ await page.evaluate(id => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3
 await page.reload();
 await page.locator('#quick').click();
 await finish();
-ok('new stickers drop in: the country and one friend', await page.locator('.album-won li').count() === 2);
-if (process.env.SHOTS) { await page.waitForTimeout(900); await page.screenshot({ path: process.env.SHOTS + '/won.png' }); }
+await page.locator('.album-card').waitFor();
+ok('a card says what was won and why', /1 \/ 77/.test(await page.locator('.album-card .where').textContent()) && /\S/.test(await page.locator('.album-card .line').textContent()));
+if (process.env.SHOTS) { await page.waitForTimeout(1300); await page.screenshot({ path: process.env.SHOTS + '/won.png' }); }
+await page.locator('.album-card .btn').click();
+ok('then the friend, on a card of its own', /1 \/ 23/.test(await page.locator('.album-card .where').textContent()));
+await page.locator('.album-card .btn').click();
+ok('and the cards are gone', await page.locator('.album-card').count() === 0);
 const have = await page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.album')).have);
 ok('the computer collects nothing', have.friends.length === 1 && have.countries.join() === country && !have.pets.length);
 
@@ -47,6 +52,17 @@ ok('a game alone wins the pet', await page.evaluate(() => JSON.parse(localStorag
 await page.reload();
 await openBook('pets');
 ok('its pet is in the book', await page.locator('.album li.stuck').count() === 1);
+// a missing sticker says how to win it, and its button starts that game
+await page.locator('.album li.empty .tap').first().click();
+ok('a shadow offers its game', await page.locator('.album-card .btn').count() === 1);
+if (process.env.SHOTS) { await page.waitForTimeout(600); await page.screenshot({ path: process.env.SHOTS + '/offer.png' }); }
+await page.locator('.album-card .btn').click();
+await page.waitForFunction(() => window.__rowdy && window.__rowdy.state().screen === 'ready');
+ok('the game starts, with the goal on the screen', await page.locator('.album-goal').count() === 1);
+if (process.env.SHOTS) { await page.waitForTimeout(2600); await page.screenshot({ path: process.env.SHOTS + '/goal.png' }); }
+await page.reload();
+await openBook('pets');
+
 // a preview build of the album shows it half full and saves nothing
 await close();
 const kept = await page.evaluate(() => localStorage.getItem('rowdy.album'));

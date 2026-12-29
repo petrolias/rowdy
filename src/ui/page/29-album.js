@@ -11,6 +11,10 @@
     var byLetter = ((Scenes && Scenes.GROUPS) || []).filter(function (g) { return g.abc; }).map(function (g) { return g.id; });
     return {
       storage: storage, el: el, button: button, closeX: closeX,
+      sound: function (name) { Sound.play(name); },
+      over: function () { return $('sheet'); },
+      changed: albumDot,
+      play: albumPlay,
       sheet: function (opener) { openSheet({ type: 'album', opener: opener }); return $('sheetCard'); },
       compare: function (a, b) { return Lang.tr(a).localeCompare(Lang.tr(b), Lang.current()); },
       world: function () {
@@ -50,9 +54,40 @@
 
   function openAlbum(opener) { AlbumScreen.open(albumNow(), opener); }
 
+  // the button under a missing sticker: start the very game that wins it
+  function albumPlay(kind, id) {
+    closeSheet();
+    if (kind === 'friend') {
+      var cast = settings.cast.slice(), was = cast.indexOf(id);
+      if (was >= 0) cast[was] = cast[0];
+      cast[0] = id;
+      settings.cast = cast;
+    } else settings.theme = id;
+    playNow();
+  }
+
+  // the yellow dot on Home's button while something in the album was not looked at yet
+  function albumDot() {
+    var host = albumNow(), fresh = Album.read(host.storage).fresh;
+    $('openAlbum').classList.toggle('has-new', Object.keys(fresh).some(function (id) { return fresh[id].length; }));
+  }
+
+  // told every time the game changes screen
+  function albumScreen(name) {
+    AlbumScreen.goal(albumNow(), name === 'ready' && session ? session.place : null);
+    if (name !== 'matchEnd') AlbumScreen.close();
+    albumDot();
+  }
+
   // called when a game is finished. The computer collects nothing, and in Link Play each device collects its own
   function albumFinished() {
     var s = session.settings, people = net ? [s.cast[net.me]] : s.cast.slice(0, s.solo ? 1 : session.match.players.length);
     var host = albumNow();
-    AlbumScreen.celebrate(host, Album.finish(host.storage, host.world(), { place: session.place, friends: people }));
+    var world = host.world(), won = Album.finish(host.storage, world, { place: session.place, friends: people });
+    // the reason names the place, or the friend
+    won.forEach(function (w) {
+      w.why = w.book.play === 'place' ? PLACES.filter(function (s) { return s.id === session.place; })[0].name : w.item.name;
+    });
+    AlbumScreen.celebrate(host, won);
+    albumDot();
   }

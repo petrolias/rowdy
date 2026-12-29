@@ -6,8 +6,10 @@
   background: var(--button); color: var(--button-ink); border: 4px solid var(--ink); border-left-width: 14px; border-radius: 6px 16px 16px 6px; box-shadow: 0 6px 0 var(--ink);
 }
 .album .book:active { transform: translateY(6px); box-shadow: none; }
-.album .book .cover { width: 88px; height: 88px; }
-.album .book .cover > svg { display: block; width: 100%; height: 100%; }
+.album .book .cover { position: relative; width: 96px; height: 90px; }
+.album .book .peek { position: absolute; left: 18px; right: 18px; top: 0; height: 60px; }
+.album .book .pages { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; }
+.album .book .cover svg { display: block; width: 100%; height: 100%; }
 .album .book b { font: 400 22px/1.15 var(--display); }
 .album .book .dot { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%; background: #FFD93D; border: 3px solid var(--ink); }
 .album .back { display: block; margin: 0 auto; }
@@ -29,12 +31,42 @@
 .stickers.passport .stuck::after { content: '\2713'; position: absolute; top: -8px; right: -6px; width: 26px; height: 26px; line-height: 20px; text-align: center; font-weight: 700; border-radius: 50%; background: #FFD93D; color: #0E3B32; border: 3px solid var(--ink); }
 .stickers.passport .empty b { opacity: .7; }
 .stickers .fresh .art { animation: sticker-in .7s ease-out 2; }
-.album-won { position: fixed; z-index: 30; left: 50%; top: max(8px, env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: max-content; max-width: 94vw; padding: 8px 12px;
-  text-align: center; pointer-events: none; background: #FFD93D; color: #0E3B32; border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink); }
-.album-won p { margin: 0 0 6px; font: 400 22px/1.15 var(--display); }
-.album-won .stickers { display: flex; justify-content: center; gap: 10px; }
-.album-won li { width: 84px; }
-.album-won .stuck .art { animation: sticker-in .7s ease-out; }
-.album-won b { font-size: 12px; }
 @keyframes sticker-in { 0% { transform: scale(1.8) rotate(-12deg); } 70% { transform: scale(.92) rotate(3deg); } 100% { transform: scale(1) rotate(-2deg); } }
-@media (prefers-reduced-motion: reduce) { .stickers .fresh .art, .album-won .stuck .art { animation: none; } }
+
+/* a sticker is a button: a won one jumps, a missing one says how to win it */
+.stickers .tap { display: block; width: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.hop { animation: hop .7s; }
+.stickers .stuck .art.hop { animation: hop .7s; }
+/* the one thing to go for, on top of the books */
+.album .goal { display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 2px; padding: 8px 12px; cursor: pointer; text-align: left; color: #0E3B32; background: #FFD93D; border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--ink); }
+.album .goal .art { flex: 0 0 64px; height: 52px; padding: 4px; background: #FFFFFF; border: 3px dashed var(--ink); border-radius: 10px; }
+.album .goal .art > svg, .album-goal .art > svg { display: block; width: 100%; height: 100%; }
+.album .goal .words { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.album .goal .words b { font: 400 20px/1.15 var(--display); }
+.album .goal .go { padding: 6px 12px; font-weight: 700; background: #FFFFFF; border: 3px solid var(--ink); border-radius: 10px; }
+.art.empty.shape > svg, .peek.empty.shape > svg, .big.empty.shape > svg { filter: brightness(0); opacity: .16; }
+.art.empty.grey > svg, .peek.empty.grey > svg, .big.empty.grey > svg { filter: grayscale(1); opacity: .4; }
+/* the card over everything: what was won, or how to win it */
+.album-card { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(14, 59, 50, .75); }
+.album-card .box { width: 100%; max-width: 320px; max-height: 100%; overflow: auto; padding: 14px 16px 18px; text-align: center; background: #FFF4D6; color: #0E3B32; border: 4px solid var(--ink); border-radius: 20px; box-shadow: 0 8px 0 var(--ink); animation: card-in .45s ease-out; }
+.album-card h2 { font: 400 26px/1.15 var(--display); }
+.album-card .big { height: min(170px, 30vh); margin: 10px 0 8px; padding: 10px; background: #FFFFFF; border: 4px solid var(--ink); border-radius: 18px; }
+.album-card .big.stuck { box-shadow: 0 6px 0 var(--ink); transform: rotate(-2deg); }
+.album-card .big.empty { border-style: dashed; }
+.album-card .big > svg { display: block; width: 100%; height: 100%; }
+.album-card .name { display: block; font: 400 24px/1.15 var(--display); }
+.album-card .where { display: flex; justify-content: center; gap: 10px; margin: 4px 0; font-weight: 700; font-size: 14px; }
+.album-card .line { margin: 4px 0 12px; }
+/* before a game: what this place gives */
+.album-goal { position: fixed; z-index: 15; left: 50%; top: max(6px, env(safe-area-inset-top, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 4px 12px; pointer-events: none; color: #0E3B32; background: #FFD93D; border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--ink); }
+.album-goal .gift { width: 40px; height: 40px; animation: hop 1.4s infinite; }
+.album-goal .gift > svg { display: block; width: 100%; height: 100%; }
+.album-goal .art { width: 60px; height: 44px; padding: 3px; background: #FFFFFF; border: 3px dashed var(--ink); border-radius: 10px; }
+.album-goal b { font: 400 30px/1 var(--display); }
+/* something new in the album: a dot on its button on Home */
+#openAlbum { position: relative; }
+#openAlbum.has-new::after { content: ''; position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; border-radius: 50%; background: #FFD93D; border: 3px solid var(--ink); }
+.confetti-bit { position: fixed; z-index: 40; width: 10px; height: 14px; border: 2px solid #0E3B32; pointer-events: none; }
+@keyframes hop { 30% { transform: translateY(-14px) scale(1.06, .94); } 55% { transform: translateY(0) scale(1.08, .9); } 75% { transform: translateY(-5px); } }
+@keyframes card-in { 0% { transform: scale(.4) rotate(-8deg); } 70% { transform: scale(1.04); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .stickers .fresh .art, .stickers .art.hop, .hop, .album-card .box, .album-goal .gift { animation: none; } }
