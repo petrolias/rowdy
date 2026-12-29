@@ -4,7 +4,7 @@ RowdyLang.add('sr', 'Српски', {
   'Who plays?': 'Ко игра?',
   'Where?': 'Где?',
   'Which game?': 'Која игра?',
-  'Which blocks?': 'Које коцке?',
+  'Blocks': 'Коцке',
   '1 player': '1 играч',
   'Turn the screen to fit everybody.': 'Окрени екран да сви стану.',
   'This needs a bigger screen.': 'Потребан је већи екран.',

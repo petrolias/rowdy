@@ -47,6 +47,12 @@ export async function toCards(page, c = {}) {
   // Solo has one game, already marked
   if (c.game || !await page.locator('#step [data-game="solo"]').count()) await page.locator(`[data-game="${c.game || 'battle'}"]`).click();
   if (!c.blocks) return;
-  await page.locator(`[data-blocks="${c.blocks}"]`).click();
+  await setBlocks(page, c.blocks);
   await page.locator('#start').click();
+}
+// which blocks fall is chosen in Settings; the label on the last card leads there
+export async function setBlocks(page, id) {
+  await page.locator('#blocksNote').click();
+  await page.locator(`input[name=blocks][value="${id}"]`).evaluate(e => e.click());
+  await page.locator('#sheetCard [data-act=close]').click();
 }

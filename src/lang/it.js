@@ -4,7 +4,7 @@ RowdyLang.add('it', 'Italiano', {
   'Who plays?': 'Chi gioca?',
   'Where?': 'Dove?',
   'Which game?': 'Quale gioco?',
-  'Which blocks?': 'Quali blocchi?',
+  'Blocks': 'Blocchi',
   '1 player': '1 giocatore',
   'Turn the screen to fit everybody.': 'Gira lo schermo per farci stare tutti.',
   'This needs a bigger screen.': 'Serve uno schermo più grande.',

@@ -1,5 +1,5 @@
 // End-to-end behaviour of screens and controls against the built page. node test/ui-e2e.mjs
-import { chromium, open, root, page_url, toCards } from './ui-lib.mjs';
+import { chromium, open, root, page_url, toCards, setBlocks } from './ui-lib.mjs';
 import { readFileSync } from 'node:fs';
 const b = await chromium.launch();
 let fails = 0, passes = 0;
@@ -297,7 +297,7 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
   await page.waitForTimeout(200);
   ok(await f.evaluate(() => window.__rowdy.state().screen === 'countdown' && !window.__rowdy.state().paused), 'iframe: the countdown, without the focus panel');
   await page.keyboard.press('KeyW'); await page.keyboard.press('ArrowUp');
-  await page.waitForTimeout(3300);
+  await page.waitForTimeout(4200); // the confetti, then 3-2-1
   const s = await f.evaluate(() => window.__rowdy.state());
   ok(s.screen === 'play' && s.match.tick > 10, 'iframe: real time play ' + s.screen + ' ' + s.match.tick);
   await page.screenshot({ path: `${root}shots/ui-iframe.png` });
@@ -422,7 +422,6 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
     ok((await R(page, () => JSON.parse(localStorage.getItem('rowdy.v1')).mode)) === m, `phone: game ${m}`);
   }
   await targets('#cards button');
-  await page.locator('[data-blocks="bricks"]').tap();
   await page.locator('#start').tap();
   ok(await page.locator('#tooSmall').isVisible() && (await page.locator('#smallText').textContent()) === 'Turn your phone sideways' && await page.locator('#turnPic').isVisible(), 'turn prompt');
   await page.screenshot({ path: `${root}shots/v2-ui-turn-390x700.png` });
@@ -634,9 +633,11 @@ for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touc
 {
   const { ctx, page, errs } = await open(b, 390, 700, { touch: true });
   await toCards(page, { game: 'clock' });
-  ok((await page.locator('[data-blocks="bricks"]').getAttribute('aria-pressed')) === 'true', 'blocks default');
+  ok((await page.locator('#blocksNote').textContent()).includes('Rowdy'), 'blocks default');
   await page.screenshot({ path: root + 'shots/v3-setup-390x700.png' });
-  await page.locator('[data-blocks="rowdy"]').tap();
+  await setBlocks(page, 'bricks');
+  ok((await page.locator('#blocksNote').textContent()).includes('Bricks'), 'the label follows Settings');
+  await setBlocks(page, 'rowdy');
   await page.locator('#start').tap();
   ok((await st(page)).match.blocks === 'rowdy', 'all blocks reach the match');
   await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('rowdy.v1')); d.pads = Array(4).fill({ side: 'right', near: 'item', top: 'slam', mid: 'down', big: 'turn' }); localStorage.setItem('rowdy.v1', JSON.stringify(d)); });

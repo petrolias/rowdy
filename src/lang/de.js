@@ -4,7 +4,7 @@ RowdyLang.add('de', 'Deutsch', {
   'Who plays?': 'Wer spielt?',
   'Where?': 'Wo?',
   'Which game?': 'Welches Spiel?',
-  'Which blocks?': 'Welche Steine?',
+  'Blocks': 'Steine',
   '1 player': '1 Spieler',
   'Turn the screen to fit everybody.': 'Dreh den Bildschirm, damit alle Platz haben.',
   'This needs a bigger screen.': 'Dafür braucht es einen größeren Bildschirm.',

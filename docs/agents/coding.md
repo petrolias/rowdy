@@ -5,7 +5,7 @@
 - Every drawing and tune is our own. Heroes, princesses, pirates and monuments are generic or in the public domain.
 
 ## Players
-- Children first: big pictures, few words, one question per screen (the last card asks the game and the blocks together), nothing scary, nothing to buy.
+- Children first: big pictures, few words, one question per screen, nothing scary, nothing to buy.
 - No personal data, nothing loaded from other sites.
 - English is always first in the language list. Every visible word exists in every language.
 

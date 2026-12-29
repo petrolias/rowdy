@@ -34,21 +34,7 @@
   // the n-th block of blocks.json: the little scenes show any three of them
   function block_(n, x, y, s) { return piece_(Engine.PIECES[(n - 1) % Engine.PIECES.length].id, x, y, s); }
 
-  // all the shapes of a choice, laid out in rows
   function blockSet(id) { return Engine.BLOCK_SETS.filter(function (set) { return set.id === id; })[0]; }
-  function blocksPicture(id) {
-    var list = blockSet(id).blocks.map(function (code) { return Engine.PIECES[code - 1]; }), s = 13;
-    var out = '', x = 6, y = 6, row = 0;
-    list.forEach(function (p) {
-      var cells = Engine.cellsOf(p.id, 0), xs = cells.map(function (c) { return c[0]; }), ys = cells.map(function (c) { return c[1]; });
-      var w = (Math.max.apply(null, xs) - Math.min.apply(null, xs) + 1) * s, h = (Math.max.apply(null, ys) - Math.min.apply(null, ys) + 1) * s;
-      if (x + w > 214) { x = 6; y += row + 9; row = 0; }
-      out += piece_(p.id, x, y, s);
-      x += w + 10;
-      row = Math.max(row, h);
-    });
-    return svg_('0 0 220 ' + (list.length > 7 ? 112 : 70), out);
-  }
 
   function window_(x, y, w, h) { return box_(x, y, w, h, '#E4F3EC', 3, 3); }
   function clockFace(cx, cy, r) {

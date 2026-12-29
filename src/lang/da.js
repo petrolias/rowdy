@@ -4,7 +4,7 @@ RowdyLang.add('da', 'Dansk', {
   'Who plays?': 'Hvem spiller?',
   'Where?': 'Hvor?',
   'Which game?': 'Hvilket spil?',
-  'Which blocks?': 'Hvilke klodser?',
+  'Blocks': 'Klodser',
   '1 player': '1 spiller',
   'Turn the screen to fit everybody.': 'Drej skærmen, så alle kan være der.',
   'This needs a bigger screen.': 'Der skal en større skærm til.',

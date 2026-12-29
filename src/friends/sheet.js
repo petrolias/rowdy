@@ -110,6 +110,7 @@
       var list = MODES.filter(function (m) { return !m.alone; });
       if (!list.some(function (m) { return m.id === settings.mode; })) settings.mode = firstGame('rivals');
       matchPicks(card, list, drawFriends, function (id) { settings.mode = id; saveSettings(); drawFriends(); });
+      blocksLabel('p', card);
       var go_ = big('Start now', 'ink', 'go', startFriends);
       go_.disabled = castNow().n < 2;
     } else if (net.view === 'wait') {

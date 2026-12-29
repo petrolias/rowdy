@@ -4,7 +4,7 @@ RowdyLang.add('ro', 'Română', {
   'Who plays?': 'Cine joacă?',
   'Where?': 'Unde?',
   'Which game?': 'Ce joc?',
-  'Which blocks?': 'Ce piese?',
+  'Blocks': 'Piese',
   '1 player': '1 jucător',
   'Turn the screen to fit everybody.': 'Întoarce ecranul ca să încapă toți.',
   'This needs a bigger screen.': 'E nevoie de un ecran mai mare.',

@@ -4,7 +4,7 @@ RowdyLang.add('zh', '简体中文', {
   'Who plays?': '谁来玩？',
   'Where?': '在哪里玩？',
   'Which game?': '玩什么？',
-  'Which blocks?': '用什么方块？',
+  'Blocks': '方块',
   '1 player': '1 人',
   'Turn the screen to fit everybody.': '转一下屏幕，让大家都能放下。',
   'This needs a bigger screen.': '需要更大的屏幕。',

@@ -4,7 +4,7 @@ RowdyLang.add('cs', 'Čeština', {
   'Who plays?': 'Kdo hraje?',
   'Where?': 'Kde?',
   'Which game?': 'Která hra?',
-  'Which blocks?': 'Které kostky?',
+  'Blocks': 'Kostky',
   '1 player': '1 hráč',
   'Turn the screen to fit everybody.': 'Otoč obrazovku, ať se všichni vejdou.',
   'This needs a bigger screen.': 'Je potřeba větší obrazovka.',

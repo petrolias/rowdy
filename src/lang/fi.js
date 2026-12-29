@@ -4,7 +4,7 @@ RowdyLang.add('fi', 'Suomi', {
   'Who plays?': 'Ketkä pelaavat?',
   'Where?': 'Missä?',
   'Which game?': 'Mikä peli?',
-  'Which blocks?': 'Mitkä palikat?',
+  'Blocks': 'Palikat',
   '1 player': '1 pelaaja',
   'Turn the screen to fit everybody.': 'Käännä näyttö, niin kaikki mahtuvat.',
   'This needs a bigger screen.': 'Tähän tarvitaan isompi näyttö.',

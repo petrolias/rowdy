@@ -58,7 +58,6 @@ const howToPlay = async page => {
   await page.locator('[data-place="dummytheme"]').click();
   await page.locator('#next').click();
   await page.locator('[data-game="dummymode"]').click();
-  await page.locator('[data-blocks="rowdy"]').click();
   await page.locator('#start').click();
   await begin(page);
   let s = await state(page);
@@ -104,7 +103,6 @@ const howToPlay = async page => {
   ok(games.length >= 2 && !games.includes('battle'), 'the games ' + games);
   for (const id of games) {
     await page.locator(`[data-game="${id}"]`).click();
-    await page.locator('[data-blocks="bricks"]').click();
     await page.locator('#start').click();
     await begin(page);
     const s = await state(page);

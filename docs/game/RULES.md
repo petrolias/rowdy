@@ -97,9 +97,9 @@ Home has big picture cards, the ways to play and, with them, the album (a card s
 Then come the other cards, with big pictures and a Back button:
 1. **Who plays?** (the table above)
 2. **Where?** The theme, in groups. A tap marks it and **Next** goes on.
-3. **Which game?** The last card: the game (Battle, Beat the clock, Hot potato, Race and Together for two to four people and against the computer; Solo has only Alone, shown on the same card), under it the numbers a game lets the players pick (Race), the blocks (Bricks or Rowdy) and **Start now**. A tap only marks; only Start starts.
+3. **Which game?** The last card: the game (Battle, Beat the clock, Hot potato, Race and Together for two to four people and against the computer; Solo has only Alone, shown on the same card), under it the numbers a game lets the players pick (Race), a label that says which blocks will fall (a tap on it opens Settings) and **Start now**. A tap only marks; only Start starts.
 
-After Start, and after Quick play, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked. Rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.
+After Start, and after Quick play, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked. Which blocks fall (Bricks or Rowdy; Rowdy on a first visit) and the rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.
 
 **The buttons of a card**, for every card there is: a card that leads on has **Next** at its bottom, and the last one **Start** instead. A card you can go back from shows a back arrow, not an X. A card that only closes shows an X.
 
@@ -109,7 +109,7 @@ In Beat the clock a full window puts you out too. In Together, pieces that lock 
 - Home, **Link Play**: one player starts a game, the others join it. No names, no typing, no camera.
 - A game is named by three pictures out of eight. Devices on the same Wi-Fi see it listed; anyone can also tap its three pictures.
 - Each player keeps their own character; if two are the same, the later one gets the next free one.
-- The starter picks the game (Battle, Beat the clock, Hot potato, Race, Together) and the blocks and taps Start now. Their last place and skills count; the game, the blocks and the numbers are on the starter's card, with **Start now**. Nobody joins a match that has started.
+- The starter picks the game (Battle, Beat the clock, Hot potato, Race, Together) and its numbers and taps Start now. Their last place, blocks (from Settings) and skills count. Nobody joins a match that has started.
 - Each device shows its own window big with its buttons and the others small; Together shows the one shared window.
 - There is no pause. Only the starter can ask for a rematch. A guest who leaves is left out; if the starter leaves, the match ends for all.
 

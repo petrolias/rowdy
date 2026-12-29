@@ -76,7 +76,6 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await hit('#sheetCard [data-act=close]');
   for (const sel of ['#waySolo', '#back']) await tap(sel);
   await toCards(page, { game: 'solo' }); // the game card comes before the blocks
-  await tap('[data-blocks="bricks"]');
   await tap('#start');
   const box = await page.locator('.mod.p0 .awning').first().boundingBox().catch(() => null);
   const s = await st(page);

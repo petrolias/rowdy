@@ -4,7 +4,7 @@ RowdyLang.add('ar', 'العربية', {
   'Who plays?': 'من يلعب؟',
   'Where?': 'أين؟',
   'Which game?': 'أي لعبة؟',
-  'Which blocks?': 'أي مكعبات؟',
+  'Blocks': 'المكعبات',
   '1 player': 'لاعب واحد',
   'Turn the screen to fit everybody.': 'أدر الشاشة لتتسع للجميع.',
   'This needs a bigger screen.': 'نحتاج إلى شاشة أكبر.',

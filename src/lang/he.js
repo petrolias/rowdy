@@ -4,7 +4,7 @@ RowdyLang.add('he', 'עברית', {
   'Who plays?': 'מי משחק?',
   'Where?': 'איפה?',
   'Which game?': 'איזה משחק?',
-  'Which blocks?': 'אילו קוביות?',
+  'Blocks': 'קוביות',
   '1 player': 'שחקן 1',
   'Turn the screen to fit everybody.': 'סובבו את המסך כדי שכולם ייכנסו.',
   'This needs a bigger screen.': 'צריך מסך גדול יותר.',

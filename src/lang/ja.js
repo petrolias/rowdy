@@ -4,7 +4,7 @@ RowdyLang.add('ja', '日本語', {
   'Who plays?': 'だれがあそぶ？',
   'Where?': 'どこで？',
   'Which game?': 'どのゲーム？',
-  'Which blocks?': 'どのブロック？',
+  'Blocks': 'ブロック',
   '1 player': '1にん',
   'Turn the screen to fit everybody.': 'みんなが入るように画面を回してね。',
   'This needs a bigger screen.': 'もっと大きい画面がいるよ。',

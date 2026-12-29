@@ -1,4 +1,4 @@
-/* the three cards after Play: who, where, and the last one with the game, the blocks and Start */
+/* the three cards after Play: who, where, and the last one with the game and Start */
 
   /* ================= the cards ================= */
 
@@ -252,7 +252,7 @@
     bar.addEventListener('pointermove', function (e) { if (bar.hasPointerCapture(e.pointerId)) jump(e); });
   }
 
-  /* ---------- 3. the last card: game, blocks, Start ---------- */
+  /* ---------- 3. the last card: game, Start ---------- */
 
   // the game is chosen; true when its rules have not been shown yet
   function takeGame(id) {
@@ -283,7 +283,7 @@
     });
   }
 
-  // the games, their numbers and the blocks: a tap only marks. The last card and Link Play draw it with this
+  // the games and their numbers: a tap only marks. The last card and Link Play draw it with this
   function matchPicks(box, games, redraw, chosen) {
     var grid = el('div', 'picks games', box);
     var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
@@ -292,16 +292,15 @@
       b.setAttribute('data-game', m.id);
     });
     choiceRows(box, now, redraw);
-    var sets = el('div', 'picks blockpicks', box);
-    Engine.BLOCK_SETS.forEach(function (set) {
-      var b = pick(sets, set.id, settings.blocks === set.id, blocksPicture(set.id), set.name, function () {
-        Sound.play('tick');
-        settings.blocks = set.id;
-        saveSettings();
-        redraw();
-      });
-      b.setAttribute('data-blocks', set.id);
-    });
+  }
+
+  // which blocks are dealt is chosen in Settings; the cards only say which
+  function blocksLabel(tag, parent) {
+    var set = blockSet(settings.blocks), node = el(tag, tag === 'button' ? 'btn blocks-note' : 'blocks-note', parent);
+    el('span', '', node, 'Blocks');
+    el('span', '', node, ':');
+    el('b', '', node, set.name);
+    return node;
   }
 
   // one game or many, it is the same card
@@ -311,6 +310,11 @@
       renderSetup();
       if (first) openHowCard(id);
     });
+    var note = blocksLabel('button', box);
+    note.type = 'button';
+    note.id = 'blocksNote';
+    note.setAttribute('data-at', 'blocks');
+    note.addEventListener('click', function () { Sound.unlock(); openSettings(); sheet.opener = note; });
     forward(box, 'start', 'Start now', function () {
       // a game that was marked already and never tapped is explained before its first start
       if (takeGame(settings.mode)) openHowCard(settings.mode, playNow); else playNow();
