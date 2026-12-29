@@ -1,8 +1,8 @@
-/* the four cards after Play, one question on each: who, where, which game, which blocks */
+/* the three cards after Play: who, where, and the last one with the game, the blocks and Start */
 
   /* ================= the cards ================= */
 
-  var ASK = ['Who plays?', 'Where?', 'Which game?', 'Which blocks?'];
+  var ASK = ['Who plays?', 'Where?', 'Which game?'];
 
   function renderCard() {
     var step = view.step, box = $('step');
@@ -14,13 +14,13 @@
     var at = box.contains(document.activeElement) ? document.activeElement.getAttribute('data-at') : null;
     box.textContent = '';
     box.className = 'step' + step;
-    setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
+    setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
     var dots = $('dots');
     dots.textContent = '';
     var cards = cardsNow();
     cards.forEach(function (c) { el('i', c === step ? 'on' : '', dots); });
     ariaLabel(dots, 'Question ' + (cards.indexOf(step) + 1) + ' of ' + cards.length);
-    [whoCard, whereCard, gameCard, blocksCard][step](box);
+    [whoCard, whereCard, lastCard][step](box);
     if (at) {
       var again = box.querySelector('[data-at="' + at + '"]');
       if (again) again.focus({ preventScroll: true });
@@ -36,6 +36,15 @@
     pic.innerHTML = picture;
     if (name) el('b', '', b, name);
     b.addEventListener('click', function () { Sound.unlock(); fn(b); });
+    return b;
+  }
+
+  // the button under a card: Next, and Start on the last one. It stays in sight while the card scrolls
+  function forward(box, at, label, fn) {
+    var b = button('btn ink big forward', box, label);
+    b.id = at;
+    b.setAttribute('data-at', at);
+    b.addEventListener('click', function () { Sound.unlock(); Sound.play('ready'); fn(); });
     return b;
   }
 
@@ -85,10 +94,7 @@
         b.setAttribute('data-cpu', level);
       });
     }
-    var next = button('btn ink big', box, 'Next');
-    next.id = 'next';
-    next.setAttribute('data-at', 'next');
-    next.addEventListener('click', function () { Sound.unlock(); Sound.play('ready'); go(1); });
+    forward(box, 'next', 'Next', function () { go(1); });
   }
 
   function seatCard(parent, p) {
@@ -155,7 +161,9 @@
     applyLook();
     parade(id);
     tasteMusic(currentPlace());
-    go(2);
+    var top = $('setup').scrollTop;
+    renderSetup();
+    $('setup').scrollTop = top;
   }
 
   function whereCard(box) {
@@ -182,6 +190,7 @@
       var b = pick(grid, s.id, settings.theme === s.id, Scenes.picture(s.id), s.name, function () { choosePlace(s.id); });
       b.setAttribute('data-place', s.id);
     });
+    forward(box, 'next', 'Next', function () { go(2); });
     if (tab.abc) letterBar(box, grid, tab);
     tellModules('places');
   }
@@ -243,7 +252,7 @@
     bar.addEventListener('pointermove', function (e) { if (bar.hasPointerCapture(e.pointerId)) jump(e); });
   }
 
-  /* ---------- 3. which game ---------- */
+  /* ---------- 3. the last card: game, blocks, Start ---------- */
 
   // the game is chosen; true when its rules have not been shown yet
   function takeGame(id) {
@@ -253,22 +262,6 @@
     saveSettings();
     return first;
   }
-
-  function gameCard(box) {
-    var grid = el('div', 'picks games', box), games = gamesNow();
-    var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
-    games.forEach(function (m) {
-      var b = pick(grid, m.id, now === m.id, gamePicture(m.id), m.name, function () {
-        var first = takeGame(m.id);
-        Sound.play('ready');
-        go(3);
-        if (first) openHowCard(m.id);
-      });
-      b.setAttribute('data-game', m.id);
-    });
-  }
-
-  /* ---------- 4. which blocks ---------- */
 
   // the numbers a game lets the players pick, one row each; what is marked is used when nothing is touched
   function choiceRows(parent, mode, redraw) {
@@ -290,14 +283,36 @@
     });
   }
 
-  function blocksCard(box) {
-    choiceRows(box, settings.mode, renderSetup);
-    var grid = el('div', 'picks blockpicks', box);
+  // the games, their numbers and the blocks: a tap only marks. The last card and Link Play draw it with this
+  function matchPicks(box, games, redraw, chosen) {
+    var grid = el('div', 'picks games', box);
+    var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
+    games.forEach(function (m) {
+      var b = pick(grid, m.id, now === m.id, gamePicture(m.id), m.name, function () { Sound.play('tick'); chosen(m.id); });
+      b.setAttribute('data-game', m.id);
+    });
+    choiceRows(box, now, redraw);
+    var sets = el('div', 'picks blockpicks', box);
     Engine.BLOCK_SETS.forEach(function (set) {
-      var b = pick(grid, set.id, settings.blocks === set.id, blocksPicture(set.id), set.name, function () {
+      var b = pick(sets, set.id, settings.blocks === set.id, blocksPicture(set.id), set.name, function () {
+        Sound.play('tick');
         settings.blocks = set.id;
-        playNow();
+        saveSettings();
+        redraw();
       });
       b.setAttribute('data-blocks', set.id);
+    });
+  }
+
+  // one game or many, it is the same card
+  function lastCard(box) {
+    matchPicks(box, gamesNow(), renderSetup, function (id) {
+      var first = takeGame(id);
+      renderSetup();
+      if (first) openHowCard(id);
+    });
+    forward(box, 'start', 'Start now', function () {
+      // a game that was marked already and never tapped is explained before its first start
+      if (takeGame(settings.mode)) openHowCard(settings.mode, playNow); else playNow();
     });
   }

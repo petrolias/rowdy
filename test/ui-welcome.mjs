@@ -1,4 +1,4 @@
-// The theme says hello: the crossing pet, the welcome before a match, company in the window, and the music.
+// The theme's pet and the start: the crossing pet, the confetti before a match, company in a waiting window, and the music.
 import { chromium, page_url, toCards } from './ui-lib.mjs';
 let pass = 0, fail = 0;
 const ok = (v, what) => { if (v) pass++; else { fail++; console.log('FAIL', what); } };
@@ -8,7 +8,7 @@ async function open(w, h, opts = {}) {
   const page = await ctx.newPage(), errs = [];
   page.on('console', m => { if (/error|warning/.test(m.type())) errs.push(m.text()); });
   page.on('pageerror', e => errs.push(e.message));
-  await page.addInitScript(() => { window.__ROWDY_TEST__ = true; window.__ROWDY_HELLO__ = true; });
+  await page.addInitScript(() => { window.__ROWDY_TEST__ = true; });
   await page.goto(page_url); await page.waitForTimeout(120);
   return { ctx, page, errs };
 }
@@ -28,19 +28,17 @@ for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, tr
     ok(await shown(page, 'parade') && got.pets === 1, `${w} ${id}: one pet crosses`);
     ok(got.wide, `${w} ${id}: the page does not get wider`);
     ok((await tune(page))?.id === id, `${w} ${id}: a taste of its tune`);
-    await page.click('#back');
   }
   await page.waitForTimeout(2700);
   ok(!(await shown(page, 'parade')), `${w}: the pet leaves`);
   await page.click('#back'); await page.click('#back');
-  // the welcome ends by itself, and nobody is ready because of it
-  await toCards(page, { players: 2, blocks: 'bricks' }); await page.waitForTimeout(400);
-  ok(await shown(page, 'hello'), `${w}: welcome is up`);
-  ok(await page.evaluate(() => document.querySelectorAll('#hello .hello-crew .face').length === 2 && !!document.querySelector('#hello .hello-name').textContent), `${w}: name and players`);
-  ok(await page.evaluate(() => { const r = document.querySelector('.hello-name').getBoundingClientRect(); return r.left >= -2 && r.right <= innerWidth + 2 && r.top >= -2; }), `${w}: the name fits`);
-  await page.waitForTimeout(3200);
-  ok(!(await shown(page, 'hello')), `${w}: welcome is over`);
-  ok((await page.evaluate(() => __rowdy.state().screen)) === 'ready', `${w}: waiting for the players`);
+  // Start: confetti, then the countdown; no ready window and no welcome
+  await toCards(page, { players: 2, blocks: 'bricks' }); await page.waitForTimeout(150);
+  const start = await page.evaluate(() => ({ screen: __rowdy.state().screen, bits: document.querySelectorAll('.fx-confetti').length, hello: !!document.getElementById('hello'),
+    count: [...document.querySelectorAll('.count')].some(e => e.offsetParent) }));
+  ok(start.screen === 'countdown' && start.bits > 0 && !start.hello && !start.count, `${w}: confetti before the 3 ${JSON.stringify(start)}`);
+  // the window that waits for its players is the one a reload of a match shows
+  await page.evaluate(() => __rowdy.start()); await page.waitForTimeout(600);
   const c = await page.evaluate(() => [...document.querySelectorAll('.mod')].map(m => {
     const w = m.querySelector('.win').getBoundingClientRect(), k = m.querySelector('.company'), r = k.getBoundingClientRect(), s = m.querySelector('.shutter').getBoundingClientRect();
     return { in: r.left >= w.left - 4 && r.right <= w.right + 4 && r.bottom <= w.bottom + 4, clear: r.top >= s.bottom - 4 || getComputedStyle(k).display === 'none', who: !!k.querySelector('.w-who svg'), pet: !!k.querySelector('.w-pet svg') };
@@ -50,12 +48,9 @@ for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, tr
   ok(errs.length === 0, `${w}: no errors ${errs}`);
   await ctx.close();
 }
-{ // a key ends the welcome and does nothing else
+{ // getting ready, the match and its music
   const { ctx, page, errs } = await open(1280, 720);
-  await toCards(page, { players: 2, blocks: 'bricks' }); await page.waitForTimeout(500);
-  await page.keyboard.press('KeyW'); await page.waitForTimeout(650);
-  ok(!(await shown(page, 'hello')), 'a key ends the welcome');
-  ok(!(await page.evaluate(() => document.querySelector('.p0 .shutter').classList.contains('ready'))), 'that key does not make anybody ready');
+  await toCards(page, { players: 2, blocks: 'bricks' }); await page.evaluate(() => __rowdy.start()); await page.waitForTimeout(500);
   await page.keyboard.press('KeyW'); await page.waitForTimeout(150);
   ok(await page.evaluate(() => document.querySelector('.p0 .shutter').classList.contains('ready') && document.querySelector('.p0 .company').classList.contains('yay')), 'ready: the pet jumps');
   await page.keyboard.press('ArrowUp');
@@ -87,11 +82,12 @@ for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, tr
   const { ctx, page, errs } = await open(1280, 720, { calm: true });
   await toCards(page, { place: 'castle' }); await page.waitForTimeout(80);
   ok(!(await shown(page, 'parade')), 'calm: no crossing pet');
-  await page.click('[data-game=battle]'); await page.click('[data-blocks=bricks]'); await page.waitForTimeout(300);
+  await page.click('[data-game=battle]'); await page.click('[data-blocks=bricks]'); await page.click('#start'); await page.waitForTimeout(150);
+  ok(await page.evaluate(() => !document.querySelector('.fx-confetti') && [...document.querySelectorAll('.count')].some(e => e.offsetParent)), 'calm: no confetti, the 3 at once');
+  await page.waitForTimeout(150);
   const moving = await page.evaluate(() => document.getAnimations().filter(x => x.playState === 'running').map(x => x.effect.target.className.baseVal ?? x.effect.target.className));
-  ok(moving.length === 0, 'calm: nothing moves in the welcome ' + moving);
-  await page.waitForTimeout(1400);
-  ok(!(await shown(page, 'hello')), 'calm: a short welcome'); ok(errs.length === 0, 'no errors ' + errs);
+  ok(moving.length === 0, 'calm: nothing moves at the start ' + moving);
+  ok(errs.length === 0, 'no errors ' + errs);
   await ctx.close();
 }
 console.log(`ui-welcome: ${pass} passed, ${fail} failed`);

@@ -26,7 +26,7 @@ for (const [w, h, touch] of [[390, 700, true], [1280, 800, false], [844, 390, tr
     await page.click('#openInfo'); out = out.concat(await views()); await page.keyboard.press('Escape');
     await page.click('#openHow'); out = out.concat(await views()); await page.click('[data-how=boomerang]'); out = out.concat(await views()); await page.keyboard.press('Escape');
     await page.click('#wayCpu'); out = out.concat(await views()); await page.click('#next'); out = out.concat(await views());
-    await page.click('.pick[data-place=city]'); out = out.concat(await views()); await page.click('[data-game=battle]'); out = out.concat(await views());
+    await page.click('.pick[data-place=city]'); await page.click('#next'); out = out.concat(await views()); await page.click('[data-game=battle]'); out = out.concat(await views());
     await page.click('#back'); await page.click('#back'); await page.click('#back'); await page.click('#back');
     ok(!out.length, tag + code + ' too long: ' + out.join(' | '));
     if (code !== 'en') {

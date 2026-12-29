@@ -29,6 +29,7 @@
     openFriendsStage(friendsStage(shared));
     newRound();
     startCountdown();
+    celebrate();
     relayout(true);
   }
 
@@ -62,7 +63,8 @@
     if (!net || !net.seat || !d) return;
     if (d.k === 'f') { if (net.playing) net.frames.push.apply(net.frames, d.f); return; }
     if (d.k !== 'round') return;
-    if (!net.playing) {
+    var opening = !net.playing;
+    if (opening) {
       net.playing = true;
       closeSheet();
       openFriendsStage(friendsStage(d.s));
@@ -75,6 +77,7 @@
     session.scores = d.scores.slice();
     newRound();
     startCountdown();
+    if (opening) celebrate();
     relayout(true);
   }
 

@@ -1,8 +1,7 @@
-/* ---------- the theme says hello ----------
+/* ---------- the theme's pet and the dance ----------
    .pet crosses the screen in its own way; --beat is half a bar of the theme's tune, so the whole street dances in time. */
-#parade, #hello { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
-#hello { z-index: 30; pointer-events: auto; background: var(--wall); }
-#parade[hidden], #hello[hidden] { display: none; }
+#parade { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+#parade[hidden] { display: none; }
 .pet { position: absolute; left: 0; width: clamp(120px, 26vmin, 210px); pointer-events: none; }
 .pet > svg { display: block; width: 100%; height: auto; overflow: visible; }
 .pet { top: 34%; animation: pet-go 2.3s linear both; }
@@ -43,23 +42,6 @@
 @keyframes lv-bob { from { transform: translateY(-5%); } to { transform: translateY(6%); } }
 @keyframes lv-dance { from { transform: rotate(-3deg) scale(1.03, .95); } to { transform: rotate(3deg) scale(.98, 1.05); } }
 
-.hello-back, .hello-back > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-#hello > .pet { top: 40%; animation-delay: .25s; }
-#hello > .pet.mv-drive, #hello > .pet.mv-hop { top: auto; bottom: 1%; }
-.hello-name {
-  position: absolute; left: 4%; right: 4%; top: 14%; text-align: center; color: #FFFFFF; font: 400 clamp(40px, 13vmin, 100px)/1.05 var(--display);
-  -webkit-text-stroke: .16em var(--ink); paint-order: stroke fill; stroke-linejoin: round; animation: hello-name .6s cubic-bezier(.3, 1.7, .5, 1) both;
-}
-@keyframes hello-name { from { transform: translateY(-160%) rotate(-6deg) scale(.7); } to { transform: rotate(-2deg); } }
-.hello-crew { position: absolute; left: 0; right: 0; bottom: 6%; display: flex; justify-content: center; gap: 2vmin; }
-.hello-crew .face { width: clamp(92px, 34vmin, 250px); animation: hello-in .5s calc(var(--i) * .13s) cubic-bezier(.3, 1.5, .5, 1) both; }
-.hello-crew:has(.face:nth-child(3)) .face { width: clamp(76px, 22vmin, 190px); }
-.hello-crew .face > svg { display: block; width: 100%; overflow: visible; }
-.hello-crew .perform .fig { animation-delay: .55s; }
-@keyframes hello-in { from { transform: translateY(150%); } to { transform: none; } }
-#hello.leave { animation: hello-out .44s ease-in both; pointer-events: none; }
-@keyframes hello-out { to { transform: translateY(-104%); } }
-
 /* ---------- waiting in the window ---------- */
 .company { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; transition: transform .28s ease-in, visibility 0s .28s; }
 .company.gone { transform: translateY(105%); visibility: hidden; }
@@ -81,6 +63,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lv-spin, .lv-flap, .lv-wag, .lv-bob, .lv-dance { animation: none !important; }
-  .pet, .pet *, .w-pet *, .company, .hello-name, .hello-crew *, #hello, #hello *, .place-card.yay * { animation: none !important; transition: none !important; }
-  #hello > .pet { left: 50%; margin-left: -80px; top: auto; bottom: 2%; }
+  .pet, .pet *, .w-pet *, .company, .place-card.yay * { animation: none !important; transition: none !important; }
 }

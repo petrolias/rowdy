@@ -57,18 +57,18 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   ok(await at() === 'V' && await page.locator('.abc b').isVisible() && await page.locator('.abc b').textContent() === 'V', tag + ' a slide shows the letter big');
   await page.mouse.up();
   ok(await page.locator('.abc b').isHidden() && await at() === 'V', tag + ' the big letter goes, the mark stays');
-  await page.click('[data-tab=cute]'); await page.click('[data-place=candy]');
+  await page.click('[data-tab=cute]'); await page.click('[data-place=candy]'); await page.click('#next');
   ok(await page.locator('[data-game]').count() === 5, tag + ' Together with two');
   await looksRight(page, tag + ' game');
   await page.click('[data-game=coop]');
   await looksRight(page, tag + ' blocks');
   ok(await page.locator('[data-blocks]').count() === 2, tag + ' two kinds of blocks');
-  await page.click('#back'); await page.click('#back'); await page.click('#back');
-  await page.click('[data-players="3"]'); await page.click('#next'); await page.click('[data-place=tour]');
+  await page.click('#back'); await page.click('#back');
+  await page.click('[data-players="3"]'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
   ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, tag + ' Together with three');
-  await page.click('[data-game=coop]'); await page.click('[data-blocks=rowdy]');
+  await page.click('[data-game=coop]'); await page.click('[data-blocks=rowdy]'); await page.click('#start');
   const s = await state(page);
-  ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.blocks === 'rowdy' && s.match.players.length === 3 && s.match.shared.cols === 21 && s.settings.theme === 'tour', tag + ' the cards start Together for three');
+  ok(s.screen === 'countdown' && s.match.mode === 'coop' && s.match.blocks === 'rowdy' && s.match.players.length === 3 && s.match.shared.cols === 21 && s.settings.theme === 'tour', tag + ' the cards start Together for three');
   ok(!errs.length, tag + ' errors ' + errs);
   await ctx.close();
 }
@@ -85,22 +85,22 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 
 { // one person with no computer plays only Alone; Together for four
   const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
-  await page.click('#waySolo'); await page.click('#next'); await page.click('[data-place=tour]');
-  ok(await page.locator('[data-game]').count() === 0 && await page.locator('[data-blocks=bricks]').count() === 1 &&
-    await page.locator('#dots i').count() === 3, 'Solo passes over the card of its only game');
+  await page.click('#waySolo'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
+  ok(await page.locator('[data-game]').count() === 1 && await page.locator('[data-blocks=bricks]').count() === 1 &&
+    await page.locator('#start').count() === 1 && await page.locator('#dots i').count() === 3, 'Solo gets the same card, with its one game');
   await page.click('#back');
-  ok(await page.locator('[data-place=tour]').count() === 1, 'Back from the blocks goes to the places');
-  await page.click('[data-place=tour]'); await page.click('[data-blocks=bricks]');
+  ok(await page.locator('[data-place=tour]').count() === 1, 'Back from the last card goes to the places');
+  await page.click('#next'); await page.click('[data-blocks=bricks]'); await page.click('#start');
   let s = await state(page);
-  ok(s.screen === 'ready' && s.match.mode === 'solo' && s.match.players.length === 1, 'Alone starts');
+  ok(s.screen === 'countdown' && s.match.mode === 'solo' && s.match.players.length === 1, 'Alone starts');
   await page.reload(); await page.waitForTimeout(150);
   await page.click('#wayParty'); await page.click('[data-players="4"]');
   const off = () => page.evaluate(() => { const r = [...document.querySelectorAll('#step [data-players]')].map(e => e.getBoundingClientRect()), w = document.documentElement.clientWidth; return Math.abs(r[0].left - (w - r[r.length - 1].right)); });
-  ok(await off() < 3, 'Party Play: the row of 2, 3 and 4 is in the middle ' + await off()); await page.click('#next'); await page.click('[data-place=tour]');
+  ok(await off() < 3, 'Party Play: the row of 2, 3 and 4 is in the middle ' + await off()); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
   ok(await page.locator('[data-game=coop]').count() === 1, 'Together with four');
-  await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]');
+  await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]'); await page.click('#start');
   s = await state(page);
-  ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.players.length === 4 && s.match.shared.cols === 28, 'Together for four starts');
+  ok(s.screen === 'countdown' && s.match.mode === 'coop' && s.match.players.length === 4 && s.match.shared.cols === 28, 'Together for four starts');
   ok(!errs.length, 'errors ' + errs);
   await ctx.close();
 }
@@ -109,16 +109,15 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
   await page.click('#openSettings'); await page.locator('input[name=kind][value=touch]').evaluate(e => e.click()); await page.click('#sheetCard [data-act=close]');
   await page.click('#wayParty'); await page.click('[data-players="4"]'); await page.click('#back'); // four were here before
-  await page.click('#wayCpu'); await page.click('#next'); await page.click('[data-place=tour]');
+  await page.click('#wayCpu'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
   ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, 'Together against the computer');
-  await page.click('[data-game=coop]'); await page.click('#back'); await page.click('#back'); await page.click('#back');
-  await page.click('[data-cpu=hard]'); await page.click('#next'); await page.click('[data-place=tour]');
+  await page.click('[data-game=coop]'); await page.click('#back'); await page.click('#back');
+  await page.click('[data-cpu=hard]'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
   ok(await page.locator('[data-game=coop]').getAttribute('aria-pressed') === 'true', 'a new level keeps Together');
-  await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]');
+  await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]'); await page.click('#start');
   let s = await state(page);
-  ok(s.screen === 'ready' && s.settings.solo && s.match.mode === 'coop' && s.match.players.length === 2 && s.match.shared.cols === 14, 'you and the computer share one window ' + JSON.stringify([s.screen, s.match.players.length, s.match.shared?.cols]));
+  ok(s.screen === 'countdown' && s.settings.solo && s.match.mode === 'coop' && s.match.players.length === 2 && s.match.shared.cols === 14, 'you and the computer share one window ' + JSON.stringify([s.screen, s.match.players.length, s.match.shared?.cols]));
   await page.evaluate(() => { const r = window.__rowdy; r.manual(true); });
-  await page.locator('.mod.p0 .turn').tap();
   await page.evaluate(() => window.__rowdy.tick(1500));
   s = await state(page);
   ok(s.screen === 'play' && s.match.players[1].stats.pieces > 0 && await page.locator('.mod.cpu button:visible').count() === 0, 'the computer plays its own pieces');
@@ -134,9 +133,9 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 { // keyboard: Enter all the way, Escape back, choices remembered
   const { ctx, page, errs } = await open(b, 1280, 720);
   await page.locator('#wayCpu').focus();
-  for (let i = 0; i < 5; i++) await page.keyboard.press('Enter');
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Enter');
   const s = await state(page);
-  ok(s.screen === 'ready' && s.settings.solo && s.settings.cpu === 'easy' && s.match.mode === 'battle' && s.match.blocks === 'bricks' && s.settings.theme === 'city', 'Enter, Enter, Enter plays the first choices ' + JSON.stringify([s.screen, s.match?.mode]));
+  ok(s.screen === 'countdown' && s.settings.solo && s.settings.cpu === 'easy' && s.match.mode === 'battle' && s.match.blocks === 'bricks' && s.settings.theme === 'city', 'Enter, Enter, Enter plays the first choices ' + JSON.stringify([s.screen, s.match?.mode]));
   await page.reload(); await page.waitForTimeout(150);
   await page.click('#wayCpu'); await page.keyboard.press('Escape');
   ok(await shown(page, '#home'), 'Escape goes back');
@@ -157,7 +156,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.reload(); await page.waitForTimeout(150);
   await toCards(page, { place: 'xmas' });
   ok(await page.locator('[data-game=battle]').getAttribute('aria-pressed') === 'true', 'an old game becomes Battle');
-  await page.click('#back'); await page.click('#back'); await page.click('#back');
+  await page.click('#back'); await page.click('#back');
   await page.click('#openSettings'); await looksRight(page, 'settings');
   await page.locator('input[name=kind][value=touch]').evaluate(e => e.click());
   ok(await page.locator('input[name=lives]').count() === 0, 'no hearts to choose');
@@ -215,8 +214,8 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   ok(await shown(page, '.card.how') && await page.locator('#sheetTitle').textContent() === 'Beat the clock', tag + ' first time card');
   await looksRight(page, tag + ' first time');
   await page.click('.card.how [data-act=close]');
-  ok(await shown(page, '[data-blocks=bricks]'), tag + ' closing the first time card leads on');
-  await page.click('#back'); await page.click('[data-game=clock]');
+  ok(await shown(page, '[data-blocks=bricks]'), tag + ' closing the first time card leads back to the card');
+  await page.click('#back'); await page.click('#next'); await page.click('[data-game=clock]');
   ok(!(await shown(page, '#sheet')), tag + ' only the first time');
   ok(!errs.length, tag + ' errors ' + errs);
   await ctx.close();
@@ -233,7 +232,7 @@ for (const junk of ['{', 'null', '7', '"x"', '[]', '{"players":99,"mode":"x","ro
   await page.goto(page_url);
   await toCards(page, { blocks: 'bricks' });
   const s = await state(page);
-  ok(s.screen === 'ready' && s.settings.solo && s.match.mode === 'battle' && !errs.length, `storage ${junk}: ${s.screen} ${errs}`);
+  ok(s.screen === 'countdown' && s.settings.solo && s.match.mode === 'battle' && !errs.length, `storage ${junk}: ${s.screen} ${errs}`);
   await ctx.close();
 }
 { // impatient fingers

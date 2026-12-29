@@ -49,7 +49,7 @@ One entry per skill: `bomb`, `rush`, `cloud`, `press`, `boomerang`, `clock`. Whi
 | `winPoints` | points for winning |
 
 ## `blockSets`: which blocks are dealt
-One entry per choice of the "Which blocks?" card; the key is its id (`bricks`, `rowdy`). The first one is the choice of a first visit.
+One entry per choice of blocks on the last card; the key is its id (`bricks`, `rowdy`). The first one is the choice of a first visit.
 
 | Key | Meaning |
 |---|---|

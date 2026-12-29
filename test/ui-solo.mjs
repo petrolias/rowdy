@@ -77,6 +77,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   for (const sel of ['#waySolo', '#back']) await tap(sel);
   await toCards(page, { game: 'solo' }); // the game card comes before the blocks
   await tap('[data-blocks="bricks"]');
+  await tap('#start');
   const box = await page.locator('.mod.p0 .awning').first().boundingBox().catch(() => null);
   const s = await st(page);
   ok(s.settings.kind === 'touch' && s.match.players.length === 1 && box && Math.abs(box.x + box.width / 2 - 225) < 30 && box.width > 200, 'alone, big and in the middle: ' + JSON.stringify([s.match.players.length, box]));

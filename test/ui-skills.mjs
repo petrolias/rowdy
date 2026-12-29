@@ -50,8 +50,8 @@ for (const [w, h, touch, lang] of [[390, 700, true, 'en'], [1280, 720, false, 'e
   ok((await state(page)).screen === 'setup', tag + ' the game has not started yet');
   await page.screenshot({ path: `/tmp/h/skills-before-${w}.png` });
   await page.locator('.card.skills [data-act=close]').click();
-  ok((await state(page)).screen === 'ready', tag + ' then the game is ready to start');
-  await page.evaluate(() => { document.querySelector('#bar .start').dispatchEvent(new MouseEvent('click', { detail: 0 })); __rowdy.tick(200); });
+  ok((await state(page)).screen === 'countdown', tag + ' then the game starts');
+  await page.evaluate(() => { __rowdy.tick(260); });
   await win(page, 0, ['rush', 'cloud']);
   await useBomb(page);
   ok(!(await state(page)).paused && await page.locator('.card.skill').count() === 0, tag + ' no card in the middle of a game');

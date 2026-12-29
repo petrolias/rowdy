@@ -47,7 +47,6 @@
       }
     });
     onPress($('tooSmall').querySelector('button'), quit);
-    $('hello').addEventListener('pointerdown', function (e) { e.preventDefault(); Sound.unlock(); endHello(); });
 
     window.addEventListener('blur', function () {
       swallowUp = null;
