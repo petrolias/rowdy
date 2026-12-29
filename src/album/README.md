@@ -3,7 +3,7 @@
 A module of its own (issue #133). The game plays without knowing what is in it. How it looks and why, and the stories still open: [DESIGN.md](DESIGN.md).
 
 ## How it works for the player
-The book button on Home opens three books, and says how many of all were found. A finished game shows a card for each new sticker: what it is, which book, how many are in it now and why it was won. A tap on a sticker you have makes it jump, with confetti; a tap on a shadow says how to win it and can start that game. The top of the album names the next goal. Before a game, a gift and a shadow show what the place gives. The button on Home has a dot while something is new. In a book, what was collected is in colour and the rest is a shadow. A new sticker hops in its book the first time it is opened, and its cover has a yellow dot until then.
+The book button on Home opens three books and says how many of all were found. A tap on a sticker you have opens it big; a shadow wiggles and says how to win it. The pet or country of a place still to be won walks along a small road on the awning of the player's window during the game, a step for every row cleared; at the end of it (`rowsToWinEarly`) it is won there and then. A finished game wins it too, and the friends. After the game each new sticker gets a card that says what it is and why, and the last one flies into the album's button. Confetti for every win and every book opened.
 
 | Book | A sticker is | Won by |
 |---|---|---|
@@ -18,12 +18,13 @@ Win or lose counts. A game left early gives nothing. The computer collects nothi
 ## The parts
 | File | What it is | Touches the page |
 |---|---|---|
-| `album.js` | the books' list, what a game wins, what is kept | no |
-| `books/<nn>-<id>.js` | one book each: cover, items, what a game earns | no |
-| `art.js` | the button on Home | no |
-| `screen.js` | the bookcase, one book, the new stickers | yes, through the host |
+| `album.json` | the settings and the books | no |
+| `album.js` | what a game wins, what is kept | no |
+| `art.js` | the button, and the covers a book can name | no |
+| `screen.js` | the books, one book, the road, the cards | yes, through the host |
 | `album.css` | the look | |
 | `words.json` | the words only the album says, in every language | |
+| `RULES.md`, `DESIGN.md` | its rules; its look, choices and next stories | |
 
 ```mermaid
 flowchart LR
@@ -34,12 +35,12 @@ flowchart LR
 ```
 
 ## The seam
-`src/ui/page/29-album.js` is the one file that knows both sides. The rest of the game calls only `openAlbum(button)`, `albumScreen(name)` when the screen changes, and `albumFinished()`. The album is handed:
+`src/ui/page/29-album.js` is the one file that knows both sides. The rest of the game calls only `openAlbum(button)`, `albumScreen(name)` when the screen changes, `albumRows()` when rows clear, and `albumFinished()`. The album is handed:
 - a **world**: `places` (`id, name, country, picture(), pet()`) and `friends` (`id, name, figure()`);
-- a **host**: `storage, el, button, closeX, sheet(opener), over(), compare(a, b), world(), sound(name), changed(), play(kind, id)`;
+- a **host**: `storage, el, button, closeX, setText, sheet(opener), over(), compare(a, b), world(), sound(name), changed()` and the effects `confetti, balloons, hop, wiggle, popIn, fly`, which are the app's own ([src/effects](../effects/README.md)): the album draws none;
 - a **finished game**: `{ place, friends: [ids] }`.
 
-Nothing in `src/album/` may name `RowdyEngine`, `RowdyScenes`, `RowdyCast` or another part of the game, and `album.js` and the books never touch the page. `tools/guard.mjs` checks both. So the logic runs in node: `test/album.test.mjs`. In the page: `test/ui-album.mjs`.
+Nothing in `src/album/` may name `RowdyEngine`, `RowdyScenes`, `RowdyCast` or another part of the game, and `album.js` never touches the page. `tools/guard.mjs` checks both. So the logic runs in node: `test/album.test.mjs`. In the page: `test/ui-album.mjs`.
 
 ## What is kept
 `localStorage`, key `rowdy.album`: `{ "have": { "<book>": [ids] }, "fresh": { "<book>": [ids] } }`. It stays on the device. A book with `legacy` takes over an older key once (the passport takes `rowdy.passport`).
@@ -47,14 +48,18 @@ Nothing in `src/album/` may name `RowdyEngine`, `RowdyScenes`, `RowdyCast` or an
 ## It follows the game
 The album has no list of places or friends. It asks for them each time it opens: a new theme, country or character is in its book and in the totals with nothing to change here, and one that leaves stops being counted. A country is any place of a theme group listed by letter; every other place gives a pet. `test/album.test.mjs` checks it.
 
-## Adding a book
-Copy a file in `books/` and give it the next number. It calls `RowdyAlbum.addBook({ id, title, look, tint, play, why, how, shadow, byName, items(world), earned(game) })`:
-- `items` gives `{ id, name, art() }`, `art` being an SVG string;
-- `earned` gives the ids a finished game wins; ids that are not items are ignored;
-- `shadow` is `grey` (a picture stays visible, pale) or `shape` (only the outline);
-- `byName` sorts by the translated name;
-- `tint` colours its cover; `play` is `place` or `friend`, what its button starts;
-- `why` and `how` are the lines of its cards, in `words.json`;
-- `look` is `passport` for stamps; without it the page holds stickers.
+## album.json
+| Key | Says |
+|---|---|
+| `enabled` | `false` takes the album out: no button, no road, nothing kept or shown |
+| `rowsToWinEarly` | rows cleared in one game that win the place's sticker before the end |
+| `fullBookEffect` | the effect when a book gets full |
+| `books` | the books, in their order |
 
-Put its title in `words.json`. If it needs something the world or the finished game does not have, add it in the seam.
+A book: `id`; `title`; `cover` (a name in `art.js`); `from` (`places` or `friends`); `only` (which of them, by `country` or theme `group`); `art` (`picture`, `pet` or `figure`); `shadow` (`grey` or `shape`); `why` and `how` (the lines of its cards); `effect` (one of [the app's effects](../effects/README.md)); and when needed `look: "passport"`, `byName`, `legacy`.
+
+**Another book** is one more entry, and its new words in `words.json`. For example `{ "id": "adventures", "title": "...", "cover": "paw", "from": "places", "only": { "group": "adventure" }, "art": "pet", ... }`.
+
+## Taking it out
+- **Switch off:** `"enabled": false` in `album.json`. Collected stickers stay on the device for when it is back.
+- **Remove:** delete `src/album/`, `src/ui/page/29-album.js` and `test/*album*`; take out the calls `albumScreen`, `albumRows`, `albumFinished`, `openAlbum` (`git grep -nE 'album[A-Z][a-z]+\(|openAlbum' src/ui`), the button `#openAlbum` in `shell.html`, the `album` lines of `files.mjs`, `build.mjs` and `tools/guard.mjs`. The effects stay: they are the app's.

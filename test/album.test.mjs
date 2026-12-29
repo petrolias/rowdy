@@ -4,7 +4,8 @@ import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { album } from '../src/files.mjs';
 
-for (const f of album.filter(f => f === 'album/album.js' || f.startsWith('album/books/'))) (0, eval)(readFileSync(new URL('../src/' + f, import.meta.url), 'utf8'));
+globalThis.RowdyAlbumConfig = JSON.parse(readFileSync(new URL('../src/album/album.json', import.meta.url), 'utf8'));
+for (const f of album.filter(f => f === 'album/album.js')) (0, eval)(readFileSync(new URL('../src/' + f, import.meta.url), 'utf8'));
 const A = globalThis.RowdyAlbum, art = () => '';
 const world = {
   places: [{ id: 'land', name: 'Land', country: true, picture: art, pet: art }, { id: 'sea', name: 'Sea', country: false, picture: art, pet: art }],
@@ -55,4 +56,11 @@ test('a new place or friend is in its book and in the total by itself', () => {
   assert.deepStrictEqual(counts(bigger), { countries: { have: 0, of: 2 }, pets: { have: 1, of: 2 }, friends: { have: 0, of: 3 } });
   assert.deepStrictEqual(counts({ places: [], friends: [] }).pets, { have: 0, of: 0 });
   assert.deepStrictEqual(won(A.finish(s, bigger, { place: 'new-hill', friends: ['cy'] })), ['pets:new-hill', 'friends:cy']);
+});
+
+test('another book is only settings', () => {
+  A.load({ books: [...globalThis.RowdyAlbumConfig.books, { id: 'hills', from: 'places', only: { group: 'high' }, art: 'pet' }] });
+  const w = { places: [{ id: 'hill', name: 'H', group: 'high', country: false, pet: art }, { id: 'sea', name: 'S', group: 'low', country: false, pet: art }], friends: [] };
+  assert.deepStrictEqual(won(A.finish(storage(), w, { place: 'hill', friends: [] })), ['pets:hill', 'hills:hill']);
+  A.load(globalThis.RowdyAlbumConfig);
 });

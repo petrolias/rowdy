@@ -1,6 +1,6 @@
 # Effects
 
-What the board or a window does on screen when something happens: rows clear, or a rival takes seconds or rows. The rules never know about this folder, and effects never change the game.
+What the screen does when something happens: rows clear, a rival takes seconds or rows, a sticker is won. Anything may use them; they live here so no part of the app draws its own. The rules never know about this folder, and effects never change the game.
 
 One effect is one file, named by its id, which is the name it is called by. Each file calls `RowdyFx.add(id, {...})`:
 
@@ -8,6 +8,16 @@ One effect is one file, named by its id, which is the name it is called by. Each
 |---|---|---|---|
 | `rowSlide.js` | `rowSlide` | the cleared rows move away, left and right | `drawing/art.js`, `cells(prog, i, cols, reduced)` |
 | `boardShake.js` | `boardShake` | the window shakes; its look is in `boardShake.css` | `ui/page/55-events.js`, `start(el, ms)` |
+| `balloons.js` | `balloons` | balloons rise over the screen | the album, through `ui/page/29-album.js`, `rise(howMany)` |
+| `stars.js` | `stars` | stars pop out and spin | the album, `burst(el, howMany)` |
+| `hearts.js` | `hearts` | hearts float up | the album, `burst(el, howMany)` |
+| `bubbles.js` | `bubbles` | soap bubbles drift up | the album, `burst(el, howMany)` |
+| `fireworks.js` | `fireworks` | three rings of sparks | the album, `burst(el, howMany)` |
+| `confetti.js` | `confetti` | a burst of paper | the album, through `ui/page/29-album.js`, `burst(el, howMany)` |
+| `hop.js` | `hop` | a jump with a squash | the same, `start(el)` |
+| `wiggle.js` | `wiggle` | a shake of the head | the same, `start(el)` |
+| `popIn.js` | `popIn` | lands big and settles | the same, `start(el)` |
+| `flyTo.js` | `flyTo` | a copy flies into another node | the same, `start(from, to, done)` |
 
 To add an effect:
 

@@ -3,8 +3,20 @@
   'use strict';
   var KEY = 'rowdy.album', books = [];
 
-  // a book: { id, title, look, tint, play, why, how, shadow, byName, legacy, items(world), earned(game) }. See README.md
-  function addBook(book) { books.push(book); }
+  // a book is data (album.json): from which list of the world, which of them, and which drawing of each
+  function makeBook(c) {
+    return {
+      id: c.id, title: c.title, cover: c.cover, look: c.look, shadow: c.shadow, byName: c.byName, legacy: c.legacy, why: c.why, how: c.how, effect: c.effect,
+      kind: c.from === 'friends' ? 'friend' : 'place',
+      items: function (world) {
+        return world[c.from].filter(function (x) {
+          return Object.keys(c.only || {}).every(function (k) { return x[k] === c.only[k]; });
+        }).map(function (x) { return { id: x.id, name: x.name, art: x[c.art] }; });
+      },
+      earned: function (game) { return c.from === 'friends' ? game.friends : [game.place]; }
+    };
+  }
+  function load(config) { books = config.books.map(makeBook); }
 
   function stored(storage, key) {
     try { return JSON.parse(storage.getItem(key)); } catch (e) { return null; }
@@ -58,17 +70,6 @@
     return { have: items.filter(function (i) { return state.have[book.id].indexOf(i.id) >= 0; }).length, of: items.length };
   }
 
-  // the one sticker to go for now: the first missing one of the book that is nearest to full. null: nothing is missing
-  function goal(state, world) {
-    var best = null, part = -1;
-    books.forEach(function (b) {
-      var n = count(state, b, world);
-      if (n.have >= n.of || n.have / n.of <= part) return;
-      part = n.have / n.of;
-      best = { book: b, item: b.items(world).filter(function (i) { return state.have[b.id].indexOf(i.id) < 0; })[0] };
-    });
-    return best;
-  }
-
-  root.RowdyAlbum = { goal: goal,  KEY: KEY, addBook: addBook, books: function () { return books.slice(); }, read: read, finish: finish, look: look, count: count };
+  if (root.RowdyAlbumConfig) load(root.RowdyAlbumConfig);
+  root.RowdyAlbum = { load: load,  KEY: KEY, books: function () { return books.slice(); }, read: read, finish: finish, look: look, count: count };
 })(globalThis);

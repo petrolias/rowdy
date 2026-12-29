@@ -17,7 +17,8 @@ let html = read('shell.html');
 const css = squeezeCss(styles.map(read).join('\n'));
 // JSON files are data: each goes into the page as the value of one global. Only balance.json has comments.
 const global = (name, parse) => s => `globalThis.${name} = ${JSON.stringify(parse(s))};`;
-const data = { 'balance/balance.json': global('RowdyBalance', numbers.parse), 'blocks/blocks.json': global('RowdyBlocks', JSON.parse) };
+const data = { 'balance/balance.json': global('RowdyBalance', numbers.parse), 'blocks/blocks.json': global('RowdyBlocks', JSON.parse),
+  'album/album.json': global('RowdyAlbumConfig', JSON.parse) };
 // words.json of a skill, mode or mechanic: its lines go into the language packs
 const words = s => `(function (all) { for (var code in all) RowdyLang.more(code, all[code]); })(${JSON.stringify(JSON.parse(s))});`;
 const wrap = (name, s) => {

@@ -13,13 +13,15 @@ It follows [AESTHETICS](../../docs/game/AESTHETICS.md): flat paint, thick bottle
 - **Motion** is 0.7 seconds, never flashing, none with "reduce motion".
 - No new drawings of pets, places or characters: the album shows the game's own, so a new theme or character is in it by itself.
 
+- **Effects** (confetti, balloons, hop, wiggle, pop in, fly into the button) are the app's own, in [src/effects](../effects/README.md).
+
 ## Choices
 | Choice | Why | Price |
 |---|---|---|
 | Countries have no pet sticker | they are in the passport; 109 pets would never fill | a country's pet is not a sticker |
 | Everything counts, win or lose | small children lose often | the fastest way is to start and finish games |
 | One seam file | the album can change without the game, and the other way | the world is built again at each open, which is cheap |
-| Books are data | a new book is one file | a book that needs something new also changes the seam |
+| Books are data | a new book is one entry in `album.json` | a book that needs something new also changes the seam |
 
 ## Branches
 The album is a big story: `feat/album/main` collects it and goes to `main` once, when the owner says so. Each story below is `feat/album/<issue>-<name>`, starts from `feat/album/main` and is merged back into it. Take `main` into `feat/album/main` often. See [WORKFLOW](../../docs/WORKFLOW.md).

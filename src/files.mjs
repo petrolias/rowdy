@@ -31,8 +31,8 @@ export const looks = ['drawing/looks.js', ...elements.filter(d => existsSync(new
 export const worker = 'offline/sw.js';
 // the target comes first; build.mjs swaps web.js for the one it is asked for
 export const platforms = all('platforms');
-// the sticker album, a module of its own (src/album/README.md): the logic, one file per book, its art and its screen
-export const album = ['album/album.js', ...all('album/books'), 'album/art.js', 'album/screen.js'];
+// the sticker album, a module of its own (src/album/README.md): its settings and books, the logic, its art and its screen
+export const album = ['album/album.json', 'album/album.js', 'album/art.js', 'album/screen.js'];
 export const scripts = ['platforms/web.js', ...languages, ...words, ...rules, ...effects, ...drawings, ...looks, ...album, 'core/sound.js', 'core/music.js', 'core/input.js', 'friends/link.js', 'ui/layout.js', 'ui/together-layout.js'];
 // "With friends" (docs/agents/connect.md) lives in friends/; its two page files load before the start
 const pages = all('ui/page'), last = pages.indexOf('ui/page/90-restore.js');

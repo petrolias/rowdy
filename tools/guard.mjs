@@ -30,7 +30,7 @@ for (const f of graphics) if (/\b(localStorage|RowdyEngine|RowdyUI)\b/.test(stri
 for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
 // The album is a module: it sees the game only through what ui/page/29-album.js hands it, and its logic never touches the page
 for (const f of album) if (/\bRowdy(Engine|UI|Art|Scenes|Cast|Sound)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'the album reaches the game only through its host');
-for (const f of album.filter(f => f === 'album/album.js' || f.startsWith('album/books/'))) if (/\b(document|window|localStorage)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'the logic of the album may not touch the page');
+for (const f of album.filter(f => f === 'album/album.js')) if (/\b(document|window|localStorage)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'the logic of the album may not touch the page');
 const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles, worker].map(f => 'src/' + f));
 for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && !f.includes('/_template/') && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
 for (const f of code) {
@@ -177,6 +177,15 @@ if (settings) {
     said(at, look?.label);
     for (const label of Object.values(look?.choices || {})) said(at, label);
   }
+}
+
+// the books of the sticker album say what the game has, in words that are translated
+for (const b of JSON.parse(read('src/album/album.json')).books) {
+  const at = 'src/album/album.json: book ' + b.id;
+  if (!['places', 'friends'].includes(b.from)) no(at, 'from is places or friends');
+  if (!(b.from === 'friends' ? ['figure'] : ['picture', 'pet']).includes(b.art)) no(at, 'art is figure for friends, picture or pet for places');
+  for (const w of [b.title, b.why, b.how]) said(at, w);
+  if (b.effect && !existsSync(new URL(`src/effects/${b.effect}.js`, root))) no(at, 'there is no effect ' + b.effect);
 }
 
 // the blocks have their keys, one face cell each, and codes below the solid and junk cells

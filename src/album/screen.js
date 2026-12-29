@@ -1,34 +1,9 @@
-/* The album on the screen: the books, one book open, what was just won, and the goal before a game.
- * It reaches the game only through the "host" handed to it (ui/page/29-album.js). */
+/* The album on the screen: the books, one book open, the road to a sticker during a game, and what was won.
+ * It reaches the game only through the "host" handed to it (ui/page/29-album.js); the effects are the app's own. */
 (function () {
   'use strict';
-  var A = globalThis.RowdyAlbum, Art = globalThis.RowdyAlbumArt;
-  var COLOURS = ['#FFD93D', '#F78FC4', '#7EE0C0', '#9FC4E8', '#FF9D86'], WAIT_MS = 1200;
-  var card = null, chip = null, timer = 0;
-
-  function still() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-
-  // a burst of paper from the middle of a node; plain decoration, never in the way
-  function confetti(node, howMany) {
-    if (still() || !node.animate) return;
-    var r = node.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    for (var i = 0; i < howMany; i++) {
-      var bit = document.body.appendChild(document.createElement('i'));
-      bit.className = 'confetti-bit';
-      bit.setAttribute('aria-hidden', 'true');
-      bit.style.cssText = 'left:' + x + 'px;top:' + y + 'px;background:' + COLOURS[i % COLOURS.length];
-      var turn = i * 2.4, far = 50 + (i * 37) % 100, dx = Math.cos(turn) * far, dy = Math.sin(turn) * far - 60;
-      var fly = bit.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(220deg)', offset: 0.45 },
-        { transform: 'translate(' + dx * 1.2 + 'px,' + (dy + 190) + 'px) rotate(520deg)', opacity: 0 }], { duration: 1100, easing: 'ease-out' });
-      fly.onfinish = bit.remove.bind(bit);
-    }
-  }
-
-  function hop(node) {
-    node.classList.remove('hop');
-    void node.offsetWidth;
-    node.classList.add('hop');
-  }
+  var A = globalThis.RowdyAlbum, Art = globalThis.RowdyAlbumArt, WAIT_MS = 1200;
+  var card = null, road = null, chip = null, timer = 0;
 
   function head(host, sheet, title) {
     var h = host.el('h2', '', sheet, title);
@@ -38,84 +13,130 @@
 
   function found(host, parent, n) { host.el('p', 'howmany', parent, 'Found ' + n.have + ' of ' + n.of); }
 
-  /* ---------- the card over everything: a sticker, what it is, and one big button ---------- */
+  /* ---------- the big card: a sticker, what it is, and one button ---------- */
 
   function close() {
     clearTimeout(timer);
     if (card) card.remove();
-    card = null;
+    if (chip) chip.remove();
+    card = chip = null;
   }
 
-  // opt: { over, title, book, item, got, line, count, button, press }
+  // opt: { over, title, book, item, line, button, press }
   function show(host, opt) {
     close();
     card = host.el('div', 'album-card', opt.over);
-    var box = host.el('div', 'box', card);
+    var box = host.el('div', 'album-box', card);
     box.setAttribute('role', 'dialog');
-    host.el('h2', '', box, opt.title);
-    var art = host.el('div', 'big ' + (opt.got ? 'stuck' : 'empty ' + opt.book.shadow), box);
+    host.popIn(box);
+    if (opt.title) host.el('h2', '', box, opt.title);
+    var art = host.el('div', 'big', box);
     art.innerHTML = opt.item.art();
     host.el('b', 'name', box, opt.item.name);
-    var where = host.el('p', 'where', box);
+    var n = A.count(A.read(host.storage), opt.book, host.world()), where = host.el('p', 'where', box);
     host.el('span', '', where, opt.book.title);
-    host.el('span', '', where, opt.count.have + ' / ' + opt.count.of);
-    host.el('p', 'line', box, opt.line);
+    host.el('span', '', where, n.have + ' / ' + n.of);
+    if (opt.line) host.el('p', 'line', box, opt.line);
     var go = host.button('btn ink wide', box, opt.button);
-    go.addEventListener('click', opt.press);
+    go.addEventListener('click', function () { opt.press(art); });
     go.focus({ preventScroll: true });
+    if (opt.book.effect) host.effect(opt.book.effect, art, 24);
+    host.sound('win');
     return art;
   }
 
-  // the stickers just won, one card each, so a child sees what it was and why
+  // the last sticker flies into the album's own button, so a child learns where it went
+  function intoTheAlbum(host, art) {
+    var from = art.cloneNode(true);
+    art.parentNode.replaceChild(from, art);
+    var target = host.el('div', 'album-chip', document.body);
+    target.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">' + Art.button + '</svg>';
+    host.fly(from, target, function () {
+      host.hop(target);
+      host.confetti(target, 16);
+      setTimeout(function () { if (chip === target) { target.remove(); chip = null; } }, 900);
+    });
+    if (card) card.remove();
+    card = null;
+    chip = target;
+  }
+
+  // the stickers just won, one card each, so a child sees what it was and why. won: [{ book, item, why }]
   function celebrate(host, won) {
     close();
     var at = 0;
     function next() {
-      var w = won[at], state = A.read(host.storage), last = at === won.length - 1;
-      var art = show(host, { over: document.body, title: 'New sticker!', book: w.book, item: w.item, got: true,
-        line: w.book.why.replace('{0}', w.why), count: A.count(state, w.book, host.world()), button: last ? 'Got it' : 'Next',
-        press: function () { at++; if (last) close(); else next(); } });
-      confetti(art, 40);
-      host.sound('win');
+      var w = won[at], last = at === won.length - 1;
+      host.balloons(9);
+      var n = A.count(A.read(host.storage), w.book, host.world());
+      var art = show(host, { over: document.body, title: 'New sticker!', book: w.book, item: w.item, line: w.book.why.replace('{0}', w.why),
+        button: last ? 'Got it' : 'Next', press: function (shown) { at++; if (last) intoTheAlbum(host, shown); else next(); } });
+      host.confetti(art, 40);
+      if (n.have >= n.of) host.effect(host.fullBookEffect, art, 36);
     }
     if (won.length) timer = setTimeout(next, WAIT_MS);
   }
 
-  // a sticker that is still missing: how to win it, and a button that starts that very game
-  function offer(host, b, item) {
-    var state = A.read(host.storage);
-    var art = show(host, { over: host.over(), title: 'Next goal', book: b, item: item, got: false, line: b.how,
-      count: A.count(state, b, host.world()), button: 'Play', press: function () { close(); host.play(b.play, item.id); } });
-    hop(art);
-    card.addEventListener('click', function (e) { if (e.target === card) close(); });
+  /* ---------- the road during a game ---------- */
+
+  function endRoad() {
+    if (road) road.box.remove();
+    road = null;
   }
 
-  /* ---------- the book pages ---------- */
+  // the sticker of this place, if it is still to be won: it walks towards its frame as rows are cleared
+  function startRoad(host, place) {
+    if (road && road.place === place && road.box.isConnected) return;
+    endRoad();
+    var world = host.world(), state = A.read(host.storage);
+    A.books().filter(function (b) { return b.kind === 'place'; }).forEach(function (b) {
+      var item = b.items(world).filter(function (i) { return i.id === place; })[0];
+      if (road || !item || state.have[b.id].indexOf(place) >= 0) return;
+      var box = host.el('div', 'album-road', host.roadAt());
+      box.setAttribute('aria-hidden', 'true');
+      road = { place: place, box: box, done: false, fill: host.el('i', 'fill', box), who: host.el('span', 'who', box) };
+      road.who.innerHTML = item.art();
+      host.el('span', 'end', box).innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">' + Art.button + '</svg>';
+    });
+  }
+
+  // part: 0 to 1 of the way. At the end win() is called once; true from it means the sticker was won now
+  function walk(host, part, win) {
+    if (!road || road.done) return;
+    var p = Math.min(1, part);
+    road.fill.style.width = p * 100 + '%';
+    road.who.style.left = 'calc(' + p + ' * (100% - 34px))';
+    if (p > 0) host.hop(road.who);
+    if (p < 1) return;
+    road.done = true;
+    if (!win()) return;
+    host.confetti(road.who, 30);
+    host.sound('item');
+    host.el('b', 'said', road.box, 'New sticker!');
+  }
+
+  /* ---------- the books ---------- */
 
   function sticker(host, parent, b, item, got, fresh) {
     var li = host.el('li', (got ? 'stuck' : 'empty ' + b.shadow) + (fresh ? ' fresh' : ''), parent);
     var tap = host.button('tap', li);
     var art = host.el('span', 'art', tap);
     art.innerHTML = item.art();
-    host.el('b', '', tap, item.name);
+    var name = host.el('b', '', tap, item.name);
+    if (fresh) host.popIn(art);
     tap.addEventListener('click', function () {
-      if (!got) { offer(host, b, item); return; }
-      hop(art);
-      confetti(art, 24);
-      host.sound('item');
+      if (!got) { // the shadow answers: how to win it
+        host.wiggle(art);
+        host.setText(name, b.how);
+        host.sound('tick');
+        return;
+      }
+      show(host, { over: host.over(), book: b, item: item, button: 'Close', press: close });
+      card.addEventListener('click', function (e) { if (e.target === card) close(); });
     });
   }
 
-  // somebody peeks out of each book: the last one won, or the shadow of the first one
-  function cover(host, parent, b, state, world) {
-    var items = b.items(world), mine = items.filter(function (i) { return state.have[b.id].indexOf(i.id) >= 0; });
-    var who = mine[mine.length - 1] || items[0];
-    var box = host.el('span', 'cover', parent);
-    if (who) host.el('span', 'peek' + (mine.length ? '' : ' empty ' + b.shadow), box).innerHTML = who.art();
-    host.el('span', 'pages', box).innerHTML = Art.openBook(b.tint);
-  }
-
-  // the books side by side, each with how much is in it, and on top the one thing to go for
+  // the books side by side, each with how much is in it
   function bookcase(host, sheet, at) {
     var world = host.world(), state = A.read(host.storage);
     close();
@@ -123,25 +144,15 @@
     head(host, sheet, 'Album');
     var all = A.books().map(function (b) { return A.count(state, b, world); });
     found(host, sheet, { have: all.reduce(function (s, n) { return s + n.have; }, 0), of: all.reduce(function (s, n) { return s + n.of; }, 0) });
-    var goal = A.goal(state, world);
-    if (goal) {
-      var next = host.button('goal', sheet);
-      host.el('span', 'art empty ' + goal.book.shadow, next).innerHTML = goal.item.art();
-      var words = host.el('span', 'words', next);
-      host.el('small', '', words, 'Next goal');
-      host.el('b', '', words, goal.item.name);
-      host.el('span', 'go', next, 'Play');
-      next.addEventListener('click', function () { offer(host, goal.book, goal.item); });
-    }
     var row = host.el('div', 'books', sheet), focus = null;
     A.books().forEach(function (b) {
       var n = A.count(state, b, world), open = host.button('book', row);
       open.setAttribute('data-book', b.id);
-      cover(host, open, b, state, world);
+      host.el('span', 'cover', open).innerHTML = Art.covers[b.cover];
       host.el('b', '', open, b.title);
       host.el('small', '', open, n.have + ' / ' + n.of);
       if (state.fresh[b.id].length) host.el('i', 'dot', open);
-      open.addEventListener('click', function () { page(host, sheet, b); });
+      open.addEventListener('click', function () { host.confetti(open, 30); page(host, sheet, b); });
       if (b.id === at || !focus) focus = open;
     });
     sheet.scrollTop = 0;
@@ -169,24 +180,8 @@
     var sheet = host.sheet(opener);
     sheet.className = 'card album';
     bookcase(host, sheet);
+    host.confetti(sheet.querySelector('h2'), 30);
   }
 
-  // before a game: a gift and the shadow of what this place gives, if it is still missing. No words, no press
-  function goal(host, place) {
-    if (chip) chip.remove();
-    chip = null;
-    if (!place) return;
-    var world = host.world(), state = A.read(host.storage);
-    A.books().filter(function (b) { return b.play === 'place'; }).forEach(function (b) {
-      var item = b.items(world).filter(function (i) { return i.id === place; })[0];
-      if (chip || !item || state.have[b.id].indexOf(place) >= 0) return;
-      chip = host.el('div', 'album-goal', document.body);
-      chip.setAttribute('aria-hidden', 'true');
-      host.el('span', 'gift', chip).innerHTML = Art.gift;
-      host.el('span', 'art empty ' + b.shadow, chip).innerHTML = item.art();
-      host.el('b', '', chip, '?');
-    });
-  }
-
-  globalThis.RowdyAlbumScreen = { open: open, celebrate: celebrate, goal: goal, close: close };
+  globalThis.RowdyAlbumScreen = { open: open, celebrate: celebrate, startRoad: startRoad, walk: walk, endRoad: endRoad, close: close };
 })();

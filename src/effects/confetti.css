@@ -1,0 +1,2 @@
+/* Confetti: one bit of paper. Started by confetti.js. */
+.fx-confetti { position: fixed; z-index: 40; width: 10px; height: 14px; border: 2px solid #0E3B32; pointer-events: none; }

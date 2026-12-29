@@ -1,0 +1,49 @@
+{
+  "enabled": true,
+  "rowsToWinEarly": 5,
+  "books": [
+    {
+      "id": "countries",
+      "title": "Passport",
+      "cover": "passport",
+      "look": "passport",
+      "shadow": "grey",
+      "byName": true,
+      "legacy": "rowdy.passport",
+      "from": "places",
+      "only": {
+        "country": true
+      },
+      "art": "picture",
+      "why": "You finished a game in {0}!",
+      "how": "Finish a game here to win it!",
+      "effect": "stars"
+    },
+    {
+      "id": "pets",
+      "title": "Pets",
+      "cover": "paw",
+      "shadow": "shape",
+      "from": "places",
+      "only": {
+        "country": false
+      },
+      "art": "pet",
+      "why": "You finished a game in {0}!",
+      "how": "Finish a game here to win it!",
+      "effect": "bubbles"
+    },
+    {
+      "id": "friends",
+      "title": "Friends",
+      "cover": "faces",
+      "shadow": "shape",
+      "from": "friends",
+      "art": "figure",
+      "why": "You finished a game with {0}!",
+      "how": "Finish a game with this friend to win it!",
+      "effect": "hearts"
+    }
+  ],
+  "fullBookEffect": "fireworks"
+}
