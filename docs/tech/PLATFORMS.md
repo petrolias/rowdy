@@ -62,6 +62,19 @@ Read again before every submission. Sources were search snippets, not full pages
 - **Guideline 4.2 (minimum functionality):** a site in a wrapper is often rejected unless the app does more than the web page does in Safari. This comes from developer forum threads, not Apple's text. Source: [Apple Developer Forums, thread 835422](https://developer.apple.com/forums/thread/835422). The App Review Guidelines are at [developer.apple.com](https://developer.apple.com/support/downloads/terms/app-review-guidelines/App-Review-Guidelines-English-UK.pdf).
 - **Kids Category rules:** not checked yet.
 
+### Children: audit (2026-12-29)
+The audience is children of 4 to 11 and the grown-ups beside them (`docs/game/RULES.md`), so the Families rules apply. Checked in the code:
+- **No ads, no analytics, no third-party SDK.** Nothing in `src/` or `server/` loads one.
+- **No accounts and no text typed by the player.** There is no `<input>` or `<textarea>`. Names are cast pictures.
+- **No links to other sites** from the game (no `href` or `target="_blank"` in `src/`).
+- **No permission requests** (camera, microphone, location, notifications).
+- **On the device only:** settings and best scores, in `localStorage`. Nothing leaves the phone except the live pairing below.
+- **Pairing (`server/`):** phones on one Wi-Fi join through a WebSocket relay on Cloudflare. The relay keeps no logs and no storage. It uses the client's IP only to group phones on one network (`netKey` in `server/hub.mjs`).
+
+What this means for the store: the privacy policy must say that the game collects no personal data itself. Cloudflare hosting still sees IP addresses, and its own logging policy applies. That is a decision for the owner to confirm.
+
+No code change was needed for children. Any new feature that adds ads, analytics, a link out, a text box or an account is a Families change, and goes to the owner first.
+
 ### Play launch checklist
 Marks: **[x]** checked by an agent in the repo, **[ ]** not yet, **(owner)** only the owner can do it.
 - [ ] (owner) Google Play Console account created and identity verified.
