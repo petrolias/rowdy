@@ -125,7 +125,7 @@ const finish = async (p, win) => {
   /* quit during countdown, then 2 on touch */
   await page.keyboard.press('Escape'); await page.locator('#panel [data-act=quit]').click(); await page.locator('#panel [data-act=yes]').click();
   await tick(page, 600); ok((await st(page)).screen === 'setup', 'countdown does not carry on after quit');
-  await page.locator('#openSettings').click(); await page.locator('input[name=kind][value=touch]').click(); await page.locator('#settingsDone').click();
+  await page.locator('#openSettings').click(); await page.locator('input[name=kind][value=touch]').click(); await page.locator('#sheetCard [data-act=close]').click();
   await toCards(page, { players: 2, game: 'battle', blocks: 'bricks' });
   ok((await page.locator('.mod').count()) === 2 && (await page.locator('.ctl.turn').count()) === 2 && (await page.locator('.hints').count()) === 0, '4 keys -> 2 touch');
   await clean(page, errs, 'rematch');
@@ -251,7 +251,7 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
 /* real taps through the menus: no ghost click lands on whatever appears under the finger; reduced motion is live */
 {
   const { ctx, page, errs } = await open(b, 390, 844, { touch: true });
-  await page.locator('#openSettings').tap(); await page.locator('input[name=kind][value=touch]').tap(); await page.locator('#settingsDone').tap();
+  await page.locator('#openSettings').tap(); await page.locator('input[name=kind][value=touch]').tap(); await page.locator('#sheetCard [data-act=close]').tap();
   await page.locator('#wayCpu').tap(); await page.locator('#next').tap(); await page.locator('.pick[data-place="city"]').tap();
   await page.locator('[data-game="battle"]').tap(); await page.locator('[data-blocks="bricks"]').tap();
   ok((await st(page)).screen === 'ready', 'tap Play -> ready');

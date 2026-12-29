@@ -11,6 +11,7 @@
     var h = el('h2', '', card, 'Language');
     h.id = 'sheetTitle';
     if (Lang.current() !== 'en') h.textContent += ' / Language';
+    var x = closeX(card, h);
     var grid = el('div', 'tongues', card);
     Lang.list().forEach(function (l) {
       var b = button('btn' + (l.code === Lang.current() ? ' ink' : ''), grid);
@@ -25,9 +26,7 @@
         closeSheet();
       });
     });
-    var done = button('btn wide', card, 'Close');
-    done.addEventListener('click', closeSheet);
-    (here || done).focus();
+    (here || x).focus();
   }
 
   function speak() {

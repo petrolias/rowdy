@@ -14,7 +14,7 @@ const noErr = async (page, errs, tag) => {
 const setting = async (page, name, v, how = 'click') => {
   await page.locator('#openSettings')[how]();
   await page.locator(`input[name=${name}][value="${v}"]`)[how]();
-  await page.locator('#settingsDone')[how]();
+  await page.locator('#sheetCard [data-act=close]')[how]();
 };
 const pieceX = async (p) => (await st(p)).match.players.map((q) => q.piece && q.piece.x);
 async function toPlay(page, settings) {
@@ -31,13 +31,13 @@ async function toPlay(page, settings) {
   ok((await R(page, () => { const r = document.querySelector('#wayCpu').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })), 'Play visible at 1280x720');
   await page.locator('#openSettings').click();
   await page.locator('input[name=kind][value=keys]').click();
-  await page.locator('#settingsDone').click();
+  await page.locator('#sheetCard [data-act=close]').click();
   await page.locator('#wayParty').click();
   await page.locator('[data-players="4"]').click();
   await page.locator('#back').click();
   await page.locator('#openSettings').click();
   ok((await page.locator('#kindNote').textContent()).includes('keyboards miss keys'), 'many-keys note');
-  await page.locator('#settingsDone').click();
+  await page.locator('#sheetCard [data-act=close]').click();
   await R(page, () => window.__rowdy.manual(true));
   await toCards(page, { players: 4, game: 'battle', blocks: 'bricks' });
   ok((await st(page)).screen === 'ready', 'last card -> ready');
@@ -197,7 +197,7 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
   // the default follows the pointer, and every player count can be chosen
   await page.locator('#openSettings').tap();
   ok((await R(page, () => document.querySelector('input[name=kind]:checked').value)) === 'touch', tag + ' touch default');
-  await page.locator('#settingsDone').tap();
+  await page.locator('#sheetCard [data-act=close]').tap();
   await page.locator('#wayCpu').tap();
   ok((await R(page, () => [...document.querySelectorAll('[data-players]')].every((i) => !i.disabled))), tag + ' no disabled player counts');
   await R(page, (s) => window.__rowdy.start(s), { players, kind: 'touch', mode: 'battle', rounds: 2, arr: players === 4 ? 'facing' : null });
@@ -386,8 +386,8 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await targets('#sheet button, #sheet label');
   await page.locator('#openPads').scrollIntoViewIfNeeded(); await page.locator('#openPads').tap();
   ok(await page.locator('#sheet').isVisible(), 'phone: touch buttons opens');
-  await page.locator('[data-act=padsDone]').scrollIntoViewIfNeeded(); await page.locator('[data-act=padsDone]').tap();
-  await page.locator('#settingsDone').scrollIntoViewIfNeeded(); await page.locator('#settingsDone').tap();
+  await page.locator('#sheetCard [data-act=close]').scrollIntoViewIfNeeded(); await page.locator('#sheetCard [data-act=close]').tap();
+  await page.locator('#sheetCard [data-act=close]').scrollIntoViewIfNeeded(); await page.locator('#sheetCard [data-act=close]').tap();
   ok(!(await page.locator('#sheet').isVisible()), 'phone: settings closes');
 
   await page.locator('#wayParty').tap();
@@ -528,7 +528,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await page.keyboard.press('Escape');
   await page.locator('#panel [data-act=keys]').click();
   await page.locator('[data-act=resetKeys]').click();
-  await page.locator('[data-act=keysDone]').click();
+  await page.locator('#sheetCard [data-act=close]').click();
   ok((await page.locator('.mod.p0 .cap.k-turn .key').textContent()) === 'W' && (await st(page)).paused, 'reset keys from pause');
   await noErr(page, errs, 'keys');
   await ctx.close();
@@ -659,8 +659,8 @@ for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touc
   await page.locator('[data-slot="0inR"]').tap(); await page.locator('[data-slot="0mid"]').tap();
   ok((await page.locator('[data-slot="0inR"]').innerText()).trim() === 'Down', 'pads: turn and down swapped');
   await page.locator('[data-slot="1arrows"]').tap();
-  await page.locator('[data-act=padsDone]').tap();
-  await page.locator('#settingsDone').tap();
+  await page.locator('#sheetCard [data-act=close]').tap();
+  await page.locator('#sheetCard [data-act=close]').tap();
   const where = () => page.evaluate(() => [0, 1].map((p) => {
     const q = (c) => { const e = document.querySelector(`.mod.p${p} .ctl.${c}`); return { x: e.offsetLeft + (e.offsetParent.classList.contains('pad') ? e.offsetParent.offsetLeft : 0), y: e.offsetTop }; };
     return { left: q('left'), turn: q('turn'), down: q('down-b') };
