@@ -25,6 +25,10 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   const { ctx, page, errs } = await open(b, w, h, { touch });
   const tag = `${w}x${h}`;
   ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === 'setupSound,setupFull,setupHelp,waySolo,wayCpu,wayParty,quick,openHow,openScores,openPassport,openSettings,openInfo', tag + ' Home: the corner icons, the ways (no Link Play from a file) and six buttons');
+  ok(await page.evaluate(() => { const ids = [...document.querySelectorAll('[id]')].map(e => e.id); return ids.length === new Set(ids).size; }), tag + ' no id twice on Home');
+  await page.locator('#openSettings').click();
+  ok(await page.evaluate(() => [...document.querySelectorAll('#sheetCard button')].every(b => b.textContent.trim() || b.querySelector('svg')) && !document.querySelector('#sheetCard #setupFull')), tag + ' no empty button in Settings');
+  await page.locator('#sheetCard [data-act=close]').click();
   await looksRight(page, tag + ' home');
   ok(await page.evaluate(() => {
     const scores = document.getElementById('openScores'), info = document.getElementById('openInfo');
