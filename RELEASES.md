@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.18.2 | 2026-12-29 08:48 | v4.18.2 | #140 Same checks, fewer Actions minutes |
 | 4.18.1 | 2026-12-29 01:15 | v4.18.1 | #126 fix: close every sheet with an X in the top right |
 | 4.18.0 | 2026-12-29 00:56 | v4.18.0 | #122 feat: jump through the countries by letter on the right side |
 | 4.17.1 | 2026-12-29 00:40 | v4.17.1 | #125 Phone held sideways: turn buttons under the right thumb |

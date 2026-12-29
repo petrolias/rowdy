@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.18.2
+- Nothing in the game itself. The checks behind it use fewer paid minutes.
+
 ## 4.18.1
 - Every window now closes the same way: with an X in its top right corner. The Close, Done and Got it buttons that only closed a window are gone.
 
