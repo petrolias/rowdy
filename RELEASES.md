@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.18.3 | 2026-12-29 08:53 | v4.18.3 | #141 fix: four rows cleared send two rows, others one (#97) |
 | 4.18.2 | 2026-12-29 08:48 | v4.18.2 | #140 Same checks, fewer Actions minutes |
 | 4.18.1 | 2026-12-29 01:15 | v4.18.1 | #126 fix: close every sheet with an X in the top right |
 | 4.18.0 | 2026-12-29 00:56 | v4.18.0 | #122 feat: jump through the countries by letter on the right side |

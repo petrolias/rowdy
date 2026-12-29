@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.18.3
+- In Battle, clearing four rows at once sends two junk rows to a rival. One, two or three rows still send one row each.
+
 ## 4.18.2
 - Nothing in the game itself. The checks behind it use fewer paid minutes.
 
