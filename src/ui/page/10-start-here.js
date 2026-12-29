@@ -3,7 +3,7 @@
 
   /* ================= the page ================= */
 
-  var Layout = window.RowdyLayout, solveLayout = Layout.solveLayout, fitState = Layout.fitState, cleanPad = Layout.cleanPad, seats = Layout.seats,
+  var Layout = window.RowdyLayout, solveLayout = Layout.solveLayout, fitState = Layout.fitState, cleanPad = Layout.cleanPad, toEdge = Layout.toEdge, seats = Layout.seats,
     rect = Layout.rect, clamp = Layout.clamp, COLS = Layout.COLS, ROWS = Layout.ROWS, FRAME = Layout.FRAME, SLOTS = Layout.SLOTS;
   var Engine = window.RowdyEngine, Art = window.RowdyArt, Sound = window.RowdySound, Input = window.RowdyInput;
   var Cast = typeof window.RowdyCast === 'object' ? window.RowdyCast : null;

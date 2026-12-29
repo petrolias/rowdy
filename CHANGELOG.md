@@ -2,6 +2,17 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.17.1
+- On a phone held sideways, the turn buttons are under the right thumb also against the computer, on Link Play and when playing Together alone. Solo already had it.
+- Where the buttons are: Left and Right at the bottom left, the pocket (skills) above them. The two turns at the bottom right edge, Down and Slam above them. Against the computer and on Link Play, the small windows of the others moved between your window and your right-hand buttons. The pause bar stays where it was.
+
+## 4.17.0
+- Against the computer you can now choose Together: you and the computer share one window and fill rows together. Its score goes in the best list for one person.
+- Fixed: after a Party Play of three or four, Vs Computer showed that many seats instead of you and the computer.
+
+## 4.16.0
+- The key help under the board shows only each key and its picture, without the words "Turn", "Left", "Down" and so on.
+
 ## 4.15.1
 - Nothing in the game. The rules now say that sideways moves made while a piece is in the air are not limited.
 - This is allowed behaviour, not a bug. The cause: on the row before landing the piece has not landed yet, so the lock time and its 12 restarts (`lockSeconds`, `lockResetMoves`, both defined for a landed piece) do not apply. A held or repeated direction moves it as far as there is room. The piece still falls at its own speed (48 ticks at level 1, 72 on Easy), so the moves cannot delay it.
