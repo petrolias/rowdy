@@ -28,15 +28,14 @@
           card.classList.toggle(className, ids.indexOf(card.getAttribute('data-place')) >= 0);
         });
       },
-      // an icon button of its own on Home, before Settings
-      homeButton: function (opt) {
-        var b = button('btn icon-only');
-        b.id = opt.id;
-        ariaLabel(b, opt.label);
-        el('i', '', b).innerHTML = opt.picture;
-        $('openSettings').parentNode.insertBefore(b, $('openSettings'));
-        b.addEventListener('click', function () { Sound.unlock(); opt.press(b); });
-        return b;
+      // a card of its own on Home, after the ways to play; the module fills art, title and note
+      homeCard: function (opt) {
+        var card = button('way extra ' + opt.className);
+        card.id = opt.id;
+        var parts = { button: card, art: el('span', 'art', card), title: el('b', '', card), note: el('small', '', card) };
+        document.querySelector('#home .ways').appendChild(card);
+        card.addEventListener('click', function () { Sound.unlock(); opt.press(card); });
+        return parts;
       },
       world: moduleWorld
     };
