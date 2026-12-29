@@ -71,4 +71,4 @@ A rule is "when → then". `when` names `place` (theme id), `group` (theme group
 
 ## Taking it out
 - **Switch off:** `"enabled": false` in `module.json`. Nothing of it is built. Collected stickers stay on the device for when it is back.
-- **Remove:** delete this folder and `test/*album*`. No other file changes. The effects stay: they are the app's.
+- **Remove:** delete this folder, `test/*album*` and the section "Sticker album" of the game's [RULES](../../../docs/game/RULES.md). No code changes. The effects stay: they are the app's.
