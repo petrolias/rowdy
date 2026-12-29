@@ -86,8 +86,11 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 { // one person with no computer plays only Alone; Together for four
   const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
   await page.click('#waySolo'); await page.click('#next'); await page.click('[data-place=tour]');
-  ok(await page.locator('[data-game]').count() === 1 && await page.locator('[data-game=solo]').count() === 1, 'Solo has no Together');
-  await page.click('[data-game=solo]'); await page.click('[data-blocks=bricks]');
+  ok(await page.locator('[data-game]').count() === 0 && await page.locator('[data-blocks=bricks]').count() === 1 &&
+    await page.locator('#dots i').count() === 3, 'Solo passes over the card of its only game');
+  await page.click('#back');
+  ok(await page.locator('[data-place=tour]').count() === 1, 'Back from the blocks goes to the places');
+  await page.click('[data-place=tour]'); await page.click('[data-blocks=bricks]');
   let s = await state(page);
   ok(s.screen === 'ready' && s.match.mode === 'solo' && s.match.players.length === 1, 'Alone starts');
   await page.reload(); await page.waitForTimeout(150);

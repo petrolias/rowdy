@@ -90,7 +90,7 @@ Home has four big picture cards, the ways to play, then Quick play and Tutorial,
 Then come the other cards, one question each, with big pictures and a Back button:
 1. **Who plays?** (the table above)
 2. **Where?** The theme, in groups.
-3. **Which game?** Battle, Beat the clock, Hot potato, Race and Together for two to four people and against the computer; after Solo, only Alone.
+3. **Which game?** Battle, Beat the clock, Hot potato, Race and Together for two to four people and against the computer; Solo has only one game, Alone, so this question is passed over.
 4. **Which blocks?** Bricks or Rowdy. A game with numbers to pick (Race) shows them here, already marked.
 
 Then the theme says hello, everybody gets ready, and **3, 2, 1** starts the game. The last choices are remembered and marked. Rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.

@@ -61,8 +61,6 @@
 
 /* which game, which blocks */
 .games { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }
-/* a single game, as in Solo, stands in the middle */
-#step .games > .pick:only-child { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 300px; }
 .games b { font: 400 18px/1.15 var(--display); }
 .blockpicks { max-width: 440px; align-items: start; }
 .blockpicks b { font: 400 22px/1.15 var(--display); }

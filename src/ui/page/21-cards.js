@@ -17,8 +17,9 @@
     setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
     var dots = $('dots');
     dots.textContent = '';
-    for (var i = 0; i < ASK.length; i++) el('i', i === step ? 'on' : '', dots);
-    ariaLabel(dots, 'Question ' + (step + 1) + ' of 4');
+    var cards = cardsNow();
+    cards.forEach(function (c) { el('i', c === step ? 'on' : '', dots); });
+    ariaLabel(dots, 'Question ' + (cards.indexOf(step) + 1) + ' of ' + cards.length);
     [whoCard, whereCard, gameCard, blocksCard][step](box);
     if (at) {
       var again = box.querySelector('[data-at="' + at + '"]');
@@ -243,20 +244,24 @@
 
   /* ---------- 3. which game ---------- */
 
+  // the game is chosen; true when its rules have not been shown yet
+  function takeGame(id) {
+    settings.mode = id;
+    var first = settings.seen.indexOf(id) < 0 && (!TESTING || window.__ROWDY_HOWTO__ === true);
+    if (first) settings.seen.push(id);
+    saveSettings();
+    return first;
+  }
+
   function gameCard(box) {
     var grid = el('div', 'picks games', box), games = gamesNow();
     var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
     games.forEach(function (m) {
       var b = pick(grid, m.id, now === m.id, gamePicture(m.id), m.name, function () {
-        settings.mode = m.id;
-        saveSettings();
+        var first = takeGame(m.id);
         Sound.play('ready');
-        var first = settings.seen.indexOf(m.id) < 0 && (!TESTING || window.__ROWDY_HOWTO__ === true);
         go(3);
-        if (!first) return;
-        settings.seen.push(m.id);
-        saveSettings();
-        openHowCard(m.id);
+        if (first) openHowCard(m.id);
       });
       b.setAttribute('data-game', m.id);
     });
