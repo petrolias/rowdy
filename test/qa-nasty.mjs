@@ -103,7 +103,9 @@ const finish = async (p, win) => {
     const live = new Set(), ci = window.clearInterval; window.clearInterval = id => { live.delete(id); window.__count.timers = live.size; ci(id); }; // only the ones still running
   });
   const listeners = async (expr) => { const { result } = await cdp.send('Runtime.evaluate', { expression: expr }); return (await cdp.send('DOMDebugger.getEventListeners', { objectId: result.objectId })).listeners.length; };
-  const measure = async () => ({ win: await listeners('window'), doc: await listeners('document'), veil: await listeners("document.getElementById('veil')"),
+  // a timer of the real clock takes the celebration away: count after it has gone, or a slow machine sees a difference
+  const calm = () => page.waitForFunction(() => !document.querySelector('#cheer').firstChild);
+  const measure = async () => await calm() && ({ win: await listeners('window'), doc: await listeners('document'), veil: await listeners("document.getElementById('veil')"),
     nodes: await page.evaluate(() => document.getElementsByTagName('*').length), intervals: await page.evaluate(() => window.__count.timers) });
   await toPlay(page, { players: 4, kind: 'keys', mode: 'battle', rounds: 1 });
   let first;
