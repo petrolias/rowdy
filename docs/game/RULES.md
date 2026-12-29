@@ -76,7 +76,7 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 A finished game wins stickers; nothing can be lost. The album has [its own rules](../../src/modules/album/RULES.md).
 
 ## 6. How a game starts
-Home has four big picture cards, the ways to play, then Quick play and Tutorial, and four picture buttons: the trophy (Best scores), the album, a wrench (Settings) and a speech bubble (Info).
+Home has big picture cards, the ways to play and, with them, the album (a card shaped like a book), then Quick play and Tutorial, and three picture buttons: the trophy (Best scores), a wrench (Settings) and a speech bubble (Info).
 
 | Card | Who plays | The first card after it asks |
 |---|---|---|

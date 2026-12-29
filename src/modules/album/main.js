@@ -7,9 +7,9 @@
     var early = [], tried = null, last = { screen: 'setup' };
     Album.load(set);
 
-    var button = app.homeButton({ id: 'openAlbum', label: 'Album',
-      picture: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + globalThis.RowdyAlbumArt.button + '</svg>',
-      press: function (opener) { Screen.open(host(), opener); } });
+    var home = app.homeCard({ id: 'openAlbum', className: 'album-home', press: function (opener) { Screen.open(host(), opener); } });
+    var button = home.button;
+    app.setText(home.title, 'Album');
 
     // the demo flags of the album (docs/tech/FLAGS.md): a made-up album for a try, kept in memory only. '' is the real one
     function fill() {
@@ -47,9 +47,24 @@
       };
     }
 
-    // the yellow dot on the button while something in the album was not looked at yet
+    // the card on Home: the last stickers won, shadows where there is room for more, how many were found, and a
+    // yellow dot while something in the album was not looked at yet
     function dot() {
-      var fresh = Album.read(host().storage).fresh;
+      var h = host(), state = Album.read(h.storage), fresh = state.fresh, world = h.world(), got = [], missing = [], have = 0, of = 0;
+      Album.books().forEach(function (b) {
+        var n = Album.count(state, b, world), mine = state.have[b.id];
+        have += n.have;
+        of += n.of;
+        b.items(world).forEach(function (item) {
+          // a shadow only of a shape: a whole picture would be a grey square
+          if (mine.indexOf(item.id) >= 0) got.push(item);
+          else if (b.shadow === 'shape') missing.push(item);
+        });
+      });
+      var shown = got.slice(-2), slots = shown.concat(missing.slice(0, 3 - shown.length));
+      home.art.textContent = '';
+      slots.forEach(function (item, i) { app.el('i', i < shown.length ? 'got' : 'missing', home.art).innerHTML = item.art(); });
+      app.setText(home.note, 'Found ' + have + ' of ' + of);
       button.classList.toggle('has-new', Object.keys(fresh).some(function (id) { return fresh[id].length; }));
     }
 

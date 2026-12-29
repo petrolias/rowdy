@@ -41,6 +41,7 @@ Each collaborator has their own beta branch, `beta-<github-username>`, with its 
 | check a change | [TESTING](docs/tech/TESTING.md) |
 | publish | [deploy](docs/agents/deploy.md) |
 | a flag (`feature...` or `demo...`) | [FLAGS](docs/tech/FLAGS.md) |
+| a part beside the game (the sticker album, a new one) | [modules](src/modules/README.md), then the module's `README.md` and `RULES.md` |
 | change what the game does | [RULES](docs/game/RULES.md) |
 | anything about joining or playing from two or more devices | [connect](docs/agents/connect.md) |
 | anything that is seen or heard | [AESTHETICS](docs/game/AESTHETICS.md) |

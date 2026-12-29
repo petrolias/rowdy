@@ -3,7 +3,7 @@
 The game's rules are in [RULES](../../../docs/game/RULES.md); these are only the album's.
 
 ## For the player
-- The album is a button on Home. It holds the **Passport** (a stamp for every country place), **Pets** (the pet of every other place) and **Friends** (the characters). It says how many were found out of all.
+- The album is a card on Home, shaped like a book, with the last stickers and how many were found. It holds the **Passport** (a stamp for every country place), **Pets** (the pet of every other place) and **Friends** (the characters). It says how many were found out of all.
 - A finished game, won or lost, alone or together, gives the sticker of its place and of each person's character. `album.json` can ask more for a game type or a place.
 - Where a theme is chosen, the won ones have a check mark.
 - Special places wear a sign.
