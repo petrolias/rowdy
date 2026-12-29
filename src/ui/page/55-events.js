@@ -29,6 +29,16 @@
     session.fxLive = true;
   }
 
+  // the character by a window smiles or frowns for a moment
+  function react(p, mood) {
+    var mod = session.mods[p];
+    if (!Cast || !mod || !mod.face || calm()) return;
+    clearTimeout(mod.moodEnd);
+    var id = session.settings.cast[p]; // the game may be gone when the moment ends
+    mod.face.innerHTML = Cast.portrait(id, mood);
+    mod.moodEnd = setTimeout(function () { mod.face.innerHTML = Cast.portrait(id, 'idle'); }, 1200);
+  }
+
   // a collected skill flies from the window into the pocket
   function flyToPocket(p, id, now) {
     var mod = session.mods[p], win = screenOf(p);
@@ -90,7 +100,7 @@
         case 'turn': Sound.play('turn'); break;
         case 'lock': Sound.play('lock'); break;
         case 'slam': Sound.play('slam'); break;
-        case 'clear': Sound.play('clear', ev.n); if (ev.n >= 3) cheer(p); break;
+        case 'clear': Sound.play('clear', ev.n); if (ev.n >= 3) { cheer(p); if (!m.shared) react(p, 'happy'); } break;
         case 'sentRows':
           session.lastHit[ev.to] = p;
           Sound.play('throw');
@@ -116,7 +126,7 @@
           break;
         case 'blocked': Sound.play('blocked'); break;
         case 'levelUp': renderMusic(); session.fasterUntil = ui.clock + 1200; say(m.players[0].goal ? 'Faster!' : 'Faster! Level ' + (ev.level + 1) + '.'); break; // own levels: the number would mislead
-        case 'junkLand': Sound.play('drop'); break;
+        case 'junkLand': Sound.play('drop'); react(p, 'sad'); break;
         case 'out':
           Sound.play('out');
           say(who(p) + ' is out.');

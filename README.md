@@ -89,3 +89,6 @@ Everything is made for this game and is drawn or composed in code.
 | Fonts: Gasoek One, Atkinson Hyperlegible | SIL Open Font License 1.1 | `src/styles/00-fonts.css` |
 
 `node tools/export-art.mjs` refreshes `art/`.
+
+## Licence
+All rights reserved, see [LICENSE](LICENSE).

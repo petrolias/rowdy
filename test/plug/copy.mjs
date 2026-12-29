@@ -9,7 +9,7 @@ import numbers from '../../src/balance/read.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const PARTS = ['src', 'test', 'tools', 'docs', 'art', 'server', '.claude/skills', '.github', '.githooks', 'build.mjs', 'package.json', 'wrangler.jsonc',
-  'README.md', 'AGENTS.md', 'CLAUDE.md', 'CHANGELOG.md', 'CONTRIBUTING.md'];
+  'README.md', 'AGENTS.md', 'CLAUDE.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'LICENSE'];
 
 export function copy() {
   const dir = mkdtempSync(join(tmpdir(), 'rowdy-plug-'));

@@ -51,6 +51,9 @@ h1 {
 .btn.wide { width: 100%; margin-top: 14px; }
 
 @media (max-width: 379px) { #wayCpu .head { width: 46px; height: 46px; } .way em { font-size: 16px; } .way b { font-size: 18px; } }
+/* without Link Play (a file, a portal) the three cards stay in the middle */
+@media (max-width: 759px) { #wayParty:has(+ #openFriends[hidden]) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); } }
+@media (min-width: 760px) { .ways:has(#openFriends[hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; } }
 /* the street stands above the cards only where there is height for both */
 @media (max-height: 1000px) { .facade { display: none; } }
 @media (max-height: 700px) { h1 { font-size: 46px; } #home { gap: 10px; } .way .art { height: 72px; } .way .head { width: 64px; height: 64px; } #wayParty .head { width: 34px; height: 34px; } #openFriends .head { width: 40px; height: 40px; } #openFriends .waves { height: 20px; } .way small { display: none; } }
@@ -64,6 +67,8 @@ h1 {
   #wayCpu .head { width: 40px; height: 40px; }
   #wayParty .head, #openFriends .head { width: 28px; height: 28px; }
   #wayParty .art { padding: 0 max(0px, calc(50% - 32px)); }
+  #home .ways:has(#openFriends[hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 570px; }
+  #home #wayParty:has(+ #openFriends[hidden]) { grid-column: auto; width: auto; justify-self: stretch; }
 }
 
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
