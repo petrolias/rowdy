@@ -29,7 +29,7 @@ RowdyLang.add('ru', 'Русский', {
   'A falling block game for one to four neighbours on one device.': 'Игра с падающими блоками для одного–четырёх соседей на одном устройстве.',
   'All pictures and music were made for this game.': 'Все картинки и музыка сделаны для этой игры.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'Шрифты: Gasoek One и Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'Без имён и аккаунтов. Настройки остаются на этом устройстве. Общедоступный сайт считает посещения и игры, не зная, кто ты.',
+  'No names and no accounts. Your settings stay on this device.': 'Без имён и аккаунтов. Настройки остаются на этом устройстве.',
   'A new place every round': 'Новое место каждый раунд',
   'Back': 'Назад',
   'Boards': 'Поля',

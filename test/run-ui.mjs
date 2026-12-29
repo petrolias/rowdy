@@ -4,8 +4,8 @@ import { spawn } from 'node:child_process';
 import { readdirSync, mkdirSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 const here = new URL('./', import.meta.url).pathname, skip = /ui-lib|ui-shots|run-ui|theme-shot|\.test\.mjs|board\.mjs/;
-// ui-count rebuilds the page the others are reading; qa-realtime times real matches, so the machine must be quiet
-const ALONE = ['qa-realtime.mjs', 'ui-count.mjs'];
+// qa-realtime times real matches, so the machine must be quiet
+const ALONE = ['qa-realtime.mjs'];
 // The tests mostly wait for the page, so more of them than there are cores is fine (GitHub gives us 2).
 const AT_ONCE = Number(process.env.UI_JOBS) || Math.max(4, availableParallelism() - 1);
 // the longest first, so that none of them is left running alone at the end

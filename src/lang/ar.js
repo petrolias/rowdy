@@ -29,7 +29,7 @@ RowdyLang.add('ar', 'العربية', {
   'A falling block game for one to four neighbours on one device.': 'لعبة مكعبات متساقطة من لاعب إلى أربعة جيران على جهاز واحد.',
   'All pictures and music were made for this game.': 'كل الصور والموسيقى صُنعت لهذه اللعبة.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'الخطوط: Gasoek One و Atkinson Hyperlegible، SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'لا أسماء ولا حسابات. تبقى إعداداتك على هذا الجهاز. يعدّ الموقع العام الزيارات والألعاب دون أن يعرف من أنت.',
+  'No names and no accounts. Your settings stay on this device.': 'لا أسماء ولا حسابات. تبقى إعداداتك على هذا الجهاز.',
   'A new place every round': 'مكان جديد كل جولة',
   'Back': 'رجوع',
   'Boards': 'الألواح',

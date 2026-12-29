@@ -77,7 +77,6 @@
       session.top = recordScore(m.mode, people, m.shared ? { score: reached } : { score: reached, level: m.level + 1, who: session.settings.cast[0] });
       if (reached > session.best) { session.best = reached; writeBest(key, reached); }
       ui.matchEndAt = ui.wall;
-      count('/finished/' + m.mode);
       setScreen('matchEnd');
       tellModules('finished');
       say(m.shared ? 'Level ' + (m.level + 1) : 'Score ' + points(reached), true);
@@ -97,7 +96,6 @@
     winSkit();
     if (champion) {
       ui.matchEndAt = ui.wall;
-      count('/finished/' + session.settings.mode);
       setScreen('matchEnd');
       say(resultLine(m), true);
       if (m.winner !== null) cheer(m.winner);
@@ -118,7 +116,6 @@
 
   function rematch() {
     if (ui.screen !== 'matchEnd' || session.skitUntil || ui.wall - ui.matchEndAt < 600) return;
-    count('/rematch');
     restartMatch();
   }
 

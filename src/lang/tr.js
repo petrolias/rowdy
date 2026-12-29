@@ -29,7 +29,7 @@ RowdyLang.add('tr', 'Türkçe', {
   'A falling block game for one to four neighbours on one device.': 'Tek cihazda bir ile dört komşu için düşen bloklar oyunu.',
   'All pictures and music were made for this game.': 'Tüm resimler ve müzik bu oyun için yapıldı.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'Yazı tipleri: Gasoek One ve Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'İsim yok, hesap yok. Ayarların bu cihazda kalır. Herkese açık site, kim olduğunu bilmeden ziyaretleri ve oyunları sayar.',
+  'No names and no accounts. Your settings stay on this device.': 'İsim yok, hesap yok. Ayarların bu cihazda kalır.',
   'A new place every round': 'Her turda yeni bir yer',
   'Back': 'Geri',
   'Boards': 'Tahtalar',

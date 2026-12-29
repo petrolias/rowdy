@@ -29,7 +29,7 @@ RowdyLang.add('ro', 'Română', {
   'A falling block game for one to four neighbours on one device.': 'Un joc cu piese care cad, pentru unul până la patru vecini pe un singur aparat.',
   'All pictures and music were made for this game.': 'Toate imaginile și muzica au fost făcute pentru acest joc.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'Fonturi: Gasoek One și Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'Fără nume și fără conturi. Setările tale rămân pe acest aparat. Site-ul public numără vizitele și jocurile, fără să știe cine ești.',
+  'No names and no accounts. Your settings stay on this device.': 'Fără nume și fără conturi. Setările tale rămân pe acest aparat.',
   'A new place every round': 'Alt loc în fiecare rundă',
   'Back': 'Înapoi',
   'Boards': 'Table',

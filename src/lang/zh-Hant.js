@@ -29,7 +29,7 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'A falling block game for one to four neighbours on one device.': '一個下落方塊遊戲，一到四位鄰居共用一台裝置。',
   'All pictures and music were made for this game.': '所有圖畫和音樂都是為這個遊戲製作的。',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': '字型：Gasoek One 和 Atkinson Hyperlegible，SIL Open Font License。',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': '不需要名字和帳號。設定只存在這台裝置上。公開網站會統計造訪和遊戲次數，但不知道你是誰。',
+  'No names and no accounts. Your settings stay on this device.': '不需要名字和帳號。設定只存在這台裝置上。',
   'A new place every round': '每回合換個新地方',
   'Back': '返回',
   'Boards': '場地',

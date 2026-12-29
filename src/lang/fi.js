@@ -29,7 +29,7 @@ RowdyLang.add('fi', 'Suomi', {
   'A falling block game for one to four neighbours on one device.': 'Putoavien palikoiden peli yhdestä neljälle naapurille yhdellä laitteella.',
   'All pictures and music were made for this game.': 'Kaikki kuvat ja musiikki on tehty tätä peliä varten.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'Fontit: Gasoek One ja Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'Ei nimiä eikä tilejä. Asetuksesi pysyvät tällä laitteella. Julkinen sivusto laskee käynnit ja pelit tietämättä, kuka olet.',
+  'No names and no accounts. Your settings stay on this device.': 'Ei nimiä eikä tilejä. Asetuksesi pysyvät tällä laitteella.',
   'A new place every round': 'Uusi paikka joka erä',
   'Back': 'Takaisin',
   'Boards': 'Kentät',

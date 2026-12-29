@@ -29,7 +29,7 @@ RowdyLang.add('he', 'עברית', {
   'A falling block game for one to four neighbours on one device.': 'משחק קוביות נופלות לאחד עד ארבעה שכנים על מכשיר אחד.',
   'All pictures and music were made for this game.': 'כל התמונות והמוזיקה נוצרו למשחק הזה.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'גופנים: Gasoek One ו-Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'בלי שמות ובלי חשבונות. ההגדרות שלך נשארות במכשיר הזה. האתר הציבורי סופר ביקורים ומשחקים, בלי לדעת מי אתם.',
+  'No names and no accounts. Your settings stay on this device.': 'בלי שמות ובלי חשבונות. ההגדרות שלך נשארות במכשיר הזה.',
   'A new place every round': 'מקום חדש בכל סיבוב',
   'Back': 'חזרה',
   'Boards': 'לוחות',

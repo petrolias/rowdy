@@ -29,7 +29,7 @@ RowdyLang.add('th', 'ไทย', {
   'A falling block game for one to four neighbours on one device.': 'เกมบล็อกร่วง สำหรับเพื่อนบ้านหนึ่งถึงสี่คนบนเครื่องเดียว',
   'All pictures and music were made for this game.': 'ภาพและเพลงทั้งหมดทำขึ้นเพื่อเกมนี้',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'ฟอนต์: Gasoek One และ Atkinson Hyperlegible, SIL Open Font License',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'ไม่มีชื่อและไม่มีบัญชี การตั้งค่าของคุณอยู่ในเครื่องนี้ เว็บไซต์สาธารณะนับการเข้าชมและการเล่น โดยไม่รู้ว่าคุณเป็นใคร',
+  'No names and no accounts. Your settings stay on this device.': 'ไม่มีชื่อและไม่มีบัญชี การตั้งค่าของคุณอยู่ในเครื่องนี้',
   'A new place every round': 'ที่ใหม่ทุกรอบ',
   'Back': 'กลับ',
   'Boards': 'กระดาน',

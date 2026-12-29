@@ -29,7 +29,7 @@ RowdyLang.add('ko', '한국어', {
   'A falling block game for one to four neighbours on one device.': '한 기기에서 이웃 한 명에서 네 명이 하는 떨어지는 블록 게임.',
   'All pictures and music were made for this game.': '모든 그림과 음악은 이 게임을 위해 만들었어요.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': '글꼴: Gasoek One, Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': '이름도 계정도 없어요. 설정은 이 기기에만 남아요. 공개 웹사이트는 방문과 게임 수를 세지만 누구인지는 몰라요.',
+  'No names and no accounts. Your settings stay on this device.': '이름도 계정도 없어요. 설정은 이 기기에만 남아요.',
   'A new place every round': '라운드마다 새 장소',
   'Back': '뒤로',
   'Boards': '게임판',
