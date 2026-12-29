@@ -1,0 +1,16 @@
+{
+  "name": "rowdy-android",
+  "private": true,
+  "version": "0.0.0",
+  "description": "The Android app: the game in a Capacitor shell. Built by the android-apk workflow.",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}

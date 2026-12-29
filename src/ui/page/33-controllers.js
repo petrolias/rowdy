@@ -91,7 +91,9 @@
     var maps = Input.cleanPadMaps(settings.padMaps), seats = Input.cleanPadSeats(settings.padSeats), n = pads.list.length;
     card.textContent = '';
     card.className = 'card keys controllers';
-    el('h2', '', card, 'Controllers').id = 'sheetTitle';
+    var title = el('h2', '', card, 'Controllers');
+    title.id = 'sheetTitle';
+    var x = closeX(card, title);
     el('p', 'keys-note', card, sheet.note || (n ? 'Click an action, then press the button you want for it. The left stick moves too.' :
       'No controller yet. Plug one in or pair it, then press any button on it.')).setAttribute('role', 'status');
     var blocks = el('div', 'blocks', card), solo = (session ? session.settings : settings).solo;
@@ -132,11 +134,8 @@
       sheet.wait = null; sheet.note = 'The controllers are back to how they were.';
       saveSettings(); renderControllers();
     });
-    var done = button('btn ink', row, 'Done');
-    done.setAttribute('data-act', 'controllersDone');
-    done.addEventListener('click', closeSheet);
     card.scrollTop = top;
-    (focus || done).focus({ preventScroll: true });
+    (focus || x).focus({ preventScroll: true });
   }
 
   // the new button goes to this action; the action that had it gets the old one

@@ -79,6 +79,7 @@ RowdyLang.add('da', 'Dansk', {
   'Next two': 'Næste to',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Ingen controller endnu. Sæt en i eller par den, og tryk på en knap på den.',
   'Nobody wins this round': 'Ingen vinder denne runde',
+  'Goal reached!': 'Målet er nået!',
   'Nothing changed.': 'Intet ændret.',
   'Nothing': 'Intet',
   'Off you go!': 'Af sted med dig!',

@@ -42,7 +42,60 @@ Sources: <https://docs.crazygames.com/requirements/gameplay/>, <https://docs.cra
 - **Full launch** (earns money): their SDK is required, with gameplay start/stop, their locale and saved data, and a new player must reach play in at most one click (`Quick play`). The SDK is loaded from their site and shows ads, which breaks two rules of `../agents/coding.md`. Do not add it without the owner's word.
 - Before submitting *(person)*: tried on a real phone or marked desktop only; someone other than the owner has played a whole match.
 
-## Mobile apps (not started)
-An app that shows the web page (TWA) gets the offline copy of the web target: it updates by itself on the next open with a network, with no new upload to a store.
+## Mobile apps (Android, Capacitor: issue #127)
+Status: built by the `android-apk` workflow, not yet tested on a phone. The Android app is a Capacitor shell: `node build.mjs` makes `build/index.html`, and `cap sync` puts that page inside the APK. The game works without internet for one phone. A new version of the game needs a new APK. The project lives in `platforms-extra/android/`.
+The relay for "together" (phones on one Wi-Fi) is still the Cloudflare Worker. In the app, `src/friends/link.js` names it (`APP_RELAY`), and the guard in `tools/guard.mjs` allows only that name.
 
-The web page wrapped as an app. Needs its own target file, the wrapper in `platforms-extra/`, and the current store rules for children's apps written here first.
+To build the APK by hand (after #127 is merged): on GitHub, Actions, android-apk, Run workflow. When the run is green, download the APK from its Artifacts and install it on the phone (allow installs from this source). The APK is debug-signed for now.
+
+The app holds the page inside the APK, so it needs no offline copy of its own; the web page gets one from `src/offline/` (issue #129). The store rules are below.
+
+### Google Play rules (read 2026-12-29)
+Read again before every submission. Sources are Google's help pages, read through search snippets, not the full pages.
+- **Personal accounts, created after 13 Nov 2023:** a closed test with at least 12 testers, opted in continuously for the 14 days before applying for production access. Open testing does not count. Source: [Google Play help, 14151465](https://support.google.com/googleplay/android-developer/answer/14151465). Organization accounts are generally exempt but need a D-U-N-S number.
+- **Apps that target children:** if the audience is only children, any ads SDK must be self-certified for Families. Mixed audiences: ads shown to children come only from such SDKs. The mediation group must use only those SDKs. Source: [Families Self-Certified Ads SDK Policy, 12918983](https://support.google.com/googleplay/android-developer/answer/12918983).
+- **Unclear:** Google's pages disagree on whether new applicants can join the Families Self-Certified Ads SDK program. Check the Play Console Help Center before relying on it.
+- **Not checked yet:** the full Families policy page (`9900633`) and the current payment and subscription rules.
+
+### Apple (iPhone) rules (read 2026-12-29)
+Read again before every submission. Sources were search snippets, not full pages.
+- **No APK on iPhone.** A web app is added to the Home Screen from Safari. It works without the store, but this is not a store app.
+- **Developer Program:** $99 a year. Source: [Apple Developer, membership details](https://developer.apple.com/programs/whats-included/?product=WM).
+- **TestFlight:** Apple's page lists up to 10,000 external testers. A secondary guide says 100 internal testers. Not checked on Apple's own page. Whether internal testers skip beta review is not confirmed. Source: [Apple Developer, membership details](https://developer.apple.com/programs/whats-included/?product=WM).
+- **Guideline 4.2 (minimum functionality):** a site in a wrapper is often rejected unless the app does more than the web page does in Safari. This comes from developer forum threads, not Apple's text. Source: [Apple Developer Forums, thread 835422](https://developer.apple.com/forums/thread/835422). The App Review Guidelines are at [developer.apple.com](https://developer.apple.com/support/downloads/terms/app-review-guidelines/App-Review-Guidelines-English-UK.pdf).
+- **Kids Category rules:** not checked yet.
+
+### Children: audit (2026-12-29)
+The audience is children of 4 to 11 and the grown-ups beside them (`docs/game/RULES.md`), so the Families rules apply. Checked in the code:
+- **No ads, no analytics, no third-party SDK.** Nothing in `src/` or `server/` loads one.
+- **No accounts and no text typed by the player.** There is no `<input>` or `<textarea>`. Names are cast pictures.
+- **No links to other sites** from the game (no `href` or `target="_blank"` in `src/`).
+- **No permission requests** (camera, microphone, location, notifications).
+- **On the device only:** settings and best scores, in `localStorage`. Nothing leaves the phone except the live pairing below.
+- **Pairing (`server/`):** phones on one Wi-Fi join through a WebSocket relay on Cloudflare. The relay keeps no logs and no storage. It uses the client's IP only to group phones on one network (`netKey` in `server/hub.mjs`).
+
+What this means for the store: the privacy policy must say that the game collects no personal data itself. Cloudflare hosting still sees IP addresses, and its own logging policy applies. That is a decision for the owner to confirm.
+
+No code change was needed for children. Any new feature that adds ads, analytics, a link out, a text box or an account is a Families change, and goes to the owner first.
+
+### Play launch checklist
+Marks: **[x]** checked by an agent in the repo, **[ ]** not yet, **(owner)** only the owner can do it.
+- [ ] (owner) Google Play Console account created and identity verified.
+- [ ] (owner) Signing key created, copied in two places, and stored as GitHub secrets (never in the repo).
+- [ ] Release signing key set in the Capacitor build (AAB), and the app's `versionCode` raised for each upload.
+- [ ] AAB builds in CI, with a `versionCode` higher than the last upload.
+- [ ] Closed test running with 12 or more testers opted in, for 14 days before production access is requested. Testers are (owner).
+- [ ] Pre-launch report: no crashes or security warnings.
+- [ ] Tested by hand on two or three phones of different sizes, one low-end, using the rules in [TESTING.md](TESTING.md).
+- [ ] Offline: opens and plays with no connection, and picks up the newest version when online (issue for offline play).
+- [ ] Store listing: title, short and full description, screenshots for phone and tablet, icon, feature graphic.
+- [ ] Content rating questionnaire answered.
+- [ ] Data safety form matches the code, including any analytics or ads.
+- [ ] Privacy policy at a public address, with the same data as the form.
+- [ ] Families policy: no ads or analytics unless certified (see Google Play rules above).
+- [ ] Staged rollout planned: starts at 10%, raised only if Android vitals show no crashes or ANRs.
+- [ ] Target API level is the one Google currently requires (check in the Console before upload).
+
+### Subscriptions and passes
+- In-app purchases and subscriptions use Google Play Billing, and Google takes a share. This is separate code, not part of the Capacitor shell.
+- Google Play Pass and Xbox Game Pass are curated programmes that invite or accept titles. There is no switch to turn on.

@@ -14,6 +14,13 @@
 - `test/replay.test.mjs` replays recorded matches. Only when the owner changes numbers or rules: `node test/replay/record.mjs`. Never to make a refactor pass.
 - after screens: `node build.mjs`, then `node test/run-ui.mjs`
 - after a theme: `node test/theme-shot.mjs <id> out.png`, and look at it
+- after a change to the layout or the touch buttons: `node test/ui-layout.mjs` (no browser needed). It solves every screen arrangement for 1 to 4 players, keys and touch, on phone and desktop sizes, and fails if a button leaves the screen, overlaps another, or is smaller than 40 px high or wide (the pad at least 80 px wide). It also counts buttons under 44 px high, which should be 0.
+
+## Phone rules
+- Phone sizes the checks use: 390x780 and 390x700 (portrait), 844x390 and 667x320 (landscape), and 1280x720 for desktop.
+- A touch button is at least 40 px high and wide, and 44 px high is the goal. A screen that works on desktop with keys must also work with touch on each size above.
+- Phone checks run in the browser suite on each pull request, as part of the Screens job in `check.yml`. They do not run for documents only (`.md` and `docs/`).
+- A real phone is not replaced by these checks: sound, two people touching at once and the feel of the game are checked by hand (see [deploy.md](../agents/deploy.md)).
 
 Browser tests need `playwright` with Chromium (`npm i --no-save playwright && npx playwright install chromium`). On GitHub they run on the pull request only, not again on `main`, in two halves on two machines (`node test/run-ui.mjs 1/2` and `2/2`).
 

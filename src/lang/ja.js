@@ -79,6 +79,7 @@ RowdyLang.add('ja', '日本語', {
   'Next two': '次の2個',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'コントローラーがありません。接続かペアリングをして、どれかボタンを押してね。',
   'Nobody wins this round': 'このラウンドは勝者なし',
+  'Goal reached!': '目標達成！',
   'Nothing changed.': '変更はありません。',
   'Nothing': 'なし',
   'Off you go!': 'いってらっしゃい！',

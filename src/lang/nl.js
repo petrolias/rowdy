@@ -79,6 +79,7 @@ RowdyLang.add('nl', 'Nederlands', {
   'Next two': 'Volgende twee',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Nog geen controller. Sluit er een aan of koppel hem en druk op een knop.',
   'Nobody wins this round': 'Niemand wint deze ronde',
+  'Goal reached!': 'Doel bereikt!',
   'Nothing changed.': 'Niets veranderd.',
   'Nothing': 'Niets',
   'Off you go!': 'Wegwezen!',

@@ -79,6 +79,7 @@ RowdyLang.add('ro', 'Română', {
   'Next two': 'Următoarele două',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Niciun controller încă. Conectează unul sau asociază-l, apoi apasă orice buton de pe el.',
   'Nobody wins this round': 'Nimeni nu câștigă runda asta',
+  'Goal reached!': 'Obiectiv atins!',
   'Nothing changed.': 'Nu s-a schimbat nimic.',
   'Nothing': 'Nimic',
   'Off you go!': 'Valea!',

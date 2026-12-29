@@ -15,6 +15,20 @@
     $('stage').inert = true;
   }
 
+  // the one way to close: an X in the top right corner, in a head that stays while the sheet scrolls.
+  // The sheet's title, if it is given, moves into that head
+  function closeX(card, title) {
+    var head = el('div', 'sheet-head');
+    card.insertBefore(head, card.firstChild);
+    if (title) head.appendChild(title);
+    var x = button('btn icon close-x', head);
+    x.setAttribute('data-act', 'close');
+    svg(x, icon('close', 22));
+    ariaLabel(x, 'Close');
+    x.addEventListener('click', closeSheet);
+    return x;
+  }
+
   function closeSheet() {
     if (!sheet) return;
     var was = sheet;

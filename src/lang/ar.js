@@ -79,6 +79,7 @@ RowdyLang.add('ar', 'العربية', {
   'Next two': 'القطعتان التاليتان',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'لا توجد ذراع تحكم بعد. وصّل ذراعًا أو أقرنها ثم اضغط أي زر فيها.',
   'Nobody wins this round': 'لا فائز في هذه الجولة',
+  'Goal reached!': 'تم بلوغ الهدف!',
   'Nothing changed.': 'لم يتغير شيء.',
   'Nothing': 'لا شيء',
   'Off you go!': 'يلّا من هنا!',

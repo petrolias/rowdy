@@ -8,6 +8,12 @@
     return typeof rule === 'function' ? rule(blockSet(s.blocks)) : rule;
   }
 
+  // what the end of a game says: a team that reaches its goal, a winner, or nobody
+  function resultLine(m) {
+    if (m.goal) return 'Goal reached!';
+    return m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner);
+  }
+
   function setScreen(name) {
     ui.screen = name;
     ui.acc = 0;
@@ -91,11 +97,11 @@
       ui.matchEndAt = ui.wall;
       count('/finished/' + session.settings.mode);
       setScreen('matchEnd');
-      say(m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner), true);
+      say(resultLine(m), true);
       if (m.winner !== null) cheer(m.winner);
     } else {
       setScreen('roundEnd');
-      say(m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner), true);
+      say(resultLine(m), true);
       if (m.winner !== null) cheer(m.winner);
     }
     Sound.play('win');
@@ -156,12 +162,12 @@
         shutterLines(mod, ((shared ? session.ready.every(Boolean) : session.ready[p]) ? 'half ready' : 'half'), lines);
       } else if (ui.screen === 'roundEnd') {
         var left = Math.max(1, Math.ceil((3000 - ui.phaseT) / 1000));
-        shutterLines(mod, 'full result', [m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner), 'Next round in ' + left]);
+        shutterLines(mod, 'full result', [resultLine(m), 'Next round in ' + left]);
         if (m.winner !== null && !mod.shutter.querySelector('.podium')) podium(mod.shutter, m.winner);
       } else if (ui.screen === 'matchEnd') {
-        if (shared) shutterLines(mod, 'full result', ['Level ' + (m.level + 1)]);
+        if (shared) shutterLines(mod, 'full result', [m.goal ? 'Goal reached!' : 'Level ' + (m.level + 1)]);
         else if (gameOf(m.mode).alone) shutterLines(mod, 'full result', ['Score ' + points(pl.score)]);
-        else shutterLines(mod, 'full result', [m.winner === null ? 'Nobody wins this round' : 'Winner: ' + who(m.winner), m.winner === p ? 'That’s you!' : 'Good game']);
+        else shutterLines(mod, 'full result', [resultLine(m), m.winner === p ? 'That’s you!' : 'Good game']);
       } else if (!pl.alive) {
         shutterLines(mod, 'full out', ['Out', pl.place ? ordinal(pl.place) + ' place' : '']);
       } else shutterLines(mod, 'up', []);
@@ -235,14 +241,14 @@
           el('b', '', row, points(r.score));
         });
       } else if (m.shared) {
-        title = el('h2', 'big', panel, 'Level ' + (m.level + 1));
+        title = el('h2', 'big', panel, m.goal ? 'Goal reached!' : 'Level ' + (m.level + 1));
         var both = el('div', 'duo n' + m.players.length, panel);
         m.players.forEach(function (pl) { podium(both, pl.id); });
         el('p', 'best now', panel, 'Score ' + points(m.score));
         el('p', 'best', panel, 'Best score ' + points(session.best));
         newBest();
       } else {
-        title = el('h2', 'big', panel, w === null ? 'Nobody wins this round' : 'Winner: ' + who(w));
+        title = el('h2', 'big', panel, resultLine(m));
         if (w !== null) podium(panel, w);
         var score = el('div', 'score', panel);
         session.wins.forEach(function (n, p) {

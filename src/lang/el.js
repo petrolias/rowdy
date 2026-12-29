@@ -79,6 +79,7 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Next two': 'Τα δύο επόμενα',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Δεν υπάρχει χειριστήριο ακόμα. Σύνδεσε ένα και πάτα ένα κουμπί του.',
   'Nobody wins this round': 'Κανείς δεν κερδίζει τον γύρο',
+  'Goal reached!': 'Ο στόχος επιτεύχθηκε!',
   'Nothing changed.': 'Δεν άλλαξε τίποτα.',
   'Nothing': 'Τίποτα',
   'Off you go!': 'Άντε γεια!',

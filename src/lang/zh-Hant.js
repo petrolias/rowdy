@@ -79,6 +79,7 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'Next two': '下兩個',
   'No controller yet. Plug one in or pair it, then press any button on it.': '還沒有手把。接上或配對後，按任意鍵。',
   'Nobody wins this round': '本回合沒有贏家',
+  'Goal reached!': '達成目標！',
   'Nothing changed.': '沒有任何變更。',
   'Nothing': '不顯示',
   'Off you go!': '走你！',

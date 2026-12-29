@@ -79,6 +79,7 @@ RowdyLang.add('ko', '한국어', {
   'Next two': '다음 2개',
   'No controller yet. Plug one in or pair it, then press any button on it.': '컨트롤러가 없어요. 연결하거나 페어링한 뒤 아무 버튼이나 누르세요.',
   'Nobody wins this round': '이번 라운드는 승자 없음',
+  'Goal reached!': '목표 달성!',
   'Nothing changed.': '바뀐 것이 없어요.',
   'Nothing': '없음',
   'Off you go!': '잘 가라!',

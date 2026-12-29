@@ -74,8 +74,8 @@ for (const name of unnamedFolders(read('README.md'), srcFolders)) no('README.md'
 // 3. Nothing from other sites, nothing about the player leaves the device
 for (const f of code) if (f.endsWith('.js') || f.endsWith('.css') || f.endsWith('.html')) {
   const text = strip(read(f)).replace(/http:\/\/www\.w3\.org\/\S+/g, '');
-  // friends/link.js alone may open a WebSocket, and only to the address the page itself came from
-  const own = f === 'src/friends/link.js' && read(f).includes("'//' + location.host + '/together'");
+  // friends/link.js alone may open a WebSocket: to the address the page itself came from, and in the Android app to the one game relay (APP_RELAY)
+  const own = f === 'src/friends/link.js' && read(f).includes("'//' + location.host + '/together'") && read(f).includes("var APP_RELAY = 'rowdy-bricks.petroliaschristopher.workers.dev';");
   // offline/sw.js alone may fetch, and only the page it was installed for
   const home = f === 'src/' + worker && read(f).includes('url.origin !== home.origin');
   if (/https?:\/\//.test(text) || (/\bfetch\(/.test(text) && !home) || /XMLHttpRequest|sendBeacon/.test(text) || (/WebSocket/.test(text) && !own)) no(f, 'talks to another site');

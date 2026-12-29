@@ -6,6 +6,11 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.20.0 | 2026-12-29 09:10 | v4.20.0 | #142 feat: Together has a team goal of 30 rows (#134) |
+| 4.19.0 | 2026-12-29 09:07 | v4.19.0 | #136 feat: Android app (Capacitor) with a debug APK action (#127) |
+| 4.18.3 | 2026-12-29 08:53 | v4.18.3 | #141 fix: four rows cleared send two rows, others one (#97) |
+| 4.18.2 | 2026-12-29 08:48 | v4.18.2 | #140 Same checks, fewer Actions minutes |
+| 4.18.1 | 2026-12-29 01:15 | v4.18.1 | #126 fix: close every sheet with an X in the top right |
 | 4.18.0 | 2026-12-29 00:56 | v4.18.0 | #122 feat: jump through the countries by letter on the right side |
 | 4.17.1 | 2026-12-29 00:40 | v4.17.1 | #125 Phone held sideways: turn buttons under the right thumb |
 | 4.17.0 | 2026-12-29 00:25 | v4.17.0 | #123 feat: offer Together against the computer |

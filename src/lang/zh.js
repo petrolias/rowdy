@@ -79,6 +79,7 @@ RowdyLang.add('zh', '简体中文', {
   'Next two': '下两个',
   'No controller yet. Plug one in or pair it, then press any button on it.': '还没有手柄。插上或配对后，按任意键。',
   'Nobody wins this round': '本回合无人获胜',
+  'Goal reached!': '达成目标！',
   'Nothing changed.': '没有任何更改。',
   'Nothing': '不显示',
   'Off you go!': '走你！',

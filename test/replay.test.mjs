@@ -31,7 +31,7 @@ sideBySide(import.meta.url, jobs, j => (j.saved ? 'saved game goes on: ' : 'repl
 });
 // the saved matches of golden.json still have the values from before the block sets had ids
 if (isMainThread) test('a match saved before the block sets had ids loads', () => {
-  for (const s of golden.saved) {
+  for (const s of golden.legacy) {
     const [first, second] = E.BLOCK_SETS.map(set => set.id), match = load(s.match);
     assert.strictEqual(match.blocks, s.match.blocks === 'plain' ? first : second);
     assert.ok(match.players.every(p => p.motion.set === match.blocks && !('plain' in p.motion)));

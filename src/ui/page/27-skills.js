@@ -23,22 +23,22 @@
     });
   }
 
-  // shows the new skills before a game starts; the game starts when the player says Got it
+  // shows the new skills before a game starts; the game starts when the player closes them with the X
   function explainSkills(ids, then) {
     openSheet({ type: 'skills', opener: null });
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card skills';
-    el('h2', '', card, 'Skills').id = 'sheetTitle';
+    var title = el('h2', '', card, 'Skills');
+    title.id = 'sheetTitle';
+    var x = closeX(card, title);
     var list = el('ul', '', card);
     ids.forEach(function (id) { skillFace(el('li', '', list), id, 56, 'h3'); });
-    var ok = button('btn ink wide', card, 'Got it');
-    ok.addEventListener('click', function () {
+    x.addEventListener('click', function () { // after closeSheet: seen, and on to the game
       ids.forEach(function (id) { settings.seen.push('skill:' + id); });
       saveSettings();
-      closeSheet();
       then();
     });
-    ok.focus({ preventScroll: true });
+    x.focus({ preventScroll: true });
     card.scrollTop = 0;
   }

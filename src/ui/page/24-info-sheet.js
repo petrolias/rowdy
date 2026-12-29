@@ -7,7 +7,9 @@
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card info';
-    el('h2', '', card, 'Rowdy Bricks').id = 'sheetTitle';
+    var title = el('h2', '', card, 'Rowdy Bricks');
+    title.id = 'sheetTitle';
+    var x = closeX(card, title);
     el('p', '', card, 'A falling block game for one to four neighbours on one device.');
     var cast = el('div', 'troupe live', card);
     (Cast ? pickOrder() : []).forEach(function (c) {
@@ -31,8 +33,6 @@
     el('p', '', card, 'All pictures and music were made for this game.');
     el('p', 'note', card, 'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.');
     el('p', 'note', card, 'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.');
-    var done = button('btn ink wide', card, 'Close');
-    done.addEventListener('click', closeSheet);
-    done.focus({ preventScroll: true });
+    x.focus({ preventScroll: true });
     card.scrollTop = 0;
   }

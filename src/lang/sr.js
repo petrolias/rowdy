@@ -79,6 +79,7 @@ RowdyLang.add('sr', 'Српски', {
   'Next two': 'Две следеће',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Још нема џојстика. Прикључи га или упари, па притисни било које дугме.',
   'Nobody wins this round': 'Нико не добија ову рунду',
+  'Goal reached!': 'Циљ постигнут!',
   'Nothing changed.': 'Ништа није промењено.',
   'Nothing': 'Ништа',
   'Off you go!': 'Марш!',

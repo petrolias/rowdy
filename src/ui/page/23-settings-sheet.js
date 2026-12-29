@@ -30,7 +30,7 @@
     openSheet({ type: 'settings', opener: $('openSettings') });
     renderSettings();
     var back = { keys: 'openKeys', controllers: 'openControllers', pads: 'openPads', languages: 'openLanguages' }[focusAt];
-    ($(back) || $('settingsDone')).focus({ preventScroll: true });
+    ($(back) || $('sheetCard').querySelector('.close-x')).focus({ preventScroll: true });
   }
 
   function renderSettings() {
@@ -38,7 +38,9 @@
     var keep = at && card.contains(at) && at.name ? 'input[name="' + at.name + '"][value="' + at.value + '"]' : null;
     card.textContent = '';
     card.className = 'card settings';
-    el('h2', '', card, 'Settings').id = 'sheetTitle';
+    var title = el('h2', '', card, 'Settings');
+    title.id = 'sheetTitle';
+    closeX(card, title);
 
     onOff(card, 'Sound', 'sound', !settings.muted);
     onOff(card, 'Music', 'music', settings.music);
@@ -81,10 +83,6 @@
       var full = opensSheet(card, 'setupFull', '', toggleFull);
       full.classList.add('icon');
     }
-    var done = button('btn ink wide', card, 'Close');
-    done.id = 'settingsDone';
-    done.addEventListener('click', closeSheet);
-
     card.onchange = onOption;
     renderPadNote();
     renderTools();

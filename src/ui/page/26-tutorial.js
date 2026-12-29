@@ -38,6 +38,7 @@
     card.textContent = '';
     card.className = 'card tutorial';
     el('h2', 'sr', card, 'Try it').id = 'sheetTitle';
+    var x = closeX(card);
     var t = tut = { match: practiceMatch(), step: 0, pressed: 0, use: null, wait: 0, acc: 0, last: null, sheet: sheet, buttons: {} };
     t.win = el('div', 'tut-win', card);
     t.canvas = el('canvas', '', t.win);
@@ -56,8 +57,7 @@
       b.addEventListener('click', function (e) { if (e.detail === 0) { Sound.unlock(); tutPress(d[0]); } });
       t.buttons[d[0]] = b;
     });
-    t.close = button('btn wide leave', side, 'Leave practice');
-    t.close.addEventListener('click', closeSheet);
+    t.close = x;
 
     var room = screenSize(), tall = room.h >= room.w;
     var cell = Math.max(10, Math.floor(Math.min((room.h - (tall ? 310 : 48)) / ROWS, (tall ? room.w - 56 : room.w / 2) / COLS, 30)));
@@ -115,8 +115,6 @@
       tut.fresh = true;
     } else {
       words(tut.words, 'Well done! Now you can play.');
-      words(tut.close, 'Got it');
-      tut.close.classList.add('ink');
       tut.close.focus({ preventScroll: true });
     }
   }

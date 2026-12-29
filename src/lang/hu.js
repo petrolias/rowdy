@@ -79,6 +79,7 @@ RowdyLang.add('hu', 'Magyar', {
   'Next two': 'Kettő előre',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Még nincs kontroller. Dugd be vagy párosítsd, majd nyomj meg rajta egy gombot.',
   'Nobody wins this round': 'Ezt a kört senki sem nyeri',
+  'Goal reached!': 'A cél elérve!',
   'Nothing changed.': 'Semmi sem változott.',
   'Nothing': 'Semmi',
   'Off you go!': 'Sicc!',

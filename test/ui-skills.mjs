@@ -49,7 +49,7 @@ for (const [w, h, touch, lang] of [[390, 700, true, 'en'], [1280, 720, false, 'e
   ok(await page.locator('#sheet').isVisible() && await page.locator('.card.skills li').count() === 5, tag + ' five skills of battle explained before the game');
   ok((await state(page)).screen === 'setup', tag + ' the game has not started yet');
   await page.screenshot({ path: `/tmp/h/skills-before-${w}.png` });
-  await page.locator('.card.skills button').click();
+  await page.locator('.card.skills [data-act=close]').click();
   ok((await state(page)).screen === 'ready', tag + ' then the game is ready to start');
   await page.evaluate(() => { document.querySelector('#bar .start').dispatchEvent(new MouseEvent('click', { detail: 0 })); __rowdy.tick(200); });
   await win(page, 0, ['rush', 'cloud']);

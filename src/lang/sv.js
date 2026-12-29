@@ -79,6 +79,7 @@ RowdyLang.add('sv', 'Svenska', {
   'Next two': 'Nästa två',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Ingen handkontroll än. Koppla in eller para en och tryck på valfri knapp.',
   'Nobody wins this round': 'Ingen vinner den här rundan',
+  'Goal reached!': 'Målet är nått!',
   'Nothing changed.': 'Inget ändrades.',
   'Nothing': 'Inget',
   'Off you go!': 'Iväg med dig!',

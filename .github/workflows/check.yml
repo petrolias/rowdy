@@ -7,14 +7,38 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
+  # Editing the title or description re-runs only this cheap shape check.
+  # It has its own name, so it can never paint over a failed full check
+  # on the same commit; the code did not change.
+  shape:
+    if: github.event.action == 'edited'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: The pull request follows docs/WORKFLOW.md
+        env:
+          HEAD: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+          BODY: ${{ github.event.pull_request.body }}
+          FROM: ${{ github.event.pull_request.base.sha }}
+        run: node tools/pr-check.mjs
+  check:
+    if: github.event.action != 'edited'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # A new push to the pull request cancels this run; main is never cancelled.
+    concurrency:
+      group: check-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
       - name: The pull request follows docs/WORKFLOW.md
         if: github.event_name == 'pull_request'
         env:
@@ -23,7 +47,7 @@ jobs:
           BODY: ${{ github.event.pull_request.body }}
           FROM: ${{ github.event.pull_request.base.sha }}
         run: node tools/pr-check.mjs
-      - run: npm install
+      - run: npm ci
       - name: House rules
         run: node tools/guard.mjs
       - name: Rules of the game
@@ -32,9 +56,12 @@ jobs:
   # The screen tests are slow, so they run on the pull request only, not again on main,
   # and in two halves on two machines, side by side with the job above.
   screens:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.event.action != 'edited'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    concurrency:
+      group: screens-${{ github.event.pull_request.number }}-${{ matrix.part }}
+      cancel-in-progress: true
     strategy:
       fail-fast: false
       matrix:
@@ -50,9 +77,24 @@ jobs:
           if files=$(git diff --name-only "$FROM"...HEAD) && ! grep -qvE '\.md$|^docs/' <<< "$files"; then echo code=false; else echo code=true; fi >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         if: steps.changed.outputs.code == 'true'
-        with: { node-version: 22 }
+        with: { node-version: 22, cache: npm }
       - if: steps.changed.outputs.code == 'true'
-        run: npm install && node build.mjs && npm install --no-save playwright && npx playwright install --with-deps chromium
+        run: npm ci && node build.mjs && npm install --no-save playwright
+      - name: Which Playwright is this?
+        id: playwright
+        if: steps.changed.outputs.code == 'true'
+        run: echo "version=$(npx playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - name: The browser, from cache when it is there
+        id: browser-cache
+        if: steps.changed.outputs.code == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ steps.playwright.outputs.version }}-${{ runner.os }}
+      - if: steps.changed.outputs.code == 'true' && steps.browser-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.changed.outputs.code == 'true' && steps.browser-cache.outputs.cache-hit == 'true'
+        run: npx playwright install chromium
       - name: Screens
         if: steps.changed.outputs.code == 'true'
         run: node test/run-ui.mjs ${{ matrix.part }}/2
