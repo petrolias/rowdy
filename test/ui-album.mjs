@@ -1,16 +1,20 @@
 // The sticker album in the page: the shelf, a finished game that wins stickers, and the books after it.
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { chromium, open } from './ui-lib.mjs';
+import { chromium, open, root } from './ui-lib.mjs';
 import { addDummies } from './plug/copy.mjs';
 
 let passed = 0, failed = 0;
 const ok = (what, yes) => { if (yes) passed++; else { failed++; console.log('FAIL ' + what); } };
 const browser = await chromium.launch();
 
-const { ctx, page, errs } = await open(browser, 390, 780);
+const { ctx, page, errs } = await open(browser, 390, 780, { keepCards: true });
 const openBook = async id => { await page.locator('#openAlbum').click(); await page.locator(`.album [data-book="${id}"]`).click(); };
-const close = () => page.locator('#sheetCard .close-x').click();
+// out of the album: inside a book the X only goes back to the books
+const close = async () => {
+  const x = page.locator('#sheetCard .close-x');
+  for (let i = 0; i < 2 && await x.isVisible(); i++) await x.click();
+};
 const finish = () => page.evaluate(() => {
   const r = window.__rowdy; r.manual(true); r.tick(600);
   const m = r.state().match; m.players.forEach(p => { p.motion.doomed = true; }); r.load(m);
@@ -42,7 +46,7 @@ ok('the computer collects nothing', have.friends.length === 1 && have.countries.
 await page.reload();
 await openBook('countries');
 ok('the stamp is in the book', await page.locator('.album li.stuck').count() === 1 && await page.locator('.album li.fresh').count() === 1);
-await page.locator('.album .back').click();
+await page.locator('#sheetCard .close-x').click();
 await page.locator('.album [data-book="countries"]').click();
 ok('and it is new only once', await page.locator('.album li.fresh').count() === 0);
 await close();
@@ -91,33 +95,24 @@ if (process.env.SHOTS) { await page.waitForTimeout(1300); await page.screenshot(
 await page.reload();
 await openBook('pets');
 
-// a preview build of the album shows it half full and saves nothing
-await close();
-const kept = await page.evaluate(() => localStorage.getItem('rowdy.album'));
-await page.evaluate(() => { document.getElementById('version').textContent = '1.0.0 (feat/album/main)'; });
-await openBook('pets');
-ok('a preview is half full', await page.locator('.album li.stuck').count() > 10 && await page.locator('.album li.empty').count() > 10);
-ok('and saves nothing', await page.evaluate(() => localStorage.getItem('rowdy.album')) === kept);
-await close();
-await page.reload();
-await openBook('pets');
-ok('no errors: ' + errs.join(' | '), !errs.length);
-if (process.env.SHOTS) {
-  await page.waitForTimeout(1600);
-  await page.screenshot({ path: process.env.SHOTS + '/pets.png' });
-  await page.locator('.album .back').click();
-  await page.screenshot({ path: process.env.SHOTS + '/shelf.png' });
-  await page.locator('.album [data-book="friends"]').click();
-  await page.waitForTimeout(1600);
-  await page.screenshot({ path: process.env.SHOTS + '/friends.png' });
-}
 await ctx.close();
+
+// the demo flags of the album: the address turns them on, and a made-up album saves nothing
+for (const [asked, least, most] of [['', 0, 0], ['?demoAlbumHalf=true', 10, 20], ['?demoAlbumFull=true', 32, 32], ['?demoAlbumEmpty=true', 0, 0]]) {
+  const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(root, 'build/index.html')).href + asked, keepCards: true });
+  await page.locator('#openAlbum').click();
+  await page.locator('.album [data-book="pets"]').click();
+  const n = await page.locator('.album li.stuck').count();
+  ok((asked || 'no flag') + ' has ' + n + ' stickers', n >= least && n <= most);
+  ok('nothing is saved: ' + errs.join(' | '), !errs.length && await page.evaluate(() => localStorage.getItem('rowdy.album')) === null);
+  await ctx.close();
+}
 
 // a new theme is in the album by itself: the copy adds one through its folder, and the album is not touched
 {
   const game = addDummies();
   game.run(['build.mjs']);
-  const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(game.dir, 'build/index.html')).href });
+  const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(game.dir, 'build/index.html')).href, keepCards: true });
   await page.locator('#openAlbum').click();
   await page.locator('.album [data-book="pets"]').click();
   const themes = await page.evaluate(() => RowdyScenes.LIST.filter(s => s.group !== 'countries').length);

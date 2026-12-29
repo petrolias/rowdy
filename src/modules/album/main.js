@@ -4,26 +4,29 @@
 
   globalThis.RowdyModules.add('album', function (app) {
     var Album = globalThis.RowdyAlbum, Screen = globalThis.RowdyAlbumScreen, set = app.config;
-    var early = [], halfFull = null, last = { screen: 'setup' };
+    var early = [], tried = null, last = { screen: 'setup' };
     Album.load(set);
 
     var button = app.homeButton({ id: 'openAlbum', label: 'Album',
       picture: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + globalThis.RowdyAlbumArt.button + '</svg>',
       press: function (opener) { Screen.open(host(), opener); } });
 
-    // PREVIEW ONLY (issue #154 makes it a flag): the build of a feat/album/ branch shows the album half full, so it
-    // can be judged. Nothing is saved on the device, and a build of main has no branch in its version
-    function previewStorage(world) {
-      if (!halfFull) {
+    // the demo flags of the album (docs/tech/FLAGS.md): a made-up album for a try, kept in memory only. '' is the real one
+    function fill() {
+      return app.flag('demoAlbumFull') ? 'full' : app.flag('demoAlbumHalf') ? 'half' : app.flag('demoAlbumEmpty') ? 'empty' : '';
+    }
+    function triedStorage(world, fill) {
+      if (!tried) {
         var state = { have: {}, fresh: {} };
+        var keeps = { empty: function () { return false; }, half: function (item, i) { return i % 2 === 0; }, full: function () { return true; } };
         Album.books().forEach(function (b) {
-          state.have[b.id] = b.items(world).filter(function (item, i) { return i % 2 === 0; }).map(function (item) { return item.id; });
+          state.have[b.id] = b.items(world).filter(keeps[fill]).map(function (item) { return item.id; });
           state.fresh[b.id] = [];
         });
         var kept = JSON.stringify(state);
-        halfFull = { getItem: function (k) { return k === Album.KEY ? kept : null; }, setItem: function (k, v) { kept = v; } };
+        tried = { getItem: function (k) { return k === Album.KEY ? kept : null; }, setItem: function (k, v) { kept = v; } };
       }
-      return halfFull;
+      return tried;
     }
 
     function fx(id, how) {
@@ -33,7 +36,7 @@
     // the host of the screen (screen.js)
     function host() {
       return {
-        storage: /\(feat\/album\//.test(app.version()) ? previewStorage(app.world()) : app.storage,
+        storage: fill() ? triedStorage(app.world(), fill()) : app.storage,
         el: app.el, button: app.button, closeX: app.closeX, setText: app.setText, compare: app.compare,
         sheet: function (opener) { var card = app.sheet(opener); return card; },
         over: app.over, roadAt: app.awning, world: app.world, sound: app.sound, changed: dot,

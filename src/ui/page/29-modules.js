@@ -10,7 +10,7 @@
   function moduleApp(name) {
     return {
       storage: moduleStorage(), el: el, button: button, closeX: closeX, setText: words,
-      version: function () { return $('version').textContent; },
+      flag: function (name) { return window.RowdyFlags.get(name); },
       sound: function (what) { Sound.play(what); },
       fx: function (id) { return window.RowdyFx.get(id); },
       compare: function (a, b) { return Lang.tr(a).localeCompare(Lang.tr(b), Lang.current()); },
