@@ -7,7 +7,7 @@ export function badBranch(name) {
 }
 
 // Every registration call lives in the folder of its kind
-const HOMES = [['RowdyCast.add(', 'src/characters/'], ['RowdyScenes.add(', 'src/themes/'], ['RowdyScenes.addTune(', 'src/themes/'],
+const HOMES = [['RowdyModules.add(', 'src/modules/'], ['RowdyCast.add(', 'src/characters/'], ['RowdyScenes.add(', 'src/themes/'], ['RowdyScenes.addTune(', 'src/themes/'],
   ['RowdySkills.add(', 'src/skills/'], ['RowdyMechanics.add(', 'src/mechanics/'], ['RowdyModes.add(', 'src/modes/'],
   ["Looks.add('skill'", 'src/skills/'], ["Looks.add('mode'", 'src/modes/'], ["Looks.add('mechanic'", 'src/mechanics/']];
 export function misplaced(file, code) {

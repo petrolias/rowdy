@@ -20,7 +20,7 @@
     ui.phaseT = 0;
     $('stage').setAttribute('data-screen', name);
     renderChrome();
-    albumScreen(name);
+    tellModules('screen');
   }
 
   function releaseEverything() {
@@ -79,7 +79,7 @@
       ui.matchEndAt = ui.wall;
       count('/finished/' + m.mode);
       setScreen('matchEnd');
-      albumFinished();
+      tellModules('finished');
       say(m.shared ? 'Level ' + (m.level + 1) : 'Score ' + points(reached), true);
       Sound.play('win');
       return;
@@ -91,7 +91,7 @@
     var champion = session.settings.rounds === 1 || (m.winner !== null && session.wins[m.winner] >= session.settings.rounds);
     if (champion) {
       session.top = recordScore(session.settings.mode, m.players.length, { score: top });
-      albumFinished();
+      tellModules('finished');
     }
     if (top > session.best) { session.best = top; writeBest(session.settings.mode, top); }
     winSkit();

@@ -100,7 +100,7 @@
         case 'turn': Sound.play('turn'); break;
         case 'lock': Sound.play('lock'); break;
         case 'slam': Sound.play('slam'); break;
-        case 'clear': Sound.play('clear', ev.n); albumRows(); if (ev.n >= 3) { cheer(p); if (!m.shared) react(p, 'happy'); } break;
+        case 'clear': Sound.play('clear', ev.n); tellModules('rows'); if (ev.n >= 3) { cheer(p); if (!m.shared) react(p, 'happy'); } break;
         case 'sentRows':
           session.lastHit[ev.to] = p;
           Sound.play('throw');

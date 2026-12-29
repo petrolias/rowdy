@@ -89,6 +89,5 @@
     return { have: items.filter(function (i) { return state.have[book.id].indexOf(i.id) >= 0; }).length, of: items.length };
   }
 
-  if (root.RowdyAlbumConfig) load(root.RowdyAlbumConfig);
   root.RowdyAlbum = { load: load,  KEY: KEY, books: function () { return books.slice(); }, read: read, finish: finish, look: look, count: count, rule: rule, symbol: symbol };
 })(globalThis);

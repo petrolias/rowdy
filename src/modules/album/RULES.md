@@ -1,6 +1,6 @@
 # Rules of the sticker album
 
-The game's rules are in [RULES](../../docs/game/RULES.md); these are only the album's.
+The game's rules are in [RULES](../../../docs/game/RULES.md); these are only the album's.
 
 ## For the player
 - The album is a button on Home. It holds the **Passport** (a stamp for every country place), **Pets** (the pet of every other place) and **Friends** (the characters). It says how many were found out of all.
@@ -12,7 +12,7 @@ The game's rules are in [RULES](../../docs/game/RULES.md); these are only the al
 - Nothing to lose: no streaks, no luck, no dates, nothing locked, nothing to buy.
 
 ## For the code
-1. The album is a module. It names nothing of the game; `ui/page/29-album.js` hands it what it needs.
+1. The album is a module. It names nothing of the game and the game does not name it ([modules](../README.md)).
 2. What can be set is in `album.json`, not in the code.
 3. It has no list of places or characters of its own.
 4. Effects are the app's, in `src/effects/`.

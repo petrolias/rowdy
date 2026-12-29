@@ -38,7 +38,7 @@ Arrows mean "uses". The rules never use anything to the right of them; `tools/gu
 
 `offline/sw.js` is the one file that is not joined into the page: the build writes it beside `index.html` when the target says `offline`. It keeps a copy of the page on the device. With a network the newest page always wins, so devices stay on the same version for Link Play; the copy is used when there is no network or it does not answer in a few seconds. It is the only file that may `fetch`, and only that page.
 
-`album/` is the sticker album, a module beside the screens: it sees the game only through `ui/page/29-album.js` ([its README](../../src/album/README.md)).
+`modules/` holds the parts beside the game, like the sticker album. The screens tell them what happens and name none of them ([modules](../../src/modules/README.md)).
 
 ## One tick
 ```mermaid

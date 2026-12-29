@@ -18,7 +18,10 @@ Win or lose counts. A game left early gives nothing. The computer collects nothi
 ## The parts
 | File | What it is | Touches the page |
 |---|---|---|
+| `module.json` | on or off, and which files are the module's | no |
 | `album.json` | the settings and the books | no |
+| `main.js` | listens to the game, adds the button | yes |
+| `check.mjs` | what the guard checks of the settings | no |
 | `album.js` | what a game wins, what is kept | no |
 | `art.js` | the button, and the covers a book can name | no |
 | `screen.js` | the books, one book, the road, the cards | yes, through the host |
@@ -26,21 +29,8 @@ Win or lose counts. A game left early gives nothing. The computer collects nothi
 | `words.json` | the words only the album says, in every language | |
 | `RULES.md`, `DESIGN.md` | its rules; its look, choices and next stories | |
 
-```mermaid
-flowchart LR
-  game[end of a game<br/>ui/page] -->|finished| seam[ui/page/29-album.js<br/>the only seam]
-  seam -->|world, storage, game| album[album.js + books]
-  seam -->|host| screen[screen.js]
-  screen --> album
-```
-
-## The seam
-`src/ui/page/29-album.js` is the one file that knows both sides. The rest of the game calls only `openAlbum(button)`, `albumScreen(name)` when the screen changes, `albumRows()` when rows clear, and `albumFinished()`. The album is handed:
-- a **world**: `places` (`id, name, country, picture(), pet()`) and `friends` (`id, name, figure()`);
-- a **host**: `storage, el, button, closeX, setText, sheet(opener), over(), compare(a, b), world(), sound(name), changed()` and the effects `confetti, balloons, hop, wiggle, popIn, fly`, which are the app's own ([src/effects](../effects/README.md)): the album draws none;
-- a **finished game**: `{ place, friends: [ids] }`.
-
-Nothing in `src/album/` may name `RowdyEngine`, `RowdyScenes`, `RowdyCast` or another part of the game, and `album.js` never touches the page. `tools/guard.mjs` checks both. So the logic runs in node: `test/album.test.mjs`. In the page: `test/ui-album.mjs`.
+## How it meets the game
+It is a module: it listens to `screen`, `rows` and `finished` and uses the app it is handed. See [modules](../README.md). `main.js` is where it listens; `screen.js` gets a small host from it. Nothing here names the game. The logic (`album.js`) runs in node: `test/album.test.mjs`. In the page: `test/ui-album.mjs`.
 
 ## What is kept
 `localStorage`, key `rowdy.album`: `{ "have": { "<book>": [ids] }, "fresh": { "<book>": [ids] } }`. It stays on the device. A book with `legacy` takes over an older key once (the passport takes `rowdy.passport`).
@@ -51,13 +41,12 @@ The album has no list of places or friends. It asks for them each time it opens:
 ## album.json
 | Key | Says |
 |---|---|
-| `enabled` | `false` takes the album out: no button, no road, nothing kept or shown |
 | `win` | how a sticker is won, below |
 | `special` | places that wear a sign: `when` and `symbol` |
 | `fullBookEffect` | the effect when a book gets full |
 | `books` | the books, in their order |
 
-A book: `id`; `title`; `cover` (a name in `art.js`); `from` (`places` or `friends`); `only` (which of them, by `country` or theme `group`); `art` (`picture`, `pet` or `figure`); `shadow` (`grey` or `shape`); `why` and `how` (the lines of its cards); `effect` (one of [the app's effects](../effects/README.md)); and when needed `look: "passport"`, `byName`, `legacy`.
+A book: `id`; `title`; `cover` (a name in `art.js`); `from` (`places` or `friends`); `only` (which of them, by `country` or theme `group`); `art` (`picture`, `pet` or `figure`); `shadow` (`grey` or `shape`); `why` and `how` (the lines of its cards); `effect` (one of [the app's effects](../../effects/README.md)); and when needed `look: "passport"`, `byName`, `legacy`.
 
 **Another book** is one more entry, and its new words in `words.json`. For example `{ "id": "adventures", "title": "...", "cover": "paw", "from": "places", "only": { "group": "adventure" }, "art": "pet", ... }`.
 
@@ -81,5 +70,5 @@ A rule is "when → then". `when` names `place` (theme id), `group` (theme group
 `special` puts a sign on the stickers of some places: `[{ "when": { "place": ["castle", "space"] }, "symbol": "★" }]`. The two places there now are an example. Hidden places are not the album's: they are issue #153.
 
 ## Taking it out
-- **Switch off:** `"enabled": false` in `album.json`. Collected stickers stay on the device for when it is back.
-- **Remove:** delete `src/album/`, `src/ui/page/29-album.js` and `test/*album*`; take out the calls `albumScreen`, `albumRows`, `albumFinished`, `openAlbum` (`git grep -nE 'album[A-Z][a-z]+\(|openAlbum' src/ui`), the button `#openAlbum` in `shell.html`, the `album` lines of `files.mjs`, `build.mjs` and `tools/guard.mjs`. The effects stay: they are the app's.
+- **Switch off:** `"enabled": false` in `module.json`. Nothing of it is built. Collected stickers stay on the device for when it is back.
+- **Remove:** delete this folder and `test/*album*`. No other file changes. The effects stay: they are the app's.

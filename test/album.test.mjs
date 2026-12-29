@@ -2,10 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { album } from '../src/files.mjs';
 
-globalThis.RowdyAlbumConfig = JSON.parse(readFileSync(new URL('../src/album/album.json', import.meta.url), 'utf8'));
-for (const f of album.filter(f => f === 'album/album.js')) (0, eval)(readFileSync(new URL('../src/' + f, import.meta.url), 'utf8'));
+const at = f => readFileSync(new URL('../src/modules/album/' + f, import.meta.url), 'utf8');
+(0, eval)(at('album.js'));
+globalThis.RowdyAlbumConfig = JSON.parse(at('album.json'));
+globalThis.RowdyAlbum.load(globalThis.RowdyAlbumConfig);
 const A = globalThis.RowdyAlbum, art = () => '';
 const world = {
   places: [{ id: 'land', name: 'Land', country: true, picture: art, pet: art }, { id: 'sea', name: 'Sea', country: false, picture: art, pet: art }],

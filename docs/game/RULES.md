@@ -73,7 +73,7 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 - The lists are kept in this browser only (`localStorage`, key `rowdy.board`). No names, no account, nothing leaves the device.
 
 ### Sticker album
-A finished game wins stickers; nothing can be lost. The album has [its own rules](../../src/album/RULES.md).
+A finished game wins stickers; nothing can be lost. The album has [its own rules](../../src/modules/album/RULES.md).
 
 ## 6. How a game starts
 Home has four big picture cards, the ways to play, then Quick play and Tutorial, and four picture buttons: the trophy (Best scores), the album, a wrench (Settings) and a speech bubble (Info).

@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { runInThisContext } from 'node:vm';
-import { scripts, page, styles, album, characters, themes, graphics, languages, rules, platforms, words, looks, worker } from '../src/files.mjs';
+import { scripts, page, styles, modules, characters, themes, graphics, languages, rules, platforms, words, looks, worker } from '../src/files.mjs';
 import numbers from '../src/balance/read.js';
 import { checkSettings } from './settings-shape.mjs';
 import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, badFolder, badShape, badWords, badContent, badThemeWords, badMoves, ownIds, unnamedFolders, CHARACTER_GROUPS } from './checks.mjs';
@@ -28,11 +28,13 @@ for (const f of rules) if (/\b(document|window\.(?!Rowdy)|RowdyUI|RowdyArt|Rowdy
 for (const f of rules) if (/Math\.random|Date\.now/.test(strip(read('src/' + f)))) no('src/' + f, 'the rules must give the same game every time: use the seeded numbers');
 for (const f of graphics) if (/\b(localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
 for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
-// The album is a module: it sees the game only through what ui/page/29-album.js hands it, and its logic never touches the page
-for (const f of album) if (/\bRowdy(Engine|UI|Art|Scenes|Cast|Sound)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'the album reaches the game only through its host');
-for (const f of album.filter(f => f === 'album/album.js')) if (/\b(document|window|localStorage)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'the logic of the album may not touch the page');
+// A module (src/modules/) sees the game only through the app it is handed, and its logic files never touch the page
+const inModules = walk('src/modules').filter(f => f.endsWith('.js'));
+for (const f of inModules) if (/\bRowdy(Engine|UI|Art|Scenes|Cast|Sound|Fx)\b/.test(strip(read(f)))) no(f, 'a module reaches the game only through its app');
+for (const m of modules) for (const f of m.logic || []) if (/\b(document|window|localStorage)\b/.test(strip(read(`src/${m.dir}/${f}`)))) no(`src/${m.dir}/${f}`, 'the logic of a module may not touch the page');
 const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles, worker].map(f => 'src/' + f));
-for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && !f.includes('/_template/') && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
+const off = readdirSync(new URL('src/modules/', root), { withFileTypes: true }).filter(e => e.isDirectory() && !modules.some(m => m.dir === 'modules/' + e.name)).map(e => `src/modules/${e.name}/`);
+for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && !off.some(d => f.startsWith(d)) && !f.includes('/_template/') && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
 for (const f of code) {
   const lines = read(f).split('\n').length, big = /art\.js|fonts|shell/.test(f);
   if (!big && lines > 420) no(f, lines + ' lines: split it, so it can be changed without reading everything');
@@ -70,7 +72,7 @@ for (const f of code) if (f.endsWith('.js') || f.endsWith('.txt')) for (const wh
 // Core and screens know no id (issue #81): the ids are the keys of blocks.json and the names in the three folders
 const ids = [...Object.keys(JSON.parse(read('src/blocks/blocks.json'))),
   ...['skills', 'modes', 'mechanics'].flatMap(kind => readdirSync(new URL(`src/${kind}/`, root)).filter(n => !n.startsWith('_') && n !== 'README.md').map(n => n.replace(/\.js$/, '')))];
-for (const f of code) if (/^src\/(core|drawing|graphics|ui|computer|friends|album)\/.*\.js$/.test(f)) for (const id of ownIds(f, read(f), ids)) no(f, `writes the id "${id}": ask what exists and what it needs`);
+for (const f of code) if (/^src\/(core|drawing|graphics|ui|computer|friends|modules)\/.*\.js$/.test(f)) for (const id of ownIds(f, read(f), ids)) no(f, `writes the id "${id}": ask what exists and what it needs`);
 const srcFolders = readdirSync(new URL('src/', root), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name);
 for (const name of unnamedFolders(read('README.md'), srcFolders)) no('README.md', `does not name the folder src/${name}/`);
 
@@ -179,23 +181,10 @@ if (settings) {
   }
 }
 
-// the books of the sticker album say what the game has, in words that are translated
-for (const b of JSON.parse(read('src/album/album.json')).books) {
-  const at = 'src/album/album.json: book ' + b.id;
-  if (!['places', 'friends'].includes(b.from)) no(at, 'from is places or friends');
-  if (!(b.from === 'friends' ? ['figure'] : ['picture', 'pet']).includes(b.art)) no(at, 'art is figure for friends, picture or pet for places');
-  for (const w of [b.title, b.why, b.how]) said(at, w);
-  if (b.effect && !existsSync(new URL(`src/effects/${b.effect}.js`, root))) no(at, 'there is no effect ' + b.effect);
-}
-
-// its rules and signs name places, groups and games that exist
-{
-  const album = JSON.parse(read('src/album/album.json')), types = (settings?.gameTypes || []).map(t => t.id);
-  const exists = { place: S.LIST.map(s => s.id), group: S.GROUPS.map(g => g.id), mode: types };
-  for (const r of [...album.win, ...album.special]) for (const [k, v] of Object.entries(r.when || {})) for (const x of [v].flat()) {
-    if (!exists[k]?.includes(x)) no('src/album/album.json', `when.${k}: there is no "${x}"`);
-  }
-  for (const r of album.win) for (const k of Object.keys(r.then)) if (!['finish', 'onlyWinner', 'rows'].includes(k)) no('src/album/album.json', 'a win rule does not know ' + k);
+// each module checks its own settings
+for (const m of modules.filter(m => m.check)) {
+  const { default: check } = await import(new URL(`src/${m.dir}/${m.check}`, root));
+  check({ read, no, said, S, settings, exists: f => existsSync(new URL(f, root)) });
 }
 
 // the blocks have their keys, one face cell each, and codes below the solid and junk cells

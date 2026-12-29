@@ -1,7 +1,8 @@
 // The sticker album in the page: the shelf, a finished game that wins stickers, and the books after it.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { chromium, open, root } from './ui-lib.mjs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { chromium, open } from './ui-lib.mjs';
+import { addDummies } from './plug/copy.mjs';
 
 let passed = 0, failed = 0;
 const ok = (what, yes) => { if (yes) passed++; else { failed++; console.log('FAIL ' + what); } };
@@ -112,21 +113,19 @@ if (process.env.SHOTS) {
 }
 await ctx.close();
 
-// switched off in album.json: no button, and a finished game keeps nothing
+// a new theme is in the album by itself: the copy adds one through its folder, and the album is not touched
 {
-  const off = tmpdir() + '/rowdy-album-off.html';
-  writeFileSync(off, readFileSync(root + 'build/index.html', 'utf8').replace(/enabled:!0,win:/, 'enabled:!1,win:'));
-  const { ctx, page, errs } = await open(browser, 390, 780, { url: 'file://' + off });
-  ok('switched off, there is no button', !(await page.locator('#openAlbum').isVisible()));
-  await page.locator('#quick').click();
-  await page.evaluate(() => {
-    const r = window.__rowdy; r.manual(true); r.tick(600);
-    const m = r.state().match; m.players.forEach(p => { p.motion.doomed = true; }); r.load(m);
-    for (let i = 0; i < 20000 && r.state().screen === 'play'; i++) r.tick(1);
-  });
-  ok('and a game keeps nothing', await page.evaluate(() => localStorage.getItem('rowdy.album')) === null);
-  ok('no errors without the album: ' + errs.join(' | '), !errs.length);
+  const game = addDummies();
+  game.run(['build.mjs']);
+  const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(game.dir, 'build/index.html')).href });
+  await page.locator('#openAlbum').click();
+  await page.locator('.album [data-book="pets"]').click();
+  const themes = await page.evaluate(() => RowdyScenes.LIST.filter(s => s.group !== 'countries').length);
+  ok('a new theme has its pet in the album', await page.locator('.album .stickers li').count() === themes &&
+    (await page.locator('.album .stickers li b').allTextContents()).includes('Dummyland'));
+  ok('no errors with a new theme: ' + errs.join(' | '), !errs.length);
   await ctx.close();
+  game.remove();
 }
 
 await browser.close();
