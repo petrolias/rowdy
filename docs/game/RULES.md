@@ -23,7 +23,7 @@ Every player gets their own random bricks, the computer too. Against the compute
 
 On a phone held sideways, one person holds it like a game console: Left and Right are under the left thumb with the pocket above them; the two turns are under the right thumb at the screen's edge with Down and Slam above them. The others' small windows stand between the player's window and those keys.
 
-1. **Battle.** Every row you clear goes to a rival, one for one. It drops on the pile as a row of junk with one gap. Rows removed by a bomb are not sent. Rows waiting to fall on you are cancelled by rows you clear. Skills: bomb, rush, cloud, press, boomerang.
+1. **Battle.** Every row you clear goes to a rival, one for one, except that four rows cleared at once send only two. It drops on the pile as a row of junk with one gap. Rows removed by a bomb are not sent. Rows waiting to fall on you are cancelled by rows you clear. Skills: bomb, rush, cloud, press, boomerang.
 2. **Beat the clock.** Everybody has a clock. Every row you clear takes time from a rival. Your clock at zero and you are out.
 3. **Hot potato.** One potato, one fuse. The first potato comes after the first row is cleared, not after a time. Clear a row to throw it: with Bricks to the next player, with Rowdy blocks to a random other player who is still in. The game says which before it starts. Whoever holds it when it goes off gets junk.
 
@@ -63,7 +63,7 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 - One game is one run. There are no lives and no second chance inside a game.
 - The pile reaches the ceiling: you are out. The last one in the window wins (in Race the points decide, see above). The end screen says **"Winner: <name>"**. If the last ones go out together, the one with the most rows wins; if that is a draw, nobody wins.
 - The end screen keeps the score of that game, with a button to play again and a button to go Home. Playing again starts the score from zero.
-- **Easy** is a kindness per player: slower pieces, and only half of the junk sent at them arrives (rounded up). It is the one exception to one row for one row.
+- **Easy** is a kindness per player: slower pieces, and only half of the junk sent at them arrives (rounded up). It is one more exception to the rule above.
 - After a while the floor rises for everybody, so a round ends in about two to three minutes (Race has its own time and no rising floor).
 
 ### Score and best scores
