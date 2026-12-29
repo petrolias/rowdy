@@ -3,7 +3,7 @@
   'use strict';
   var KEY = 'rowdy.album', books = [];
 
-  // a book: { id, title, cover, shadow, byName, legacy, items(world), earned(game) }. See README.md
+  // a book: { id, title, look, cover, shadow, byName, legacy, items(world), earned(game) }. See README.md
   function addBook(book) { books.push(book); }
 
   function stored(storage, key) {

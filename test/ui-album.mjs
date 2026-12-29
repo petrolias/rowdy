@@ -28,7 +28,7 @@ await finish();
 ok('new stickers drop in: the country and one friend', await page.locator('.album-won li').count() === 2);
 if (process.env.SHOTS) { await page.waitForTimeout(900); await page.screenshot({ path: process.env.SHOTS + '/won.png' }); }
 const have = await page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.album')).have);
-ok('the computer collects nothing', have.friends.length === 1 && have.countries.join() === country && !have.places.length);
+ok('the computer collects nothing', have.friends.length === 1 && have.countries.join() === country && !have.pets.length);
 
 await page.reload();
 await openBook('countries');
@@ -43,14 +43,24 @@ await page.evaluate(() => { localStorage.setItem('rowdy.v1', JSON.stringify({ v:
 await page.reload();
 await page.locator('#quick').click();
 await finish();
-ok('a game alone wins the place', await page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.album')).have.places.length === 1));
+ok('a game alone wins the pet', await page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.album')).have.pets.length === 1));
 await page.reload();
-await openBook('places');
+await openBook('pets');
 ok('its pet is in the book', await page.locator('.album li.stuck').count() === 1);
+// a preview build of the album shows it half full and saves nothing
+await close();
+const kept = await page.evaluate(() => localStorage.getItem('rowdy.album'));
+await page.evaluate(() => { document.getElementById('version').textContent = '1.0.0 (feat/album/main)'; });
+await openBook('pets');
+ok('a preview is half full', await page.locator('.album li.stuck').count() > 10 && await page.locator('.album li.empty').count() > 10);
+ok('and saves nothing', await page.evaluate(() => localStorage.getItem('rowdy.album')) === kept);
+await close();
+await page.reload();
+await openBook('pets');
 ok('no errors: ' + errs.join(' | '), !errs.length);
 if (process.env.SHOTS) {
   await page.waitForTimeout(1600);
-  await page.screenshot({ path: process.env.SHOTS + '/places.png' });
+  await page.screenshot({ path: process.env.SHOTS + '/pets.png' });
   await page.locator('.album .back').click();
   await page.screenshot({ path: process.env.SHOTS + '/shelf.png' });
   await page.locator('.album [data-book="friends"]').click();

@@ -13,10 +13,10 @@ const world = {
 const storage = (start = {}) => ({ all: { ...start }, getItem(k) { return this.all[k] ?? null; }, setItem(k, v) { this.all[k] = String(v); } });
 const won = list => list.map(w => w.book.id + ':' + w.item.id);
 
-test('a country goes to Countries, another place to Places, the people to Friends', () => {
+test('a country goes to Countries, another place to Pets, the people to Friends', () => {
   const s = storage();
   assert.deepStrictEqual(won(A.finish(s, world, { place: 'land', friends: ['ann'] })), ['countries:land', 'friends:ann']);
-  assert.deepStrictEqual(won(A.finish(s, world, { place: 'sea', friends: ['ann', 'bob'] })), ['places:sea', 'friends:bob']);
+  assert.deepStrictEqual(won(A.finish(s, world, { place: 'sea', friends: ['ann', 'bob'] })), ['pets:sea', 'friends:bob']);
 });
 
 test('nothing twice, nothing that does not exist, the same friend once', () => {
@@ -28,8 +28,8 @@ test('nothing twice, nothing that does not exist, the same friend once', () => {
 test('a sticker is new until its book is opened', () => {
   const s = storage();
   A.finish(s, world, { place: 'sea', friends: [] });
-  assert.deepStrictEqual(A.look(s, 'places'), ['sea']);
-  assert.deepStrictEqual(A.look(s, 'places'), []);
+  assert.deepStrictEqual(A.look(s, 'pets'), ['sea']);
+  assert.deepStrictEqual(A.look(s, 'pets'), []);
 });
 
 test('the stamps of the old passport stay', () => {
@@ -42,5 +42,17 @@ test('the stamps of the old passport stay', () => {
 test('broken or missing storage starts an empty album', () => {
   assert.deepStrictEqual(A.read(storage({ [A.KEY]: '{' })).have.friends, []);
   const closed = { getItem() { throw new Error('no'); }, setItem() { throw new Error('no'); } };
-  assert.deepStrictEqual(won(A.finish(closed, world, { place: 'sea', friends: [] })), ['places:sea']);
+  assert.deepStrictEqual(won(A.finish(closed, world, { place: 'sea', friends: [] })), ['pets:sea']);
+});
+
+// no book lists a place or a friend of its own: what the game adds or removes is in the album at once
+test('a new place or friend is in its book and in the total by itself', () => {
+  const s = storage();
+  A.finish(s, world, { place: 'sea', friends: [] });
+  const bigger = { places: [...world.places, { id: 'new-land', name: 'N', country: true, picture: art, pet: art }, { id: 'new-hill', name: 'H', country: false, picture: art, pet: art }],
+    friends: [...world.friends, { id: 'cy', name: 'Cy', figure: art }] };
+  const counts = w => Object.fromEntries(A.books().map(b => [b.id, A.count(A.read(s), b, w)]));
+  assert.deepStrictEqual(counts(bigger), { countries: { have: 0, of: 2 }, pets: { have: 1, of: 2 }, friends: { have: 0, of: 3 } });
+  assert.deepStrictEqual(counts({ places: [], friends: [] }).pets, { have: 0, of: 0 });
+  assert.deepStrictEqual(won(A.finish(s, bigger, { place: 'new-hill', friends: ['cy'] })), ['pets:new-hill', 'friends:cy']);
 });

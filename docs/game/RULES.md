@@ -73,7 +73,7 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 - The lists are kept in this browser only (`localStorage`, key `rowdy.board`). No names, no account, nothing leaves the device.
 
 ### Sticker album
-- The album is a button on Home. It holds three books: **Countries** (every country place), **Places** (the pet of every other place) and **Friends** (the characters).
+- The album is a button on Home. It holds three books: the **Passport** (a stamp for every country place), **Pets** (a sticker of the pet of every other place) and **Friends** (the characters). It says how many were found out of all.
 - A finished game, won or lost, alone or together, gives the sticker of its country or place and of each person's character. The computer collects nothing; in Link Play each device collects its own. A game left early gives nothing.
 - New stickers drop in over the end screen. There is nothing to win or lose, no streaks, no luck and no dates.
 - The album is kept in this browser only (`localStorage`, key `rowdy.album`). Stamps from the old passport stay. How it is built: [src/album](../../src/album/README.md).
