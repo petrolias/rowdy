@@ -36,6 +36,7 @@ export async function toCards(page, c = {}) {
   }
   await page.locator(`.pick[data-place="${place}"]`).click();
   if (!c.game && !c.blocks) return;
-  await page.locator(`[data-game="${c.game || 'battle'}"]`).click();
+  // Solo has one game, so its card is passed over
+  if (await page.locator('#step [data-game]').count()) await page.locator(`[data-game="${c.game || 'battle'}"]`).click();
   if (c.blocks) await page.locator(`[data-blocks="${c.blocks}"]`).click();
 }

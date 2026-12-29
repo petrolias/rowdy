@@ -83,14 +83,16 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await ctx.close();
 }
 
-{ // Together for one person with no computer, and for four
+{ // one person with no computer plays only Alone; Together for four
   const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
   await page.click('#waySolo'); await page.click('#next'); await page.click('[data-place=tour]');
-  ok(await page.locator('[data-game]').count() === 2 && await page.locator('[data-game=solo]').count() === 1 &&
-    await page.locator('[data-game=coop]').count() === 1, 'one person chooses Alone or Together');
-  await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]');
+  ok(await page.locator('[data-game]').count() === 0 && await page.locator('[data-blocks=bricks]').count() === 1 &&
+    await page.locator('#dots i').count() === 3, 'Solo passes over the card of its only game');
+  await page.click('#back');
+  ok(await page.locator('[data-place=tour]').count() === 1, 'Back from the blocks goes to the places');
+  await page.click('[data-place=tour]'); await page.click('[data-blocks=bricks]');
   let s = await state(page);
-  ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.players.length === 1 && s.match.shared.cols === 14, 'Together for one starts');
+  ok(s.screen === 'ready' && s.match.mode === 'solo' && s.match.players.length === 1, 'Alone starts');
   await page.reload(); await page.waitForTimeout(150);
   await page.click('#wayParty'); await page.click('[data-players="4"]');
   const off = () => page.evaluate(() => { const r = [...document.querySelectorAll('#step [data-players]')].map(e => e.getBoundingClientRect()), w = document.documentElement.clientWidth; return Math.abs(r[0].left - (w - r[r.length - 1].right)); });

@@ -315,7 +315,7 @@
 
   function startStage() {
     var s = copy(settings);
-    if (oneNoCpu()) { s.solo = false; s.players = 1; if (!gameOf(s.mode).together) s.mode = firstGame('alone'); }
+    if (oneNoCpu()) { s.solo = false; s.players = 1; if (!gameOf(s.mode).alone) s.mode = firstGame('alone'); }
     count('/play/' + s.mode + '/' + s.players + '-players-' + s.kind);
     openStage(s);
     newRound();
