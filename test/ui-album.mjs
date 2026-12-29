@@ -10,7 +10,11 @@ const browser = await chromium.launch();
 
 const { ctx, page, errs } = await open(browser, 390, 780);
 const openBook = async id => { await page.locator('#openAlbum').click(); await page.locator(`.album [data-book="${id}"]`).click(); };
-const close = () => page.locator('#sheetCard .close-x').click();
+// out of the album: inside a book the X only goes back to the books
+const close = async () => {
+  const x = page.locator('#sheetCard .close-x');
+  for (let i = 0; i < 2 && await x.isVisible(); i++) await x.click();
+};
 const finish = () => page.evaluate(() => {
   const r = window.__rowdy; r.manual(true); r.tick(600);
   const m = r.state().match; m.players.forEach(p => { p.motion.doomed = true; }); r.load(m);
@@ -42,7 +46,7 @@ ok('the computer collects nothing', have.friends.length === 1 && have.countries.
 await page.reload();
 await openBook('countries');
 ok('the stamp is in the book', await page.locator('.album li.stuck').count() === 1 && await page.locator('.album li.fresh').count() === 1);
-await page.locator('.album .back').click();
+await page.locator('#sheetCard .close-x').click();
 await page.locator('.album [data-book="countries"]').click();
 ok('and it is new only once', await page.locator('.album li.fresh').count() === 0);
 await close();
@@ -105,7 +109,7 @@ ok('no errors: ' + errs.join(' | '), !errs.length);
 if (process.env.SHOTS) {
   await page.waitForTimeout(1600);
   await page.screenshot({ path: process.env.SHOTS + '/pets.png' });
-  await page.locator('.album .back').click();
+  await page.locator('#sheetCard .close-x').click();
   await page.screenshot({ path: process.env.SHOTS + '/shelf.png' });
   await page.locator('.album [data-book="friends"]').click();
   await page.waitForTimeout(1600);

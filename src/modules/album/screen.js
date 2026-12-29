@@ -5,10 +5,11 @@
   var A = globalThis.RowdyAlbum, Art = globalThis.RowdyAlbumArt, WAIT_MS = 1200;
   var card = null, road = null, chip = null, timer = 0;
 
-  function head(host, sheet, title) {
+  // back: inside a book the X goes back to the books, not out of the album
+  function head(host, sheet, title, back) {
     var h = host.el('h2', '', sheet, title);
     h.id = 'sheetTitle';
-    host.closeX(sheet, h);
+    return host.closeX(sheet, h, back);
   }
 
   function found(host, parent, n) { host.el('p', 'howmany', parent, 'Found ' + n.have + ' of ' + n.of); }
@@ -174,14 +175,12 @@
     host.changed();
     if (b.byName) items.sort(function (x, y) { return host.compare(x.name, y.name); });
     sheet.textContent = '';
-    head(host, sheet, b.title);
-    var back = host.button('btn small back', sheet, 'Back');
-    back.addEventListener('click', function () { bookcase(host, sheet, b.id); });
+    var x = head(host, sheet, b.title, function () { bookcase(host, sheet, b.id); });
     found(host, sheet, n);
     var grid = host.el('ul', 'stickers' + (b.look ? ' ' + b.look : ''), sheet);
     items.forEach(function (i) { sticker(host, grid, b, i, state.have[b.id].indexOf(i.id) >= 0, fresh.indexOf(i.id) >= 0); });
     sheet.scrollTop = 0;
-    back.focus({ preventScroll: true });
+    x.focus({ preventScroll: true });
   }
 
   function open(host, opener) {

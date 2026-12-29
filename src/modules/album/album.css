@@ -10,7 +10,6 @@
 .album .book .cover > svg { display: block; width: 100%; height: 100%; }
 .album .book b { font: 400 22px/1.15 var(--display); }
 .album .book .dot { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%; background: #FFD93D; border: 3px solid var(--ink); }
-.album .back { display: block; margin: 0 auto; }
 .album .howmany { font-weight: 700; margin: 8px 0 10px; }
 .stickers { list-style: none; margin: 0; padding: 4px; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
 .stickers li { min-width: 0; }
