@@ -8,7 +8,6 @@
   "zig_z": { "shape": ["XE.", ".XX", "..."], "color": "#0F7F63", "eyes": "white", "mouth": "smile", "sleep": "o" },
   "mat": { "shape": ["...", "XEX", "..."], "color": "#BDE665", "eyes": "ink", "mouth": "smile", "sleep": "flat" },
   "shelf": { "shape": ["X.", "EX"], "color": "#F2882E", "eyes": "ink", "mouth": "frown", "sleep": "frown" },
-  "bath": { "shape": ["X.X", "EXX", "..."], "color": "#F3EEDF", "eyes": "ink", "mouth": "smile", "sleep": "smile" },
   "sofa": { "shape": ["XX.", "XEX", "..."], "color": "#8A5A3B", "eyes": "white", "mouth": "smile", "sleep": "smile" },
   "broom": { "shape": ["X...", "EXXX", "....", "...."], "color": "#414D58", "eyes": "white", "mouth": "smile", "sleep": "smile" }
 }

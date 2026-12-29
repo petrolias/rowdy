@@ -19,10 +19,10 @@ function play(mode, levels, seed, blocks, max = 60 * 60 * 12) {
   }
   return m;
 }
-test('the pieces: 9 wide, seven of four squares and five of furniture', () => {
+test('the pieces: 9 wide, seven of four squares and four of furniture', () => {
   assert.deepStrictEqual([E.W, E.H - E.HIDDEN], [9, 17]);
-  assert.deepStrictEqual(E.PIECES.map(p => p.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-  assert.deepStrictEqual(E.PIECES.map(p => E.cellsOf(p.id, 0).length), [4, 4, 4, 4, 4, 4, 4, 3, 3, 5, 5, 5]);
+  assert.deepStrictEqual(E.PIECES.map(p => p.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepStrictEqual(E.PIECES.map(p => E.cellsOf(p.id, 0).length), [4, 4, 4, 4, 4, 4, 4, 3, 3, 5, 5]);
   assert.deepStrictEqual(E.PIECES.filter(p => p.plain).map(p => p.id), [1, 2, 3, 4, 5, 6, 7]);
 });
 const order = Bot.LEVELS, show = process.env.SHOW;

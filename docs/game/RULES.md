@@ -15,7 +15,7 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 | Choice | What falls |
 |---|---|
 | **Bricks** | Only the seven simple shapes of four cells: bar, square, step, two corners, two zigzags. Never anything else. |
-| **Rowdy** | The seven simple shapes and the odd furniture: mat (3), shelf (3), bath (5), sofa (5), broom (5). |
+| **Rowdy** | The seven simple shapes and the odd furniture: mat (3), shelf (3), sofa (5), broom (5). |
 
 ## 3. The games
 ### Against each other (2 to 4 players, or 1 against the computer)

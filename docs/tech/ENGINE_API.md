@@ -9,7 +9,7 @@
 `inputs[p]`: `{ held, pressed, use }`. `use` is the pocket slot (0..2 with three slots) tapped or chosen this tick, otherwise `null` or missing. The `USE` bit of `ACTION` does nothing in the engine. Which slot is marked on a keyboard is the page's business.
 
 ## Lists
-- `E.PIECES`: `[{ id, name, shape: ['X..','XXX','...'], plain }]`, ids 1..12: 1 bar, 2 square, 3 step, 4 corner J, 5 corner L, 6 zigzag S, 7 zigzag Z, 8 mat, 9 shelf, 10 bath, 11 sofa, 12 broom. `plain` is true for the blocks of the first set. The list comes from `src/blocks/blocks.json`: the id is the position of the key. `E.cellsOf(id, rot)`; `E.eyeCell(id)` is the index in that list of the cell that wears the face.
+- `E.PIECES`: `[{ id, name, shape: ['X..','XXX','...'], plain }]`, ids 1..11: 1 bar, 2 square, 3 step, 4 corner J, 5 corner L, 6 zigzag S, 7 zigzag Z, 8 mat, 9 shelf, 10 sofa, 11 broom. `plain` is true for the blocks of the first set. The list comes from `src/blocks/blocks.json`: the id is the position of the key. `E.cellsOf(id, rot)`; `E.eyeCell(id)` is the index in that list of the cell that wears the face.
 - `E.SKILLS`: `[{ id, name, target: 'self'|'rival'|'guard', games, bot, wobble }]` (the last two are for the computer). `E.GAMES`: `[{ id, name, players, stars, board, mechanics, skills: { set: [ids] }, choices: [{ key, mechanic, pick, first }] }]`, what the screens ask instead of naming a game. `E.MODES`: the ids of `gameTypes`, in order: `['battle','clock','potato','race','coop','solo']`.
 - `E.BLOCK_SETS`: `[{ id, name, potatoTo: 'next'|'anyone', blocks: [piece ids in bag order] }]`. `E.setId(value)` turns any saved value into an id.
 - `E.upgrade(match)`: a match saved by an older version, changed in place; call it before playing one on.

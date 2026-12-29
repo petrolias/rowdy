@@ -295,9 +295,9 @@ test('together: a piece held only by the other one waits, it does not lock or pa
 test('together: two hooked pieces do not wait for ever', () => {
   const Game = createRequire(import.meta.url)('../src/core/engine.js');
   const m = Game.createMatch({ mode: 'coop', seed: 3, players: 2 }), [a, b] = m.players;
-  // the bar through the notch of a bath
+  // the bar hooks onto a mat
   a.piece = { type: 1, rot: 0, x: 4, y: 8, good: null };
-  b.piece = { type: 10, rot: 1, x: 2, y: 8, good: null };
+  b.piece = { type: 8, rot: 1, x: 2, y: 8, good: null };
   const hooked = () => {
     const at_ = p => Game.cellsOf(p.piece.type, p.piece.rot).map(([x, y]) => (p.piece.x + x) + ',' + (p.piece.y + y));
     return at_(a).some(c => at_(b).includes(c));
@@ -312,7 +312,7 @@ test('together: a hooked pair falls as one even when a third piece is free', () 
   const Game = createRequire(import.meta.url)('../src/core/engine.js');
   const m = Game.createMatch({ mode: 'coop', seed: 3, players: 3 }), [a, b, c] = m.players;
   a.piece = { type: 1, rot: 0, x: 4, y: 8, good: null };
-  b.piece = { type: 10, rot: 1, x: 2, y: 8, good: null };
+  b.piece = { type: 8, rot: 1, x: 2, y: 8, good: null };
   c.piece = { type: 2, rot: 0, x: 17, y: 20, good: null }; // resting on the floor, not hooked
   c.motion.lock = -10000;
   const y = a.piece.y;
@@ -374,9 +374,9 @@ test('together: random presses never make the pieces overlap, and replay the sam
 
 // ---------- blocks ----------
 
-test('plain deals only the seven shapes over 500 pieces; all deals all twelve', () => {
+test('plain deals only the seven shapes over 500 pieces; all deals all eleven', () => {
   const Game = createRequire(import.meta.url)('../src/core/engine.js');
-  for (const [blocks, want] of [['plain', 7], ['all', 12]]) for (const mode of Game.MODES) {
+  for (const [blocks, want] of [["plain", 7], ["all", 11]]) for (const mode of Game.MODES) {
     const m = Game.createMatch({ mode, seed: 31, blocks, players: mode === 'solo' ? [{}] : [{}, {}] });
     const seen = new Set(), count = [0, 0];
     for (let t = 0; count[0] < 500; t++) {

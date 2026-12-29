@@ -52,7 +52,7 @@
     },
     "rowdy": {
       "name": "Rowdy",
-      "blocks": ["bar", "square", "step", "corner_j", "corner_l", "zig_s", "zig_z", "mat", "shelf", "bath", "sofa", "broom"],
+      "blocks": ["bar", "square", "step", "corner_j", "corner_l", "zig_s", "zig_z", "mat", "shelf", "sofa", "broom"],
       "potatoTo": "anyone"  // to any rival
     }
   },
