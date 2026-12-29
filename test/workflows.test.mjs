@@ -55,3 +55,9 @@ test('the rules are written in the deploy document', () => {
 test('the screen tests run only when the UI changes', () => {
   assert.match(read('check.yml'), /tools\/screens-needed\.mjs/);
 });
+
+test('a draft runs no screen tests, and they run when it is marked ready', () => {
+  const text = read('check.yml');
+  assert.match(text, /types: \[[^\]]*ready_for_review/);
+  assert.match(text, /!github\.event\.pull_request\.draft/);
+});

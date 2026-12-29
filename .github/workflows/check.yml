@@ -1,7 +1,7 @@
 name: check
 on:
   pull_request:
-    types: [opened, edited, synchronize, reopened]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 permissions:
@@ -57,8 +57,9 @@ jobs:
   # in two halves on two machines, side by side with the job above, and only when a
   # changed file can change what the player sees or touches (tools/screens-needed.mjs).
   # Rules, tools and documents skip them; the check job above always runs.
+  # A draft skips them too, to save Actions minutes: they run when it is marked ready, so before any merge.
   screens:
-    if: github.event_name == 'pull_request' && github.event.action != 'edited'
+    if: github.event_name == 'pull_request' && github.event.action != 'edited' && !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 25
     concurrency:

@@ -14,6 +14,7 @@ Read this before touching anything. `CLAUDE.md` holds one line that loads this f
 - Run `npm test` (quiet). While building, one file is enough: `node --test test/<name>.test.mjs`.
 - Work alone by default. A helper reads everything again (about 100,000 tokens): use one only for a large, separate part, and for the tester. Never to find out if something is done: search.
 - Run long commands in the background and wait for their notice; do not ask again and again.
+- Save GitHub Actions minutes: keep a pull request a draft until it is to be merged (a draft runs no screen tests), test on your computer, and push once with everything, not after every small step. The pull request of an epic (`feat/<epic>/main` to `main`) stays a draft until the owner asks to merge it.
 - Keep answers and helper reports short. Do not paste what is already in a file.
 
 ## Work well
