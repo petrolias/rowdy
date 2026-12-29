@@ -94,7 +94,9 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   let s = await state(page);
   ok(s.screen === 'ready' && s.match.mode === 'solo' && s.match.players.length === 1, 'Alone starts');
   await page.reload(); await page.waitForTimeout(150);
-  await page.click('#wayParty'); await page.click('[data-players="4"]'); await page.click('#next'); await page.click('[data-place=tour]');
+  await page.click('#wayParty'); await page.click('[data-players="4"]');
+  const off = () => page.evaluate(() => { const r = [...document.querySelectorAll('#step [data-players]')].map(e => e.getBoundingClientRect()), w = document.documentElement.clientWidth; return Math.abs(r[0].left - (w - r[r.length - 1].right)); });
+  ok(await off() < 3, 'Party Play: the row of 2, 3 and 4 is in the middle ' + await off()); await page.click('#next'); await page.click('[data-place=tour]');
   ok(await page.locator('[data-game=coop]').count() === 1, 'Together with four');
   await page.click('[data-game=coop]'); await page.click('[data-blocks=bricks]');
   s = await state(page);
