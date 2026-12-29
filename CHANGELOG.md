@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.16.0
+- The key help under the board shows only each key and its picture, without the words "Turn", "Left", "Down" and so on.
+
 ## 4.15.1
 - Nothing in the game. The rules now say that sideways moves made while a piece is in the air are not limited.
 - This is allowed behaviour, not a bug. The cause: on the row before landing the piece has not landed yet, so the lock time and its 12 restarts (`lockSeconds`, `lockResetMoves`, both defined for a landed piece) do not apply. A held or repeated direction moves it as far as there is room. The piece still falls at its own speed (48 ticks at level 1, 72 on Easy), so the moves cannot delay it.
