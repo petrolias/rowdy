@@ -21,6 +21,13 @@
 .stickers .stuck:nth-child(even) .art { transform: rotate(2deg); }
 .stickers .empty.grey .art > svg { filter: grayscale(1); opacity: .4; }
 .stickers .empty.shape .art > svg { filter: brightness(0); opacity: .16; }
+/* the passport: stamps on the pages of a booklet, not stickers */
+.stickers.passport { padding: 12px 10px; background: #FFF4D6; border: 4px solid #2F8F74; border-radius: 14px; }
+.stickers.passport .art { border-radius: 8px; }
+.stickers.passport .stuck .art { border: 3px solid #C0392B; outline: 2px dashed #C0392B; outline-offset: -8px; box-shadow: none; }
+.stickers.passport li { position: relative; }
+.stickers.passport .stuck::after { content: '\2713'; position: absolute; top: -8px; right: -6px; width: 26px; height: 26px; line-height: 20px; text-align: center; font-weight: 700; border-radius: 50%; background: #FFD93D; color: #0E3B32; border: 3px solid var(--ink); }
+.stickers.passport .empty b { opacity: .7; }
 .stickers .fresh .art { animation: sticker-in .7s ease-out 2; }
 .album-won { position: fixed; z-index: 30; left: 50%; top: max(8px, env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: max-content; max-width: 94vw; padding: 8px 12px;
   text-align: center; pointer-events: none; background: #FFD93D; color: #0E3B32; border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink); }

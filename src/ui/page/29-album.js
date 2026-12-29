@@ -27,11 +27,32 @@
     };
   }
 
-  function openAlbum(opener) { AlbumScreen.open(albumHost(), opener); }
+  // PREVIEW ONLY: the build of a feat/album/ branch shows the album half full, so it can be judged.
+  // Nothing is saved on the device, and a build of main has no branch in its version, so players never see it
+  var halfFull = null;
+  function previewStorage(world) {
+    if (!halfFull) {
+      var state = { have: {}, fresh: {} };
+      Album.books().forEach(function (b) {
+        state.have[b.id] = b.items(world).filter(function (item, i) { return i % 2 === 0; }).map(function (item) { return item.id; });
+        state.fresh[b.id] = [];
+      });
+      var kept = JSON.stringify(state);
+      halfFull = { getItem: function (k) { return k === Album.KEY ? kept : null; }, setItem: function (k, v) { kept = v; } };
+    }
+    return halfFull;
+  }
+  function albumNow() {
+    var host = albumHost();
+    if (/\(feat\/album\//.test($('version').textContent)) host.storage = previewStorage(host.world());
+    return host;
+  }
+
+  function openAlbum(opener) { AlbumScreen.open(albumNow(), opener); }
 
   // called when a game is finished. The computer collects nothing, and in Link Play each device collects its own
   function albumFinished() {
     var s = session.settings, people = net ? [s.cast[net.me]] : s.cast.slice(0, s.solo ? 1 : session.match.players.length);
-    var host = albumHost();
+    var host = albumNow();
     AlbumScreen.celebrate(host, Album.finish(host.storage, host.world(), { place: session.place, friends: people }));
   }

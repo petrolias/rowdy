@@ -1,13 +1,14 @@
-/* Countries: a stamp for every country a game was finished in (it was the passport). */
+/* The passport: a stamp for every country a game was finished in. */
 (function () {
   'use strict';
   var INK = 'stroke="#0E3B32" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
   globalThis.RowdyAlbum.addBook({
-    id: 'countries', title: 'Countries', byName: true, shadow: 'grey', legacy: 'rowdy.passport',
+    id: 'countries', title: 'Passport', look: 'passport', byName: true, shadow: 'grey', legacy: 'rowdy.passport',
     cover: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +
-      '<circle cx="40" cy="40" r="30" fill="#9FC4E8" ' + INK + '/>' +
-      '<path d="M18 24q10-6 18 2t-2 14q-8 2-10 12-12-10-6-28z" fill="#7EE0C0" ' + INK + '/>' +
-      '<path d="M50 38q12-6 16 4-4 18-14 22 2-10-4-14t2-12z" fill="#7EE0C0" ' + INK + '/></svg>',
+      '<rect x="15" y="6" width="50" height="68" rx="8" fill="#2F8F74" ' + INK + '/>' +
+      '<circle cx="40" cy="34" r="15" fill="#FFD93D" ' + INK + '/>' +
+      '<path d="M25 34h30M40 19q-14 15 0 30M40 19q14 15 0 30" fill="none" ' + INK + '/>' +
+      '<path d="M28 62h24" fill="none" stroke="#FFD93D" stroke-width="5" stroke-linecap="round"/></svg>',
     items: function (world) {
       return world.places.filter(function (p) { return p.country; }).map(function (p) { return { id: p.id, name: p.name, art: p.picture }; });
     },

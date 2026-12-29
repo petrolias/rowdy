@@ -16,11 +16,15 @@
     host.closeX(card, h);
   }
 
+  function found(host, card, n) { host.el('p', 'howmany', card, 'Found ' + n.have + ' of ' + n.of); }
+
   // the books side by side, each with how much is in it
   function bookcase(host, card, at) {
     var world = host.world(), state = A.read(host.storage);
     card.textContent = '';
     head(host, card, 'Album');
+    var all = A.books().map(function (b) { return A.count(state, b, world); });
+    found(host, card, { have: all.reduce(function (s, n) { return s + n.have; }, 0), of: all.reduce(function (s, n) { return s + n.of; }, 0) });
     var row = host.el('div', 'books', card), focus = null;
     A.books().forEach(function (b) {
       var n = A.count(state, b, world), cover = host.button('book', row);
@@ -45,8 +49,8 @@
     head(host, card, b.title);
     var back = host.button('btn small back', card, 'Back');
     back.addEventListener('click', function () { bookcase(host, card, b.id); });
-    host.el('p', 'howmany', card, n.have + ' / ' + n.of);
-    var grid = host.el('ul', 'stickers', card);
+    found(host, card, n);
+    var grid = host.el('ul', 'stickers' + (b.look ? ' ' + b.look : ''), card);
     items.forEach(function (i) { sticker(host, grid, i, state.have[b.id].indexOf(i.id) >= 0, b.shadow, fresh.indexOf(i.id) >= 0); });
     card.scrollTop = 0;
     back.focus({ preventScroll: true });

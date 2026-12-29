@@ -5,7 +5,8 @@ A reason to play again that asks nothing of a child: no pressure, no luck, no lo
 
 ## Look
 It follows [AESTHETICS](../../docs/game/AESTHETICS.md): flat paint, thick bottle-ink outlines, no gradients.
-- **A book** is a card with a thick spine on the left and a drawn cover: a globe, a window, two faces. A big title and `3 / 77`.
+- **A book** is a card with a thick spine on the left and a drawn cover: a passport, a paw, two faces. A big title and `3 / 77`; the top of the album and of each book says how many were found.
+- **The passport** is not a sticker book: cream pages, a red stamp frame and a tick on each country visited.
 - **A sticker** won is white, cut out, outlined, a little crooked, with a shadow under it, as if stuck by hand.
 - **A sticker missing** is a dashed frame. Countries stay pale and grey, so a child can look at all of them. Pets and friends are only a shadow: something to guess.
 - **A new one** drops in big and settles, once. The yellow box over the end screen keeps the rule that yellow behind words means "something just happened".
@@ -15,7 +16,7 @@ It follows [AESTHETICS](../../docs/game/AESTHETICS.md): flat paint, thick bottle
 ## Choices
 | Choice | Why | Price |
 |---|---|---|
-| Countries are not in Places | they have their own book; 109 pets would never fill | a country's pet is not a sticker |
+| Countries have no pet sticker | they are in the passport; 109 pets would never fill | a country's pet is not a sticker |
 | Everything counts, win or lose | small children lose often | the fastest way is to start and finish games |
 | One seam file | the album can change without the game, and the other way | the world is built again at each open, which is cheap |
 | Books are data | a new book is one file | a book that needs something new also changes the seam |
