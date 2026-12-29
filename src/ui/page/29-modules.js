@@ -1,0 +1,78 @@
+/* what a module may see and use of the page, and the news it is told (src/modules/). No module is named here */
+
+  /* ================= modules ================= */
+
+  function moduleStorage() {
+    try { return window.localStorage; } catch (e) { return { getItem: function () { return null; }, setItem: function () {} }; }
+  }
+
+  // the "app": everything a module gets. docs: src/modules/README.md
+  function moduleApp(name) {
+    return {
+      storage: moduleStorage(), el: el, button: button, closeX: closeX, setText: words,
+      flag: function (name) { return window.RowdyFlags.get(name); },
+      sound: function (what) { Sound.play(what); },
+      fx: function (id) { return window.RowdyFx.get(id); },
+      compare: function (a, b) { return Lang.tr(a).localeCompare(Lang.tr(b), Lang.current()); },
+      sheet: function (opener) { openSheet({ type: name, opener: opener }); return $('sheetCard'); },
+      closeSheet: closeSheet,
+      over: function () { return $('sheet'); },
+      // the awning of the window of this device's player
+      awning: function () {
+        var seat = net ? net.me : 0;
+        return (session.mods.filter(function (m) { return m.p === seat; })[0] || session.mods[0]).awning;
+      },
+      // the cards where a theme is chosen: those of these ids get the class, a module's own, and the others lose it
+      markPlaces: function (ids, className) {
+        Array.prototype.forEach.call(document.querySelectorAll('.places [data-place]'), function (card) {
+          card.classList.toggle(className, ids.indexOf(card.getAttribute('data-place')) >= 0);
+        });
+      },
+      // a card of its own on Home, after the ways to play; the module fills art, title and note
+      homeCard: function (opt) {
+        var card = button('way extra ' + opt.className);
+        card.id = opt.id;
+        var parts = { button: card, art: el('span', 'art', card), title: el('b', '', card), note: el('small', '', card) };
+        document.querySelector('#home .ways').appendChild(card);
+        card.addEventListener('click', function () { Sound.unlock(); opt.press(card); });
+        return parts;
+      },
+      world: moduleWorld
+    };
+  }
+
+  // what the game has, as it is now: a new theme or character is here by itself
+  function moduleWorld() {
+    var byLetter = ((Scenes && Scenes.GROUPS) || []).filter(function (g) { return g.abc; }).map(function (g) { return g.id; });
+    return {
+      places: PLACES.map(function (s) {
+        return { id: s.id, name: s.name, group: s.group, country: byLetter.indexOf(s.group) >= 0,
+          picture: function () { return Scenes.picture(s.id); }, pet: function () { return Scenes.pet(s.id); } };
+      }),
+      friends: (Cast ? Cast.LIST : []).map(function (c) {
+        return { id: c.id, name: c.name, figure: function () { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 132 132">' + Cast.figure(c.id, 'happy') + '</svg>'; } };
+      })
+    };
+  }
+
+  // where, what and how the game stands, told with every piece of news
+  function moduleNews() {
+    var now = { screen: ui.screen };
+    if (!session) return now;
+    var s = session.settings, m = session.match;
+    var place = PLACES.filter(function (x) { return x.id === session.place; })[0];
+    now.place = session.place;
+    now.placeName = place && place.name;
+    now.group = place && place.group;
+    now.mode = s.mode;
+    if (!m) return now;
+    // the seats of the people at this device: not the computer's, and in Link Play only our own
+    var seats = net ? [net.me] : m.players.map(function (p, i) { return i; }).filter(function (i) { return !s.solo || i === 0; });
+    now.people = seats.map(function (p) { return s.cast[p]; });
+    now.rows = seats.reduce(function (sum, p) { return sum + m.players[p].stats.lines; }, 0);
+    // a game with nobody to beat counts as won
+    now.won = !!(m.shared || gameOf(m.mode).alone) || seats.indexOf(m.winner) >= 0;
+    return now;
+  }
+
+  function tellModules(event) { window.RowdyModules.tell(event, moduleNews); }

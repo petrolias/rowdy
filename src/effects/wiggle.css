@@ -1,0 +1,4 @@
+/* Wiggle. Started by wiggle.js. */
+.fx-wiggle { animation: fx-wiggle .5s; }
+@keyframes fx-wiggle { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+@media (prefers-reduced-motion: reduce) { .fx-wiggle { animation: none; } }

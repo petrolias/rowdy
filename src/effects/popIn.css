@@ -1,0 +1,4 @@
+/* Pop in. Started by popIn.js. */
+.fx-popIn { animation: fx-popIn .55s ease-out; }
+@keyframes fx-popIn { 0% { transform: scale(.4) rotate(-10deg); } 70% { transform: scale(1.06) rotate(2deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fx-popIn { animation: none; } }

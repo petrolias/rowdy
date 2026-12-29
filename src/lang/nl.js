@@ -180,6 +180,5 @@ RowdyLang.add('nl', 'Nederlands', {
   'Each on their own device': 'Ieder op een eigen apparaat',
   'Tutorial': 'Uitleg',
   'Try it': 'Probeer het',
-  'How tough?': 'Hoe moeilijk?',
-  'Passport': 'Paspoort'
+  'How tough?': 'Hoe moeilijk?'
 });

@@ -72,13 +72,20 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 - The end screen says **"New best!"** when the game enters that list.
 - The lists are kept in this browser only (`localStorage`, key `rowdy.board`). No names, no account, nothing leaves the device.
 
-### Passport
-- The passport is a button on Home. It shows every country place.
-- A finished game stamps the country it ended in. A game left early stamps nothing. There is nothing to win or lose, no streaks and no dates.
-- The stamps are kept in this browser only (`localStorage`, key `rowdy.passport`).
+### Sticker album
+The album is part of the game. It is a card on Home, shaped like a book, with the last stickers and how many were found.
+- **Three books:** the **Passport** (a stamp for every country place), **Pets** (the pet of every other place) and **Friends** (the characters). The album and each book say how many were found out of all.
+- **Winning:** a finished game, won or lost, alone or together, gives the sticker of its place and of each person's character. A game type or a place may ask more.
+- **The road:** a place's sticker can also be won during the game. It walks along a road on the awning, a step for every row the people at this device clear; 5 rows win it.
+- **Who collects:** the computer collects nothing. In Link Play each device collects its own. A game left before the end gives only what was won on the road.
+- **A win** is celebrated with a card that says what was won and why, confetti and balloons.
+- **Seeing it:** a won theme has a check mark where the theme is chosen. A sticker still missing says how to win it. A special place can wear a sign; none does now.
+- **Nothing to lose:** no streaks, no luck, no dates, nothing locked, nothing to buy. It stays on the device.
+
+The numbers and the special places are settings of the module ([album.json](../../src/modules/album/README.md#albumjson)). How it is built: [its README](../../src/modules/album/README.md).
 
 ## 6. How a game starts
-Home has four big picture cards, the ways to play, then Quick play and Tutorial, and four picture buttons: the trophy (Best scores), the passport, a wrench (Settings) and a speech bubble (Info).
+Home has big picture cards, the ways to play and, with them, the album (a card shaped like a book), then Quick play and Tutorial, and three picture buttons: the trophy (Best scores), a wrench (Settings) and a speech bubble (Info).
 
 | Card | Who plays | The first card after it asks |
 |---|---|---|

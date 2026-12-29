@@ -180,6 +180,5 @@ RowdyLang.add('th', 'ไทย', {
   'Each on their own device': 'แต่ละคนใช้เครื่องของตัวเอง',
   'Tutorial': 'บทสอน',
   'Try it': 'ลองดู',
-  'How tough?': 'ยากแค่ไหน?',
-  'Passport': 'พาสปอร์ต'
+  'How tough?': 'ยากแค่ไหน?'
 });

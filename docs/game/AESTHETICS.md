@@ -43,6 +43,9 @@ Each has a personality in one sentence (top of its file) and one signature move 
 - Squash and stretch from the feet, quick start, soft end, 0.2 to 0.6 seconds. Never flashing.
 - With "reduce motion" nothing moves and nothing is lost.
 
+## Stickers
+The album has its own page of looks: [the album's design](../../src/modules/album/DESIGN.md).
+
 ## Music and sound
 - Every tune is ours. 8 to 16 bars, a melody a child can hum, one idea. The scale and the instruments give the place its flavour; never a known song, carol or anthem.
 - Music stays under the effects. It gets a little quicker with the levels, waits in pause, has its own switch.

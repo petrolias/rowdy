@@ -1,6 +1,6 @@
 // Usage counts: a normal build makes no request at all; a VERCEL build reports four bare paths. node test/ui-count.mjs
 import { execFileSync } from 'node:child_process';
-import { chromium, root, page_url, toCards } from './ui-lib.mjs';
+import { chromium, root, page_url, toCards, pastCards } from './ui-lib.mjs';
 const build = (vercel) => {
   const env = { ...process.env };
   delete env.VERCEL;
@@ -15,6 +15,7 @@ async function session() {
   const ctx = await b.newContext({ viewport: { width: 1000, height: 700 } });
   const page = await ctx.newPage();
   const requests = [], errs = [], calls = [];
+  await pastCards(page);
   page.on('request', (r) => { if (!r.url().startsWith('data:') && r.url() !== page_url) requests.push(r.url()); });
   page.on('pageerror', (e) => errs.push(e.message));
   await page.exposeFunction('__va', (...a) => calls.push(a));

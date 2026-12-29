@@ -147,14 +147,3 @@
 .scores li { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 8px; align-items: baseline; padding: 2px 2px; text-align: left; font-variant-numeric: tabular-nums; }
 .scores li span { white-space: nowrap; }
 .scores .none { margin-top: 6px; }
-
-/* the passport: a picture for every country, in colour once it has its stamp */
-.card.passport { max-width: 720px; }
-.passport .howmany { font-weight: 700; margin: 4px 0 10px; }
-.passport .stamps { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
-.passport li { position: relative; }
-.passport li .art { display: block; aspect-ratio: 5 / 3; filter: grayscale(1); opacity: .4; }
-.passport li .art > svg { display: block; width: 100%; height: 100%; }
-.passport li.stamped .art { filter: none; opacity: 1; }
-.passport li b { display: block; font-size: 13px; line-height: 1.2; overflow-wrap: anywhere; }
-.passport li.stamped::after { content: '\2713'; position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; line-height: 20px; text-align: center; font-weight: 700; border-radius: 50%; background: #FFD93D; border: 3px solid var(--ink); }

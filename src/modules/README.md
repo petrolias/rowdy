@@ -1,0 +1,30 @@
+# Modules
+
+A module is a part beside the game, like the [sticker album](album/README.md). It listens to the game; the game does not know its name. One module is one folder here.
+
+## module.json
+| Key | Says |
+|---|---|
+| `enabled` | `false`: nothing of it is built |
+| `scripts`, `styles` | its files, in load order |
+| `words` | its words in every language (`words.json`) |
+| `config` | its settings, a JSON file; the module gets it as `app.config` |
+| `logic` | files that must not touch the page (the guard checks) |
+| `check` | a `.mjs` that the guard runs on its settings |
+
+`src/files.mjs` finds the folders by itself. Removing the folder removes the module.
+
+## Listening
+A script calls `RowdyModules.add('<folder>', function (app) { app.on('<event>', function (news) { ... }); });`.
+
+| Event | When |
+|---|---|
+| `screen` | the game changes screen |
+| `places` | the cards of the themes are drawn |
+| `rows` | rows are cleared |
+| `finished` | a game is finished |
+
+`news` holds `screen` and, during a game, `place`, `placeName`, `group`, `mode`, `people` (the characters of this device), `rows` they cleared and `won`.
+
+## The app
+What a module may use: `config, storage, flag(name), el, button, closeX(card, title, back), setText, compare, sound(name), fx(id), sheet(opener), closeSheet(), over(), awning(), markPlaces(ids, className), homeCard({id, className, press}), world()`. `world()` gives the places and characters the game has now, so a new theme is there by itself. Effects are the app's, from [src/effects](../effects/README.md). A module must not name `RowdyEngine`, `RowdyScenes`, `RowdyCast` or another part of the game; if it needs more, add it to `ui/page/29-modules.js`, for every module.

@@ -1,0 +1,2 @@
+/* Stars: one piece. Started by stars.js. */
+.fx-stars { position: fixed; z-index: 40; pointer-events: none; font-style: normal; line-height: 1; width: 20px; height: 20px; margin: -10px; background: #FFD93D; clip-path: polygon(50% 0, 63% 35%, 100% 38%, 70% 61%, 80% 98%, 50% 76%, 20% 98%, 30% 61%, 0 38%, 37% 35%); }

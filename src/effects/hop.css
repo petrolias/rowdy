@@ -1,0 +1,4 @@
+/* Hop. Started by hop.js. */
+.fx-hop { animation: fx-hop .7s; }
+@keyframes fx-hop { 30% { transform: translateY(-14px) scale(1.06, .94); } 55% { transform: translateY(0) scale(1.08, .9); } 75% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .fx-hop { animation: none; } }

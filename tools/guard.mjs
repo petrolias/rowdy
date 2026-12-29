@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { runInThisContext } from 'node:vm';
-import { scripts, page, styles, characters, themes, graphics, languages, rules, platforms, words, looks, worker } from '../src/files.mjs';
+import { scripts, page, styles, modules, characters, themes, graphics, languages, rules, platforms, words, looks, worker } from '../src/files.mjs';
 import numbers from '../src/balance/read.js';
 import { checkSettings } from './settings-shape.mjs';
 import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, badFolder, badShape, badWords, badContent, badThemeWords, badMoves, ownIds, unnamedFolders, CHARACTER_GROUPS } from './checks.mjs';
@@ -28,8 +28,13 @@ for (const f of rules) if (/\b(document|window\.(?!Rowdy)|RowdyUI|RowdyArt|Rowdy
 for (const f of rules) if (/Math\.random|Date\.now/.test(strip(read('src/' + f)))) no('src/' + f, 'the rules must give the same game every time: use the seeded numbers');
 for (const f of graphics) if (/\b(localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
 for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyEngine|RowdyUI)\b/.test(strip(read('src/' + f)))) no('src/' + f, 'a drawing may not touch the page or the match');
+// A module (src/modules/) sees the game only through the app it is handed, and its logic files never touch the page
+const inModules = walk('src/modules').filter(f => f.endsWith('.js'));
+for (const f of inModules) if (/\bRowdy(Engine|UI|Art|Scenes|Cast|Sound|Fx)\b/.test(strip(read(f)))) no(f, 'a module reaches the game only through its app');
+for (const m of modules) for (const f of m.logic || []) if (/\b(document|window|localStorage)\b/.test(strip(read(`src/${m.dir}/${f}`)))) no(`src/${m.dir}/${f}`, 'the logic of a module may not touch the page');
 const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles, worker].map(f => 'src/' + f));
-for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && !f.includes('/_template/') && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
+const off = readdirSync(new URL('src/modules/', root), { withFileTypes: true }).filter(e => e.isDirectory() && !modules.some(m => m.dir === 'modules/' + e.name)).map(e => `src/modules/${e.name}/`);
+for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && !off.some(d => f.startsWith(d)) && !f.includes('/_template/') && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
 for (const f of code) {
   const lines = read(f).split('\n').length, big = /art\.js|fonts|shell/.test(f);
   if (!big && lines > 420) no(f, lines + ' lines: split it, so it can be changed without reading everything');
@@ -67,7 +72,7 @@ for (const f of code) if (f.endsWith('.js') || f.endsWith('.txt')) for (const wh
 // Core and screens know no id (issue #81): the ids are the keys of blocks.json and the names in the three folders
 const ids = [...Object.keys(JSON.parse(read('src/blocks/blocks.json'))),
   ...['skills', 'modes', 'mechanics'].flatMap(kind => readdirSync(new URL(`src/${kind}/`, root)).filter(n => !n.startsWith('_') && n !== 'README.md').map(n => n.replace(/\.js$/, '')))];
-for (const f of code) if (/^src\/(core|drawing|graphics|ui|computer|friends)\/.*\.js$/.test(f)) for (const id of ownIds(f, read(f), ids)) no(f, `writes the id "${id}": ask what exists and what it needs`);
+for (const f of code) if (/^src\/(core|drawing|graphics|ui|computer|friends|modules)\/.*\.js$/.test(f)) for (const id of ownIds(f, read(f), ids)) no(f, `writes the id "${id}": ask what exists and what it needs`);
 const srcFolders = readdirSync(new URL('src/', root), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name);
 for (const name of unnamedFolders(read('README.md'), srcFolders)) no('README.md', `does not name the folder src/${name}/`);
 
@@ -173,6 +178,29 @@ if (settings) {
     for (const what of [...badShape('mechanic rules', file.make(K, numbersOf(id))), ...(look ? badShape('mechanic look', look) : [])]) no(at, what);
     said(at, look?.label);
     for (const label of Object.values(look?.choices || {})) said(at, label);
+  }
+}
+
+// each module checks its own settings
+for (const m of modules.filter(m => m.check)) {
+  const { default: check } = await import(new URL(`src/${m.dir}/${m.check}`, root));
+  check({ read, no, said, S, settings, exists: f => existsSync(new URL(f, root)) });
+}
+
+// every flag (src/flags.js) is feature... or demo..., true or false, in FLAGS.md, and says which files ask for it
+{
+  await import(new URL('src/flags.js', root));
+  const flags = globalThis.RowdyFlags.list;
+  const asking = walk('src').filter(f => f.endsWith('.js') && f !== 'src/flags.js').map(f => [f.slice(4), [...strip(read(f)).matchAll(/(?:\bflag|RowdyFlags\.get)\(\s*'(\w+)'/g)].map(m => m[1])]);
+  for (const [file, names] of asking) for (const name of names) if (!flags[name]) no('src/' + file, `asks for the flag ${name}, which src/flags.js does not have`);
+  for (const [name, f] of Object.entries(flags)) {
+    const at = 'src/flags.js: ' + name, files = asking.filter(([, names]) => names.includes(name)).map(([file]) => file);
+    if (!/^(feature|demo)[A-Z]/.test(name)) no(at, 'the name of a flag starts with feature or demo');
+    if (typeof f.value !== 'boolean' || !f.about) no(at, 'needs about, and value true or false');
+    if (name.startsWith('demo') && f.value !== false) no(at, 'a demo flag is false in the list');
+    if (!files.length) no(at, 'nobody asks for it: take it out');
+    else if (String([...(f.usedIn || [])].sort()) !== String(files.sort())) no(at, 'usedIn should be: ' + files.join(', '));
+    if (!read('docs/tech/FLAGS.md').includes('`' + name + '`')) no('docs/tech/FLAGS.md', 'has no row for the flag ' + name);
   }
 }
 

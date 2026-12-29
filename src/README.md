@@ -2,6 +2,8 @@
 
 This is the index of `src/`. Every kind of element has its own folder and README: [blocks](blocks/README.md), [mechanics](mechanics/README.md), [modes](modes/README.md), [skills](skills/README.md), [themes](themes/README.md), [characters](characters/README.md), [graphics](graphics/README.md), [effects](effects/README.md) (what happens when rows clear or a window shakes); the numbers are in [balance](balance/README.md). The tree of all folders is in the [root README](../README.md).
 
+The sticker album is a module of its own: a [module](modules/README.md), like the [album](modules/album/README.md).
+
 The folder name (or the key in `blocks.json`) is the id. Core and screens never write one: they ask what exists and what it needs.
 
 Copy the nearest neighbour; all files of one kind have the same shape. `src/files.mjs` finds new themes, characters, skills, modes, mechanics and languages by itself.
@@ -29,3 +31,6 @@ Best example: `themes/13-aquarium`.
 **Skill** `skills/<id>/`: see [skills/README.md](skills/README.md). **Mode** `modes/<id>/`: see [modes/README.md](modes/README.md). **Mechanic** `mechanics/<id>.js`, or a folder when it shows something: see [mechanics/README.md](mechanics/README.md). Each folder holds `rules.js`, `look.js` and `words.json`. A **game type** is an entry of `gameTypes` in `balance/balance.json`, made of mechanics, with a folder in `modes/`. Rules in `docs/game/RULES.md`, numbers in `balance/balance.json`, explained in `balance/README.md`.
 
 **Screen** `ui/page/<nn>-<name>.js`: one screen or one job. The files are joined in order into one function. Visible words go through `t()` and into `lang/keys.json`, or into the `words.json` of the skill, mode, mechanic or theme that says them. A screen never names a block, a mechanic, a skill or a mode (the guard checks it).
+
+## Flags
+`flags.js` holds every flag (`feature...` or `demo...`, true or false), all the logic of them, and which files ask. How to use them: [FLAGS](../docs/tech/FLAGS.md).

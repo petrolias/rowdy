@@ -24,7 +24,7 @@ const looksRight = async (page, tag) => { const f = await fits(page); ok(f.wide,
 for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, false]]) {
   const { ctx, page, errs } = await open(b, w, h, { touch });
   const tag = `${w}x${h}`;
-  ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === 'waySolo,wayCpu,wayParty,quick,openHow,openScores,openPassport,openSettings,openInfo', tag + ' Home: the ways (no Link Play from a file) and six buttons');
+  ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === 'waySolo,wayCpu,wayParty,openAlbum,quick,openHow,openScores,openSettings,openInfo', tag + ' Home: the ways (no Link Play from a file), the album card and five buttons');
   await looksRight(page, tag + ' home');
   ok(await page.evaluate(() => {
     const scores = document.getElementById('openScores'), info = document.getElementById('openInfo');

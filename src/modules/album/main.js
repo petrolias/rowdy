@@ -1,0 +1,119 @@
+/* The sticker album as a module: it listens to the game (src/modules/README.md) and hands its screen what it needs. */
+(function () {
+  'use strict';
+
+  globalThis.RowdyModules.add('album', function (app) {
+    var Album = globalThis.RowdyAlbum, Screen = globalThis.RowdyAlbumScreen, set = app.config;
+    var early = [], tried = null, last = { screen: 'setup' };
+    Album.load(set);
+
+    var home = app.homeCard({ id: 'openAlbum', className: 'album-home', press: function (opener) { Screen.open(host(), opener); } });
+    var button = home.button;
+    app.setText(home.title, 'Album');
+
+    // the demo flags of the album (docs/tech/FLAGS.md): a made-up album for a try, kept in memory only. '' is the real one
+    function fill() {
+      return app.flag('demoAlbumFull') ? 'full' : app.flag('demoAlbumHalf') ? 'half' : app.flag('demoAlbumEmpty') ? 'empty' : '';
+    }
+    function triedStorage(world, fill) {
+      if (!tried) {
+        var state = { have: {}, fresh: {} };
+        var keeps = { empty: function () { return false; }, half: function (item, i) { return i % 2 === 0; }, full: function () { return true; } };
+        Album.books().forEach(function (b) {
+          state.have[b.id] = b.items(world).filter(keeps[fill]).map(function (item) { return item.id; });
+          state.fresh[b.id] = [];
+        });
+        var kept = JSON.stringify(state);
+        tried = { getItem: function (k) { return k === Album.KEY ? kept : null; }, setItem: function (k, v) { kept = v; } };
+      }
+      return tried;
+    }
+
+    function fx(id, how) {
+      return function (a, b, c) { var f = app.fx(id); if (f) f[how](a, b, c); };
+    }
+
+    // the host of the screen (screen.js)
+    function host() {
+      return {
+        storage: fill() ? triedStorage(app.world(), fill()) : app.storage,
+        el: app.el, button: app.button, closeX: app.closeX, setText: app.setText, compare: app.compare,
+        sheet: function (opener) { var card = app.sheet(opener); return card; },
+        over: app.over, roadAt: app.awning, world: app.world, sound: app.sound, changed: dot,
+        fullBookEffect: set.fullBookEffect,
+        effect: function (name, node, howMany) { var f = app.fx(name); if (f) f.burst(node, howMany); },
+        balloons: fx('balloons', 'rise'), confetti: fx('confetti', 'rain'), fly: fx('flyTo', 'start'),
+        hop: fx('hop', 'start'), wiggle: fx('wiggle', 'start'), popIn: fx('popIn', 'start')
+      };
+    }
+
+    // the card on Home: the last stickers won, shadows where there is room for more, how many were found, and a
+    // yellow dot while something in the album was not looked at yet
+    function dot() {
+      var h = host(), state = Album.read(h.storage), fresh = state.fresh, world = h.world(), got = [], missing = [], have = 0, of = 0;
+      Album.books().forEach(function (b) {
+        var n = Album.count(state, b, world), mine = state.have[b.id];
+        have += n.have;
+        of += n.of;
+        b.items(world).forEach(function (item) {
+          // a shadow only of a shape: a whole picture would be a grey square
+          if (mine.indexOf(item.id) >= 0) got.push(item);
+          else if (b.shadow === 'shape') missing.push(item);
+        });
+      });
+      var shown = got.slice(-2), slots = shown.concat(missing.slice(0, 3 - shown.length));
+      home.art.textContent = '';
+      slots.forEach(function (item, i) { app.el('i', i < shown.length ? 'got' : 'missing', home.art).innerHTML = item.art(); });
+      app.setText(home.note, 'Found ' + have + ' of ' + of);
+      button.classList.toggle('has-new', Object.keys(fresh).some(function (id) { return fresh[id].length; }));
+    }
+
+    function now(more) {
+      var game = { place: last.place, group: last.group, mode: last.mode };
+      Object.keys(more || {}).forEach(function (k) { game[k] = more[k]; });
+      return game;
+    }
+
+    // the reason names the place, or the friend
+    function why(won) {
+      won.forEach(function (w) { w.why = w.book.kind === 'place' ? last.placeName : w.item.name; });
+      return won;
+    }
+
+    // where a theme is chosen, the won ones wear a check mark
+    app.on('places', function () { app.markPlaces(Album.wonPlaces(host().storage), 'album-has'); });
+
+    app.on('screen', function (news) {
+      last = news;
+      var h = host();
+      if (news.screen === 'ready') { early = []; Screen.endRoad(); }
+      if (['ready', 'countdown', 'play'].indexOf(news.screen) >= 0 && Album.rule(now()).rows) Screen.startRoad(h, news.place);
+      else Screen.endRoad();
+      if (news.screen !== 'matchEnd') Screen.close();
+      dot();
+    });
+
+    // after rows are cleared the pet walks on, and at the end of the road the place is won there and then
+    app.on('rows', function (news) {
+      last = news;
+      var h = host(), need = Album.rule(now()).rows;
+      if (!need) return;
+      Screen.walk(h, news.rows / need, function () {
+        var won = why(Album.finish(h.storage, h.world(), now({ friends: [], road: true })));
+        early = early.concat(won);
+        dot();
+        return won.length > 0;
+      });
+    });
+
+    app.on('finished', function (news) {
+      last = news;
+      var h = host(), won = why(Album.finish(h.storage, h.world(), now({ friends: news.people, won: news.won })));
+      Screen.celebrate(h, early.concat(won));
+      early = [];
+      dot();
+    });
+
+    dot();
+  });
+})();
