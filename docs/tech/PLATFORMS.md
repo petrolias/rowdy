@@ -62,6 +62,24 @@ Read again before every submission. Sources were search snippets, not full pages
 - **Guideline 4.2 (minimum functionality):** a site in a wrapper is often rejected unless the app does more than the web page does in Safari. This comes from developer forum threads, not Apple's text. Source: [Apple Developer Forums, thread 835422](https://developer.apple.com/forums/thread/835422). The App Review Guidelines are at [developer.apple.com](https://developer.apple.com/support/downloads/terms/app-review-guidelines/App-Review-Guidelines-English-UK.pdf).
 - **Kids Category rules:** not checked yet.
 
+### Play launch checklist
+Marks: **[x]** checked by an agent in the repo, **[ ]** not yet, **(owner)** only the owner can do it.
+- [ ] (owner) Google Play Console account created and identity verified.
+- [ ] (owner) Signing key created, copied in two places, and stored as GitHub secrets (never in the repo).
+- [ ] `assetlinks.json` contains the Play signing key fingerprint, and the TWA opens full screen.
+- [ ] AAB builds in CI, with a `versionCode` higher than the last upload.
+- [ ] Closed test running with 12 or more testers opted in, for 14 days before production access is requested. Testers are (owner).
+- [ ] Pre-launch report: no crashes or security warnings.
+- [ ] Tested by hand on two or three phones of different sizes, one low-end, using the rules in [TESTING.md](TESTING.md).
+- [ ] Offline: opens and plays with no connection, and picks up the newest version when online (issue for offline play).
+- [ ] Store listing: title, short and full description, screenshots for phone and tablet, icon, feature graphic.
+- [ ] Content rating questionnaire answered.
+- [ ] Data safety form matches the code, including any analytics or ads.
+- [ ] Privacy policy at a public address, with the same data as the form.
+- [ ] Families policy: no ads or analytics unless certified (see Google Play rules above).
+- [ ] Staged rollout planned: starts at 10%, raised only if Android vitals show no crashes or ANRs.
+- [ ] Target API level is the one Google currently requires (check in the Console before upload).
+
 ### Subscriptions and passes
 - In-app purchases and subscriptions use Google Play Billing, and Google takes a share. This is separate code, not part of the TWA.
 - Google Play Pass and Xbox Game Pass are curated programmes that invite or accept titles. There is no switch to turn on.
