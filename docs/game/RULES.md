@@ -80,6 +80,8 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 ## 6. How a game starts
 Home has four big picture cards, the ways to play, then Quick play and Tutorial, and four picture buttons: the trophy (Best scores), the passport, a wrench (Settings) and a speech bubble (Info).
 
+Three icons stay in the top right corner and are never inside a menu: sound, full screen (where the device has it) and Tutorial (the question mark). Home, the cards and a game with keys or controllers show them in that corner; in a game with touch buttons they stand in the row of game buttons between the windows, because the corners belong to the players' keys. Opening the Tutorial from a game pauses it.
+
 | Card | Who plays | The first card after it asks |
 |---|---|---|
 | **Solo** | one person, no computer | the character |

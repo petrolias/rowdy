@@ -90,6 +90,12 @@
     window.addEventListener('keydown', function (e) {
       if (e.code === 'Escape' && ui.screen === 'setup' && !sheet && view.step >= 0) { e.preventDefault(); go(view.step - 1); }
     });
+    // the three icons of the top right corner
+    svg($('setupHelp'), Art.icon('help', 24));
+    show($('setupFull'), CAN_FULL);
+    $('setupSound').addEventListener('click', function () { toggleSound(); });
+    $('setupFull').addEventListener('click', toggleFull);
+    $('setupHelp').addEventListener('click', function () { Sound.unlock(); openHow(null, this); });
     document.addEventListener('fullscreenchange', renderTools);
   }
 

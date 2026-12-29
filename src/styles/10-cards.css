@@ -3,6 +3,9 @@
 #cards { max-width: 760px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 10px; text-align: center; }
 .cardtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .cardtop .btn { min-height: 48px; }
+/* the three icons of the top right corner stay clear of Back and the dots */
+@media (max-width: 1100px) { .cardtop { padding-right: 172px; flex-wrap: wrap; } }
+@media (max-width: 480px) { .cardtop #dots { margin: 0 auto; } }
 #dots { display: flex; gap: 8px; }
 #dots i, .how-dots i { display: block; width: 12px; height: 12px; border: 3px solid var(--ink); border-radius: 50%; background: var(--button); }
 #dots i { width: 16px; height: 16px; }

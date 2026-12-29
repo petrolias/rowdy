@@ -170,8 +170,8 @@
   function buildBar() {
     var bar = $('bar');
     bar.textContent = '';
-    function mk(cls, icon, label, fn) {
-      var b = button('btn ' + cls, bar);
+    function mk(cls, icon, label, fn, box) {
+      var b = button('btn ' + cls, box || bar);
       if (icon) svg(b, Art.icon(icon, 22));
       if (label) el('span', 'label', b, label);
       onPress(b, fn);
@@ -183,9 +183,19 @@
     session.pauseButton = mk('icon pause-b', 'pause', '', function () { if (ui.paused) resume(); else pause('user'); });
     ariaLabel(session.pauseButton, 'Pause');
     el('span', 'spacer', bar);
-    session.soundButton = mk('icon sound-b', null, '', toggleSound);
+    // sound, full screen and help: in the top right corner where the bar is a top bar
+    var corner = el('span', 'corner', bar);
+    session.soundButton = mk('icon sound-b', null, '', toggleSound, corner);
     session.fullButton = null;
-    if (CAN_FULL) session.fullButton = mk('icon full-b', null, '', toggleFull);
+    if (CAN_FULL) session.fullButton = mk('icon full-b', null, '', toggleFull, corner);
+    session.helpButton = mk('icon help-b', 'help', '', openGameHelp, corner);
+    ariaLabel(session.helpButton, 'Tutorial');
+  }
+
+  // help from a game: the game waits while it is read
+  function openGameHelp() {
+    if (!ui.paused && (ui.screen === 'play' || ui.screen === 'countdown')) pause('user');
+    openHow(null, session.helpButton);
   }
 
   // straight home when nothing would be lost, else ask first

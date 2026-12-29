@@ -9,6 +9,9 @@
 #bar.away { visibility: hidden; }
 #bar { position: absolute; display: flex; align-items: center; justify-content: center; gap: 10px; z-index: 4; }
 #bar .spacer { display: none; }
+#bar.strip:not(.vertical) { gap: clamp(2px, (100% - 220px) / 4, 10px); } /* five buttons still fit a narrow gap between windows */
+#bar .corner { display: contents; }
+@media (min-width: 560px) { #bar.top .corner { display: flex; gap: 10px; position: absolute; right: 12px; } } /* narrower: it would cover Start */
 #bar.vertical { flex-direction: column; gap: 14px; }
 #bar.vertical .btn { width: 44px; height: 44px; min-width: 44px; padding: 0; }
 #bar.vertical .label, #bar .back.icon .label { display: none; }

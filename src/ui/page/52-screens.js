@@ -186,6 +186,7 @@
     setClass(session.backButton, 'icon', !ready);
     show(session.startButton, ready);
     show(session.pauseButton, !net && !ready && ui.screen !== 'matchEnd');
+    show(session.helpButton, !net); // a game over the link cannot wait
     if (session.fullButton) show(session.fullButton, !(layout && layout.kind === 'touch' && (ready || layout.barVertical)));
     setClass(session.startButton, 'waiting', ready);
   }
