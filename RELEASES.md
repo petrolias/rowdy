@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.17.0 | 2026-12-29 00:25 | v4.17.0 | #123 feat: offer Together against the computer |
 | 4.16.0 | 2026-12-29 00:13 | v4.16.0 | #120 feat: key help shows only the keys and pictures |
 | 4.15.1 | 2026-12-29 00:03 | v4.15.1 | #116 docs: sideways moves before landing are allowed |
 | 4.15.0 | 2026-12-28 23:16 | v4.15.0 | #119 feat: your own window is the big one against the computer |

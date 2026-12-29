@@ -2,6 +2,10 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.17.0
+- Against the computer you can now choose Together: you and the computer share one window and fill rows together. Its score goes in the best list for one person.
+- Fixed: after a Party Play of three or four, Vs Computer showed that many seats instead of you and the computer.
+
 ## 4.16.0
 - The key help under the board shows only each key and its picture, without the words "Turn", "Left", "Down" and so on.
 
