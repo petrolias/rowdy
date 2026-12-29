@@ -1,7 +1,7 @@
 // Phones on one Wi-Fi: three separate devices start a game by its pictures and play it, and their windows stay the same.
 // The relay is the real server/hub.mjs; the browser's WebSocket is wired straight to it.
 import { readFileSync, mkdirSync } from 'node:fs';
-import { chromium, root } from './ui-lib.mjs';
+import { chromium, root, pastCards } from './ui-lib.mjs';
 import { createHub } from '../server/hub.mjs';
 
 const hub = createHub(), html = readFileSync(root + 'build/index.html', 'utf8');
@@ -13,6 +13,7 @@ const browser = await chromium.launch();
 async function device(w, h, touch) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
   const page = await ctx.newPage(), errs = [];
+  await pastCards(page);
   page.on('pageerror', e => errs.push(e.message));
   await page.route('http://rowdy.test/**', r => r.fulfill({ contentType: 'text/html', body: html }));
   await page.routeWebSocket(/\/together$/, ws => {
