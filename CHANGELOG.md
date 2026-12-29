@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.18.1
+- Every window now closes the same way: with an X in its top right corner. The Close, Done and Got it buttons that only closed a window are gone.
+
 ## 4.18.0
 - In Countries, a letter bar on the right side of the screen: tap or slide on a letter and the list jumps to the first country that starts with it. The letter the list is at is filled in, and shows big beside the finger while it slides. The themes of every group are now listed from A to Z by the name the player reads, in the chosen language. Surprise stays first. The letter bar stays on Countries only: this is a choice.
 
