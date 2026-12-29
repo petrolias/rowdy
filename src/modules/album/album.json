@@ -8,17 +8,7 @@
       }
     }
   ],
-  "special": [
-    {
-      "when": {
-        "place": [
-          "castle",
-          "space"
-        ]
-      },
-      "symbol": "★"
-    }
-  ],
+  "special": [],
   "fullBookEffect": "fireworks",
   "books": [
     {
