@@ -1,14 +1,14 @@
 // The sticker album in the page: the shelf, a finished game that wins stickers, and the books after it.
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { chromium, open } from './ui-lib.mjs';
-import { addDummies } from './plug/copy.mjs';
+import { chromium, open, root } from './ui-lib.mjs';
+import { addDummies, copy } from './plug/copy.mjs';
 
 let passed = 0, failed = 0;
 const ok = (what, yes) => { if (yes) passed++; else { failed++; console.log('FAIL ' + what); } };
 const browser = await chromium.launch();
 
-const { ctx, page, errs } = await open(browser, 390, 780);
+const { ctx, page, errs } = await open(browser, 390, 780, { keepCards: true });
 const openBook = async id => { await page.locator('#openAlbum').click(); await page.locator(`.album [data-book="${id}"]`).click(); };
 // out of the album: inside a book the X only goes back to the books
 const close = async () => {
@@ -95,33 +95,39 @@ if (process.env.SHOTS) { await page.waitForTimeout(1300); await page.screenshot(
 await page.reload();
 await openBook('pets');
 
-// a preview build of the album shows it half full and saves nothing
-await close();
-const kept = await page.evaluate(() => localStorage.getItem('rowdy.album'));
-await page.evaluate(() => { document.getElementById('version').textContent = '1.0.0 (feat/album/main)'; });
-await openBook('pets');
-ok('a preview is half full', await page.locator('.album li.stuck').count() > 10 && await page.locator('.album li.empty').count() > 10);
-ok('and saves nothing', await page.evaluate(() => localStorage.getItem('rowdy.album')) === kept);
-await close();
-await page.reload();
-await openBook('pets');
-ok('no errors: ' + errs.join(' | '), !errs.length);
-if (process.env.SHOTS) {
-  await page.waitForTimeout(1600);
-  await page.screenshot({ path: process.env.SHOTS + '/pets.png' });
-  await page.locator('#sheetCard .close-x').click();
-  await page.screenshot({ path: process.env.SHOTS + '/shelf.png' });
-  await page.locator('.album [data-book="friends"]').click();
-  await page.waitForTimeout(1600);
-  await page.screenshot({ path: process.env.SHOTS + '/friends.png' });
-}
 await ctx.close();
+
+// the flag albumFill: the build of demo is half full; outside the live page the address chooses
+{
+  const game = copy();
+  process.env.WORKERS_CI_BRANCH = 'demo';
+  game.run(['build.mjs']);
+  delete process.env.WORKERS_CI_BRANCH;
+  const url = pathToFileURL(join(game.dir, 'build/index.html')).href;
+  for (const [asked, least, most] of [['', 10, 20], ['?albumFill=full', 32, 32], ['?albumFill=empty', 0, 0]]) {
+    const { ctx, page, errs } = await open(browser, 390, 780, { url: url + asked, keepCards: true });
+    await page.locator('#openAlbum').click();
+    await page.locator('.album [data-book="pets"]').click();
+    const n = await page.locator('.album li.stuck').count();
+    ok('demo ' + (asked || 'by itself') + ' has ' + n + ' stickers', n >= least && n <= most);
+    ok('a made-up album saves nothing: ' + errs.join(' | '), !errs.length && await page.evaluate(() => localStorage.getItem('rowdy.album')) === null);
+    await ctx.close();
+  }
+  game.remove();
+}
+{
+  const { ctx, page } = await open(browser, 390, 780, { url: pathToFileURL(join(root, 'build/index.html')).href + '?albumFill=full', keepCards: true });
+  await page.locator('#openAlbum').click();
+  await page.locator('.album [data-book="pets"]').click();
+  ok('a build that is not of a branch ignores the address', await page.locator('.album li.stuck').count() === 0);
+  await ctx.close();
+}
 
 // a new theme is in the album by itself: the copy adds one through its folder, and the album is not touched
 {
   const game = addDummies();
   game.run(['build.mjs']);
-  const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(game.dir, 'build/index.html')).href });
+  const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(game.dir, 'build/index.html')).href, keepCards: true });
   await page.locator('#openAlbum').click();
   await page.locator('.album [data-book="pets"]').click();
   const themes = await page.evaluate(() => RowdyScenes.LIST.filter(s => s.group !== 'countries').length);

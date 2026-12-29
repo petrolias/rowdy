@@ -185,3 +185,17 @@ jobs:
           git tag "v$version"
           git push --atomic origin HEAD:main "refs/tags/v$version"
           echo "Version $version is on main with tag v$version."
+      # demo follows main and holds no code of its own: it is only moved forward, never forced
+      - name: Move demo to main, and tag it
+        run: |
+          git fetch origin main --tags
+          sha=$(git rev-parse origin/main)
+          git push origin "$sha:refs/heads/demo"
+          version=$(git show "$sha:package.json" | node -pe "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
+          tag="v$version.demo"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then
+            echo "$tag is there already"
+          else
+            git tag "$tag" "$sha"
+            git push origin "refs/tags/$tag"
+          fi

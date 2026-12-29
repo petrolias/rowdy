@@ -187,6 +187,12 @@ for (const m of modules.filter(m => m.check)) {
   check({ read, no, said, S, settings, exists: f => existsSync(new URL(f, root)) });
 }
 
+// every flag says its value for players and for demo, among the values it can take
+for (const [name, f] of Object.entries(JSON.parse(read('src/flags.json')))) {
+  if (!Array.isArray(f.values) || !f.values.includes(f.live) || !f.values.includes(f.demo)) no('src/flags.json', name + ': live and demo are two of its values');
+  if (!f.about) no('src/flags.json', name + ': say what it is in about');
+}
+
 // the blocks have their keys, one face cell each, and codes below the solid and junk cells
 try { for (const what of badBlocks(JSON.parse(read('src/blocks/blocks.json')))) no('src/blocks/blocks.json', what); } catch (e) { no('src/blocks/blocks.json', 'does not parse: ' + e.message); }
 

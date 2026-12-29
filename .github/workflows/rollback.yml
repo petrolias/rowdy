@@ -30,7 +30,7 @@ jobs:
             echo
             echo "| Tag | Released (UTC) |"
             echo "|---|---|"
-            git tag -l 'v*' --sort=-v:refname | while read -r tag; do
+            git tag -l 'v*' --sort=-v:refname | grep -v '\.demo$' | while read -r tag; do
               when=$(git log -1 --format=%cd --date=format-local:'%Y-%m-%d %H:%M' "$tag^{commit}")
               echo "| $tag | $when |"
             done

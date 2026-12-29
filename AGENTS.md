@@ -40,6 +40,7 @@ Each collaborator has their own beta branch, `beta-<github-username>`, with its 
 | add a character, theme, skill, game or language | [src](src/README.md) |
 | check a change | [TESTING](docs/tech/TESTING.md) |
 | publish | [deploy](docs/agents/deploy.md) |
+| a feature flag, or the `demo` branch (never push to it) | [FLAGS](docs/tech/FLAGS.md) |
 | change what the game does | [RULES](docs/game/RULES.md) |
 | anything about joining or playing from two or more devices | [connect](docs/agents/connect.md) |
 | anything that is seen or heard | [AESTHETICS](docs/game/AESTHETICS.md) |

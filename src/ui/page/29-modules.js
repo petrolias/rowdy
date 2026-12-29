@@ -6,11 +6,17 @@
     try { return window.localStorage; } catch (e) { return { getItem: function () { return null; }, setItem: function () {} }; }
   }
 
+  // a flag of flags.json; where the build is open (not the live page) the address may choose it
+  function flag(name) {
+    var flags = window.RowdyFlags, asked = flags.open && new URLSearchParams(window.location.search).get(name);
+    return flags.values[name] && flags.values[name].indexOf(asked) >= 0 ? asked : flags.now[name];
+  }
+
   // the "app": everything a module gets. docs: src/modules/README.md
   function moduleApp(name) {
     return {
       storage: moduleStorage(), el: el, button: button, closeX: closeX, setText: words,
-      version: function () { return $('version').textContent; },
+      flag: flag,
       sound: function (what) { Sound.play(what); },
       fx: function (id) { return window.RowdyFx.get(id); },
       compare: function (a, b) { return Lang.tr(a).localeCompare(Lang.tr(b), Lang.current()); },
