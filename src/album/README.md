@@ -3,7 +3,7 @@
 A module of its own (issue #133). The game plays without knowing what is in it. How it looks and why, and the stories still open: [DESIGN.md](DESIGN.md).
 
 ## How it works for the player
-The book button on Home opens three books and says how many of all were found. A tap on a sticker you have opens it big; a shadow wiggles and says how to win it. The pet or country of a place still to be won walks along a small road on the awning of the player's window during the game, a step for every row cleared; at the end of it (`rowsToWinEarly`) it is won there and then. A finished game wins it too, and the friends. After the game each new sticker gets a card that says what it is and why, and the last one flies into the album's button. Confetti for every win and every book opened.
+The book button on Home opens three books and says how many of all were found. A tap on a sticker you have opens it big; a shadow wiggles and says how to win it. The pet or country of a place still to be won walks along a small road on the awning of the player's window during the game, a step for every row cleared; at the end of it (`rows` of the `win` rules) it is won there and then. A finished game wins it too, and the friends. After the game each new sticker gets a card that says what it is and why, and the last one flies into the album's button. Confetti for every win and every book opened.
 
 | Book | A sticker is | Won by |
 |---|---|---|
@@ -52,13 +52,33 @@ The album has no list of places or friends. It asks for them each time it opens:
 | Key | Says |
 |---|---|
 | `enabled` | `false` takes the album out: no button, no road, nothing kept or shown |
-| `rowsToWinEarly` | rows cleared in one game that win the place's sticker before the end |
+| `win` | how a sticker is won, below |
+| `special` | places that wear a sign: `when` and `symbol` |
 | `fullBookEffect` | the effect when a book gets full |
 | `books` | the books, in their order |
 
 A book: `id`; `title`; `cover` (a name in `art.js`); `from` (`places` or `friends`); `only` (which of them, by `country` or theme `group`); `art` (`picture`, `pet` or `figure`); `shadow` (`grey` or `shape`); `why` and `how` (the lines of its cards); `effect` (one of [the app's effects](../effects/README.md)); and when needed `look: "passport"`, `byName`, `legacy`.
 
 **Another book** is one more entry, and its new words in `words.json`. For example `{ "id": "adventures", "title": "...", "cover": "paw", "from": "places", "only": { "group": "adventure" }, "art": "pet", ... }`.
+
+## Winning rules and special places
+A rule is "when → then". `when` names `place` (theme id), `group` (theme group) or `mode` (game type), one or a list; without `when` it fits always. Rules are read in order and a later one changes only the keys it names.
+
+| `then` key | Says |
+|---|---|
+| `finish` | a finished game wins the stickers |
+| `onlyWinner` | only if somebody at this device won it (a game with nobody to beat counts as won) |
+| `rows` | rows cleared in one game that win the place on the road; 0 is no road |
+
+```json
+"win": [
+  { "then": { "finish": true, "rows": 5 } },
+  { "when": { "mode": "race" }, "then": { "onlyWinner": true } },
+  { "when": { "place": ["castle"] }, "then": { "finish": false, "rows": 12 } }
+]
+```
+
+`special` puts a sign on the stickers of some places: `[{ "when": { "place": ["castle", "space"] }, "symbol": "★" }]`. The two places there now are an example. Hidden places are not the album's: they are issue #153.
 
 ## Taking it out
 - **Switch off:** `"enabled": false` in `album.json`. Collected stickers stay on the device for when it is back.

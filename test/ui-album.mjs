@@ -115,7 +115,7 @@ await ctx.close();
 // switched off in album.json: no button, and a finished game keeps nothing
 {
   const off = tmpdir() + '/rowdy-album-off.html';
-  writeFileSync(off, readFileSync(root + 'build/index.html', 'utf8').replace(/enabled:!0,rowsToWinEarly/, 'enabled:!1,rowsToWinEarly'));
+  writeFileSync(off, readFileSync(root + 'build/index.html', 'utf8').replace(/enabled:!0,win:/, 'enabled:!1,win:'));
   const { ctx, page, errs } = await open(browser, 390, 780, { url: 'file://' + off });
   ok('switched off, there is no button', !(await page.locator('#openAlbum').isVisible()));
   await page.locator('#quick').click();

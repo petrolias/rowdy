@@ -64,3 +64,17 @@ test('another book is only settings', () => {
   assert.deepStrictEqual(won(A.finish(storage(), w, { place: 'hill', friends: [] })), ['pets:hill', 'hills:hill']);
   A.load(globalThis.RowdyAlbumConfig);
 });
+
+test('the rules of a win: per game or place, the later over the earlier', () => {
+  A.load({ ...globalThis.RowdyAlbumConfig, win: [{ then: { finish: true, rows: 5 } }, { when: { mode: 'hard' }, then: { onlyWinner: true } }, { when: { place: ['sea'] }, then: { finish: false, rows: 9 } }],
+    special: [{ when: { place: ['sea'] }, symbol: '*' }] });
+  assert.deepStrictEqual(A.rule({ place: 'land', mode: 'easy' }), { finish: true, onlyWinner: false, rows: 5 });
+  assert.deepStrictEqual(A.rule({ place: 'sea', mode: 'hard' }), { finish: false, onlyWinner: true, rows: 9 });
+  assert.deepStrictEqual(A.finish(storage(), world, { place: 'land', mode: 'hard', won: false, friends: ['ann'] }), []);
+  assert.deepStrictEqual(won(A.finish(storage(), world, { place: 'land', mode: 'hard', won: true, friends: [] })), ['countries:land']);
+  assert.deepStrictEqual(A.finish(storage(), world, { place: 'sea', mode: 'easy', friends: [] }), []);
+  assert.deepStrictEqual(won(A.finish(storage(), world, { place: 'sea', mode: 'easy', road: true, friends: [] })), ['pets:sea']);
+  assert.strictEqual(A.symbol({ place: 'sea' }), '*');
+  assert.strictEqual(A.symbol({ place: 'land' }), '');
+  A.load(globalThis.RowdyAlbumConfig);
+});

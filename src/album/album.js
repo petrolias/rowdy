@@ -11,12 +11,29 @@
       items: function (world) {
         return world[c.from].filter(function (x) {
           return Object.keys(c.only || {}).every(function (k) { return x[k] === c.only[k]; });
-        }).map(function (x) { return { id: x.id, name: x.name, art: x[c.art] }; });
+        }).map(function (x) { return { id: x.id, name: x.name, group: x.group, art: x[c.art] }; });
       },
       earned: function (game) { return c.from === 'friends' ? game.friends : [game.place]; }
     };
   }
-  function load(config) { books = config.books.map(makeBook); }
+  var set = { win: [], special: [] };
+  function load(config) { books = config.books.map(makeBook); set = config; }
+
+  // "when" of a rule: every key it names fits. A list means one of these
+  function fits(when, now) {
+    return Object.keys(when || {}).every(function (k) { return [].concat(when[k]).indexOf(now[k]) >= 0; });
+  }
+  // how a sticker is won here and now ({place, group, mode}): the rules that fit, the later over the earlier
+  function rule(now) {
+    var out = { finish: true, onlyWinner: false, rows: 0 };
+    (set.win || []).forEach(function (r) { if (fits(r.when, now)) Object.keys(r.then).forEach(function (k) { out[k] = r.then[k]; }); });
+    return out;
+  }
+  // the sign on a special place, or nothing
+  function symbol(now) {
+    var found = (set.special || []).filter(function (r) { return fits(r.when, now); })[0];
+    return found ? found.symbol : '';
+  }
 
   function stored(storage, key) {
     try { return JSON.parse(storage.getItem(key)); } catch (e) { return null; }
@@ -40,9 +57,11 @@
     try { storage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage is not available here */ }
   }
 
-  // called when a game is finished. game: { place, friends: [ids of the people who played on this device] }
+  // what a game wins. game: { place, group, mode, friends: [the people who played on this device], won: one of them won,
+  // road: true when the end of the road was reached during the game }
   function finish(storage, world, game) {
-    var state = read(storage), won = [];
+    var state = read(storage), won = [], r = rule(game);
+    if (!game.road && (!r.finish || (r.onlyWinner && !game.won))) return won;
     books.forEach(function (b) {
       var items = b.items(world);
       b.earned(game).forEach(function (id) {
@@ -71,5 +90,5 @@
   }
 
   if (root.RowdyAlbumConfig) load(root.RowdyAlbumConfig);
-  root.RowdyAlbum = { load: load,  KEY: KEY, books: function () { return books.slice(); }, read: read, finish: finish, look: look, count: count };
+  root.RowdyAlbum = { load: load,  KEY: KEY, books: function () { return books.slice(); }, read: read, finish: finish, look: look, count: count, rule: rule, symbol: symbol };
 })(globalThis);

@@ -22,6 +22,12 @@
     card = chip = null;
   }
 
+  // the sign of a special place, on its sticker
+  function mark(host, parent, b, item) {
+    var sign = b.kind === 'place' ? A.symbol({ place: item.id, group: item.group }) : '';
+    if (sign) host.el('i', 'mark', parent, sign);
+  }
+
   // opt: { over, title, book, item, line, button, press }
   function show(host, opt) {
     close();
@@ -32,6 +38,7 @@
     if (opt.title) host.el('h2', '', box, opt.title);
     var art = host.el('div', 'big', box);
     art.innerHTML = opt.item.art();
+    mark(host, box, opt.book, opt.item);
     host.el('b', 'name', box, opt.item.name);
     var n = A.count(A.read(host.storage), opt.book, host.world()), where = host.el('p', 'where', box);
     host.el('span', '', where, opt.book.title);
@@ -123,6 +130,7 @@
     var art = host.el('span', 'art', tap);
     art.innerHTML = item.art();
     var name = host.el('b', '', tap, item.name);
+    mark(host, li, b, item);
     if (fresh) host.popIn(art);
     tap.addEventListener('click', function () {
       if (!got) { // the shadow answers: how to win it

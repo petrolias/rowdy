@@ -4,8 +4,9 @@ The game's rules are in [RULES](../../docs/game/RULES.md); these are only the al
 
 ## For the player
 - The album is a button on Home. It holds the **Passport** (a stamp for every country place), **Pets** (the pet of every other place) and **Friends** (the characters). It says how many were found out of all.
-- A finished game, won or lost, alone or together, gives the sticker of its place and of each person's character.
-- A place's sticker can be won during the game: it walks along a road on the awning, a step for every row the people at this device clear, and 5 rows (`rowsToWinEarly`) win it.
+- A finished game, won or lost, alone or together, gives the sticker of its place and of each person's character. `album.json` can ask more for a game type or a place.
+- Special places wear a sign.
+- A place's sticker can be won during the game: it walks along a road on the awning, a step for every row the people at this device clear, and 5 rows win it (`album.json`).
 - The computer collects nothing. In Link Play each device collects its own. A game left before the end gives only what was won on the road.
 - A win is celebrated with a card that says what and why, confetti and balloons.
 - Nothing to lose: no streaks, no luck, no dates, nothing locked, nothing to buy.

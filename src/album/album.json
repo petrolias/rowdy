@@ -1,6 +1,26 @@
 {
   "enabled": true,
-  "rowsToWinEarly": 5,
+  "win": [
+    {
+      "then": {
+        "finish": true,
+        "onlyWinner": false,
+        "rows": 5
+      }
+    }
+  ],
+  "special": [
+    {
+      "when": {
+        "place": [
+          "castle",
+          "space"
+        ]
+      },
+      "symbol": "★"
+    }
+  ],
+  "fullBookEffect": "fireworks",
   "books": [
     {
       "id": "countries",
@@ -44,6 +64,5 @@
       "how": "Finish a game with this friend to win it!",
       "effect": "hearts"
     }
-  ],
-  "fullBookEffect": "fireworks"
+  ]
 }

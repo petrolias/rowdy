@@ -188,6 +188,16 @@ for (const b of JSON.parse(read('src/album/album.json')).books) {
   if (b.effect && !existsSync(new URL(`src/effects/${b.effect}.js`, root))) no(at, 'there is no effect ' + b.effect);
 }
 
+// its rules and signs name places, groups and games that exist
+{
+  const album = JSON.parse(read('src/album/album.json')), types = (settings?.gameTypes || []).map(t => t.id);
+  const exists = { place: S.LIST.map(s => s.id), group: S.GROUPS.map(g => g.id), mode: types };
+  for (const r of [...album.win, ...album.special]) for (const [k, v] of Object.entries(r.when || {})) for (const x of [v].flat()) {
+    if (!exists[k]?.includes(x)) no('src/album/album.json', `when.${k}: there is no "${x}"`);
+  }
+  for (const r of album.win) for (const k of Object.keys(r.then)) if (!['finish', 'onlyWinner', 'rows'].includes(k)) no('src/album/album.json', 'a win rule does not know ' + k);
+}
+
 // the blocks have their keys, one face cell each, and codes below the solid and junk cells
 try { for (const what of badBlocks(JSON.parse(read('src/blocks/blocks.json')))) no('src/blocks/blocks.json', what); } catch (e) { no('src/blocks/blocks.json', 'does not parse: ' + e.message); }
 

@@ -81,7 +81,7 @@
   function albumScreen(name) {
     if (!albumSet.enabled) return;
     if (name === 'ready') { albumEarly = []; AlbumScreen.endRoad(); }
-    if (session && (name === 'ready' || name === 'countdown' || name === 'play')) AlbumScreen.startRoad(albumNow(), session.place);
+    if (session && (name === 'ready' || name === 'countdown' || name === 'play') && Album.rule(albumNowPlaying()).rows) AlbumScreen.startRoad(albumNow(), session.place);
     else AlbumScreen.endRoad();
     if (name !== 'matchEnd') AlbumScreen.close();
     albumDot();
@@ -93,6 +93,12 @@
     return net ? [net.me] : session.match.players.map(function (p, i) { return i; }).filter(function (i) { return !s.solo || i === 0; });
   }
 
+  // a game with nobody to beat counts as won when it is finished
+  function albumWon() {
+    var m = session.match;
+    return !!(m.shared || gameOf(m.mode).alone) || albumSeats().indexOf(m.winner) >= 0;
+  }
+
   // the reason names the place, or the friend
   function albumWhy(won) {
     won.forEach(function (w) {
@@ -101,13 +107,25 @@
     return won;
   }
 
+  // where and what is being played, for the rules of album.json
+  function albumNowPlaying() {
+    var place = PLACES.filter(function (s) { return s.id === session.place; })[0];
+    return { place: session.place, group: place && place.group, mode: session.settings.mode };
+  }
+  function albumGame(more) {
+    var game = albumNowPlaying();
+    Object.keys(more).forEach(function (k) { game[k] = more[k]; });
+    return game;
+  }
+
   // after rows are cleared: the pet walks on, and at the end of the road the place is won there and then
   function albumRows() {
     if (!albumSet.enabled) return;
     var rows = albumSeats().reduce(function (sum, p) { return sum + session.match.players[p].stats.lines; }, 0);
-    var host = albumNow();
-    AlbumScreen.walk(host, rows / albumSet.rowsToWinEarly, function () {
-      var won = albumWhy(Album.finish(host.storage, host.world(), { place: session.place, friends: [] }));
+    var host = albumNow(), need = Album.rule(albumNowPlaying()).rows;
+    if (!need) return;
+    AlbumScreen.walk(host, rows / need, function () {
+      var won = albumWhy(Album.finish(host.storage, host.world(), albumGame({ friends: [], road: true })));
       albumEarly = albumEarly.concat(won);
       albumDot();
       return won.length > 0;
@@ -118,7 +136,7 @@
   function albumFinished() {
     if (!albumSet.enabled) return;
     var people = albumSeats().map(function (p) { return session.settings.cast[p]; });
-    var host = albumNow(), won = albumWhy(Album.finish(host.storage, host.world(), { place: session.place, friends: people }));
+    var host = albumNow(), won = albumWhy(Album.finish(host.storage, host.world(), albumGame({ friends: people, won: albumWon() })));
     AlbumScreen.celebrate(host, albumEarly.concat(won));
     albumEarly = [];
     albumDot();
