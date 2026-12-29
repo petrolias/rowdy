@@ -42,8 +42,8 @@ Battle always has everything, with either kind of blocks.
 - Fill rows for points; the game speeds up with time. A full window ends the game.
 - The five best games are shown at the end (see Best scores). One to three stars for the points. The only skill is the bomb.
 
-### Together (1 to 4 players)
-One piece falls into the shared wide window for each player, so one person plays with one piece in the wide window: that is not Alone. Against the computer, you and the computer share the window; its score counts for one person. The score, the rows, the level and the pocket are shared, and anybody may use what is in the pocket. Every 10 rows is a new level: pieces fall faster and the bricks change colour a little. Skill: bomb, in the shared pocket. The game ends when the pile reaches the top. There is no loser: the end screen shows level, score and the best score on this device for that number of people. The team has a goal: 30 rows cleared together. When it is reached the game ends with **"Goal reached!"**; nobody is out and nobody wins alone.
+### Together (2 to 4 people, or one against the computer)
+One piece falls into the shared wide window for each player. Solo does not offer it. Against the computer, you and the computer share the window; its score counts for one person. The score, the rows, the level and the pocket are shared, and anybody may use what is in the pocket. Every 10 rows is a new level: pieces fall faster and the bricks change colour a little. Skill: bomb, in the shared pocket. The game ends when the pile reaches the top. There is no loser: the end screen shows level, score and the best score on this device for that number of people. The team has a goal: 30 rows cleared together. When it is reached the game ends with **"Goal reached!"**; nobody is out and nobody wins alone.
 
 ## 4. Skills
 A piece sometimes carries a skill in one cell. Clear that row and the skill goes into your pocket. The pocket holds three. **You choose which one to use by tapping it.** On a keyboard the item key uses the marked skill and holding it moves the mark to the next one; a controller does the same.
@@ -90,7 +90,7 @@ Home has four big picture cards, the ways to play, then Quick play and Tutorial,
 Then come the other cards, one question each, with big pictures and a Back button:
 1. **Who plays?** (the table above)
 2. **Where?** The theme, in groups.
-3. **Which game?** Battle, Beat the clock, Hot potato, Race and Together for two to four people and against the computer; after Solo, Alone or Together.
+3. **Which game?** Battle, Beat the clock, Hot potato, Race and Together for two to four people and against the computer; after Solo, only Alone.
 4. **Which blocks?** Bricks or Rowdy. A game with numbers to pick (Race) shows them here, already marked.
 
 Then the theme says hello, everybody gets ready, and **3, 2, 1** starts the game. The last choices are remembered and marked. Rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.

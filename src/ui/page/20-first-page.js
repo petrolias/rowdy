@@ -9,11 +9,11 @@
   function screenSize() { return { w: window.innerWidth, h: window.innerHeight }; }
   function longSide() { var sc = window.screen || {}; return Math.max(sc.width || 0, sc.height || 0); }
   function playersShown() { return settings.solo ? 1 : settings.players; }
-  // one person with no computer chooses Alone or Together;
+  // one person with no computer plays Alone;
   // everybody else, also against the computer, gets the rival games and Together
   function oneNoCpu() { return settings.solo && settings.cpu === 'none'; }
   function gamesNow() {
-    if (oneNoCpu()) return MODES.filter(function (m) { return m.alone || m.together; });
+    if (oneNoCpu()) return MODES.filter(function (m) { return m.alone; });
     return MODES.filter(function (m) { return !m.alone; });
   }
 
