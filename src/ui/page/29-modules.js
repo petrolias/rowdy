@@ -22,6 +22,12 @@
         var seat = net ? net.me : 0;
         return (session.mods.filter(function (m) { return m.p === seat; })[0] || session.mods[0]).awning;
       },
+      // the cards where a theme is chosen: those of these ids get the class, a module's own, and the others lose it
+      markPlaces: function (ids, className) {
+        Array.prototype.forEach.call(document.querySelectorAll('.places [data-place]'), function (card) {
+          card.classList.toggle(className, ids.indexOf(card.getAttribute('data-place')) >= 0);
+        });
+      },
       // an icon button of its own on Home, before Settings
       homeButton: function (opt) {
         var b = button('btn icon-only');

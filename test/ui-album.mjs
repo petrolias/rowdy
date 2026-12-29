@@ -108,6 +108,19 @@ for (const [asked, least, most] of [['', 0, 0], ['?demoAlbumHalf=true', 10, 20],
   await ctx.close();
 }
 
+// where a theme is chosen, a won one wears a check mark
+{
+  const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(root, 'build/index.html')).href + '?demoAlbumHalf=true', keepCards: true });
+  await page.locator('#waySolo').click();
+  if (await page.locator('#next').isVisible()) await page.locator('#next').click();
+  await page.locator('[data-tab="animals"], [data-tab]').first().click();
+  const marked = await page.locator('.places [data-place].album-has').count(), all = await page.locator('.places [data-place]').count();
+  ok('some themes are checked, not all: ' + marked + ' of ' + all, marked > 0 && marked < all - 1);
+  if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/checks.png' });
+  ok('no errors with the checks: ' + errs.join(' | '), !errs.length);
+  await ctx.close();
+}
+
 // a new theme is in the album by itself: the copy adds one through its folder, and the album is not touched
 {
   const game = addDummies();

@@ -65,6 +65,9 @@
       return won;
     }
 
+    // where a theme is chosen, the won ones wear a check mark
+    app.on('places', function () { app.markPlaces(Album.wonPlaces(host().storage), 'album-has'); });
+
     app.on('screen', function (news) {
       last = news;
       var h = host();

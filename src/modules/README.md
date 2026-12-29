@@ -20,10 +20,11 @@ A script calls `RowdyModules.add('<folder>', function (app) { app.on('<event>', 
 | Event | When |
 |---|---|
 | `screen` | the game changes screen |
+| `places` | the cards of the themes are drawn |
 | `rows` | rows are cleared |
 | `finished` | a game is finished |
 
 `news` holds `screen` and, during a game, `place`, `placeName`, `group`, `mode`, `people` (the characters of this device), `rows` they cleared and `won`.
 
 ## The app
-What a module may use: `config, storage, flag(name), el, button, closeX(card, title, back), setText, compare, sound(name), fx(id), sheet(opener), closeSheet(), over(), awning(), homeButton({id, label, picture, press}), world()`. `world()` gives the places and characters the game has now, so a new theme is there by itself. Effects are the app's, from [src/effects](../effects/README.md). A module must not name `RowdyEngine`, `RowdyScenes`, `RowdyCast` or another part of the game; if it needs more, add it to `ui/page/29-modules.js`, for every module.
+What a module may use: `config, storage, flag(name), el, button, closeX(card, title, back), setText, compare, sound(name), fx(id), sheet(opener), closeSheet(), over(), awning(), markPlaces(ids, className), homeButton({id, label, picture, press}), world()`. `world()` gives the places and characters the game has now, so a new theme is there by itself. Effects are the app's, from [src/effects](../effects/README.md). A module must not name `RowdyEngine`, `RowdyScenes`, `RowdyCast` or another part of the game; if it needs more, add it to `ui/page/29-modules.js`, for every module.

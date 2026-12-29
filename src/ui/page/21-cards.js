@@ -183,6 +183,7 @@
       b.setAttribute('data-place', s.id);
     });
     if (tab.abc) letterBar(box, grid, tab);
+    tellModules('places');
   }
 
   // the letter a name is filed under: Korean by its first consonant, Thai past the vowel written in front
