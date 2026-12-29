@@ -94,6 +94,10 @@ Every mechanic takes exactly these keys. Lists by player count are `[1 player, 2
 | `hotPotato` | `maxRowsPerBlast` | most rows one blast drops |
 | `floorRise` | `afterSeconds` | the floor starts to rise after this long |
 | `floorRise` | `everySeconds` | once it rises, one row this often |
+| `scoreRace` | `rowsPerLevel` | rows a player clears for their next level |
+| `scoreRace` | `minutes` | how long a race can take: `pick` = the choices before the start, `first` = the one marked |
+| `scoreRace` | `startLevel` | the level everybody starts at (higher = faster pieces), `pick` and `first` as above |
+| `scoreRace` | `finishLevel` | whoever reaches this level ends the race, `pick` and `first` as above |
 | `sharedBoard` | `columns` | width of the shared board for 1, 2, 3 and 4 players |
 | `sharedBoard` | `rowsPerLevel` | rows to clear for the next level |
 | `lastStanding` | none | a player who is over the top or out of time leaves; the last one wins |

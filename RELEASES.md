@@ -6,6 +6,10 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.15.1 | 2026-12-29 00:03 | v4.15.1 | #116 docs: sideways moves before landing are allowed |
+| 4.15.0 | 2026-12-28 23:16 | v4.15.0 | #119 feat: your own window is the big one against the computer |
+| 4.14.0 | 2026-12-28 22:57 | v4.14.0 | #107 feat: Race, a game where the most points win |
+| 4.13.0 | 2026-12-28 22:55 | v4.13.0 | #115 feat: show the app version in the bottom-right corner |
 | 4.12.1 | 2026-12-28 22:47 | v4.12.1 | #114 ci: manual beta publish, rollback action, and a release log |
 | 4.12.0 | 2026-12-28 22:26 | v4.12.0 | #103 feat: four ways to play on Home and a card for score, level and next pieces (#103) |
 | 4.11.4 | 2026-12-28 22:25 | v4.11.4 | #106 test: check the effects of cleared rows and the window shake (#106) |

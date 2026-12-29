@@ -394,6 +394,32 @@ test('with no resets left, upward kicks are not allowed', () => {
   step(m, { 0: { pressed: TURN } });
   assert.strictEqual(m.players[0].piece.rot, 0);
 });
+// RULES.md section 1: the moves are counted only once the piece has landed
+test('on the row before landing, sideways moves are not counted and do not delay the fall', () => {
+  for (const easy of [[], [0]]) {
+    const m = mk('battle', 2, { easy }); place(m, 0, O, 0, 4, 19); // one row above the floor
+    const pl = m.players[0];
+    pl.motion.fall = 0;
+    let ticks = 0, moves = 0;
+    while (pl.piece.y === 19) {
+      const ev = step(m, { 0: { pressed: ticks % 2 ? R : L } });
+      moves += ofType(ev, 'move', 0).length;
+      assert.ok(++ticks < 200, 'never fell');
+    }
+    assert.strictEqual(ticks, easy.length ? 72 : 48, 'one row of gravity, moving or not');
+    assert.strictEqual(moves, ticks);
+    assert.strictEqual(pl.motion.resets, 12);
+  }
+});
+test('moving on and off a step cannot stall forever', () => {
+  const m = mk(); clearBoard(m.players[0]);
+  const pl = m.players[0];
+  pl.board[at(3, 21)] = 1; // at x 3 the square rests on this cell, at x 4 it is one row in the air
+  place(m, 0, O, 0, 4, 19);
+  pl.motion.fall = 0;
+  const n = ticksToLock(m, 0, k => (k % 25 === 0 ? { pressed: (k / 25) % 2 ? L : R } : {}));
+  assert.ok(n <= 13 * 30 + 3 * 48, 'locked after ' + n);
+});
 test('turn-spinning cannot stall forever', () => {
   for (const t of [I, O, T, S, Z, J, Lp, C, P]) {
     const m = mk(); ground(m, 0, t, 3);

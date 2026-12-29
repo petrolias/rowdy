@@ -9,15 +9,16 @@ What a game type is made of. One file each; the file name is the id. One that al
 | `hotPotato` | one bomb with a fuse, thrown on by clearing |
 | `floorRise` | after a while the floor comes up |
 | `lastStanding` | who is out, who wins |
+| `scoreRace` | a time and a finish level, a level per player; the most points win |
 | `sharedBoard` | one wide board for everybody, shared score and level |
 
 ## Interface
-`RowdyMechanics.add(id, { keys, gives }, make)`. `keys` are the numbers it needs, `gives` what a skill may `need`. `make(K, N)` gets the engine's kit and its numbers and returns any of:
+`RowdyMechanics.add(id, { keys, gives }, make)`. `keys` are the numbers it needs, `gives` what a skill may `need`, `choices` the keys the players may pick before the start (each `{ "pick": [...], "first": n }`; the screens show them by themselves). `make(K, N)` gets the engine's kit and its numbers and returns any of:
 
 | Hook | When |
 |---|---|
 | `board(match, count)` | the match is made: width of one board for everybody |
-| `start(match)` | the players are there, before the first pieces |
+| `start(match, choices)` | the players are there, before the first pieces |
 | `lock(match, player, cells, events, locks)` | a piece has landed. Return `true` to replace the normal clearing on your own board |
 | `clear(match, clears, events)` | somebody cleared rows on their own board this tick |
 | `tick(match, events)` | every tick |
@@ -39,6 +40,7 @@ A new moment of a match is a structural change: ask the owner.
 | `awning(mod, a)`, `inWindow(mod, a)` | what it builds on a window; `over(mod, player, a)` keeps it up to date |
 | `tick(match, a)` | every tick of a running match |
 | `label` | the name of the shared window |
+| `choices` | the label of each of the rules' `choices` |
 
 `a` is what the stage offers (`onStage` in `ui/page/55-events.js`).
 

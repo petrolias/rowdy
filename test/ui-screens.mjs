@@ -39,14 +39,14 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('[data-tab=countries]');
   ok(await page.evaluate(() => { const names = [...document.querySelectorAll('.places [data-place]:not([data-place=tour]) b')].map(b => b.textContent); return names.length > 1 && names.join() === [...names].sort((a, b) => a.localeCompare(b, document.documentElement.lang)).join(); }), tag + ' countries from A to Z');
   await page.click('[data-tab=cute]'); await page.click('[data-place=candy]');
-  ok(await page.locator('[data-game]').count() === 4, tag + ' Together with two');
+  ok(await page.locator('[data-game]').count() === 5, tag + ' Together with two');
   await looksRight(page, tag + ' game');
   await page.click('[data-game=coop]');
   await looksRight(page, tag + ' blocks');
   ok(await page.locator('[data-blocks]').count() === 2, tag + ' two kinds of blocks');
   await page.click('#back'); await page.click('#back'); await page.click('#back');
   await page.click('[data-players="3"]'); await page.click('#next'); await page.click('[data-place=tour]');
-  ok(await page.locator('[data-game]').count() === 4 && await page.locator('[data-game=coop]').count() === 1, tag + ' Together with three');
+  ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, tag + ' Together with three');
   await page.click('[data-game=coop]'); await page.click('[data-blocks=rowdy]');
   const s = await state(page);
   ok(s.screen === 'ready' && s.match.mode === 'coop' && s.match.blocks === 'rowdy' && s.match.players.length === 3 && s.match.shared.cols === 21 && s.settings.theme === 'tour', tag + ' the cards start Together for three');
@@ -128,7 +128,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.evaluate(() => { window.__ROWDY_HOWTO__ = true; });
   await page.click('#openHow');
   const cards = await page.locator('.how-tiles .pick').count();
-  ok(cards === 11, tag + ' a picture for every game and skill ' + cards);
+  ok(cards === 12, tag + ' a picture for every game and skill ' + cards);
   await page.waitForTimeout(300); await looksRight(page, tag + ' how, all');
   ok(await page.evaluate(() => { const c = document.getElementById('sheetCard'); return c.scrollHeight <= c.clientHeight + 1; }), tag + ' all pictures without scrolling'); await page.screenshot({ path: `/tmp/h/how-all-${w}.png` });
   await page.click('[data-how=bomb]');

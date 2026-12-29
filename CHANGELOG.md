@@ -2,6 +2,19 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.15.1
+- Nothing in the game. The rules now say that sideways moves made while a piece is in the air are not limited.
+- This is allowed behaviour, not a bug. The cause: on the row before landing the piece has not landed yet, so the lock time and its 12 restarts (`lockSeconds`, `lockResetMoves`, both defined for a landed piece) do not apply. A held or repeated direction moves it as far as there is room. The piece still falls at its own speed (48 ticks at level 1, 72 on Easy), so the moves cannot delay it.
+
+## 4.15.0
+- Against the computer your window is now the big one, with your buttons, and the computer's window is small at the side, as on Link Play.
+
+## 4.14.0
+- A new game, **Race**, for two to four players (or one against the computer). Nobody can hurt anybody: the only skill is the bomb. The race ends when the time is up or somebody reaches the finish level, and the most points win. Under "Which blocks?" you can pick the minutes (2, 3, 5), the start level (1, 2, 3) and the finish level (5, 7, 10); 3, 1 and 5 are already marked.
+
+## 4.13.0
+- The app version is shown in the bottom-right corner on every screen, above the overlays.
+
 ## 4.12.1
 - Nothing. The game is not changed; this is for the owner: the publish and rollback actions, the rules of the actions, and the release log.
 
