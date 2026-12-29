@@ -67,7 +67,7 @@ A rule is "when → then". `when` names `place` (theme id), `group` (theme group
 ]
 ```
 
-`special` puts a sign on the stickers of some places: `[{ "when": { "place": ["castle", "space"] }, "symbol": "★" }]`. The two places there now are an example. Hidden places are not the album's: they are issue #153.
+`special` puts a sign on the stickers of some places: `[{ "when": { "place": ["castle", "space"] }, "symbol": "★" }]`. No place wears one now: the owner decides later. Hidden places are not the album's: they are issue #153.
 
 ## Taking it out
 - **Switch off:** `"enabled": false` in `module.json`. Nothing of it is built. Collected stickers stay on the device for when it is back.
