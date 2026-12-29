@@ -1,26 +1,29 @@
-# Feature flags and the demo branch
+# Flags
 
-## The demo branch
-`demo` is `main` with the demo values of the flags. It holds **no code of its own**.
-- The release robot (`check.yml`) moves it forward to `main` after every merge, and tags that commit `v<version>.demo`.
-- **Nobody commits or pushes to `demo`** by hand. A change goes through a pull request to `main`, as always.
-- Its build runs no tests (`tools/test.mjs`): the same code ran them on `main`.
-- It shows its version as `<version>.demo`, and changes nothing of the live page.
+A flag is **true or false**. All flags and their whole logic are in [`src/flags.js`](../../src/flags.js). There are two kinds, told by the name:
 
-## Flags
-**All flags and their whole logic are in [`src/flags.js`](../../src/flags.js).** Each has `live` (players), `demo`, `values`, `about` and `usedIn` (the files that ask for it). Every name starts with `demo`.
+| Kind | Name | `value` in `flags.js` |
+|---|---|---|
+| Feature flag | `feature...` | what players get |
+| Demo flag | `demo...` | always `false`: only for a try |
 
-| Flag | live | demo | Values |
-|---|---|---|---|
-| `demoAlbumFill` | `real` | `half` | `real`: what was won on this device. `empty`, `half`, `full`: a made-up album, nothing is saved |
+## The flags now
+| Flag | Value | What `true` does |
+|---|---|---|
+| `demoAlbumEmpty` | `false` | the sticker album with nothing in it |
+| `demoAlbumHalf` | `false` | the sticker album half full |
+| `demoAlbumFull` | `false` | the sticker album full |
 
-**Asking:** `RowdyFlags.get('demoAlbumFill')`; a module uses `app.flag('demoAlbumFill')`. Always write the name as a plain string, so it can be searched and checked.
+With one of these the album is made up and nothing is saved. If more than one is `true`: full, then half, then empty.
 
-**The switch:** `on: false` in `flags.js` makes every flag as for players: the demo values and the address are ignored.
+## Using one
+- **In the address**, on any build, previews and the live page: `?demoAlbumFull=true`. Several: `?demoAlbumHalf=true&featureName=false`.
+- **In the code:** `RowdyFlags.get('demoAlbumFull')`; a module uses `app.flag('demoAlbumFull')`. Write the name as a plain string.
+- **The switch:** `on: false` in `flags.js`, and the address changes nothing.
 
-**Trying a value:** add it to the address of any build, the live page too: `?demoAlbumFill=full`. Several: `?demoA=x&demoB=y`. Anyone who knows the name can do this on the live page. So a flag only changes what is shown: it never saves over what a player has, and never opens anything that is sold or kept secret.
+Anyone who knows a name can use it on the live page. So a flag only changes what is shown or how it behaves: it never saves over what a player has, and never opens anything that is sold or kept secret.
 
 ## Adding and removing a flag
-1. **Add:** an entry in `flags.js` (with `live` behaving as before), the code that asks, and a row above.
-2. **Test** both values on `main`: `demo` runs no tests.
-3. **Remove:** take the entry out of `flags.js`. `npm test` then names every file that still asks: keep the code of the value that stays, delete the rest, and delete the row above.
+1. **Add:** an entry in `flags.js` with `value`, `about` and `usedIn`, the code that asks, and a row above. A new flag changes nothing for players.
+2. **Test** both `true` and `false`.
+3. **Remove:** take the entry out of `flags.js`. `npm test` then names every file that still asks. Delete that code and the row above.

@@ -18,10 +18,6 @@ const css = squeezeCss(styles.map(read).join('\n'));
 // JSON files are data: each goes into the page as the value of one global. Only balance.json has comments.
 const global = (name, parse) => s => `globalThis.${name} = ${JSON.stringify(parse(s))};`;
 const data = { 'balance/balance.json': global('RowdyBalance', numbers.parse), 'blocks/blocks.json': global('RowdyBlocks', JSON.parse) };
-// the branch of the build: none on a computer of one's own, or the branch Cloudflare builds
-const branch = process.env.WORKERS_CI_BRANCH, demo = branch === 'demo';
-// flags.js decides what a flag is; the build only tells it whether this is the branch demo
-data['flags.js'] = s => `globalThis.RowdyDemoBuild = ${demo};\n${s}`;
 // the settings of a module: modules/<name>/<file>.json, one entry of RowdyConfig
 for (const m of modules.filter(m => m.config)) data[m.dir + '/' + m.config] = s => `(globalThis.RowdyConfig = globalThis.RowdyConfig || {})[${JSON.stringify(m.dir.split('/')[1])}] = ${JSON.stringify(JSON.parse(s))};`;
 // words.json of a skill, mode or mechanic: its lines go into the language packs
@@ -38,8 +34,9 @@ for (const mark of ['/*STYLE*/', '/*SCRIPT*/']) if (html.split(mark).length !== 
 html = html.replace('/*STYLE*/', () => css).replace('/*SCRIPT*/', () => js);
 // version and maker, as written in package.json
 const about = JSON.parse(readFileSync(new URL('package.json', import.meta.url), 'utf8'));
-// a build of any branch but main says which one it is; a demo build has the version of its tag, v<version>.demo
-const version = about.version + (demo ? '.demo' : branch && branch !== 'main' ? ` (${branch.replace(/[^\w./-]/g, '')})` : '');
+// a build of any branch but main says which one it is
+const branch = process.env.WORKERS_CI_BRANCH;
+const version = about.version + (branch && branch !== 'main' ? ` (${branch.replace(/[^\w./-]/g, '')})` : '');
 html = html.replace('<!--VERSION-->', () => version).replace('<!--AUTHOR-->', () => about.author);
 if (/tetri[s]/i.test(html)) throw new Error('forbidden word in the page');
 const out = new URL(target === 'web' ? 'build/' : `build/${target}/`, import.meta.url);

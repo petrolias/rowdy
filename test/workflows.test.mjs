@@ -55,10 +55,3 @@ test('the rules are written in the deploy document', () => {
 test('the screen tests run only when the UI changes', () => {
   assert.match(read('check.yml'), /tools\/screens-needed\.mjs/);
 });
-
-test('demo is only moved forward to main', () => {
-  const moves = files.flatMap(name => pushLines(read(name)).filter(line => /refs\/heads\/demo\b|:demo\b/.test(line)).map(line => [name, line]));
-  assert.equal(moves.length, 1);
-  assert.equal(moves[0][0], 'check.yml');
-  assert.doesNotMatch(moves[0][1], /--force|-f\b|\+\$/);
-});

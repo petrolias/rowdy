@@ -187,7 +187,7 @@ for (const m of modules.filter(m => m.check)) {
   check({ read, no, said, S, settings, exists: f => existsSync(new URL(f, root)) });
 }
 
-// every flag (src/flags.js) is named demo..., is complete, has a row in FLAGS.md, and says which files ask for it
+// every flag (src/flags.js) is feature... or demo..., true or false, in FLAGS.md, and says which files ask for it
 {
   await import(new URL('src/flags.js', root));
   const flags = globalThis.RowdyFlags.list;
@@ -195,8 +195,9 @@ for (const m of modules.filter(m => m.check)) {
   for (const [file, names] of asking) for (const name of names) if (!flags[name]) no('src/' + file, `asks for the flag ${name}, which src/flags.js does not have`);
   for (const [name, f] of Object.entries(flags)) {
     const at = 'src/flags.js: ' + name, files = asking.filter(([, names]) => names.includes(name)).map(([file]) => file);
-    if (!/^demo[A-Z]/.test(name)) no(at, 'the name of a flag starts with demo, as in demoAlbumFill');
-    if (!f.values?.includes(f.live) || !f.values.includes(f.demo) || !f.about) no(at, 'needs about, values, and live and demo among them');
+    if (!/^(feature|demo)[A-Z]/.test(name)) no(at, 'the name of a flag starts with feature or demo');
+    if (typeof f.value !== 'boolean' || !f.about) no(at, 'needs about, and value true or false');
+    if (name.startsWith('demo') && f.value !== false) no(at, 'a demo flag is false in the list');
     if (!files.length) no(at, 'nobody asks for it: take it out');
     else if (String([...(f.usedIn || [])].sort()) !== String(files.sort())) no(at, 'usedIn should be: ' + files.join(', '));
     if (!read('docs/tech/FLAGS.md').includes('`' + name + '`')) no('docs/tech/FLAGS.md', 'has no row for the flag ' + name);

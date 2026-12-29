@@ -32,5 +32,5 @@ Best example: `themes/13-aquarium`.
 
 **Screen** `ui/page/<nn>-<name>.js`: one screen or one job. The files are joined in order into one function. Visible words go through `t()` and into `lang/keys.json`, or into the `words.json` of the skill, mode, mechanic or theme that says them. A screen never names a block, a mechanic, a skill or a mode (the guard checks it).
 
-## Feature flags
-`flags.js` holds every flag and all the logic of them: what each shows to players and on the `demo` branch, and which files ask. How to use them: [FLAGS](../docs/tech/FLAGS.md).
+## Flags
+`flags.js` holds every flag (`feature...` or `demo...`, true or false), all the logic of them, and which files ask. How to use them: [FLAGS](../docs/tech/FLAGS.md).

@@ -2,7 +2,7 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium, open, root } from './ui-lib.mjs';
-import { addDummies, copy } from './plug/copy.mjs';
+import { addDummies } from './plug/copy.mjs';
 
 let passed = 0, failed = 0;
 const ok = (what, yes) => { if (yes) passed++; else { failed++; console.log('FAIL ' + what); } };
@@ -97,29 +97,14 @@ await openBook('pets');
 
 await ctx.close();
 
-// the flag demoAlbumFill: the build of demo is half full; the address chooses on any build
-{
-  const game = copy();
-  process.env.WORKERS_CI_BRANCH = 'demo';
-  game.run(['build.mjs']);
-  delete process.env.WORKERS_CI_BRANCH;
-  const url = pathToFileURL(join(game.dir, 'build/index.html')).href;
-  for (const [asked, least, most] of [['', 10, 20], ['?demoAlbumFill=full', 32, 32], ['?demoAlbumFill=empty', 0, 0]]) {
-    const { ctx, page, errs } = await open(browser, 390, 780, { url: url + asked, keepCards: true });
-    await page.locator('#openAlbum').click();
-    await page.locator('.album [data-book="pets"]').click();
-    const n = await page.locator('.album li.stuck').count();
-    ok('demo ' + (asked || 'by itself') + ' has ' + n + ' stickers', n >= least && n <= most);
-    ok('a made-up album saves nothing: ' + errs.join(' | '), !errs.length && await page.evaluate(() => localStorage.getItem('rowdy.album')) === null);
-    await ctx.close();
-  }
-  game.remove();
-}
-{
-  const { ctx, page } = await open(browser, 390, 780, { url: pathToFileURL(join(root, 'build/index.html')).href + '?demoAlbumFill=full', keepCards: true });
+// the demo flags of the album: the address turns them on, and a made-up album saves nothing
+for (const [asked, least, most] of [['', 0, 0], ['?demoAlbumHalf=true', 10, 20], ['?demoAlbumFull=true', 32, 32], ['?demoAlbumEmpty=true', 0, 0]]) {
+  const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(root, 'build/index.html')).href + asked, keepCards: true });
   await page.locator('#openAlbum').click();
   await page.locator('.album [data-book="pets"]').click();
-  ok('the live build takes the address too', await page.locator('.album li.stuck').count() === 32 && await page.evaluate(() => localStorage.getItem('rowdy.album')) === null);
+  const n = await page.locator('.album li.stuck').count();
+  ok((asked || 'no flag') + ' has ' + n + ' stickers', n >= least && n <= most);
+  ok('nothing is saved: ' + errs.join(' | '), !errs.length && await page.evaluate(() => localStorage.getItem('rowdy.album')) === null);
   await ctx.close();
 }
 

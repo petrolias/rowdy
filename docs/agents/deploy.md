@@ -27,9 +27,6 @@ the Worker is `rowdy-bricks` and it serves the `build` folder as static assets.
 
 The production watch path is what makes each merge build once: the merge commit does not touch `package.json`, so Cloudflare skips it; the release robot's commit does, so Cloudflare builds and publishes the new version. Preview builds watch everything, so every branch push still gets its preview. These watch paths live in Cloudflare's build settings, not in `wrangler.jsonc`.
 
-## Demo: main with the test flags
-The `demo` branch follows `main` by itself and shows the demo values of `src/flags.js`. Never push to it by hand. Rules and flags: [FLAGS](../tech/FLAGS.md).
-
 ## Beta: one throwaway branch, one stable address
 The `beta` branch has its own Cloudflare Preview at a stable address:
 
@@ -101,7 +98,6 @@ These rules are written here and checked by `test/workflows.test.mjs`, which run
 - The beta action writes only to `beta` and `beta-tassosk`, and never to `main`.
 - The rollback action deploys only a version tag that is on `main`, and pushes nothing to git.
 - No action forces a push to `main`, and none deletes a branch or a tag.
-- The release robot moves `demo` forward to `main`, never by force; no other action writes to `demo`.
 - Only the release robot in `check.yml` commits to `main`, and only the version, the changelog and the release log.
 - The screen tests run only when a changed file can change what the player sees or touches; the path list is `tools/screens-needed.mjs`, and a path it does not know runs them.
 - The actions read the branch and the tag from their inputs through environment variables, never by putting them straight into a command.

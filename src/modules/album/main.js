@@ -11,8 +11,10 @@
       picture: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + globalThis.RowdyAlbumArt.button + '</svg>',
       press: function (opener) { Screen.open(host(), opener); } });
 
-    // the flag demoAlbumFill (docs/tech/FLAGS.md): "real" is what was won on this device; "empty", "half" and "full" show
-    // a made-up album for a try, kept in memory only
+    // the demo flags of the album (docs/tech/FLAGS.md): a made-up album for a try, kept in memory only. '' is the real one
+    function fill() {
+      return app.flag('demoAlbumFull') ? 'full' : app.flag('demoAlbumHalf') ? 'half' : app.flag('demoAlbumEmpty') ? 'empty' : '';
+    }
     function triedStorage(world, fill) {
       if (!tried) {
         var state = { have: {}, fresh: {} };
@@ -34,7 +36,7 @@
     // the host of the screen (screen.js)
     function host() {
       return {
-        storage: app.flag('demoAlbumFill') === 'real' ? app.storage : triedStorage(app.world(), app.flag('demoAlbumFill')),
+        storage: fill() ? triedStorage(app.world(), fill()) : app.storage,
         el: app.el, button: app.button, closeX: app.closeX, setText: app.setText, compare: app.compare,
         sheet: function (opener) { var card = app.sheet(opener); return card; },
         over: app.over, roadAt: app.awning, world: app.world, sound: app.sound, changed: dot,
