@@ -1,0 +1,47 @@
+name: android-apk
+# Run by hand: Actions, android-apk, Run workflow. Builds a debug APK of the game in the Capacitor shell
+# (platforms-extra/android). It uploads the APK as a download, and keeps a copy in a GitHub
+# Release named by the version and the run number, so an older APK can be reinstalled (rollback).
+# Nothing is pushed to any branch, and no version tag of main is touched.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - name: Build the web page
+        run: npm install && node build.mjs
+      - name: Make the Android project and copy the page into it
+        working-directory: platforms-extra/android
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+      - name: Build the debug APK
+        working-directory: platforms-extra/android/android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+      - name: Keep the APK in a release (for rollback)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          tag="apk-$v-$GITHUB_RUN_NUMBER"
+          cp platforms-extra/android/android/app/build/outputs/apk/debug/app-debug.apk "rowdy-$v-debug.apk"
+          gh release create "$tag" "rowdy-$v-debug.apk" --target "$SHA" --prerelease \
+            --title "Rowdy $v (debug APK, run $GITHUB_RUN_NUMBER)" \
+            --notes "Debug-signed APK built by the android-apk workflow from commit $SHA."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rowdy-debug-apk
+          path: platforms-extra/android/android/app/build/outputs/apk/debug/app-debug.apk

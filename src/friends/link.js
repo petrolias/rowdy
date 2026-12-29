@@ -1,4 +1,4 @@
-/* The line to the relay that joins phones on one Wi-Fi (server/). Only to the address this page came from. */
+/* The line to the relay that joins phones on one Wi-Fi (server/). Only to the address this page came from, or in the Android app to the one game relay. */
 (function () {
   'use strict';
 
@@ -7,9 +7,16 @@
     return typeof location === 'object' && /^https?:$/.test(location.protocol) && !!window.WebSocket;
   }
 
+  // the Android app (Capacitor) loads the page from the phone itself, so it names the game relay
+  var APP_RELAY = 'rowdy-bricks.petroliaschristopher.workers.dev';
+  function inApp() {
+    return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  }
+
   // on(message) hears everything; lost() is told once, when the line breaks by itself
   function open(on, lost) {
     var url = (location.protocol === 'https:' ? 'wss:' : 'ws:') + '//' + location.host + '/together';
+    if (inApp()) url = 'wss://' + APP_RELAY + '/together';
     var socket, waiting = [], done = false, beat = null;
     function end() {
       if (done) return;
