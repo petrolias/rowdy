@@ -106,6 +106,7 @@ Status: the workflow `android-apk` is on the working branch. It is run by hand, 
 1. On GitHub, open Actions, choose android-apk, press Run workflow.
 2. When the run is green, open it and download the APK from Artifacts.
 3. Copy it to the phone and install it. Android asks to allow installs from this source.
+4. Rollback: each run also makes a GitHub Release named `apk-<version>-<run number>` with the APK attached. To go back, download the older APK from its release and install it. Releases are marked as prereleases (debug-signed).
 The APK holds the game itself. A new version of the game needs a new APK, made by running the action again. See [PLATFORMS.md](../tech/PLATFORMS.md).
 
 ## By hand before a release
