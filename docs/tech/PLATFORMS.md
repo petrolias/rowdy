@@ -50,6 +50,8 @@ To build the APK by hand (after #127 is merged): on GitHub, Actions, android-apk
 
 The app holds the page inside the APK, so it needs no offline copy of its own; the web page gets one from `src/offline/` (issue #129). The store rules are below.
 
+How the web copy is updated: each time the page is opened with a connection, the newest page comes from the network and replaces the saved one. If the network takes more than 4 seconds, the saved copy opens and the new one is used on the next open. The APK does not update itself.
+
 ### Google Play rules (read 2026-12-29)
 Read again before every submission. Sources are Google's help pages, read through search snippets, not the full pages.
 - **Personal accounts, created after 13 Nov 2023:** a closed test with at least 12 testers, opted in continuously for the 14 days before applying for production access. Open testing does not count. Source: [Google Play help, 14151465](https://support.google.com/googleplay/android-developer/answer/14151465). Organization accounts are generally exempt but need a D-U-N-S number.
