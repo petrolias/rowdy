@@ -99,6 +99,7 @@ These rules are written here and checked by `test/workflows.test.mjs`, which run
 - The rollback action deploys only a version tag that is on `main`, and pushes nothing to git.
 - No action forces a push to `main`, and none deletes a branch or a tag.
 - Only the release robot in `check.yml` commits to `main`, and only the version, the changelog and the release log.
+- The screen tests run only when a changed file can change what the player sees or touches; the path list is `tools/screens-needed.mjs`, and a path it does not know runs them.
 - The actions read the branch and the tag from their inputs through environment variables, never by putting them straight into a command.
 
 ## Android APK by hand (after #127)
