@@ -1,2 +1,4 @@
-/* Confetti: one bit of paper. Started by confetti.js. */
-.fx-confetti { position: fixed; z-index: 40; width: 10px; height: 14px; border: 2px solid #0E3B32; pointer-events: none; }
+/* Confetti: one bit of paper, a piece, a dot or a ribbon, waiting above the screen. Started by confetti.js. */
+.fx-confetti { position: fixed; z-index: 40; top: -24px; width: 11px; height: 15px; border: 2px solid #0E3B32; pointer-events: none; }
+.fx-confetti.round { width: 12px; height: 12px; border-radius: 50%; }
+.fx-confetti.ribbon { width: 7px; height: 22px; border-radius: 4px; }

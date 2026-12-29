@@ -60,7 +60,7 @@
     target.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">' + Art.button + '</svg>';
     host.fly(from, target, function () {
       host.hop(target);
-      host.confetti(target, 16);
+      host.confetti(40);
       setTimeout(function () { if (chip === target) { target.remove(); chip = null; } }, 900);
     });
     if (card) card.remove();
@@ -78,7 +78,7 @@
       var n = A.count(A.read(host.storage), w.book, host.world());
       var art = show(host, { over: document.body, title: 'New sticker!', book: w.book, item: w.item, line: w.book.why.replace('{0}', w.why),
         button: last ? 'Got it' : 'Next', press: function (shown) { at++; if (last) intoTheAlbum(host, shown); else next(); } });
-      host.confetti(art, 40);
+      host.confetti(90);
       if (n.have >= n.of) host.effect(host.fullBookEffect, art, 36);
     }
     if (won.length) timer = setTimeout(next, WAIT_MS);
@@ -117,7 +117,7 @@
     if (p < 1) return;
     road.done = true;
     if (!win()) return;
-    host.confetti(road.who, 30);
+    host.confetti(60);
     host.sound('item');
     host.el('b', 'said', road.box, 'New sticker!');
   }
@@ -160,7 +160,7 @@
       host.el('b', '', open, b.title);
       host.el('small', '', open, n.have + ' / ' + n.of);
       if (state.fresh[b.id].length) host.el('i', 'dot', open);
-      open.addEventListener('click', function () { host.confetti(open, 30); page(host, sheet, b); });
+      open.addEventListener('click', function () { host.confetti(45); page(host, sheet, b); });
       if (b.id === at || !focus) focus = open;
     });
     sheet.scrollTop = 0;
@@ -188,7 +188,7 @@
     var sheet = host.sheet(opener);
     sheet.className = 'card album';
     bookcase(host, sheet);
-    host.confetti(sheet.querySelector('h2'), 30);
+    host.confetti(45);
   }
 
   globalThis.RowdyAlbumScreen = { open: open, celebrate: celebrate, startRoad: startRoad, walk: walk, endRoad: endRoad, close: close };

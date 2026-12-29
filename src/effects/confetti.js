@@ -1,22 +1,25 @@
-/* Confetti: a burst of paper from the middle of a node. Decoration: it takes no press. */
+/* Confetti: paper rains from the top of the screen, swaying and turning as it falls. Decoration: it takes no press. */
 (function () {
   'use strict';
-  var COLOURS = ['#FFD93D', '#F78FC4', '#7EE0C0', '#9FC4E8', '#FF9D86'];
+  var COLOURS = ['#FFD93D', '#F78FC4', '#7EE0C0', '#9FC4E8', '#FF9D86', '#B79CF0'];
+  var SHAPES = ['', ' round', ' ribbon'];
 
   globalThis.RowdyFx.add('confetti', {
-    // howMany bits from the middle of el; nothing with reduced motion
-    burst: function (el, howMany) {
-      if (!el || !el.animate || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-      var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    // howMany bits over the whole width; nothing with reduced motion
+    rain: function (howMany) {
+      if (!document.body.animate || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      var high = window.innerHeight + 40;
       for (var i = 0; i < howMany; i++) {
         var bit = document.body.appendChild(document.createElement('i'));
-        bit.className = 'fx-confetti';
+        bit.className = 'fx-confetti' + SHAPES[i % SHAPES.length];
         bit.setAttribute('aria-hidden', 'true');
-        bit.style.cssText = 'left:' + x + 'px;top:' + y + 'px;background:' + COLOURS[i % COLOURS.length];
-        var turn = i * 2.4, far = 50 + (i * 37) % 100, dx = Math.cos(turn) * far, dy = Math.sin(turn) * far - 60;
-        bit.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(220deg)', offset: 0.45 },
-          { transform: 'translate(' + dx * 1.2 + 'px,' + (dy + 190) + 'px) rotate(520deg)', opacity: 0 }],
-          { duration: 1100, easing: 'ease-out' }).onfinish = bit.remove.bind(bit);
+        bit.style.cssText = 'left:' + ((i * 61.8) % 100) + 'vw;background:' + COLOURS[i % COLOURS.length];
+        var sway = 18 + (i * 13) % 34, side = i % 2 ? sway : -sway, turn = (i % 3 ? 1 : -1) * (360 + (i * 47) % 360);
+        var at = function (part, x) {
+          return { transform: 'translate(' + x + 'px,' + high * part + 'px) rotate(' + turn * part + 'deg) rotateX(' + 900 * part + 'deg)', offset: part };
+        };
+        bit.animate([at(0, 0), at(0.25, side), at(0.5, -side / 2), at(0.75, side), at(1, 0)],
+          { duration: 1900 + (i * 137) % 1300, delay: (i * 89) % 700, easing: 'linear', fill: 'backwards' }).onfinish = bit.remove.bind(bit);
       }
     }
   });

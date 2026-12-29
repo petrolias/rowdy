@@ -39,7 +39,7 @@
         over: app.over, roadAt: app.awning, world: app.world, sound: app.sound, changed: dot,
         fullBookEffect: set.fullBookEffect,
         effect: function (name, node, howMany) { var f = app.fx(name); if (f) f.burst(node, howMany); },
-        balloons: fx('balloons', 'rise'), confetti: fx('confetti', 'burst'), fly: fx('flyTo', 'start'),
+        balloons: fx('balloons', 'rise'), confetti: fx('confetti', 'rain'), fly: fx('flyTo', 'start'),
         hop: fx('hop', 'start'), wiggle: fx('wiggle', 'start'), popIn: fx('popIn', 'start')
       };
     }
