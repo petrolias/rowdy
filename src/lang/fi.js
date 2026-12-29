@@ -79,6 +79,7 @@ RowdyLang.add('fi', 'Suomi', {
   'Next two': 'Kaksi seuraavaa',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Ei vielä ohjainta. Liitä tai parita ohjain ja paina mitä tahansa sen nappia.',
   'Nobody wins this round': 'Kukaan ei voita tätä erää',
+  'Goal reached!': 'Tavoite saavutettu!',
   'Nothing changed.': 'Mikään ei muuttunut.',
   'Nothing': 'Ei mitään',
   'Off you go!': 'Ala vetää!',

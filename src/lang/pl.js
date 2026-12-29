@@ -79,6 +79,7 @@ RowdyLang.add('pl', 'Polski', {
   'Next two': 'Dwa dalej',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Nie ma jeszcze pada. Podłącz go lub sparuj i naciśnij na nim dowolny przycisk.',
   'Nobody wins this round': 'Nikt nie wygrywa tej rundy',
+  'Goal reached!': 'Cel osiągnięty!',
   'Nothing changed.': 'Nic się nie zmieniło.',
   'Nothing': 'Nic',
   'Off you go!': 'No to fruu!',

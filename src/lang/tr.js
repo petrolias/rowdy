@@ -79,6 +79,7 @@ RowdyLang.add('tr', 'Türkçe', {
   'Next two': 'Sıradaki iki',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Henüz kol yok. Tak ya da eşleştir, sonra bir düğmesine bas.',
   'Nobody wins this round': 'Bu turu kazanan yok',
+  'Goal reached!': 'Hedefe ulaşıldı!',
   'Nothing changed.': 'Hiçbir şey değişmedi.',
   'Nothing': 'Hiçbiri',
   'Off you go!': 'Haydi yallah!',

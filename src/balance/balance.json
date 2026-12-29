@@ -151,7 +151,8 @@
       "mechanics": {
         "sharedBoard": {
           "columns": [14, 14, 21, 28],  // width of the shared board for 1, 2, 3 and 4 players
-          "rowsPerLevel": 10  // rows to clear for the next level
+          "rowsPerLevel": 10,  // rows to clear for the next level
+          "goalRows": 30  // rows the team clears together to win: the game ends there, and nobody is out
         }
       }
     },

@@ -79,6 +79,7 @@ RowdyLang.add('cs', 'Čeština', {
   'Next two': 'Dva další',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Zatím žádný ovladač. Připoj ho nebo spáruj a stiskni na něm libovolné tlačítko.',
   'Nobody wins this round': 'Tohle kolo nikdo nevyhrál',
+  'Goal reached!': 'Cíl splněn!',
   'Nothing changed.': 'Nic se nezměnilo.',
   'Nothing': 'Nic',
   'Off you go!': 'A mažeš!',

@@ -1,6 +1,6 @@
 /* Shared board: everybody's pieces fall into one wide window. Score, rows, level and pocket are shared.
  * A piece that is only blocked by another falling piece waits (src/core/falling.js). A full window ends it for all. */
-RowdyMechanics.add('sharedBoard', { keys: ['columns', 'rowsPerLevel'] }, function (K, N) {
+RowdyMechanics.add('sharedBoard', { keys: ['columns', 'rowsPerLevel', 'goalRows'] }, function (K, N) {
   'use strict';
   var score = K.common.score, HIDDEN = K.HIDDEN;
 
@@ -77,6 +77,13 @@ RowdyMechanics.add('sharedBoard', { keys: ['columns', 'rowsPerLevel'] }, functio
       match.players.forEach(function (p) { K.unstick(match, p); });
     },
     end: function (match, events) {
+      // the team reaches the goal together: the game ends, and it is nobody's win
+      if (match.rows >= N.goalRows) {
+        match.over = true;
+        match.goal = true;
+        events.push({ type: 'matchEnd', p: null, winner: null });
+        return;
+      }
       if (!match.players.some(function (p) { return p.motion.doomed; })) return;
       match.players.forEach(function (p) { p.motion.doomed = false; });
       match.over = true;

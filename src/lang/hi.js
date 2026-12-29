@@ -79,6 +79,7 @@ RowdyLang.add('hi', 'हिन्दी', {
   'Next two': 'अगले दो',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'अभी कोई कंट्रोलर नहीं। उसे लगाओ या पेयर करो, फिर कोई भी बटन दबाओ।',
   'Nobody wins this round': 'इस राउंड में कोई नहीं जीता',
+  'Goal reached!': 'लक्ष्य पूरा हुआ!',
   'Nothing changed.': 'कुछ नहीं बदला।',
   'Nothing': 'कुछ नहीं',
   'Off you go!': 'चल निकल!',

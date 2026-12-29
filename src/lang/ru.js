@@ -79,6 +79,7 @@ RowdyLang.add('ru', 'Русский', {
   'Next two': 'Две следующие',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Геймпада пока нет. Подключите или свяжите и нажмите на нём любую кнопку.',
   'Nobody wins this round': 'В этом раунде нет победителя',
+  'Goal reached!': 'Цель достигнута!',
   'Nothing changed.': 'Ничего не изменилось.',
   'Nothing': 'Ничего',
   'Off you go!': 'Пошёл!',

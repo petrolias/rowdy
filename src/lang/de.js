@@ -79,6 +79,7 @@ RowdyLang.add('de', 'Deutsch', {
   'Next two': 'Nächste zwei',
   'No controller yet. Plug one in or pair it, then press any button on it.': 'Noch kein Controller. Steck einen ein oder koppel ihn und drück dann eine Taste darauf.',
   'Nobody wins this round': 'Diese Runde gewinnt niemand',
+  'Goal reached!': 'Ziel erreicht!',
   'Nothing changed.': 'Nichts geändert.',
   'Nothing': 'Nichts',
   'Off you go!': 'Ab mit dir!',
