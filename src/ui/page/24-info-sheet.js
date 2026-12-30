@@ -32,7 +32,7 @@
     el('p', '', card, 'Version ' + $('version').textContent).id = 'about';
     el('p', '', card, 'All pictures and music were made for this game.');
     el('p', 'note', card, 'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.');
-    el('p', 'note', card, 'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.');
+    el('p', 'note', card, 'No names and no accounts. Your settings stay on this device.');
     x.focus({ preventScroll: true });
     card.scrollTop = 0;
   }

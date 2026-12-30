@@ -49,7 +49,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   const at = () => page.locator('.abc span.on').textContent();
   ok(await at() === 'N', tag + ' the letter jumped to is marked');
   await page.evaluate(() => { document.querySelector('.places').scrollTop = 0; });
-  await page.waitForTimeout(100);
+  await page.waitForFunction(() => document.querySelector('.abc span.on')?.textContent === 'A', null, { timeout: 5000 }).catch(() => {});
   ok(await at() === 'A', tag + ' scrolling moves the mark');
   const tabsAt = () => page.locator('[data-tab=countries]').evaluate(e => e.getBoundingClientRect().top);
   const before = await tabsAt();

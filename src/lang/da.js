@@ -30,7 +30,7 @@ RowdyLang.add('da', 'Dansk', {
   'A falling block game for one to four neighbours on one device.': 'Et spil med faldende klodser for en til fire naboer på én enhed.',
   'All pictures and music were made for this game.': 'Alle billeder og al musik er lavet til dette spil.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'Skrifter: Gasoek One og Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'Ingen navne og ingen konti. Dine indstillinger bliver på denne enhed. Den offentlige hjemmeside tæller besøg og spil uden at vide, hvem du er.',
+  'No names and no accounts. Your settings stay on this device.': 'Ingen navne og ingen konti. Dine indstillinger bliver på denne enhed.',
   'A new place every round': 'Et nyt sted hver runde',
   'Back': 'Tilbage',
   'Boards': 'Plader',

@@ -24,6 +24,18 @@ async function toPlay(page, settings) {
   ok((await st(page)).screen === 'play', 'toPlay reaches play ' + JSON.stringify(settings));
 }
 
+/* ---- nothing leaves the device: opening the game and starting a match makes no request ---- */
+{
+  const { ctx, page, errs } = await open(b, 1280, 720);
+  const requests = [];
+  page.on('request', (r) => { if (!r.url().startsWith('data:') && r.url() !== page_url) requests.push(r.url()); });
+  await page.reload(); await page.waitForTimeout(150);
+  await toPlay(page, { players: 2, kind: 'keys', mode: 'battle' });
+  ok(!requests.length, 'the page made requests: ' + requests);
+  await noErr(page, errs, 'no requests');
+  await ctx.close();
+}
+
 /* ---- keyboard, four players ---- */
 {
   const { ctx, page, errs } = await open(b, 1280, 720);

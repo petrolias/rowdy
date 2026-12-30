@@ -30,7 +30,7 @@ RowdyLang.add('hu', 'Magyar', {
   'A falling block game for one to four neighbours on one device.': 'Lepotyogó kockás játék egy–négy szomszédnak egyetlen eszközön.',
   'All pictures and music were made for this game.': 'Minden kép és zene ehhez a játékhoz készült.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'Betűtípusok: Gasoek One és Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'Nincsenek nevek és fiókok. A beállításaid ezen az eszközön maradnak. A nyilvános oldal számolja a látogatásokat és a játékokat, de nem tudja, ki vagy.',
+  'No names and no accounts. Your settings stay on this device.': 'Nincsenek nevek és fiókok. A beállításaid ezen az eszközön maradnak.',
   'A new place every round': 'Minden körben új hely',
   'Back': 'Vissza',
   'Boards': 'Táblák',

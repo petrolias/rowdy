@@ -30,7 +30,7 @@ RowdyLang.add('cs', 'Čeština', {
   'A falling block game for one to four neighbours on one device.': 'Hra s padajícími kostkami pro jednoho až čtyři sousedy na jednom zařízení.',
   'All pictures and music were made for this game.': 'Všechny obrázky a hudba vznikly pro tuto hru.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'Písma: Gasoek One a Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'Žádná jména ani účty. Tvé nastavení zůstává v tomto zařízení. Veřejný web počítá návštěvy a hry, aniž ví, kdo jsi.',
+  'No names and no accounts. Your settings stay on this device.': 'Žádná jména ani účty. Tvé nastavení zůstává v tomto zařízení.',
   'A new place every round': 'Každé kolo jinde',
   'Back': 'Zpět',
   'Boards': 'Desky',

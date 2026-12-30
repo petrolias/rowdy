@@ -14,13 +14,6 @@
   window.addEventListener('error', function (e) { errors.push(String(e.message)); });
   window.addEventListener('unhandledrejection', function (e) { errors.push(String(e.reason)); });
 
-  // bare usage counts on the hosted build (build.mjs adds window.va there and nowhere else)
-  function count(path) {
-    try {
-      if (!TESTING && window.va) window.va('pageview', { path: path, route: path });
-    } catch (e) { /* counting is never worth an error */ }
-  }
-
   var CAN_FULL = !!document.fullscreenEnabled && RowdyPlatform.fullscreen;
   var STORE = 'rowdy.v1';
   var STEP = 1000 / 60;

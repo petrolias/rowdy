@@ -30,7 +30,7 @@ RowdyLang.add('el', 'Ελληνικά', {
   'A falling block game for one to four neighbours on one device.': 'Παιχνίδι με κομμάτια που πέφτουν, για έναν έως τέσσερις γείτονες σε μία συσκευή.',
   'All pictures and music were made for this game.': 'Όλες οι εικόνες και η μουσική φτιάχτηκαν για αυτό το παιχνίδι.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'Γραμματοσειρές: Gasoek One και Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'Χωρίς ονόματα και λογαριασμούς. Οι ρυθμίσεις σου μένουν σε αυτή τη συσκευή. Ο δημόσιος ιστότοπος μετράει επισκέψεις και παιχνίδια, χωρίς να ξέρει ποιος είσαι.',
+  'No names and no accounts. Your settings stay on this device.': 'Χωρίς ονόματα και λογαριασμούς. Οι ρυθμίσεις σου μένουν σε αυτή τη συσκευή.',
   'A new place every round': 'Νέο μέρος σε κάθε γύρο',
   'Back': 'Πίσω',
   'Boards': 'Ταμπλό',

@@ -73,3 +73,8 @@ export async function setBlocks(page, id) {
   await page.locator(`input[name=blocks][value="${id}"]`).evaluate(e => e.click());
   await page.locator('#sheetCard [data-act=close]').click();
 }
+// instead of sleeping until the CSS animations are over: end them now. Endless ones go on.
+export const finishAnimations = (page) => page.evaluate(() => new Promise(done => requestAnimationFrame(() => {
+  for (const a of document.getAnimations()) { try { a.finish(); } catch { /* endless */ } }
+  requestAnimationFrame(done);
+})));

@@ -34,7 +34,6 @@
   }
 
   function openFriendsStage(s) {
-    count('/play/' + s.mode + '/' + s.players + '-devices');
     net.me = s.seats.indexOf(net.seat);
     ui.paused = false; ui.confirm = null;
     openStage(s);

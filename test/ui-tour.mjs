@@ -1,5 +1,5 @@
 // Screenshots of every screen at many sizes, with busy states. node test/ui-tour.mjs
-import { chromium, open, root } from './ui-lib.mjs';
+import { chromium, open, root, finishAnimations } from './ui-lib.mjs';
 const b = await chromium.launch();
 const sizes = [[1280,720],[1440,900],[700,720],[1024,768],[768,1024],[390,700],[360,640],[390,600],[844,390],[820,1180],[360,600]];
 const problems = [];
@@ -76,11 +76,13 @@ const busy = (state) => {
   r.load(m); r.tick(3);
 };
 const only = process.argv[2];
-for (const [w, h] of sizes) {
-  if (only && only !== `${w}x${h}`) continue;
+const todo = sizes.filter(([w, h]) => !only || only === `${w}x${h}`);
+// four sizes at a time, each in its own browser context
+await Promise.all(Array.from({ length: 4 }, async () => { for (let size; (size = todo.shift());) {
+  const [w, h] = size;
   const touchy = !(w === 1280 || w === 1440);
   const { ctx, page, errs } = await open(b, w, h, { touch: touchy, dpr: w < 500 ? 3 : 1 });
-  const shot = async (name) => { await page.waitForTimeout(380); await page.screenshot({ path: `${root}shots/ui-${name}-${w}x${h}.png`, scale: 'css' }); for (const p of await page.evaluate(audit)) problems.push(`${w}x${h} ${name}: ${p}`); };
+  const shot = async (name) => { await finishAnimations(page); await page.screenshot({ path: `${root}shots/ui-${name}-${w}x${h}.png`, scale: 'css' }); for (const p of await page.evaluate(audit)) problems.push(`${w}x${h} ${name}: ${p}`); };
   await page.evaluate(() => window.__rowdy.manual(true));
   await shot('setup');
   await page.evaluate(() => { const s = document.querySelector('#setup'); s.scrollTop = s.scrollHeight; });
@@ -116,6 +118,6 @@ for (const [w, h] of sizes) {
   const e = await page.evaluate(() => window.__rowdy.errors);
   if (e.length || errs.length) problems.push(`${w}x${h} errors ${e} ${errs}`);
   await ctx.close();
-}
+} }));
 await b.close();
 console.log(problems.join('\n') || 'no problems');

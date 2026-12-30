@@ -16,13 +16,34 @@
 - after a theme: `node test/theme-shot.mjs <id> out.png`, and look at it
 - after a change to the layout or the touch buttons: `node test/ui-layout.mjs` (no browser needed). It solves every screen arrangement for 1 to 4 players, keys and touch, on phone and desktop sizes, and fails if a button leaves the screen, overlaps another, or is smaller than 40 px high or wide (the pad at least 80 px wide). It also counts buttons under 44 px high, which should be 0.
 
+## Keeping the screen tests fast
+Never gain time by dropping a check.
+
+- **Do not wait when you can jump.** Set up the state with a flag or the test hook; do not play your way there.
+- **Do not sleep when you can wait for a thing.** Use `waitFor` or `waitForFunction`, not `waitForTimeout`.
+- **A wait for CSS animations** uses `finishAnimations(page)` from `test/ui-lib.mjs`: it ends them now. Playwright's fake clock does not move CSS animations, so a picture taken after it shows a screen halfway.
+- **`qa-realtime` stays in real time**: real timing is what it checks.
+- **Screen sizes that do not depend on each other** run side by side, each in its own browser context.
+- The game gets no speed setting for tests.
+
+| Flag | Set it | What it does |
+|---|---|---|
+| `__ROWDY_TEST__` | before load (`open()` in `test/ui-lib.mjs` does) | adds the test hook `__rowdy`; skips the skill cards |
+| `__ROWDY_HOWTO__` | before load | keeps the cards that explain the game and the skills |
+| `__ROWDY_SKITS__` | before load | keeps the funny scenes |
+| `?demoAlbumEmpty=true`, `?demoAlbumHalf=true`, `?demoAlbumFull=true` | in the address | a made-up album; nothing is saved |
+
+The test hook: `__rowdy.start(settings)` opens a match, `manual(true)` stops the game's own clock, `tick(n)` moves it `n` steps (60 are one second), `load(match)` puts a changed match back.
+
 ## Phone rules
 - Phone sizes the checks use: 390x780 and 390x700 (portrait), 844x390 and 667x320 (landscape), and 1280x720 for desktop.
 - A touch button is at least 40 px high and wide, and 44 px high is the goal. A screen that works on desktop with keys must also work with touch on each size above.
-- Phone checks run in the browser suite on each pull request, as part of the Screens job in `check.yml`. They do not run for documents only (`.md` and `docs/`).
+- Phone checks run in the browser suite on each pull request, as part of the Screens job in `check.yml`. They do not run for documents only (`.md` and `docs/`), and a small change may run only some of them (above).
 - A real phone is not replaced by these checks: sound, two people touching at once and the feel of the game are checked by hand (see [deploy.md](../agents/deploy.md)).
 
-Browser tests need `playwright` with Chromium (`npm i --no-save playwright && npx playwright install chromium`). On GitHub they run on the pull request only, not again on `main`, in two halves on two machines (`node test/run-ui.mjs 1/2` and `2/2`).
+Browser tests need `playwright` with Chromium (`npm i --no-save playwright && npx playwright install chromium`). On GitHub they run on the pull request only, not again on `main`, in four parts on four machines (`node test/run-ui.mjs 1/4` to `4/4`).
+
+`tools/screens-needed.mjs` picks what runs. Translations (not English) run `ui-lang`, `ui-screens` and `ui-skills`; `server/` runs `ui-friends`; a change of screen tests runs those; documents and rules run none; anything else runs all. `UI_ONLY="ui-lang.mjs" node test/run-ui.mjs` runs only the named ones.
 
 ## What the guard checks
 Bad examples for the newer ones: `test/guard.test.mjs`.

@@ -30,7 +30,7 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'A falling block game for one to four neighbours on one device.': 'Trò xếp khối rơi cho một đến bốn bạn hàng xóm trên một thiết bị.',
   'All pictures and music were made for this game.': 'Mọi hình ảnh và âm nhạc đều làm riêng cho trò này.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'Phông chữ: Gasoek One và Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'Không tên, không tài khoản. Cài đặt của bạn nằm trên thiết bị này. Trang web công khai đếm lượt xem và ván chơi mà không biết bạn là ai.',
+  'No names and no accounts. Your settings stay on this device.': 'Không tên, không tài khoản. Cài đặt của bạn nằm trên thiết bị này.',
   'A new place every round': 'Mỗi ván một nơi mới',
   'Back': 'Quay lại',
   'Boards': 'Bàn chơi',

@@ -30,7 +30,7 @@ RowdyLang.add('ja', '日本語', {
   'A falling block game for one to four neighbours on one device.': '1台で1〜4人のご近所さんがあそぶ、落ちるブロックのゲーム。',
   'All pictures and music were made for this game.': '絵と音楽はすべてこのゲームのために作りました。',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'フォント：Gasoek One と Atkinson Hyperlegible、SIL Open Font License。',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': '名前もアカウントもいりません。せっていはこの端末に残ります。公開サイトは訪問とゲームの数を数えますが、だれかは分かりません。',
+  'No names and no accounts. Your settings stay on this device.': '名前もアカウントもいりません。せっていはこの端末に残ります。',
   'A new place every round': '毎ラウンド新しい場所',
   'Back': '戻る',
   'Boards': '盤面',

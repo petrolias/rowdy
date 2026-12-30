@@ -30,7 +30,7 @@ RowdyLang.add('zh', '简体中文', {
   'A falling block game for one to four neighbours on one device.': '一个下落方块游戏，一到四位邻居共用一台设备。',
   'All pictures and music were made for this game.': '所有图画和音乐都是为这个游戏制作的。',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': '字体：Gasoek One 和 Atkinson Hyperlegible，SIL Open Font License。',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': '不需要名字和账号。设置只保存在这台设备上。公开网站会统计访问和游戏次数，但不知道你是谁。',
+  'No names and no accounts. Your settings stay on this device.': '不需要名字和账号。设置只保存在这台设备上。',
   'A new place every round': '每回合换个新地方',
   'Back': '返回',
   'Boards': '场地',

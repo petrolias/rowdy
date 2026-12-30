@@ -30,7 +30,7 @@ RowdyLang.add('id', 'Indonesia', {
   'A falling block game for one to four neighbours on one device.': 'Permainan balok jatuh untuk satu sampai empat tetangga di satu perangkat.',
   'All pictures and music were made for this game.': 'Semua gambar dan musik dibuat untuk permainan ini.',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'Huruf: Gasoek One dan Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'Tanpa nama dan tanpa akun. Pengaturanmu tetap di perangkat ini. Situs publik menghitung kunjungan dan permainan, tanpa tahu siapa kamu.',
+  'No names and no accounts. Your settings stay on this device.': 'Tanpa nama dan tanpa akun. Pengaturanmu tetap di perangkat ini.',
   'A new place every round': 'Tempat baru tiap ronde',
   'Back': 'Kembali',
   'Boards': 'Papan',

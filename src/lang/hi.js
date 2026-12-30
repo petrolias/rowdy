@@ -30,7 +30,7 @@ RowdyLang.add('hi', 'हिन्दी', {
   'A falling block game for one to four neighbours on one device.': 'गिरते ब्लॉकों का खेल, एक उपकरण पर एक से चार पड़ोसियों के लिए।',
   'All pictures and music were made for this game.': 'सारी तस्वीरें और संगीत इसी खेल के लिए बने हैं।',
   'Fonts: Gasoek One and Atkinson Hyperlegible, SIL Open Font License.': 'फ़ॉन्ट: Gasoek One और Atkinson Hyperlegible, SIL Open Font License.',
-  'No names and no accounts. Your settings stay on this device. The public website counts visits and games, without knowing who you are.': 'न नाम, न खाते। तुम्हारी सेटिंग इसी उपकरण पर रहती हैं। सार्वजनिक वेबसाइट विज़िट और खेल गिनती है, बिना जाने कि तुम कौन हो।',
+  'No names and no accounts. Your settings stay on this device.': 'न नाम, न खाते। तुम्हारी सेटिंग इसी उपकरण पर रहती हैं।',
   'A new place every round': 'हर राउंड में नई जगह',
   'Back': 'वापस',
   'Boards': 'बोर्ड',

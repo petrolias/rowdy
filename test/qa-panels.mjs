@@ -1,5 +1,5 @@
 // QA: every panel must fit (touch cannot scroll the stage), head parts must not collide with 5 rounds. node test/qa-panels.mjs
-import { chromium, open } from './ui-lib.mjs';
+import { chromium, open, finishAnimations } from './ui-lib.mjs';
 const b = await chromium.launch();
 let fails = 0, n = 0;
 const sizes = [[1280,720],[1024,768],[768,1024],[820,1180],[390,700],[390,844],[360,640],[700,720],[844,340],[667,320]];
@@ -34,16 +34,16 @@ for (const [w,h] of sizes) for (const kind of ['keys','touch']) for (const playe
     await report('ready');
     await page.evaluate(() => document.querySelector('#bar .start').dispatchEvent(new MouseEvent('click', { detail: 0 })));
     await page.evaluate(() => window.__rowdy.tick(175));
-    await page.waitForTimeout(350);
+    await finishAnimations(page);
     await report('play');
     await page.keyboard.press('Escape'); await report('pause');
     if (await page.locator('[data-act=quit]').count()) { await page.locator('[data-act=quit]').click(); await report('confirm'); await page.locator('[data-act=no]').click(); }
     await page.locator('[data-act=resume]').click(); await page.evaluate(() => window.__rowdy.tick(175));
     // a drawn round, then a whole match
     const end = (win) => page.evaluate((v) => { const r = window.__rowdy, m = r.state().match; m.players.forEach((q, i) => { if (i !== v) { q.motion.doomed = true; } }); r.load(m); r.tick(1); }, win);
-    await end(-1); await page.waitForTimeout(350); await report('draw');
+    await end(-1); await finishAnimations(page); await report('draw');
     for (let i = 0; i < 5; i++) { await page.evaluate(() => window.__rowdy.tick(400)); await end(players - 1); }
-    await page.waitForTimeout(350); await report('match');
+    await finishAnimations(page); await report('match');
     if (players === 4 || seating === 'face') await page.screenshot({ path: `/tmp/qa/match-${w}x${h}-${kind}${players}.png` });
     const s = await page.evaluate(() => window.__rowdy.state());
     if (s.screen !== 'matchEnd' || errs.length) { fails++; console.log('FAIL', tag, s.screen, s.wins, errs); }
