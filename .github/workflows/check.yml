@@ -54,7 +54,7 @@ jobs:
         run: node --test test/*.test.mjs
       - run: node build.mjs
   # The screen tests are slow, so they run on the pull request only, not again on main,
-  # in two halves on two machines, side by side with the job above, and only when a
+  # in four parts on four machines, side by side with the job above, and only when a
   # changed file can change what the player sees or touches (tools/screens-needed.mjs).
   # Rules, tools and documents skip them; the check job above always runs.
   # A draft skips them too, to save Actions minutes: they run when it is marked ready, so before any merge.
@@ -68,7 +68,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2]
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -102,7 +102,7 @@ jobs:
         if: steps.changed.outputs.ui == 'true'
         env:
           UI_ONLY: ${{ steps.changed.outputs.only }}
-        run: node test/run-ui.mjs ${{ matrix.part }}/2
+        run: node test/run-ui.mjs ${{ matrix.part }}/4
 
   # After a merge and a green check on main, the robot raises the version, writes
   # CHANGELOG.md, commits that one commit to main and tags it. Cloudflare builds

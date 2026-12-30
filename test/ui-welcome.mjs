@@ -1,7 +1,10 @@
 // The theme's pet and the start: the crossing pet, the confetti before a match, company in a waiting window, and the music.
+// node test/ui-welcome.mjs: all of it. With 1280, 390, 844 or match: that part only (run-ui.mjs runs them side by side).
 import { chromium, page_url, toCards, choose } from './ui-lib.mjs';
 let pass = 0, fail = 0;
 const ok = (v, what) => { if (v) pass++; else { fail++; console.log('FAIL', what); } };
+const only = process.argv[2], wanted = part => !only || only === String(part);
+if (only && !['1280', '390', '844', 'match'].includes(only)) throw new Error('which part? 1280, 390, 844 or match');
 const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
 async function open(w, h, opts = {}) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: !!opts.touch, reducedMotion: opts.calm ? 'reduce' : 'no-preference' });
@@ -15,7 +18,7 @@ async function open(w, h, opts = {}) {
 const shown = (page, id) => page.evaluate(i => !document.getElementById(i).hidden, id);
 const tune = page => page.evaluate(() => RowdyMusic.now());
 
-for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, true]]) {
+for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, true]].filter(([w]) => wanted(w))) {
   const { ctx, page, errs } = await open(w, h, { touch });
   const ids = await page.evaluate(() => RowdyScenes.LIST.map(s => s.id));
   await page.click('#wayCpu'); await page.click('#next');
@@ -48,7 +51,7 @@ for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, tr
   ok(errs.length === 0, `${w}: no errors ${errs}`);
   await ctx.close();
 }
-{ // getting ready, the match and its music
+if (wanted('match')) { // getting ready, the match and its music
   const { ctx, page, errs } = await open(1280, 720);
   await toCards(page, { players: 2, blocks: 'bricks' }); await page.evaluate(() => __rowdy.start()); await page.waitForTimeout(500);
   await page.keyboard.press('KeyW'); await page.waitForTimeout(150);
@@ -78,7 +81,7 @@ for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, tr
   ok(errs.length === 0, 'no errors ' + errs);
   await ctx.close();
 }
-{ // people who ask for less motion
+if (wanted('match')) { // people who ask for less motion
   const { ctx, page, errs } = await open(1280, 720, { calm: true });
   await toCards(page, { place: 'castle' }); await page.waitForTimeout(80);
   ok(!(await shown(page, 'parade')), 'calm: no crossing pet');
