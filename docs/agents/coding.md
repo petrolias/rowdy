@@ -20,6 +20,11 @@
 - Do not add an option, setting or word that nobody asked for.
 - Fix the cause, not the test. Never weaken a check to get a green result.
 
+- Which screen is up, paused and the question asked are written only by `src/ui/base/state.js`; call its helpers.
+- A new screen file gets its line in the `page` list of `src/files.mjs`. It uses no name of a file that loads after it, and nothing is added to `tools/backward.json`.
+- A new global name gets a line in `tools/globals.d.ts`.
+- The screens reach the drawings only through `RowdyArt`.
+
 ## Folders, templates, numbers
 - One subject, one folder: characters, themes, skills, mechanics, languages, platforms, screens.
 - Add a new element only by copying the nearest neighbour of its folder (a country theme copies `src/themes/40-greece`). Never a new branch in an `if`.

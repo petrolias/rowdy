@@ -19,6 +19,8 @@ Only what still matters. One line of what, one of why. Older history is in git.
 | 2026-12-28 | Skills, modes and mechanics with a screen part are folders: rules, look, words; this replaces "no `modes` folder" (issue #81) | screens name none of them; what is removed shows nowhere |
 | 2026-12-28 | Every theme and character is a folder that owns its words or its move; numbers may go past 99 (issue #81) | many more country themes are coming; adding or removing one touches no shared file |
 | 2026-12-28 | Core and screens write no id of a block, mechanic, mode or skill; the guard checks it and `test/plug.test.mjs` adds and removes things through folders (issue #81) | a thing can be added or taken out without touching the core |
+| 2026-12-30 | Only `ui/base/state.js` writes the state of the screens (issue #207) | one place to look when a screen goes wrong |
+| 2026-12-30 | No ES modules for the screen files for now (issue #209) | 29 of 41 files use each other in one circle; imports would write it down, not remove it |
 
 ## Cost of work (issue #32), measured on 4 cores
 | | before | after |

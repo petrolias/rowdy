@@ -23,7 +23,7 @@ The first Link Play window shows a QR code, so that somebody else can find the g
 - A web page cannot search the local network. A small relay beside the page (`server/`) counts devices that reach it from the same public address as one network (IPv4 whole, IPv6 first half).
 - So it needs the internet, even in one room.
 - The relay keeps only open games, in memory, and passes messages on. No names, no chat, nothing stored.
-- It only sends presses; every device runs the same repeatable engine. No paid service.
+- Normally it sends only presses; every device runs the same repeatable engine. No paid service.
 - About once a second the starter adds a hash of its match. A device that differs asks for the whole match and takes it over.
 
 ## Where the code is
