@@ -89,7 +89,7 @@ test('the shake look is in its own file, and the stage no longer has it', () => 
 });
 
 test('the page starts the shake through the effect, not through its own code', () => {
-  const page = read('ui/page/55-events.js');
+  const page = read('ui/stage/events.js');
   assert.match(page, /RowdyFx\.get\('boardShake'\)\.start\(mod\.root, 1800\)/);
   assert.doesNotMatch(page, /classList\.add\('hurt'\)/);
 });

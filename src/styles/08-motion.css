@@ -19,7 +19,7 @@
 .face > svg.burst { position: absolute; inset: 0; border-radius: 0; pointer-events: none; }
 .burst g { transform-origin: 60px 60px; transform: rotate(var(--a)) translateY(-20px) scale(0); animation: burst .75s .2s cubic-bezier(.15, .7, .4, 1) both; }
 
-/* two more moves for everybody: which two is in src/ui/page/31-pick-neighbour.js */
+/* two more moves for everybody: which two is in src/ui/choose/pick-neighbour.js */
 .perform[data-move^=x-] .fig { animation-name: mx-spin; }
 .perform[data-move=x-flip] .fig { transform-origin: 60px 66px; animation-name: mx-flip; }
 .perform[data-move=x-triple] .fig { animation-name: mx-triple; }

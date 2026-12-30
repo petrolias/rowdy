@@ -1,5 +1,5 @@
 /* Modules: parts beside the game that only listen to it. A module registers itself; the page hands each one an "app"
- * (ui/page/29-modules.js) and tells them what happens. The game names no module. See README.md in this folder. */
+ * (ui/app/modules.js) and tells them what happens. The game names no module. See README.md in this folder. */
 (function () {
   'use strict';
   var made = [], on = {};

@@ -36,9 +36,30 @@ export const worker = 'offline/sw.js';
 // the target comes first; build.mjs swaps web.js for the one it is asked for
 export const platforms = all('platforms');
 export const scripts = ['platforms/web.js', ...languages, ...words, ...rules, ...effects, ...drawings, ...looks, 'flags.js', 'ui/cards/cards.json', 'ui/cards/carousel.js', ...moduleScripts, 'core/sound.js', 'core/music.js', 'core/input.js', 'friends/link.js', 'ui/layout.js', 'ui/together-layout.js'];
-// "With friends" (docs/agents/connect.md) lives in friends/; its two page files load before the start
-const pages = all('ui/page'), last = pages.indexOf('ui/page/90-restore.js');
-export const page = [...pages.slice(0, last), 'friends/sheet.js', 'friends/play.js', ...pages.slice(last)];      // joined into one function
+// The screens, joined into one function. The order is written here: a new screen file gets its place in this list.
+// "With friends" (docs/agents/connect.md) lives in friends/; its two files load before the start.
+export const page = [
+  'ui/base/start-here.js', 'ui/base/settings.js',
+  'ui/home/home.js', 'ui/home/first-page.js',
+  'ui/choose/cards.js', 'ui/choose/choices.js', 'ui/choose/pictures.js',
+  'ui/base/qr.js',
+  'ui/sheets/settings-sheet.js', 'ui/sheets/info-sheet.js', 'ui/sheets/how-to.js', 'ui/sheets/tutorial.js', 'ui/sheets/skills.js', 'ui/sheets/scores.js',
+  'ui/app/modules.js',
+  'ui/base/sheet.js',
+  'ui/choose/pick-neighbour.js',
+  'ui/controls/keys.js', 'ui/controls/controllers.js',
+  'ui/base/languages.js',
+  'ui/controls/touch-buttons.js',
+  'ui/stage/funny-scenes.js',
+  'ui/home/welcome.js',
+  'ui/app/music.js',
+  'ui/controls/buttons.js',
+  'ui/stage/stage.js', 'ui/stage/screens.js', 'ui/stage/fit.js', 'ui/stage/hud.js', 'ui/stage/events.js', 'ui/stage/pocket.js', 'ui/stage/load-match.js',
+  'ui/controls/controls.js',
+  'ui/stage/together.js', 'ui/stage/loop.js', 'ui/stage/window.js',
+  'friends/sheet.js', 'friends/play.js',
+  'ui/app/restore.js', 'ui/app/go.js',
+];
 // the moves of the characters load right after the shared motion, before anything that may override them
 const sheets = all('styles', '.css'), after = sheets.indexOf('styles/08-motion.css') + 1;
 export const styles = [...sheets.slice(0, after), ...characterFolders.map(d => d + '/move.css'), ...sheets.slice(after), ...all('effects', '.css'), ...ofModules(m => m.styles), 'friends/friends.css'];

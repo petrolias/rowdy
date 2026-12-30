@@ -31,7 +31,7 @@ const wrap = (name, s) => {
 // the app's id, as the Android project names it: the page makes its store address from it
 const { appId } = JSON.parse(readFileSync(new URL('platforms-extra/android/capacitor.config.json', import.meta.url), 'utf8'));
 const js = [`globalThis.RowdyAppId = ${JSON.stringify(appId)};`, ...scripts.map(f => f === 'platforms/web.js' ? `platforms/${target}.js` : f).map(f => wrap(f, read(f))),
-  wrap('ui/page', `(function () {\n  'use strict';\n${page.map(f => `\n/* ${f} */\n` + read(f)).join('')}})();`)].join('\n');
+  wrap('ui', `(function () {\n  'use strict';\n${page.map(f => `\n/* ${f} */\n` + read(f)).join('')}})();`)].join('\n');
 for (const mark of ['/*STYLE*/', '/*SCRIPT*/']) if (html.split(mark).length !== 2) throw new Error('shell.html needs exactly one ' + mark);
 html = html.replace('/*STYLE*/', () => css).replace('/*SCRIPT*/', () => js);
 // version and maker, as written in package.json

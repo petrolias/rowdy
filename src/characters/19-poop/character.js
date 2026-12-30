@@ -1,5 +1,5 @@
 /* Poopy. A very happy little pile who smells of nothing but strawberries, or so it says.
- * Built like: three soft floors and a curl on top. Its moves are in src/ui/page/31-pick-neighbour.js. */
+ * Built like: three soft floors and a curl on top. Its moves are in src/ui/choose/pick-neighbour.js. */
 RowdyCast.add(function (K) {
   'use strict';
   var P = K.P, L = K.L, C = K.C, E = K.E, arm = K.arm, eyes = K.eyes, mouth = K.mouth, cheeks = K.cheeks, tear = K.tear, INK = K.INK, WHITE = K.WHITE;
