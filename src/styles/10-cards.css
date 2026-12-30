@@ -240,6 +240,10 @@
 
 /* a game with numbers to pick holds them on its card: the name on top, one bar for each, one shared bar for a track */
 .pick.holds { gap: 6px; }
+/* wider, so every number is a big enough target (44px); the arrows move up, off the bars */
+.carousel .pick.holds { width: min(82%, 320px); padding-inline: 6px; }
+.carousel:has(.holds [aria-pressed=true]) .arrow { top: 25%; }
+.carousel .pick.holds .pic > svg { max-height: 12vh; }
 .pick.holds .pickface {
   display: flex; flex-direction: column; align-items: center; gap: inherit; width: 100%; min-height: 48px; padding: 0;
   background: none; color: inherit; border: 0; font: inherit; cursor: pointer;
@@ -254,7 +258,7 @@
 .slide > .sign { display: flex; align-items: center; padding-left: 6px; }
 .slide svg { width: 22px; height: 22px; }
 .stops { position: relative; display: flex; flex: 1; min-width: 0; }
-.stop { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: 400 17px/1 var(--display); }
+.stop { flex: 1; min-width: 0; min-height: 62px; padding: 0; border: 0; background: none; cursor: pointer; font: 400 17px/1 var(--display); }
 .slide:not(.track) .stop { opacity: .5; }
 .slide:not(.track) .stop[aria-pressed=true] { opacity: 1; font-size: 26px; }
 .track .stop { position: relative; min-height: 80px; padding-top: 56px; }
@@ -272,7 +276,7 @@
 }
 /* a phone on its side: the card with numbers drops its picture, to stay in one screen */
 @media (max-height: 500px) {
-  .pick.holds .pickface { min-height: 30px; justify-content: center; }
+  .pick.holds .pickface { justify-content: center; }
   .pick.holds .pic { display: none; }
   .pick.holds, .panel { gap: 3px; }
   .track .stop { min-height: 66px; padding-top: 46px; }
