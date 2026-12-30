@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.28.0 | 2026-12-30 11:19 | v4.28.0 | #195 feat: picture buttons and a code of the game's address on Link Play |
 | 4.27.0 | 2026-12-30 11:10 | v4.27.0 | #194 feat: pick the time, start and finish of Race on its card |
 | 4.26.0 | 2026-12-30 10:33 | v4.26.0 | #187 feat: choice cards as a carousel, set in one JSON file |
 | 4.25.2 | 2026-12-30 10:19 | v4.25.2 | #191 style: slam and down buttons show only the arrow, no word |

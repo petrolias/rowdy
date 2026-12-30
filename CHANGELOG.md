@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.28.0
+- Link Play has two big picture buttons: a flag to start a game, friends and a plus to join one. Under them a code shows friends where to find the game: the website or Google Play.
+
 ## 4.27.0
 - On the Which game? card, Race holds its choices on its own carousel card. The minutes are a bar you tap or slide. Start and finish level share one track with two flags that you drag, or you tap a number.
 
