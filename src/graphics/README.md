@@ -1,6 +1,6 @@
 # Graphics
 
-How the things on a board are painted. Today only the block cells, in `blocks/`. The boards themselves, the icons and the cache of sprites are in `drawing/art.js`.
+How the things on a board are painted. Today only the block cells, in `blocks/`. The boards themselves (`board.js`), the icons (`icons.js`) and the cache of sprites (`sprites.js`) are in `drawing/`; the screens reach them through `drawing/art.js`.
 
 | File | Paints |
 |---|---|

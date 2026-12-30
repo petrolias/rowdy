@@ -37,7 +37,7 @@ const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles
 const off = readdirSync(new URL('src/modules/', root), { withFileTypes: true }).filter(e => e.isDirectory() && !modules.some(m => m.dir === 'modules/' + e.name)).map(e => `src/modules/${e.name}/`);
 for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && !off.some(d => f.startsWith(d)) && !f.includes('/_template/') && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
 for (const f of code) {
-  const lines = read(f).split('\n').length, big = /art\.js|fonts|shell/.test(f);
+  const lines = read(f).split('\n').length, big = /fonts|shell/.test(f);
   if (!big && lines > 420) no(f, lines + ' lines: split it, so it can be changed without reading everything');
 }
 

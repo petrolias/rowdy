@@ -5,6 +5,7 @@ declare var RowdyAlbumArt: any;
 declare var RowdyAlbumScreen: any;
 declare var RowdyAppId: any;
 declare var RowdyArt: any;
+declare var RowdyArtKit: any;
 declare var RowdyBalance: any;
 declare var RowdyBlocks: any;
 declare var RowdyBot: any;

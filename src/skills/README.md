@@ -25,10 +25,10 @@ A skill whose `target` is `guard` works by itself: it sends back what comes, and
 | Key | |
 |---|---|
 | `line`, `icon`, `picture(H)` | required: the sentence, the icon (layers on a 24 grid), the little scene of How to play |
-| `flat` | a one-colour icon: paths, or the name of one in `drawing/art.js` |
+| `flat` | a one-colour icon: paths, or the name of one in `drawing/icons.js` |
 | `sounds`, `useSound` | its sounds by name; the sound when it is used (`use` if missing, `null` for none) |
 | `event(ev, a)` | what the screen does on the event that has its id |
-| `board` | what it draws on a window: `step`, `event`, `pile`, `piece`, `over`, `top` (see `drawing/art.js`) |
+| `board` | what it draws on a window: `step`, `event`, `pile`, `piece`, `over`, `top` (see `drawing/board.js`) |
 | `spin` | it turns as it flies |
 | `lesson` | `{ words, key, heard, pile(x, y, last, W) }`: the last lesson of the practice window |
 

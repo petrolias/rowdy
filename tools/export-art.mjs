@@ -1,5 +1,5 @@
 // Saves the drawings of the game as plain pictures, so the look is never lost: node tools/export-art.mjs -> art/
-// The source of truth stays src/characters/, src/themes/, src/blocks/, src/graphics/, src/drawing/art.js
+// The source of truth stays src/characters/, src/themes/, src/blocks/, src/graphics/, src/drawing/
 // and the look.js of skills, modes and mechanics.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { characters, themes } from '../src/files.mjs';
@@ -42,7 +42,7 @@ for (const g of S.GROUPS) {
 }
 gallery.push('', '## Sounds and colours', '',
   '- Sound effects are made by code in [sound.js](../src/core/sound.js); tunes are played by [music.js](../src/core/music.js).',
-  '- Colours of every character and theme: [colours.json](colours.json). Blocks: [blocks.json](../src/blocks/blocks.json), painted by [graphics](../src/graphics/blocks/piece.js). Icons: [art.js](../src/drawing/art.js).', '');
+  '- Colours of every character and theme: [colours.json](colours.json). Blocks: [blocks.json](../src/blocks/blocks.json), painted by [graphics](../src/graphics/blocks/piece.js). Icons: [icons.js](../src/drawing/icons.js).', '');
 writeFileSync(new URL('art/README.md', root), gallery.join('\n'));
 writeFileSync(new URL('art/colours.json', root), JSON.stringify({
   characters: C.LIST.map(c => ({ id: c.id, name: c.name, color: c.color, light: c.light, ink: c.ink })),
