@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.29.3
+- The Info screen no longer says that the public website counts visits and games. It does not.
+
 ## 4.29.2
 - The card of the one-player game on "Which game?" shows its picture only, with no word.
 
