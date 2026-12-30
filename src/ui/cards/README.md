@@ -33,7 +33,7 @@ The look in general is in [AESTHETICS](../../../docs/game/AESTHETICS.md); this p
 | `layout` | for each screen: `carousel` or `grid` (the normal cards) |
 | `columns` | cards in a row of a grid, for each screen. `0`: all in one row. `1`: a wide card, picture on the left |
 | `style` | the style of the carousel, a name under `styles` |
-| `order` | ids to show first, in this order. Empty: as the game lists them |
+| `order` | ids to show first, in this order. Empty: as the game lists them. In `games`, the first one is also the game marked for a new player |
 | `names` | the name under the picture, or the picture alone |
 | `arrows`, `dots` | the two arrows; one dot for each card |
 | `width` | the widest a card of the carousel gets (px) |
