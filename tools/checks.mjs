@@ -188,3 +188,9 @@ export function badSvg(markup) {
   }
   return open.length ? `<${open.pop()}> is never closed` : null;
 }
+
+// The screen files that use a name of a file loaded later (tools/backward.json). The list only gets shorter.
+export function badOrder(found, listed) {
+  return [...found.filter(edge => !listed.includes(edge)).map(edge => `${edge.replace(' > ', ' uses a name of ')}, which loads after it: move the name earlier, or turn the call around`),
+    ...listed.filter(edge => !found.includes(edge)).map(edge => `"${edge}" is fixed: take it out of the list`)];
+}

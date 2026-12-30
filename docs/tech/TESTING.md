@@ -55,6 +55,8 @@ Bad examples for the newer ones: `test/guard.test.mjs`.
 - complete: themes and characters have their keys and an allowed `group`, draw, and read well
 - drawings: every theme and character drawing is well-formed SVG (no attribute twice, every tag closed)
 - privacy: nothing talks to another site
+- names: nobody uses a name that nothing defines (`tools/names.mjs`, TypeScript reads the plain files; a new global gets a line in `tools/globals.d.ts`)
+- order: a screen file uses no name of a file that loads after it, except the pairs in `tools/backward.json`. Every circle of files needs such a pair. The list only gets shorter: never add to it to get green, and take a pair out when it is gone
 - `balance.json`: every key and no other, a description per game type, a README line per key
 - `blocks.json`: the five keys per block and no other, a square grid with one face cell, fewer than 20 blocks
 - languages: every visible name is translated; no Greek letters outside `src/lang/`; the `words.json` files say every line in every language

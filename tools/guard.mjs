@@ -6,7 +6,8 @@ import { runInThisContext } from 'node:vm';
 import { scripts, page, styles, modules, characters, themes, graphics, languages, rules, platforms, words, looks, worker } from '../src/files.mjs';
 import numbers from '../src/balance/read.js';
 import { checkSettings } from './settings-shape.mjs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, badFolder, badShape, badWords, badContent, badThemeWords, badMoves, ownIds, unnamedFolders, CHARACTER_GROUPS } from './checks.mjs';
+import { unknownNames, backward, realParts, realSources } from './names.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, badBlocks, badFolder, badShape, badWords, badContent, badThemeWords, badMoves, ownIds, unnamedFolders, badOrder, CHARACTER_GROUPS } from './checks.mjs';
 
 const root = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8'), wrong = [];
 const no = (file, what) => wrong.push(`${file}: ${what}`);
@@ -208,6 +209,10 @@ for (const m of modules.filter(m => m.check)) {
 
 // the blocks have their keys, one face cell each, and codes below the solid and junk cells
 try { for (const what of badBlocks(JSON.parse(read('src/blocks/blocks.json')))) no('src/blocks/blocks.json', what); } catch (e) { no('src/blocks/blocks.json', 'does not parse: ' + e.message); }
+
+// Every name is defined somewhere, and the screen files do not lean on later ones more than they did
+for (const what of unknownNames(realSources(), realParts())) no('src', what);
+for (const what of badOrder(backward(realParts()), JSON.parse(read('tools/backward.json')))) no('tools/backward.json', what);
 
 // 8. English everywhere but src/lang, and every link in a Markdown file leads somewhere
 const all = readdirSync(root, { withFileTypes: true }).filter(e => !['node_modules', '.git', 'build', '.wrangler'].includes(e.name))

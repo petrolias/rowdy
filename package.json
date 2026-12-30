@@ -24,6 +24,7 @@
   },
   "homepage": "https://github.com/petrolias/rowdy#readme",
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
   }
 }
