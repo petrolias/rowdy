@@ -128,7 +128,14 @@
         openPicker(p, card);
       }, 380);
     });
-    if (computer) { el('small', 'cpu-tag', seat, 'Computer'); return; }
+    if (computer) {
+      // the robot of Vs Computer; the screen reader still says "Computer"
+      var robot = el('span', 'cpu-tag', seat);
+      robot.setAttribute('role', 'img');
+      robot.innerHTML = homeSvg('0 0 80 80', ROBOT);
+      ariaLabel(robot, 'Computer');
+      return;
+    }
     var label = el('label', 'easy', seat);
     var input = el('input', '', label);
     input.type = 'checkbox'; input.name = 'easy'; input.value = String(p);
