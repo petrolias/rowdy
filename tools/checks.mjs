@@ -194,3 +194,9 @@ export function badOrder(found, listed) {
   return [...found.filter(edge => !listed.includes(edge)).map(edge => `${edge.replace(' > ', ' uses a name of ')}, which loads after it: move the name earlier, or turn the call around`),
     ...listed.filter(edge => !found.includes(edge)).map(edge => `"${edge}" is fixed: take it out of the list`)];
 }
+
+// The screens' state has one owner: these fields are written in ui/base/state.js only
+export function writesState(file, code) {
+  if (file === 'src/ui/base/state.js') return [];
+  return [...new Set([...code.matchAll(/\bui\.(screen|paused|pauseReason|confirm|backToPlay)\s*=(?!=)/g)].map(m => m[1]))];
+}

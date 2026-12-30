@@ -36,7 +36,7 @@
 
   function openFriendsStage(s) {
     net.me = s.seats.indexOf(net.seat);
-    ui.paused = false; ui.confirm = null;
+    uiCarryOn();
     openStage(s);
     resetLine();
     blurFocus();

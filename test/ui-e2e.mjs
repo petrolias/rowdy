@@ -143,6 +143,21 @@ async function toPlay(page, settings) {
   ok(await page.locator('#tooSmall').isVisible(), 'too small message');
   await page.setViewportSize({ width: 1280, height: 720 }); await page.waitForTimeout(500);
   ok(!(await page.locator('#tooSmall').isVisible()) && (await st(page)).paused, 'back to size, still paused');
+  // going back: Home from play asks, and Keep playing (or Escape) goes back to where one was
+  await page.locator('#panel [data-act=resume]').click(); await R(page, () => window.__rowdy.tick(175));
+  await page.locator('#bar .back').click();
+  ok((await st(page)).paused && (await page.locator('#panel h2').textContent()) === 'Leave this match?', 'home from play asks');
+  await page.locator('#panel [data-act=no]').click();
+  s = await st(page);
+  ok(!s.paused && s.screen === 'countdown', 'keep playing: from play, the game goes on');
+  await R(page, () => window.__rowdy.tick(175));
+  await page.locator('#bar .pause-b').click();
+  await page.locator('#panel [data-act=quit]').click();
+  await page.locator('#panel [data-act=no]').click();
+  ok((await st(page)).paused && (await page.locator('#panel h2').textContent()) === 'Paused', 'keep playing: from pause, still paused');
+  await page.locator('#panel [data-act=restart]').click();
+  await page.keyboard.press('Escape');
+  ok((await st(page)).paused && (await page.locator('#panel h2').textContent()) === 'Paused', 'Escape closes the question only');
   // quit
   await page.locator('#panel [data-act=quit]').click(); await page.locator('#panel [data-act=yes]').click();
   ok((await st(page)).screen === 'setup' && await page.locator('#setup').isVisible() && !(await page.locator('#stage').isVisible()), 'quit -> setup');

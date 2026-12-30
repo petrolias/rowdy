@@ -15,9 +15,7 @@
   }
 
   function setScreen(name) {
-    ui.screen = name;
-    ui.acc = 0;
-    ui.phaseT = 0;
+    uiScreen(name);
     $('stage').setAttribute('data-screen', name);
     renderChrome();
     tellModules('screen');
@@ -59,9 +57,7 @@
     if (ui.screen === 'matchEnd') return;
     if (ui.screen === 'ready' && reason !== 'focus') { releaseEverything(); return; }
     if (ui.paused || (net && reason !== 'user')) return; // the others do not stop
-    ui.paused = true;
-    ui.pauseReason = reason;
-    ui.confirm = null;
+    uiPause(reason);
     releaseEverything();
     blurFocus();
     renderChrome();
@@ -70,8 +66,7 @@
   function resume() {
     if (!ui.paused || !session) return;
     if (layout && !layout.ok) return;
-    ui.paused = false;
-    ui.confirm = null;
+    uiCarryOn();
     releaseEverything();
     blurFocus();
     if (!net && (ui.screen === 'play' || ui.screen === 'countdown')) startCountdown();
@@ -279,9 +274,7 @@
       panelButtons(panel, [
         { label: restart ? 'Restart match' : 'Go home', act: 'yes', cls: 'ink', fn: restart ? restartMatch : quit },
         { label: 'Keep playing', act: 'no', fn: function () {
-          var play = ui.backToPlay;
-          ui.confirm = null; ui.backToPlay = false;
-          if (play) resume(); else renderChrome();
+          if (uiAnswered()) resume(); else renderChrome();
         } }]);
     } else if (ui.pauseReason === 'focus' || ui.pauseReason === 'blur') {
       var atStart = ui.screen === 'ready';
@@ -289,13 +282,13 @@
       veil.className = 'clickable';
       title = el('h2', '', panel, atStart ? 'Click here to use the keyboard' : 'Paused. Click here to carry on.');
       var acts = [{ label: atStart ? 'Use the keyboard' : 'Carry on', act: 'resume', cls: 'ink', fn: resume }];
-      if (!atStart) acts.push({ label: 'Home', act: 'quit', fn: function () { ui.confirm = 'quit'; ui.backToPlay = false; renderChrome(); } });
+      if (!atStart) acts.push({ label: 'Home', act: 'quit', fn: function () { uiAsk('quit', false); renderChrome(); } });
       panelButtons(panel, acts);
     } else {
       title = el('h2', '', panel, 'Paused');
       var list = [{ label: 'Resume', act: 'resume', cls: 'ink', fn: resume },
-        { label: 'Restart match', act: 'restart', fn: function () { ui.confirm = 'restart'; ui.backToPlay = false; renderChrome(); } },
-        { label: 'Home', act: 'quit', fn: function () { ui.confirm = 'quit'; ui.backToPlay = false; renderChrome(); } },
+        { label: 'Restart match', act: 'restart', fn: function () { uiAsk('restart', false); renderChrome(); } },
+        { label: 'Home', act: 'quit', fn: function () { uiAsk('quit', false); renderChrome(); } },
         { label: 'Landing shadow: ' + (settings.ghost ? 'on' : 'off'), act: 'ghost', cls: 'small', fn: toggleGhost },
         { label: 'Music: ' + (settings.music ? 'on' : 'off'), act: 'music', cls: 'small', fn: toggleMusic }];
       list.push({ label: 'Controllers', act: 'controllers', cls: 'small', fn: function () { openControllers(null); } });

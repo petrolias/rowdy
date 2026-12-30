@@ -127,19 +127,6 @@
 
   /* ---------- state ---------- */
 
-  var ui = {
-    screen: 'setup',
-    paused: false,
-    pauseReason: null,         // 'user' | 'focus' | 'hidden' | 'moved' | 'small'
-    confirm: null,             // 'restart' | 'quit'
-    clock: 0,                  // game-screen milliseconds, stops while paused
-    wall: 0,                   // milliseconds that never stop (match-end guard)
-    acc: 0,
-    phaseT: 0,
-    countStep: 0,
-    matchEndAt: 0,
-    manual: false
-  };
   var session = null;          // everything that belongs to one open stage
   var layout = null;
   var fx = null;

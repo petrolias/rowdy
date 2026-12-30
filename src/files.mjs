@@ -39,7 +39,7 @@ export const scripts = ['platforms/web.js', ...languages, ...words, ...rules, ..
 // The screens, joined into one function. The order is written here: a new screen file gets its place in this list.
 // "With friends" (docs/agents/connect.md) lives in friends/; its two files load before the start.
 export const page = [
-  'ui/base/start-here.js', 'ui/base/settings.js',
+  'ui/base/start-here.js', 'ui/base/state.js', 'ui/base/settings.js',
   'ui/home/home.js', 'ui/home/first-page.js',
   'ui/choose/cards.js', 'ui/choose/choices.js', 'ui/choose/pictures.js',
   'ui/base/qr.js',

@@ -11,7 +11,7 @@
         Sound.unlock();
         if (net && !ui.paused) { if (ui.screen !== 'matchEnd') goHome(); } // no pause when others play too
         else if (ui.paused) {
-          if (ui.confirm) { ui.confirm = null; renderChrome(); }
+          if (ui.confirm) { uiAnswered(); renderChrome(); }
           else resume();
         } else if (ui.screen !== 'ready' && ui.screen !== 'matchEnd') pause('user');
       }
