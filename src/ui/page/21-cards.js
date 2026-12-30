@@ -290,7 +290,7 @@
     items = items.slice().sort(function (a, b) { return rank(a.id) - rank(b.id); });
     if (card.layout[screen] === 'carousel') {
       RowdyCarousel(box, {
-        name: name, items: items.map(function (i) { return { id: i.id, picture: i.picture, label: Lang.tr(i.label), add: i.add }; }), at: at, data: data, look: carouselStyle(card), motion: RowdyCards.motion, width: card.width,
+        name: name, items: items.map(function (i) { return { id: i.id, picture: i.picture, label: Lang.tr(i.label), noWord: i.noWord, add: i.add }; }), at: at, data: data, look: carouselStyle(card), motion: RowdyCards.motion, width: card.width,
         names: card.names, arrows: card.arrows, dots: card.dots, labels: { prev: Lang.tr('Back'), next: Lang.tr('Next') },
         move: function (id) { Sound.unlock(); move(id); }, tap: function (id) { Sound.unlock(); tap(id); }
       });
@@ -299,16 +299,16 @@
     var cols = card.columns[screen] || items.length, grid = el('div', 'picks ' + gridClass + (cols === 1 ? ' wide' : ''), box);
     grid.style.setProperty('--cols', cols);
     items.forEach(function (item) {
-      var b;
+      var b, named = card.names && !item.noWord;
       if (item.add) { // a card with its own controls on it
-        var made = RowdyCarousel.card(grid, item.picture, card.names ? Lang.tr(item.label) : '', item.add);
+        var made = RowdyCarousel.card(grid, item.picture, named ? Lang.tr(item.label) : '', item.add);
         b = made.face;
         b.setAttribute('data-at', item.id);
         b.setAttribute('aria-pressed', String(at === item.id));
         b.addEventListener('click', function () { Sound.unlock(); tap(item.id); });
-      } else b = pick(grid, item.id, at === item.id, item.picture, card.names ? item.label : '', function () { tap(item.id); });
+      } else b = pick(grid, item.id, at === item.id, item.picture, named ? item.label : '', function () { tap(item.id); });
       b.setAttribute(data, item.id);
-      if (!card.names) ariaLabel(b, item.label);
+      if (!named) ariaLabel(b, item.label);
     });
   }
 
@@ -318,7 +318,7 @@
     choiceCards(box, 'games', 'games', 'data-game', games.map(function (m) {
       // the numbers a game lets the players pick stand on its own card
       var add = m.choices.length ? function (panel) { choiceBars(panel, m.choices, redraw); } : null;
-      return { id: m.id, picture: gamePicture(m.id), label: m.name, add: add };
+      return { id: m.id, picture: gamePicture(m.id), label: m.name, noWord: m.alone, add: add }; // the card of the game alone shows its picture only
     }), now,
       // a game that only slides to the middle is not explained yet: Start does that
       function (id) { Sound.play('tick'); settings.mode = id; saveSettings(); redraw(); },

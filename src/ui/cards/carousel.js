@@ -62,10 +62,10 @@
     function step(by) { var to = items[(at + by + n) % n]; if (to.id !== items[at].id) o.move(to.id); }
 
     var cards = items.map(function (item, i) {
-      var made = cardOf(stage, item.picture, o.names ? item.label : '', item.add), b = made.card;
+      var named = o.names && !item.noWord, made = cardOf(stage, item.picture, named ? item.label : '', item.add), b = made.card;
       made.face.setAttribute(o.data, item.id);
       made.face.setAttribute('data-at', item.id);
-      if (!o.names) made.face.setAttribute('aria-label', item.label);
+      if (!named) made.face.setAttribute('aria-label', item.label);
       place(b, offset(i, from, n), o.look, flat);
       b.addEventListener('click', function (e) {
         if (dragged || inPanel(e)) return;
