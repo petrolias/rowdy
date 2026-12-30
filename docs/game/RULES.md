@@ -94,6 +94,8 @@ Home has big picture cards, the ways to play and, with them, the album (a card s
 | **Party Play** | 2 to 4 on one screen | how many (2, 3, 4) and the characters |
 | **Link Play** | 2 to 4 devices (below); shown only where it can work | start a game or join one |
 
+The Solo card shows no word: the character with a play button under it (a screen reader says "Solo").
+
 Then come the other cards, with big pictures and a Back button:
 1. **Who plays?** (the table above)
 2. **Where?** The theme, in groups. A tap marks it and **Next** goes on. The top of the card stays put while the places scroll, and every group has its letters down the side: a letter jumps to its place.
