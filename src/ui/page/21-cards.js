@@ -1,8 +1,8 @@
-/* the four cards after Play, one question on each: who, where, which game, which blocks */
+/* the three cards after Play: who, where, and the last one with the game, the blocks and Start */
 
   /* ================= the cards ================= */
 
-  var ASK = ['Who plays?', 'Where?', 'Which game?', 'Which blocks?'];
+  var ASK = ['Who plays?', 'Where?', 'Which game?'];
 
   function renderCard() {
     var step = view.step, box = $('step');
@@ -12,15 +12,19 @@
     view.key = key;
     // keep the finger's place when the card is drawn again
     var at = box.contains(document.activeElement) ? document.activeElement.getAttribute('data-at') : null;
+    var was = box.querySelector('.places'), scrolled = was && was.getAttribute('data-group'), top = was ? was.scrollTop : 0;
     box.textContent = '';
     box.className = 'step' + step;
-    setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
+    $('cards').classList.toggle('fixedtop', step === 1); // on Where? only the places scroll
+    setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
     var dots = $('dots');
     dots.textContent = '';
     var cards = cardsNow();
     cards.forEach(function (c) { el('i', c === step ? 'on' : '', dots); });
     ariaLabel(dots, 'Question ' + (cards.indexOf(step) + 1) + ' of ' + cards.length);
-    [whoCard, whereCard, gameCard, blocksCard][step](box);
+    [whoCard, whereCard, lastCard][step](box);
+    var places = box.querySelector('.places');
+    if (places && places.getAttribute('data-group') === scrolled) places.scrollTop = top;
     if (at) {
       var again = box.querySelector('[data-at="' + at + '"]');
       if (again) again.focus({ preventScroll: true });
@@ -39,6 +43,15 @@
     return b;
   }
 
+  // the button under a card: Next, and Start on the last one. It stays in sight while the card scrolls
+  function forward(box, at, label, fn) {
+    var b = button('btn ink big forward', box, label);
+    b.id = at;
+    b.setAttribute('data-at', at);
+    b.addEventListener('click', function () { Sound.unlock(); Sound.play('ready'); fn(); });
+    return b;
+  }
+
   function head(p) { return '<span class="head">' + (Cast ? Cast.portrait(settings.cast[p], 'idle') : Art.symbol(p, 40)) + '</span>'; }
 
   /* ---------- 1. who plays ---------- */
@@ -46,7 +59,7 @@
   function setPlayers(n) {
     settings.solo = false;
     settings.players = n;
-    if (gameOf(settings.mode).alone) settings.mode = firstGame('rivals');
+    if (gameOf(settings.mode).alone) settings.mode = settings.rival;
     saveSettings();
     Sound.play('ready');
     renderSetup();
@@ -78,17 +91,14 @@
         var name = level.charAt(0).toUpperCase() + level.slice(1);
         var b = pick(levels, 'cpu' + level, settings.cpu === level, levelFace(level), name, function () {
           settings.cpu = level;
-          if (gameOf(settings.mode).alone) settings.mode = firstGame('rivals');
+          if (gameOf(settings.mode).alone) settings.mode = settings.rival;
           saveSettings();
           renderSetup();
         });
         b.setAttribute('data-cpu', level);
       });
     }
-    var next = button('btn ink big', box, 'Next');
-    next.id = 'next';
-    next.setAttribute('data-at', 'next');
-    next.addEventListener('click', function () { Sound.unlock(); Sound.play('ready'); go(1); });
+    forward(box, 'next', 'Next', function () { go(1); });
   }
 
   function seatCard(parent, p) {
@@ -155,7 +165,7 @@
     applyLook();
     parade(id);
     tasteMusic(currentPlace());
-    go(2);
+    renderSetup();
   }
 
   function whereCard(box) {
@@ -178,11 +188,13 @@
     surprise.classList.add('tour');
     hoverText(surprise, 'A new place every round');
     var tab = groups.filter(function (g) { return g.id === view.tab; })[0];
+    grid.setAttribute('data-group', tab.id);
     placesOf(tab).forEach(function (s) {
       var b = pick(grid, s.id, settings.theme === s.id, Scenes.picture(s.id), s.name, function () { choosePlace(s.id); });
       b.setAttribute('data-place', s.id);
     });
-    if (tab.abc) letterBar(box, grid, tab);
+    forward(box, 'next', 'Next', function () { go(2); });
+    letterBar(box, grid, tab);
     tellModules('places');
   }
 
@@ -194,10 +206,10 @@
     return (c.localeCompare(bare, Lang.current(), { sensitivity: 'base' }) ? c : bare).toLocaleUpperCase(Lang.current());
   }
 
-  // down the right side: a tap or a slide on a letter brings its first country to the top,
+  // down the right side: a tap or a slide on a letter brings its first place to the top,
   // and the letter we are at is filled in, big beside the finger while it slides
   function letterBar(box, grid, group) {
-    var firsts = [], mine = [], cards = grid.querySelectorAll('.pick:not(.tour)'), setup = $('setup'), held = null, now = -1;
+    var firsts = [], mine = [], cards = grid.querySelectorAll('.pick:not(.tour)'), held = null, now = -1;
     placesOf(group).forEach(function (s, i) {
       var letter = letterOf(Lang.tr(s.name));
       if (!firsts.length || firsts[firsts.length - 1].letter !== letter) firsts.push({ letter: letter, card: cards[i] });
@@ -220,22 +232,22 @@
       marks[i].textContent = big.textContent = firsts[i].letter;
       big.style.top = (i + .5) / firsts.length * 100 + '%';
     }
-    // after a jump it is the letter asked for; after a scroll, that of the first country in sight
+    // after a jump it is the letter asked for; after a scroll, that of the first place in sight
     function follow() {
       if (!bar.isConnected) return;
-      if (held && Math.abs(setup.scrollTop - held.top) < 1) { show(held.i); return; }
+      if (held && Math.abs(grid.scrollTop - held.top) < 1) { show(held.i); return; }
       held = null;
-      var top = setup.getBoundingClientRect().top, i = 0;
+      var top = grid.getBoundingClientRect().top, i = 0;
       while (i < cards.length - 1 && cards[i].getBoundingClientRect().top + cards[i].offsetHeight / 2 < top) i++;
       show(mine[i]);
     }
-    setup.onscroll = follow;
+    grid.onscroll = follow;
     follow();
     function jump(e) {
       var r = bar.getBoundingClientRect(), i = Math.floor((e.clientY - r.top) / r.height * firsts.length);
       i = Math.max(0, Math.min(firsts.length - 1, i));
-      setup.scrollTop += firsts[i].card.getBoundingClientRect().top - setup.getBoundingClientRect().top - 8;
-      held = { i: i, top: setup.scrollTop };
+      grid.scrollTop += firsts[i].card.getBoundingClientRect().top - grid.getBoundingClientRect().top - 8;
+      held = { i: i, top: grid.scrollTop };
       show(i);
     }
     bar.addEventListener('pointerdown', function (e) { e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('held'); jump(e); });
@@ -243,7 +255,7 @@
     bar.addEventListener('pointermove', function (e) { if (bar.hasPointerCapture(e.pointerId)) jump(e); });
   }
 
-  /* ---------- 3. which game ---------- */
+  /* ---------- 3. the last card: game, blocks, Start ---------- */
 
   // the game is chosen; true when its rules have not been shown yet
   function takeGame(id) {
@@ -253,22 +265,6 @@
     saveSettings();
     return first;
   }
-
-  function gameCard(box) {
-    var grid = el('div', 'picks games', box), games = gamesNow();
-    var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
-    games.forEach(function (m) {
-      var b = pick(grid, m.id, now === m.id, gamePicture(m.id), m.name, function () {
-        var first = takeGame(m.id);
-        Sound.play('ready');
-        go(3);
-        if (first) openHowCard(m.id);
-      });
-      b.setAttribute('data-game', m.id);
-    });
-  }
-
-  /* ---------- 4. which blocks ---------- */
 
   // the numbers a game lets the players pick, one row each; what is marked is used when nothing is touched
   function choiceRows(parent, mode, redraw) {
@@ -290,14 +286,37 @@
     });
   }
 
-  function blocksCard(box) {
-    choiceRows(box, settings.mode, renderSetup);
-    var grid = el('div', 'picks blockpicks', box);
+  // the games, their numbers and the blocks: a tap only marks. The last card and Link Play draw it with this
+  function matchPicks(box, games, redraw, chosen) {
+    var grid = el('div', 'picks games', box);
+    var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
+    games.forEach(function (m) {
+      var b = pick(grid, m.id, now === m.id, gamePicture(m.id), m.name, function () { Sound.play('tick'); chosen(m.id); });
+      b.setAttribute('data-game', m.id);
+    });
+    choiceRows(box, now, redraw);
+    el('h3', 'blocksask', box, 'Which blocks?');
+    var sets = el('div', 'picks blockpicks', box);
     Engine.BLOCK_SETS.forEach(function (set) {
-      var b = pick(grid, set.id, settings.blocks === set.id, blocksPicture(set.id), set.name, function () {
+      var b = pick(sets, set.id, settings.blocks === set.id, blocksPicture(set.id), set.name, function () {
+        Sound.play('tick');
         settings.blocks = set.id;
-        playNow();
+        saveSettings();
+        redraw();
       });
       b.setAttribute('data-blocks', set.id);
+    });
+  }
+
+  // one game or many, it is the same card
+  function lastCard(box) {
+    matchPicks(box, gamesNow(), renderSetup, function (id) {
+      var first = takeGame(id);
+      renderSetup();
+      if (first) openHowCard(id);
+    });
+    forward(box, 'start', 'Start now', function () {
+      // a game that was marked already and never tapped is explained before its first start
+      if (takeGame(settings.mode)) openHowCard(settings.mode, playNow); else playNow();
     });
   }

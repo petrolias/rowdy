@@ -273,7 +273,6 @@
 
   function closeStage() {
     if (!session) return;
-    endHello(true);
     if (Music) Music.stop();
     session.input.detach();
     session.skitUntil = 0;
@@ -322,8 +321,16 @@
     setScreen('ready');
     blurFocus();
     relayout(true);
-    sayHello();
     if (s.kind === 'keys' && !document.hasFocus()) pause('focus');
+  }
+
+  // Start: nobody is asked whether they are ready, the confetti flies and the countdown comes
+  function startMatch() {
+    startStage();
+    if (layout && !layout.ok) return; // turn the screen first: the ready window waits for that
+    startCountdown();
+    celebrate();
+    relayout(true);
   }
 
   function quit() {

@@ -33,9 +33,19 @@
     show($('toast'), false);
     releaseEverything();
     ui.countStep = 0;
+    ui.lead = 0;
     setScreen('countdown');
     blurFocus();
     Sound.play('tick');
+  }
+
+  // confetti first, then the 3: the countdown waits for the burst (none with reduced motion)
+  var LEAD = 800;
+  function celebrate() {
+    if (calm()) return;
+    RowdyFx.get('confetti').rain(90);
+    ui.lead = LEAD;
+    renderChrome();
   }
 
   function startPlay() {
@@ -347,7 +357,7 @@
     renderShutters();
     renderPanel();
     session.screens.forEach(function (mod) {
-      show(mod.count, ui.screen === 'countdown' && !ui.paused);
+      show(mod.count, ui.screen === 'countdown' && !ui.paused && !ui.lead);
       if (ui.screen === 'countdown') setText(mod.count, COUNT[ui.countStep][0]);
       setClass(mod.count, 'word', ui.screen === 'countdown' && ui.countStep === 3);
     });

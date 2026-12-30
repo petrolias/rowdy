@@ -1,5 +1,5 @@
 // End-to-end behaviour of screens and controls against the built page. node test/ui-e2e.mjs
-import { chromium, open, root, page_url, toCards } from './ui-lib.mjs';
+import { chromium, open, root, page_url, toCards, setBlocks } from './ui-lib.mjs';
 import { readFileSync } from 'node:fs';
 const b = await chromium.launch();
 let fails = 0, passes = 0;
@@ -52,7 +52,8 @@ async function toPlay(page, settings) {
   await page.locator('#sheetCard [data-act=close]').click();
   await R(page, () => window.__rowdy.manual(true));
   await toCards(page, { players: 4, game: 'battle', blocks: 'bricks' });
-  ok((await st(page)).screen === 'ready', 'last card -> ready');
+  ok((await st(page)).screen === 'countdown', 'Start -> countdown');
+  await R(page, () => window.__rowdy.start()); // the ready window, as a reload of a match shows it
   // every key lights up in the ready state
   const turns = ['KeyW', 'KeyT', 'KeyI', 'ArrowUp'];
   const lefts = ['KeyA', 'KeyF', 'KeyJ', 'ArrowLeft'];
@@ -306,9 +307,9 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
   ok(await f.evaluate(() => { try { window.localStorage.getItem('x'); return false; } catch (e) { return true; } }), 'storage really throws');
   await toCards(f, { game: 'clock', blocks: 'bricks' });
   await page.waitForTimeout(200);
-  ok(await f.evaluate(() => window.__rowdy.state().screen === 'ready' && !window.__rowdy.state().paused), 'iframe: ready without focus panel');
+  ok(await f.evaluate(() => window.__rowdy.state().screen === 'countdown' && !window.__rowdy.state().paused), 'iframe: the countdown, without the focus panel');
   await page.keyboard.press('KeyW'); await page.keyboard.press('ArrowUp');
-  await page.waitForTimeout(3300);
+  await page.waitForTimeout(4200); // the confetti, then 3-2-1
   const s = await f.evaluate(() => window.__rowdy.state());
   ok(s.screen === 'play' && s.match.tick > 10, 'iframe: real time play ' + s.screen + ' ' + s.match.tick);
   await page.screenshot({ path: `${root}shots/ui-iframe.png` });
@@ -424,18 +425,16 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
     if (!await page.locator(`.pick[data-place="${t}"]`).count()) await page.locator(`[data-tab="${await R(page, (id) => RowdyScenes.LIST.find((q) => q.id === id).group, t)}"]`).tap();
     await page.locator(`.pick[data-place="${t}"]`).tap();
     ok((await R(page, () => JSON.parse(localStorage.getItem('rowdy.v1')).theme)) === t, `phone: place ${t}`);
-    await page.locator('#back').tap();
   }
   await page.locator('[data-tab]').first().tap();
   await page.locator('.pick[data-place]').nth(1).tap();
-  for (const m of ['battle', 'clock', 'potato']) {
+  await page.locator('#next').tap();
+  for (const m of ['clock', 'potato', 'battle']) {
     await page.locator(`[data-game="${m}"]`).tap();
     ok((await R(page, () => JSON.parse(localStorage.getItem('rowdy.v1')).mode)) === m, `phone: game ${m}`);
-    await page.locator('#back').tap();
   }
   await targets('#cards button');
-  await page.locator('[data-game="battle"]').tap();
-  await page.locator('[data-blocks="bricks"]').tap();
+  await page.locator('#start').tap();
   ok(await page.locator('#tooSmall').isVisible() && (await page.locator('#smallText').textContent()) === 'Turn your phone sideways' && await page.locator('#turnPic').isVisible(), 'turn prompt');
   await page.screenshot({ path: `${root}shots/v2-ui-turn-390x700.png` });
   await page.setViewportSize({ width: 844, height: 340 }); await page.waitForTimeout(500);
@@ -572,7 +571,6 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
     const look = await R(page, (id) => ({ wall: getComputedStyle(document.documentElement).getPropertyValue('--wall'), want: RowdyScenes.tokens(id).wall, attr: document.documentElement.getAttribute('data-theme'), svg: !!document.querySelector('#facade svg') }), t);
     walls.add(look.wall);
     ok(look.wall === look.want && look.attr === null && look.svg, 'theme ' + t);
-    await page.locator('#back').click();
   }
   ok(walls.size === 5, 'five different walls');
   // shadow off really reaches the drawing
@@ -643,13 +641,17 @@ for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touc
   await ctx.close();
 }
 
-// Blocks: chosen on the last card, reaches the match, survives reload; old pads become the default
+// Blocks: chosen in Settings, reaches the match, survives reload; old pads become the default
 {
   const { ctx, page, errs } = await open(b, 390, 700, { touch: true });
+  const marked = () => page.evaluate(() => window.__rowdy.state().settings.blocks);
+  ok(await marked() === 'rowdy', 'blocks default');
+  await setBlocks(page, 'bricks');
+  ok(await marked() === 'bricks', 'Settings changes the blocks');
+  await setBlocks(page, 'rowdy');
   await toCards(page, { game: 'clock' });
-  ok((await page.locator('[data-blocks="bricks"]').getAttribute('aria-pressed')) === 'true', 'blocks default');
   await page.screenshot({ path: root + 'shots/v3-setup-390x700.png' });
-  await page.locator('[data-blocks="rowdy"]').tap();
+  await page.locator('#start').tap();
   ok((await st(page)).match.blocks === 'rowdy', 'all blocks reach the match');
   await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('rowdy.v1')); d.pads = Array(4).fill({ side: 'right', near: 'item', top: 'slam', mid: 'down', big: 'turn' }); localStorage.setItem('rowdy.v1', JSON.stringify(d)); });
   await page.reload();

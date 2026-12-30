@@ -28,8 +28,7 @@ Never gain time by dropping a check.
 
 | Flag | Set it | What it does |
 |---|---|---|
-| `__ROWDY_TEST__` | before load (`open()` in `test/ui-lib.mjs` does) | adds the test hook `__rowdy`; skips the welcome and the skill cards |
-| `__ROWDY_HELLO__` | before load | keeps the welcome before a match |
+| `__ROWDY_TEST__` | before load (`open()` in `test/ui-lib.mjs` does) | adds the test hook `__rowdy`; skips the skill cards |
 | `__ROWDY_HOWTO__` | before load | keeps the cards that explain the game and the skills |
 | `__ROWDY_SKITS__` | before load | keeps the funny scenes |
 | `?demoAlbumEmpty=true`, `?demoAlbumHalf=true`, `?demoAlbumFull=true` | in the address | a made-up album; nothing is saved |

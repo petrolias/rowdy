@@ -26,11 +26,11 @@ await Promise.all([[390, 700, true], [1280, 800, false], [844, 390, true]].map(a
     await page.click('#openInfo'); out = out.concat(await views()); await page.keyboard.press('Escape');
     await page.click('#openHow'); out = out.concat(await views()); await page.click('[data-how=boomerang]'); out = out.concat(await views()); await page.keyboard.press('Escape');
     await page.click('#wayCpu'); out = out.concat(await views()); await page.click('#next'); out = out.concat(await views());
-    await page.click('.pick[data-place=city]'); out = out.concat(await views()); await page.click('[data-game=battle]'); out = out.concat(await views());
-    await page.click('#back'); await page.click('#back'); await page.click('#back'); await page.click('#back');
+    await page.click('.pick[data-place=city]'); await page.click('#next'); out = out.concat(await views()); await page.click('[data-game=battle]'); out = out.concat(await views());
+    await page.click('#back'); await page.click('#back'); await page.click('#back');
     ok(!out.length, tag + code + ' too long: ' + out.join(' | '));
     if (code !== 'en') {
-      const left = await R(() => [...document.querySelectorAll('#home .btn')].map(e => e.textContent.trim()).filter(t => ['Quick play', 'Just you'].includes(t)));
+      const left = await R(() => [...document.querySelectorAll('#home .way b')].map(e => e.textContent.trim()).filter(t => t === 'Vs Computer'));
       ok(!left.length, tag + code + ' still English: ' + left);
       await R(k => { const r = window.__rowdy; r.manual(true); r.start({ players: 2, solo: true, kind: k, mode: 'battle' }); r.tick(2); document.querySelector('#bar .start').dispatchEvent(new MouseEvent('click', { detail: 0 })); r.tick(260); }, touch ? 'touch' : 'keys');
       const wide = () => R(() => [...document.querySelectorAll('#stage .ctl .lbl, #panel .btn, #stage .key + .what, #bar .btn')].filter(e => e.offsetWidth && (e.scrollWidth > e.clientWidth + 3 && getComputedStyle(e).display !== 'inline' || e.getBoundingClientRect().right > innerWidth + 1)).map(e => e.textContent.slice(0, 24)));

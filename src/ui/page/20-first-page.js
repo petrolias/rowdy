@@ -2,7 +2,7 @@
 
   /* ================= home ================= */
 
-  // -1 is Home; 0 to 3 are the cards: who, where, which game, which blocks
+  // -1 is Home; 0 to 2 are the cards: who, where, game and blocks
   var view = { step: -1, tab: null, key: '' };
 
   function ruleOf(mode) { return mode.rule; }
@@ -18,22 +18,20 @@
   }
 
 
-  // the card of the games is passed over when there is only one game
-  function cardsNow() { return gamesNow().length === 1 ? [0, 1, 3] : [0, 1, 2, 3]; }
+  function cardsNow() { return [0, 1, 2]; }
 
   function go(step) {
-    var only = step === 2 && cardsNow().indexOf(2) < 0;
-    if (only) step = view.step > step ? 1 : 3;
-    var first = only && step === 3 && takeGame(gamesNow()[0].id);
     view.step = step;
     view.tab = null;
     view.key = '';
     if (Music && step < 0) Music.stop();
     renderSetup();
     $('setup').scrollTop = 0;
-    var mark = step < 0 ? $(wayButton()) : step === 0 ? $('next') : $('step').querySelector('.pick[aria-pressed=true]') || $('step').querySelector('.pick'); // a picture, never a number above it
+    // the place chosen last time is on screen, however long the list
+    var place = step === 1 && $('step').querySelector('.pick[data-place][aria-pressed=true]');
+    if (place) place.scrollIntoView({ block: 'nearest' });
+    var mark = step < 0 ? $(wayButton()) : $('step').querySelector('.forward'); // Enter goes on with what is marked
     if (mark) mark.focus({ preventScroll: true });
-    if (first) openHowCard(settings.mode);
   }
 
   // the new skills of the game are explained before it starts
@@ -46,7 +44,7 @@
   function wayNow() { return !settings.solo ? 'party' : settings.cpu === 'none' ? 'one' : 'cpu'; }
   function wayButton() { return { one: 'waySolo', cpu: 'wayCpu', party: 'wayParty' }[wayNow()]; }
 
-  // a card of Home was tapped: it settles who plays, the four cards ask the rest
+  // a card of Home was tapped: it settles who plays, the three cards ask the rest
   function play(way) {
     Sound.unlock();
     Sound.play('ready');
@@ -58,20 +56,20 @@
       if (way === 'cpu' && settings.cpu === 'none') settings.cpu = 'easy';
       if (way === 'cpu') settings.players = 2; // you and the computer
       if (way === 'party') settings.players = Math.max(2, settings.players);
-      if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = firstGame('rivals');
+      if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = settings.rival;
     }
     saveSettings();
     go(0);
   }
 
-  // the last card was tapped
+  // Start on the last card
   function playNow() {
     Sound.unlock();
-    if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = firstGame(oneNoCpu() ? 'alone' : 'rivals');
+    if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = oneNoCpu() ? firstGame('alone') : settings.rival;
     saveSettings();
     view.step = -1;
     view.key = '';
-    beforeGame(startStage);
+    beforeGame(startMatch);
   }
 
   function buildSetup() {
@@ -83,7 +81,6 @@
     });
     show($('openFriends'), canFriends());
     $('openFriends').addEventListener('click', function () { Sound.unlock(); openFriends(); });
-    $('quick').addEventListener('click', function () { if (ui.screen === 'setup') playNow(); });
     $('back').addEventListener('click', function () { go(view.step - 1); });
     $('openHow').addEventListener('click', function () { Sound.unlock(); openHow(null, this); });
     $('openScores').addEventListener('click', function () { Sound.unlock(); openScores(this); });

@@ -27,7 +27,6 @@
     if (!session) return;
     flushSpeech();
     if (session.toastUntil && ui.wall > session.toastUntil) { session.toastUntil = 0; show($('toast'), false); }
-    if (ui.hello && ui.wall >= ui.hello) endHello();
     if (ui.paused) return;
     if (session.skitUntil) {
       if (ui.wall < session.skitUntil) return;
@@ -42,12 +41,6 @@
     var screen = ui.screen;
     if (screen === 'ready') {
       if (layout && !layout.ok) { session.input.releaseAll(); return; }
-      if (ui.hello) { // any key or button ends the welcome, and only that
-        var skip = false;
-        for (var q = 0; q < session.ready.length; q++) if (session.input.take(q).pressed) skip = true;
-        if (skip) endHello();
-        return;
-      }
       var changed = false;
       for (var p = 0; p < session.ready.length; p++) {
         var got = session.input.take(p);
@@ -64,6 +57,11 @@
         if (session.ready.every(Boolean)) startCountdown();
       }
     } else if (screen === 'countdown') {
+      if (ui.lead) { // the confetti is still flying
+        ui.lead = Math.max(0, ui.lead - dt);
+        if (!ui.lead) { Sound.play('tick'); renderChrome(); }
+        return;
+      }
       ui.phaseT += dt;
       while (ui.screen === 'countdown' && ui.phaseT >= COUNT[ui.countStep][1]) {
         ui.phaseT -= COUNT[ui.countStep][1];

@@ -11,7 +11,7 @@ We use GitHub Flow: one long-lived branch and short branches for the work.
 | `fix/<issue>-<name>` | a bug | `main` | `main` |
 | `claude/<name>` | work of a cloud session, which gets its name given | `main` | `main` |
 | `feat/<epic>/main` | a big story made of several stories | `main` | `main`, once, when the owner says so |
-| `feat/<epic>/<name>` | one story of that big one | `feat/<epic>/main` | `feat/<epic>/main` |
+| `feat/<epic>/<issue>-<name>` | one story of that big one | `feat/<epic>/main` | `feat/<epic>/main` |
 
 ```mermaid
 gitGraph
@@ -32,7 +32,7 @@ gitGraph
 - Behind `main`? Merge `main` into the branch. Never rewrite a branch that somebody else uses.
 
 ## How a task runs
-1. **Story.** No branch without an issue first: every change, however small, by any person or agent, has its issue before a branch is made (`beta` takes only copies, so it needs none). Every task is a GitHub issue: why, what the player will see, "done when". If the owner asks in chat, open it (`.claude/skills/new-issue`).
+1. **Story.** No branch without an issue first: every change, however small, by any person or agent, has its issue before a branch is made (`beta` takes only copies, so it needs none). Every task is a GitHub issue: why, what the player will see, "done when". If the owner asks in chat, open it (`.claude/skills/new-issue`). The branch name starts with that issue's number, so the branch and the issue are always linked: `feature/12-pirates`, `fix/15-login-crash`, `feat/<epic>/13-<name>`. The pull request says `Closes #12`.
 2. **Look first.** Is it done already? Search the code. For a big or unclear story, write which files change and what could break, and ask one short question if something cannot be guessed.
 3. **Build** from `main`. Bugs get a test that fails first. Big stories are split.
 4. **Check** with [TESTING.md](tech/TESTING.md).
