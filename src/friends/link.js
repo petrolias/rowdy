@@ -13,6 +13,9 @@
     return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   }
 
+  // where somebody else finds the game: the site this page came from. The app has no site of its own
+  function home() { return inApp() ? '' : location.origin + location.pathname; }
+
   // on(message) hears everything; lost() is told once, when the line breaks by itself
   function open(on, lost) {
     var url = (location.protocol === 'https:' ? 'wss:' : 'ws:') + '//' + location.host + '/together';
@@ -46,5 +49,5 @@
     };
   }
 
-  window.RowdyLink = { open: open, possible: possible };
+  window.RowdyLink = { open: open, possible: possible, home: home };
 })();

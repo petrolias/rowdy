@@ -82,6 +82,18 @@
     for (var i = 0; i < now.n; i++) el('span', 'face' + (now.seats[i] === net.seat ? ' me' : ''), row).innerHTML = facePicture(now.cast[i]);
   }
 
+  // for a friend who has not got the game yet: its address as a code, with our own character in the middle
+  function homeCode(parent) {
+    var text = window.RowdyLink.home(), markup = text && qrMarkup(text);
+    if (!markup) return;
+    var box = el('div', 'home-code', parent);
+    box.setAttribute('data-url', text);
+    box.setAttribute('role', 'img');
+    ariaLabel(box, text);
+    box.innerHTML = markup;
+    el('span', 'face', box).innerHTML = facePicture(settings.cast[0]);
+  }
+
   function drawFriends() {
     if (!sheet || sheet.type !== 'friends') return;
     var card = $('sheetCard'), top = card.scrollTop;
@@ -98,6 +110,7 @@
     }
     if (net.view === 'choose') {
       big('Start a game', 'ink', 'host', function () { net.view = 'calling'; connect(hello_('host')); drawFriends(); });
+      homeCode(card);
       big('Join a game', '', 'join', function () { net.view = 'join'; net.note = ''; connect(hello_('look')); drawFriends(); });
     } else if (net.view === 'host') {
       el('p', '', card, 'Your friends tap these pictures.');

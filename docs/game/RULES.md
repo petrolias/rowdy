@@ -107,6 +107,7 @@ In Beat the clock a full window puts you out too. In Together, pieces that lock 
 
 ### Link Play (2 to 4 devices on one Wi-Fi)
 - Home, **Link Play**: one player starts a game, the others join it. No names, no typing, no camera.
+- In the middle of that first window a QR code holds the address of the site the game runs on, with a character in its centre (not in the Android app). It is not for joining.
 - A game is named by three pictures out of eight. Devices on the same Wi-Fi see it listed; anyone can also tap its three pictures.
 - Each player keeps their own character; if two are the same, the later one gets the next free one.
 - The starter picks the game (Battle, Beat the clock, Hot potato, Race, Together) its numbers and the blocks and taps Start now. Their last place and skills count. Nobody joins a match that has started.
