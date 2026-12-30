@@ -328,7 +328,7 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
   await page.evaluate(() => localStorage.setItem('rowdy.v1', '{"players":9,"mode":5,"easy":"x"'));
   await page.reload();
   await toCards(page, { place: 'city' });
-  ok((await page.locator('[data-game="battle"]').getAttribute('aria-pressed')) === 'true', 'bad storage ignored');
+  ok((await page.locator('[data-game="race"]').getAttribute('aria-pressed')) === 'true', 'bad storage ignored');
   await ctx.close();
 
   const c2 = await b.newContext({ viewport: { width: 1000, height: 700 } });

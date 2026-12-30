@@ -46,7 +46,7 @@ ok(/rotate\(-?9deg\)/.test(seen.demoCarouselDeck), 'deck');
   const { ctx, page } = await open(b, 390, 760);
   await page.evaluate(() => { RowdyCards.cards.games.layout.phone = 'grid'; });
   await lastCard(page);
-  ok(!await page.locator('.games-carousel').count() && await page.locator('.picks.games.wide .pick').count() === 5, 'grid: one a row on a phone');
+  ok(!await page.locator('.games-carousel').count() && await page.locator('.picks.games.wide .pick').count() === await page.evaluate(() => RowdyEngine.GAMES.filter(g => g.players[1] > 1).length), 'grid: one a row on a phone');
   await ctx.close();
 }
 

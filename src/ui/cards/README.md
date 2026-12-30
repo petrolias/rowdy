@@ -13,6 +13,19 @@ The look in general is in [AESTHETICS](../../../docs/game/AESTHETICS.md); this p
 
 `build.mjs` puts `cards.json` into the page as `RowdyCards`. To use the carousel on another screen, add an entry under `cards` and call `choiceCards()`.
 
+## A game in the cards
+Every game's card is drawn by the same code. What is its own lives in its own folder:
+
+| What | Where |
+|---|---|
+| players, skills, mechanics | its entry in `gameTypes`, `balance/balance.json` |
+| name | `modes/<id>/rules.js` |
+| picture and sentences | `modes/<id>/look.js` |
+| words in every language | `modes/<id>/words.json` |
+| place among the cards | `order` in `cards.json` |
+
+To add or remove a game follow [modes](../../modes/README.md): no card code changes. Then run the screen tests (`node test/run-ui.mjs`); some of them count the games.
+
 ## Rules of every card and choice
 | What | Rule |
 |---|---|
