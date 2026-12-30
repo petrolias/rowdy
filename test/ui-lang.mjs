@@ -14,7 +14,7 @@ for (const [w, h, touch] of [[390, 700, true], [1280, 800, false], [844, 390, tr
   const views = () => R(() => { const root = document.querySelector('#sheet:not([hidden]) .card') || document.querySelector('#setup'), W = innerWidth, bad = [];
     if (root.scrollWidth > root.clientWidth + 1) bad.push('wider than the screen');
     // a card at the side of a carousel is cut at the edge on purpose; its name must still fit the card
-    const aside = e => !!e.closest('.carousel .pick[aria-pressed=false]');
+    const aside = e => !!e.closest('.carousel .pick[aria-pressed=false], .carousel .pick.holds:has(> [aria-pressed=false])');
     for (const e of root.querySelectorAll('.seg span:not(.svg), .btn, legend, .easy > span, .pick b, h3, .how-line, .note, p, h1, h2')) if (e.offsetWidth && (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline' || !aside(e) && e.getBoundingClientRect().right > W + 1)) bad.push(e.textContent.slice(0, 30));
     return bad; });
   for (const code of codes) {
