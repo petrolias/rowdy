@@ -59,6 +59,9 @@
 /* a theme whose sticker is had wears a check mark, where the theme is chosen */
 .places [data-place].album-has { position: relative; }
 .places [data-place].album-has::after { content: '\2713'; position: absolute; z-index: 2; top: 4px; right: 4px; width: 28px; height: 28px; line-height: 22px; text-align: center; font-size: 18px; font-weight: 700; color: #0E3B32; background: #FFD93D; border: 3px solid #0E3B32; border-radius: 50%; }
+/* and one still to be won, an empty frame in the same spot */
+.places [data-place].album-missing { position: relative; }
+.places [data-place].album-missing::after { content: ''; position: absolute; z-index: 2; top: 4px; right: 4px; width: 28px; height: 28px; box-sizing: border-box; background: rgba(255, 255, 255, .85); border: 3px dashed #0E3B32; border-radius: 50%; }
 /* the card on Home looks like an album: a spine on the left, the edge of its pages on the right, a ribbon */
 .way.album-home { --way: #B79CF0; position: relative; justify-content: center; border-radius: 6px 16px 16px 6px; border-left-width: 16px; margin-right: 8px; box-shadow: 4px 0 0 #FFF4D6, 7px 0 0 var(--ink), 0 6px 0 var(--ink), 7px 6px 0 var(--ink); }
 .way.album-home .art { height: 64px; }
