@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.24.1 | 2026-12-30 07:49 | v4.24.1 | #176 fix: show the robot under the computer's card instead of the word Computer |
 | 4.24.0 | 2026-12-30 07:19 | v4.24.0 | #174 feat: faster way into a game - one last card with Start, confetti, and a tidier Home |
 | 4.23.0 | 2026-12-29 22:47 | v4.23.0 | #152 feat: a sticker album with a passport, pets and friends |
 | 4.22.0 | 2026-12-29 11:57 | v4.22.0 | #150 feat: Solo does not offer Together |
