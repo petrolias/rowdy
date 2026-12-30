@@ -174,10 +174,6 @@ RowdyLang.add('ko', '한국어', {
   'Vs Computer': '컴퓨터 대전',
   'Party Play': '파티 플레이',
   'Link Play': '링크 플레이',
-  'Just you': '나 혼자',
-  'You against the computer': '나 대 컴퓨터',
-  '2 to 4 on this screen': '이 화면에서 2~4명',
-  'Each on their own device': '각자 자기 기기로',
   'Tutorial': '튜토리얼',
   'Try it': '해 보기',
   'How tough?': '얼마나 어렵게?'

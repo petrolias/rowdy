@@ -174,10 +174,6 @@ RowdyLang.add('ar', 'العربية', {
   'Vs Computer': 'ضد الحاسوب',
   'Party Play': 'لعب جماعي',
   'Link Play': 'لعب متصل',
-  'Just you': 'أنت فقط',
-  'You against the computer': 'أنت ضد الحاسوب',
-  '2 to 4 on this screen': 'من 2 إلى 4 على هذه الشاشة',
-  'Each on their own device': 'كل واحد على جهازه',
   'Tutorial': 'دليل اللعب',
   'Try it': 'جرّب',
   'How tough?': 'ما مدى الصعوبة؟'

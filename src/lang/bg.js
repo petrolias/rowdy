@@ -174,10 +174,6 @@ RowdyLang.add('bg', 'Български', {
   'Vs Computer': 'Срещу компютъра',
   'Party Play': 'Парти игра',
   'Link Play': 'Свързана игра',
-  'Just you': 'Само ти',
-  'You against the computer': 'Ти срещу компютъра',
-  '2 to 4 on this screen': '2 до 4 на този екран',
-  'Each on their own device': 'Всеки на своето устройство',
   'Tutorial': 'Урок',
   'Try it': 'Опитай',
   'How tough?': 'Колко трудно?'

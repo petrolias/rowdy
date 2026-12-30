@@ -174,10 +174,6 @@ RowdyLang.add('zh', '简体中文', {
   'Vs Computer': '对战电脑',
   'Party Play': '聚会同乐',
   'Link Play': '联机同乐',
-  'Just you': '只有你',
-  'You against the computer': '你对战电脑',
-  '2 to 4 on this screen': '2 到 4 人共用这个屏幕',
-  'Each on their own device': '每人用自己的设备',
   'Tutorial': '教学',
   'Try it': '试一试',
   'How tough?': '要多难？'

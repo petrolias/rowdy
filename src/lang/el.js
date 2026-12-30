@@ -174,10 +174,6 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Vs Computer': 'Με υπολογιστή',
   'Party Play': 'Party Play',
   'Link Play': 'Link Play',
-  'Just you': 'Μόνο εσύ',
-  'You against the computer': 'Εσύ εναντίον του υπολογιστή',
-  '2 to 4 on this screen': '2 έως 4 σε αυτή την οθόνη',
-  'Each on their own device': 'Ο καθένας στη συσκευή του',
   'Tutorial': 'Tutorial',
   'Try it': 'Δοκίμασέ το',
   'How tough?': 'Πόσο δύσκολα;'

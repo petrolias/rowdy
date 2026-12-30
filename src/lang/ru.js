@@ -174,10 +174,6 @@ RowdyLang.add('ru', 'Русский', {
   'Vs Computer': 'Против компьютера',
   'Party Play': 'Игра компанией',
   'Link Play': 'Игра по сети',
-  'Just you': 'Только ты',
-  'You against the computer': 'Ты против компьютера',
-  '2 to 4 on this screen': 'От 2 до 4 на этом экране',
-  'Each on their own device': 'Каждый на своём устройстве',
   'Tutorial': 'Обучение',
   'Try it': 'Попробуй',
   'How tough?': 'Насколько сложно?'

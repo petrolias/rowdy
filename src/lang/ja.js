@@ -174,10 +174,6 @@ RowdyLang.add('ja', '日本語', {
   'Vs Computer': 'コンピューター戦',
   'Party Play': 'パーティープレイ',
   'Link Play': 'リンクプレイ',
-  'Just you': 'きみだけ',
-  'You against the computer': 'きみ対コンピューター',
-  '2 to 4 on this screen': 'この画面で2～4人',
-  'Each on their own device': 'それぞれの端末で',
   'Tutorial': 'チュートリアル',
   'Try it': 'ためす',
   'How tough?': 'つよさは？'

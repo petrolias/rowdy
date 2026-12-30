@@ -174,10 +174,6 @@ RowdyLang.add('cs', 'Čeština', {
   'Vs Computer': 'Proti počítači',
   'Party Play': 'Párty hra',
   'Link Play': 'Propojená hra',
-  'Just you': 'Jen ty',
-  'You against the computer': 'Ty proti počítači',
-  '2 to 4 on this screen': '2 až 4 na této obrazovce',
-  'Each on their own device': 'Každý na svém zařízení',
   'Tutorial': 'Návod',
   'Try it': 'Vyzkoušej',
   'How tough?': 'Jak těžké?'

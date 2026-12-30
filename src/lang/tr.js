@@ -174,10 +174,6 @@ RowdyLang.add('tr', 'Türkçe', {
   'Vs Computer': 'Bilgisayara karşı',
   'Party Play': 'Parti oyunu',
   'Link Play': 'Bağlantılı oyun',
-  'Just you': 'Sadece sen',
-  'You against the computer': 'Sen bilgisayara karşı',
-  '2 to 4 on this screen': 'Bu ekranda 2 ila 4 kişi',
-  'Each on their own device': 'Herkes kendi cihazında',
   'Tutorial': 'Öğretici',
   'Try it': 'Dene',
   'How tough?': 'Ne kadar zor?'

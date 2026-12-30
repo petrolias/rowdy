@@ -174,10 +174,6 @@ RowdyLang.add('ro', 'Română', {
   'Vs Computer': 'Contra calculatorului',
   'Party Play': 'Joc în grup',
   'Link Play': 'Joc conectat',
-  'Just you': 'Doar tu',
-  'You against the computer': 'Tu contra calculatorului',
-  '2 to 4 on this screen': 'De la 2 la 4 pe acest ecran',
-  'Each on their own device': 'Fiecare pe dispozitivul lui',
   'Tutorial': 'Tutorial',
   'Try it': 'Încearcă',
   'How tough?': 'Cât de greu?'

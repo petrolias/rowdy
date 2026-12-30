@@ -174,10 +174,6 @@ RowdyLang.add('hi', 'हिन्दी', {
   'Vs Computer': 'कंप्यूटर से',
   'Party Play': 'पार्टी खेल',
   'Link Play': 'लिंक खेल',
-  'Just you': 'सिर्फ़ तुम',
-  'You against the computer': 'तुम बनाम कंप्यूटर',
-  '2 to 4 on this screen': 'इस स्क्रीन पर 2 से 4',
-  'Each on their own device': 'हर कोई अपने डिवाइस पर',
   'Tutorial': 'ट्यूटोरियल',
   'Try it': 'आज़माओ',
   'How tough?': 'कितना कठिन?'

@@ -174,10 +174,6 @@ RowdyLang.add('id', 'Indonesia', {
   'Vs Computer': 'Lawan Komputer',
   'Party Play': 'Main Pesta',
   'Link Play': 'Main Terhubung',
-  'Just you': 'Hanya kamu',
-  'You against the computer': 'Kamu lawan komputer',
-  '2 to 4 on this screen': '2 sampai 4 di layar ini',
-  'Each on their own device': 'Masing-masing di perangkatnya',
   'Tutorial': 'Tutorial',
   'Try it': 'Coba',
   'How tough?': 'Seberapa sulit?'

@@ -174,10 +174,6 @@ RowdyLang.add('hu', 'Magyar', {
   'Vs Computer': 'Gép ellen',
   'Party Play': 'Parti játék',
   'Link Play': 'Összekötött játék',
-  'Just you': 'Csak te',
-  'You against the computer': 'Te a gép ellen',
-  '2 to 4 on this screen': '2–4 játékos ezen a képernyőn',
-  'Each on their own device': 'Mindenki a saját eszközén',
   'Tutorial': 'Útmutató',
   'Try it': 'Próbáld ki',
   'How tough?': 'Milyen nehéz?'

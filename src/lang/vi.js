@@ -174,10 +174,6 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Vs Computer': 'Đấu với máy',
   'Party Play': 'Chơi tiệc',
   'Link Play': 'Chơi liên kết',
-  'Just you': 'Chỉ mình bạn',
-  'You against the computer': 'Bạn đấu với máy',
-  '2 to 4 on this screen': '2 đến 4 người trên màn hình này',
-  'Each on their own device': 'Mỗi người một thiết bị',
   'Tutorial': 'Hướng dẫn',
   'Try it': 'Thử xem',
   'How tough?': 'Khó cỡ nào?'

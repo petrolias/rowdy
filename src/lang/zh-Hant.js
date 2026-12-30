@@ -174,10 +174,6 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'Vs Computer': '對戰電腦',
   'Party Play': '派對同樂',
   'Link Play': '連線同樂',
-  'Just you': '只有你',
-  'You against the computer': '你對戰電腦',
-  '2 to 4 on this screen': '2 到 4 人共用這個畫面',
-  'Each on their own device': '每人用自己的裝置',
   'Tutorial': '教學',
   'Try it': '試試看',
   'How tough?': '要多難？'

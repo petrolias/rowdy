@@ -174,10 +174,6 @@ RowdyLang.add('he', 'עברית', {
   'Vs Computer': 'נגד המחשב',
   'Party Play': 'משחק מסיבה',
   'Link Play': 'משחק מקושר',
-  'Just you': 'רק אתם',
-  'You against the computer': 'אתם נגד המחשב',
-  '2 to 4 on this screen': '2 עד 4 על המסך הזה',
-  'Each on their own device': 'כל אחד במכשיר שלו',
   'Tutorial': 'הדרכה',
   'Try it': 'נסו',
   'How tough?': 'כמה קשה?'

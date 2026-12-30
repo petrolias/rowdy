@@ -174,10 +174,6 @@ RowdyLang.add('uk', 'Українська', {
   'Vs Computer': 'Проти комп’ютера',
   'Party Play': 'Гра компанією',
   'Link Play': 'Гра по мережі',
-  'Just you': 'Тільки ти',
-  'You against the computer': 'Ти проти комп’ютера',
-  '2 to 4 on this screen': 'Від 2 до 4 на цьому екрані',
-  'Each on their own device': 'Кожен на своєму пристрої',
   'Tutorial': 'Навчання',
   'Try it': 'Спробуй',
   'How tough?': 'Наскільки складно?'

@@ -174,10 +174,6 @@ RowdyLang.add('nl', 'Nederlands', {
   'Vs Computer': 'Tegen de computer',
   'Party Play': 'Feestspel',
   'Link Play': 'Verbonden spel',
-  'Just you': 'Alleen jij',
-  'You against the computer': 'Jij tegen de computer',
-  '2 to 4 on this screen': '2 tot 4 op dit scherm',
-  'Each on their own device': 'Ieder op een eigen apparaat',
   'Tutorial': 'Uitleg',
   'Try it': 'Probeer het',
   'How tough?': 'Hoe moeilijk?'

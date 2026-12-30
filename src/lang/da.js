@@ -174,10 +174,6 @@ RowdyLang.add('da', 'Dansk', {
   'Vs Computer': 'Mod computeren',
   'Party Play': 'Festspil',
   'Link Play': 'Forbundet spil',
-  'Just you': 'Kun dig',
-  'You against the computer': 'Dig mod computeren',
-  '2 to 4 on this screen': '2 til 4 på denne skærm',
-  'Each on their own device': 'Hver på sin egen enhed',
   'Tutorial': 'Vejledning',
   'Try it': 'Prøv',
   'How tough?': 'Hvor svært?'

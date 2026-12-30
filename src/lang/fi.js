@@ -174,10 +174,6 @@ RowdyLang.add('fi', 'Suomi', {
   'Vs Computer': 'Tietokonetta vastaan',
   'Party Play': 'Porukkapeli',
   'Link Play': 'Linkkipeli',
-  'Just you': 'Vain sinä',
-  'You against the computer': 'Sinä vastaan tietokone',
-  '2 to 4 on this screen': '2–4 tällä näytöllä',
-  'Each on their own device': 'Jokainen omalla laitteellaan',
   'Tutorial': 'Opas',
   'Try it': 'Kokeile',
   'How tough?': 'Kuinka vaikea?'

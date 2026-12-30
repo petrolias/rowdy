@@ -174,10 +174,6 @@ RowdyLang.add('th', 'ไทย', {
   'Vs Computer': 'แข่งกับคอมพิวเตอร์',
   'Party Play': 'เล่นปาร์ตี้',
   'Link Play': 'เล่นผ่านลิงก์',
-  'Just you': 'แค่คุณ',
-  'You against the computer': 'คุณแข่งกับคอมพิวเตอร์',
-  '2 to 4 on this screen': '2 ถึง 4 คนบนจอนี้',
-  'Each on their own device': 'แต่ละคนใช้เครื่องของตัวเอง',
   'Tutorial': 'บทสอน',
   'Try it': 'ลองดู',
   'How tough?': 'ยากแค่ไหน?'

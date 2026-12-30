@@ -174,10 +174,6 @@ RowdyLang.add('fr', 'Français', {
   'Vs Computer': 'Contre la machine',
   'Party Play': 'Jeu en groupe',
   'Link Play': 'Jeu relié',
-  'Just you': 'Rien que toi',
-  'You against the computer': 'Toi contre l’ordinateur',
-  '2 to 4 on this screen': 'De 2 à 4 sur cet écran',
-  'Each on their own device': 'Chacun sur son appareil',
   'Tutorial': 'Tutoriel',
   'Try it': 'Essaie',
   'How tough?': 'Quelle difficulté ?'
