@@ -114,6 +114,7 @@ In Beat the clock a full window puts you out too. In Together, pieces that lock 
 - Each player keeps their own character; if two are the same, the later one gets the next free one.
 - The starter picks the game (Battle, Beat the clock, Hot potato, Race, Together) its numbers and the blocks and taps Start now. Their last place and skills count. Nobody joins a match that has started.
 - Each device shows its own window big with its buttons and the others small; Together shows the one shared window.
+- If a device stops matching the starter's, it takes the starter's match by itself.
 - There is no pause. Only the starter can ask for a rematch. A guest who leaves is left out; if the starter leaves, the match ends for all.
 
 ## 7. Learning

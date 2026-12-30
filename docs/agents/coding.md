@@ -6,6 +6,7 @@
 
 ## Players
 - Children first: big pictures, few words, one question per screen, nothing scary, nothing to buy.
+- Pictures before words, wherever it can be done: a function is a picture button that does one clear thing. A word is added only when the picture cannot say it (a screen reader still gets a name).
 - No personal data, nothing loaded from other sites.
 - English is always first in the language list. Every visible word exists in every language.
 
@@ -19,6 +20,11 @@
 - Files stay under 420 lines. A file starts with one sentence saying what it is for.
 - Do not add an option, setting or word that nobody asked for.
 - Fix the cause, not the test. Never weaken a check to get a green result.
+
+- Which screen is up, paused and the question asked are written only by `src/ui/base/state.js`; call its helpers.
+- A new screen file gets its line in the `page` list of `src/files.mjs`. It uses no name of a file that loads after it, and nothing is added to `tools/backward.json`.
+- A new global name gets a line in `tools/globals.d.ts`.
+- The screens reach the drawings only through `RowdyArt`.
 
 ## Folders, templates, numbers
 - One subject, one folder: characters, themes, skills, mechanics, languages, platforms, screens.

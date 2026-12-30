@@ -67,7 +67,14 @@ So a thing comes in, or goes out, through its folder, `blocks.json` and `balance
 ## Link Play: phones on one Wi-Fi
 A web page cannot search the local network, so `server/` holds a relay: a Cloudflare Worker with one Durable Object (free plan), at `/together` beside the page. Devices that reach it from the same public address count as one network. It keeps only the open games, in memory, and passes messages on (`server/hub.mjs`, tested in node). `src/friends/link.js` is the only file that may open a connection, and only to the page's own address.
 
-The starter's device orders everybody's presses tick by tick and sends them on; every device runs the same repeatable engine (`src/friends/play.js`). Only presses travel, never boards. Everything the engine is given (seed, settings, key repeat) comes from the starter. Devices must run the same version.
+The starter's device orders everybody's presses tick by tick and sends them on; every device runs the same repeatable engine (`src/friends/play.js`). Normally only presses travel. About once a second the starter adds a hash of its match; a device that differs asks for the whole match and takes it over. Everything the engine is given (seed, settings, key repeat) comes from the starter. Devices must run the same version.
+
+## The screens and the drawings
+The screen files are in `src/ui/<subject>/` (`base`, `home`, `choose`, `sheets`, `controls`, `stage`, `app`), plus the two files of `friends/`. They are joined into one function, in the order of the `page` list in `files.mjs`.
+
+Which screen is up, paused and the question asked are written only by `ui/base/state.js`; the others read them and call its helpers (`uiScreen`, `uiPause`, `uiCarryOn`, `uiAsk`, `uiAnswered`, `uiClosed`).
+
+The screens reach the drawings only through `RowdyArt` (`drawing/art.js`). The files beside it share `RowdyArtKit`, which nothing outside `drawing/` uses.
 
 ## Where does it go?
 | I want to ... | Folder | Then also |
@@ -120,6 +127,6 @@ The choice cards go this way: `cards.json` (the settings) → `choiceCards()` in
 | Rules checked by a script | corrections are made once | the script must be kept up to date |
 
 ## Known weak points
-- The screen files (`src/ui/<subject>/`) are joined into one function, so they see each other's names (`tools/backward.json` lists the ones that lean on a later file). Good enough now; ES modules would be the next step.
+- The screen files (`src/ui/<subject>/`) are joined into one function, so they see each other's names (`tools/backward.json` lists the ones that lean on a later file). Most of them use each other in one circle. ES modules would not remove it, so they are not planned (`docs/DECISIONS.md`).
 - Browser tests run in Chromium only. Safari on a real iPhone is checked by hand.
 - Drawings are held in memory as text; with many themes the page grows. Above 2 MB, load themes when chosen.
