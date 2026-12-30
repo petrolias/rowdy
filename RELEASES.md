@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.25.2 | 2026-12-30 10:19 | v4.25.2 | #191 style: slam and down buttons show only the arrow, no word |
 | 4.25.1 | 2026-12-30 10:09 | v4.25.1 | #189 style: turn buttons show only the arrow, no word |
 | 4.25.0 | 2026-12-30 10:00 | v4.25.0 | #185 feat: show which places have no sticker yet |
 | 4.24.2 | 2026-12-30 09:15 | v4.24.2 | #181 style: bigger game cards, one per row on phones, all in a row on large screens |

@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.25.2
+- The Slam and Down buttons on the board show only their arrow, like the turn buttons. The tutorial and the help still show the words. Screen reader labels are unchanged.
+
 ## 4.25.1
 - The two blue turn buttons on the board show only their arrow. The word "Turn" is gone, so it no longer runs past the button and gets cut at the screen edge on phones. Slam and Down keep their words. Screen reader labels are unchanged.
 
