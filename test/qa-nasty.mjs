@@ -240,7 +240,7 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
   const enter = async (sel) => { await page.locator(sel).focus(); await page.keyboard.press('Enter'); };
   await enter('#wayParty'); await enter('[data-players="3"]');
   ok((await page.locator('[data-players="3"]').getAttribute('aria-pressed')) === 'true', 'Enter chooses the players');
-  await enter('#next'); await enter('.pick[data-place="tour"]'); await enter('#next'); await page.locator('[data-game="battle"]').press('Enter');
+  await enter('#next'); await enter('.pick[data-place="tour"]'); await enter('#next'); await choose(page, 'game', 'battle'); await page.locator('[data-game="battle"]').press('Enter');
   await page.locator('#start').dblclick();
   ok((await st(page)).screen === 'countdown', 'double click on Start ' + (await st(page)).screen);
   await page.locator('#bar .back').click(); await page.locator('#panel [data-act=yes]').click(); ok((await st(page)).screen === 'setup', 'back');
