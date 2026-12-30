@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.29.2
+- The card of the one-player game on "Which game?" shows its picture only, with no word.
+
 ## 4.29.1
 - The first card on Home has no word any more: the character, with a play button under it. A screen reader still says "Solo".
 

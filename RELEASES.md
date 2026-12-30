@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.29.2 | 2026-12-30 15:37 | v4.29.2 | #203 Which game?: the Alone card has no word |
 | 4.29.1 | 2026-12-30 12:14 | v4.29.1 | #201 Home: the Solo card shows its picture and a play button |
 | 4.29.0 | 2026-12-30 12:01 | v4.29.0 | #199 feat: remove the Capybara spa theme |
 | 4.28.1 | 2026-12-30 11:47 | v4.28.1 | #200 fix: Tutorial and the three small buttons in one row on Home |
