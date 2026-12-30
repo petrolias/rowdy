@@ -97,7 +97,6 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Place': 'Nơi chơi',
   'Play with': 'Chơi bằng',
   'Play': 'Chơi',
-  'Quick play': 'Chơi nhanh',
   'Players': 'Người chơi',
   'Plop!': 'Tõm!',
   'Press a button': 'Nhấn một nút',

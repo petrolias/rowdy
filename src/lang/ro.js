@@ -97,7 +97,6 @@ RowdyLang.add('ro', 'Română', {
   'Place': 'Loc',
   'Play with': 'Joci cu',
   'Play': 'Joacă',
-  'Quick play': 'Joc rapid',
   'Players': 'Jucători',
   'Plop!': 'Pleosc!',
   'Press a button': 'Apasă un buton',

@@ -4,7 +4,7 @@
 
   // a first visit: one player against the easy computer, Battle, Bricks, City block
   var settings = {
-    v: 3, players: 2, solo: true, cpu: 'easy', kind: 'keys', mode: firstGame('rivals'), blocks: Engine.BLOCK_SETS[Engine.BLOCK_SETS.length - 1].id, rounds: 1, easy: [false, false, false, false], arr: null, muted: false,
+    v: 3, players: 2, solo: true, cpu: 'easy', kind: 'keys', mode: firstGame('rivals'), rival: firstGame('rivals'), blocks: Engine.BLOCK_SETS[Engine.BLOCK_SETS.length - 1].id, rounds: 1, easy: [false, false, false, false], arr: null, muted: false,
     theme: PLACES[0].id, ghost: true, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, skills: true, cast: CAST_IDS.slice(0, 4), keys: null, pads: null,
     seen: [], choices: {}
   };
@@ -26,6 +26,8 @@
     if (settings.players !== 2) settings.solo = false;
     if (data.kind === 'keys' || data.kind === 'touch') { settings.kind = data.kind; chosen.kind = true; }
     if (Engine.MODES.indexOf(data.mode) >= 0) settings.mode = data.mode;
+    var rival = Engine.MODES.indexOf(data.rival) >= 0 ? data.rival : settings.mode;
+    if (gameOf(rival).rivals) settings.rival = rival;
     // 'plain' and 'all' are what was saved before the sets had ids
     if (data.blocks === 'plain' || data.blocks === 'all' || data.blocks === Engine.setId(data.blocks)) settings.blocks = Engine.setId(data.blocks);
     if ([1, 2, 3, 5].indexOf(data.rounds) >= 0) settings.rounds = data.rounds;
@@ -63,6 +65,7 @@
   }
 
   function saveSettings() {
+    if (gameOf(settings.mode).rivals) settings.rival = settings.mode; // a game alone does not replace it
     try {
       window.localStorage.setItem(STORE, JSON.stringify(Object.assign({ kindChosen: chosen.kind }, settings)));
     } catch (e) { /* storage is not available here */ }

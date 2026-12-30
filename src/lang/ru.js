@@ -97,7 +97,6 @@ RowdyLang.add('ru', 'Русский', {
   'Place': 'Место',
   'Play with': 'Играть с',
   'Play': 'Играть',
-  'Quick play': 'Быстрая игра',
   'Players': 'Игроки',
   'Plop!': 'Плюх!',
   'Press a button': 'Нажмите кнопку',

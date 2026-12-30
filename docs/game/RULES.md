@@ -85,7 +85,7 @@ The album is part of the game. It is a card on Home, shaped like a book, with th
 The numbers and the special places are settings of the module ([album.json](../../src/modules/album/README.md#albumjson)). How it is built: [its README](../../src/modules/album/README.md).
 
 ## 6. How a game starts
-Home has big picture cards, the ways to play and, with them, the album (a card shaped like a book), then Quick play and Tutorial, and three picture buttons: the trophy (Best scores), a wrench (Settings) and a speech bubble (Info).
+Home has big picture cards, the ways to play and, with them, the album (a card shaped like a book), then Tutorial, and three picture buttons: the trophy (Best scores), a wrench (Settings) and a speech bubble (Info).
 
 | Card | Who plays | The first card after it asks |
 |---|---|---|
@@ -99,7 +99,7 @@ Then come the other cards, with big pictures and a Back button:
 2. **Where?** The theme, in groups. A tap marks it and **Next** goes on.
 3. **Which game?** The last card: the game (Battle, Beat the clock, Hot potato, Race and Together for two to four people and against the computer; Solo has only Alone, shown on the same card), under it the numbers a game lets the players pick (Race), and **Start now**. A tap only marks; only Start starts.
 
-After Start, and after Quick play, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked. Which blocks fall (Bricks or Rowdy; Rowdy on a first visit) and the rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.
+After Start, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked (a game alone does not make it forget the game last played with others), and the chosen place is on screen when **Where?** opens. Which blocks fall (Bricks or Rowdy; Rowdy on a first visit) and the rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.
 
 **The buttons of a card**, for every card there is: a card that leads on has **Next** at its bottom, and the last one **Start** instead. A card you can go back from shows a back arrow, not an X. A card that only closes shows an X.
 

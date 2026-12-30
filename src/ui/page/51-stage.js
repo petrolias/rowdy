@@ -325,7 +325,7 @@
     if (s.kind === 'keys' && !document.hasFocus()) pause('focus');
   }
 
-  // Start and Quick play: nobody is asked whether they are ready, the confetti flies and the countdown comes
+  // Start: nobody is asked whether they are ready, the confetti flies and the countdown comes
   function startMatch() {
     startStage();
     if (layout && !layout.ok) return; // turn the screen first: the ready window waits for that

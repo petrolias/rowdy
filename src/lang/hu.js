@@ -97,7 +97,6 @@ RowdyLang.add('hu', 'Magyar', {
   'Place': 'Helyszín',
   'Play with': 'Ellenfél',
   'Play': 'Játék',
-  'Quick play': 'Gyors játék',
   'Players': 'Játékosok',
   'Plop!': 'Placcs!',
   'Press a button': 'Nyomj meg egy gombot',

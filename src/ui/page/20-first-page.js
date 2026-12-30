@@ -27,6 +27,9 @@
     if (Music && step < 0) Music.stop();
     renderSetup();
     $('setup').scrollTop = 0;
+    // the place chosen last time is on screen, however long the list
+    var place = step === 1 && $('step').querySelector('.pick[data-place][aria-pressed=true]');
+    if (place) place.scrollIntoView({ block: 'nearest' });
     var mark = step < 0 ? $(wayButton()) : $('step').querySelector('.forward'); // Enter goes on with what is marked
     if (mark) mark.focus({ preventScroll: true });
   }
@@ -53,16 +56,16 @@
       if (way === 'cpu' && settings.cpu === 'none') settings.cpu = 'easy';
       if (way === 'cpu') settings.players = 2; // you and the computer
       if (way === 'party') settings.players = Math.max(2, settings.players);
-      if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = firstGame('rivals');
+      if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = settings.rival;
     }
     saveSettings();
     go(0);
   }
 
-  // Start on the last card, or Quick play
+  // Start on the last card
   function playNow() {
     Sound.unlock();
-    if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = firstGame(oneNoCpu() ? 'alone' : 'rivals');
+    if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = oneNoCpu() ? firstGame('alone') : settings.rival;
     saveSettings();
     view.step = -1;
     view.key = '';
@@ -78,7 +81,6 @@
     });
     show($('openFriends'), canFriends());
     $('openFriends').addEventListener('click', function () { Sound.unlock(); openFriends(); });
-    $('quick').addEventListener('click', function () { if (ui.screen === 'setup') playNow(); });
     $('back').addEventListener('click', function () { go(view.step - 1); });
     $('openHow').addEventListener('click', function () { Sound.unlock(); openHow(null, this); });
     $('openScores').addEventListener('click', function () { Sound.unlock(); openScores(this); });

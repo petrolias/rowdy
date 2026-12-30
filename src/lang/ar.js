@@ -97,7 +97,6 @@ RowdyLang.add('ar', 'العربية', {
   'Place': 'المكان',
   'Play with': 'العب مع',
   'Play': 'العب',
-  'Quick play': 'لعب سريع',
   'Players': 'اللاعبون',
   'Plop!': 'بلوب!',
   'Press a button': 'اضغط زرًا',

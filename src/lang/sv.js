@@ -97,7 +97,6 @@ RowdyLang.add('sv', 'Svenska', {
   'Place': 'Plats',
   'Play with': 'Spela med',
   'Play': 'Spela',
-  'Quick play': 'Snabbspel',
   'Players': 'Spelare',
   'Plop!': 'Plopp!',
   'Press a button': 'Tryck på en knapp',

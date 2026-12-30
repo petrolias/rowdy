@@ -97,7 +97,6 @@ RowdyLang.add('nl', 'Nederlands', {
   'Place': 'Plek',
   'Play with': 'Speel met',
   'Play': 'Speel',
-  'Quick play': 'Snel spelen',
   'Players': 'Spelers',
   'Plop!': 'Plons!',
   'Press a button': 'Druk op een knop',

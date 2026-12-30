@@ -97,7 +97,6 @@ RowdyLang.add('fi', 'Suomi', {
   'Place': 'Paikka',
   'Play with': 'Vastus',
   'Play': 'Pelaa',
-  'Quick play': 'Pikapeli',
   'Players': 'Pelaajat',
   'Plop!': 'Plumps!',
   'Press a button': 'Paina nappia',

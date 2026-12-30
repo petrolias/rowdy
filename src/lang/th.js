@@ -97,7 +97,6 @@ RowdyLang.add('th', 'ไทย', {
   'Place': 'สถานที่',
   'Play with': 'เล่นกับ',
   'Play': 'เล่น',
-  'Quick play': 'เล่นด่วน',
   'Players': 'ผู้เล่น',
   'Plop!': 'จ๋อม!',
   'Press a button': 'กดปุ่ม',

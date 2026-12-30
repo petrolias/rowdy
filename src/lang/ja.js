@@ -97,7 +97,6 @@ RowdyLang.add('ja', '日本語', {
   'Place': '場所',
   'Play with': '操作方法',
   'Play': 'プレイ',
-  'Quick play': 'クイックプレイ',
   'Players': 'プレイヤー',
   'Plop!': 'ポチャン！',
   'Press a button': 'ボタンを押してね',

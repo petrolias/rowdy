@@ -97,7 +97,6 @@ RowdyLang.add('id', 'Indonesia', {
   'Place': 'Tempat',
   'Play with': 'Main dengan',
   'Play': 'Main',
-  'Quick play': 'Main cepat',
   'Players': 'Pemain',
   'Plop!': 'Plung!',
   'Press a button': 'Tekan tombol',

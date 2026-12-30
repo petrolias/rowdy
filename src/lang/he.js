@@ -97,7 +97,6 @@ RowdyLang.add('he', 'עברית', {
   'Place': 'מקום',
   'Play with': 'משחקים עם',
   'Play': 'שחק',
-  'Quick play': 'משחק מהיר',
   'Players': 'שחקנים',
   'Plop!': 'פלופ!',
   'Press a button': 'לחצו על כפתור',

@@ -97,7 +97,6 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Place': 'Μέρος',
   'Play with': 'Παίξε με',
   'Play': 'Παίξε',
-  'Quick play': 'Γρήγορο παιχνίδι',
   'Players': 'Παίκτες',
   'Plop!': 'Πλατς!',
   'Press a button': 'Πάτα ένα κουμπί',

@@ -97,7 +97,6 @@ RowdyLang.add('no', 'Norsk', {
   'Place': 'Sted',
   'Play with': 'Spill med',
   'Play': 'Spill',
-  'Quick play': 'Hurtigspill',
   'Players': 'Spillere',
   'Plop!': 'Plopp!',
   'Press a button': 'Trykk på en knapp',

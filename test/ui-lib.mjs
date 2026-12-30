@@ -50,6 +50,15 @@ export async function toCards(page, c = {}) {
   if (!c.blocks) return;
   await page.locator('#start').click();
 }
+// the shortest way from Home to a match with the saved choices
+export async function startSaved(page) {
+  const way = await page.evaluate(() => { const s = window.__rowdy.state().settings; return !s.solo ? '#wayParty' : s.cpu === 'none' ? '#waySolo' : '#wayCpu'; });
+  await page.locator(way).click();
+  await page.locator('#next').click();
+  await page.locator('#next').click();
+  await page.locator('#start').click();
+  if (await page.locator('#sheetCard.how').isVisible()) await page.locator('#sheetCard.how .close-x').click();
+}
 // which blocks fall is chosen in Settings
 export async function setBlocks(page, id) {
   await page.locator('#openSettings').click();

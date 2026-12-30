@@ -1,5 +1,5 @@
 // The skills: their cards in How to play, and the new skills explained before a game starts.
-import { chromium, page_url, root } from './ui-lib.mjs';
+import { chromium, page_url, root, startSaved } from './ui-lib.mjs';
 let pass = 0, fail = 0;
 const ok = (v, what) => { if (v) pass++; else { fail++; console.log('FAIL', what); } };
 const b = await chromium.launch();
@@ -44,7 +44,7 @@ for (const [w, h, touch, lang] of [[390, 700, true, 'en'], [1280, 720, false, 'e
 
   // before the first battle game: the skills of battle are explained, then the game starts
   await page.evaluate(() => { __rowdy.manual(true); });
-  await page.locator('#quick').click();
+  await startSaved(page);
   await page.waitForTimeout(200);
   ok(await page.locator('#sheet').isVisible() && await page.locator('.card.skills li').count() === 5, tag + ' five skills of battle explained before the game');
   ok((await state(page)).screen === 'setup', tag + ' the game has not started yet');
@@ -62,7 +62,7 @@ for (const [w, h, touch, lang] of [[390, 700, true, 'en'], [1280, 720, false, 'e
   ok(['skill:rush', 'skill:cloud', 'skill:bomb'].every(x => JSON.parse(stored).seen.includes(x)), tag + ' kept on the device');
   await page.addInitScript(s => localStorage.setItem('rowdy.v1', s), stored);
   await page.reload(); await page.waitForTimeout(150);
-  await page.locator('#quick').click();
+  await startSaved(page);
   await page.waitForTimeout(200);
   ok(await page.locator('#sheet').isHidden(), tag + ' no explanation a second time after a reload');
   ok(errs.length === 0, `${tag}: no errors ${errs}`);

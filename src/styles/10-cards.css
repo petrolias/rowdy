@@ -19,6 +19,7 @@
   font-weight: 700; line-height: 1.15; touch-action: manipulation;
 }
 .pick:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+.places .pick { scroll-margin-block: 80px; }
 .pick[aria-pressed=true] { background: var(--chosen); color: var(--chosen-ink); box-shadow: 0 0 0 3px var(--button), 0 0 0 6px var(--ink); }
 .pick .pic { display: block; width: 100%; line-height: 0; }
 .pick .pic > svg { display: block; width: 100%; height: auto; }

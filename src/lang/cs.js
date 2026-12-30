@@ -97,7 +97,6 @@ RowdyLang.add('cs', 'Čeština', {
   'Place': 'Místo',
   'Play with': 'Hraješ s',
   'Play': 'Hrát',
-  'Quick play': 'Rychlá hra',
   'Players': 'Hráči',
   'Plop!': 'Žbluňk!',
   'Press a button': 'Stiskni tlačítko',
