@@ -24,8 +24,7 @@ async function session() {
   await page.goto(page_url);
   await toCards(page, { blocks: 'bricks' });
   await page.locator('.card.skills [data-act=close]').click(); // the skills, explained once
-  await page.locator('#bar .start').waitFor();
-  await page.waitForTimeout(3200); // the welcome
+  await page.waitForTimeout(3200); // the confetti and the countdown
   await page.keyboard.press('KeyW'); await page.keyboard.press('ArrowUp');
   await page.waitForTimeout(3200);
   // seat 1 slams until it tops out, which ends a one-round match

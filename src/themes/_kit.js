@@ -330,7 +330,7 @@
     g.restore();
   }
 
-  // a part that moves while the theme says hello: 'spin' turns round its middle, 'flap' beats like a wing, 'wag' swings like a tail
+  // a part that moves when the theme's street dances: 'spin' turns round its middle, 'flap' beats like a wing, 'wag' swings like a tail
   function live(how, inner) { return '<g class="lv-' + how + '">' + inner + '</g>'; }
 
   // the one drawn thing that crosses the screen when a theme is chosen. It looks to the right.

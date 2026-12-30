@@ -39,7 +39,7 @@ Sources: <https://docs.crazygames.com/requirements/gameplay/>, <https://docs.cra
 - Content must suit PEGI 12; their audience is 13 and up. **Our game is made for 4-11: the owner must weigh this before submitting.**
 - Own name, art and sound. Never a copy of another game.
 - **Basic launch**: no SDK needed, no ads, no money. This is what the target does today.
-- **Full launch** (earns money): their SDK is required, with gameplay start/stop, their locale and saved data, and a new player must reach play in at most one click (`Quick play`). The SDK is loaded from their site and shows ads, which breaks two rules of `../agents/coding.md`. Do not add it without the owner's word.
+- **Full launch** (earns money): their SDK is required, with gameplay start/stop, their locale and saved data, and a new player must reach play in at most one click (the game has no such button today; it would have to be built). The SDK is loaded from their site and shows ads, which breaks two rules of `../agents/coding.md`. Do not add it without the owner's word.
 - Before submitting *(person)*: tried on a real phone or marked desktop only; someone other than the owner has played a whole match.
 
 ## Mobile apps (Android, Capacitor: issue #127)

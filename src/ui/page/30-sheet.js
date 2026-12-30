@@ -15,16 +15,17 @@
     $('stage').inert = true;
   }
 
-  // the one way to close: an X in the top right corner, in a head that stays while the sheet scrolls.
-  // The sheet's title, if it is given, moves into that head. On a page inside a sheet, back takes the X one step back
+  // the one button in the top right corner, in a head that stays while the sheet scrolls; the sheet's title, if it is
+  // given, moves into that head. It is an X when it closes the card, and an arrow when it goes back a step
   function closeX(card, title, back) {
     var head = el('div', 'sheet-head');
     card.insertBefore(head, card.firstChild);
     if (title) head.appendChild(title);
     var x = button('btn icon close-x', head);
     x.setAttribute('data-act', 'close');
-    svg(x, icon('close', 22));
-    ariaLabel(x, back ? 'Back' : 'Close');
+    var returns = back || (sheet && sheet.back && !session); // in a match, closing does not lead back
+    svg(x, icon(returns ? 'left' : 'close', 22));
+    ariaLabel(x, returns ? 'Back' : 'Close');
     x.addEventListener('click', back || closeSheet);
     return x;
   }

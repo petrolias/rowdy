@@ -34,20 +34,33 @@
   // the n-th block of blocks.json: the little scenes show any three of them
   function block_(n, x, y, s) { return piece_(Engine.PIECES[(n - 1) % Engine.PIECES.length].id, x, y, s); }
 
-  // all the shapes of a choice, laid out in rows
   function blockSet(id) { return Engine.BLOCK_SETS.filter(function (set) { return set.id === id; })[0]; }
+
+  // a few blocks of a set, painted by the painter of the game. A set shows the shapes only it has
   function blocksPicture(id) {
-    var list = blockSet(id).blocks.map(function (code) { return Engine.PIECES[code - 1]; }), s = 13;
-    var out = '', x = 6, y = 6, row = 0;
-    list.forEach(function (p) {
-      var cells = Engine.cellsOf(p.id, 0), xs = cells.map(function (c) { return c[0]; }), ys = cells.map(function (c) { return c[1]; });
-      var w = (Math.max.apply(null, xs) - Math.min.apply(null, xs) + 1) * s, h = (Math.max.apply(null, ys) - Math.min.apply(null, ys) + 1) * s;
-      if (x + w > 214) { x = 6; y += row + 9; row = 0; }
-      out += piece_(p.id, x, y, s);
-      x += w + 10;
-      row = Math.max(row, h);
+    var plain = Engine.BLOCK_SETS[0].blocks, codes = blockSet(id).blocks;
+    var own = codes.filter(function (code) { return plain.indexOf(code) < 0; });
+    var dpr = window.devicePixelRatio || 1, S = Math.round(13 * dpr), gap = Math.round(S / 2);
+    var shapes = (own.length ? own : codes).slice(0, 3).map(function (code) {
+      var type = Engine.PIECES[code - 1].id, cells = Engine.cellsOf(type, 0);
+      var x = Math.min.apply(null, cells.map(function (c) { return c[0]; })), y = Math.min.apply(null, cells.map(function (c) { return c[1]; }));
+      cells = cells.map(function (c) { return [c[0] - x, c[1] - y]; });
+      return { code: code, cells: cells, eye: Engine.eyeCell(type),
+        w: 1 + Math.max.apply(null, cells.map(function (c) { return c[0]; })), h: 1 + Math.max.apply(null, cells.map(function (c) { return c[1]; })) };
     });
-    return svg_('0 0 220 ' + (list.length > 7 ? 112 : 70), out);
+    var out = document.createElement('canvas');
+    out.width = shapes.reduce(function (sum, p) { return sum + p.w * S + gap; }, -gap);
+    out.height = S * Math.max.apply(null, shapes.map(function (p) { return p.h; }));
+    var g = out.getContext('2d'), left = 0;
+    shapes.forEach(function (p) {
+      var has = function (cx, cy) { return p.cells.some(function (c) { return c[0] === cx && c[1] === cy; }); };
+      p.cells.forEach(function (c, i) {
+        var mask = (has(c[0], c[1] - 1) ? 1 : 0) | (has(c[0] + 1, c[1]) ? 2 : 0) | (has(c[0], c[1] + 1) ? 4 : 0) | (has(c[0] - 1, c[1]) ? 8 : 0);
+        g.drawImage(globalThis.RowdyGfx.piece(p.code, mask, i === p.eye ? 1 : 0, S, dpr), left + c[0] * S, Math.round((out.height - p.h * S) / 2) + c[1] * S);
+      });
+      left += p.w * S + gap;
+    });
+    return '<img alt="" width="' + Math.round(out.width / dpr) + '" src="' + out.toDataURL() + '">';
   }
 
   function window_(x, y, w, h) { return box_(x, y, w, h, '#E4F3EC', 3, 3); }

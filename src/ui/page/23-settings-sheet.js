@@ -48,6 +48,7 @@
     svg(lang, icon('globe', 22));
     el('b', 'tongue', lang).textContent = languageName();
     ariaLabel(lang, 'Language');
+    segment(card, 'Blocks', 'blocks', Engine.BLOCK_SETS.map(function (b) { return [b.id, b.name]; }), settings.blocks);
     onOff(card, 'Skills', 'skills', settings.skills);
     onOff(card, 'Landing shadow', 'ghost', settings.ghost);
     segment(card, 'Show what comes next', 'nexts', [[0, 'Nothing'], [1, 'Next one'], [2, 'Next two']], settings.nexts);
@@ -96,6 +97,7 @@
     else if (t.name === 'music') { settings.music = on; if (on) tasteMusic(currentPlace()); else if (Music) Music.stop(); }
     else if (t.name === 'kind') { settings.kind = t.value; chosen.kind = true; }
     else if (t.name === 'arr') settings.arr = t.value;
+    else if (t.name === 'blocks') settings.blocks = t.value;
     else if (t.name === 'ghost') settings.ghost = on;
     else if (t.name === 'skits') settings.skits = on;
     else if (t.name === 'skills') settings.skills = on;

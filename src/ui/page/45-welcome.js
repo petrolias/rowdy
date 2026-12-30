@@ -1,11 +1,4 @@
-/* the theme says hello: its pet crosses the screen when you choose it, a short welcome before the match, and company in the window while you get ready */
-
-  var HELLO = 2700, HELLO_TEST = window.__ROWDY_TEST__ && !window.__ROWDY_HELLO__; // the tests skip the welcome unless they ask for it
-
-  function picName(id) {
-    var found = PLACES.filter(function (s) { return s.id === id; })[0];
-    return found ? found.name : '';
-  }
+/* the theme's pet: it crosses the screen when you choose the theme, cheers in a match and keeps company in a waiting window */
 
   function crossing(box, id) {
     var pet = el('div', 'pet mv-' + Scenes.petMove(id), box);
@@ -29,7 +22,7 @@
     paradeEnd = setTimeout(function () { show(box, false); box.textContent = ''; if (picked) picked.classList.remove('yay'); }, 2600);
   }
 
-  /* ---------- the welcome ---------- */
+  /* ---------- the street dances ---------- */
 
   // everything drawn as one group stands on its feet and dances; what hangs in the air bobs
   function dance(svgEl) {
@@ -62,38 +55,6 @@
     crossing(box, session.place);
     clearTimeout(cheerEnd);
     cheerEnd = setTimeout(function () { box.textContent = ''; }, 2600);
-  }
-
-  function sayHello() {
-    if (HELLO_TEST || !Scenes || !Cast) return;
-    var box = $('hello'), id = session.place;
-    box.className = '';
-    box.style.setProperty('--beat', beatOf(id));
-    box.innerHTML = '<div class="hello-back">' + Scenes.backdrop(id) + '</div>';
-    crossing(box, id);
-    el('b', 'hello-name', box, picName(id));
-    var crew = el('div', 'hello-crew', box);
-    session.settings.cast.slice(0, session.settings.players).forEach(function (c, i) {
-      var one = el('div', 'face perform', crew);
-      one.setAttribute('data-move', c);
-      one.style.setProperty('--i', i);
-      one.innerHTML = '<svg viewBox="-6 -6 132 132">' + Cast.figure(c, 'happy') + '</svg>';
-    });
-    show(box, true);
-    if (!calm()) dance(box.querySelector('svg'));
-    ui.hello = ui.wall + (calm() ? 1300 : HELLO);
-    say(picName(id), true);
-  }
-
-  // over by itself, or as soon as anybody touches anything
-  function endHello(now) {
-    if (!ui.hello) return;
-    ui.hello = 0;
-    var box = $('hello');
-    if (session) session.input.flush();
-    if (now || calm()) { show(box, false); box.textContent = ''; return; }
-    box.classList.add('leave');
-    setTimeout(function () { if (!ui.hello) { show(box, false); box.textContent = ''; } }, 460);
   }
 
   /* ---------- company in the window until the match starts ---------- */

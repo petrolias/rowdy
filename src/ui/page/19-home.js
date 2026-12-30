@@ -7,7 +7,6 @@
   function shape(d, fill) { return '<path d="' + d + '" fill="' + fill + '" ' + INK_LINE + '/>'; }
 
   var HOME_PICS = {
-    quick: shape('M27 4 9 27h11l-2 17 21-25H27z', '#FFD93D'),
     tutorial: shape('M12 20v13q12 9 24 0V20', '#7EE0C0') + shape('M3 17 24 7l21 10-21 10z', '#4F7FD6') + shape('M42 19v13', 'none') +
       '<circle cx="42" cy="36" r="4" fill="#FFD93D" ' + INK_LINE + '/>',
     trophy: shape('M14 13H6q0 11 11 12M34 13h8q0 11-11 12', 'none') + shape('M13 7h22v13a11 11 0 0 1-22 0z', '#FFD93D') +
