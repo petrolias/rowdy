@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.29.8 | 2026-12-30 20:43 | v4.29.8 | #214 Drawing: split art.js into one file per job |
 | 4.29.7 | 2026-12-30 20:25 | v4.29.7 | #213 Screens: one file owns the state (screen, pause, questions) |
 | 4.29.6 | 2026-12-30 20:07 | v4.29.6 | #212 Screens: folders by subject, the load order written in files.mjs |
 | 4.29.5 | 2026-12-30 19:59 | v4.29.5 | #211 fix: Link Play notices a device that shows another match and repairs it |
