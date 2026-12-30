@@ -15,6 +15,14 @@ git config core.hooksPath .githooks   # once: checks before every commit
 ## Publishing
 The game is on Cloudflare Workers (it was on Vercel before). After a merge to `main`, a robot raises the version and Cloudflare builds and publishes that commit by itself; the throwaway `beta` branch has its own address, https://beta-rowdy-bricks.petroliaschristopher.workers.dev, and every other branch gets a preview address. Settings and details: [docs/agents/deploy.md](docs/agents/deploy.md).
 
+## Flags: try things
+A flag in the address shows something that players do not get. Examples:
+- [full sticker album](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAlbumFull=true)
+- [half full sticker album](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAlbumHalf=true)
+- [choice cards as a deck](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoCarouselDeck=true)
+
+All flags, each with its link: [FLAGS](docs/tech/FLAGS.md).
+
 ## Documents
 | File | For |
 |---|---|
