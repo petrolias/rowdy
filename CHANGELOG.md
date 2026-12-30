@@ -2,6 +2,12 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.29.0
+- The Capybara spa theme is gone from the list of themes. A player who had it chosen gets the usual theme.
+
+## 4.28.1
+- On Home, Tutorial, Best scores, Settings and Info are now in one row.
+
 ## 4.28.0
 - Link Play has two big picture buttons: a flag to start a game, friends and a plus to join one. Under them a code shows friends where to find the game: the website or Google Play.
 

@@ -98,7 +98,7 @@ await openBook('pets');
 await ctx.close();
 
 // the demo flags of the album: the address turns them on, and a made-up album saves nothing
-for (const [asked, least, most] of [['', 0, 0], ['?demoAlbumHalf=true', 10, 20], ['?demoAlbumFull=true', 32, 32], ['?demoAlbumEmpty=true', 0, 0]]) {
+for (const [asked, least, most] of [['', 0, 0], ['?demoAlbumHalf=true', 10, 20], ['?demoAlbumFull=true', 31, 31], ['?demoAlbumEmpty=true', 0, 0]]) {
   const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(root, 'build/index.html')).href + asked, keepCards: true });
   await page.locator('#openAlbum').click();
   await page.locator('.album [data-book="pets"]').click();
