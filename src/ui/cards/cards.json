@@ -10,7 +10,7 @@
       "layout": { "short": "carousel", "desktop": "carousel", "tablet": "carousel", "phone": "carousel" },
       "columns": { "short": 0, "desktop": 0, "tablet": 2, "phone": 1 },
       "style": "depth",
-      "order": ["race", "battle"],
+      "order": ["clock", "race", "battle"],
       "names": true,
       "arrows": true,
       "dots": true,

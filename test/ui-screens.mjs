@@ -142,7 +142,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.locator('#wayCpu').focus();
   for (let i = 0; i < 4; i++) await page.keyboard.press('Enter');
   const s = await state(page);
-  ok(s.screen === 'countdown' && s.settings.solo && s.settings.cpu === 'easy' && s.match.mode === 'race' && s.match.blocks === 'rowdy' && s.settings.theme === 'city', 'Enter, Enter, Enter plays the first choices ' + JSON.stringify([s.screen, s.match?.mode]));
+  ok(s.screen === 'countdown' && s.settings.solo && s.settings.cpu === 'easy' && s.match.mode === 'clock' && s.match.blocks === 'rowdy' && s.settings.theme === 'city', 'Enter, Enter, Enter plays the first choices ' + JSON.stringify([s.screen, s.match?.mode]));
   await page.reload(); await page.waitForTimeout(150);
   await page.click('#wayCpu'); await page.keyboard.press('Escape');
   ok(await shown(page, '#home'), 'Escape goes back');
@@ -162,7 +162,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 2, players: 3, mode: 'pranks', blocks: 'rowdy', rounds: 3, lives: 1, goodies: false, theme: 'xmas', easy: 'x' })));
   await page.reload(); await page.waitForTimeout(150);
   await toCards(page, { place: 'xmas' });
-  ok(await page.locator('[data-game=race]').getAttribute('aria-pressed') === 'true', 'an old game becomes the first one, Race');
+  ok(await page.locator('[data-game=clock]').getAttribute('aria-pressed') === 'true', 'an old game becomes the first one, Beat the clock');
   await page.click('#back'); await page.click('#back'); await page.click('#back');
   await page.click('#openSettings'); await looksRight(page, 'settings');
   await page.locator('input[name=kind][value=touch]').evaluate(e => e.click());

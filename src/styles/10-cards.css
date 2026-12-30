@@ -239,6 +239,9 @@
 }
 
 /* the numbers a game lets the players pick: a name and its buttons on one line */
-.choice { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 440px; margin: 0 auto; }
-.choice b { flex: 1; text-align: end; font: 400 18px/1.15 var(--display); }
-.choice .btn { min-width: 52px; min-height: 48px; padding: 4px 10px; }
+/* the buttons of a row stand in the middle, under the cards: the name on their left has as much room as the empty right side */
+.choice { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; max-width: 440px; margin: 0 auto; }
+.choice b, .choice::after { flex: 1 1 0; min-width: 0; }
+.choice::after { content: ''; }
+.choice b { text-align: end; font: 400 16px/1.15 var(--display); }
+.choice .btn { min-width: 48px; min-height: 48px; padding: 4px 8px; }
