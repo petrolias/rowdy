@@ -67,6 +67,10 @@
 .abc.held b { display: flex; }
 
 /* which game, which blocks */
+/* the last card fills the screen: Start at the bottom, the two questions in the middle of what is left */
+#step.step2 { flex: 1; }
+#step.step2 > :first-child, #step.step2 > .forward { margin-top: auto; }
+@media (min-height: 501px) { #step.step2 { padding-bottom: 16px; } } /* room for the version label */
 /* the normal cards (layout "grid" of src/ui/cards/cards.json): --cols a row */
 .games { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); max-width: 1000px; }
 .games b { font: 400 18px/1.15 var(--display); }

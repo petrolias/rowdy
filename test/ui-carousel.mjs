@@ -25,6 +25,13 @@ for (const [w, h] of [[390, 760], [820, 1180], [1280, 800], [740, 360]]) {
   ok(![first, second].includes(await middle(page)), tag + 'a swipe to the left brings the next one');
   ok(await page.locator('#sheet').isHidden(), tag + 'sliding explains no game');
   ok(await page.evaluate(() => document.getElementById('setup').scrollWidth <= innerWidth), tag + 'nothing wider than the screen');
+  const gap = await page.evaluate(() => {
+    const step = document.getElementById('step'), kids = step.children, last = kids[kids.length - 1].getBoundingClientRect(), first = kids[0].getBoundingClientRect();
+    const before = kids[kids.length - 2].getBoundingClientRect();
+    return { below: innerHeight - last.bottom, above: first.top - step.getBoundingClientRect().top, between: last.top - before.bottom };
+  });
+  ok(gap.below < 40, tag + 'Start is at the bottom ' + JSON.stringify(gap));
+  if (h > 500) ok(Math.abs(gap.above - (gap.between - 14)) < 4, tag + 'the carousels are in the middle ' + JSON.stringify(gap));
   ok(!errs.length, tag + errs);
   await ctx.close();
 }
