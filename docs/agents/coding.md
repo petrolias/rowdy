@@ -6,6 +6,7 @@
 
 ## Players
 - Children first: big pictures, few words, one question per screen, nothing scary, nothing to buy.
+- Pictures before words, wherever it can be done: a function is a picture button that does one clear thing. A word is added only when the picture cannot say it (a screen reader still gets a name).
 - No personal data, nothing loaded from other sites.
 - English is always first in the language list. Every visible word exists in every language.
 

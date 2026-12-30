@@ -8,6 +8,7 @@ Rowdy Bricks is a noisy apartment block. Every board is an open window, the piec
 - **Warm, cheeky, never mean.** Losing is funny. Nobody is hurt, scared or laughed at for who they are.
 - **Cute first.** Round shapes, big eyes, pink cheeks. A child should want to take every character home.
 - **One joke in every corner.** A sock in the treasure chest, a knight with a broom.
+- **Pictures before words.** Wherever it can be done, a picture says it and a button does one clear thing.
 - **Few words.** Short, friendly sentences a seven-year-old can read. No exclamation storms.
 
 ## Ten rules for every picture
