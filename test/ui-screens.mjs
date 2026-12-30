@@ -42,7 +42,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('[data-players="2"]');
   await page.click('#next');
   ok(await page.locator('[data-tab]').count() === 4 && await shown(page, '[data-place=tour]'), tag + ' four groups and Surprise');
-  for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await page.locator('[data-place]').count() > 1, tag + ' places in ' + g); ok(await inOrder(page), tag + ' A to Z in ' + g); await looksRight(page, tag + ' where ' + g); ok(await page.locator('.abc span').count() > 1, tag + ' letters in ' + g); }
+  for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await page.locator('[data-place]').count() > 1, tag + ' places in ' + g); ok(await inOrder(page), tag + ' A to Z in ' + g); ok(await page.locator('.places').evaluate(e => getComputedStyle(e).display) === 'grid', tag + ' places stay a grid in ' + g); await looksRight(page, tag + ' where ' + g); ok(await page.locator('.abc span').count() > 1, tag + ' letters in ' + g); }
   await page.click('[data-tab=countries]');
   await page.locator('.abc span', { hasText: /^N$/ }).click();
   ok(await page.evaluate(() => { const card = [...document.querySelectorAll('.places [data-place]:not([data-place=tour])')].find(c => c.textContent.startsWith('N')), r = card.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2 && document.querySelector('.abc').getBoundingClientRect().right > innerWidth - 20; }), tag + ' a letter on the right jumps to its first country');

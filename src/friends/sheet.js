@@ -115,7 +115,7 @@
     ariaLabel(box, text);
     box.innerHTML = markup;
     el('span', 'face', box).innerHTML = facePicture(settings.cast[0]);
-    var row = el('div', 'places', parent);
+    var row = el('div', 'homes', parent);
     Object.keys(WAY_ICONS).forEach(function (place) {
       var b = button('btn place' + (place === net.place ? ' ink' : ''), row);
       b.setAttribute('data-place', place);
