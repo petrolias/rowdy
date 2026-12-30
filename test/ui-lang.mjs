@@ -45,7 +45,7 @@ for (const [w, h, touch] of [[390, 700, true], [1280, 800, false], [844, 390, tr
     }
   }
   await pickLanguage('en');
-  ok(await R(() => document.querySelector('#waySolo b').textContent) === 'Solo', tag + 'back to English');
+  ok(await R(() => document.querySelector('#waySolo').getAttribute('aria-label')) === 'Solo', tag + 'back to English');
   if (codes.includes('ja')) { await pickLanguage('ja'); await page.reload(); ok(await R(() => document.documentElement.lang) === 'ja', tag + 'remembered'); }
   ok(!errs.length, tag + 'errors ' + errs.join(' / '));
   await ctx.close();
