@@ -46,7 +46,7 @@ Sources: <https://docs.crazygames.com/requirements/gameplay/>, <https://docs.cra
 Status: built by the `android-apk` workflow, not yet tested on a phone. The Android app is a Capacitor shell: `node build.mjs` makes `build/index.html`, and `cap sync` puts that page inside the APK. The game works without internet for one phone. A new version of the game needs a new APK. The project lives in `platforms-extra/android/`.
 The relay for "together" (phones on one Wi-Fi) is still the Cloudflare Worker. In the app, `src/friends/link.js` names it (`APP_RELAY`), and the guard in `tools/guard.mjs` allows only that name.
 
-To build the APK by hand (after #127 is merged): on GitHub, Actions, android-apk, Run workflow. When the run is green, download the APK from its Artifacts and install it on the phone (allow installs from this source). The APK is debug-signed for now.
+To build the APK and try it on a phone, follow the owner's steps in `platforms-extra/android/README.md`. The APK is debug-signed for now.
 
 The app holds the page inside the APK, so it needs no offline copy of its own; the web page gets one from `src/offline/` (issue #129). The store rules are below.
 
