@@ -12,8 +12,10 @@
     view.key = key;
     // keep the finger's place when the card is drawn again
     var at = box.contains(document.activeElement) ? document.activeElement.getAttribute('data-at') : null;
+    var was = box.querySelector('.places'), scrolled = was && was.getAttribute('data-group'), top = was ? was.scrollTop : 0;
     box.textContent = '';
     box.className = 'step' + step;
+    $('cards').classList.toggle('fixedtop', step === 1); // on Where? only the places scroll
     setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
     var dots = $('dots');
     dots.textContent = '';
@@ -21,6 +23,8 @@
     cards.forEach(function (c) { el('i', c === step ? 'on' : '', dots); });
     ariaLabel(dots, 'Question ' + (cards.indexOf(step) + 1) + ' of ' + cards.length);
     [whoCard, whereCard, lastCard][step](box);
+    var places = box.querySelector('.places');
+    if (places && places.getAttribute('data-group') === scrolled) places.scrollTop = top;
     if (at) {
       var again = box.querySelector('[data-at="' + at + '"]');
       if (again) again.focus({ preventScroll: true });
@@ -161,9 +165,7 @@
     applyLook();
     parade(id);
     tasteMusic(currentPlace());
-    var top = $('setup').scrollTop;
     renderSetup();
-    $('setup').scrollTop = top;
   }
 
   function whereCard(box) {
@@ -186,12 +188,13 @@
     surprise.classList.add('tour');
     hoverText(surprise, 'A new place every round');
     var tab = groups.filter(function (g) { return g.id === view.tab; })[0];
+    grid.setAttribute('data-group', tab.id);
     placesOf(tab).forEach(function (s) {
       var b = pick(grid, s.id, settings.theme === s.id, Scenes.picture(s.id), s.name, function () { choosePlace(s.id); });
       b.setAttribute('data-place', s.id);
     });
     forward(box, 'next', 'Next', function () { go(2); });
-    if (tab.abc) letterBar(box, grid, tab);
+    letterBar(box, grid, tab);
     tellModules('places');
   }
 
@@ -203,10 +206,10 @@
     return (c.localeCompare(bare, Lang.current(), { sensitivity: 'base' }) ? c : bare).toLocaleUpperCase(Lang.current());
   }
 
-  // down the right side: a tap or a slide on a letter brings its first country to the top,
+  // down the right side: a tap or a slide on a letter brings its first place to the top,
   // and the letter we are at is filled in, big beside the finger while it slides
   function letterBar(box, grid, group) {
-    var firsts = [], mine = [], cards = grid.querySelectorAll('.pick:not(.tour)'), setup = $('setup'), held = null, now = -1;
+    var firsts = [], mine = [], cards = grid.querySelectorAll('.pick:not(.tour)'), held = null, now = -1;
     placesOf(group).forEach(function (s, i) {
       var letter = letterOf(Lang.tr(s.name));
       if (!firsts.length || firsts[firsts.length - 1].letter !== letter) firsts.push({ letter: letter, card: cards[i] });
@@ -229,22 +232,22 @@
       marks[i].textContent = big.textContent = firsts[i].letter;
       big.style.top = (i + .5) / firsts.length * 100 + '%';
     }
-    // after a jump it is the letter asked for; after a scroll, that of the first country in sight
+    // after a jump it is the letter asked for; after a scroll, that of the first place in sight
     function follow() {
       if (!bar.isConnected) return;
-      if (held && Math.abs(setup.scrollTop - held.top) < 1) { show(held.i); return; }
+      if (held && Math.abs(grid.scrollTop - held.top) < 1) { show(held.i); return; }
       held = null;
-      var top = setup.getBoundingClientRect().top, i = 0;
+      var top = grid.getBoundingClientRect().top, i = 0;
       while (i < cards.length - 1 && cards[i].getBoundingClientRect().top + cards[i].offsetHeight / 2 < top) i++;
       show(mine[i]);
     }
-    setup.onscroll = follow;
+    grid.onscroll = follow;
     follow();
     function jump(e) {
       var r = bar.getBoundingClientRect(), i = Math.floor((e.clientY - r.top) / r.height * firsts.length);
       i = Math.max(0, Math.min(firsts.length - 1, i));
-      setup.scrollTop += firsts[i].card.getBoundingClientRect().top - setup.getBoundingClientRect().top - 8;
-      held = { i: i, top: setup.scrollTop };
+      grid.scrollTop += firsts[i].card.getBoundingClientRect().top - grid.getBoundingClientRect().top - 8;
+      held = { i: i, top: grid.scrollTop };
       show(i);
     }
     bar.addEventListener('pointerdown', function (e) { e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('held'); jump(e); });

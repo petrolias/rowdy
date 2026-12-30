@@ -42,15 +42,21 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('[data-players="2"]');
   await page.click('#next');
   ok(await page.locator('[data-tab]').count() === 4 && await shown(page, '[data-place=tour]'), tag + ' four groups and Surprise');
-  for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await page.locator('[data-place]').count() > 1, tag + ' places in ' + g); ok(await inOrder(page), tag + ' A to Z in ' + g); await looksRight(page, tag + ' where ' + g); }
+  for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await page.locator('[data-place]').count() > 1, tag + ' places in ' + g); ok(await inOrder(page), tag + ' A to Z in ' + g); await looksRight(page, tag + ' where ' + g); ok(await page.locator('.abc span').count() > 1, tag + ' letters in ' + g); }
   await page.click('[data-tab=countries]');
   await page.locator('.abc span', { hasText: /^N$/ }).click();
   ok(await page.evaluate(() => { const card = [...document.querySelectorAll('.places [data-place]:not([data-place=tour])')].find(c => c.textContent.startsWith('N')), r = card.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2 && document.querySelector('.abc').getBoundingClientRect().right > innerWidth - 20; }), tag + ' a letter on the right jumps to its first country');
   const at = () => page.locator('.abc span.on').textContent();
   ok(await at() === 'N', tag + ' the letter jumped to is marked');
-  await page.evaluate(() => { document.getElementById('setup').scrollTop = 0; });
+  await page.evaluate(() => { document.querySelector('.places').scrollTop = 0; });
   await page.waitForTimeout(100);
   ok(await at() === 'A', tag + ' scrolling moves the mark');
+  const tabsAt = () => page.locator('[data-tab=countries]').evaluate(e => e.getBoundingClientRect().top);
+  const before = await tabsAt();
+  await page.evaluate(() => { document.querySelector('.places').scrollTop = 1e4; });
+  ok(await tabsAt() === before && await page.evaluate(() => document.getElementById('setup').scrollTop === 0), tag + ' the top stays put while the places scroll');
+  await page.evaluate(() => { document.querySelector('.places').scrollTop = 0; });
+  ok(await page.evaluate(() => [...document.querySelectorAll('.places .pick .pic')].every(p => p.offsetHeight > p.offsetWidth / 2)), tag + ' no picture is squeezed');
   const box = await page.locator('.abc').boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + 4); await page.mouse.down();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height - 4, { steps: 4 });
