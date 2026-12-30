@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.29.0 | 2026-12-30 12:01 | v4.29.0 | #199 feat: remove the Capybara spa theme |
 | 4.28.1 | 2026-12-30 11:47 | v4.28.1 | #200 fix: Tutorial and the three small buttons in one row on Home |
 | 4.28.0 | 2026-12-30 11:19 | v4.28.0 | #195 feat: picture buttons and a code of the game's address on Link Play |
 | 4.27.0 | 2026-12-30 11:10 | v4.27.0 | #194 feat: pick the time, start and finish of Race on its card |
