@@ -97,7 +97,7 @@ Home has big picture cards, the ways to play and, with them, the album (a card s
 Then come the other cards, with big pictures and a Back button:
 1. **Who plays?** (the table above)
 2. **Where?** The theme, in groups. A tap marks it and **Next** goes on.
-3. **Which game?** The last card: the game (Battle, Beat the clock, Hot potato, Race and Together for two to four people and against the computer; Solo has only Alone, shown on the same card), under it the numbers a game lets the players pick (Race), a label that says which blocks will fall (a tap on it opens Settings) and **Start now**. A tap only marks; only Start starts.
+3. **Which game?** The last card: the game (Battle, Beat the clock, Hot potato, Race and Together for two to four people and against the computer; Solo has only Alone, shown on the same card), under it the numbers a game lets the players pick (Race), and **Start now**. A tap only marks; only Start starts.
 
 After Start, and after Quick play, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked. Which blocks fall (Bricks or Rowdy; Rowdy on a first visit) and the rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.
 

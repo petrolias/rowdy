@@ -32,6 +32,7 @@ export async function toCards(page, c = {}) {
     try { kept = JSON.parse(localStorage.getItem('rowdy.v1')) || {}; } catch { /* broken storage: the first choices */ }
     return Object.assign({ solo: true, cpu: 'easy' }, kept);
   });
+  if (c.blocks) await setBlocks(page, c.blocks); // chosen in Settings, on the first page
   const one = c.players ? c.players === 1 : now.solo;
   await page.locator(one ? (now.cpu === 'none' ? '#waySolo' : '#wayCpu') : '#wayParty').click();
   if (c.players > 1) await page.locator(`[data-players="${c.players}"]`).click();
@@ -47,12 +48,11 @@ export async function toCards(page, c = {}) {
   // Solo has one game, already marked
   if (c.game || !await page.locator('#step [data-game="solo"]').count()) await page.locator(`[data-game="${c.game || 'battle'}"]`).click();
   if (!c.blocks) return;
-  await setBlocks(page, c.blocks);
   await page.locator('#start').click();
 }
-// which blocks fall is chosen in Settings; the label on the last card leads there
+// which blocks fall is chosen in Settings
 export async function setBlocks(page, id) {
-  await page.locator('#blocksNote').click();
+  await page.locator('#openSettings').click();
   await page.locator(`input[name=blocks][value="${id}"]`).evaluate(e => e.click());
   await page.locator('#sheetCard [data-act=close]').click();
 }

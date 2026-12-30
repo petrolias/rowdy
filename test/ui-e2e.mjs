@@ -629,15 +629,16 @@ for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touc
   await ctx.close();
 }
 
-// Blocks: chosen on the last card, reaches the match, survives reload; old pads become the default
+// Blocks: chosen in Settings, reaches the match, survives reload; old pads become the default
 {
   const { ctx, page, errs } = await open(b, 390, 700, { touch: true });
-  await toCards(page, { game: 'clock' });
-  ok((await page.locator('#blocksNote').textContent()).includes('Rowdy'), 'blocks default');
-  await page.screenshot({ path: root + 'shots/v3-setup-390x700.png' });
+  const marked = () => page.evaluate(() => window.__rowdy.state().settings.blocks);
+  ok(await marked() === 'rowdy', 'blocks default');
   await setBlocks(page, 'bricks');
-  ok((await page.locator('#blocksNote').textContent()).includes('Bricks'), 'the label follows Settings');
+  ok(await marked() === 'bricks', 'Settings changes the blocks');
   await setBlocks(page, 'rowdy');
+  await toCards(page, { game: 'clock' });
+  await page.screenshot({ path: root + 'shots/v3-setup-390x700.png' });
   await page.locator('#start').tap();
   ok((await st(page)).match.blocks === 'rowdy', 'all blocks reach the match');
   await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('rowdy.v1')); d.pads = Array(4).fill({ side: 'right', near: 'item', top: 'slam', mid: 'down', big: 'turn' }); localStorage.setItem('rowdy.v1', JSON.stringify(d)); });

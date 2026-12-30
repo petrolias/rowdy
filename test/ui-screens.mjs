@@ -62,7 +62,6 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await looksRight(page, tag + ' game');
   await page.click('[data-game=coop]');
   await looksRight(page, tag + ' blocks');
-  ok(await page.locator('#blocksNote').textContent() === 'Blocks:Rowdy', tag + ' the label says which blocks fall');
   await page.click('#back'); await page.click('#back');
   await page.click('[data-players="3"]'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
   ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, tag + ' Together with three');
@@ -86,7 +85,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 { // one person with no computer plays only Alone; Together for four
   const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
   await page.click('#waySolo'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
-  ok(await page.locator('[data-game]').count() === 1 && await page.locator('#blocksNote').count() === 1 &&
+  ok(await page.locator('[data-game]').count() === 1 && await page.locator('#start').count() === 1 &&
     await page.locator('#start').count() === 1 && await page.locator('#dots i').count() === 3, 'Solo gets the same card, with its one game');
   await page.click('#back');
   ok(await page.locator('[data-place=tour]').count() === 1, 'Back from the last card goes to the places');
@@ -214,7 +213,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   ok(await shown(page, '.card.how') && await page.locator('#sheetTitle').textContent() === 'Beat the clock', tag + ' first time card');
   await looksRight(page, tag + ' first time');
   await page.click('.card.how [data-act=close]');
-  ok(await shown(page, '#blocksNote'), tag + ' closing the first time card leads back to the card');
+  ok(await shown(page, '#start'), tag + ' closing the first time card leads back to the card');
   await page.click('#back'); await page.click('#next'); await page.click('[data-game=clock]');
   ok(!(await shown(page, '#sheet')), tag + ' only the first time');
   ok(!errs.length, tag + ' errors ' + errs);

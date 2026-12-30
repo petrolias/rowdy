@@ -294,15 +294,6 @@
     choiceRows(box, now, redraw);
   }
 
-  // which blocks are dealt is chosen in Settings; the cards only say which
-  function blocksLabel(tag, parent) {
-    var set = blockSet(settings.blocks), node = el(tag, tag === 'button' ? 'btn blocks-note' : 'blocks-note', parent);
-    el('span', '', node, 'Blocks');
-    el('span', '', node, ':');
-    el('b', '', node, set.name);
-    return node;
-  }
-
   // one game or many, it is the same card
   function lastCard(box) {
     matchPicks(box, gamesNow(), renderSetup, function (id) {
@@ -310,11 +301,6 @@
       renderSetup();
       if (first) openHowCard(id);
     });
-    var note = blocksLabel('button', box);
-    note.type = 'button';
-    note.id = 'blocksNote';
-    note.setAttribute('data-at', 'blocks');
-    note.addEventListener('click', function () { Sound.unlock(); openSettings(); sheet.opener = note; });
     forward(box, 'start', 'Start now', function () {
       // a game that was marked already and never tapped is explained before its first start
       if (takeGame(settings.mode)) openHowCard(settings.mode, playNow); else playNow();
