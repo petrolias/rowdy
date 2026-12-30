@@ -85,7 +85,7 @@ Everything is made for this game and is drawn or composed in code.
 | Characters, three moods each | `src/characters/*/character.js` | `art/characters/*.svg` |
 | Themes: street, backdrop, card, winner, pet | `src/themes/*/theme.js` | `art/places/*.svg` |
 | Colours | `src/themes`, `src/characters` | `art/colours.json` |
-| Blocks and icons | `src/graphics`, `src/drawing/art.js`, `src/skills/*/look.js` | |
+| Blocks and icons | `src/graphics`, `src/drawing`, `src/skills/*/look.js` | |
 | Tunes | `src/themes/*/music.js` | |
 | Sound effects | `src/core/sound.js`, `look.js` of skills and mechanics | |
 | Fonts: Gasoek One, Atkinson Hyperlegible | SIL Open Font License 1.1 | `src/styles/00-fonts.css` |

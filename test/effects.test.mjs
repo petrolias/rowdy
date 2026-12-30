@@ -34,7 +34,7 @@ test('the registry answers nothing for an unknown id', () => {
 
 test('effects are loaded before the drawings and the page, and their looks with the styles', () => {
   const at = scripts.indexOf('effects/rowSlide.js');
-  assert.ok(at > scripts.indexOf('effects/_kit.js') && at < scripts.indexOf('drawing/art.js'));
+  assert.ok(at > scripts.indexOf('effects/_kit.js') && at < scripts.indexOf('drawing/base.js'));
   assert.ok(styles.includes('effects/boardShake.css'));
   assert.ok(styles.indexOf('effects/boardShake.css') < styles.indexOf('friends/friends.css'));
 });
@@ -95,7 +95,7 @@ test('the page starts the shake through the effect, not through its own code', (
 });
 
 test('the drawing gets the row slide from the effect', () => {
-  const art = read('drawing/art.js');
+  const art = read('drawing/board.js');
   assert.match(art, /Fx\.get\('rowSlide'\)\.cells\(prog, i, COLS, reduced\)/);
   assert.doesNotMatch(art, /dir \* slide/);
 });

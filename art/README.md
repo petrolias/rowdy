@@ -161,4 +161,4 @@ All drawings and tunes are our own and are written as code. This page is made by
 ## Sounds and colours
 
 - Sound effects are made by code in [sound.js](../src/core/sound.js); tunes are played by [music.js](../src/core/music.js).
-- Colours of every character and theme: [colours.json](colours.json). Blocks: [blocks.json](../src/blocks/blocks.json), painted by [graphics](../src/graphics/blocks/piece.js). Icons: [art.js](../src/drawing/art.js).
+- Colours of every character and theme: [colours.json](colours.json). Blocks: [blocks.json](../src/blocks/blocks.json), painted by [graphics](../src/graphics/blocks/piece.js). Icons: [icons.js](../src/drawing/icons.js).

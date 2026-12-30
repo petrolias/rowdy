@@ -52,7 +52,7 @@ The album has its own page of looks: [the album's design](../../src/modules/albu
 - Effects are short and round: wood, bells, soft thuds. Nothing shrill, no failure buzzers.
 
 ## Where it is kept
-Drawings are code: `src/characters`, `src/themes`, `src/graphics`, `src/drawing/art.js` and the `look.js` of skills, modes and mechanics. `node tools/export-art.mjs` writes them as SVG with a colour list to `art/`; run it after changing drawings. See a theme with `node test/theme-shot.mjs <id> out.png`.
+Drawings are code: `src/characters`, `src/themes`, `src/graphics`, `src/drawing` and the `look.js` of skills, modes and mechanics. `node tools/export-art.mjs` writes them as SVG with a colour list to `art/`; run it after changing drawings. See a theme with `node test/theme-shot.mjs <id> out.png`.
 
 ## Details of the first theme, City block
 | Role | Hex |
