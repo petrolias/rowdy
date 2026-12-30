@@ -93,7 +93,6 @@
     window.addEventListener('keydown', function (e) {
       if (e.code === 'Escape' && ui.screen === 'setup' && !sheet && view.step >= 0) { e.preventDefault(); go(view.step - 1); }
     });
-    document.addEventListener('fullscreenchange', renderTools);
   }
 
   // called whenever something on Home or on the cards may have changed
@@ -107,7 +106,6 @@
       if (changed('facade', look)) $('facade').innerHTML = Art.facade(settings.players);
       if (changed('ways', settings.cast.join())) drawWays();
     } else renderCard();
-    renderPadNote();
     renderTools();
   }
 

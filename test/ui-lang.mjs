@@ -9,16 +9,16 @@ await Promise.all([[390, 700, true], [1280, 800, false], [844, 390, true]].map(a
   const R = (f, a) => page.evaluate(f, a), tag = `${w}x${h} `;
   const codes = await R(() => RowdyLang.list().map(l => l.code));
   const english = await R(() => document.querySelector('#setup').innerText);
-  const pickLanguage = async (code) => { await page.locator('#openSettings').click(); await page.locator('#openLanguages').click(); await page.locator(`[data-lang="${code}"]`).click(); await page.locator('#sheetCard [data-act=close]').click(); };
+  const pickLanguage = async (code) => { await page.locator('#openSettings').click(); await page.locator('#sheetCard [data-act=languages]').click(); await page.locator(`[data-lang="${code}"]`).click(); await page.locator('#sheetCard [data-act=close]').click(); };
   // every view before a match: nothing may stick out
   const views = () => R(() => { const root = document.querySelector('#sheet:not([hidden]) .card') || document.querySelector('#setup'), W = innerWidth, bad = [];
     if (root.scrollWidth > root.clientWidth + 1) bad.push('wider than the screen');
     // a card at the side of a carousel is cut at the edge on purpose; its name must still fit the card
     const aside = e => !!e.closest('.carousel .pick[aria-pressed=false], .carousel .pick.holds:has(> [aria-pressed=false])');
-    for (const e of root.querySelectorAll('.seg span:not(.svg), .btn, legend, .easy > span, .pick b, h3, .how-line, .note, p, h1, h2')) if (e.offsetWidth && (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline' || !aside(e) && e.getBoundingClientRect().right > W + 1)) bad.push(e.textContent.slice(0, 30));
+    for (const e of root.querySelectorAll('.btn, .btn.tile b, .easy > span, .pick b, h3, .how-line, .note, p, h1, h2')) if (e.offsetWidth && (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline' || !aside(e) && e.getBoundingClientRect().right > W + 1)) bad.push(e.textContent.slice(0, 30));
     return bad; });
   for (const code of codes) {
-    await page.locator('#openSettings').click(); await page.locator('#openLanguages').click();
+    await page.locator('#openSettings').click(); await page.locator('#sheetCard [data-act=languages]').click();
     ok(await R(() => document.querySelector('.tongues button').textContent) === 'English', tag + code + ' English comes first');
     await page.locator(`[data-lang="${code}"]`).click();
     ok(await R(() => document.documentElement.lang) === code, tag + code + ' chosen');

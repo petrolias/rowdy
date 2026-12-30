@@ -43,11 +43,8 @@
     if (typeof data.ghost === 'boolean') settings.ghost = data.ghost;
     if (typeof data.music === 'boolean') settings.music = data.music;
     if (typeof data.lang === 'string') settings.lang = data.lang;
-    if (typeof data.skits === 'boolean') settings.skits = data.skits;
     if (data.padMaps) settings.padMaps = Input.cleanPadMaps(data.padMaps);
     if (data.padSeats) settings.padSeats = Input.cleanPadSeats(data.padSeats);
-    if ([0, 1, 2].indexOf(data.nexts) >= 0) settings.nexts = data.nexts;
-    if (typeof data.skills === 'boolean') settings.skills = data.skills;
     if (data.choices && typeof data.choices === 'object') settings.choices = copy(data.choices); // the engine ignores what it does not offer
     if (Array.isArray(data.seen)) settings.seen = data.seen.filter(function (id) { return typeof id === 'string'; });
     if (validCast(data.cast)) settings.cast = data.cast.slice();

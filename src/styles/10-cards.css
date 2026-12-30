@@ -120,11 +120,45 @@
 .card.settings, .card.info { max-width: 460px; }
 #sheetCard .btn { min-height: 48px; }
 #sheetCard .btn.icon { min-width: 52px; }
-.settings fieldset { margin-top: 12px; }
-.settings .seg span:not(.svg) { font-size: 14px; line-height: 1.15; }
-.hands { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.hands .easy { flex: 1; min-width: 130px; }
-.hands .easy b { font-weight: 700; }
+/* the menu of picture buttons: in Settings and in the pause */
+.card.settings, .card.menu { max-width: 360px; }
+.card h2.pic { display: flex; justify-content: center; line-height: 0; }
+.tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.btn.tile {
+  position: relative; flex: 0 1 calc((100% - 20px) / 3); flex-direction: column; gap: 3px;
+  min-width: 0; min-height: 80px; padding: 4px 2px; font-size: 13px; line-height: 1.1;
+}
+.btn.tile b { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+/* switched off: the picture is crossed out */
+.btn.tile.off::after {
+  content: ""; position: absolute; left: calc(50% - 30px); top: 26px; width: 60px; height: 5px;
+  background: var(--button-ink); border: 2px solid var(--button); border-radius: 4px; transform: rotate(-45deg);
+}
+.btn.tile[data-lefty] { flex-basis: 44%; }
+.tiles.top3 .btn.tile { flex-basis: calc((100% - 10px) / 2); }
+.tiles.top3 .btn.play { flex-basis: 100%; min-height: 84px; }
+.tiles.top3 + .tiles { border-top: 3px solid var(--ink); padding-top: 12px; }
+/* a low screen: smaller buttons, more in a row */
+@media (max-height: 640px) {
+  .tiles { gap: 8px; margin-top: 8px; }
+  .btn.tile { min-height: 58px; font-size: 12px; }
+  .btn.tile.off::after { top: 18px; }
+  .tiles.top3 .btn.play { min-height: 58px; }
+}
+@media (max-height: 520px) {
+  .card.settings, .card.menu { max-width: 540px; }
+  .btn.tile { flex-basis: calc((100% - 32px) / 5); }
+  .tiles.top3 .btn.play { flex-basis: 40%; }
+  .tiles.top3 .btn.tile:not(.play) { flex-basis: calc(30% - 8px); }
+  .btn.tile[data-lefty] { flex-basis: 28%; }
+}
+@media (max-height: 360px) {
+  .tiles { gap: 6px; margin-top: 6px; }
+  .btn.tile { min-height: 50px; gap: 1px; }
+  .btn.tile svg { width: 28px; height: 28px; }
+  .btn.tile.play svg { width: 40px; height: 40px; }
+  .btn.tile.off::after { top: 14px; }
+}
 .troupe { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
 .performer { min-width: 0; min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer; }
 .performer .face { position: relative; }

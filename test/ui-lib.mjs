@@ -40,7 +40,6 @@ export async function toCards(page, c = {}) {
     try { kept = JSON.parse(localStorage.getItem('rowdy.v1')) || {}; } catch { /* broken storage: the first choices */ }
     return Object.assign({ solo: true, cpu: 'easy' }, kept);
   });
-  if (c.blocks) await setBlocks(page, c.blocks); // chosen in Settings, on the first page
   const one = c.players ? c.players === 1 : now.solo;
   await page.locator(one ? (now.cpu === 'none' ? '#waySolo' : '#wayCpu') : '#wayParty').click();
   if (c.players > 1) await page.locator(`[data-players="${c.players}"]`).click();
@@ -56,6 +55,7 @@ export async function toCards(page, c = {}) {
   // Solo has one game, already marked
   if (c.game || !await page.locator('#step [data-game="solo"]').count()) await choose(page, 'game', c.game || 'battle');
   if (!c.blocks) return;
+  await choose(page, 'blocks', c.blocks); // chosen on the same card as the game
   await page.locator('#start').click();
 }
 // the shortest way from Home to a match with the saved choices
@@ -67,12 +67,16 @@ export async function startSaved(page) {
   await page.locator('#start').click();
   if (await page.locator('#sheetCard.how').isVisible()) await page.locator('#sheetCard.how .close-x').click();
 }
-// which blocks fall is chosen in Settings
-export async function setBlocks(page, id) {
-  await page.locator('#openSettings').click();
-  await page.locator(`input[name=blocks][value="${id}"]`).evaluate(e => e.click());
-  await page.locator('#sheetCard [data-act=close]').click();
+// opens Settings and its Controls page, does what is asked there, and closes both. how: 'click', 'tap' or 'evaluate'
+export async function inControls(page, fn, how = 'click') {
+  const press = sel => how === 'evaluate' ? page.locator(sel).evaluate(e => e.click()) : page.locator(sel)[how]();
+  await press('#openSettings');
+  await press('#sheetCard [data-act=controls]');
+  await fn(press);
+  await press('#sheetCard [data-act=close]'); // back to Settings
+  await press('#sheetCard [data-act=close]');
 }
+export const setKind = (page, kind, how) => inControls(page, press => press(`#sheetCard [data-kind=${kind}]`), how);
 // instead of sleeping until the CSS animations are over: end them now. Endless ones go on.
 export const finishAnimations = (page) => page.evaluate(() => new Promise(done => requestAnimationFrame(() => {
   for (const a of document.getAnimations()) { try { a.finish(); } catch { /* endless */ } }

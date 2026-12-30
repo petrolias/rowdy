@@ -1,5 +1,5 @@
 // Game controllers (a mocked navigator.getGamepads), the left-handed choice and the funny scenes. node test/ui-pads.mjs
-import { chromium, open } from './ui-lib.mjs';
+import { chromium, open, inControls } from './ui-lib.mjs';
 import { toCards } from './ui-lib.mjs';
 let bad = 0, good = 0;
 const ok = (v, what) => { if (v) good++; else { bad++; console.log('FAIL', what); } };
@@ -41,9 +41,10 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
 {
   const o = await fresh(1280, 800), { page, errs } = o;
   await o.plug(0, 1);
-  await page.locator('#openSettings').click();
-  ok((await page.locator('#padNote').textContent()).startsWith('2 controllers'), 'settings note counts controllers');
-  await page.locator('#sheetCard [data-act=close]').click();
+  await page.locator('#openSettings').click(); await page.locator('#sheetCard [data-act=controls]').click();
+  await page.locator('#sheetCard [data-act=controllers]').click();
+  ok(!(await page.locator('#sheetCard .padpick').allTextContents()).join().includes('not connected'), 'both controllers are seen');
+  for (let n = 0; n < 3; n++) await page.locator('#sheetCard [data-act=close]').click();
   await page.locator('#openSettings').blur();
   await page.locator('#wayParty').click(); await page.locator('[data-players="2"]').click(); await page.locator('#back').click();
   await page.evaluate(() => window.__rowdy.manual(true));
@@ -103,10 +104,11 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
 
   // the sheet from the pause menu
   await o.plug(0, 1);
-  await page.locator('#panel [data-act=controllers]').click();
+  await page.locator('#panel [data-act=controls]').click();
+  await page.locator('#sheetCard [data-act=controllers]').click();
   ok(await page.locator('#sheetCard.controllers').isVisible(), 'sheet opens from pause');
-  await page.locator('#sheetCard [data-act=close]').click();
-  ok((await o.st()).paused && await page.locator('#panel [data-act=controllers]').isVisible(), 'sheet closes back to pause');
+  await page.locator('#sheetCard [data-act=close]').click(); await page.locator('#sheetCard [data-act=close]').click();
+  ok((await o.st()).paused && await page.locator('#panel [data-act=controls]').isVisible(), 'sheet closes back to pause');
   ok(!errs.length, 'errors ' + errs.join(' / '));
   await o.ctx.close();
 }
@@ -114,7 +116,11 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
 /* ---------- rebinding and seats ---------- */
 {
   const o = await fresh(1280, 800), { page, errs } = o;
-  const open_ = async () => { if (!await page.locator('#openControllers').isVisible()) await page.locator('#openSettings').click(); await page.locator('#openControllers').click(); };
+  const open_ = async () => {
+    if (!await page.locator('#sheet').isVisible()) await page.locator('#openSettings').click();
+    if (await page.locator('#sheetCard [data-act=controls]').count()) await page.locator('#sheetCard [data-act=controls]').click();
+    await page.locator('#sheetCard [data-act=controllers]').click();
+  };
   const bind = (at) => page.locator(`[data-padbind="${at}"]`);
   const text = async (at) => (await bind(at).locator('b').textContent());
   await page.locator('#wayParty').click(); await page.locator('[data-players="2"]').click(); await page.locator('#back').click();
@@ -129,8 +135,7 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
   ok((await o.st()).settings.padMaps[0].LEFT === 15, 'Start not saved');
   await o.tap(1, 5);
   ok((await o.st()).settings.padMaps[0].LEFT === 15, 'the other controller cannot set it');
-  await page.keyboard.press('Escape');
-  await page.keyboard.press('Escape');
+  for (let n = 0; n < 3; n++) await page.keyboard.press('Escape');
   await page.reload(); await page.waitForTimeout(150); await o.plug(0, 1);
   const m = (await o.st()).settings.padMaps;
   ok(m && m[0].LEFT === 15 && m[0].RIGHT === 4, 'survives reload ' + JSON.stringify(m && m[0]));
@@ -149,7 +154,9 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
   await page.locator('[data-pad="0"]').click();
   ok((await page.locator('[data-pad="0"]').textContent()) === 'Controller 2' && (await page.locator('[data-pad="1"]').textContent()) === 'Controller 1', 'cycling swaps');
   await page.locator('#sheetCard [data-act=close]').click();
-  ok(await page.locator('#sheetCard [data-act=close]').isVisible(), 'controllers leads back to Settings');
+  ok(await page.locator('#sheetCard [data-act=controllers]').isVisible(), 'controllers leads back to Controls');
+  await page.locator('#sheetCard [data-act=close]').click();
+  ok(await page.locator('#sheetCard [data-act=controls]').isVisible(), 'Controls leads back to Settings');
   await page.locator('#sheetCard [data-act=close]').click();
   await o.playing(KEYS);
   a = await o.xs();
@@ -194,18 +201,19 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
     return x('left') > x('turn') ? 'right' : 'left';
   }));
   await page.evaluate(() => window.__rowdy.manual(true));
-  const settings = async (fn) => { await page.locator('#openSettings').tap(); await fn(); await page.locator('#sheetCard [data-act=close]').tap(); };
+  const settings = (fn) => inControls(page, fn, 'tap');
   const play = async () => { await toCards(page, { blocks: 'bricks' }); await o.tick(2); };
   const home = async () => { await page.locator('#bar .back').tap(); if (await page.locator('#panel [data-act=yes]').isVisible()) await page.locator('#panel [data-act=yes]').tap(); };
-  await settings(() => page.locator('input[name=kind][value=touch]').evaluate((e) => e.click()));
+  await settings((press) => press('#sheetCard [data-kind=touch]'));
   await page.locator('#wayParty').tap(); await page.locator('[data-players="2"]').tap(); await page.locator('#back').tap();
   await play();
   ok((await sides()).join() === 'left,left', 'arrows start on the left ' + await sides());
   await home();
-  await settings(() => page.locator('input[name=lefty][value="1"]').evaluate((e) => e.click()));
+  await settings((press) => press('#sheetCard [data-lefty="1"]'));
   await page.reload(); await page.waitForTimeout(150);
   if ((await o.st()).screen !== 'setup') await home();
-  await settings(async () => ok(await page.locator('input[name=lefty][value="1"]').isChecked() && !await page.locator('input[name=lefty][value="0"]').isChecked(), 'left-handed persists'));
+  const pressed = (p) => page.locator(`#sheetCard [data-lefty="${p}"]`).getAttribute('aria-pressed');
+  await settings(async () => ok(await pressed(1) === 'true' && await pressed(0) === 'false', 'left-handed persists'));
   await page.evaluate(() => window.__rowdy.manual(true));
   await play();
   ok((await sides()).join() === 'left,right', 'only that player mirrors ' + await sides());
@@ -329,11 +337,6 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true]]) {
   await through(o);
   ok(!await skitOn(o), tag + ' reduced motion scene ends');
 
-  // off
-  await go({ ...three, skits: false }); await sink(o, 1); await o.tick(40);
-  ok(!await skitOn(o) && (await o.st()).match.players[1].alive === false, tag + ' skits off: somebody out, no scene');
-  await go({ skits: false }); await sink(o, 1); await o.tick(40);
-  ok(!await skitOn(o) && await page.locator('#panel [data-act=rematch]').isVisible(), tag + ' skits off: match end at once');
   ok(!errs.length, tag + ' errors ' + errs.join(' / '));
   await o.ctx.close();
 }

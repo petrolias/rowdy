@@ -39,7 +39,6 @@
       });
       pads.list = ids;
       if (lost && session && !ui.paused && (ui.screen === 'play' || ui.screen === 'countdown')) pause('user');
-      if (ui.screen === 'setup') renderPadNote();
       if (sheet && sheet.type === 'controllers') { sheet.wait = null; renderControllers(); }
     }
     var maps = list.length ? Input.cleanPadMaps(settings.padMaps) : null;
@@ -72,13 +71,6 @@
     else if (ui.screen === 'matchEnd') rematch();
     else if (ui.paused) resume();
     else pause('user');
-  }
-
-  function renderPadNote() {
-    var n = pads.list.length;
-    if (!$('padNote')) return; // it lives in Settings
-    setText($('padNote'), n ? (n === 1 ? '1 controller is' : n + ' controllers are') + ' connected. Start begins the game and pauses it.' :
-      'Controllers work too. Plug one in or pair it, then press any button on it.');
   }
 
   function openControllers(opener) {

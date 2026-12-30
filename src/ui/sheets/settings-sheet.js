@@ -1,111 +1,119 @@
-/* Settings: everything that is chosen rarely, on one sheet */
+/* the one menu of picture buttons, the same from Home and in the pause, and the page about controls */
 
-  /* ================= settings ================= */
+  /* ================= the menu ================= */
 
-  function segment(card, title, name, options, value) {
-    var set = el('fieldset', '', card);
-    el('legend', '', set, title);
-    var row = el('div', 'seg', set);
-    options.forEach(function (o) {
-      var label = el('label', '', row);
-      var input = el('input', '', label);
-      input.type = 'radio'; input.name = name; input.value = String(o[0]);
-      input.checked = String(value) === String(o[0]);
-      el('span', '', label, o[1]);
-    });
-    return set;
+  // one button: a picture with a small word under it. on: true or false when it is chosen or switched on, or not.
+  // A switch that is off is crossed out; one choice among others (pick) is not
+  function tile(box, act, pic, word, fn, on, pick) {
+    var b = button('btn tile' + (on ? ' ink' : '') + (on === false && !pick ? ' off' : ''), box);
+    b.setAttribute('data-act', act);
+    if (on !== undefined) b.setAttribute('aria-pressed', String(on));
+    svg(b, pic);
+    el('b', '', b, word);
+    // a finger on the stage sends no click. Over a sheet it does, and a press answered sooner would let
+    // that click fall through to whatever the next page shows under the finger
+    if ($('stage').contains(box)) onPress(b, function () { fn(b); });
+    else b.addEventListener('click', function () { fn(b); });
+    return b;
   }
 
-  function onOff(card, title, name, on) { segment(card, title, name, [['on', 'On'], ['off', 'Off']], on ? 'on' : 'off'); }
+  // after(act): draws the place that holds the menu again, once a choice has changed
+  function menuTiles(card, after) {
+    var box = el('div', 'tiles', card);
+    tile(box, 'sound', icon(settings.muted ? 'mute' : 'sound', 36), 'Sound', function () { toggleSound(); after('sound'); }, !settings.muted);
+    tile(box, 'music', icon('music', 36), 'Music', function () { toggleMusic(); after('music'); }, settings.music);
+    tile(box, 'ghost', icon('shadow', 36), 'Shadow', function () { settings.ghost = !settings.ghost; saveSettings(); after('ghost'); }, settings.ghost);
+    tile(box, 'controls', icon('pad', 36), 'Controls', openControls);
+    var lang = tile(box, 'languages', icon('globe', 36), '', openLanguages);
+    el('b', 'tongue', lang).textContent = languageName();
+    ariaLabel(lang, 'Language');
+  }
 
-  function opensSheet(card, id, words_, fn) {
-    var b = button('btn wide', card, words_);
-    b.id = id;
-    b.addEventListener('click', function () { fn(b); });
-    return b;
+  // a heading that is a picture; a screen reader hears the word
+  function picTitle(card, name, word) {
+    var h = el('h2', 'pic', card);
+    h.id = 'sheetTitle';
+    svg(h, icon(name, 34));
+    el('span', 'sr', h, word);
+    return h;
   }
 
   // focusAt: the sheet we are coming back from
   function openSettings(focusAt) {
     openSheet({ type: 'settings', opener: $('openSettings') });
-    renderSettings();
-    var back = { keys: 'openKeys', controllers: 'openControllers', pads: 'openPads', languages: 'openLanguages' }[focusAt];
-    ($(back) || $('sheetCard').querySelector('.close-x')).focus({ preventScroll: true });
+    renderSettings(focusAt);
   }
 
-  function renderSettings() {
-    var card = $('sheetCard'), top = card.scrollTop, at = document.activeElement;
-    var keep = at && card.contains(at) && at.name ? 'input[name="' + at.name + '"][value="' + at.value + '"]' : null;
+  function renderSettings(focusAt) {
+    var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card settings';
-    var title = el('h2', '', card, 'Settings');
-    title.id = 'sheetTitle';
-    closeX(card, title);
-
-    onOff(card, 'Sound', 'sound', !settings.muted);
-    onOff(card, 'Music', 'music', settings.music);
-    var lang = opensSheet(card, 'openLanguages', '', function (b) { openLanguages(b); });
-    svg(lang, icon('globe', 22));
-    el('b', 'tongue', lang).textContent = languageName();
-    ariaLabel(lang, 'Language');
-    segment(card, 'Blocks', 'blocks', Engine.BLOCK_SETS.map(function (b) { return [b.id, b.name]; }), settings.blocks);
-    onOff(card, 'Skills', 'skills', settings.skills);
-    onOff(card, 'Landing shadow', 'ghost', settings.ghost);
-    segment(card, 'Show what comes next', 'nexts', [[0, 'Nothing'], [1, 'Next one'], [2, 'Next two']], settings.nexts);
-    onOff(card, 'Funny scenes', 'skits', settings.skits);
-    segment(card, 'Play with', 'kind', [['keys', 'Keyboard'], ['touch', 'Touch screen']], settings.kind);
-    var size = screenSize();
-    var solved = solveLayout({ w: size.w, h: size.h, players: settings.players, kind: settings.kind, arr: settings.arr, safe: safeArea(), item: settings.skills, long: longSide() });
-    segment(card, 'Boards', 'arr', [['row', 'Side by side'], ['facing', 'Face to face'], ['grid', 'Two rows']], solved.wanted);
-
-    if (settings.kind === 'touch') {
-      // a right-handed player turns with the right thumb: arrows on the left. Left-handed is the mirror of that
-      var set = el('fieldset', 'hands', card);
-      el('legend', '', set, 'Hands');
-      for (var p = 0; p < playersShown(); p++) {
-        var hand = el('label', 'easy lefty p' + p, set);
-        var box = el('input', '', hand);
-        box.type = 'checkbox'; box.name = 'lefty'; box.value = String(p);
-        box.checked = cleanPad(settings.pads && settings.pads[p]).side === 'right';
-        ariaLabel(box, who(p) + ' is left-handed');
-        var face = el('span', '', hand);
-        svg(face, Art.symbol(p, 16));
-        el('b', '', face, 'Left-handed');
-      }
-    } else if (settings.players >= 3) {
-      el('p', 'note', card, 'Some keyboards miss keys when many are pressed at once. If yours does, plug in a second one.').id = 'kindNote';
-    }
-
-    if (settings.kind === 'keys') opensSheet(card, 'openKeys', 'Keys', openKeysSheet);
-    else opensSheet(card, 'openPads', 'Touch buttons', openPadsSheet);
-    opensSheet(card, 'openControllers', 'Controllers', openControllers);
-    el('p', 'note', card).id = 'padNote';
-    if (CAN_FULL) {
-      var full = opensSheet(card, 'setupFull', '', toggleFull);
-      full.classList.add('icon');
-    }
-    card.onchange = onOption;
-    renderPadNote();
-    renderTools();
-    card.scrollTop = top;
-    if (keep && card.querySelector(keep)) card.querySelector(keep).focus({ preventScroll: true });
+    closeX(card, picTitle(card, 'gear', 'Settings'));
+    menuTiles(card, renderSettings);
+    (card.querySelector('[data-act="' + focusAt + '"]') || card.querySelector('.close-x')).focus({ preventScroll: true });
   }
 
-  function onOption(e) {
-    var t = e.target, on = t.value === 'on';
-    if (t.name === 'sound') { if (settings.muted === on) toggleSound(); }
-    else if (t.name === 'music') { settings.music = on; if (on) tasteMusic(currentPlace()); else if (Music) Music.stop(); }
-    else if (t.name === 'kind') { settings.kind = t.value; chosen.kind = true; }
-    else if (t.name === 'arr') settings.arr = t.value;
-    else if (t.name === 'blocks') settings.blocks = t.value;
-    else if (t.name === 'ghost') settings.ghost = on;
-    else if (t.name === 'skits') settings.skits = on;
-    else if (t.name === 'skills') settings.skills = on;
-    else if (t.name === 'nexts') settings.nexts = Number(t.value);
-    else if (t.name === 'lefty') {
-      settings.pads = [0, 1, 2, 3].map(function (i) { return cleanPad(settings.pads && settings.pads[i]); });
-      settings.pads[Number(t.value)].side = t.checked ? 'right' : 'left';
-    } else return;
-    saveSettings();
-    renderSettings();
+  /* ================= controls ================= */
+
+  // from: the sheet we are coming back from, or the button that was pressed. back: where this page leads back to
+  function openControls(from, back) {
+    openSheet({ type: 'controls', back: back, opener: $('openSettings') });
+    renderControls(typeof from === 'string' ? from : null);
+  }
+
+  function renderControls(focusAt) {
+    var card = $('sheetCard'), now = session ? session.settings : settings;
+    var players = session ? now.players : playersShown();
+    card.textContent = '';
+    card.className = 'card settings controls';
+    var x = closeX(card, picTitle(card, 'pad', 'Controls'));
+    function row() { return el('div', 'tiles', card); }
+    function choose(key, value) { // the running match has its own copy of the settings
+      settings[key] = value;
+      if (session) { session.settings[key] = value; relayout(); }
+      if (key === 'kind') chosen.kind = true;
+      saveSettings();
+      renderControls(key + value);
+    }
+    var box;
+    if (!session) { // the buttons of a running match are already built
+      box = row();
+      [['touch', 'touch', 'Touch screen'], ['keys', 'keyboard', 'Keyboard']].forEach(function (k) {
+        tile(box, 'kind' + k[0], icon(k[1], 36), k[2], function () { choose('kind', k[0]); }, settings.kind === k[0], true).setAttribute('data-kind', k[0]);
+      });
+    }
+    // a shared window and Link Play lay themselves out
+    if (players > 1 && (!session || (layout && ['row', 'facing', 'grid'].indexOf(layout.wanted) >= 0))) {
+      var size = screenSize();
+      var wanted = solveLayout({ w: size.w, h: size.h, players: players, kind: now.kind, arr: settings.arr, safe: safeArea(), item: now.skills !== false && now.goodies !== false, long: longSide() }).wanted;
+      box = row();
+      [['row', 'layoutRow', 'Side by side'], ['facing', 'layoutFacing', 'Face to face'], ['grid', 'layoutGrid', 'Two rows']].forEach(function (a) {
+        tile(box, 'arr' + a[0], icon(a[1], 36), a[2], function () { choose('arr', a[0]); }, wanted === a[0], true).setAttribute('data-arr', a[0]);
+      });
+    }
+    if (now.kind === 'touch') {
+      // a right-handed player turns with the right thumb: arrows on the left. Left-handed is the mirror of that
+      box = row();
+      for (var i = 0; i < players; i++) (function (p) {
+        var left = cleanPad(settings.pads && settings.pads[p]).side === 'right';
+        var b = tile(box, 'lefty' + p, Art.symbol(p, 36), 'Left-handed', function () {
+          settings.pads = [0, 1, 2, 3].map(function (i) { return cleanPad(settings.pads && settings.pads[i]); });
+          settings.pads[p].side = left ? 'left' : 'right';
+          saveSettings();
+          if (session) relayout();
+          renderControls('lefty' + p);
+        }, left, true);
+        b.setAttribute('data-lefty', p);
+        ariaLabel(b, who(p) + ' is left-handed');
+      })(i);
+    }
+    box = row();
+    if (now.kind === 'keys') tile(box, 'keys', icon('keyboard', 36), 'Keys', openKeysSheet);
+    else tile(box, 'pads', icon('swapkeys', 36), 'Buttons', openPadsSheet);
+    tile(box, 'controllers', icon('pad', 36), 'Controllers', openControllers);
+    if (now.kind === 'keys' && players >= 3) {
+      el('p', 'note', card, 'Some keyboards miss keys when many are pressed at once. If yours does, plug in a second one.').id = 'kindNote';
+    }
+    var at = focusAt && (card.querySelector('[data-act="' + focusAt + '"]'));
+    (at || x).focus({ preventScroll: true });
   }

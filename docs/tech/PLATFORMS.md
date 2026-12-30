@@ -6,7 +6,7 @@ Read this before publishing anywhere new or changing anything a portal or store 
 - There is one code base. **No long-lived branch per portal or device**: a branch would drift, and every fix would be written many times. Branches stay as in `../WORKFLOW.md`.
 - A target is one file, `src/platforms/<name>.js`, with the same names as `web.js`.
 - `node build.mjs` builds the web page (`build/index.html`). `node build.mjs crazygames` builds `build/crazygames/index.html`.
-- The game asks what a target allows (`RowdyPlatform.fullscreen`), never which target it is (`name === ...`).
+- The game asks what a target allows (`RowdyPlatform.offline`), never which target it is (`name === ...`).
 - A difference is added as a new name in **every** target file, with a sentence saying why.
 - Code that only one target needs (a portal's SDK, a store wrapper) goes behind functions in the target file, or in `platforms-extra/<name>/` if it is more than one file. Rules of the game (`core`, `modes`, `skills`) are the same everywhere.
 

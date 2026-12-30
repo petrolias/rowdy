@@ -30,3 +30,4 @@ Only what still matters. One line of what, one of why. Older history is in git.
 | `AGENTS.md`, `coding.md` and the testing files, read for a typical change | 6,929 bytes | 6,753 bytes |
 
 The fuzz cases run side by side (`test/pool.mjs`) and build a failure message only when a check fails. Same cases, seeds, rounds and checks.
+| 2026-12-30 | Settings and pause are one menu of pictures. No switches for next pieces, skills, funny scenes or full screen (issue #217) | a child reads pictures, and fewer choices are enough |

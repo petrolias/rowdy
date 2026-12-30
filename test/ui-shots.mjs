@@ -40,8 +40,9 @@ const scene = (page, settings, play = true) => page.evaluate(([s, go]) => {
   await shot(page, 'setup-390x700');
   await page.locator('#openSettings').tap();
   await shot(page, 'setup-full-390');
-  await page.locator('input[name=kind][value=keys]').tap();
-  await page.locator('#openKeys').tap();
+  await page.locator('#sheetCard [data-act=controls]').tap();
+  await page.locator('#sheetCard [data-kind=keys]').tap();
+  await page.locator('#sheetCard [data-act=keys]').tap();
   await shot(page, 'keys-390x700');
   await page.goto(page_url);
   await page.locator('#wayParty').tap();

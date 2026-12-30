@@ -28,8 +28,7 @@
   function toggleMusic() {
     settings.music = !settings.music;
     saveSettings();
-    renderMusic();
-    renderChrome();
-    var b = $('panel').querySelector('[data-act=music]');
-    if (b) b.focus();
+    if (!session && settings.music) tasteMusic(currentPlace());
+    else if (!session && Music) Music.stop();
+    else renderMusic();
   }

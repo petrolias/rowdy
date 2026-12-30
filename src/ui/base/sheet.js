@@ -6,8 +6,9 @@
 
   function openSheet(data) {
     // a sheet opened from Settings or How to play leads back to it
-    var from = sheet && sheet.type;
+    var from = sheet && sheet.type, under = sheet && sheet.back; // under: where the parent itself leads back to
     if (from === 'settings' && data.type !== 'settings') data.back = function () { openSettings(data.type); };
+    if (from === 'controls' && data.type !== 'controls') data.back = function () { openControls(data.type, under); };
     if (from === 'how' && data.type === 'tutorial') data.back = function () { openHow(null); };
     sheet = data;
     show($('sheet'), true);
@@ -23,7 +24,7 @@
     if (title) head.appendChild(title);
     var x = button('btn icon close-x', head);
     x.setAttribute('data-act', 'close');
-    var returns = back || (sheet && sheet.back && !session); // in a match, closing does not lead back
+    var returns = back || (sheet && sheet.back);
     svg(x, icon(returns ? 'left' : 'close', 22));
     ariaLabel(x, returns ? 'Back' : 'Close');
     x.addEventListener('click', back || closeSheet);
@@ -42,6 +43,7 @@
     if (session) {
       rebind();
       if (was.type === 'pads') relayout();
+      if (was.back) { was.back(); return; }
       var again = $('panel').querySelector('[data-act=' + was.type + ']');
       if (again) again.focus();
     } else {
