@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.25.1
+- The two blue turn buttons on the board show only their arrow. The word "Turn" is gone, so it no longer runs past the button and gets cut at the screen edge on phones. Slam and Down keep their words. Screen reader labels are unchanged.
+
 ## 4.25.0
 - Where a theme is chosen, a place whose sticker is not won now shows a small empty dashed frame. Once the sticker is won, it shows the check mark as before.
 
