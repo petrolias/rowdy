@@ -22,7 +22,8 @@ export async function open(browser, w, h, opts = {}) {
   await page.waitForTimeout(150);
   return { ctx, page, errs };
 }
-// walks the cards from Home as far as the choices given: { players, place, game, blocks }. With blocks, the match opens
+// walks the cards from Home as far as the choices given: { players, place, game, blocks }. With blocks, Start is pressed
+// and the match opens
 export async function toCards(page, c = {}) {
   // the card of Home: by the players asked for, else the one of the last choices
   const now = await page.evaluate(() => {
@@ -31,6 +32,7 @@ export async function toCards(page, c = {}) {
     try { kept = JSON.parse(localStorage.getItem('rowdy.v1')) || {}; } catch { /* broken storage: the first choices */ }
     return Object.assign({ solo: true, cpu: 'easy' }, kept);
   });
+  if (c.blocks) await setBlocks(page, c.blocks); // chosen in Settings, on the first page
   const one = c.players ? c.players === 1 : now.solo;
   await page.locator(one ? (now.cpu === 'none' ? '#waySolo' : '#wayCpu') : '#wayParty').click();
   if (c.players > 1) await page.locator(`[data-players="${c.players}"]`).click();
@@ -41,8 +43,25 @@ export async function toCards(page, c = {}) {
     await page.locator(`[data-tab="${group}"]`).click();
   }
   await page.locator(`.pick[data-place="${place}"]`).click();
+  await page.locator('#next').click();
   if (!c.game && !c.blocks) return;
-  // Solo has one game, so its card is passed over
-  if (await page.locator('#step [data-game]').count()) await page.locator(`[data-game="${c.game || 'battle'}"]`).click();
-  if (c.blocks) await page.locator(`[data-blocks="${c.blocks}"]`).click();
+  // Solo has one game, already marked
+  if (c.game || !await page.locator('#step [data-game="solo"]').count()) await page.locator(`[data-game="${c.game || 'battle'}"]`).click();
+  if (!c.blocks) return;
+  await page.locator('#start').click();
+}
+// the shortest way from Home to a match with the saved choices
+export async function startSaved(page) {
+  const way = await page.evaluate(() => { const s = window.__rowdy.state().settings; return !s.solo ? '#wayParty' : s.cpu === 'none' ? '#waySolo' : '#wayCpu'; });
+  await page.locator(way).click();
+  await page.locator('#next').click();
+  await page.locator('#next').click();
+  await page.locator('#start').click();
+  if (await page.locator('#sheetCard.how').isVisible()) await page.locator('#sheetCard.how .close-x').click();
+}
+// which blocks fall is chosen in Settings
+export async function setBlocks(page, id) {
+  await page.locator('#openSettings').click();
+  await page.locator(`input[name=blocks][value="${id}"]`).evaluate(e => e.click());
+  await page.locator('#sheetCard [data-act=close]').click();
 }

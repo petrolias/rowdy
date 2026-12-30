@@ -29,9 +29,9 @@ How artists make a new one: `docs/game/THEMES.md`.
 
 A folder `src/themes/<nn>-<name>/` with `theme.js`, `music.js` and `words.json` (its name in every language). It brings:
 - its **colours**, street, backdrop, shutters, awnings, junk box, confetti;
-- its **pet**: one lovable creature with its own way of moving. It crosses the screen when the theme is chosen, waits in the window with the player before the game, and joins in when something big happens;
+- its **pet**: one lovable creature with its own way of moving. It crosses the screen when the theme is chosen, waits in the window with the player when the game waits (after a reload, or a screen to be turned), and joins in when something big happens;
 - its **own tune**;
-- its **moving world**: in the welcome and behind every funny scene the whole street dances to the beat.
+- its **moving world**: behind every funny scene the whole street dances to the beat.
 Themes come in groups: Cute, Fun, Adventure, Countries. Cute is first. In every group the themes are listed from A to Z by the name the player reads. Countries also have a letter bar on the right side of the screen: a tap or a slide on a letter jumps to the first country that starts with it. The letter we are at is filled in, and shows big beside the finger while it slides.
 
 ## Characters

@@ -47,8 +47,9 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
   await page.locator('#openSettings').blur();
   await page.locator('#wayParty').click(); await page.locator('[data-players="2"]').click(); await page.locator('#back').click();
   await page.evaluate(() => window.__rowdy.manual(true));
-  for (let i = 0; i < 5; i++) await o.tap(0, 9);
-  ok((await o.st()).screen === 'ready', 'Start walks the cards and begins: ' + (await o.st()).screen);
+  for (let i = 0; i < 4; i++) await o.tap(0, 9);
+  ok((await o.st()).screen === 'countdown', 'Start walks the cards and begins: ' + (await o.st()).screen);
+  await o.start(KEYS); // the window that waits for its players, as a reload of a match shows it
   await o.tap(0, 0); await o.tick(5);
   ok((await o.st()).screen === 'ready', 'one Turn is not enough for two players');
   await o.tap(1, 0); await o.tick(5);

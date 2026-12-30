@@ -107,15 +107,10 @@
       code.setAttribute('role', 'img');
       ariaLabel(code, codeWords(net.code));
       crowd(card);
-      var games = el('div', 'picks games', card);
       var list = MODES.filter(function (m) { return !m.alone; });
-      if (!list.some(function (m) { return m.id === settings.mode; })) settings.mode = firstGame('rivals');
-      list.forEach(function (m) {
-        var b = pick(games, m.id, settings.mode === m.id, gamePicture(m.id), m.name, function () { settings.mode = m.id; saveSettings(); drawFriends(); });
-        b.setAttribute('data-game', m.id);
-      });
-      choiceRows(card, settings.mode, drawFriends);
-      var go_ = big('Play', 'ink', 'go', startFriends);
+      if (!list.some(function (m) { return m.id === settings.mode; })) settings.mode = settings.rival;
+      matchPicks(card, list, drawFriends, function (id) { settings.mode = id; saveSettings(); drawFriends(); });
+      var go_ = big('Start now', 'ink', 'go', startFriends);
       go_.disabled = castNow().n < 2;
     } else if (net.view === 'wait') {
       codeRow(card, net.code);

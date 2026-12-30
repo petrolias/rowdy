@@ -1,7 +1,7 @@
 // The sticker album in the page: the shelf, a finished game that wins stickers, and the books after it.
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { chromium, open, root } from './ui-lib.mjs';
+import { chromium, open, root, startSaved } from './ui-lib.mjs';
 import { addDummies } from './plug/copy.mjs';
 
 let passed = 0, failed = 0;
@@ -30,7 +30,7 @@ await close();
 const country = await page.evaluate(() => RowdyScenes.LIST.find(s => s.group === 'countries').id);
 await page.evaluate(id => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3, theme: id })), country);
 await page.reload();
-await page.locator('#quick').click();
+await startSaved(page);
 await finish();
 await page.locator('.album-card').waitFor();
 ok('a card says what was won and why', /1 \/ 77/.test(await page.locator('.album-card .where').textContent()) && /\S/.test(await page.locator('.album-card .line').textContent()));
@@ -54,7 +54,7 @@ await close();
 // a game alone in another place collects too
 await page.evaluate(() => { localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3, theme: RowdyScenes.LIST.find(s => s.group !== 'countries').id, solo: true, cpu: 'none' })); });
 await page.reload();
-await page.locator('#quick').click();
+await startSaved(page);
 await finish();
 ok('a game alone wins the pet', await page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.album')).have.pets.length === 1));
 await page.reload();
@@ -74,7 +74,7 @@ await close();
 // during a game the pet walks as rows are cleared, and at the end of the road it is won at once
 await page.evaluate(() => localStorage.removeItem('rowdy.album'));
 await page.reload();
-await page.locator('#quick').click();
+await startSaved(page);
 await page.evaluate(() => { const r = window.__rowdy; r.manual(true); r.tick(600); });
 ok('there is a road to the sticker', await page.locator('.album-road').count() === 1);
 if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/road.png' });

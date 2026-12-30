@@ -121,7 +121,7 @@ const finish = async (p, win) => {
   ok(JSON.stringify(first) === JSON.stringify(last), `leak ${JSON.stringify(first)} -> ${JSON.stringify(last)}`);
   console.log('after 10 rematches', JSON.stringify(last));
   // quit and reopen ten times
-  for (let i = 0; i < 10; i++) { await page.keyboard.press('Escape'); await page.locator('#panel [data-act=quit]').click(); await page.locator('#panel [data-act=yes]').click(); await toCards(page, { players: 4, game: 'battle', blocks: 'bricks' }); await page.locator('#bar .start').click(); await tick(page, 30); }
+  for (let i = 0; i < 10; i++) { await page.keyboard.press('Escape'); await page.locator('#panel [data-act=quit]').click(); await page.locator('#panel [data-act=yes]').click(); await toCards(page, { players: 4, game: 'battle', blocks: 'bricks' }); await tick(page, 30); }
   const re = await measure();
   ok(re.win === last.win && re.doc === last.doc && re.veil === last.veil, `reopen leak ${JSON.stringify(last)} -> ${JSON.stringify(re)}`);
   /* quit during countdown, then 2 on touch */
@@ -170,7 +170,7 @@ for (const junk of ['{', 'null', '7', '"x"', '[]', '{"players":99,"mode":"x","ro
   await page.goto(page_url);
   await toCards(page, { game: 'battle', blocks: 'bricks' });
   const s = await st(page);
-  ok(s.screen === 'ready' && s.settings.players === (/"players":4/.test(String(junk)) ? 4 : 2) && !errs.length, `storage ${junk}: ${s.screen} ${s.settings.players} ${errs}`);
+  ok(['countdown', 'ready'].includes(s.screen) && s.settings.players === (/"players":4/.test(String(junk)) ? 4 : 2) && !errs.length, `storage ${junk}: ${s.screen} ${s.settings.players} ${errs}`);
   await ctx.close();
 }
 
@@ -240,10 +240,10 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
   const enter = async (sel) => { await page.locator(sel).focus(); await page.keyboard.press('Enter'); };
   await enter('#wayParty'); await enter('[data-players="3"]');
   ok((await page.locator('[data-players="3"]').getAttribute('aria-pressed')) === 'true', 'Enter chooses the players');
-  await enter('#next'); await enter('.pick[data-place="tour"]'); await enter('[data-game="battle"]');
-  await page.locator('[data-blocks="bricks"]').dblclick();
-  ok((await st(page)).screen === 'ready', 'double click on the last card ' + (await st(page)).screen);
-  await page.locator('#bar .back').click(); ok((await st(page)).screen === 'setup', 'back');
+  await enter('#next'); await enter('.pick[data-place="tour"]'); await enter('#next'); await enter('[data-game="battle"]');
+  await page.locator('#start').dblclick();
+  ok((await st(page)).screen === 'countdown', 'double click on Start ' + (await st(page)).screen);
+  await page.locator('#bar .back').click(); await page.locator('#panel [data-act=yes]').click(); ok((await st(page)).screen === 'setup', 'back');
   // Enter held down on a focused Play must not run through the cards
   await page.locator('#wayCpu').focus(); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
   ok((await st(page)).screen === 'setup' && await page.locator('#cards').isVisible() && await page.locator('[data-cpu]').first().isVisible(), 'held Enter stays on the first card');
@@ -254,10 +254,10 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
 {
   const { ctx, page, errs } = await open(b, 390, 844, { touch: true });
   await page.locator('#openSettings').tap(); await page.locator('input[name=kind][value=touch]').tap(); await page.locator('#sheetCard [data-act=close]').tap();
-  await page.locator('#wayCpu').tap(); await page.locator('#next').tap(); await page.locator('.pick[data-place="city"]').tap();
-  await page.locator('[data-game="battle"]').tap(); await page.locator('[data-blocks="bricks"]').tap();
-  ok((await st(page)).screen === 'ready', 'tap Play -> ready');
-  await page.locator('#bar .start').tap(); await tick(page, 175); ok((await st(page)).screen === 'play', 'tap Start now');
+  await page.locator('#wayCpu').tap(); await page.locator('#next').tap(); await page.locator('.pick[data-place="city"]').tap(); await page.locator('#next').tap();
+  await page.locator('[data-game="battle"]').tap(); await page.locator('#start').tap();
+  ok((await st(page)).screen === 'countdown', 'tap Start -> countdown');
+  await tick(page, 260); ok((await st(page)).screen === 'play', 'the countdown leads into the game');
   await page.locator('#bar .pause-b').tap(); await page.locator('[data-act=quit]').tap();
   const before = JSON.stringify((await st(page)).settings);
   await page.locator('[data-act=yes]').tap(); await page.waitForTimeout(400);
