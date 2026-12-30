@@ -46,3 +46,8 @@ export async function toCards(page, c = {}) {
   if (await page.locator('#step [data-game]').count()) await page.locator(`[data-game="${c.game || 'battle'}"]`).click();
   if (c.blocks) await page.locator(`[data-blocks="${c.blocks}"]`).click();
 }
+// instead of sleeping until the CSS animations are over: end them now. Endless ones go on.
+export const finishAnimations = (page) => page.evaluate(() => new Promise(done => requestAnimationFrame(() => {
+  for (const a of document.getAnimations()) { try { a.finish(); } catch { /* endless */ } }
+  requestAnimationFrame(done);
+})));

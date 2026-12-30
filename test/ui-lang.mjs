@@ -4,7 +4,7 @@ const shots = process.argv[2];
 let good = 0, bad = 0;
 const ok = (v, what) => { if (v) good++; else { bad++; console.log('FAIL', what); } };
 const b = await chromium.launch();
-for (const [w, h, touch] of [[390, 700, true], [1280, 800, false], [844, 390, true]]) {
+await Promise.all([[390, 700, true], [1280, 800, false], [844, 390, true]].map(async ([w, h, touch]) => {
   const { ctx, page, errs } = await open(b, w, h, { touch });
   const R = (f, a) => page.evaluate(f, a), tag = `${w}x${h} `;
   const codes = await R(() => RowdyLang.list().map(l => l.code));
@@ -47,7 +47,7 @@ for (const [w, h, touch] of [[390, 700, true], [1280, 800, false], [844, 390, tr
   if (codes.includes('ja')) { await pickLanguage('ja'); await page.reload(); ok(await R(() => document.documentElement.lang) === 'ja', tag + 'remembered'); }
   ok(!errs.length, tag + 'errors ' + errs.join(' / '));
   await ctx.close();
-}
+}));
 // the neighbours move: in the street, on their card, when chosen
 { const { page, ctx } = await open(b, 1280, 1100); // tall: the street is on Home
   await page.locator('#facade .lodger').first().click(); ok(await page.locator('#facade .lodger.perform').count() === 1, 'the one tapped in the street moves');

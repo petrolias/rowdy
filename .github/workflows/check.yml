@@ -100,6 +100,8 @@ jobs:
         run: npx playwright install chromium
       - name: Screens
         if: steps.changed.outputs.ui == 'true'
+        env:
+          UI_ONLY: ${{ steps.changed.outputs.only }}
         run: node test/run-ui.mjs ${{ matrix.part }}/2
 
   # After a merge and a green check on main, the robot raises the version, writes

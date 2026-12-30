@@ -15,7 +15,7 @@ async function open(w, h, opts = {}) {
 const shown = (page, id) => page.evaluate(i => !document.getElementById(i).hidden, id);
 const tune = page => page.evaluate(() => RowdyMusic.now());
 
-for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, true]]) {
+await Promise.all([[1280, 720, false], [390, 780, true], [844, 390, true]].map(async ([w, h, touch]) => {
   const { ctx, page, errs } = await open(w, h, { touch });
   const ids = await page.evaluate(() => RowdyScenes.LIST.map(s => s.id));
   await page.click('#wayCpu'); await page.click('#next');
@@ -49,7 +49,7 @@ for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, tr
   await page.screenshot({ path: `/tmp/h/welcome-${w}.png` });
   ok(errs.length === 0, `${w}: no errors ${errs}`);
   await ctx.close();
-}
+}));
 { // a key ends the welcome and does nothing else
   const { ctx, page, errs } = await open(1280, 720);
   await toCards(page, { players: 2, blocks: 'bricks' }); await page.waitForTimeout(500);

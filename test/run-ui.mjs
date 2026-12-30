@@ -25,7 +25,9 @@ const run = f => new Promise(done => {
     done();
   });
 });
-const all = readdirSync(here).filter(f => /^(ui|qa)-.*\.mjs$/.test(f) && !skip.test(f)).sort();
+// UI_ONLY names the test files to run (tools/screens-needed.mjs); without it, all of them
+const only = (process.env.UI_ONLY || '').split(' ').filter(Boolean);
+const all = readdirSync(here).filter(f => /^(ui|qa)-.*\.mjs$/.test(f) && !skip.test(f) && (!only.length || only.includes(f))).sort();
 const [part, parts] = (process.argv[2] || '1/1').split('/').map(Number);
 if (!(part >= 1 && part <= parts)) throw new Error('which part? e.g. node test/run-ui.mjs 1/2');
 // dealt one by one, longest first, so every part gets its share of the long ones
