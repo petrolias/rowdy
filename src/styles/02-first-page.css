@@ -42,15 +42,23 @@ h1 {
 .way .art { overflow: hidden; flex-wrap: nowrap; }
 #wayParty .art, #openFriends .art { flex-wrap: wrap; }
 .way b { font: 400 20px/1.1 var(--display); }
+/* the Solo card has no word: its picture takes that room too, with the play button under the character */
+#waySolo .art { flex: 1 0 auto; flex-direction: column; gap: 0; }
+.way .go { width: 44px; height: 44px; margin-top: -16px; line-height: 0; position: relative; }
+.way .go > svg { display: block; width: 100%; height: 100%; }
 .way small { font-size: 13px; font-weight: 700; line-height: 1.2; }
-.homerow { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.homerow { display: flex; justify-content: center; gap: 10px; max-width: 100%; }
 .homerow .btn { min-height: 48px; padding: 4px 14px; }
-.homerow .btn.icon-only { min-width: 56px; padding: 4px 10px; }
+.homerow .btn.icon-only { min-width: 56px; padding: 4px 10px; flex: none; }
+/* a long word for Tutorial wraps inside its button, so the four stay in one row */
+#openHow { min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.1; }
+#openHow i { flex: none; }
+#openHow span { min-width: 0; }
 .homerow i svg { display: block; width: 30px; height: 30px; }
 .btn i { line-height: 0; }
 .btn.wide { width: 100%; margin-top: 14px; }
 
-@media (max-width: 379px) { #wayCpu .head { width: 46px; height: 46px; } .way em { font-size: 16px; } .way b { font-size: 18px; } }
+@media (max-width: 379px) { .homerow { gap: 6px; } .homerow .btn { padding: 4px 8px; } .homerow .btn.icon-only { min-width: 48px; padding: 4px 6px; } #wayCpu .head { width: 46px; height: 46px; } .way em { font-size: 16px; } .way b { font-size: 18px; } }
 /* without Link Play (a file, a portal) the three cards stay in the middle */
 @media (max-width: 759px) { #wayParty:has(+ #openFriends[hidden]) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); } }
 @media (min-width: 760px) { .ways:has(#openFriends[hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; } }
@@ -65,7 +73,7 @@ h1 {
 }
 /* the street stands above the cards only where there is height for both */
 @media (max-height: 1000px) { .facade { display: none; } }
-@media (max-height: 700px) { h1 { font-size: 46px; } #home { gap: 10px; } .way .art { height: 72px; } .way .head { width: 64px; height: 64px; } #wayParty .head { width: 34px; height: 34px; } #openFriends .head { width: 40px; height: 40px; } #openFriends .waves { height: 20px; } .way small { display: none; } }
+@media (max-height: 700px) { h1 { font-size: 46px; } #home { gap: 10px; } .way .art { height: 72px; } .way .head { width: 64px; height: 64px; } #wayParty .head { width: 34px; height: 34px; } #openFriends .head { width: 40px; height: 40px; } #openFriends .waves { height: 20px; } .way .go { width: 34px; height: 34px; margin-top: -12px; } .way small { display: none; } }
 /* a phone on its side: four cards in a row */
 @media (max-height: 500px) and (min-width: 560px) {
   #home { gap: 8px; }
@@ -73,6 +81,7 @@ h1 {
   #home .ways { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; }
   .way .art { height: 66px; }
   .way .head { width: 56px; height: 56px; }
+  .way .go { width: 30px; height: 30px; margin-top: -10px; }
   #wayCpu .head { width: 40px; height: 40px; }
   #wayParty .head, #openFriends .head { width: 28px; height: 28px; }
   #wayParty .art { padding: 0 max(0px, calc(50% - 32px)); }

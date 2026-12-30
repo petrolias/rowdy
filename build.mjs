@@ -17,7 +17,7 @@ let html = read('shell.html');
 const css = squeezeCss(styles.map(read).join('\n'));
 // JSON files are data: each goes into the page as the value of one global. Only balance.json has comments.
 const global = (name, parse) => s => `globalThis.${name} = ${JSON.stringify(parse(s))};`;
-const data = { 'balance/balance.json': global('RowdyBalance', numbers.parse), 'blocks/blocks.json': global('RowdyBlocks', JSON.parse) };
+const data = { 'balance/balance.json': global('RowdyBalance', numbers.parse), 'blocks/blocks.json': global('RowdyBlocks', JSON.parse), 'ui/cards/cards.json': global('RowdyCards', JSON.parse) };
 // the settings of a module: modules/<name>/<file>.json, one entry of RowdyConfig
 for (const m of modules.filter(m => m.config)) data[m.dir + '/' + m.config] = s => `(globalThis.RowdyConfig = globalThis.RowdyConfig || {})[${JSON.stringify(m.dir.split('/')[1])}] = ${JSON.stringify(JSON.parse(s))};`;
 // words.json of a skill, mode or mechanic: its lines go into the language packs
@@ -28,7 +28,9 @@ const wrap = (name, s) => {
   else if (name.endsWith('/words.json')) s = words(s);
   return `/* ---------- ${name} ---------- */\n${squeezeJs(s)}`;
 };
-const js = [...scripts.map(f => f === 'platforms/web.js' ? `platforms/${target}.js` : f).map(f => wrap(f, read(f))),
+// the app's id, as the Android project names it: the page makes its store address from it
+const { appId } = JSON.parse(readFileSync(new URL('platforms-extra/android/capacitor.config.json', import.meta.url), 'utf8'));
+const js = [`globalThis.RowdyAppId = ${JSON.stringify(appId)};`, ...scripts.map(f => f === 'platforms/web.js' ? `platforms/${target}.js` : f).map(f => wrap(f, read(f))),
   wrap('ui/page', `(function () {\n  'use strict';\n${page.map(f => `\n/* ${f} */\n` + read(f)).join('')}})();`)].join('\n');
 for (const mark of ['/*STYLE*/', '/*SCRIPT*/']) if (html.split(mark).length !== 2) throw new Error('shell.html needs exactly one ' + mark);
 html = html.replace('/*STYLE*/', () => css).replace('/*SCRIPT*/', () => js);

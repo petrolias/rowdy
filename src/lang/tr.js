@@ -176,5 +176,6 @@ RowdyLang.add('tr', 'Türkçe', {
   'Link Play': 'Bağlantılı oyun',
   'Tutorial': 'Öğretici',
   'Try it': 'Dene',
-  'How tough?': 'Ne kadar zor?'
+  'How tough?': 'Ne kadar zor?',
+  'Website': 'Web sitesi'
 });

@@ -176,5 +176,6 @@ RowdyLang.add('th', 'ไทย', {
   'Link Play': 'เล่นผ่านลิงก์',
   'Tutorial': 'บทสอน',
   'Try it': 'ลองดู',
-  'How tough?': 'ยากแค่ไหน?'
+  'How tough?': 'ยากแค่ไหน?',
+  'Website': 'เว็บไซต์'
 });

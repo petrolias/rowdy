@@ -34,6 +34,13 @@
     var state = read(storage);
     return books.filter(function (b) { return b.kind === 'place'; }).reduce(function (all, b) { return all.concat(state.have[b.id]); }, []);
   }
+  // the places of this world whose sticker is still to be won
+  function missingPlaces(storage, world) {
+    var won = wonPlaces(storage);
+    return books.filter(function (b) { return b.kind === 'place'; })
+      .reduce(function (all, b) { return all.concat(b.items(world).map(function (i) { return i.id; })); }, [])
+      .filter(function (id) { return won.indexOf(id) < 0; });
+  }
   // the sign on a special place, or nothing
   function symbol(now) {
     var found = (set.special || []).filter(function (r) { return fits(r.when, now); })[0];
@@ -94,5 +101,5 @@
     return { have: items.filter(function (i) { return state.have[book.id].indexOf(i.id) >= 0; }).length, of: items.length };
   }
 
-  root.RowdyAlbum = { load: load,  KEY: KEY, books: function () { return books.slice(); }, read: read, finish: finish, look: look, count: count, rule: rule, symbol: symbol, wonPlaces: wonPlaces };
+  root.RowdyAlbum = { load: load,  KEY: KEY, books: function () { return books.slice(); }, read: read, finish: finish, look: look, count: count, rule: rule, symbol: symbol, wonPlaces: wonPlaces, missingPlaces: missingPlaces };
 })(globalThis);

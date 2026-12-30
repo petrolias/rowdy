@@ -2,6 +2,39 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.29.2
+- The card of the one-player game on "Which game?" shows its picture only, with no word.
+
+## 4.29.1
+- The first card on Home has no word any more: the character, with a play button under it. A screen reader still says "Solo".
+
+## 4.29.0
+- The Capybara spa theme is gone from the list of themes. A player who had it chosen gets the usual theme.
+
+## 4.28.1
+- On Home, Tutorial, Best scores, Settings and Info are now in one row.
+
+## 4.28.0
+- Link Play has two big picture buttons: a flag to start a game, friends and a plus to join one. Under them a code shows friends where to find the game: the website or Google Play.
+
+## 4.27.0
+- On the Which game? card, Race holds its choices on its own carousel card. The minutes are a bar you tap or slide. Start and finish level share one track with two flags that you drag, or you tap a number.
+
+## 4.26.0
+- On the last card the game and the blocks are each a carousel: swipe or press an arrow, and the choices before and after show at the sides. The same on phone, tablet and computer. Beat the clock comes first, then Race and Battle; a new player starts with Beat the clock marked. Start now sits at the bottom and the two carousels in the middle. The minute and level buttons of Race are centred and a little higher.
+
+## 4.25.2
+- The Slam and Down buttons on the board show only their arrow, like the turn buttons. The tutorial and the help still show the words. Screen reader labels are unchanged.
+
+## 4.25.1
+- The two blue turn buttons on the board show only their arrow. The word "Turn" is gone, so it no longer runs past the button and gets cut at the screen edge on phones. Slam and Down keep their words. Screen reader labels are unchanged.
+
+## 4.25.0
+- Where a theme is chosen, a place whose sticker is not won now shows a small empty dashed frame. Once the sticker is won, it shows the check mark as before.
+
+## 4.24.2
+- On the "Which game?" screen the game cards are bigger. On a phone, one wide card per row (picture left, name right), and the page scrolls. On a tablet, two cards per row. On a large screen, all the games in one row.
+
 ## 4.24.1
 - When playing against the computer, the card under the computer's picture shows the robot of the "Vs Computer" card instead of the word "Computer". A screen reader still says "Computer".
 

@@ -41,6 +41,9 @@ A new moment of a match is a structural change: ask the owner.
 | `tick(match, a)` | every tick of a running match |
 | `label` | the name of the shared window |
 | `choices` | the label of each of the rules' `choices` |
+| `signs` | a small SVG picture for each of them, drawn in `currentColor` |
+| `units` | what is written after the number of one, if anything |
+| `track` | the keys that share one bar on the game's card, lowest numbers first |
 
 `a` is what the stage offers (`onStage` in `ui/page/55-events.js`).
 

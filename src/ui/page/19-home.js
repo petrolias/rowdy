@@ -19,6 +19,7 @@
   var ROBOT = shape('M40 17V9', 'none') + '<circle cx="40" cy="8" r="5" fill="#FFD93D" ' + INK_LINE + '/>' +
     '<rect x="9" y="17" width="62" height="54" rx="14" fill="#9FC4E8" ' + INK_LINE + '/><rect x="18" y="27" width="44" height="28" rx="8" fill="#0E3B32"/>' +
     '<circle cx="31" cy="39" r="5" fill="#7EE0C0"/><circle cx="49" cy="39" r="5" fill="#7EE0C0"/>' + shape('M30 63h20', 'none');
+  var PLAY = '<circle cx="24" cy="24" r="21" fill="#FF7A5C" ' + INK_LINE + '/><path d="M18 14v20l17-10z" fill="#fff" ' + INK_LINE + '/>';
   var WAVES = '<path d="M5 12q19-16 38 0M13 20q11-9 22 0" fill="none" ' + INK_LINE + '/><circle cx="24" cy="26" r="3.5" fill="#0E3B32"/>';
 
   function drawHomePictures() {
@@ -29,7 +30,7 @@
   // drawn again when somebody changes their character
   function drawWays() {
     function art(id, html) { $(id).querySelector('.art').innerHTML = html; }
-    art('waySolo', head(0));
+    art('waySolo', head(0) + '<span class="go">' + homeSvg('0 0 48 48', PLAY) + '</span>'); // no word on this card: the button says "play"
     art('wayCpu', head(0) + '<em>VS</em><span class="head">' + homeSvg('0 0 80 80', ROBOT) + '</span>');
     art('wayParty', head(0) + head(1) + head(2) + head(3));
     art('openFriends', '<span class="waves">' + homeSvg('0 0 48 30', WAVES) + '</span>' + head(1) + head(2));

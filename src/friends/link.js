@@ -13,6 +13,15 @@
     return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   }
 
+  // where somebody else finds the game: on the web (the site this page came from) and in the store (the app's own id)
+  function homes() {
+    return {
+      app: inApp(),
+      site: inApp() ? 'https://' + APP_RELAY + '/' : location.origin + location.pathname,
+      store: 'https://play.google.com/store/apps/details?id=' + window.RowdyAppId
+    };
+  }
+
   // on(message) hears everything; lost() is told once, when the line breaks by itself
   function open(on, lost) {
     var url = (location.protocol === 'https:' ? 'wss:' : 'ws:') + '//' + location.host + '/together';
@@ -46,5 +55,5 @@
     };
   }
 
-  window.RowdyLink = { open: open, possible: possible };
+  window.RowdyLink = { open: open, possible: possible, homes: homes };
 })();

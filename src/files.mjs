@@ -35,7 +35,7 @@ export const looks = ['drawing/looks.js', ...elements.filter(d => existsSync(new
 export const worker = 'offline/sw.js';
 // the target comes first; build.mjs swaps web.js for the one it is asked for
 export const platforms = all('platforms');
-export const scripts = ['platforms/web.js', ...languages, ...words, ...rules, ...effects, ...drawings, ...looks, 'flags.js', ...moduleScripts, 'core/sound.js', 'core/music.js', 'core/input.js', 'friends/link.js', 'ui/layout.js', 'ui/together-layout.js'];
+export const scripts = ['platforms/web.js', ...languages, ...words, ...rules, ...effects, ...drawings, ...looks, 'flags.js', 'ui/cards/cards.json', 'ui/cards/carousel.js', ...moduleScripts, 'core/sound.js', 'core/music.js', 'core/input.js', 'friends/link.js', 'ui/layout.js', 'ui/together-layout.js'];
 // "With friends" (docs/agents/connect.md) lives in friends/; its two page files load before the start
 const pages = all('ui/page'), last = pages.indexOf('ui/page/90-restore.js');
 export const page = [...pages.slice(0, last), 'friends/sheet.js', 'friends/play.js', ...pages.slice(last)];      // joined into one function

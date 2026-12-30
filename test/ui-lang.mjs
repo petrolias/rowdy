@@ -1,5 +1,5 @@
 // Every language: can be chosen, fits, and leads back to English. node test/ui-lang.mjs [shots folder]
-import { chromium, open } from './ui-lib.mjs';
+import { chromium, open, choose } from './ui-lib.mjs';
 const shots = process.argv[2];
 let good = 0, bad = 0;
 const ok = (v, what) => { if (v) good++; else { bad++; console.log('FAIL', what); } };
@@ -13,7 +13,9 @@ await Promise.all([[390, 700, true], [1280, 800, false], [844, 390, true]].map(a
   // every view before a match: nothing may stick out
   const views = () => R(() => { const root = document.querySelector('#sheet:not([hidden]) .card') || document.querySelector('#setup'), W = innerWidth, bad = [];
     if (root.scrollWidth > root.clientWidth + 1) bad.push('wider than the screen');
-    for (const e of root.querySelectorAll('.seg span:not(.svg), .btn, legend, .easy > span, .pick b, h3, .how-line, .note, p, h1, h2')) if (e.offsetWidth && (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline' || e.getBoundingClientRect().right > W + 1)) bad.push(e.textContent.slice(0, 30));
+    // a card at the side of a carousel is cut at the edge on purpose; its name must still fit the card
+    const aside = e => !!e.closest('.carousel .pick[aria-pressed=false], .carousel .pick.holds:has(> [aria-pressed=false])');
+    for (const e of root.querySelectorAll('.seg span:not(.svg), .btn, legend, .easy > span, .pick b, h3, .how-line, .note, p, h1, h2')) if (e.offsetWidth && (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline' || !aside(e) && e.getBoundingClientRect().right > W + 1)) bad.push(e.textContent.slice(0, 30));
     return bad; });
   for (const code of codes) {
     await page.locator('#openSettings').click(); await page.locator('#openLanguages').click();
@@ -26,7 +28,7 @@ await Promise.all([[390, 700, true], [1280, 800, false], [844, 390, true]].map(a
     await page.click('#openInfo'); out = out.concat(await views()); await page.keyboard.press('Escape');
     await page.click('#openHow'); out = out.concat(await views()); await page.click('[data-how=boomerang]'); out = out.concat(await views()); await page.keyboard.press('Escape');
     await page.click('#wayCpu'); out = out.concat(await views()); await page.click('#next'); out = out.concat(await views());
-    await page.click('.pick[data-place=city]'); await page.click('#next'); out = out.concat(await views()); await page.click('[data-game=battle]'); out = out.concat(await views());
+    await page.click('.pick[data-place=city]'); await page.click('#next'); out = out.concat(await views()); await choose(page, 'game', 'battle', 'click'); out = out.concat(await views());
     await page.click('#back'); await page.click('#back'); await page.click('#back');
     ok(!out.length, tag + code + ' too long: ' + out.join(' | '));
     if (code !== 'en') {
@@ -43,7 +45,7 @@ await Promise.all([[390, 700, true], [1280, 800, false], [844, 390, true]].map(a
     }
   }
   await pickLanguage('en');
-  ok(await R(() => document.querySelector('#waySolo b').textContent) === 'Solo', tag + 'back to English');
+  ok(await R(() => document.querySelector('#waySolo').getAttribute('aria-label')) === 'Solo', tag + 'back to English');
   if (codes.includes('ja')) { await pickLanguage('ja'); await page.reload(); ok(await R(() => document.documentElement.lang) === 'ja', tag + 'remembered'); }
   ok(!errs.length, tag + 'errors ' + errs.join(' / '));
   await ctx.close();

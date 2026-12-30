@@ -7,8 +7,11 @@ Approved by the owner. Every way of playing on more than one device follows it; 
 
 ## Never ask a child for
 - an address, a link or a long code
-- the camera, a QR code or a barcode
+- the camera, a QR code or a barcode to join a game
 - a name, an account or any typing
+
+## The code of the game's address
+The first Link Play window shows a QR code, so that somebody else can find the game. Two buttons under it choose where it leads: the web (the site the page came from; in the Android app, the game's own site) or Google Play (made from the app's `appId` in `platforms-extra/android/capacitor.config.json`). The app starts on Google Play, the web on the site. It never joins a game, and the game never opens the camera. A character of ours sits in its centre.
 
 ## The picture trick
 - A game is named by **three pictures out of eight** of our own characters.
@@ -31,6 +34,7 @@ Everything for this lives in two folders; change it there.
 | `src/friends/play.js` | the match across devices and each device's layout |
 | `src/friends/link.js` | the only line out of the page |
 | `src/friends/friends.css` | how it looks |
+| `src/ui/page/23-qr.js` | draws the QR code |
 | `server/hub.mjs` | the relay's rules: games, pictures, seats |
 | `server/worker.mjs` | the Cloudflare shell around the hub |
 

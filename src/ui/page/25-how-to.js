@@ -89,7 +89,7 @@
 
   // the first time a game is chosen; then: what closing it leads on to
   function openHowCard(mode, then) {
-    openSheet({ type: 'howcard', opener: $('step').querySelector('.pick') });
+    openSheet({ type: 'howcard', opener: $('step').querySelector('.pick[aria-pressed=true]') || $('step').querySelector('.pick') });
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card how';

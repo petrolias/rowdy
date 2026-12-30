@@ -84,4 +84,7 @@ test('the won places, for the check marks', () => {
   const s = storage();
   A.finish(s, world, { place: 'land', friends: ['ann'] });
   assert.deepStrictEqual(A.wonPlaces(s), ['land']);
+  const missing = A.missingPlaces(s, world);
+  assert.ok(missing.length && !missing.includes('land'));
+  assert.strictEqual(missing.length + 1, world.places.length);
 });

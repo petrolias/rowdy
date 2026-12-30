@@ -176,5 +176,6 @@ RowdyLang.add('it', 'Italiano', {
   'Link Play': 'Gioco collegato',
   'Tutorial': 'Tutorial',
   'Try it': 'Prova',
-  'How tough?': 'Quanto difficile?'
+  'How tough?': 'Quanto difficile?',
+  'Website': 'Sito web'
 });

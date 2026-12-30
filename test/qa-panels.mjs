@@ -29,7 +29,7 @@ for (const [w,h] of sizes) for (const kind of ['keys','touch']) for (const playe
     const { ctx, page, errs } = await open(b, w, h, { touch: kind === 'touch' });
     const tag = `${w}x${h} ${kind} ${players} ${seating || ''}`;
     const report = async (stage) => { n++; const r = await check(page); if (r.length) { fails++; console.log('FAIL', tag, stage, r.slice(0, 4).join(' | ')); await page.screenshot({ path: `/tmp/qa/bad-${w}x${h}-${kind}${players}${seating || ''}-${stage}.png` }); } };
-    await page.evaluate((s) => { const r = window.__rowdy; r.manual(true); r.start(s); }, { players, kind, arr: seating === 'face' ? 'facing' : seating === 'side' ? 'row' : null, mode: 'junk', rounds: 5 });
+    await page.evaluate((s) => { const r = window.__rowdy; r.manual(true); r.start(s); }, { players, kind, arr: seating === 'face' ? 'facing' : seating === 'side' ? 'row' : null, mode: 'battle', rounds: 5 });
     if (!(await page.evaluate(() => window.__rowdy.layout().ok))) { await ctx.close(); continue; }
     await report('ready');
     await page.evaluate(() => document.querySelector('#bar .start').dispatchEvent(new MouseEvent('click', { detail: 0 })));

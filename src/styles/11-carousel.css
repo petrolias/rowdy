@@ -1,0 +1,34 @@
+/* ---------- choice cards as a carousel (src/ui/cards/) ---------- */
+
+.carousel { position: relative; width: 100%; }
+/* every card lies in the same cell, so the stage is as high as the highest one */
+.carousel .stage { display: grid; justify-items: center; overflow: hidden; padding: 8px 0 12px; touch-action: pan-y; }
+.carousel .pick {
+  grid-area: 1 / 1; width: min(68%, var(--wide)); justify-content: center; gap: 10px; padding: 10px; user-select: none; -webkit-user-select: none;
+  transition: transform var(--ms) ease-out, opacity var(--ms) ease-out;
+}
+.carousel .pick b { font: 400 24px/1.15 var(--display); }
+.carousel .pick .pic > svg { max-height: 24vh; }
+.carousel .pick .pic img { display: block; max-width: 100%; height: auto; margin: auto; }
+.blocks-carousel .pick { gap: 4px; padding: 6px; }
+.blocks-carousel .pick b { font-size: 17px; }
+.carousel .arrow {
+  position: absolute; z-index: 3; top: 50%; margin-top: -26px; width: 48px; height: 48px; padding: 0 0 6px; cursor: pointer; touch-action: manipulation;
+  background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 50%; box-shadow: 0 4px 0 var(--ink); font: 700 30px/1 sans-serif;
+}
+.carousel .arrow.prev { left: max(0px, calc(50% - var(--wide) * 1.05 - 24px)); }
+.carousel .arrow.next { right: max(0px, calc(50% - var(--wide) * 1.05 - 24px)); }
+.spots { display: flex; gap: 8px; justify-content: center; }
+.spots i { width: 12px; height: 12px; border: 3px solid var(--ink); border-radius: 50%; background: var(--button); }
+.spots i.on { background: var(--ink); }
+
+/* a phone on its side: lower cards */
+@media (max-height: 500px) {
+  .carousel .stage { padding: 6px 0; }
+  #step.step2 { margin-top: -2px; }
+  #step.step2 { gap: 4px; }
+  .step2 .blocksask { font-size: 16px; line-height: 1; }
+  .carousel .pick { gap: 2px; padding: 4px; }
+  .carousel .pick b { font-size: 18px; }
+  .carousel .pick .pic > svg { max-height: 18vh; }
+}

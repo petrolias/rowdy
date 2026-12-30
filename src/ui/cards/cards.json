@@ -1,0 +1,36 @@
+{
+  "screens": [
+    { "name": "short", "maxHeight": 500 },
+    { "name": "desktop", "minWidth": 900 },
+    { "name": "tablet", "minWidth": 560 },
+    { "name": "phone" }
+  ],
+  "cards": {
+    "games": {
+      "layout": { "short": "carousel", "desktop": "carousel", "tablet": "carousel", "phone": "carousel" },
+      "columns": { "short": 0, "desktop": 0, "tablet": 2, "phone": 1 },
+      "style": "depth",
+      "order": ["clock", "race", "battle"],
+      "names": true,
+      "arrows": true,
+      "dots": true,
+      "width": 270
+    },
+    "blocks": {
+      "layout": { "short": "carousel", "desktop": "carousel", "tablet": "carousel", "phone": "carousel" },
+      "columns": { "short": 2, "desktop": 2, "tablet": 2, "phone": 2 },
+      "style": "depth",
+      "order": [],
+      "names": true,
+      "arrows": true,
+      "dots": false,
+      "width": 170
+    }
+  },
+  "styles": {
+    "edges": { "shift": 106, "scale": 1, "turn": 0, "spin": 0, "drop": 0, "fade": 1 },
+    "depth": { "shift": 62, "scale": 0.74, "turn": 32, "spin": 0, "drop": 0, "fade": 0.8 },
+    "deck": { "shift": 24, "scale": 0.94, "turn": 0, "spin": 9, "drop": 8, "fade": 1 }
+  },
+  "motion": { "ms": 250, "swipe": 40 }
+}

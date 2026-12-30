@@ -6,6 +6,17 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.29.2 | 2026-12-30 15:37 | v4.29.2 | #203 Which game?: the Alone card has no word |
+| 4.29.1 | 2026-12-30 12:14 | v4.29.1 | #201 Home: the Solo card shows its picture and a play button |
+| 4.29.0 | 2026-12-30 12:01 | v4.29.0 | #199 feat: remove the Capybara spa theme |
+| 4.28.1 | 2026-12-30 11:47 | v4.28.1 | #200 fix: Tutorial and the three small buttons in one row on Home |
+| 4.28.0 | 2026-12-30 11:19 | v4.28.0 | #195 feat: picture buttons and a code of the game's address on Link Play |
+| 4.27.0 | 2026-12-30 11:10 | v4.27.0 | #194 feat: pick the time, start and finish of Race on its card |
+| 4.26.0 | 2026-12-30 10:33 | v4.26.0 | #187 feat: choice cards as a carousel, set in one JSON file |
+| 4.25.2 | 2026-12-30 10:19 | v4.25.2 | #191 style: slam and down buttons show only the arrow, no word |
+| 4.25.1 | 2026-12-30 10:09 | v4.25.1 | #189 style: turn buttons show only the arrow, no word |
+| 4.25.0 | 2026-12-30 10:00 | v4.25.0 | #185 feat: show which places have no sticker yet |
+| 4.24.2 | 2026-12-30 09:15 | v4.24.2 | #181 style: bigger game cards, one per row on phones, all in a row on large screens |
 | 4.24.1 | 2026-12-30 07:49 | v4.24.1 | #176 fix: show the robot under the computer's card instead of the word Computer |
 | 4.24.0 | 2026-12-30 07:19 | v4.24.0 | #174 feat: faster way into a game - one last card with Start, confetti, and a tidier Home |
 | 4.23.0 | 2026-12-29 22:47 | v4.23.0 | #152 feat: a sticker album with a passport, pets and friends |

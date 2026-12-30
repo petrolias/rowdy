@@ -176,5 +176,6 @@ RowdyLang.add('ko', '한국어', {
   'Link Play': '링크 플레이',
   'Tutorial': '튜토리얼',
   'Try it': '해 보기',
-  'How tough?': '얼마나 어렵게?'
+  'How tough?': '얼마나 어렵게?',
+  'Website': '웹사이트'
 });

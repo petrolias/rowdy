@@ -79,7 +79,7 @@ The album is part of the game. It is a card on Home, shaped like a book, with th
 - **The road:** a place's sticker can also be won during the game. It walks along a road on the awning, a step for every row the people at this device clear; 5 rows win it.
 - **Who collects:** the computer collects nothing. In Link Play each device collects its own. A game left before the end gives only what was won on the road.
 - **A win** is celebrated with a card that says what was won and why, confetti and balloons.
-- **Seeing it:** a won theme has a check mark where the theme is chosen. A sticker still missing says how to win it. A special place can wear a sign; none does now.
+- **Seeing it:** where the theme is chosen, a won one has a check mark and one still to be won has an empty dashed frame. A sticker still missing says how to win it. A special place can wear a sign; none does now.
 - **Nothing to lose:** no streaks, no luck, no dates, nothing locked, nothing to buy. It stays on the device.
 
 The numbers and the special places are settings of the module ([album.json](../../src/modules/album/README.md#albumjson)). How it is built: [its README](../../src/modules/album/README.md).
@@ -94,10 +94,12 @@ Home has big picture cards, the ways to play and, with them, the album (a card s
 | **Party Play** | 2 to 4 on one screen | how many (2, 3, 4) and the characters |
 | **Link Play** | 2 to 4 devices (below); shown only where it can work | start a game or join one |
 
+The Solo card shows no word: the character with a play button under it (a screen reader says "Solo").
+
 Then come the other cards, with big pictures and a Back button:
 1. **Who plays?** (the table above)
 2. **Where?** The theme, in groups. A tap marks it and **Next** goes on. The top of the card stays put while the places scroll, and every group has its letters down the side: a letter jumps to its place.
-3. **Which game?** The last card: the game (Battle, Beat the clock, Hot potato, Race and Together for two to four people and against the computer; Solo has only Alone, shown on the same card), under it the numbers a game lets the players pick (Race), the blocks (Bricks or Rowdy, remembered) and **Start now**. A tap only marks; only Start starts.
+3. **Which game?** The last card: the game (Beat the clock, Race, Battle, Hot potato and Together for two to four people and against the computer; Solo has only Alone, shown on the same card), the numbers a game lets the players pick (Race) on its own card: the minutes, and one bar for the start and finish levels, tapped or slid, then the blocks (Bricks or Rowdy, remembered) and **Start now**. The game and the blocks are each a carousel: swipe or arrows, the one in the middle is marked ([cards](../../src/ui/cards/README.md)). A tap only marks; only Start starts.
 
 After Start, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked (a game alone does not make it forget the game last played with others), and the chosen place is on screen when **Where?** opens. Which blocks fall (Rowdy on a first visit) can also be changed in Settings. The rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.
 
@@ -106,7 +108,8 @@ After Start, confetti flies and **3, 2, 1** starts the game: there is no welcome
 In Beat the clock a full window puts you out too. In Together, pieces that lock into each other in the air land as one after half a second.
 
 ### Link Play (2 to 4 devices on one Wi-Fi)
-- Home, **Link Play**: one player starts a game, the others join it. No names, no typing, no camera.
+- Home, **Link Play**: one player starts a game, the others join it. The two buttons are big pictures over a few words: a flag to start, friends and a plus to join. No names, no typing, no camera.
+- Under them a QR code with a character in its centre shows where the game is found; two buttons choose the website or Google Play (the app starts on Google Play). It is not for joining.
 - A game is named by three pictures out of eight. Devices on the same Wi-Fi see it listed; anyone can also tap its three pictures.
 - Each player keeps their own character; if two are the same, the later one gets the next free one.
 - The starter picks the game (Battle, Beat the clock, Hot potato, Race, Together) its numbers and the blocks and taps Start now. Their last place and skills count. Nobody joins a match that has started.

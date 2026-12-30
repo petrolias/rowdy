@@ -6,7 +6,7 @@ A reason to play again that asks nothing of a child: no pressure, no luck, no lo
 ## Look
 It follows [AESTHETICS](../../../docs/game/AESTHETICS.md): flat paint, thick bottle-ink outlines, no gradients.
 - **On Home** it is a card among the ways to play, shaped like a book: a spine, the edge of its pages, a ribbon, three sticker places.
-- **Where a theme is chosen** a won theme has a yellow check mark in its corner.
+- **Where a theme is chosen** a won theme has a yellow check mark in its corner; one still to be won has an empty dashed frame there, the sign of a missing sticker (#183). Its picture stays in full colour: nothing is locked.
 - **A win** is a card over the screen, confetti raining from the top and balloons.
 - **A book** is a card with a thick spine on the left and a drawn cover: a passport, a paw, two faces. A big title and `3 / 77`; the top of the album and of each book says how many were found.
 - **The passport** is not a sticker book: cream pages, a red stamp frame and a tick on each country visited.
@@ -35,7 +35,7 @@ The album is a big story: `feat/album/main` collects it and goes to `main` once,
 | Three books, new stickers after a game, the old passport kept (#133) | built |
 | Cards, a road to a sticker, more effects, the card on Home (#133) | built |
 | A module that listens (#155); flags to try it half or full (#154) | built |
-| A check mark on won themes (#160) | built |
+| A check mark on won themes (#160), an empty frame on the others (#183) | built |
 | Hidden places to reveal (#153), outside the album | idea |
 | Tap a shadow to start a game with that place or friend | idea, needs a yes |
 | A sound of its own when a sticker drops | idea |

@@ -176,5 +176,6 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'Link Play': '連線同樂',
   'Tutorial': '教學',
   'Try it': '試試看',
-  'How tough?': '要多難？'
+  'How tough?': '要多難？',
+  'Website': '網站'
 });

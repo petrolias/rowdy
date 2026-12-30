@@ -46,7 +46,7 @@ Sources: <https://docs.crazygames.com/requirements/gameplay/>, <https://docs.cra
 Status: built by the `android-apk` workflow, not yet tested on a phone. The Android app is a Capacitor shell: `node build.mjs` makes `build/index.html`, and `cap sync` puts that page inside the APK. The game works without internet for one phone. A new version of the game needs a new APK. The project lives in `platforms-extra/android/`.
 The relay for "together" (phones on one Wi-Fi) is still the Cloudflare Worker. In the app, `src/friends/link.js` names it (`APP_RELAY`), and the guard in `tools/guard.mjs` allows only that name.
 
-To build the APK by hand (after #127 is merged): on GitHub, Actions, android-apk, Run workflow. When the run is green, download the APK from its Artifacts and install it on the phone (allow installs from this source). The APK is debug-signed for now.
+To build the APK and try it on a phone, follow the owner's steps in `platforms-extra/android/README.md`. The APK is debug-signed for now.
 
 The app holds the page inside the APK, so it needs no offline copy of its own; the web page gets one from `src/offline/` (issue #129). The store rules are below.
 
@@ -69,7 +69,7 @@ Read again before every submission. Sources were search snippets, not full pages
 The audience is children of 4 to 11 and the grown-ups beside them (`docs/game/RULES.md`), so the Families rules apply. Checked in the code:
 - **No ads, no analytics, no third-party SDK.** Nothing in `src/` or `server/` loads one.
 - **No accounts and no text typed by the player.** There is no `<input>` or `<textarea>`. Names are cast pictures.
-- **No links to other sites** from the game (no `href` or `target="_blank"` in `src/`).
+- **No links to other sites** from the game (no `href` or `target="_blank"` in `src/`). The QR code on Link Play is a picture of the game's own address (its site or its Google Play page): nothing opens from it on this device. Read the Families policy on this before submission.
 - **No permission requests** (camera, microphone, location, notifications).
 - **On the device only:** settings and best scores, in `localStorage`. Nothing leaves the phone except the live pairing below.
 - **Pairing (`server/`):** phones on one Wi-Fi join through a WebSocket relay on Cloudflare. The relay keeps no logs and no storage. It uses the client's IP only to group phones on one network (`netKey` in `server/hub.mjs`).

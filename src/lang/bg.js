@@ -176,5 +176,6 @@ RowdyLang.add('bg', 'Български', {
   'Link Play': 'Свързана игра',
   'Tutorial': 'Урок',
   'Try it': 'Опитай',
-  'How tough?': 'Колко трудно?'
+  'How tough?': 'Колко трудно?',
+  'Website': 'Уебсайт'
 });
