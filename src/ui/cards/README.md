@@ -21,6 +21,7 @@ Every game's card is drawn by the same code. What is its own lives in its own fo
 | players, skills, mechanics | its entry in `gameTypes`, `balance/balance.json` |
 | name | `modes/<id>/rules.js` |
 | picture and sentences | `modes/<id>/look.js` |
+| numbers picked on the card | the `choices` of its mechanics; `signs`, `units` and `track` in their `look.js` ([mechanics](../../mechanics/README.md)) |
 | words in every language | `modes/<id>/words.json` |
 | place among the cards | `order` in `cards.json` |
 
@@ -35,6 +36,7 @@ To add or remove a game follow [modes](../../modes/README.md): no card code chan
 | Size | a touch target is at least 44px, arrows are 48px, cards much bigger |
 | Motion | short (`ms`); with "reduce motion" on the device, no tilt and no animation |
 | Ways to choose | tap, swipe, the arrows, the left and right keys |
+| Controls on a card | they stand under the picture and name, work only on the middle card, and sliding on them does not turn the carousel |
 | Choosing | only marks. A tap on the marked game explains it the first time, and so does Start |
 | Words | every visible word and label is in every language |
 

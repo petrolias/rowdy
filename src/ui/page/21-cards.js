@@ -273,26 +273,6 @@
     return first;
   }
 
-  // the numbers a game lets the players pick, one row each; what is marked is used when nothing is touched
-  function choiceRows(parent, mode, redraw) {
-    gameOf(mode).choices.forEach(function (c) {
-      var row = el('div', 'choice', parent), now = c.pick.indexOf(settings.choices[c.key]) >= 0 ? settings.choices[c.key] : c.first;
-      el('b', '', row, c.label);
-      c.pick.forEach(function (value) {
-        var b = button('btn' + (value === now ? ' ink' : ''), row, String(value));
-        b.setAttribute('aria-pressed', String(value === now));
-        b.setAttribute('data-choice', c.key);
-        b.setAttribute('data-at', c.key + value);
-        b.addEventListener('click', function () {
-          Sound.unlock(); Sound.play('tick');
-          settings.choices[c.key] = value;
-          saveSettings();
-          redraw();
-        });
-      });
-    });
-  }
-
   // the settings of the choice cards (src/ui/cards/): the first screen that fits this window
   function screenName() {
     var w = window.innerWidth, h = window.innerHeight;
@@ -310,7 +290,7 @@
     items = items.slice().sort(function (a, b) { return rank(a.id) - rank(b.id); });
     if (card.layout[screen] === 'carousel') {
       RowdyCarousel(box, {
-        name: name, items: items.map(function (i) { return { id: i.id, picture: i.picture, label: Lang.tr(i.label) }; }), at: at, data: data, look: carouselStyle(card), motion: RowdyCards.motion, width: card.width,
+        name: name, items: items.map(function (i) { return { id: i.id, picture: i.picture, label: Lang.tr(i.label), add: i.add }; }), at: at, data: data, look: carouselStyle(card), motion: RowdyCards.motion, width: card.width,
         names: card.names, arrows: card.arrows, dots: card.dots, labels: { prev: Lang.tr('Back'), next: Lang.tr('Next') },
         move: function (id) { Sound.unlock(); move(id); }, tap: function (id) { Sound.unlock(); tap(id); }
       });
@@ -319,7 +299,14 @@
     var cols = card.columns[screen] || items.length, grid = el('div', 'picks ' + gridClass + (cols === 1 ? ' wide' : ''), box);
     grid.style.setProperty('--cols', cols);
     items.forEach(function (item) {
-      var b = pick(grid, item.id, at === item.id, item.picture, card.names ? item.label : '', function () { tap(item.id); });
+      var b;
+      if (item.add) { // a card with its own controls on it
+        var made = RowdyCarousel.card(grid, item.picture, card.names ? Lang.tr(item.label) : '', item.add);
+        b = made.face;
+        b.setAttribute('data-at', item.id);
+        b.setAttribute('aria-pressed', String(at === item.id));
+        b.addEventListener('click', function () { Sound.unlock(); tap(item.id); });
+      } else b = pick(grid, item.id, at === item.id, item.picture, card.names ? item.label : '', function () { tap(item.id); });
       b.setAttribute(data, item.id);
       if (!card.names) ariaLabel(b, item.label);
     });
@@ -328,11 +315,14 @@
   // the games, their numbers and the blocks: a choice only marks. The last card and Link Play draw it with this
   function matchPicks(box, games, redraw, chosen) {
     var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
-    choiceCards(box, 'games', 'games', 'data-game', games.map(function (m) { return { id: m.id, picture: gamePicture(m.id), label: m.name }; }), now,
+    choiceCards(box, 'games', 'games', 'data-game', games.map(function (m) {
+      // the numbers a game lets the players pick stand on its own card
+      var add = m.choices.length ? function (panel) { choiceBars(panel, m.choices, redraw); } : null;
+      return { id: m.id, picture: gamePicture(m.id), label: m.name, add: add };
+    }), now,
       // a game that only slides to the middle is not explained yet: Start does that
       function (id) { Sound.play('tick'); settings.mode = id; saveSettings(); redraw(); },
       function (id) { Sound.play('tick'); chosen(id); });
-    choiceRows(box, now, redraw);
     el('h3', 'blocksask', box, 'Which blocks?');
     function blocks(id) {
       Sound.play('tick');

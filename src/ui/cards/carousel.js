@@ -29,11 +29,24 @@
     card.style.opacity = far ? 0 : side ? look.fade : 1;
     card.style.zIndex = far ? 0 : side ? 1 : 2;
     card.style.visibility = far ? 'hidden' : 'visible';
-    card.tabIndex = side ? -1 : 0;
-    card.setAttribute('aria-pressed', String(!side));
+    var face = card.querySelector('.pickface') || card, panel = card.querySelector('.panel');
+    face.tabIndex = side ? -1 : 0;
+    face.setAttribute('aria-pressed', String(!side));
+    if (panel) panel.inert = !!side; // at the side it is only seen: a tap brings the card to the middle
   }
 
-  /* o: { name, items: [{ id, picture, label }], at: id, data: the attribute that says the id, look: a style of cards.json,
+  /* One card: a button. With add, its own controls stand on it under the face, so the card is a box that holds the button
+   * (a button cannot hold buttons). Returns { card, face }. */
+  function cardOf(parent, picture, name, add) {
+    var card = make(add ? 'div' : 'button', add ? 'pick holds' : 'pick', parent), face = add ? make('button', 'pickface', card) : card;
+    make('span', 'pic', face).innerHTML = picture;
+    if (name) make('b', '', face).textContent = name;
+    if (add) add(make('div', 'panel', card));
+    return { card: card, face: face };
+  }
+  function inPanel(e) { return !!e.target.closest('.panel'); }
+
+  /* o: { name, items: [{ id, picture, label, add(panel) }], at: id, data: the attribute that says the id, look: a style of cards.json,
    *      motion, width, names, arrows, dots, labels: { prev, next }, move(id): another card came to the middle,
    *      tap(id): the middle card was tapped } */
   function carousel(parent, o) {
@@ -49,19 +62,17 @@
     function step(by) { var to = items[(at + by + n) % n]; if (to.id !== items[at].id) o.move(to.id); }
 
     var cards = items.map(function (item, i) {
-      var b = make('button', 'pick', stage);
-      b.setAttribute(o.data, item.id);
-      b.setAttribute('data-at', item.id);
-      make('span', 'pic', b).innerHTML = item.picture;
-      if (o.names) make('b', '', b).textContent = item.label;
-      else b.setAttribute('aria-label', item.label);
+      var made = cardOf(stage, item.picture, o.names ? item.label : '', item.add), b = made.card;
+      made.face.setAttribute(o.data, item.id);
+      made.face.setAttribute('data-at', item.id);
+      if (!o.names) made.face.setAttribute('aria-label', item.label);
       place(b, offset(i, from, n), o.look, flat);
-      b.addEventListener('click', function () {
-        if (dragged) return;
+      b.addEventListener('click', function (e) {
+        if (dragged || inPanel(e)) return;
         if (i === at) o.tap(item.id); else o.move(item.id);
       });
       b.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || inPanel(e)) return;
         e.preventDefault();
         e.stopPropagation();
         step(e.key === 'ArrowLeft' ? -1 : 1);
@@ -100,5 +111,6 @@
     return root;
   }
 
+  carousel.card = cardOf; // a grid draws the same card
   globalThis.RowdyCarousel = carousel;
 })();

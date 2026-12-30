@@ -238,10 +238,50 @@
   .how-pic [class^=m-], .tut-pet > svg, .tut-keys .btn.glow { animation: none !important; }
 }
 
-/* the numbers a game lets the players pick: a name and its buttons on one line */
-/* the buttons of a row stand in the middle, under the cards: the name on their left has as much room as the empty right side */
-.choice { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; max-width: 440px; margin: 0 auto; }
-.choice b, .choice::after { flex: 1 1 0; min-width: 0; }
-.choice::after { content: ''; }
-.choice b { text-align: end; font: 400 16px/1.15 var(--display); }
-.choice .btn { min-width: 48px; min-height: 48px; padding: 4px 8px; }
+/* a game with numbers to pick holds them on its card: the name on top, one bar for each, one shared bar for a track */
+.pick.holds { gap: 6px; }
+/* wider, so every number is a big enough target (44px); the arrows move up, off the bars */
+.carousel .pick.holds { width: min(82%, 320px); padding-inline: 6px; }
+.carousel:has(.holds [aria-pressed=true]) .arrow { top: 25%; }
+.carousel .pick.holds .pic > svg { max-height: 12vh; }
+.pick.holds .pickface {
+  display: flex; flex-direction: column; align-items: center; gap: inherit; width: 100%; min-height: 48px; padding: 0;
+  background: none; color: inherit; border: 0; font: inherit; cursor: pointer;
+}
+.pick.holds:has(.pickface[aria-pressed=true]) { background: var(--chosen); color: var(--chosen-ink); box-shadow: 0 0 0 3px var(--button), 0 0 0 6px var(--ink); }
+.panel { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+/* a sideways slide picks; up and down still scrolls the page */
+.slide {
+  position: relative; display: flex; width: 100%; background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 14px;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.slide > .sign { display: flex; align-items: center; padding-left: 6px; }
+.slide svg { width: 22px; height: 22px; }
+.stops { position: relative; display: flex; flex: 1; min-width: 0; }
+.stop { flex: 1; min-width: 0; min-height: 62px; padding: 0; border: 0; background: none; cursor: pointer; font: 400 17px/1 var(--display); }
+.slide:not(.track) .stop { opacity: .5; }
+.slide:not(.track) .stop[aria-pressed=true] { opacity: 1; font-size: 26px; }
+.track .stop { position: relative; min-height: 80px; padding-top: 56px; }
+.track .stop::after {
+  content: ''; position: absolute; left: 50%; top: 37px; width: 14px; height: 14px; translate: -50% 0;
+  background: var(--button); border: 3px solid var(--button-ink); border-radius: 50%;
+}
+.track .stop[aria-pressed=true]::after { top: 33px; width: 22px; height: 22px; background: var(--button-ink); }
+.rail, .rail i { position: absolute; height: 8px; border-radius: 4px; pointer-events: none; }
+.rail { left: 0; right: 0; top: 40px; margin: 0 8%; background: color-mix(in srgb, var(--button-ink) 20%, var(--button)); }
+.rail i { background: var(--button-ink); }
+.flag {
+  position: absolute; z-index: 1; top: 2px; width: 30px; height: 30px; translate: -50% 0; display: flex; align-items: center; justify-content: center;
+  background: var(--button-ink); color: var(--button); border-radius: 50%; pointer-events: none;
+}
+/* a phone on its side: the card with numbers drops its picture, to stay in one screen */
+@media (max-height: 500px) {
+  .pick.holds .pickface { justify-content: center; }
+  .pick.holds .pic { display: none; }
+  .pick.holds, .panel { gap: 3px; }
+  .track .stop { min-height: 66px; padding-top: 46px; }
+  .track .stop::after { top: 29px; }
+  .track .stop[aria-pressed=true]::after { top: 25px; }
+  .rail { top: 32px; }
+  .flag { top: 0; width: 26px; height: 26px; }
+}
