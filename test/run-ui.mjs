@@ -8,9 +8,12 @@ const here = new URL('./', import.meta.url).pathname, skip = /ui-lib|ui-shots|ru
 const ALONE = ['qa-realtime.mjs'];
 // The tests mostly wait for the page, so more of them than there are cores is fine (GitHub gives us 2).
 const AT_ONCE = Number(process.env.UI_JOBS) || Math.max(4, availableParallelism() - 1);
-// the longest first, so that none of them is left running alone at the end
-const LONG = ['qa-panels.mjs', 'ui-lang.mjs', 'ui-tour.mjs', 'qa-realtime.mjs', 'ui-welcome.mjs', 'ui-e2e.mjs'];
-const rank = f => LONG.includes(f) ? LONG.indexOf(f) : LONG.length;
+// About how many seconds each takes, so the parts get an equal share. A file not named here counts as 20.
+// qa-realtime runs alone while the other places wait, so it counts for more than its own seconds.
+const COST = { 'qa-realtime.mjs': 150, 'ui-welcome.mjs': 70, 'ui-lang.mjs': 65, 'qa-panels.mjs': 60, 'ui-e2e.mjs': 55, 'ui-screens.mjs': 45,
+  'ui-friends.mjs': 40, 'qa-nasty.mjs': 35, 'ui-album.mjs': 20, 'ui-pads.mjs': 20, 'ui-match.mjs': 15, 'ui-solo.mjs': 15, 'ui-tour.mjs': 12,
+  'ui-plug.mjs': 10, 'qa-shots.mjs': 10, 'ui-skills.mjs': 6, 'ui-offline.mjs': 2, 'ui-layout.mjs': 1 };
+const cost = f => COST[f] ?? 20;
 mkdirSync('/tmp/h', { recursive: true });
 let bad = 0;
 const run = f => new Promise(done => {
@@ -30,8 +33,10 @@ const only = (process.env.UI_ONLY || '').split(' ').filter(Boolean);
 const all = readdirSync(here).filter(f => /^(ui|qa)-.*\.mjs$/.test(f) && !skip.test(f) && (!only.length || only.includes(f))).sort();
 const [part, parts] = (process.argv[2] || '1/1').split('/').map(Number);
 if (!(part >= 1 && part <= parts)) throw new Error('which part? e.g. node test/run-ui.mjs 1/2');
-// dealt one by one, longest first, so every part gets its share of the long ones
-const mine = [...all].sort((a, z) => rank(a) - rank(z)).filter((f, i) => i % parts === part - 1);
+// each one, longest first, goes to the part that has the least so far
+const load = Array(parts).fill(0), deal = new Map();
+for (const f of [...all].sort((a, z) => cost(z) - cost(a))) { const p = load.indexOf(Math.min(...load)); load[p] += cost(f); deal.set(f, p); }
+const mine = [...deal.keys()].filter(f => deal.get(f) === part - 1);
 const queue = mine.filter(f => !ALONE.includes(f));
 await Promise.all(Array.from({ length: AT_ONCE }, async () => { while (queue.length) await run(queue.shift()); }));
 for (const f of mine.filter(f => ALONE.includes(f))) await run(f);
