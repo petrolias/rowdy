@@ -2,7 +2,7 @@
 // a removed skill and game type show nowhere, also on a device that had chosen that game. node test/ui-plug.mjs
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
-import { chromium, open, toCards } from './ui-lib.mjs';
+import { chromium, open, toCards, choose } from './ui-lib.mjs';
 import { addDummies, without } from './plug/copy.mjs';
 
 let pass = 0, fail = 0;
@@ -57,7 +57,7 @@ const howToPlay = async page => {
   await page.locator('[data-tab="fun"]').click();
   await page.locator('[data-place="dummytheme"]').click();
   await page.locator('#next').click();
-  await page.locator('[data-game="dummymode"]').click();
+  await choose(page, 'game', 'dummymode', 'click');
   await page.locator('#start').click();
   await begin(page);
   let s = await state(page);
@@ -102,7 +102,7 @@ const howToPlay = async page => {
   const games = await attributes(page, 'data-game');
   ok(games.length >= 2 && !games.includes('battle'), 'the games ' + games);
   for (const id of games) {
-    await page.locator(`[data-game="${id}"]`).click();
+    await choose(page, 'game', id, 'click');
     await page.locator('#start').click();
     await begin(page);
     const s = await state(page);

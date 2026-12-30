@@ -13,8 +13,10 @@ A flag is **true or false**. All flags and their whole logic are in [`src/flags.
 | `demoAlbumEmpty` | `false` | the sticker album with nothing in it |
 | `demoAlbumHalf` | `false` | the sticker album half full |
 | `demoAlbumFull` | `false` | the sticker album full |
+| `demoCarouselEdges` | `false` | the choice cards in the carousel style `edges` |
+| `demoCarouselDeck` | `false` | the choice cards in the carousel style `deck` |
 
-With one of these the album is made up and nothing is saved. If more than one is `true`: full, then half, then empty.
+With one of the album flags the album is made up and nothing is saved. If more than one is `true`: full, then half, then empty. Of the two carousel flags, `edges` wins ([cards](../../src/ui/cards/README.md)).
 
 ## Using one
 - **In the address**, on any build, previews and the live page: `?demoAlbumFull=true`. Several: `?demoAlbumHalf=true&featureName=false`.

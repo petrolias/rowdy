@@ -293,26 +293,54 @@
     });
   }
 
-  // the games, their numbers and the blocks: a tap only marks. The last card and Link Play draw it with this
-  function matchPicks(box, games, redraw, chosen) {
-    var grid = el('div', 'picks games', box);
-    var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
-    games.forEach(function (m) {
-      var b = pick(grid, m.id, now === m.id, gamePicture(m.id), m.name, function () { Sound.play('tick'); chosen(m.id); });
-      b.setAttribute('data-game', m.id);
+  // the settings of the choice cards (src/ui/cards/): the first screen that fits this window
+  function screenName() {
+    var w = window.innerWidth, h = window.innerHeight;
+    return RowdyCards.screens.filter(function (s) { return !(s.minWidth > w) && !(h > s.maxHeight); })[0].name;
+  }
+
+  function carouselStyle(card) {
+    return RowdyCards.styles[RowdyFlags.get('demoCarouselEdges') ? 'edges' : RowdyFlags.get('demoCarouselDeck') ? 'deck' : card.style];
+  }
+
+  // one question as cards, a carousel or a grid as cards.json says. items: [{ id, picture, label }]; data: what says the id.
+  // move marks another one, tap is a tap on a card of the grid or on the middle one of the carousel
+  function choiceCards(box, name, gridClass, data, items, at, move, tap) {
+    var card = RowdyCards.cards[name], screen = screenName(), rank = function (id) { var i = card.order.indexOf(id); return i < 0 ? card.order.length : i; };
+    items = items.slice().sort(function (a, b) { return rank(a.id) - rank(b.id); });
+    if (card.layout[screen] === 'carousel') {
+      RowdyCarousel(box, {
+        name: name, items: items.map(function (i) { return { id: i.id, picture: i.picture, label: Lang.tr(i.label) }; }), at: at, data: data, look: carouselStyle(card), motion: RowdyCards.motion, width: card.width,
+        names: card.names, arrows: card.arrows, dots: card.dots, labels: { prev: Lang.tr('Back'), next: Lang.tr('Next') },
+        move: function (id) { Sound.unlock(); move(id); }, tap: function (id) { Sound.unlock(); tap(id); }
+      });
+      return;
+    }
+    var cols = card.columns[screen] || items.length, grid = el('div', 'picks ' + gridClass + (cols === 1 ? ' wide' : ''), box);
+    grid.style.setProperty('--cols', cols);
+    items.forEach(function (item) {
+      var b = pick(grid, item.id, at === item.id, item.picture, card.names ? item.label : '', function () { tap(item.id); });
+      b.setAttribute(data, item.id);
+      if (!card.names) ariaLabel(b, item.label);
     });
+  }
+
+  // the games, their numbers and the blocks: a choice only marks. The last card and Link Play draw it with this
+  function matchPicks(box, games, redraw, chosen) {
+    var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
+    choiceCards(box, 'games', 'games', 'data-game', games.map(function (m) { return { id: m.id, picture: gamePicture(m.id), label: m.name }; }), now,
+      // a game that only slides to the middle is not explained yet: Start does that
+      function (id) { Sound.play('tick'); settings.mode = id; saveSettings(); redraw(); },
+      function (id) { Sound.play('tick'); chosen(id); });
     choiceRows(box, now, redraw);
     el('h3', 'blocksask', box, 'Which blocks?');
-    var sets = el('div', 'picks blockpicks', box);
-    Engine.BLOCK_SETS.forEach(function (set) {
-      var b = pick(sets, set.id, settings.blocks === set.id, blocksPicture(set.id), set.name, function () {
-        Sound.play('tick');
-        settings.blocks = set.id;
-        saveSettings();
-        redraw();
-      });
-      b.setAttribute('data-blocks', set.id);
-    });
+    function blocks(id) {
+      Sound.play('tick');
+      settings.blocks = id;
+      saveSettings();
+      redraw();
+    }
+    choiceCards(box, 'blocks', 'blockpicks', 'data-blocks', Engine.BLOCK_SETS.map(function (set) { return { id: set.id, picture: blocksPicture(set.id), label: set.name }; }), settings.blocks, blocks, blocks);
   }
 
   // one game or many, it is the same card

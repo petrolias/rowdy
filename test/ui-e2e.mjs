@@ -1,5 +1,5 @@
 // End-to-end behaviour of screens and controls against the built page. node test/ui-e2e.mjs
-import { chromium, open, root, page_url, toCards, setBlocks } from './ui-lib.mjs';
+import { chromium, open, root, page_url, toCards, setBlocks, choose } from './ui-lib.mjs';
 import { readFileSync } from 'node:fs';
 const b = await chromium.launch();
 let fails = 0, passes = 0;
@@ -418,7 +418,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await page.locator('.pick[data-place]').nth(1).tap();
   await page.locator('#next').tap();
   for (const m of ['clock', 'potato', 'battle']) {
-    await page.locator(`[data-game="${m}"]`).tap();
+    await choose(page, 'game', m, 'tap');
     ok((await R(page, () => JSON.parse(localStorage.getItem('rowdy.v1')).mode)) === m, `phone: game ${m}`);
   }
   await targets('#cards button');

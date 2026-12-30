@@ -1,5 +1,5 @@
 // The theme's pet and the start: the crossing pet, the confetti before a match, company in a waiting window, and the music.
-import { chromium, page_url, toCards } from './ui-lib.mjs';
+import { chromium, page_url, toCards, choose } from './ui-lib.mjs';
 let pass = 0, fail = 0;
 const ok = (v, what) => { if (v) pass++; else { fail++; console.log('FAIL', what); } };
 const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
@@ -82,7 +82,7 @@ for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, tr
   const { ctx, page, errs } = await open(1280, 720, { calm: true });
   await toCards(page, { place: 'castle' }); await page.waitForTimeout(80);
   ok(!(await shown(page, 'parade')), 'calm: no crossing pet');
-  await page.click('[data-game=battle]'); await page.click('#start'); await page.waitForTimeout(150);
+  await choose(page, 'game', 'battle', 'click'); await page.click('#start'); await page.waitForTimeout(150);
   ok(await page.evaluate(() => !document.querySelector('.fx-confetti') && [...document.querySelectorAll('.count')].some(e => e.offsetParent)), 'calm: no confetti, the 3 at once');
   await page.waitForTimeout(150);
   const moving = await page.evaluate(() => document.getAnimations().filter(x => x.playState === 'running').map(x => x.effect.target.className.baseVal ?? x.effect.target.className));

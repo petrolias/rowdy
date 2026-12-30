@@ -67,23 +67,15 @@
 .abc.held b { display: flex; }
 
 /* which game, which blocks */
-/* phone: one wide card per row, picture on the left; the page scrolls */
-.games { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
-.games .pick { flex-direction: row; align-items: center; gap: 12px; text-align: left; padding: 8px 12px 8px 8px; min-height: 96px; }
-.games .pick .pic { flex: 0 0 42%; width: auto; }
-.games b { font: 400 24px/1.15 var(--display); }
-/* tablet: two per row, picture on top */
-@media (min-width: 560px) {
-  .games { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }
-  .games .pick { flex-direction: column; align-items: center; text-align: center; padding: 5px; min-height: 56px; }
-  .games .pick .pic { flex: none; width: 100%; }
-  .games b { font-size: 18px; }
-}
-/* large screen: all the games in one row */
-@media (min-width: 900px) {
-  .games { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); max-width: 1000px; }
-}
-.blockpicks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* the normal cards (layout "grid" of src/ui/cards/cards.json): --cols a row */
+.games { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); max-width: 1000px; }
+.games b { font: 400 18px/1.15 var(--display); }
+/* one a row: a wide card, picture on the left */
+.games.wide { max-width: 460px; }
+.games.wide .pick { flex-direction: row; align-items: center; gap: 12px; text-align: left; padding: 8px 12px 8px 8px; min-height: 96px; }
+.games.wide .pick .pic { flex: 0 0 42%; width: auto; }
+.games.wide b { font-size: 24px; }
+.blockpicks { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); }
 .blocksask { margin: 0; font: 400 22px/1.15 var(--display); }
 .blockpicks img { display: block; max-width: 100%; height: auto; margin: auto; }
 
@@ -104,7 +96,6 @@
   .levels .pic { width: 38px; }
   .seats .face { aspect-ratio: 1.15; }
   .places { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-  .games { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); max-width: 760px; }
   .games .pic > svg { max-height: 24vh; }
     .btn.big.forward { min-height: 48px; }
 }
