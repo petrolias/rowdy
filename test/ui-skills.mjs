@@ -26,7 +26,7 @@ for (const [w, h, touch, lang] of [[390, 700, true, 'en'], [1280, 720, false, 'e
   page.on('pageerror', e => errs.push(e.message));
   await page.addInitScript(l => {
     window.__ROWDY_TEST__ = true; window.__ROWDY_HOWTO__ = true;
-    if (!localStorage.getItem('rowdy.v1')) localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3, lang: l }));
+    if (!localStorage.getItem('rowdy.v1')) localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3, lang: l, mode: 'battle' }));
   }, lang);
   await page.goto(page_url); await page.waitForTimeout(150);
   const tag = `${w}x${h} ${lang}`;

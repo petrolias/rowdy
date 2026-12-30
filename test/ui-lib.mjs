@@ -22,6 +22,14 @@ export async function open(browser, w, h, opts = {}) {
   await page.waitForTimeout(150);
   return { ctx, page, errs };
 }
+// marks a game or a kind of blocks and taps it, as a player does: with a carousel the arrow brings it to the middle first
+export async function choose(page, what, id, how = 'click') {
+  const card = page.locator(`#step [data-${what}="${id}"], #sheetCard [data-${what}="${id}"]`).first();
+  await card.waitFor({ state: 'attached' });
+  const next = page.locator(`.${what === 'game' ? 'games' : what}-carousel .arrow.next`);
+  for (let i = 0; i < 12 && await next.count() && await card.getAttribute('aria-pressed') !== 'true'; i++) await next.first()[how]();
+  await card[how]();
+}
 // walks the cards from Home as far as the choices given: { players, place, game, blocks }. With blocks, Start is pressed
 // and the match opens
 export async function toCards(page, c = {}) {
@@ -46,7 +54,7 @@ export async function toCards(page, c = {}) {
   await page.locator('#next').click();
   if (!c.game && !c.blocks) return;
   // Solo has one game, already marked
-  if (c.game || !await page.locator('#step [data-game="solo"]').count()) await page.locator(`[data-game="${c.game || 'battle'}"]`).click();
+  if (c.game || !await page.locator('#step [data-game="solo"]').count()) await choose(page, 'game', c.game || 'battle');
   if (!c.blocks) return;
   await page.locator('#start').click();
 }

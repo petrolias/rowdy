@@ -1,7 +1,7 @@
 // Phones on one Wi-Fi: three separate devices start a game by its pictures and play it, and their windows stay the same.
 // The relay is the real server/hub.mjs; the browser's WebSocket is wired straight to it.
 import { readFileSync, mkdirSync } from 'node:fs';
-import { chromium, root, pastCards } from './ui-lib.mjs';
+import { chromium, root, pastCards, choose } from './ui-lib.mjs';
 import { createHub } from '../server/hub.mjs';
 
 const hub = createHub(), html = readFileSync(root + 'build/index.html', 'utf8');
@@ -41,7 +41,7 @@ for (const game of ['battle', 'coop']) {
   await c.page.locator('[data-act=join]').click();
   for (const n of code) await c.page.locator(`[data-face="${n}"]`).click();
   await wait(a, () => document.querySelectorAll('.crowd .face').length === 3);
-  await a.page.locator(`[data-game="${game}"]`).tap();
+  await choose(a.page, 'game', game, 'tap');
   await a.page.screenshot({ path: `/tmp/h/friends-lobby-${game}.png` });
   await a.page.locator('[data-act=go]').tap();
   for (const d of [a, b, c]) await wait(d, () => window.__rowdy.state().screen === 'play');
@@ -95,7 +95,7 @@ for (const game of ['battle', 'coop']) {
   await b.page.locator('[data-act=join]').click();
   await b.page.locator(`[data-room="${code}"]`).click();
   await wait(a, () => document.querySelectorAll('.crowd .face').length === 2);
-  await a.page.locator('[data-game="battle"]').click();
+  await choose(a.page, 'game', 'battle', 'click');
   await a.page.locator('[data-act=go]').click();
   // the guest slams everything down until the match is over
   for (let i = 0; i < 1500 && (await state(a)).screen !== 'matchEnd'; i++) {

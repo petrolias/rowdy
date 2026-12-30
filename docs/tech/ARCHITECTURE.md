@@ -82,9 +82,23 @@ The starter's device orders everybody's presses tick by tick and sends them on; 
 | add a theme | `src/themes/<nn>-<name>/` | its name in its `words.json`; `node test/theme-shot.mjs <id> out.png` |
 | add a character | `src/characters/<nn>-<name>/` | its `move.css` in the same folder, translate nothing |
 | change a screen | `src/ui/page`, `src/styles` | a browser test |
+| change how choice cards look or move | `src/ui/cards/cards.json` (see its README) | `node test/ui-carousel.mjs` |
 | add a language | `src/lang` | nothing, it is found by itself |
 
 `src/README.md` lists what each kind of file must contain. `docs/tech/ENGINE_API.md` is the contract between the rules and the screens.
+
+## Settings in JSON
+What can change without code is in a JSON file beside the part it sets, with a README that explains each key. `build.mjs` puts each into the page as data; the code reads it and writes no id or number of its own.
+
+| File in `src/` | What it sets | Explained in |
+|---|---|---|
+| `balance/balance.json` | every number of how the game plays | [balance](../../src/balance/README.md) |
+| `blocks/blocks.json` | the blocks: shape, colour, face | [blocks](../../src/blocks/README.md) |
+| `ui/cards/cards.json` | the choice cards: carousel or grid for each screen, style, effects | [cards](../../src/ui/cards/README.md) |
+| `modules/<name>/<name>.json` | the settings of one module | that module's README |
+| `words.json` in an element's folder | its words in every language | [src](../../src/README.md) |
+
+The choice cards go this way: `cards.json` (the settings) → `choiceCards()` in `ui/page/21-cards.js` (which game, what a choice does) → `ui/cards/carousel.js` or a grid of cards (the drawing).
 
 ## Shape of a character and a theme
 `tools/guard.mjs` and `test/shape.test.mjs` check it. To make a new one, copy the template; the build never loads a template.
