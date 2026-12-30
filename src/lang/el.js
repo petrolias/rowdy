@@ -4,6 +4,7 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Who plays?': 'Ποιοι παίζουν;',
   'Where?': 'Πού;',
   'Which game?': 'Ποιο παιχνίδι;',
+  'Which blocks?': 'Ποια κομμάτια;',
   'Blocks': 'Κομμάτια',
   '1 player': '1 παίκτης',
   'Turn the screen to fit everybody.': 'Γύρισε την οθόνη για να χωρέσουν όλοι.',

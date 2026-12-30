@@ -4,6 +4,7 @@ RowdyLang.add('th', 'ไทย', {
   'Who plays?': 'ใครเล่น?',
   'Where?': 'ที่ไหน?',
   'Which game?': 'เกมไหน?',
+  'Which blocks?': 'บล็อกแบบไหน?',
   'Blocks': 'บล็อก',
   '1 player': 'ผู้เล่น 1 คน',
   'Turn the screen to fit everybody.': 'หมุนหน้าจอให้ทุกคนพอดี',

@@ -4,6 +4,7 @@ RowdyLang.add('tr', 'Türkçe', {
   'Who plays?': 'Kimler oynuyor?',
   'Where?': 'Nerede?',
   'Which game?': 'Hangi oyun?',
+  'Which blocks?': 'Hangi bloklar?',
   'Blocks': 'Bloklar',
   '1 player': '1 oyuncu',
   'Turn the screen to fit everybody.': 'Herkes sığsın diye ekranı çevir.',

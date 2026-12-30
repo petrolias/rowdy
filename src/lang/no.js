@@ -4,6 +4,7 @@ RowdyLang.add('no', 'Norsk', {
   'Who plays?': 'Hvem spiller?',
   'Where?': 'Hvor?',
   'Which game?': 'Hvilket spill?',
+  'Which blocks?': 'Hvilke klosser?',
   'Blocks': 'Klosser',
   '1 player': '1 spiller',
   'Turn the screen to fit everybody.': 'Snu skjermen så alle får plass.',

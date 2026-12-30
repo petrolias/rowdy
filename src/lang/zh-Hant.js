@@ -4,6 +4,7 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'Who plays?': '誰來玩？',
   'Where?': '在哪裡玩？',
   'Which game?': '玩什麼？',
+  'Which blocks?': '用什麼方塊？',
   'Blocks': '方塊',
   '1 player': '1 人',
   'Turn the screen to fit everybody.': '轉一下螢幕，讓大家都能放下。',

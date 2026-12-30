@@ -4,6 +4,7 @@ RowdyLang.add('hi', 'हिन्दी', {
   'Who plays?': 'कौन खेलेगा?',
   'Where?': 'कहाँ?',
   'Which game?': 'कौन सा खेल?',
+  'Which blocks?': 'कौन से ब्लॉक?',
   'Blocks': 'ब्लॉक',
   '1 player': '1 खिलाड़ी',
   'Turn the screen to fit everybody.': 'सब समा जाएँ, इसलिए स्क्रीन घुमाओ।',

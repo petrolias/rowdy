@@ -72,6 +72,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('[data-players="3"]'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
   ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, tag + ' Together with three');
   ok(await page.locator('[data-blocks]').count() === 2 && await page.locator('[data-blocks=rowdy]').getAttribute('aria-pressed') === 'true', tag + ' two kinds of blocks, Rowdy marked');
+  ok(await page.locator('.blocksask').textContent() === 'Which blocks?', tag + ' the blocks have a title');
   await page.click('[data-game=coop]'); await page.click('[data-blocks=rowdy]'); await page.click('#start');
   const s = await state(page);
   ok(['countdown', 'ready'].includes(s.screen) && s.match.mode === 'coop' && s.match.blocks === 'rowdy' && s.match.players.length === 3 && s.match.shared.cols === 21 && s.settings.theme === 'tour', tag + ' the cards start Together for three ' + JSON.stringify([s.screen, s.match.mode, s.match.blocks, s.match.players.length, s.match.shared?.cols, s.settings.theme]));

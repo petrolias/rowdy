@@ -295,6 +295,7 @@
       b.setAttribute('data-game', m.id);
     });
     choiceRows(box, now, redraw);
+    el('h3', 'blocksask', box, 'Which blocks?');
     var sets = el('div', 'picks blockpicks', box);
     Engine.BLOCK_SETS.forEach(function (set) {
       var b = pick(sets, set.id, settings.blocks === set.id, blocksPicture(set.id), set.name, function () {

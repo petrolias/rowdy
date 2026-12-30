@@ -4,6 +4,7 @@ RowdyLang.add('nl', 'Nederlands', {
   'Who plays?': 'Wie speelt er?',
   'Where?': 'Waar?',
   'Which game?': 'Welk spel?',
+  'Which blocks?': 'Welke blokken?',
   'Blocks': 'Blokken',
   '1 player': '1 speler',
   'Turn the screen to fit everybody.': 'Draai het scherm zodat iedereen past.',

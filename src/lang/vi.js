@@ -4,6 +4,7 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Who plays?': 'Ai chơi?',
   'Where?': 'Ở đâu?',
   'Which game?': 'Trò nào?',
+  'Which blocks?': 'Khối nào?',
   'Blocks': 'Khối',
   '1 player': '1 người chơi',
   'Turn the screen to fit everybody.': 'Xoay màn hình để đủ chỗ cho mọi người.',

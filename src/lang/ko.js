@@ -4,6 +4,7 @@ RowdyLang.add('ko', '한국어', {
   'Who plays?': '누가 할까?',
   'Where?': '어디에서?',
   'Which game?': '어떤 게임?',
+  'Which blocks?': '어떤 블록?',
   'Blocks': '블록',
   '1 player': '1명',
   'Turn the screen to fit everybody.': '모두 들어오게 화면을 돌려요.',

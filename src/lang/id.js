@@ -4,6 +4,7 @@ RowdyLang.add('id', 'Indonesia', {
   'Who plays?': 'Siapa yang main?',
   'Where?': 'Di mana?',
   'Which game?': 'Permainan apa?',
+  'Which blocks?': 'Balok apa?',
   'Blocks': 'Balok',
   '1 player': '1 pemain',
   'Turn the screen to fit everybody.': 'Putar layar supaya semua muat.',

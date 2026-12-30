@@ -4,6 +4,7 @@ RowdyLang.add('hu', 'Magyar', {
   'Who plays?': 'Ki játszik?',
   'Where?': 'Hol?',
   'Which game?': 'Melyik játék?',
+  'Which blocks?': 'Melyik kockák?',
   'Blocks': 'Kockák',
   '1 player': '1 játékos',
   'Turn the screen to fit everybody.': 'Fordítsd el a képernyőt, hogy mindenki elférjen.',
