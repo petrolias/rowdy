@@ -115,9 +115,9 @@
     ariaLabel(box, text);
     box.innerHTML = markup;
     el('span', 'face', box).innerHTML = facePicture(settings.cast[0]);
-    var row = el('div', 'places', parent);
+    var row = el('div', 'home-places', parent);
     Object.keys(WAY_ICONS).forEach(function (place) {
-      var b = button('btn place' + (place === net.place ? ' ink' : ''), row);
+      var b = button('btn home-place' + (place === net.place ? ' ink' : ''), row);
       b.setAttribute('data-place', place);
       b.setAttribute('aria-pressed', String(place === net.place));
       b.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">' + WAY_ICONS[place] + '</svg>';
