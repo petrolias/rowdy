@@ -109,7 +109,7 @@ In Beat the clock a full window puts you out too. In Together, pieces that lock 
 - Home, **Link Play**: one player starts a game, the others join it. No names, no typing, no camera.
 - A game is named by three pictures out of eight. Devices on the same Wi-Fi see it listed; anyone can also tap its three pictures.
 - Each player keeps their own character; if two are the same, the later one gets the next free one.
-- The starter picks the game (Battle, Beat the clock, Hot potato, Race, Together) and its numbers and taps Start now. Their last place, blocks (from Settings) and skills count. Nobody joins a match that has started.
+- The starter picks the game (Battle, Beat the clock, Hot potato, Race, Together) its numbers and the blocks and taps Start now. Their last place and skills count. Nobody joins a match that has started.
 - Each device shows its own window big with its buttons and the others small; Together shows the one shared window.
 - There is no pause. Only the starter can ask for a rematch. A guest who leaves is left out; if the starter leaves, the match ends for all.
 
