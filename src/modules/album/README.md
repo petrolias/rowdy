@@ -3,7 +3,7 @@
 A module of its own (issue #133). The game plays without knowing what is in it. How it looks and why, and the stories still open: [DESIGN.md](DESIGN.md).
 
 ## How it works for the player
-The album's card on Home, shaped like a book, shows the last stickers won and how many of all were found, and opens three books. A tap on a sticker you have opens it big; a shadow wiggles and says how to win it. The pet or country of a place still to be won walks along a small road on the awning of the player's window during the game, a step for every row cleared; at the end of it (`rows` of the `win` rules) it is won there and then. A finished game wins it too, and the friends. After the game each new sticker gets a card that says what it is and why, and the last one flies into the album. Confetti and balloons for a win, confetti for every book opened. Where a theme is chosen, a won one has a check mark.
+The album's card on Home, shaped like a book, shows the last stickers won and how many of all were found, and opens three books. A tap on a sticker you have opens it big; a shadow wiggles and says how to win it. The pet or country of a place still to be won walks along a small road on the awning of the player's window during the game, a step for every row cleared; at the end of it (`rows` of the `win` rules) it is won there and then. A finished game wins it too, and the friends. After the game each new sticker gets a card that says what it is and why, and the last one flies into the album. Confetti and balloons for a win, confetti for every book opened. Where a theme is chosen, a won one has a check mark and the others an empty dashed frame.
 
 | Book | A sticker is | Won by |
 |---|---|---|

@@ -18,8 +18,6 @@
     mod.buttons.turnl = ctl('turnl', root, 'turnl', 'Turn left');
     mod.buttons.turn = ctl('turn', root, 'turn', 'Turn right');
     el('span', 'lbl', mod.buttons.slam, 'Slam');
-    el('span', 'lbl', mod.buttons.turnl, 'Turn');
-    el('span', 'lbl', mod.buttons.turn, 'Turn');
     el('span', 'lbl', mod.buttons.down, 'Down');
     // the pad is one piece so a finger can slide across it; on narrow boards Left and Right stand apart
     hold(pad, p, null, mod, false);

@@ -80,8 +80,12 @@
       return won;
     }
 
-    // where a theme is chosen, the won ones wear a check mark
-    app.on('places', function () { app.markPlaces(Album.wonPlaces(host().storage), 'album-has'); });
+    // where a theme is chosen, the won ones wear a check mark, the others an empty frame
+    app.on('places', function () {
+      var h = host();
+      app.markPlaces(Album.wonPlaces(h.storage), 'album-has');
+      app.markPlaces(Album.missingPlaces(h.storage, h.world()), 'album-missing');
+    });
 
     app.on('screen', function (news) {
       last = news;
