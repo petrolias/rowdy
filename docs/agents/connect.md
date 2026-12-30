@@ -24,6 +24,7 @@ The first Link Play window shows a QR code, so that somebody else can find the g
 - So it needs the internet, even in one room.
 - The relay keeps only open games, in memory, and passes messages on. No names, no chat, nothing stored.
 - It only sends presses; every device runs the same repeatable engine. No paid service.
+- About once a second the starter adds a hash of its match. A device that differs asks for the whole match and takes it over.
 
 ## Where the code is
 Everything for this lives in two folders; change it there.

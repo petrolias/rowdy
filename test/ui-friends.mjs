@@ -4,7 +4,7 @@ import { readFileSync, mkdirSync } from 'node:fs';
 import { chromium, root, pastCards, choose } from './ui-lib.mjs';
 import { createHub } from '../server/hub.mjs';
 
-const hub = createHub(), html = readFileSync(root + 'build/index.html', 'utf8');
+const hub = createHub(), sent = [], html = readFileSync(root + 'build/index.html', 'utf8');
 let bad = 0, checks = 0;
 const ok = (yes, what) => { checks++; if (!yes) { bad++; console.log('FAIL ' + what); } };
 mkdirSync('/tmp/h', { recursive: true });
@@ -18,7 +18,7 @@ async function device(w, h, touch) {
   await page.route('http://rowdy.test/**', r => r.fulfill({ contentType: 'text/html', body: html }));
   await page.routeWebSocket(/\/together$/, ws => {
     const line = hub.connect('1.2.3.4', t => ws.send(t));
-    ws.onMessage(m => line.message(m));
+    ws.onMessage(m => { sent.push(String(m)); line.message(m); });
     ws.onClose(() => line.close());
   });
   await page.addInitScript(() => { window.__ROWDY_TEST__ = true; });
@@ -29,6 +29,7 @@ const state = d => d.page.evaluate(() => window.__rowdy.state());
 const wait = (d, fn, arg) => d.page.waitForFunction(fn, arg, { timeout: 20000 });
 
 for (const game of ['battle', 'coop']) {
+  sent.length = 0;
   const a = await device(390, 780, true), b = await device(844, 390, true), c = await device(1280, 720, false);
   await a.page.locator('#openFriends').tap();
   const code_ = () => a.page.locator('.home-code').getAttribute('data-url');
@@ -63,6 +64,15 @@ for (const game of ['battle', 'coop']) {
   await a.page.screenshot({ path: `/tmp/h/friends-a-${game}.png` });
   await b.page.screenshot({ path: `/tmp/h/friends-b-${game}.png` });
   await c.page.screenshot({ path: `/tmp/h/friends-c-${game}.png` });
+
+  // a device that differs gets the starter's match again; until then nobody needed it
+  const asked = () => sent.filter(t => t.includes('"k":"off"')).length;
+  ok(!asked(), game + ': nobody was off');
+  await c.page.evaluate(() => { const m = window.__rowdy.state().match; m.players[0].stats.sent += 7; window.__rowdy.load(m); });
+  await wait(c, () => window.__rowdy.state().match.players[0].stats.sent === 0);
+  ok(asked() === 1, game + ': the device that was off asked once, and got the match back');
+  await a.page.waitForTimeout(1500);
+  ok(asked() === 1, game + ': and then it matched again');
 
   // the starter stands still: the others reach the same tick and the same match
   await a.page.evaluate(() => window.__rowdy.manual(true));
