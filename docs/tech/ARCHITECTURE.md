@@ -75,13 +75,13 @@ The starter's device orders everybody's presses tick by tick and sends them on; 
 | change a number | `src/balance/balance.json`, the only place for numbers (see `docs/agents/coding.md`) | `node tools/balance.mjs` |
 | change a block: shape, colour, face | `src/blocks/blocks.json` (see its README; append only) | `node build.mjs`, look at it |
 | change how a block cell is painted | `src/graphics/blocks` | look at it |
-| change what happens when rows clear, or a window shakes | `src/effects` (one file per effect, see its README) | `src/drawing/art.js` calls it, `src/ui/page/55-events.js` |
+| change what happens when rows clear, or a window shakes | `src/effects` (one file per effect, see its README) | `src/drawing/art.js` calls it, `src/ui/stage/events.js` |
 | add a mechanic | `src/mechanics` (see its README) | balance README, tests |
 | add a skill | `src/skills/<id>/` (see its README) | `docs/game/RULES.md` §4, balance, tests |
 | add a game | `gameTypes` in `src/balance/balance.json` and `src/modes/<id>/` | `docs/game/RULES.md` §3, tests |
 | add a theme | `src/themes/<nn>-<name>/` | its name in its `words.json`; `node test/theme-shot.mjs <id> out.png` |
 | add a character | `src/characters/<nn>-<name>/` | its `move.css` in the same folder, translate nothing |
-| change a screen | `src/ui/page`, `src/styles` | a browser test |
+| change a screen | `src/ui/<subject>`, `src/styles` (a new file also goes in `page` of `src/files.mjs`) | a browser test |
 | change how choice cards look or move | `src/ui/cards/cards.json` (see its README) | `node test/ui-carousel.mjs` |
 | add a language | `src/lang` | nothing, it is found by itself |
 
@@ -98,7 +98,7 @@ What can change without code is in a JSON file beside the part it sets, with a R
 | `modules/<name>/<name>.json` | the settings of one module | that module's README |
 | `words.json` in an element's folder | its words in every language | [src](../../src/README.md) |
 
-The choice cards go this way: `cards.json` (the settings) → `choiceCards()` in `ui/page/21-cards.js` (which game, what a choice does) → `ui/cards/carousel.js` or a grid of cards (the drawing).
+The choice cards go this way: `cards.json` (the settings) → `choiceCards()` in `ui/choose/cards.js` (which game, what a choice does) → `ui/cards/carousel.js` or a grid of cards (the drawing).
 
 ## Shape of a character and a theme
 `tools/guard.mjs` and `test/shape.test.mjs` check it. To make a new one, copy the template; the build never loads a template.
@@ -120,6 +120,6 @@ The choice cards go this way: `cards.json` (the settings) → `choiceCards()` in
 | Rules checked by a script | corrections are made once | the script must be kept up to date |
 
 ## Known weak points
-- `src/ui/page/*` is joined into one function, so its files see each other's names. Good enough now; ES modules would be the next step.
+- The screen files (`src/ui/<subject>/`) are joined into one function, so they see each other's names (`tools/backward.json` lists the ones that lean on a later file). Good enough now; ES modules would be the next step.
 - Browser tests run in Chromium only. Safari on a real iPhone is checked by hand.
 - Drawings are held in memory as text; with many themes the page grows. Above 2 MB, load themes when chosen.

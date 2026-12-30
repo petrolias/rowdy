@@ -35,7 +35,7 @@ Everything for this lives in two folders; change it there.
 | `src/friends/play.js` | the match across devices and each device's layout |
 | `src/friends/link.js` | the only line out of the page |
 | `src/friends/friends.css` | how it looks |
-| `src/ui/page/23-qr.js` | draws the QR code |
+| `src/ui/base/qr.js` | draws the QR code |
 | `server/hub.mjs` | the relay's rules: games, pictures, seats |
 | `server/worker.mjs` | the Cloudflare shell around the hub |
 

@@ -7,7 +7,7 @@ One effect is one file, named by its id, which is the name it is called by. Each
 | File | Id | What it does | Called from |
 |---|---|---|---|
 | `rowSlide.js` | `rowSlide` | the cleared rows move away, left and right | `drawing/art.js`, `cells(prog, i, cols, reduced)` |
-| `boardShake.js` | `boardShake` | the window shakes; its look is in `boardShake.css` | `ui/page/55-events.js`, `start(el, ms)` |
+| `boardShake.js` | `boardShake` | the window shakes; its look is in `boardShake.css` | `ui/stage/events.js`, `start(el, ms)` |
 | `balloons.js` | `balloons` | balloons rise over the screen | the album, `rise(howMany)` |
 | `stars.js` | `stars` | stars pop out and spin | the album, `burst(el, howMany)` |
 | `hearts.js` | `hearts` | hearts float up | the album, `burst(el, howMany)` |

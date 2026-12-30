@@ -1,5 +1,5 @@
 /* The album on the screen: the books, one book open, the road to a sticker during a game, and what was won.
- * It reaches the game only through the "host" handed to it (ui/page/29-album.js); the effects are the app's own. */
+ * It reaches the game only through the "host" handed to it (ui/app/modules.js); the effects are the app's own. */
 (function () {
   'use strict';
   var A = globalThis.RowdyAlbum, Art = globalThis.RowdyAlbumArt, WAIT_MS = 1200;

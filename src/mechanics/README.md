@@ -45,7 +45,7 @@ A new moment of a match is a structural change: ask the owner.
 | `units` | what is written after the number of one, if anything |
 | `track` | the keys that share one bar on the game's card, lowest numbers first |
 
-`a` is what the stage offers (`onStage` in `ui/page/55-events.js`).
+`a` is what the stage offers (`onStage` in `ui/stage/events.js`).
 
 ## Add, remove
 Add a file or folder here, give it to a game type in `balance.json` and explain its keys in [balance/README.md](../balance/README.md). To remove one, delete it and its entries.

@@ -30,7 +30,7 @@ Best example: `themes/13-aquarium`.
 
 **Skill** `skills/<id>/`: see [skills/README.md](skills/README.md). **Mode** `modes/<id>/`: see [modes/README.md](modes/README.md). **Mechanic** `mechanics/<id>.js`, or a folder when it shows something: see [mechanics/README.md](mechanics/README.md). Each folder holds `rules.js`, `look.js` and `words.json`. A **game type** is an entry of `gameTypes` in `balance/balance.json`, made of mechanics, with a folder in `modes/`. Rules in `docs/game/RULES.md`, numbers in `balance/balance.json`, explained in `balance/README.md`.
 
-**Screen** `ui/page/<nn>-<name>.js`: one screen or one job. The files are joined in order into one function. Visible words go through `t()` and into `lang/keys.json`, or into the `words.json` of the skill, mode, mechanic or theme that says them. A screen never names a block, a mechanic, a skill or a mode (the guard checks it).
+**Screen** `ui/<subject>/<name>.js`: one screen or one job; the subjects are `base`, `home`, `choose`, `sheets`, `controls`, `stage` and `app`. The files are joined into one function, in the order of the `page` list in `files.mjs`: a new file gets its line there. Visible words go through `t()` and into `lang/keys.json`, or into the `words.json` of the skill, mode, mechanic or theme that says them. A screen never names a block, a mechanic, a skill or a mode (the guard checks it).
 
 **Choice cards** `ui/cards/`: the carousel, its settings `cards.json` and the rules of every card and choice ([README](ui/cards/README.md)).
 

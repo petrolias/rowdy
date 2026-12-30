@@ -14,8 +14,8 @@
       demoAlbumEmpty: { value: false, about: 'The sticker album with nothing in it.', usedIn: ['modules/album/main.js'] },
       demoAlbumHalf: { value: false, about: 'The sticker album half full.', usedIn: ['modules/album/main.js'] },
       demoAlbumFull: { value: false, about: 'The sticker album full.', usedIn: ['modules/album/main.js'] },
-      demoCarouselEdges: { value: false, about: 'The choice cards in the carousel style "edges".', usedIn: ['ui/page/21-cards.js'] },
-      demoCarouselDeck: { value: false, about: 'The choice cards in the carousel style "deck".', usedIn: ['ui/page/21-cards.js'] }
+      demoCarouselEdges: { value: false, about: 'The choice cards in the carousel style "edges".', usedIn: ['ui/choose/cards.js'] },
+      demoCarouselDeck: { value: false, about: 'The choice cards in the carousel style "deck".', usedIn: ['ui/choose/cards.js'] }
     },
 
     // what the address says (?name=true or ?name=false), else the value of the list

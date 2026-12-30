@@ -5,7 +5,7 @@ import ts from 'typescript';
 import { scripts, page } from '../src/files.mjs';
 
 const root = fileURLToPath(new URL('../src/', import.meta.url));
-const PAGE = 'ui/page-joined.js';
+const PAGE = 'ui/screens-joined.js';
 // TypeScript's codes for "there is no such name"; its other complaints need type notes we do not write
 const NO_NAME = [2304, 2552, 2662, 2663, 18004];
 

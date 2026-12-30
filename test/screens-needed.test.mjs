@@ -5,7 +5,7 @@ import { isUiPath, screensNeeded, screensToRun } from '../tools/screens-needed.m
 
 test('what the player sees or touches runs the screens', () => {
   for (const path of [
-    'src/shell.html', 'src/files.mjs', 'src/ui/page/10-home.js', 'src/ui/layout.js',
+    'src/shell.html', 'src/files.mjs', 'src/ui/home/home.js', 'src/ui/layout.js',
     'src/styles/03-stage.css', 'src/drawing/art.js', 'src/graphics/blocks/piece.js',
     'src/effects/boardShake.css', 'src/friends/sheet.js', 'src/platforms/web.js',
     'src/characters/01-moon/character.js', 'src/characters/01-moon/move.css',
