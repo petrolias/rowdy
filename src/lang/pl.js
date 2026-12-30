@@ -176,5 +176,6 @@ RowdyLang.add('pl', 'Polski', {
   'Link Play': 'Gra przez sieć',
   'Tutorial': 'Samouczek',
   'Try it': 'Spróbuj',
-  'How tough?': 'Jak trudno?'
+  'How tough?': 'Jak trudno?',
+  'Website': 'Strona'
 });

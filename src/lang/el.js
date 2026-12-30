@@ -176,5 +176,6 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Link Play': 'Link Play',
   'Tutorial': 'Tutorial',
   'Try it': 'Δοκίμασέ το',
-  'How tough?': 'Πόσο δύσκολα;'
+  'How tough?': 'Πόσο δύσκολα;',
+  'Website': 'Ιστοσελίδα'
 });

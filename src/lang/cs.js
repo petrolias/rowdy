@@ -176,5 +176,6 @@ RowdyLang.add('cs', 'Čeština', {
   'Link Play': 'Propojená hra',
   'Tutorial': 'Návod',
   'Try it': 'Vyzkoušej',
-  'How tough?': 'Jak těžké?'
+  'How tough?': 'Jak těžké?',
+  'Website': 'Web'
 });

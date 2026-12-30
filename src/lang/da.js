@@ -176,5 +176,6 @@ RowdyLang.add('da', 'Dansk', {
   'Link Play': 'Forbundet spil',
   'Tutorial': 'Vejledning',
   'Try it': 'Prøv',
-  'How tough?': 'Hvor svært?'
+  'How tough?': 'Hvor svært?',
+  'Website': 'Hjemmeside'
 });

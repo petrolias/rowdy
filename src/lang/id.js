@@ -176,5 +176,6 @@ RowdyLang.add('id', 'Indonesia', {
   'Link Play': 'Main Terhubung',
   'Tutorial': 'Tutorial',
   'Try it': 'Coba',
-  'How tough?': 'Seberapa sulit?'
+  'How tough?': 'Seberapa sulit?',
+  'Website': 'Situs web'
 });

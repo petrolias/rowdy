@@ -82,6 +82,51 @@
     for (var i = 0; i < now.n; i++) el('span', 'face' + (now.seats[i] === net.seat ? ' me' : ''), row).innerHTML = facePicture(now.cast[i]);
   }
 
+  // the pictures of the two ways in, so no reading is needed: a flag to start, a friend more to join
+  function figureAt(id, x, y, size) {
+    var drawing = Cast ? Cast.figure(id, 'happy').replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') : '';
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + size / 120 + ')">' + drawing + '</g>';
+  }
+  function startArt() {
+    var flag = '<rect class="line" x="68" y="10" width="44" height="32" fill="#fff"/>';
+    for (var i = 0; i < 4; i++) for (var j = 0; j < 3; j++) if ((i + j) % 2 === 0) flag += '<rect class="dark" x="' + (68 + i * 11) + '" y="' + (10 + j * 32 / 3) + '" width="11" height="' + 32 / 3 + '"/>';
+    return figureAt(settings.cast[0], 2, 34, 72) + flag + '<rect class="line" x="62" y="8" width="6" height="96" rx="3" fill="#ffd23f"/>';
+  }
+  function joinArt() {
+    return figureAt(FACES[3], 2, 48, 50) + figureAt(FACES[6], 35, 48, 50) + figureAt(FACES[7], 68, 48, 50) +
+      '<circle class="line" cx="60" cy="26" r="21" fill="#35b56a"/><path d="M60 15V37M49 26H71" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>';
+  }
+
+  // the small drawings of the two places: a globe for the web, a phone with a play mark for the store
+  var WAY_ICONS = {
+    site: '<circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="8" ry="19"/><path d="M6 17H42M6 31H42"/>',
+    store: '<rect x="11" y="4" width="26" height="40" rx="6"/><path d="M20 38H28"/><path d="M19 14L33 22L19 30Z" fill="currentColor"/>'
+  };
+
+  // for a friend who has not got the game yet: its address as a code, with our own character in the middle
+  function homeCode(parent) {
+    var homes = window.RowdyLink.homes();
+    net.place = net.place || (homes.app ? 'store' : 'site');
+    var text = homes[net.place], markup = qrMarkup(text);
+    if (!markup) return;
+    var box = el('div', 'home-code', parent);
+    box.setAttribute('data-url', text);
+    box.setAttribute('role', 'img');
+    ariaLabel(box, text);
+    box.innerHTML = markup;
+    el('span', 'face', box).innerHTML = facePicture(settings.cast[0]);
+    var row = el('div', 'home-places', parent);
+    Object.keys(WAY_ICONS).forEach(function (place) {
+      var b = button('btn home-place' + (place === net.place ? ' ink' : ''), row);
+      b.setAttribute('data-place', place);
+      b.setAttribute('aria-pressed', String(place === net.place));
+      b.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">' + WAY_ICONS[place] + '</svg>';
+      if (place === 'site') el('b', '', b, 'Website');
+      else el('b', '', b).textContent = 'Google Play'; // a name, the same in every language
+      b.addEventListener('click', function () { Sound.unlock(); Sound.play('tick'); net.place = place; drawFriends(); });
+    });
+  }
+
   function drawFriends() {
     if (!sheet || sheet.type !== 'friends') return;
     var card = $('sheetCard'), top = card.scrollTop;
@@ -97,8 +142,17 @@
       return b;
     }
     if (net.view === 'choose') {
-      big('Start a game', 'ink', 'host', function () { net.view = 'calling'; connect(hello_('host')); drawFriends(); });
-      big('Join a game', '', 'join', function () { net.view = 'join'; net.note = ''; connect(hello_('look')); drawFriends(); });
+      var ways = el('div', 'ways-in', card);
+      var way = function (label, act, art, fn) {
+        var b = button('btn way-in', ways);
+        b.setAttribute('data-act', act);
+        b.innerHTML = '<svg viewBox="0 0 120 112" aria-hidden="true">' + art + '</svg>';
+        el('b', '', b, label);
+        b.addEventListener('click', function () { Sound.unlock(); Sound.play('ready'); fn(); });
+      };
+      way('Start a game', 'host', startArt(), function () { net.view = 'calling'; connect(hello_('host')); drawFriends(); });
+      way('Join a game', 'join', joinArt(), function () { net.view = 'join'; net.note = ''; connect(hello_('look')); drawFriends(); });
+      homeCode(card);
     } else if (net.view === 'host') {
       el('p', '', card, 'Your friends tap these pictures.');
       var code = codeRow(card, net.code);
