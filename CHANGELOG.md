@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.25.0
+- Where a theme is chosen, a place whose sticker is not won now shows a small empty dashed frame. Once the sticker is won, it shows the check mark as before.
+
 ## 4.24.2
 - On the "Which game?" screen the game cards are bigger. On a phone, one wide card per row (picture left, name right), and the page scrolls. On a tablet, two cards per row. On a large screen, all the games in one row.
 

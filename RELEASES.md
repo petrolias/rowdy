@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.25.0 | 2026-12-30 10:00 | v4.25.0 | #185 feat: show which places have no sticker yet |
 | 4.24.2 | 2026-12-30 09:15 | v4.24.2 | #181 style: bigger game cards, one per row on phones, all in a row on large screens |
 | 4.24.1 | 2026-12-30 07:49 | v4.24.1 | #176 fix: show the robot under the computer's card instead of the word Computer |
 | 4.24.0 | 2026-12-30 07:19 | v4.24.0 | #174 feat: faster way into a game - one last card with Start, confetti, and a tidier Home |
