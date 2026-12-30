@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.27.0 | 2026-12-30 11:10 | v4.27.0 | #194 feat: pick the time, start and finish of Race on its card |
 | 4.26.0 | 2026-12-30 10:33 | v4.26.0 | #187 feat: choice cards as a carousel, set in one JSON file |
 | 4.25.2 | 2026-12-30 10:19 | v4.25.2 | #191 style: slam and down buttons show only the arrow, no word |
 | 4.25.1 | 2026-12-30 10:09 | v4.25.1 | #189 style: turn buttons show only the arrow, no word |
