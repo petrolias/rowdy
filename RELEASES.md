@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.29.5 | 2026-12-30 19:59 | v4.29.5 | #211 fix: Link Play notices a device that shows another match and repairs it |
 | 4.29.4 | 2026-12-30 19:40 | v4.29.4 | #210 Guard: find unknown names and new backward dependencies between screen files |
 | 4.29.3 | 2026-12-30 17:29 | v4.29.3 | #180 test: faster screen tests, and only the needed ones for small changes |
 | 4.29.2 | 2026-12-30 15:37 | v4.29.2 | #203 Which game?: the Alone card has no word |
