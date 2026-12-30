@@ -32,7 +32,7 @@
       var screen = ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd'].indexOf(data.screen) >= 0 ? data.screen : 'ready';
       if (screen === 'countdown') screen = 'play';
       if (screen === 'matchEnd' && session.match.winner === null) screen = 'ready';
-      ui.paused = false;
+      uiCarryOn();
       ui.matchEndAt = ui.wall;
       setScreen(screen);
       relayout(true);

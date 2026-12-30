@@ -25,7 +25,7 @@
     session.screens.forEach(function (mod) { mod.squeezeUntil = 0; });
     Art.setLevel(gameOf(m.mode).together ? m.level : 0);
     forgetDrawn();
-    ui.paused = false; ui.confirm = null;
+    uiCarryOn();
     releaseEverything();
     setScreen('play');
     render(performance.now());

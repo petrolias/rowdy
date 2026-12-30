@@ -192,10 +192,9 @@
   function goHome() {
     if (ui.screen === 'ready') return quit();
     if (ui.screen === 'matchEnd') return;
-    ui.backToPlay = !ui.paused;
-    if (!ui.paused) pause('user');
-    ui.pauseReason = 'user';
-    ui.confirm = 'quit';
+    var running = !ui.paused;
+    if (running) pause('user');
+    uiAsk('quit', running, 'user');
     renderChrome();
   }
 
@@ -317,7 +316,7 @@
     if (oneNoCpu()) { s.solo = false; s.players = 1; if (!gameOf(s.mode).alone) s.mode = firstGame('alone'); }
     openStage(s);
     newRound();
-    ui.paused = false; ui.confirm = null;
+    uiCarryOn();
     setScreen('ready');
     blurFocus();
     relayout(true);
@@ -337,12 +336,11 @@
     closeSheet();
     leaveNet();
     closeStage();
-    ui.paused = false; ui.confirm = null; ui.pauseReason = null;
     show($('stage'), false);
     show($('veil'), false);
     show($('tooSmall'), false);
     show($('setup'), true);
-    ui.screen = 'setup';
+    uiClosed();
     renderSetup();
     $(wayButton()).focus({ preventScroll: true });
   }
@@ -353,7 +351,7 @@
     session.wins = session.wins.map(function () { return 0; });
     session.scores = session.scores.map(function () { return 0; });
     session.top = null;
-    ui.paused = false; ui.confirm = null;
+    uiCarryOn();
     newRound();
     startCountdown();
   }

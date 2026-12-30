@@ -117,7 +117,7 @@
 
     if (!layout.ok) {
       releaseEverything();
-      if (ui.screen !== 'ready' && ui.screen !== 'matchEnd') { ui.paused = true; ui.pauseReason = 'small'; ui.confirm = null; }
+      if (ui.screen !== 'ready' && ui.screen !== 'matchEnd') uiPause('small');
     } else if (moved && (ui.screen === 'play' || ui.screen === 'countdown')) {
       pause('moved');
     }

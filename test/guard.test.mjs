@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, badFolder, badShape, badWords, CHARACTER_GROUPS, badContent, badThemeWords, badMoves, ownIds, unnamedFolders, badOrder } from '../tools/checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, badFolder, badShape, badWords, CHARACTER_GROUPS, badContent, badThemeWords, badMoves, ownIds, unnamedFolders, badOrder, writesState } from '../tools/checks.mjs';
 import { unknownNames, backward } from '../tools/names.mjs';
 import { byNumber } from '../src/files.mjs';
 import { checkSettings } from '../tools/settings-shape.mjs';
@@ -131,4 +131,9 @@ test('a screen file that needs a later one', () => {
   assert.deepStrictEqual(badOrder(['a > b'], ['a > b']), []);
   assert.strictEqual(badOrder(['a > b', 'c > d'], ['a > b']).length, 1);
   assert.strictEqual(badOrder([], ['a > b']).length, 1);
+});
+
+test('the state of the screens written from outside', () => {
+  assert.deepStrictEqual(writesState('src/ui/stage/a.js', "ui.paused = true; if (ui.screen === 'play') ui.acc = 0;"), ['paused']);
+  assert.deepStrictEqual(writesState('src/ui/base/state.js', 'ui.paused = true;'), []);
 });
