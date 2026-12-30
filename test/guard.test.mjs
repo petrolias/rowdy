@@ -3,7 +3,8 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, badFolder, badShape, badWords, CHARACTER_GROUPS, badContent, badThemeWords, badMoves, ownIds, unnamedFolders } from '../tools/checks.mjs';
+import { badBranch, misplaced, badGroup, greekLines, brokenLinks, badSvg, undocumented, badBlocks, badFolder, badShape, badWords, CHARACTER_GROUPS, badContent, badThemeWords, badMoves, ownIds, unnamedFolders, badOrder } from '../tools/checks.mjs';
+import { unknownNames, backward } from '../tools/names.mjs';
 import { byNumber } from '../src/files.mjs';
 import { checkSettings } from '../tools/settings-shape.mjs';
 import numbers from '../src/balance/read.js';
@@ -117,4 +118,17 @@ test('core or a screen that writes an id of a block, mechanic, mode or skill', (
 
 test('a folder of src/ that README.md does not name', () => {
   assert.deepStrictEqual(unnamedFolders('src/\n  core/   the engine\n', ['core', 'ui']), ['ui']);
+});
+
+test('a name nobody defines', () => {
+  const found = unknownNames([['a.js', 'var one = 1;'], ['b.js', 'one += tow;']], [['p.js', 'var x = one;'], ['q.js', 'x = y;']]);
+  assert.deepStrictEqual(found.map(f => f.split(': ')[0]), ['b.js:1', 'q.js:1']);
+});
+
+test('a screen file that needs a later one', () => {
+  const parts = [['a.js', 'function a() { var far = 1; return b() + far; }'], ['b.js', 'function b() { return a(); }\nvar far = { a: 2 };']];
+  assert.deepStrictEqual(backward(parts), ['a.js > b.js']);
+  assert.deepStrictEqual(badOrder(['a > b'], ['a > b']), []);
+  assert.strictEqual(badOrder(['a > b', 'c > d'], ['a > b']).length, 1);
+  assert.strictEqual(badOrder([], ['a > b']).length, 1);
 });
