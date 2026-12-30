@@ -11,7 +11,7 @@ Approved by the owner. Every way of playing on more than one device follows it; 
 - a name, an account or any typing
 
 ## The code of the game's address
-The first Link Play window shows a QR code in the middle, so that somebody else can find the game. It holds the address of the site the page came from; the Android app shows none. It never joins a game, and the game never opens the camera. A character of ours sits in its centre.
+The first Link Play window shows a QR code, so that somebody else can find the game. Two buttons under it choose where it leads: the web (the site the page came from; in the Android app, the game's own site) or Google Play (made from the app's `appId` in `platforms-extra/android/capacitor.config.json`). The app starts on Google Play, the web on the site. It never joins a game, and the game never opens the camera. A character of ours sits in its centre.
 
 ## The picture trick
 - A game is named by **three pictures out of eight** of our own characters.

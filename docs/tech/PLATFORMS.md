@@ -69,7 +69,7 @@ Read again before every submission. Sources were search snippets, not full pages
 The audience is children of 4 to 11 and the grown-ups beside them (`docs/game/RULES.md`), so the Families rules apply. Checked in the code:
 - **No ads, no analytics, no third-party SDK.** Nothing in `src/` or `server/` loads one.
 - **No accounts and no text typed by the player.** There is no `<input>` or `<textarea>`. Names are cast pictures.
-- **No links to other sites** from the game (no `href` or `target="_blank"` in `src/`).
+- **No links to other sites** from the game (no `href` or `target="_blank"` in `src/`). The QR code on Link Play is a picture of the game's own address (its site or its Google Play page): nothing opens from it on this device. Read the Families policy on this before submission.
 - **No permission requests** (camera, microphone, location, notifications).
 - **On the device only:** settings and best scores, in `localStorage`. Nothing leaves the phone except the live pairing below.
 - **Pairing (`server/`):** phones on one Wi-Fi join through a WebSocket relay on Cloudflare. The relay keeps no logs and no storage. It uses the client's IP only to group phones on one network (`netKey` in `server/hub.mjs`).

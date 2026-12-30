@@ -176,5 +176,6 @@ RowdyLang.add('sv', 'Svenska', {
   'Link Play': 'Länkat spel',
   'Tutorial': 'Handledning',
   'Try it': 'Prova',
-  'How tough?': 'Hur svårt?'
+  'How tough?': 'Hur svårt?',
+  'Website': 'Webbplats'
 });

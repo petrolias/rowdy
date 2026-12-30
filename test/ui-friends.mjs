@@ -31,6 +31,10 @@ const wait = (d, fn, arg) => d.page.waitForFunction(fn, arg, { timeout: 20000 })
 for (const game of ['battle', 'coop']) {
   const a = await device(390, 780, true), b = await device(844, 390, true), c = await device(1280, 720, false);
   await a.page.locator('#openFriends').tap();
+  const code_ = () => a.page.locator('.home-code').getAttribute('data-url');
+  ok(await code_() === 'http://rowdy.test/', game + ': the code holds the address of the site');
+  await a.page.locator('[data-place=store]').tap();
+  ok(/play\.google\.com\/store\/apps\/details\?id=app\.rowdy\.game$/.test(await code_()), game + ': or the app’s page in the store');
   await a.page.locator('[data-act=host]').tap();
   const code = await a.page.locator('.code.big').getAttribute('data-code');
   // one finds it in the list, the other taps the three pictures
