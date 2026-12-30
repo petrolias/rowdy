@@ -4,6 +4,7 @@
   /* ================= playing together over the line ================= */
 
   var BATCH = 3; // ticks in one message
+  var CHECK = 60; // ticks between two looks at whether the devices still show the same match
 
   function isGuest() { return !!(net && net.seat); }
 
@@ -46,6 +47,9 @@
     net.queue = [];   // by player: presses that arrived and are not used yet
     net.held = [];
     net.sent = '';
+    net.check = null; // the starter's: [tick, hash] waiting to be sent
+    net.checks = {};  // a guest's: what the starter had, by tick
+    net.asked = false;
   }
 
   // the starter has just dealt a round: everybody else gets the same one
@@ -60,7 +64,8 @@
   // a guest hears from the starter
   function netRound(d) {
     if (!net || !net.seat || !d) return;
-    if (d.k === 'f') { if (net.playing) net.frames.push.apply(net.frames, d.f); return; }
+    if (d.k === 'f') { takeFrames(d); return; }
+    if (d.k === 'match') { takeMatch(d); return; }
     if (d.k !== 'round') return;
     var opening = !net.playing;
     if (opening) {
@@ -80,11 +85,57 @@
     relayout(true);
   }
 
-  // the starter hears a guest's presses
+  function takeFrames(d) {
+    if (!net.playing) return;
+    // the starter only sends while the match runs: if it is over here, this device is off
+    if (session.match.over) askForMatch();
+    net.frames.push.apply(net.frames, d.f);
+    if (d.h) net.checks[d.h[0]] = d.h[1];
+  }
+
+  function checkMatch() {
+    var tick = session.match.tick, want = net.checks[tick];
+    if (want === undefined) return;
+    delete net.checks[tick];
+    if (Engine.hash(session.match) !== want) askForMatch();
+  }
+
+  function askForMatch() {
+    if (net.asked) return;
+    net.asked = true;
+    net.line.send({ t: 'up', d: { k: 'off' } });
+  }
+
+  // the starter's match replaces the one of the device that asked
+  function takeMatch(d) {
+    if (!net.playing || d.to !== net.seat) return;
+    resetLine(); // what waited is older than this match
+    // over on both sides: the score is not counted a second time
+    if (!(session.match.over && d.m.over) && !loadMatch(d.m)) return;
+    session.wins = d.wins.slice();
+    session.scores = d.scores.slice();
+    renderChrome();
+  }
+
+  function sendMatch(seat) {
+    sendFrames(); // the guest drops them; the others must have them first
+    net.line.send({ t: 'all', d: { k: 'match', to: seat, m: session.match, wins: session.wins, scores: session.scores } });
+  }
+
+  function sendFrames() {
+    if (!net.frames.length) return;
+    var d = { k: 'f', f: net.frames.splice(0) };
+    if (net.check) { d.h = net.check; net.check = null; }
+    net.line.send({ t: 'all', d: d });
+  }
+
+  // the starter hears a guest's presses, or that a guest is off
   function netInput(seat, d) {
-    if (!net || !net.playing || !d || d.k !== 'in' || !Array.isArray(d.i)) return;
+    if (!net || !net.playing || !d) return;
     var p = session.settings.seats.indexOf(seat);
     if (p < 1) return;
+    if (d.k === 'off') { sendMatch(seat); return; }
+    if (d.k !== 'in' || !Array.isArray(d.i)) return;
     var q = net.queue[p] || (net.queue[p] = []);
     q.push(d.i);
     if (q.length > 8) q.splice(0, q.length - 8);
@@ -111,6 +162,7 @@
 
   function playTick(row, now) {
     runTick(row.map(function (i) { return { held: i[0], pressed: i[1], use: i[2] }; }), now);
+    if (net && net.seat) checkMatch();
   }
 
   // one tick of the starter's clock
@@ -123,7 +175,9 @@
     }
     net.frames.push(row);
     playTick(row, now);
-    if (net.frames.length >= BATCH || session.match.over) net.line.send({ t: 'all', d: { k: 'f', f: net.frames.splice(0) } });
+    var m = session.match;
+    if (m.tick % CHECK === 0 || m.over) net.check = [m.tick, Engine.hash(m)];
+    if (net.frames.length >= BATCH || m.over) sendFrames();
   }
 
   function netAdvance(dt, now) {
