@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.24.1
+- When playing against the computer, the card under the computer's picture shows the robot of the "Vs Computer" card instead of the word "Computer". A screen reader still says "Computer".
+
 ## 4.24.0
 - Getting into a game takes fewer steps. The game, the blocks and **Start now** are on one last card, then confetti flies and 3, 2, 1 starts the game: no welcome and no "are you ready". Rowdy blocks are the first choice, and Bricks or Rowdy can also be changed in Settings. Cards have Next and Back. The Quick play button and the small text under the Home cards are gone. The game remembers your place, your blocks and the game you last played with others. On "Where?" the top stays put while the places scroll, and every group has letters.
 
