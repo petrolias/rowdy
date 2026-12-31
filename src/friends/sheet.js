@@ -160,6 +160,18 @@
       code.setAttribute('role', 'img');
       ariaLabel(code, codeWords(net.code));
       crowd(card);
+      if (castNow().n < 2) el('p', '', card, 'Waiting for friends…');
+      else {
+        el('p', 'note', card, 'Connected!').setAttribute('role', 'status');
+        big('Next', 'ink', 'next', function () { net.view = 'pick'; drawFriends(); });
+      }
+    } else if (net.view === 'pick') {
+      var back = button('btn icon to-code', title.parentNode);
+      back.setAttribute('data-act', 'code');
+      svg(back, icon('left', 22));
+      ariaLabel(back, 'Back');
+      back.addEventListener('click', function () { Sound.unlock(); Sound.play('tick'); net.view = 'host'; drawFriends(); });
+      crowd(card);
       var list = MODES.filter(function (m) { return !m.alone; });
       if (!list.some(function (m) { return m.id === settings.mode; })) settings.mode = settings.rival;
       matchPicks(card, list, drawFriends, function (id) { settings.mode = id; saveSettings(); drawFriends(); });

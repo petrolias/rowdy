@@ -146,6 +146,8 @@ RowdyLang.add('nl', 'Nederlands', {
   'Join a game': 'Doe mee met een spel',
   'Your friends tap these pictures.': 'Je vrienden tikken op deze plaatjes.',
   'Wait for the start.': 'Wacht op de start.',
+  'Waiting for friends…': 'Wachten op vrienden…',
+  'Connected!': 'Verbonden!',
   'Looking for games…': 'Spellen zoeken…',
   'Or tap the three pictures.': 'Of tik op de drie plaatjes.',
   'No game with these pictures.': 'Geen spel met deze plaatjes.',

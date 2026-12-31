@@ -146,6 +146,8 @@ RowdyLang.add('hu', 'Magyar', {
   'Join a game': 'Csatlakozás',
   'Your friends tap these pictures.': 'A barátaid ezekre a képekre koppintanak.',
   'Wait for the start.': 'Várj a rajtra.',
+  'Waiting for friends…': 'Várjuk a barátokat…',
+  'Connected!': 'Összekapcsolódtatok!',
   'Looking for games…': 'Játékok keresése…',
   'Or tap the three pictures.': 'Vagy koppints a három képre.',
   'No game with these pictures.': 'Nincs játék ezekkel a képekkel.',

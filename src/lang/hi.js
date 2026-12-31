@@ -146,6 +146,8 @@ RowdyLang.add('hi', 'हिन्दी', {
   'Join a game': 'खेल में शामिल हो',
   'Your friends tap these pictures.': 'तुम्हारे दोस्त ये तस्वीरें दबाएँ।',
   'Wait for the start.': 'शुरू होने का इंतज़ार करो।',
+  'Waiting for friends…': 'दोस्तों का इंतज़ार…',
+  'Connected!': 'जुड़ गए!',
   'Looking for games…': 'खेल खोज रहे हैं…',
   'Or tap the three pictures.': 'या तीनों तस्वीरें दबाओ।',
   'No game with these pictures.': 'इन तस्वीरों वाला कोई खेल नहीं।',

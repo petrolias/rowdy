@@ -146,6 +146,8 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Join a game': 'Μπες σε παιχνίδι',
   'Your friends tap these pictures.': 'Οι φίλοι σου πατάνε αυτές τις εικόνες.',
   'Wait for the start.': 'Περίμενε την εκκίνηση.',
+  'Waiting for friends…': 'Περιμένω φίλους…',
+  'Connected!': 'Συνδεθήκατε!',
   'Looking for games…': 'Ψάχνω παιχνίδια…',
   'Or tap the three pictures.': 'Ή πάτα τις τρεις εικόνες.',
   'No game with these pictures.': 'Δεν υπάρχει παιχνίδι με αυτές τις εικόνες.',

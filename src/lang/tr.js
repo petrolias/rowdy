@@ -146,6 +146,8 @@ RowdyLang.add('tr', 'Türkçe', {
   'Join a game': 'Oyuna katıl',
   'Your friends tap these pictures.': 'Arkadaşların bu resimlere dokunsun.',
   'Wait for the start.': 'Başlamayı bekle.',
+  'Waiting for friends…': 'Arkadaşlar bekleniyor…',
+  'Connected!': 'Bağlandınız!',
   'Looking for games…': 'Oyun aranıyor…',
   'Or tap the three pictures.': 'Ya da üç resme dokun.',
   'No game with these pictures.': 'Bu resimlerle oyun yok.',

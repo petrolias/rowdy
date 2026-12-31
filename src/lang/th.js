@@ -146,6 +146,8 @@ RowdyLang.add('th', 'ไทย', {
   'Join a game': 'เข้าร่วมเกม',
   'Your friends tap these pictures.': 'ให้เพื่อนแตะรูปเหล่านี้',
   'Wait for the start.': 'รอเริ่มเกม',
+  'Waiting for friends…': 'กำลังรอเพื่อน…',
+  'Connected!': 'เชื่อมต่อแล้ว!',
   'Looking for games…': 'กำลังหาเกม…',
   'Or tap the three pictures.': 'หรือแตะรูปทั้งสาม',
   'No game with these pictures.': 'ไม่มีเกมที่ใช้รูปเหล่านี้',

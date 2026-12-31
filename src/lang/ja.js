@@ -146,6 +146,8 @@ RowdyLang.add('ja', '日本語', {
   'Join a game': 'ゲームにはいる',
   'Your friends tap these pictures.': 'ともだちにこの絵をおしてもらおう。',
   'Wait for the start.': 'はじまるのをまってね。',
+  'Waiting for friends…': 'ともだちを まっています…',
+  'Connected!': 'つながった！',
   'Looking for games…': 'ゲームをさがしています…',
   'Or tap the three pictures.': 'または3つの絵をおしてね。',
   'No game with these pictures.': 'その絵のゲームはありません。',

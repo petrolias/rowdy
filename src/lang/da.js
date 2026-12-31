@@ -146,6 +146,8 @@ RowdyLang.add('da', 'Dansk', {
   'Join a game': 'Vær med i et spil',
   'Your friends tap these pictures.': 'Dine venner trykker på disse billeder.',
   'Wait for the start.': 'Vent på start.',
+  'Waiting for friends…': 'Venter på venner…',
+  'Connected!': 'Forbundet!',
   'Looking for games…': 'Leder efter spil…',
   'Or tap the three pictures.': 'Eller tryk på de tre billeder.',
   'No game with these pictures.': 'Intet spil med de billeder.',

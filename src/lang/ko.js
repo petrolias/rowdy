@@ -146,6 +146,8 @@ RowdyLang.add('ko', '한국어', {
   'Join a game': '게임 들어가기',
   'Your friends tap these pictures.': '친구들이 이 그림들을 누르면 돼요.',
   'Wait for the start.': '시작을 기다려요.',
+  'Waiting for friends…': '친구를 기다리는 중…',
+  'Connected!': '연결됐어요!',
   'Looking for games…': '게임 찾는 중…',
   'Or tap the three pictures.': '또는 그림 세 개를 눌러요.',
   'No game with these pictures.': '이 그림의 게임은 없어요.',

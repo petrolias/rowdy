@@ -146,6 +146,8 @@ RowdyLang.add('pt', 'Português', {
   'Join a game': 'Entrar num jogo',
   'Your friends tap these pictures.': 'Os teus amigos tocam nestas figuras.',
   'Wait for the start.': 'Espera pela partida.',
+  'Waiting for friends…': 'À espera dos amigos…',
+  'Connected!': 'Ligados!',
   'Looking for games…': 'À procura de jogos…',
   'Or tap the three pictures.': 'Ou toca nas três figuras.',
   'No game with these pictures.': 'Não há jogo com essas figuras.',

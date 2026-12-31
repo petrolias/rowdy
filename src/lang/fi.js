@@ -146,6 +146,8 @@ RowdyLang.add('fi', 'Suomi', {
   'Join a game': 'Liity peliin',
   'Your friends tap these pictures.': 'Kaverisi napauttavat näitä kuvia.',
   'Wait for the start.': 'Odota aloitusta.',
+  'Waiting for friends…': 'Odotetaan kavereita…',
+  'Connected!': 'Yhdistetty!',
   'Looking for games…': 'Etsitään pelejä…',
   'Or tap the three pictures.': 'Tai napauta kolme kuvaa.',
   'No game with these pictures.': 'Näillä kuvilla ei ole peliä.',

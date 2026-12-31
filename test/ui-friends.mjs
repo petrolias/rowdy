@@ -46,6 +46,11 @@ for (const game of ['battle', 'coop']) {
   await c.page.locator('[data-act=join]').click();
   for (const n of code) await c.page.locator(`[data-face="${n}"]`).click();
   await wait(a, () => document.querySelectorAll('.crowd .face').length === 3);
+  ok(!await a.page.locator('.card.friends .games').count(), game + ': the card with the code shows no choices');
+  await a.page.locator('[data-act=next]').tap();
+  await a.page.locator('[data-act=code]').tap();
+  ok(await a.page.locator('.code.big').getAttribute('data-code') === code, game + ': the arrow goes back to the code');
+  await a.page.locator('[data-act=next]').tap();
   await choose(a.page, 'game', game, 'tap');
   await a.page.screenshot({ path: `/tmp/h/friends-lobby-${game}.png` });
   await a.page.locator('[data-act=go]').tap();
@@ -109,6 +114,7 @@ for (const game of ['battle', 'coop']) {
   await b.page.locator('[data-act=join]').click();
   await b.page.locator(`[data-room="${code}"]`).click();
   await wait(a, () => document.querySelectorAll('.crowd .face').length === 2);
+  await a.page.locator('[data-act=next]').click();
   await choose(a.page, 'game', 'battle', 'click');
   await a.page.locator('[data-act=go]').click();
   // the guest slams everything down until the match is over

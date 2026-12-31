@@ -146,6 +146,8 @@ RowdyLang.add('de', 'Deutsch', {
   'Join a game': 'Mitspielen',
   'Your friends tap these pictures.': 'Deine Freunde tippen auf diese Bilder.',
   'Wait for the start.': 'Warte auf den Start.',
+  'Waiting for friends…': 'Warte auf Freunde…',
+  'Connected!': 'Verbunden!',
   'Looking for games…': 'Suche Spiele…',
   'Or tap the three pictures.': 'Oder tippe die drei Bilder an.',
   'No game with these pictures.': 'Kein Spiel mit diesen Bildern.',
