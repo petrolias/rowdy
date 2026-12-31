@@ -36,8 +36,7 @@
 
   // the new skills of the game are explained before it starts
   function beforeGame(then) {
-    var fresh = newSkillsFor(settings.mode);
-    if (fresh.length) explainSkills(fresh, then); else then();
+    then();
   }
 
   // the card of Home that matches the last choices

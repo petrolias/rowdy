@@ -38,4 +38,5 @@ The cards of the games and the blocks. How to set them (`cards.json`, styles): [
 | Motion | short; with "reduce motion" on the device, no tilt and no animation |
 | Ways to choose | tap, swipe, the arrows, the left and right keys |
 | Controls on a card | under the picture and name; they work only on the middle card, and sliding on them does not turn the carousel |
-| Choosing | only marks. A tap on the marked game explains it the first time, and so does Start |
+| Choosing | only marks. The games are explained in Tutorial only |
+| Skills | each game card shows the skills it can hand out with the chosen blocks |
