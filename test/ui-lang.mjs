@@ -9,7 +9,7 @@ await Promise.all([[390, 700, true], [1280, 800, false], [844, 390, true]].map(a
   const R = (f, a) => page.evaluate(f, a), tag = `${w}x${h} `;
   const codes = await R(() => RowdyLang.list().map(l => l.code));
   const english = await R(() => document.querySelector('#setup').innerText);
-  const pickLanguage = async (code) => { await page.locator('#openSettings').click(); await page.locator('#sheetCard [data-act=languages]').click(); await page.locator(`[data-lang="${code}"]`).click(); await page.locator('#sheetCard [data-act=close]').click(); };
+  const pickLanguage = async (code) => { await page.locator('#openSettings').click(); await page.locator('#sheetCard [data-act=languages]').click(); await page.locator(`[data-lang="${code}"]`).click(); await page.locator('#sheet [data-act=close]').click(); };
   // every view before a match: nothing may stick out
   const views = () => R(() => { const root = document.querySelector('#sheet:not([hidden]) .card') || document.querySelector('#setup'), W = innerWidth, bad = [];
     if (root.scrollWidth > root.clientWidth + 1) bad.push('wider than the screen');
@@ -23,7 +23,7 @@ await Promise.all([[390, 700, true], [1280, 800, false], [844, 390, true]].map(a
     await page.locator(`[data-lang="${code}"]`).click();
     ok(await R(() => document.documentElement.lang) === code, tag + code + ' chosen');
     let out = await views();
-    await page.locator('#sheetCard [data-act=close]').click();
+    await page.locator('#sheet [data-act=close]').click();
     out = out.concat(await views());
     await page.click('#openInfo'); out = out.concat(await views()); await page.keyboard.press('Escape');
     await page.click('#openHow'); out = out.concat(await views()); await page.click('[data-how=boomerang]'); out = out.concat(await views()); await page.keyboard.press('Escape');

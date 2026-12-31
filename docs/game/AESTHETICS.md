@@ -11,6 +11,13 @@ Rowdy Bricks is a noisy apartment block. Every board is an open window, the piec
 - **Pictures before words.** Wherever it can be done, a picture says it and a button does one clear thing.
 - **Few words.** Short, friendly sentences a seven-year-old can read. No exclamation storms.
 
+## Cards
+Every card that lies over the game or Home follows these. The owner is asked before one of them changes, and this list changes in the same pull request.
+- **Close and back** are one round button on the top right corner of the card, half outside it: an X closes, an arrow goes back a step. Pictures only, no word (a screen reader hears it). `closeX()` in `src/ui/base/sheet.js` makes it; no card draws its own.
+- A card that only holds buttons needs no heading picture that does nothing.
+- A button with a switch or a choice never changes colour: what is off or not chosen is **crossed out**.
+- One menu of pictures, made by one piece of code, serves Settings and the pause.
+
 ## Ten rules for every picture
 1. Flat poster paint. No gradients, glow, blur, soft shadows, photos. Depth is a second flat colour.
 2. A thick dark outline around everything, about 3 units on a 120-unit character. Very dark green, plum or navy to suit the theme, never pure black.

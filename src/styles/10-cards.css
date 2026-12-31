@@ -106,14 +106,15 @@
 
 /* ---------- the X that closes a sheet ---------- */
 
-/* the head stays at the top while the sheet scrolls, so the X is always there and never lies on the content */
-#sheetCard { padding-top: 0; }
+/* the X lies on the top right corner of the card, half outside: ui/base/sheet.js puts it there */
+#sheet > .btn.close-x { position: absolute; z-index: 5; width: 48px; height: 48px; padding: 0; border-radius: 50%; }
+#sheetCard { padding-top: 22px; }
+/* the title stays at the top while the card scrolls */
 .sheet-head {
-  position: sticky; top: 0; z-index: 5; align-self: stretch; display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 4px;
-  margin: 0 -4px; padding: 6px 4px 4px; background: var(--button);
+  position: sticky; top: -22px; z-index: 4; align-self: stretch; display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px; align-items: center;
+  margin: -22px -4px 0; padding: 14px 4px 4px; background: var(--button);
 }
 .sheet-head h2 { grid-column: 2; grid-row: 1; }
-#sheetCard .btn.close-x { grid-column: 3; grid-row: 1; width: 48px; height: 48px; min-width: 48px; min-height: 48px; padding: 0; }
 
 /* ---------- settings and info ---------- */
 
@@ -196,7 +197,7 @@
 @media (max-height: 500px) {
   .card.how { max-width: 640px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; align-content: center; }
   .how-pic { grid-row: 1 / span 6; align-self: center; }
-  .how .sheet-head { grid-column: 2; grid-row: 1; }
+  .how .sheet-head { grid-column: 2; grid-row: 1; margin-top: 0; padding-top: 0; }
   .how-pic > svg { max-height: 70vh; }
   .how h2 { margin-top: 0; }
 }
@@ -265,7 +266,7 @@
   .tut-side { max-width: 360px; }
   .tut-pet { position: static; }
   .card.tutorial { position: relative; padding-right: 64px; padding-left: 64px; }
-  .tutorial .sheet-head { position: absolute; top: 0; right: 10px; padding-top: 10px; }
+  #sheetCard.tutorial { padding-top: 2px; padding-bottom: 2px; } /* a phone on its side: the window needs all the height */
 }
 
 @media (prefers-reduced-motion: reduce) {

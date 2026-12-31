@@ -6,12 +6,15 @@ const b = await chromium.launch();
 const shown = (page, sel) => page.locator(sel).isVisible();
 const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.v1') || 'null'));
 const state = page => page.evaluate(() => window.__rowdy.state());
-// nothing sticks out sideways, every button is big enough for a child, and a sheet has its X in the top right corner
-const fits = page => page.evaluate(() => {
+// nothing sticks out sideways, every button is big enough for a child, and a card has its X on its top right corner,
+// half outside and all of it on the screen
+const fits = page => page.evaluate(async () => {
+  await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); // the X is put in place as the card is drawn
   const root = document.querySelector('#sheet:not([hidden]) .card') || document.querySelector('#setup');
   const small = [...root.querySelectorAll('button, .easy')].filter(e => e.offsetWidth && (e.offsetWidth < 44 || e.offsetHeight < 48) && !e.classList.contains('performer'));
-  const x = root.querySelector('.close-x'), c = root.getBoundingClientRect(), r = x && x.getBoundingClientRect();
-  const cross = !root.matches('.card') || !!r && r.top - c.top < 16 && c.right - r.right < 32 && x.getAttribute('aria-label') !== '';
+  const x = document.querySelector('#sheet:not([hidden]) > .close-x'), c = root.getBoundingClientRect(), r = x && x.getBoundingClientRect();
+  const cross = !root.matches('.card') || !!r && Math.abs(r.top + r.height / 2 - c.top) < 8 && Math.abs(r.right - r.width / 2 - c.right) < 24 &&
+    r.top >= 0 && r.right <= innerWidth && r.height >= 48 && x.getAttribute('aria-label') !== '';
   return { cross, wide: root.scrollWidth <= root.clientWidth + 1, small: small.map(e => e.textContent.trim() || e.className) };
 });
 // the themes of the open group go from A to Z by the names on the screen; Surprise stays first
@@ -172,13 +175,13 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   let v = await saved(page);
   ok(!v.music && !v.ghost && v.muted && v.arr === 'grid' && v.pads[1].side === 'right' && v.rounds === 1, 'settings are kept ' + JSON.stringify(v));
   ok(v.skills && v.nexts === 2, 'a stored choice that is gone is not used ' + JSON.stringify([v.skills, v.nexts]));
-  await page.click('#sheetCard [data-act=pads]'); await page.click('#sheetCard [data-act=close]');
+  await page.click('#sheetCard [data-act=pads]'); await page.click('#sheet [data-act=close]');
   ok(await shown(page, '#sheetCard [data-act=pads]'), 'the buttons sheet leads back to Controls');
-  await page.click('#sheetCard [data-act=close]');
+  await page.click('#sheet [data-act=close]');
   await page.click('#sheetCard [data-act=languages]'); ok(await page.locator('.tongues button').first().textContent() === 'English', 'English first');
-  await page.click('[data-lang=el]'); ok(await shown(page, '#sheetCard [data-act=close]'), 'language leads back');
+  await page.click('[data-lang=el]'); ok(await shown(page, '#sheet [data-act=close]'), 'language leads back');
   await page.click('#sheetCard [data-act=languages]'); await page.click('[data-lang=en]');
-  await page.click('#sheetCard [data-act=close]');
+  await page.click('#sheet [data-act=close]');
   await page.click('#openInfo'); await looksRight(page, 'info');
   ok(/Made by petroliaschristopher@gmail\.com/.test(await page.locator('.card.info').textContent()) && /Version \d/.test(await page.locator('#about').textContent()), 'maker and version');
   await page.locator('.performer').first().click();
@@ -216,13 +219,13 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await next('Fill the gap to clear the row.', () => key('ArrowDown'));
   await next('Tap the bomb!', async () => { await key('ArrowLeft'); await page.waitForTimeout(100); await key('ArrowLeft'); await page.waitForTimeout(100); await key('ArrowDown'); });
   await next('Well done! Now you can play.', () => page.click('.tut-keys .bomb', { force: true }));
-  await page.click('#sheetCard [data-act=close]');
+  await page.click('#sheet [data-act=close]');
   ok(await shown(page, '.how-all'), tag + ' the tutorial leads back');
   await page.keyboard.press('Escape');
   await toCards(page, {}); await choose(page, 'game', 'clock', 'click');
   ok(await shown(page, '.card.how') && await page.locator('#sheetTitle').textContent() === 'Beat the clock', tag + ' first time card');
   await looksRight(page, tag + ' first time');
-  await page.click('.card.how [data-act=close]');
+  await page.click('#sheet [data-act=close]');
   ok(await shown(page, '#start'), tag + ' closing the first time card leads back to the card');
   await page.click('#back'); await page.click('#next'); await choose(page, 'game', 'clock', 'click');
   ok(!(await shown(page, '#sheet')), tag + ' only the first time');

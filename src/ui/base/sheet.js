@@ -16,18 +16,35 @@
     $('stage').inert = true;
   }
 
-  // the one button in the top right corner, in a head that stays while the sheet scrolls; the sheet's title, if it is
-  // given, moves into that head. It is an X when it closes the card, and an arrow when it goes back a step
+  // the one button on the top right corner of a card, half outside it: an X when it closes the card, an arrow when it
+  // goes back a step. It lies beside the card, not in it, so the card can scroll and nothing cuts it. The sheet's title,
+  // if it is given, moves into a head that stays while the card scrolls
+  var xWatch = null;
+  function dropX(card) {
+    var old = card.parentNode.querySelector(':scope > .close-x');
+    if (old) old.remove();
+    if (xWatch) xWatch.disconnect();
+  }
+
   function closeX(card, title, back) {
-    var head = el('div', 'sheet-head');
-    card.insertBefore(head, card.firstChild);
-    if (title) head.appendChild(title);
-    var x = button('btn icon close-x', head);
+    dropX(card);
+    if (title) {
+      var head = el('div', 'sheet-head');
+      card.insertBefore(head, card.firstChild);
+      head.appendChild(title);
+    }
+    var x = button('btn icon close-x', card.parentNode);
     x.setAttribute('data-act', 'close');
     var returns = back || (sheet && sheet.back);
     svg(x, icon(returns ? 'left' : 'close', 22));
     ariaLabel(x, returns ? 'Back' : 'Close');
     x.addEventListener('click', back || closeSheet);
+    xWatch = new ResizeObserver(function () {
+      x.style.left = card.offsetLeft + card.offsetWidth - 38 + 'px';
+      x.style.top = card.offsetTop - 24 + 'px';
+    });
+    xWatch.observe(card);
+    xWatch.observe(card.parentNode); // the card moves when the window changes, even if it keeps its size
     return x;
   }
 
@@ -36,6 +53,7 @@
     var was = sheet;
     sheet = null;
     show($('sheet'), false);
+    dropX($('sheetCard'));
     $('sheetCard').textContent = '';
     $('setup').inert = false;
     $('stage').inert = false;

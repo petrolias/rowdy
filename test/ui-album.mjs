@@ -12,7 +12,7 @@ const { ctx, page, errs } = await open(browser, 390, 780, { keepCards: true });
 const openBook = async id => { await page.locator('#openAlbum').click(); await page.locator(`.album [data-book="${id}"]`).click(); };
 // out of the album: inside a book the X only goes back to the books
 const close = async () => {
-  const x = page.locator('#sheetCard .close-x');
+  const x = page.locator('#sheet .close-x');
   for (let i = 0; i < 2 && await x.isVisible(); i++) await x.click();
 };
 const finish = () => page.evaluate(() => {
@@ -46,7 +46,7 @@ ok('the computer collects nothing', have.friends.length === 1 && have.countries.
 await page.reload();
 await openBook('countries');
 ok('the stamp is in the book', await page.locator('.album li.stuck').count() === 1 && await page.locator('.album li.fresh').count() === 1);
-await page.locator('#sheetCard .close-x').click();
+await page.locator('#sheet .close-x').click();
 await page.locator('.album [data-book="countries"]').click();
 ok('and it is new only once', await page.locator('.album li.fresh').count() === 0);
 await close();

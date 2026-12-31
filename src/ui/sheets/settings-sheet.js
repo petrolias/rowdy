@@ -51,7 +51,7 @@
     closeX(card);
     el('h2', 'sr', card, 'Settings').id = 'sheetTitle';
     menuTiles(card, renderSettings);
-    (card.querySelector('[data-act="' + focusAt + '"]') || card.querySelector('.close-x')).focus({ preventScroll: true });
+    (card.querySelector('[data-act="' + focusAt + '"]') || $('sheet').querySelector('.close-x')).focus({ preventScroll: true });
   }
 
   /* ================= controls ================= */

@@ -31,3 +31,4 @@ Only what still matters. One line of what, one of why. Older history is in git.
 
 The fuzz cases run side by side (`test/pool.mjs`) and build a failure message only when a check fails. Same cases, seeds, rounds and checks.
 | 2026-12-30 | Settings and pause are one menu of pictures. No switches for next pieces, skills, funny scenes or full screen (issue #217) | a child reads pictures, and fewer choices are enough |
+| 2026-12-31 | The X and the back arrow are a round picture half outside the card's top right corner; a button that is off is crossed out, not recoloured (issue #217) | a child sees them at once and needs no words |

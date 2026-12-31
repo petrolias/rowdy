@@ -65,7 +65,7 @@ export async function startSaved(page) {
   await page.locator('#next').click();
   await page.locator('#next').click();
   await page.locator('#start').click();
-  if (await page.locator('#sheetCard.how').isVisible()) await page.locator('#sheetCard.how .close-x').click();
+  if (await page.locator('#sheetCard.how').isVisible()) await page.locator('#sheet .close-x').click();
 }
 // opens Settings and its Controls page, does what is asked there, and closes both. how: 'click', 'tap' or 'evaluate'
 export async function inControls(page, fn, how = 'click') {
@@ -73,8 +73,8 @@ export async function inControls(page, fn, how = 'click') {
   await press('#openSettings');
   await press('#sheetCard [data-act=controls]');
   await fn(press);
-  await press('#sheetCard [data-act=close]'); // back to Settings
-  await press('#sheetCard [data-act=close]');
+  await press('#sheet [data-act=close]'); // back to Settings
+  await press('#sheet [data-act=close]');
 }
 export const setKind = (page, kind, how) => inControls(page, press => press(`#sheetCard [data-kind=${kind}]`), how);
 // instead of sleeping until the CSS animations are over: end them now. Endless ones go on.

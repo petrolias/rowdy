@@ -27,7 +27,7 @@ const scene = (page, settings, play = true) => page.evaluate(([s, go]) => {
   await shot(page, 'setup-1280x720');
   await page.locator('#openSettings').click();
   await shot(page, 'setup-more-1280x720');
-  await page.locator('#sheetCard [data-act=close]').click();
+  await page.locator('#sheet [data-act=close]').click();
   await page.locator('#wayParty').click();
   await page.locator('[data-players="4"]').click();
   await page.locator('.who-card[data-seat="0"]').click();
