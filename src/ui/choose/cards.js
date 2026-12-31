@@ -264,15 +264,6 @@
 
   /* ---------- 3. the last card: game, blocks, Start ---------- */
 
-  // the game is chosen; true when its rules have not been shown yet
-  function takeGame(id) {
-    settings.mode = id;
-    var first = settings.seen.indexOf(id) < 0 && (!TESTING || window.__ROWDY_HOWTO__ === true);
-    if (first) settings.seen.push(id);
-    saveSettings();
-    return first;
-  }
-
   // the settings of the choice cards (src/ui/cards/): the first screen that fits this window
   function screenName() {
     var w = window.innerWidth, h = window.innerHeight;
@@ -339,11 +330,9 @@
   // one game or many, it is the same card
   function lastCard(box) {
     matchPicks(box, gamesNow(), renderSetup, function (id) {
-      takeGame(id);
+      settings.mode = id;
+      saveSettings();
       renderSetup();
     });
-    forward(box, 'start', 'Start now', function () {
-      // a game that was marked already and never tapped is explained before its first start
-      playNow();
-    });
+    forward(box, 'start', 'Start now', playNow);
   }

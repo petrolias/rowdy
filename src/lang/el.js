@@ -164,5 +164,6 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Website': 'Ιστοσελίδα',
   'Shadow': 'Σκιά',
   'Controls': 'Χειρισμός',
+  'Play again': 'Παίξε ξανά',
   'Again': 'Ξανά'
 });

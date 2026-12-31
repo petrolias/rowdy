@@ -19,6 +19,27 @@ h1 {
 .facade { width: 100%; max-width: 720px; aspect-ratio: 720 / 300; border-bottom: 5px solid var(--ink); }
 .facade > svg { display: block; width: 100%; height: 100%; }
 .btn.big { width: 100%; max-width: 440px; min-height: 58px; font: 400 28px/1 var(--display); flex: none; }
+/* the last match, one tap away */
+#playAgain { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 440px; min-height: 72px; padding: 8px 12px; flex: none; text-align: left;
+  font: inherit; color: var(--ink); background: #FFD93D; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink); cursor: pointer; }
+#playAgain[hidden] { display: none; }
+#playAgain:active { transform: translateY(6px); box-shadow: 0 0 0 var(--ink); }
+#playAgain .pics { display: flex; gap: 8px; flex: none; }
+#playAgain .pics > span { display: block; width: 52px; height: 52px; overflow: hidden; border: 3px solid var(--ink); border-radius: 12px; line-height: 0; }
+#playAgain .pics svg { display: block; width: 100%; height: 100%; }
+#playAgain .again-text { flex: 1; min-width: 0; }
+#playAgain b { display: block; font: 400 22px/1.1 var(--display); }
+#playAgain small { display: block; font-size: 13px; font-weight: 700; line-height: 1.3; }
+#playAgain .game:not([hidden]) + .way-name::before { content: ' · '; }
+#playAgain .go { width: 44px; height: 44px; flex: none; line-height: 0; }
+#playAgain .go > svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 379px), (max-height: 600px) {
+  #playAgain { min-height: 56px; padding: 4px 8px; gap: 8px; }
+  #playAgain .pics { gap: 4px; }
+  #playAgain .pics > span { width: 40px; height: 40px; }
+  #playAgain b { font-size: 18px; }
+  #playAgain .go { width: 36px; height: 36px; }
+}
 /* the four ways to play */
 .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 440px; flex: none; }
 @media (min-width: 760px) { .ways { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 860px; } }
@@ -80,6 +101,9 @@ h1 {
   #home h1 { font-size: 32px; white-space: nowrap; }
   #home .ways { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; }
   .way .art { height: 66px; }
+  #playAgain { min-height: 52px; padding: 4px 10px; }
+  #playAgain .pics > span { width: 40px; height: 40px; }
+  #playAgain .go { width: 36px; height: 36px; }
   .way .head { width: 56px; height: 56px; }
   .way .go { width: 30px; height: 30px; margin-top: -10px; }
   #wayCpu .head { width: 40px; height: 40px; }

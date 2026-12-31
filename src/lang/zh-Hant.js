@@ -164,5 +164,6 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'Website': '網站',
   'Shadow': '影子',
   'Controls': '操作',
+  'Play again': '再玩一次',
   'Again': '再來'
 });

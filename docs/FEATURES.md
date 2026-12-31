@@ -18,6 +18,7 @@ When an ability is added, changed or removed, this page changes in the same pull
 | Ability | Details |
 |---|---|
 | Home with picture cards, Tutorial and a practice window | [RULES](game/RULES.md) §6, §7 |
+| Play again: the last match, one tap from Home | [RULES](game/RULES.md) §6 |
 | One menu of pictures for Settings and pause: sound, music, shadow, controls, language | [CARDS](game/CARDS.md) |
 | Sticker album | [album](../src/modules/album/README.md) |
 | Parts that can be added beside the game, or removed | [modules](../src/modules/README.md) |

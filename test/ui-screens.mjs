@@ -192,10 +192,9 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await ctx.close();
 }
 
-for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, false]]) { // how to play, the first time card, the tutorial
+for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, false]]) { // how to play, the tutorial
   const { ctx, page, errs } = await open(b, w, h, { touch });
   const tag = `${w}x${h}`;
-  await page.evaluate(() => { window.__ROWDY_HOWTO__ = true; });
   await page.click('#openHow');
   const cards = await page.locator('.how-tiles .pick').count();
   ok(cards === 12, tag + ' a picture for every game and skill ' + cards);
@@ -223,12 +222,8 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   ok(await shown(page, '.how-all'), tag + ' the tutorial leads back');
   await page.keyboard.press('Escape');
   await toCards(page, {}); await choose(page, 'game', 'clock', 'click');
-  ok(await shown(page, '.card.how') && await page.locator('#sheetTitle').textContent() === 'Beat the clock', tag + ' first time card');
-  await looksRight(page, tag + ' first time');
-  await page.click('#sheet [data-act=close]');
-  ok(await shown(page, '#start'), tag + ' closing the first time card leads back to the card');
-  await page.click('#back'); await page.click('#next'); await choose(page, 'game', 'clock', 'click');
-  ok(!(await shown(page, '#sheet')), tag + ' only the first time');
+  ok(!(await shown(page, '#sheet')), tag + ' choosing a game opens no card');
+  ok(await page.locator('[data-game=clock]').locator('xpath=ancestor-or-self::*[contains(@class,"pick")][1]').locator('.card-skills svg').count() > 0, tag + ' the card shows its skills');
   ok(!errs.length, tag + ' errors ' + errs);
   await ctx.close();
 }

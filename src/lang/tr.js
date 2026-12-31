@@ -164,5 +164,6 @@ RowdyLang.add('tr', 'Türkçe', {
   'Website': 'Web sitesi',
   'Shadow': 'Gölge',
   'Controls': 'Kontroller',
+  'Play again': 'Tekrar oyna',
   'Again': 'Yeniden'
 });

@@ -164,5 +164,6 @@ RowdyLang.add('uk', 'Українська', {
   'Website': 'Сайт',
   'Shadow': 'Тінь',
   'Controls': 'Керування',
+  'Play again': 'Грати знову',
   'Again': 'Знову'
 });

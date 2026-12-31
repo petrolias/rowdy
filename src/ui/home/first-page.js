@@ -34,11 +34,6 @@
     if (mark) mark.focus({ preventScroll: true });
   }
 
-  // the new skills of the game are explained before it starts
-  function beforeGame(then) {
-    then();
-  }
-
   // the card of Home that matches the last choices
   function wayNow() { return !settings.solo ? 'party' : settings.cpu === 'none' ? 'one' : 'cpu'; }
   function wayButton() { return { one: 'waySolo', cpu: 'wayCpu', party: 'wayParty' }[wayNow()]; }
@@ -65,10 +60,27 @@
   function playNow() {
     Sound.unlock();
     if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = oneNoCpu() ? firstGame('alone') : settings.rival;
+    settings.last = lastChoices();
     saveSettings();
     view.step = -1;
     view.key = '';
-    beforeGame(startMatch);
+    startMatch();
+  }
+
+  // what a match was started with, so that Home can start the same one again
+  function lastChoices() {
+    return copy({
+      solo: settings.solo, cpu: settings.cpu, players: settings.players, mode: settings.mode, blocks: settings.blocks,
+      theme: settings.theme, cast: settings.cast, easy: settings.easy, choices: settings.choices
+    });
+  }
+  function playAgain() {
+    var last = settings.last;
+    takeSettings(last);
+    settings.solo = last.solo; // one person alone is kept, however many played before
+    Sound.unlock();
+    Sound.play('ready');
+    playNow();
   }
 
   function buildSetup() {
@@ -78,6 +90,7 @@
     ['one', 'cpu', 'party'].forEach(function (way) {
       $({ one: 'waySolo', cpu: 'wayCpu', party: 'wayParty' }[way]).addEventListener('click', function () { if (ui.screen === 'setup') play(way); });
     });
+    $('playAgain').addEventListener('click', function () { if (ui.screen === 'setup') playAgain(); });
     show($('openFriends'), canFriends());
     $('openFriends').addEventListener('click', function () { Sound.unlock(); openFriends(); });
     $('back').addEventListener('click', function () { go(view.step - 1); });
@@ -104,6 +117,7 @@
       var look = shownPlace + '|' + shownCast + '|' + settings.players;
       if (changed('facade', look)) $('facade').innerHTML = Art.facade(settings.players);
       if (changed('ways', settings.cast.join())) drawWays();
+      drawAgain();
     } else renderCard();
     renderTools();
   }

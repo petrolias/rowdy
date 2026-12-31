@@ -65,7 +65,6 @@ export async function startSaved(page) {
   await page.locator('#next').click();
   await page.locator('#next').click();
   await page.locator('#start').click();
-  if (await page.locator('#sheetCard.how').isVisible()) await page.locator('#sheet .close-x').click();
 }
 // opens Settings and its Controls page, does what is asked there, and closes both. how: 'click', 'tap' or 'evaluate'
 export async function inControls(page, fn, how = 'click') {

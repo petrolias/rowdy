@@ -33,7 +33,6 @@
  "ui/sheets/how-to.js > ui/sheets/tutorial.js",
  "ui/sheets/how-to.js > ui/base/sheet.js",
  "ui/sheets/tutorial.js > ui/base/sheet.js",
- "ui/sheets/skills.js > ui/base/sheet.js",
  "ui/sheets/scores.js > ui/base/sheet.js",
  "ui/app/modules.js > friends/sheet.js",
  "ui/app/modules.js > ui/base/sheet.js",

@@ -164,5 +164,6 @@ RowdyLang.add('ru', 'Русский', {
   'Website': 'Сайт',
   'Shadow': 'Тень',
   'Controls': 'Управление',
+  'Play again': 'Играть снова',
   'Again': 'Заново'
 });

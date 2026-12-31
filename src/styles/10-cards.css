@@ -222,24 +222,6 @@
 @keyframes m-rise { from { transform: translateY(12px); } to { transform: translateY(-8px); } }
 @keyframes m-turn { to { transform: rotate(360deg); } }
 
-/* ---------- the skills ---------- */
-
-.skill-pic { display: flex; justify-content: center; line-height: 0; }
-.card.skills { max-width: 680px; }
-.skills ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.skills li { display: flex; flex-direction: column; align-items: center; padding: 8px 6px; border: 3px solid var(--ink); border-radius: 12px; }
-.skills h3 { margin: 4px 0 0; font-size: 17px; }
-.card.skills li p { margin-top: 2px; font-size: 15px; line-height: 1.25; }
-.card.skill h2 { margin-top: 8px; }
-.card.skill p { font-size: 18px; font-weight: 700; }
-@media (min-width: 560px) { .skills ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-height: 500px) {
-  .card.skills .skill-pic svg { width: 36px; height: 36px; }
-  .card.skills li { padding: 4px; }
-  .card.skills li p { font-size: 13px; }
-  .card.skill .skill-pic svg { width: 56px; height: 56px; }
-}
-
 /* ---------- tutorial ---------- */
 
 .card.tutorial { max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px; }
