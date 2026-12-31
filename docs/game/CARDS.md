@@ -7,12 +7,11 @@ The owner is told before one of these rules changes, and this page changes in th
 | What | Where | Picture or word |
 |---|---|---|
 | **Close** a card over the game or Home | one round button on the top right corner, half outside the card | an X, no word |
-| **Back** from a card opened from another card (Settings to Controls) | the same button, in the same place | an arrow, no word |
-| **Back** on the pages before a game (Who plays? Where? Which game?) | top left, above the question; the dots beside it | an arrow and "Back" |
+| **Back** from a card opened from another card (Settings to Controls, a Tutorial card to all of them) | the same button, in the same place | an arrow, no word |
+| **Back** on the pages before a game (Who plays? Where? Which game?) | top left, above the question; the dots beside it | an arrow, no word |
 | **Next** | bottom of the page; stays in sight while it scrolls | "Next" |
 | **Start** | the same place, on the last page only | "Start now" |
 | Turn to another **Tutorial** card | under the card: arrows left and right, dots between, and the keyboard's arrows | arrows |
-| From a Tutorial card back to all of them | bottom of the card (the X above closes the whole Tutorial) | "Back" |
 
 A screen reader always hears a name for a button that shows only a picture.
 `closeX()` in `src/ui/base/sheet.js` makes the round button; no card draws its own.
@@ -26,6 +25,7 @@ A screen reader always hears a name for a button that shows only a picture.
 
 ## Switches and choices in the menu
 A button with a switch or a choice never changes colour: what is off or not chosen is **crossed out**.
+The choice cards below are the one exception: there are many of them, so the chosen one is marked instead.
 
 ## Choice cards: carousel and grid
 The cards of the games and the blocks. How to set them (`cards.json`, styles): [ui/cards](../../src/ui/cards/README.md).
@@ -39,8 +39,3 @@ The cards of the games and the blocks. How to set them (`cards.json`, styles): [
 | Ways to choose | tap, swipe, the arrows, the left and right keys |
 | Controls on a card | under the picture and name; they work only on the middle card, and sliding on them does not turn the carousel |
 | Choosing | only marks. A tap on the marked game explains it the first time, and so does Start |
-
-## Not the same yet (the owner decides)
-- "Back" still has a word on the pages before a game and under a Tutorial card; elsewhere it is an arrow only.
-- A chosen choice card turns dark; in the menu nothing changes colour and the other choice is crossed out.
-- The Controls page has a controller picture as its heading, which does nothing.

@@ -58,7 +58,9 @@
     card.textContent = '';
     card.className = 'card how';
     howFace(card, list[at]);
-    var x = closeX(card);
+    // the corner button goes back to all the cards
+    var x = closeX(card, null, function () { renderHowAll(at); });
+    x.id = 'howBack';
     var turn = el('div', 'how-turn', card);
     function arrow(cls, name, by) {
       var b = button('btn icon ' + cls, turn);
@@ -72,10 +74,6 @@
     var dots = el('span', 'how-dots', turn);
     list.forEach(function (c, i) { el('i', i === at ? 'on' : '', dots); });
     var next = arrow('right', 'Next', 1);
-    var row = el('div', 'actions row', card);
-    var all = button('btn', row, 'Back');
-    all.id = 'howBack';
-    all.addEventListener('click', function () { renderHowAll(at); });
     var f = focusAt === 'left' ? prev : focusAt === 'right' ? next : null;
     (f && !f.disabled ? f : next.disabled ? x : next).focus({ preventScroll: true });
   }
