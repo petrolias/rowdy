@@ -26,8 +26,31 @@ jobs:
           BODY: ${{ github.event.pull_request.body }}
           FROM: ${{ github.event.pull_request.base.sha }}
         run: node tools/pr-check.mjs
+  # A merge to main: was exactly these files (the git tree) already tested on the pull request?
+  # The job `mark` below leaves a note named after the tree. No note, or no answer: test again.
+  seen:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      tested: ${{ steps.look.outputs.tested }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Was this tree tested?
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tree=$(git rev-parse 'HEAD^{tree}')
+          found=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=tested-$tree&per_page=100" \
+            --jq '[.artifacts[] | select(.expired | not)] | length') || found=0
+          if [ "$found" -gt 0 ]; then echo "tested=true"; else echo "tested=false"; fi | tee -a "$GITHUB_OUTPUT"
   check:
-    if: github.event.action != 'edited'
+    needs: seen
+    if: ${{ !cancelled() && github.event.action != 'edited' && needs.seen.outputs.tested != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     # A new push to the pull request cancels this run; main is never cancelled.
@@ -53,18 +76,23 @@ jobs:
       - name: Rules of the game
         run: node --test test/*.test.mjs
       - run: node build.mjs
-  # The screen tests are slow, so they run on the pull request only, not again on main,
+  # The screen tests are slow, so they run on the pull request, and on main only when the
+  # merge gave files that were not tested (the job `seen`),
   # in four parts on four machines, side by side with the job above, and only when a
   # changed file can change what the player sees or touches (tools/screens-needed.mjs).
   # Rules, tools and documents skip them; the check job above always runs.
   # A draft skips them too, to save Actions minutes: they run when it is marked ready, so before any merge.
   screens:
-    if: github.event_name == 'pull_request' && github.event.action != 'edited' && !github.event.pull_request.draft
+    needs: seen
+    if: >-
+      ${{ !cancelled() && github.event.action != 'edited' &&
+      ((github.event_name == 'pull_request' && !github.event.pull_request.draft) ||
+      (github.event_name == 'push' && needs.seen.outputs.tested != 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     concurrency:
-      group: screens-${{ github.event.pull_request.number }}-${{ matrix.part }}
-      cancel-in-progress: true
+      group: screens-${{ github.event.pull_request.number || github.sha }}-${{ matrix.part }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     strategy:
       fail-fast: false
       matrix:
@@ -75,7 +103,7 @@ jobs:
       - name: Did the UI change?
         id: changed
         env:
-          FROM: ${{ github.event.pull_request.base.sha }}
+          FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           if files=$(git diff --name-only "$FROM"...HEAD) && answer=$(printf '%s\n' "$files" | node tools/screens-needed.mjs); then echo "$answer"; else echo ui=true; fi >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
@@ -104,12 +132,36 @@ jobs:
           UI_ONLY: ${{ steps.changed.outputs.only }}
         run: node test/run-ui.mjs ${{ matrix.part }}/4
 
-  # After a merge and a green check on main, the robot raises the version, writes
+  # Everything passed on these files: leave the note that `seen` looks for after the merge.
+  # A draft runs no screen tests, so it leaves none.
+  mark:
+    needs: [check, screens]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.check.result == 'success' && needs.screens.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which files were tested?
+        id: tree
+        run: |
+          echo "tree=$(git rev-parse 'HEAD^{tree}')" | tee -a "$GITHUB_OUTPUT"
+          git rev-parse 'HEAD^{tree}' > tested.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tested-${{ steps.tree.outputs.tree }}
+          path: tested.txt
+          retention-days: 30
+          overwrite: true
+
+  # After a merge and a green check on main (or files already tested), the robot raises the version, writes
   # CHANGELOG.md, commits that one commit to main and tags it. Cloudflare builds
   # only that commit in production (its watch path is package.json).
   release:
-    needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, screens]
+    if: >-
+      ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      (needs.check.result == 'success' || needs.check.result == 'skipped') &&
+      (needs.screens.result == 'success' || needs.screens.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Two merges close together wait for each other; none is dropped.

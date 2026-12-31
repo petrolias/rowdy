@@ -14,9 +14,11 @@ When an action is added, changed or removed, this page changes in the same pull 
 | Job | When |
 |---|---|
 | `shape` | only when the title or description of a pull request is edited |
-| `check` | every pull request and `main` |
-| `screens` (4 parts) | pull requests that are not drafts, and only if a changed file can change the screen (`tools/screens-needed.mjs`) |
-| `release` | on `main`, after `check` is green ([versions](../../docs/WORKFLOW.md#versions)) |
+| `seen` | on `main`: were these exact files already tested on a pull request? |
+| `check` | every pull request; `main` only for files not tested yet |
+| `screens` (4 parts) | pull requests that are not drafts, and `main` for files not tested yet; only if a changed file can change the screen (`tools/screens-needed.mjs`) |
+| `mark` | a pull request that passed `check` and `screens`: leaves the artifact `tested-<git tree>`, kept 30 days |
+| `release` | on `main`, after `check` and `screens` are green or not needed ([versions](../../docs/WORKFLOW.md#versions)) |
 
 ## Secrets
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, set by the owner, used by `rollback.yml`.

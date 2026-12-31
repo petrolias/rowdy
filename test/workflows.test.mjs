@@ -61,3 +61,12 @@ test('a draft runs no screen tests, and they run when it is marked ready', () =>
   assert.match(text, /types: \[[^\]]*ready_for_review/);
   assert.match(text, /!github\.event\.pull_request\.draft/);
 });
+
+test('main does not test again the tree a pull request tested, and tests any other before the release', () => {
+  const text = read('check.yml');
+  assert.match(text, /actions\/artifacts\?name=tested-\$tree/);
+  assert.match(text, /name: tested-\$\{\{ steps\.tree\.outputs\.tree \}\}/);
+  assert.match(text, /needs\.check\.result == 'success' && needs\.screens\.result == 'success'/);
+  assert.match(text, /needs\.seen\.outputs\.tested != 'true'/);
+  assert.match(text, /release:\n    needs: \[check, screens\]/);
+});
