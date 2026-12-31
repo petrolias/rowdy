@@ -6,6 +6,13 @@
     try { return window.localStorage; } catch (e) { return { getItem: function () { return null; }, setItem: function () {} }; }
   }
 
+  // what modules hold locked. kind: 'place' or 'friend'. A lock is { dress(node, face), tap() }, or null
+  var locks = [];
+  function lockOf(kind, id) {
+    for (var i = 0; i < locks.length; i++) { var lock = locks[i](kind, id); if (lock) return lock; }
+    return null;
+  }
+
   // the "app": everything a module gets. docs: src/modules/README.md
   function moduleApp(name) {
     return {
@@ -38,8 +45,22 @@
         card.addEventListener('click', function () { Sound.unlock(); opt.press(card); });
         return parts;
       },
-      world: moduleWorld
+      world: moduleWorld,
+      lock: function (fn) { locks.push(fn); },
+      lang: function () { return Lang.current(); },
+      // draws the card where a theme is chosen again, after a module changed what is open
+      redraw: function () { view.key = null; if (ui.screen === 'setup') renderSetup(); },
+      // small notes of a module's own: on the button that plays, and over the cards of the themes. '' takes it away
+      playBadge: function (html) { note(document.getElementById('waySolo'), 'play-badge', html); },
+      placesNote: function (html) { var grid = document.querySelector('.places'); if (grid) note(grid.parentNode, 'places-note', html); }
     };
+  }
+
+  function note(parent, className, html) {
+    if (!parent) return;
+    var old = parent.querySelector(':scope > .' + className);
+    if (old) old.remove();
+    if (html) el('span', className, parent).innerHTML = html;
   }
 
   // what the game has, as it is now: a new theme or character is here by itself
@@ -50,8 +71,12 @@
         return { id: s.id, name: s.name, group: s.group, country: byLetter.indexOf(s.group) >= 0,
           picture: function () { return Scenes.picture(s.id); }, pet: function () { return Scenes.pet(s.id); } };
       }),
-      friends: (Cast ? Cast.LIST : []).map(function (c) {
+      friends: (Cast ? Cast.LIST : []).filter(function (c) { return c.group !== 'mascot'; }).map(function (c) {
         return { id: c.id, name: c.name, figure: function () { return Cast.whole(c.id, 'happy'); } };
+      }),
+      // the mascot of a place, a character to play with
+      mascots: (Cast ? Cast.LIST : []).filter(function (c) { return c.group === 'mascot'; }).map(function (c) {
+        return { id: c.id, name: c.name, place: c.id.replace('pet-', ''), figure: function () { return Cast.whole(c.id, 'happy'); } };
       })
     };
   }

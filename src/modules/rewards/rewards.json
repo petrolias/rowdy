@@ -1,0 +1,19 @@
+{
+  "starsPerGame": 1,
+  "price": { "country": 3, "world": 10 },
+  "mascotGames": 5,
+  "demoStars": 30,
+  "hiddenWorlds": [
+    "unicorn", "aquarium", "fairytale", "balloons",
+    "lunapark", "popstar", "zombies", "poop",
+    "castle", "pirates", "dinos", "heroes"
+  ],
+  "openCountries": ["greece", "cyprus", "france", "italy", "spain", "germany", "uk", "portugal", "netherlands"],
+  "byLanguage": {
+    "ar": "egypt", "bg": "bulgaria", "cs": "czechia", "da": "denmark", "de": "germany", "el": "greece", "es": "spain", "fi": "finland",
+    "fr": "france", "he": "israel", "hi": "india", "hu": "hungary", "id": "indonesia", "it": "italy", "ja": "japan", "ko": "southkorea",
+    "nl": "netherlands", "no": "norway", "pl": "poland", "pt": "portugal", "ro": "romania", "ru": "russia", "sr": "serbia", "sv": "sweden",
+    "th": "thailand", "tr": "turkey", "uk": "ukraine", "vi": "vietnam", "zh": "china", "zh-Hant": "china"
+  },
+  "kept": { "album": "rowdy.album", "passport": "rowdy.passport", "settings": "rowdy.v1" }
+}

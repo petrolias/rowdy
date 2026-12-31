@@ -28,7 +28,7 @@ export const themes = ['themes/_kit.js', 'themes/_country.js', ...themeFolders.f
 export const graphics = ['piece', 'face', 'junk', 'solid'].map(f => `graphics/blocks/${f}.js`);
 // what the board or a window does when rows clear or a rival hits it: one file per effect, the kit first (src/effects/README.md)
 export const effects = ['effects/_kit.js', ...all('effects')];
-export const drawings = [...characters, ...themes, ...graphics, ...['base', 'icons', 'sprites', 'board', 'next', 'flights', 'art'].map(f => `drawing/${f}.js`)];
+export const drawings = [...characters, ...themes, 'drawing/mascots.js', ...graphics, ...['base', 'icons', 'sprites', 'board', 'next', 'flights', 'art'].map(f => `drawing/${f}.js`)];
 // what the screens show of each skill, mode and mechanic
 export const looks = ['drawing/looks.js', ...elements.filter(d => existsSync(new URL(d + '/look.js', here))).map(d => d + '/look.js')];
 // the copy for playing offline is a file of its own beside the page, for the targets that allow it

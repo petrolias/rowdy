@@ -21,3 +21,13 @@
 .btn, .pick, .who-card, .face-pick, .slot, .ctl, .easy > span, .plate, .carousel .arrow, .way, #playAgain, .card, .frame-window {
   border: var(--line) solid var(--ink); border-radius: var(--round); box-shadow: 0 var(--lift) 0 var(--ink);
 }
+
+/* a card over the whole screen, for a module: .popcard holds a .popbox.frame-window */
+.popcard { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(14, 59, 50, .75); }
+.popbox { width: 100%; max-width: 320px; max-height: 100%; overflow: auto; padding: 14px 16px 18px; text-align: center; background: #FFF4D6; color: var(--bottle); }
+.popbox.frame-window { --round: 20px; background: #FFF4D6; color: var(--bottle); }
+.popbox h2 { font: 400 26px/1.15 var(--display); }
+
+/* how far something is: a track and, inside it, an <i> as wide as what is done */
+.meter { display: block; height: 9px; overflow: hidden; background: #FFFFFF; border: 2px solid var(--bottle); border-radius: 6px; }
+.meter > i { display: block; height: 100%; background: #FFD93D; }

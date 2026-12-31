@@ -1,0 +1,167 @@
+/* Hidden worlds and mascots as a module (src/modules/README.md): it locks what is not yet won, gives stars for finished games and opens things. */
+(function () {
+  'use strict';
+
+  globalThis.RowdyModules.add('rewards', function (app) {
+    var R = globalThis.RowdyRewards, set = app.config, demo = null, box = null;
+    var STAR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.5 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#FFD93D" style="stroke:var(--bottle)" stroke-width="2" stroke-linejoin="round"/></svg>';
+
+    function on() { return app.flag('featureHiddenWorlds') && !app.flag('demoAllOpen'); }
+    // the demo flags: a made-up state kept in memory, never the player's own
+    function storage() {
+      if (!app.flag('demoAllHidden') && !app.flag('demoStars')) return app.storage;
+      if (!demo) {
+        var kept = JSON.stringify({ stars: app.flag('demoStars') ? set.demoStars : 0, open: [], plays: {} });
+        demo = { getItem: function (k) { return k === R.KEY ? kept : null; }, setItem: function (k, v) { kept = v; } };
+      }
+      return demo;
+    }
+    function state() { return R.read(storage(), set); }
+    function places() { return app.world().places; }
+    function placeOf(id) { return places().filter(function (p) { return p.id === id; })[0]; }
+    function open(place, s) { return !on() || R.isOpen(set, s || state(), place, app.lang()); }
+
+    /* ---------- the card ---------- */
+
+    function close() {
+      if (box) box.remove();
+      box = null;
+    }
+    function card(title) {
+      close();
+      box = app.el('div', 'popcard rewards-card', document.body);
+      var inner = app.el('div', 'popbox frame-window', box);
+      inner.setAttribute('role', 'dialog');
+      app.el('h2', '', inner, title);
+      box.addEventListener('click', function (e) { if (e.target === box) close(); });
+      return inner;
+    }
+    function button(parent, label, cls, press) {
+      var b = app.button('btn wide ' + cls, parent, label);
+      b.addEventListener('click', press);
+      return b;
+    }
+    function stars(parent, n, cls) {
+      var line = app.el('p', 'starline ' + (cls || ''), parent);
+      app.el('span', '', line).textContent = n + ' ';
+      app.el('i', '', line).innerHTML = STAR;
+      return line;
+    }
+    function meter(parent, have, of) {
+      app.el('i', '', app.el('span', 'meter', parent)).style.width = Math.min(1, have / of) * 100 + '%';
+    }
+    function picture(parent, place, shadow) {
+      var pic = app.el('div', 'scene frame-window' + (shadow ? ' shadow' : ''), parent);
+      pic.innerHTML = place.picture();
+      return pic;
+    }
+
+    // a hidden world was tapped: its shadow, its price, and the button when the stars are enough
+    function tapPlace(place) {
+      var s = state(), cost = R.price(set, place);
+      var inner = card('Hidden world!');
+      picture(inner, place, true);
+      stars(inner, s.stars + ' / ' + cost);
+      meter(inner, s.stars, cost);
+      if (s.stars >= cost) button(inner, 'Open it!', 'ink', function () {
+        if (!R.unlock(storage(), set, place)) return;
+        app.sound('win');
+        var done = card('It is open!');
+        picture(done, place);
+        app.el('b', 'name', done, place.name);
+        var f = app.fx('confetti'); if (f) f.rain(90);
+        button(done, 'Got it', 'ink', function () { close(); app.redraw(); badge(); });
+      });
+      else app.el('p', 'line', inner, 'Stars left to open it: ' + (cost - s.stars));
+      button(inner, 'Got it', '', close);
+      app.sound('tick');
+    }
+
+    // a hidden mascot was tapped: where to play, and how far it is
+    function tapMascot(m) {
+      var s = state(), place = placeOf(m.place), inner = card('Hidden friend!');
+      var who = app.el('div', 'who shadow', inner);
+      who.innerHTML = m.figure();
+      picture(inner, place, !open(place, s));
+      if (!open(place, s)) app.el('p', 'line', inner, 'Open that world first: ' + place.name);
+      else {
+        var have = s.plays[m.place] || 0;
+        app.el('p', 'line', inner, 'Games to play in ' + place.name + ': ' + (set.mascotGames - have));
+        meter(inner, have, set.mascotGames);
+      }
+      button(inner, 'Got it', 'ink', close);
+      app.sound('tick');
+    }
+
+    // the game asks, for a world or a friend: locked? Then how it looks and what a tap does
+    app.lock(function (kind, id) {
+      if (!on()) return null;
+      if (kind === 'place') {
+        var place = placeOf(id);
+        if (!place || open(place)) return null;
+        return {
+          dress: function (node) {
+            node.classList.add('locked');
+            var tag = app.el('span', 'price', node);
+            tag.innerHTML = STAR;
+            app.el('span', '', tag).textContent = R.price(set, place);
+          },
+          tap: function () { tapPlace(place); }
+        };
+      }
+      var m = app.world().mascots.filter(function (x) { return x.id === id; })[0];
+      if (!m || R.mascotOpen(set, state(), m.place)) return null;
+      return {
+        dress: function (node, face) {
+          node.classList.add('locked');
+          face.innerHTML = m.figure();
+        },
+        tap: function () { tapMascot(m); }
+      };
+    });
+
+    /* ---------- stars seen ---------- */
+
+    function badge() {
+      app.playBadge(on() ? STAR + '<b>' + state().stars + '</b>' : '');
+    }
+
+    // after a game: the star won, the stars held, and a mascot that joined. A strip that does not stand in the way
+    var strip = null;
+    function noStrip() {
+      if (strip) strip.remove();
+      strip = null;
+    }
+    app.on('finished', function (news) {
+      if (!on()) return;
+      var got = R.finish(storage(), set, news.place);
+      if (!got.gained) return;
+      noStrip();
+      strip = app.el('div', 'rewards-strip frame-window', document.body);
+      strip.setAttribute('role', 'status');
+      var line = app.el('p', 'starline', strip);
+      app.el('span', '', line).textContent = '+' + got.gained + ' ';
+      app.el('i', '', line).innerHTML = STAR;
+      app.el('span', 'total', line).textContent = got.stars;
+      var m = got.mascot && app.world().mascots.filter(function (x) { return x.place === news.place; })[0];
+      if (m) {
+        var who = app.el('div', 'joined', strip);
+        app.el('span', 'who', who).innerHTML = m.figure();
+        app.el('b', '', who, 'New friend!');
+        var f = app.fx('confetti'); if (f) f.rain(70);
+      }
+      badge();
+    });
+
+    app.on('screen', function (news) {
+      if (news.screen !== 'matchEnd') noStrip();
+      close();
+      badge();
+    });
+    app.on('places', function () {
+      if (on()) app.placesNote(STAR + '<b>' + state().stars + '</b>');
+    });
+
+    badge();
+  });
+})();

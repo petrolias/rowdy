@@ -75,7 +75,7 @@
     var x = closeX(card, title);
     // two sections: one neighbour for every brick, then the other neighbours
     var grids = {}, chosen = null;
-    ['brick', 'other'].forEach(function (g) {
+    ['brick', 'other', 'mascot'].forEach(function (g) {
       grids[g] = el('div', 'faces live', card);
       grids[g].setAttribute('data-group', g);
     });
@@ -86,9 +86,10 @@
       var pic = el('span', 'face', b);
       pic.innerHTML = Cast.portrait(c.id, c.id === settings.cast[seat] ? 'happy' : 'idle');
       b.style.setProperty('--i', i);
+      var lock = lockOf('friend', c.id);
       // it perks up when you point at it
       b.addEventListener('pointerenter', function (e) {
-        if (chosen || e.pointerType !== 'mouse') return;
+        if (chosen || lock || e.pointerType !== 'mouse') return;
         pic.innerHTML = Cast.portrait(c.id, 'happy');
         pic.classList.add('peek');
       });
@@ -101,8 +102,10 @@
       var other = settings.cast.indexOf(c.id);
       if (other === seat) { b.classList.add('mine'); b.setAttribute('aria-pressed', 'true'); focus = b; }
       else if (other >= 0 && other < settings.players) el('small', '', b, 'Player ' + (other + 1));
+      if (lock) lock.dress(b, pic);
       b.addEventListener('click', function () {
         if (chosen) { chosen(); return; }               // a second tap does not wait for the show
+        if (lock) { lock.tap(); return; }
         var mine = settings.cast[seat], at = settings.cast.indexOf(c.id);
         if (at >= 0) settings.cast[at] = mine;          // somebody has it: swap
         settings.cast[seat] = c.id;
@@ -114,8 +117,7 @@
           closeSheet();
           land(seat);
         };
-        grids.brick.classList.add('chosen');
-        grids.other.classList.add('chosen');
+        Object.keys(grids).forEach(function (g) { grids[g].classList.add('chosen'); });
         b.classList.add('star', 'mine');
         if (focus && focus !== b) focus.classList.remove('mine');
         perform(pic, c.id, chosen);

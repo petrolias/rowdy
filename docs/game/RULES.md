@@ -82,9 +82,17 @@ The album is part of the game. It is a card on Home, shaped like a book, with th
 - **Who collects:** the computer collects nothing. In Link Play each device collects its own. A game left before the end counts only what the road reached.
 - **A win** is celebrated with a card that says what was won and why, confetti and balloons.
 - **Seeing it:** where the theme is chosen, a won one has a check mark and one still to be won has an empty dashed frame. A sticker still missing says how to win it. A special place can wear a sign; none does now.
-- **Nothing to lose:** no streaks, no luck, no dates, nothing locked, nothing to buy. It stays on the device.
+- **Nothing to lose:** no streaks, no luck, no dates, the album locks nothing (see "Hidden worlds and friends" below), nothing to buy. It stays on the device.
 
 The numbers (games for each step, how near is near) and the special places are settings of the module ([album.json](../../src/modules/album/README.md#albumjson)). How it is built: [its README](../../src/modules/album/README.md).
+
+### Hidden worlds and friends
+Some places and characters are won by playing.
+- **Stars:** each finished game gives 1 star, win or lose. The stars show on the button that plays and over the places.
+- **Hidden worlds:** 12 worlds and every country but Greece, Cyprus, France, Italy, Spain, Germany, the United Kingdom, Portugal and the Netherlands start hidden, as shadows with a price. The country of the device language starts open too. A world costs 10 stars, a country 3; the child chooses which.
+- **Mascots:** every world that is not a country has its mascot as a character, a shadow below the others. 5 finished games in that world reveal it. A hidden world is opened first.
+- **What was played stays:** a world already played before this stays open. The characters of before stay open. "Surprise" only visits open places.
+- **Nothing to buy:** stars are never sold. It stays on the device. The numbers and lists are [settings](../../src/modules/rewards/README.md).
 
 ## 6. How a game starts
 Home has big picture cards, the ways to play and, with them, the album (a card shaped like a book), then Tutorial, and three picture buttons: the trophy (Best scores), a wrench (Settings) and a speech bubble (Info).

@@ -41,7 +41,7 @@
   function progress(host, parent, games, words) {
     var s = A.step(games);
     if (!s.next) return;
-    var box = host.el('span', 'album-progress', parent), track = host.el('span', 'track', box);
+    var box = host.el('span', 'album-progress', parent), track = host.el('span', 'meter', box);
     host.el('i', '', track).style.width = games / s.next.games * 100 + '%';
     host.el('small', '', box, games + ' / ' + s.next.games);
     var prize = host.el('span', 'prize', box);
@@ -61,8 +61,8 @@
   // opt: { over, title, book, item, line, button, press }
   function show(host, opt) {
     close();
-    card = host.el('div', 'album-card', opt.over);
-    var box = host.el('div', 'album-box frame-window', card);
+    card = host.el('div', 'popcard album-card', opt.over);
+    var box = host.el('div', 'popbox album-box frame-window', card);
     box.setAttribute('role', 'dialog');
     host.popIn(box);
     if (opt.title) host.el('h2', '', box, opt.title);
@@ -104,8 +104,8 @@
   // one card for all that moved on and won nothing yet: how far each one is from its next step
   function closer(host, list) {
     close();
-    card = host.el('div', 'album-card', document.body);
-    var box = host.el('div', 'album-box frame-window', card);
+    card = host.el('div', 'popcard album-card', document.body);
+    var box = host.el('div', 'popbox album-box frame-window', card);
     box.setAttribute('role', 'dialog');
     host.popIn(box);
     host.el('h2', '', box, 'Getting closer!');

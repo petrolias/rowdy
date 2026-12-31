@@ -12,14 +12,14 @@ async function open(w, h, opts = {}) {
   page.on('console', m => { if (/error|warning/.test(m.type())) errs.push(m.text()); });
   page.on('pageerror', e => errs.push(e.message));
   await page.addInitScript(() => { window.__ROWDY_TEST__ = true; });
-  await page.goto(page_url); await page.waitForTimeout(120);
+  await page.goto(page_url + (opts.open ? '?demoAllOpen=true' : '')); await page.waitForTimeout(120);
   return { ctx, page, errs };
 }
 const shown = (page, id) => page.evaluate(i => !document.getElementById(i).hidden, id);
 const tune = page => page.evaluate(() => RowdyMusic.now());
 
 for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, true]].filter(([w]) => wanted(w))) {
-  const { ctx, page, errs } = await open(w, h, { touch });
+  const { ctx, page, errs } = await open(w, h, { touch, open: true }); // every place is visited here: none locked
   const ids = await page.evaluate(() => RowdyScenes.LIST.map(s => s.id));
   await page.click('#wayCpu'); await page.click('#next');
   for (const id of ids) {
@@ -83,7 +83,7 @@ if (wanted('match')) { // getting ready, the match and its music
   await ctx.close();
 }
 if (wanted('match')) { // people who ask for less motion
-  const { ctx, page, errs } = await open(1280, 720, { calm: true });
+  const { ctx, page, errs } = await open(1280, 720, { calm: true, open: true }); // castle is a hidden world
   await toCards(page, { place: 'castle' }); await page.waitForTimeout(80);
   ok(!(await shown(page, 'parade')), 'calm: no crossing pet');
   await choose(page, 'game', 'battle', 'click'); await page.click('#start'); await page.waitForTimeout(150);

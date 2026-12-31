@@ -197,8 +197,10 @@
     var tab = groups.filter(function (g) { return g.id === view.tab; })[0];
     grid.setAttribute('data-group', tab.id);
     placesOf(tab).forEach(function (s) {
-      var b = pick(grid, s.id, settings.theme === s.id, Scenes.picture(s.id), s.name, function () { choosePlace(s.id); });
+      var lock = lockOf('place', s.id);
+      var b = pick(grid, s.id, settings.theme === s.id, Scenes.picture(s.id), s.name, function () { if (lock) lock.tap(); else choosePlace(s.id); });
       b.setAttribute('data-place', s.id);
+      if (lock) lock.dress(b);
     });
     forward(box, 'next', 'Next', function () { go(2); });
     letterBar(box, grid, tab);

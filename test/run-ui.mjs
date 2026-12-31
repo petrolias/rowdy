@@ -11,7 +11,7 @@ const AT_ONCE = Number(process.env.UI_JOBS) || Math.max(4, availableParallelism(
 // About how many seconds each takes, so the parts get an equal share. A file not named here counts as 20.
 // qa-realtime runs alone while the other places wait, so it counts for more than its own seconds.
 const COST = { 'qa-realtime.mjs': 150, 'ui-welcome.mjs 1280': 40, 'ui-welcome.mjs 390': 40, 'ui-welcome.mjs 844': 40, 'ui-welcome.mjs match': 15, 'ui-lang.mjs': 65, 'qa-panels.mjs': 60, 'ui-e2e.mjs': 55, 'ui-screens.mjs': 45,
-  'ui-friends.mjs': 40, 'qa-nasty.mjs': 35, 'ui-album.mjs': 20, 'ui-pads.mjs': 20, 'ui-match.mjs': 15, 'ui-solo.mjs': 15, 'ui-tour.mjs': 12,
+  'ui-friends.mjs': 40, 'qa-nasty.mjs': 35, 'ui-album.mjs': 20, 'ui-rewards.mjs': 15, 'ui-pads.mjs': 20, 'ui-match.mjs': 15, 'ui-solo.mjs': 15, 'ui-tour.mjs': 12,
   'ui-plug.mjs': 10, 'qa-shots.mjs': 10, 'ui-skills.mjs': 6, 'ui-offline.mjs': 2, 'ui-layout.mjs': 1 };
 const cost = f => COST[f] ?? 20;
 // a long test that can run in parts: each part is its own job, with the part as its argument
