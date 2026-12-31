@@ -3,9 +3,9 @@
   /* ================= the menu ================= */
 
   // one button: a picture with a small word under it. on: true or false when it is chosen or switched on, or not.
-  // A switch that is off is crossed out; one choice among others (pick) is not
-  function tile(box, act, pic, word, fn, on, pick) {
-    var b = button('btn tile' + (on ? ' ink' : '') + (on === false && !pick ? ' off' : ''), box);
+  // The button keeps its colour; one that is off or not chosen is crossed out
+  function tile(box, act, pic, word, fn, on) {
+    var b = button('btn tile' + (on === false ? ' off' : ''), box);
     b.setAttribute('data-act', act);
     if (on !== undefined) b.setAttribute('aria-pressed', String(on));
     svg(b, pic);
@@ -48,7 +48,8 @@
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card settings';
-    closeX(card, picTitle(card, 'gear', 'Settings'));
+    closeX(card);
+    el('h2', 'sr', card, 'Settings').id = 'sheetTitle';
     menuTiles(card, renderSettings);
     (card.querySelector('[data-act="' + focusAt + '"]') || card.querySelector('.close-x')).focus({ preventScroll: true });
   }
@@ -79,7 +80,7 @@
     if (!session) { // the buttons of a running match are already built
       box = row();
       [['touch', 'touch', 'Touch screen'], ['keys', 'keyboard', 'Keyboard']].forEach(function (k) {
-        tile(box, 'kind' + k[0], icon(k[1], 36), k[2], function () { choose('kind', k[0]); }, settings.kind === k[0], true).setAttribute('data-kind', k[0]);
+        tile(box, 'kind' + k[0], icon(k[1], 36), k[2], function () { choose('kind', k[0]); }, settings.kind === k[0]).setAttribute('data-kind', k[0]);
       });
     }
     // a shared window and Link Play lay themselves out
@@ -88,7 +89,7 @@
       var wanted = solveLayout({ w: size.w, h: size.h, players: players, kind: now.kind, arr: settings.arr, safe: safeArea(), item: now.skills !== false && now.goodies !== false, long: longSide() }).wanted;
       box = row();
       [['row', 'layoutRow', 'Side by side'], ['facing', 'layoutFacing', 'Face to face'], ['grid', 'layoutGrid', 'Two rows']].forEach(function (a) {
-        tile(box, 'arr' + a[0], icon(a[1], 36), a[2], function () { choose('arr', a[0]); }, wanted === a[0], true).setAttribute('data-arr', a[0]);
+        tile(box, 'arr' + a[0], icon(a[1], 36), a[2], function () { choose('arr', a[0]); }, wanted === a[0]).setAttribute('data-arr', a[0]);
       });
     }
     if (now.kind === 'touch') {
@@ -102,7 +103,7 @@
           saveSettings();
           if (session) relayout();
           renderControls('lefty' + p);
-        }, left, true);
+        }, left);
         b.setAttribute('data-lefty', p);
         ariaLabel(b, who(p) + ' is left-handed');
       })(i);

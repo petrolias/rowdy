@@ -129,9 +129,9 @@
   min-width: 0; min-height: 80px; padding: 4px 2px; font-size: 13px; line-height: 1.1;
 }
 .btn.tile b { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-/* switched off: the picture is crossed out */
+/* off or not chosen: the picture is crossed out */
 .btn.tile.off::after {
-  content: ""; position: absolute; left: calc(50% - 30px); top: 26px; width: 60px; height: 5px;
+  content: ""; position: absolute; left: calc(50% - 23px); top: 25px; width: 46px; height: 5px;
   background: var(--button-ink); border: 2px solid var(--button); border-radius: 4px; transform: rotate(-45deg);
 }
 .btn.tile[data-lefty] { flex-basis: 44%; }
@@ -142,7 +142,7 @@
 @media (max-height: 640px) {
   .tiles { gap: 8px; margin-top: 8px; }
   .btn.tile { min-height: 58px; font-size: 12px; }
-  .btn.tile.off::after { top: 18px; }
+  .btn.tile.off::after { top: 19px; }
   .tiles.top3 .btn.play { min-height: 58px; }
 }
 @media (max-height: 520px) {
@@ -157,7 +157,7 @@
   .btn.tile { min-height: 50px; gap: 1px; }
   .btn.tile svg { width: 28px; height: 28px; }
   .btn.tile.play svg { width: 40px; height: 40px; }
-  .btn.tile.off::after { top: 14px; }
+  .btn.tile.off::after { left: calc(50% - 18px); top: 15px; width: 36px; }
 }
 .troupe { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
 .performer { min-width: 0; min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer; }
