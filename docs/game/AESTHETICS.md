@@ -28,6 +28,9 @@ Where the X, back and next are, and how choices look: [CARDS](CARDS.md).
 
 **On the stage** the theme must stay recognisable in every layout: names and scores stand directly on it, each letter with a thin hard edge and no panel behind. Yellow behind a word means "something just happened" and goes away.
 
+## The title
+On Home, "Rowdy Bricks" is written one letter to a tilted brick, in flat colours, with Yiayia sitting on the last one.
+
 ## A theme is a small world
 How artists make a new one: `docs/game/THEMES.md`.
 
