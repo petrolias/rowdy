@@ -27,6 +27,9 @@ All flags, each with its link: [FLAGS](docs/tech/FLAGS.md).
 | File | For |
 |---|---|
 | [docs/game/RULES.md](docs/game/RULES.md) | how the game is played; the source of truth |
+| [docs/FEATURES.md](docs/FEATURES.md) | what the app can do |
+| [docs/game/CARDS.md](docs/game/CARDS.md) | where X, back and next are; how choices look |
+| [.github/workflows/README.md](.github/workflows/README.md) | what runs on GitHub |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | start here if you are new |
 | [AGENTS.md](AGENTS.md) | how AI agents write code here |
 | [docs/tech/ARCHITECTURE.md](docs/tech/ARCHITECTURE.md) | the parts, diagrams, where things go |

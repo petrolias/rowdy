@@ -2,6 +2,10 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.30.1
+- Back is an arrow only, on the pages before a game and on a Tutorial card. A Tutorial card goes back with the round button on its top right corner. The Controls page no longer shows a controller picture on top.
+- Documents: new `docs/game/CARDS.md` (rules all cards share), `docs/FEATURES.md` and `.github/workflows/README.md`; `AGENTS.md` lists one document per subject and says the owner is told before what one says changes. Stale lines in `THEMES.md`, `INVENTORY.md` and `deploy.md` are fixed.
+
 ## 4.30.0
 - Settings and the pause are now the same menu of big picture buttons: sound, music, shadow, controls and language. The pause also has a big play button, Again and Home. Everything about controls has its own page. The next two pieces are always shown, and there are no more switches for skills, funny scenes or full screen. A button that is off or not chosen is crossed out. On every card the X and the back arrow are a round button half outside the top right corner.
 

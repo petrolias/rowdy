@@ -1,0 +1,31 @@
+# GitHub Actions
+
+What runs on GitHub. The rules these actions must keep are in [deploy.md](../../docs/agents/deploy.md#rules-for-the-github-actions) and are checked by `test/workflows.test.mjs`.
+When an action is added, changed or removed, this page changes in the same pull request.
+
+| File | Runs | What it does | Changes |
+|---|---|---|---|
+| `check.yml` | every pull request; every push to `main` | shape of the pull request, house rules, rule tests, build; screen tests; then the release | on `main` only: version, changelog, release log, tag |
+| `beta-publish.yml` | by hand | copies one branch onto `beta` or `beta-tassosk`; Cloudflare builds it at that beta address | only those two branches |
+| `rollback.yml` | by hand | with no tag it lists the versions; with a tag it puts that version on the live page | the live page, nothing in git |
+| `android-apk.yml` | by hand | builds a debug APK, keeps it as a download and as a prerelease | a GitHub release and its tag |
+
+## The jobs of `check.yml`
+| Job | When |
+|---|---|
+| `shape` | only when the title or description of a pull request is edited |
+| `check` | every pull request and `main` |
+| `screens` (4 parts) | pull requests that are not drafts, and only if a changed file can change the screen (`tools/screens-needed.mjs`) |
+| `release` | on `main`, after `check` is green ([versions](../../docs/WORKFLOW.md#versions)) |
+
+## Secrets
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, set by the owner, used by `rollback.yml`.
+
+## The rest of the infrastructure
+| What | Where |
+|---|---|
+| Publishing, beta and preview addresses (Cloudflare builds them by itself, not GitHub) | [deploy.md](../../docs/agents/deploy.md) |
+| The Cloudflare Worker and the relay for Link Play | [wrangler.jsonc](../../wrangler.jsonc), `server/` |
+| How the page is built | [build.mjs](../../build.mjs), `src/files.mjs` |
+| Checks on your computer before a commit or push | `.githooks/` |
+| Android shell | `platforms-extra/android/` (its `README.md`) |

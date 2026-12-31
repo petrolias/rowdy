@@ -104,7 +104,7 @@ These rules are written here and checked by `test/workflows.test.mjs`, which run
 - The actions read the branch and the tag from their inputs through environment variables, never by putting them straight into a command.
 
 ## Android APK by hand (after #127)
-Status: the workflow `android-apk` is on the working branch. It is run by hand, from its branch.
+The workflow `android-apk` is run by hand, from the branch you choose.
 1. On GitHub, open Actions, choose android-apk, press Run workflow.
 2. When the run is green, open it and download the APK from Artifacts.
 3. Copy it to the phone and install it. Android asks to allow installs from this source.

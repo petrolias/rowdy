@@ -38,19 +38,27 @@ Every pushed branch gets its own Cloudflare preview link, and Cloudflare writes 
 
 Each collaborator has their own beta branch, `beta-<github-username>`, with its own Cloudflare address, and publishes tests only there; `beta` itself is the owner's. Work for `main` goes through a `feature/...` or `fix/...` branch and a pull request, where everyone may add.
 
-| Your task | Read first |
+## Subjects: one place each
+These files say how things are today, and agents follow them. **The owner is told before what one of them says changes:** if he did not ask for the change himself, say what would change and wait for his yes. The same pull request updates the file, and says under "What changes for the player" or "Still doubtful" which rule changed.
+
+| Subject, or your task | Read first |
 |---|---|
-| add a character, theme, skill, game or language | [src](src/README.md) |
-| check a change | [TESTING](docs/tech/TESTING.md) |
-| publish | [deploy](docs/agents/deploy.md) |
-| a flag (`feature...` or `demo...`) | [FLAGS](docs/tech/FLAGS.md) |
-| a part beside the game (the sticker album, a new one) | [modules](src/modules/README.md), then the module's `README.md` and `RULES.md` |
-| change what the game does | [RULES](docs/game/RULES.md) |
-| anything about joining or playing from two or more devices | [connect](docs/agents/connect.md) |
+| what the app can do | [FEATURES](docs/FEATURES.md) |
+| game rules: change what the game does | [RULES](docs/game/RULES.md) |
+| cards and buttons: where X, back and next are, carousels | [CARDS](docs/game/CARDS.md) |
 | anything that is seen or heard | [AESTHETICS](docs/game/AESTHETICS.md) |
+| effects (confetti, balloons, ...) | [effects](src/effects/README.md) |
+| assets: whose every name, tune, font and picture is | [INVENTORY](docs/tech/INVENTORY.md) |
+| add a character, theme, skill, game or language | [src](src/README.md) |
 | a new theme, country or party | [THEMES](docs/game/THEMES.md) |
-| find where code belongs | [ARCHITECTURE](docs/tech/ARCHITECTURE.md) |
+| a part beside the game (the sticker album, a new one) | [modules](src/modules/README.md), then the module's `README.md` and `RULES.md` |
+| code architecture: find where code belongs | [ARCHITECTURE](docs/tech/ARCHITECTURE.md) |
 | the contract between rules and screens | [ENGINE_API](docs/tech/ENGINE_API.md) |
+| anything about joining or playing from two or more devices | [connect](docs/agents/connect.md) |
+| tests: check a change | [TESTING](docs/tech/TESTING.md) |
+| a flag (`feature...` or `demo...`) | [FLAGS](docs/tech/FLAGS.md) |
+| infrastructure: publish, beta, roll back | [deploy](docs/agents/deploy.md) |
+| GitHub Actions | [workflows](.github/workflows/README.md) |
 | a portal, a store, a device, or anything sold | [PLATFORMS](docs/tech/PLATFORMS.md) |
 | plan a task, branches, issues, pull requests, releases, helpers | [WORKFLOW](docs/WORKFLOW.md) |
 

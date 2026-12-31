@@ -29,15 +29,6 @@
     ariaLabel(lang, 'Language');
   }
 
-  // a heading that is a picture; a screen reader hears the word
-  function picTitle(card, name, word) {
-    var h = el('h2', 'pic', card);
-    h.id = 'sheetTitle';
-    svg(h, icon(name, 34));
-    el('span', 'sr', h, word);
-    return h;
-  }
-
   // focusAt: the sheet we are coming back from
   function openSettings(focusAt) {
     openSheet({ type: 'settings', opener: $('openSettings') });
@@ -67,7 +58,8 @@
     var players = session ? now.players : playersShown();
     card.textContent = '';
     card.className = 'card settings controls';
-    var x = closeX(card, picTitle(card, 'pad', 'Controls'));
+    var x = closeX(card);
+    el('h2', 'sr', card, 'Controls').id = 'sheetTitle';
     function row() { return el('div', 'tiles', card); }
     function choose(key, value) { // the running match has its own copy of the settings
       settings[key] = value;
