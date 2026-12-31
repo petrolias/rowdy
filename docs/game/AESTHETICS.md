@@ -43,6 +43,8 @@ Each has a personality in one sentence (top of its file) and one signature move 
 
 ## Movement
 - Movement answers something: a tap, a cleared row, a skill, a win. While playing, only the living things breathe.
+- The window behind the blocks is plain: the two board colours, no picture.
+- A piece that lands squashes for a moment. A dropped one also kicks up two puffs of dust and nudges the pile.
 - The character by a window smiles after 3 or more rows and frowns when junk lands, for a moment.
 - Squash and stretch from the feet, quick start, soft end, 0.2 to 0.6 seconds. Never flashing.
 - With "reduce motion" nothing moves and nothing is lost.
