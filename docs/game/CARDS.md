@@ -37,6 +37,7 @@ The cards of the games and the blocks. How to set them (`cards.json`, styles): [
 | Size | a touch target is at least 44px, arrows are 48px, cards much bigger |
 | Motion | short; with "reduce motion" on the device, no tilt and no animation |
 | Ways to choose | tap, swipe, the arrows, the left and right keys |
+| Carousel arrows | at the middle of the card; higher only when the middle card holds bars, so they do not cover them |
 | Controls on a card | under the picture and name; they work only on the middle card, and sliding on them does not turn the carousel |
 | Choosing | only marks. The games are explained in Tutorial only |
 | Skills | each game card shows the skills it can hand out with the chosen blocks |

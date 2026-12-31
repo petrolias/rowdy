@@ -274,7 +274,7 @@
 .pick.holds { gap: 6px; }
 /* wider, so every number is a big enough target (44px); the arrows move up, off the bars */
 .carousel .pick.holds { width: min(82%, 320px); padding-inline: 6px; }
-.carousel:has(.holds [aria-pressed=true]) .arrow { top: 25%; }
+.carousel:has(.holds .pickface[aria-pressed=true]) .arrow { top: 25%; }
 .carousel .pick.holds .pic > svg { max-height: 12vh; }
 .pick.holds .pickface {
   display: flex; flex-direction: column; align-items: center; gap: inherit; width: 100%; min-height: 48px; padding: 0;
