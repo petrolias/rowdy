@@ -1,7 +1,7 @@
 // The sticker album in the page: the shelf, a finished game that wins stickers, and the books after it.
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { chromium, open, root, startSaved } from './ui-lib.mjs';
+import { chromium, open, root, startSaved, pickWay } from './ui-lib.mjs';
 import { addDummies } from './plug/copy.mjs';
 
 let passed = 0, failed = 0;
@@ -143,7 +143,7 @@ for (const [asked, least, most] of [['', 0, 0], ['?demoAlbumHalf=true', 10, 20],
 // where a theme is chosen, a won one wears a check mark, the others an empty frame
 {
   const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(root, 'build/index.html')).href + '?demoAlbumHalf=true', keepCards: true });
-  await page.locator('#waySolo').click();
+  await pickWay(page, '#waySolo');
   if (await page.locator('#next').isVisible()) await page.locator('#next').click();
   await page.locator('[data-tab="animals"], [data-tab]').first().click();
   const marked = await page.locator('.places [data-place].album-has').count(), all = await page.locator('.places [data-place]').count();

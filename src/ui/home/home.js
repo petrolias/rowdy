@@ -46,8 +46,10 @@
 
   // drawn again when somebody changes their character
   function drawWays() {
+    var sitter = document.querySelector('#home .brick-title .sit');
+    if (sitter && Cast) sitter.innerHTML = Cast.portrait('yiayia', 'happy');
     function art(id, html) { $(id).querySelector('.art').innerHTML = html; }
-    art('waySolo', head(0) + '<span class="go">' + homeSvg('0 0 48 48', PLAY) + '</span>'); // no word on this card: the button says "play"
+    art('waySolo', '<span class="go">' + homeSvg('0 0 48 48', PLAY) + '</span>'); // no word on this card: the button says "play"
     art('wayCpu', head(0) + '<em>VS</em><span class="head">' + homeSvg('0 0 80 80', ROBOT) + '</span>');
     art('wayParty', head(0) + head(1) + head(2) + head(3));
     art('openFriends', '<span class="waves">' + homeSvg('0 0 48 30', WAVES) + '</span>' + head(1) + head(2));

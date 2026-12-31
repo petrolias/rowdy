@@ -1,6 +1,6 @@
 // The theme's pet and the start: the crossing pet, the confetti before a match, company in a waiting window, and the music.
 // node test/ui-welcome.mjs: all of it. With 1280, 390, 844 or match: that part only (run-ui.mjs runs them side by side).
-import { chromium, page_url, toCards, choose } from './ui-lib.mjs';
+import { chromium, page_url, toCards, choose, pickWay } from './ui-lib.mjs';
 let pass = 0, fail = 0;
 const ok = (v, what) => { if (v) pass++; else { fail++; console.log('FAIL', what); } };
 const only = process.argv[2], wanted = part => !only || only === String(part);
@@ -21,7 +21,7 @@ const tune = page => page.evaluate(() => RowdyMusic.now());
 for (const [w, h, touch] of [[1280, 720, false], [390, 780, true], [844, 390, true]].filter(([w]) => wanted(w))) {
   const { ctx, page, errs } = await open(w, h, { touch, open: true }); // every place is visited here: none locked
   const ids = await page.evaluate(() => RowdyScenes.LIST.map(s => s.id));
-  await page.click('#wayCpu'); await page.click('#next');
+  await pickWay(page, '#wayCpu'); await page.click('#next');
   for (const id of ids) {
     const group = await page.evaluate(i => RowdyScenes.LIST.find(s => s.id === i).group, id);
     await page.click(`[data-tab="${group}"]`);

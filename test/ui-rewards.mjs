@@ -1,5 +1,5 @@
 // Hidden worlds and mascots in the page: what is locked, the star a game gives, opening a world, a mascot joining.
-import { chromium, open, page_url, startSaved } from './ui-lib.mjs';
+import { chromium, open, page_url, pickWay, startSaved } from './ui-lib.mjs';
 
 let passed = 0, failed = 0;
 const ok = (what, yes) => { if (yes) passed++; else { failed++; console.log('FAIL ' + what); } };
@@ -10,7 +10,7 @@ const finish = page => page.evaluate(() => {
   for (let i = 0; i < 20000 && r.state().screen === 'play'; i++) r.tick(1);
 });
 const toPlaces = async page => {
-  await page.locator('#waySolo').click();
+  await pickWay(page, '#waySolo');
   if (await page.locator('#next').isVisible()) await page.locator('#next').click();
 };
 const shot = async (page, name) => { if (process.env.SHOTS) { await page.waitForTimeout(500); await page.screenshot({ path: process.env.SHOTS + '/' + name + '.png' }); } };
@@ -59,7 +59,7 @@ const shot = async (page, name) => { if (process.env.SHOTS) { await page.waitFor
     localStorage.setItem('rowdy.rewards', JSON.stringify({ stars: 0, open: [], plays: { city: 4 } }));
   });
   await page.reload();
-  await page.locator('#waySolo').click();
+  await pickWay(page, '#waySolo');
   await page.locator('.who-card').first().click();
   await page.locator('.face-pick[data-id="pet-city"]').waitFor();
   ok('the mascot is a shadow', await page.locator('.face-pick[data-id="pet-city"].locked').count() === 1);
@@ -73,7 +73,7 @@ const shot = async (page, name) => { if (process.env.SHOTS) { await page.waitFor
   ok('a star and the mascot after the game', /\+1/.test(await page.locator('.rewards-strip').textContent()) && await page.locator('.rewards-strip .joined').count() === 1);
   await shot(page, 'joined');
   await page.reload();
-  await page.locator('#waySolo').click();
+  await pickWay(page, '#waySolo');
   await page.locator('.who-card').first().click();
   ok('now it is one of the characters', await page.locator('.face-pick[data-id="pet-city"].locked').count() === 0);
   await page.locator('.face-pick[data-id="pet-city"]').click();

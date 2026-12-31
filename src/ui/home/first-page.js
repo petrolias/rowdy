@@ -25,12 +25,13 @@
     view.tab = null;
     view.key = '';
     if (Music && step < 0) Music.stop();
+    if (step < 0) restartHome();
     renderSetup();
     $('setup').scrollTop = 0;
     // the place chosen last time is on screen, however long the list
     var place = step === 1 && $('step').querySelector('.pick[data-place][aria-pressed=true]');
     if (place) place.scrollIntoView({ block: 'nearest' });
-    var mark = step < 0 ? $(wayButton()) : $('step').querySelector('.forward'); // Enter goes on with what is marked
+    var mark = step < 0 ? $('home').querySelector('[data-middle]') || $(wayButton()) : $('step').querySelector('.forward'); // Enter goes on with what is marked
     if (mark) mark.focus({ preventScroll: true });
   }
 
@@ -64,6 +65,7 @@
     saveSettings();
     view.step = -1;
     view.key = '';
+    restartHome();
     startMatch();
   }
 
@@ -99,7 +101,16 @@
     $('openSettings').addEventListener('click', function () { Sound.unlock(); openSettings(); });
     $('openInfo').addEventListener('click', function () { Sound.unlock(); openInfo(this); });
     $('facade').addEventListener('click', wake);
+    arrangeHome();
+    window.addEventListener('resize', arrangeHome);
+    setInterval(stir, 2600);
     $('step').addEventListener('change', onSeatOption);
+    // nor may the second tap of a double click, when the first one brought another card under the finger
+    var tappedAt;
+    $('setup').addEventListener('click', function (e) {
+      if (e.detail > 1 && view.step !== tappedAt) { e.stopPropagation(); e.preventDefault(); }
+      else if (e.detail <= 1) tappedAt = view.step;
+    }, true);
     // a held key must not run through every card
     $('setup').addEventListener('keydown', function (e) { if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(); });
     window.addEventListener('keydown', function (e) {
@@ -118,6 +129,7 @@
       if (changed('facade', look)) $('facade').innerHTML = Art.facade(settings.players);
       if (changed('ways', settings.cast.join())) drawWays();
       drawAgain();
+      arrangeHome(); // Play again may have come or gone
     } else renderCard();
     renderTools();
   }

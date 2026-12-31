@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { transformSync } from 'esbuild';
 import { scripts, page, styles, platforms, worker, modules } from './src/files.mjs';
+import { checkHome } from './tools/check-home.mjs';
 import numbers from './src/balance/read.js';
 // NO_MINIFY=1 node build.mjs keeps the readable source for debugging
 const minify = !process.env.NO_MINIFY;
@@ -15,9 +16,10 @@ if (!platforms.includes(`platforms/${target}.js`)) throw new Error('unknown targ
 const platform = globalThis.RowdyPlatform;
 let html = read('shell.html');
 const css = squeezeCss(styles.map(read).join('\n'));
-// JSON files are data: each goes into the page as the value of one global. Only balance.json has comments.
+// JSON files are data: each goes into the page as the value of one global. balance.json and home.json have comments.
 const global = (name, parse) => s => `globalThis.${name} = ${JSON.stringify(parse(s))};`;
-const data = { 'balance/balance.json': global('RowdyBalance', numbers.parse), 'blocks/blocks.json': global('RowdyBlocks', JSON.parse), 'ui/cards/cards.json': global('RowdyCards', JSON.parse) };
+const data = { 'balance/balance.json': global('RowdyBalance', numbers.parse), 'blocks/blocks.json': global('RowdyBlocks', JSON.parse), 'ui/cards/cards.json': global('RowdyCards', JSON.parse),
+  'ui/home/home.json': global('RowdyHome', s => checkHome(numbers.parse(s))) };
 // the settings of a module: modules/<name>/<file>.json, one entry of RowdyConfig
 for (const m of modules.filter(m => m.config)) data[m.dir + '/' + m.config] = s => `(globalThis.RowdyConfig = globalThis.RowdyConfig || {})[${JSON.stringify(m.dir.split('/')[1])}] = ${JSON.stringify(JSON.parse(s))};`;
 // words.json of a skill, mode or mechanic: its lines go into the language packs

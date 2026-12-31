@@ -40,8 +40,10 @@
       homeCard: function (opt) {
         var card = button('way extra ' + opt.className);
         card.id = opt.id;
+        card.setAttribute('data-home', name); // home.json places it by this name
         var parts = { button: card, art: el('span', 'art', card), title: el('b', '', card), note: el('small', '', card) };
-        document.querySelector('#home .ways').appendChild(card);
+        $('home').appendChild(card);
+        arrangeHome();
         card.addEventListener('click', function () { Sound.unlock(); opt.press(card); });
         return parts;
       },

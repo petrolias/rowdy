@@ -2,6 +2,14 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.34.0
+- "Rowdy Bricks" is written in brick letters, with Yiayia on the last one.
+- The street with the windows is always there, on a phone too; its shutters close and open by themselves on different characters.
+- The Solo card is one big play button.
+- On a phone, "Play again", Solo, Vs Computer and Party Play are one carousel with arrows, as where the game is chosen. "Play again" starts in the middle once there is a last match.
+- A double click on a card no longer goes two cards ahead.
+- The board has no faded pictures behind the bricks, and a brick that lands squashes a little and raises dust.
+
 ## 4.33.0
 - Playing alone, against the computer or on Link Play, the buttons stand where they stand when two people play on one screen, and the board is as big as the screen allows.
 - Upright phone: arrows and turns under the board; the others are small windows above the next pieces.

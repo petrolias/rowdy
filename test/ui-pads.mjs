@@ -1,5 +1,5 @@
 // Game controllers (a mocked navigator.getGamepads), and the funny scenes. node test/ui-pads.mjs
-import { chromium, open, inControls } from './ui-lib.mjs';
+import { chromium, open, inControls, pickWay } from './ui-lib.mjs';
 import { toCards } from './ui-lib.mjs';
 let bad = 0, good = 0;
 const ok = (v, what) => { if (v) good++; else { bad++; console.log('FAIL', what); } };
@@ -46,7 +46,7 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
   ok(!(await page.locator('#sheetCard .padpick').allTextContents()).join().includes('not connected'), 'both controllers are seen');
   for (let n = 0; n < 3; n++) await page.locator('#sheet [data-act=close]').click();
   await page.locator('#openSettings').blur();
-  await page.locator('#wayParty').click(); await page.locator('[data-players="2"]').click(); await page.locator('#back').click();
+  await pickWay(page, '#wayParty'); await page.locator('[data-players="2"]').click(); await page.locator('#back').click();
   await page.evaluate(() => window.__rowdy.manual(true));
   for (let i = 0; i < 4; i++) await o.tap(0, 9);
   ok((await o.st()).screen === 'countdown', 'Start walks the cards and begins: ' + (await o.st()).screen);
@@ -123,7 +123,7 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
   };
   const bind = (at) => page.locator(`[data-padbind="${at}"]`);
   const text = async (at) => (await bind(at).locator('b').textContent());
-  await page.locator('#wayParty').click(); await page.locator('[data-players="2"]').click(); await page.locator('#back').click();
+  await pickWay(page, '#wayParty'); await page.locator('[data-players="2"]').click(); await page.locator('#back').click();
   await o.plug(0, 1);
   await open_();
   await bind('0LEFT').click(); await o.tap(0, 4);

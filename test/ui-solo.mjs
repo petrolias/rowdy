@@ -1,5 +1,5 @@
 // One person against the computer, the Home button, the preview choice and the version line.
-import { chromium, open, toCards, setKind } from './ui-lib.mjs';
+import { chromium, open, toCards, setKind, midWay } from './ui-lib.mjs';
 import { readFileSync } from 'node:fs';
 const shots = process.argv[2], about = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
 let bad = 0, good = 0;
@@ -14,7 +14,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   ok((await page.locator('#about').textContent()) === `Version ${about.version}` && (await page.locator('.card.info').textContent()).includes(`Made by ${about.author}`), tag + ' version');
   await page.keyboard.press('Escape');
   await setKind(page, touch ? 'touch' : 'keys', 'evaluate');
-  await hit('#wayCpu');
+  await midWay(page, '#wayCpu'); await hit('#wayCpu');
   ok(await page.locator('.cpu-tag').count() === 1, tag + ' computer seat');
   ok(await page.locator('[data-cpu]').count() === 4 && await page.locator('input[name=easy]').count() === 1, tag + ' levels for the computer, easy only for you');
   await page.locator('[data-cpu=hard]').evaluate(e => e.click());
@@ -63,7 +63,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await tap('#openInfo');
   await page.keyboard.press('Escape'); // a finger has touched the page
   await setKind(page, 'touch', 'evaluate');
-  for (const sel of ['#waySolo', '#back']) await tap(sel);
+  for (const sel of ['#waySolo', '#back']) { if (sel === '#waySolo') await midWay(page, sel); await tap(sel); }
   await toCards(page, { game: 'solo' }); // the game card comes before the blocks
   await tap('#start');
   const box = await page.locator('.mod.p0 .awning').first().boundingBox().catch(() => null);
