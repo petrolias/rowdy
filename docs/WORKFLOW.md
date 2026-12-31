@@ -50,14 +50,14 @@ All of these, checked by `.github/workflows/check.yml` unless marked *(person)*:
 - `node tools/guard.mjs`: the house rules a machine can check;
 - a structural change ([AGENTS.md](../AGENTS.md)) changes at least one document in the same pull request;
 - `node --test`: the rules of the game;
-- the page builds, and the browser (screen) tests pass. They run on the pull request only, not again on `main`, and are skipped when only documents changed;
+- the page builds, and the browser (screen) tests pass. They run on the pull request, are skipped when only documents changed, and run again on `main` only if the merge gave other files than the tested ones;
 - `docs/game/RULES.md` changed too, if the rules changed *(person)*;
 - it looks right on a phone and follows `docs/game/AESTHETICS.md` *(person)*;
 - the owner has said it may go live *(person)*.
 
 ## Where the rules are enforced
 1. **On the computer**: `npm install` switches on `.githooks/`. Before a commit the guard runs; a push to `main` is refused.
-2. **On GitHub**: the `check` workflow runs on every pull request and on `main`. The screen tests run on the pull request only, in four parts on four machines. A draft runs only the quick `check`: the screen tests start when it is marked ready for review.
+2. **On GitHub**: the `check` workflow runs on every pull request and on `main`. The screen tests run on the pull request, in four parts on four machines. After the merge `main` tests again only if its files differ from the ones that passed on the pull request (for example `main` moved in between). A draft runs only the quick `check`: the screen tests start when it is marked ready for review.
 3. **On Cloudflare**: the build runs the guard and the rule tests first. If they fail, nothing goes live.
 
 GitHub rulesets and branch protection are not enforced on this private repository on the free plan (checked 2026-12-28: GitHub asks for a Team or Enterprise organization account, or a public repository). So the no-force-push, no-delete rule for `main` above is a rule for people and agents, not a GitHub block. If the plan ever allows it, add a ruleset for `main` with only restrict deletions and block force pushes — no required pull request, because the release robot commits the version directly to `main`.
@@ -65,7 +65,7 @@ GitHub rulesets and branch protection are not enforced on this private repositor
 ## Versions
 `MAJOR.MINOR.PATCH` in `package.json`, shown at the bottom of the home page. Nobody changes the version or `CHANGELOG.md` by hand, with one exception: a different game (a new major) is set by hand in its pull request, with its changelog entry, and the robot only tags it.
 
-After a pull request is merged and `check` on `main` is green, the `release` job of the same workflow does the rest by itself, as `github-actions[bot]`:
+After a pull request is merged and the checks on `main` are green (or its files were already tested), the `release` job of the same workflow does the rest by itself, as `github-actions[bot]`:
 
 1. A title that starts with `feat:` raises the middle number (`4.6.0` to `4.7.0`); any other title raises the last one (`4.6.0` to `4.6.1`). Documents only: no new version.
 2. It writes the `CHANGELOG.md` entry from the pull request's "What changes for the player", and a row in `RELEASES.md` with the version, the date and time (UTC) and the pull request (`tools/release.mjs`).

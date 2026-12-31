@@ -40,7 +40,7 @@ The test hook: `__rowdy.start(settings)` opens a match, `manual(true)` stops the
 - Phone checks run in the browser suite on each pull request, as part of the Screens job in `check.yml`. They do not run for documents only (`.md` and `docs/`), and a small change may run only some of them (above).
 - A real phone is not replaced by these checks: sound, two people touching at once and the feel of the game are checked by hand (see [deploy.md](../agents/deploy.md)).
 
-Browser tests need `playwright` with Chromium (`npm i --no-save playwright && npx playwright install chromium`). On GitHub they run on the pull request only, not again on `main`, in four parts on four machines (`node test/run-ui.mjs 1/4` to `4/4`).
+Browser tests need `playwright` with Chromium (`npm i --no-save playwright && npx playwright install chromium`). On GitHub they run on the pull request (and on `main` only for files that no pull request tested), in four parts on four machines (`node test/run-ui.mjs 1/4` to `4/4`).
 
 `tools/screens-needed.mjs` picks what runs. Translations (not English) run `ui-lang`, `ui-screens` and `ui-skills`; `server/` runs `ui-friends`; a change of screen tests runs those; documents and rules run none; anything else runs all. `UI_ONLY="ui-lang.mjs" node test/run-ui.mjs` runs only the named ones.
 
