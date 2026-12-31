@@ -62,7 +62,6 @@ RowdyLang.add('tr', 'Türkçe', {
   'Leave this match?': 'Maçtan çıkılsın mı?',
   'Left arrow': 'Sol ok',
   'Left': 'Sol',
-  'Left-handed': 'Solak',
   'Level': 'Seviye',
   'Lv': 'Sv.',
   'Make this window bigger or turn the screen.': 'Pencereyi büyüt ya da ekranı çevir.',

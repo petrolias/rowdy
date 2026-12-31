@@ -62,7 +62,6 @@ RowdyLang.add('ro', 'Română', {
   'Leave this match?': 'Ieși din meci?',
   'Left arrow': 'Săgeată stânga',
   'Left': 'Stânga',
-  'Left-handed': 'Pentru stângaci',
   'Level': 'Nivel',
   'Lv': 'Niv.',
   'Make this window bigger or turn the screen.': 'Mărește fereastra sau întoarce ecranul.',

@@ -62,7 +62,6 @@ RowdyLang.add('sv', 'Svenska', {
   'Leave this match?': 'Lämna matchen?',
   'Left arrow': 'Vänsterpil',
   'Left': 'Vänster',
-  'Left-handed': 'Vänsterhänt',
   'Level': 'Nivå',
   'Lv': 'Nv',
   'Make this window bigger or turn the screen.': 'Gör fönstret större eller vrid skärmen.',

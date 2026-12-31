@@ -62,7 +62,6 @@ RowdyLang.add('he', 'עברית', {
   'Leave this match?': 'לעזוב את המשחק?',
   'Left arrow': 'חץ שמאלה',
   'Left': 'שמאלה',
-  'Left-handed': 'שמאלי',
   'Level': 'שלב',
   'Lv': 'שלב',
   'Make this window bigger or turn the screen.': 'הגדילו את החלון או סובבו את המסך.',

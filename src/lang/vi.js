@@ -62,7 +62,6 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Leave this match?': 'Rời trận này?',
   'Left arrow': 'Mũi tên trái',
   'Left': 'Trái',
-  'Left-handed': 'Thuận tay trái',
   'Level': 'Cấp độ',
   'Lv': 'C.',
   'Make this window bigger or turn the screen.': 'Hãy phóng to cửa sổ hoặc xoay màn hình.',

@@ -62,7 +62,6 @@ RowdyLang.add('de', 'Deutsch', {
   'Leave this match?': 'Match verlassen?',
   'Left arrow': 'Pfeil links',
   'Left': 'Links',
-  'Left-handed': 'Linkshändig',
   'Level': 'Level',
   'Lv': 'Lv',
   'Make this window bigger or turn the screen.': 'Mach das Fenster größer oder dreh den Bildschirm.',

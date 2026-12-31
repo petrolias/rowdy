@@ -62,7 +62,6 @@ RowdyLang.add('no', 'Norsk', {
   'Leave this match?': 'Forlate kampen?',
   'Left arrow': 'Venstrepil',
   'Left': 'Venstre',
-  'Left-handed': 'Venstrehendt',
   'Level': 'Nivå',
   'Lv': 'Nv',
   'Make this window bigger or turn the screen.': 'Gjør vinduet større eller snu skjermen.',

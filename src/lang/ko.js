@@ -62,7 +62,6 @@ RowdyLang.add('ko', '한국어', {
   'Leave this match?': '이 경기를 나갈까요?',
   'Left arrow': '왼쪽 화살표',
   'Left': '왼쪽',
-  'Left-handed': '왼손잡이',
   'Level': '레벨',
   'Lv': 'Lv',
   'Make this window bigger or turn the screen.': '창을 키우거나 화면을 돌리세요.',

@@ -62,7 +62,6 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'Leave this match?': '要離開這場比賽嗎？',
   'Left arrow': '左方向鍵',
   'Left': '左',
-  'Left-handed': '左撇子',
   'Level': '關卡',
   'Lv': '級',
   'Make this window bigger or turn the screen.': '請放大視窗或旋轉螢幕。',

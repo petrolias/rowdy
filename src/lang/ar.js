@@ -62,7 +62,6 @@ RowdyLang.add('ar', 'العربية', {
   'Leave this match?': 'مغادرة المباراة؟',
   'Left arrow': 'السهم الأيسر',
   'Left': 'يسار',
-  'Left-handed': 'أعسر',
   'Level': 'المستوى',
   'Lv': 'مستوى',
   'Make this window bigger or turn the screen.': 'كبّر هذه النافذة أو أدر الشاشة.',

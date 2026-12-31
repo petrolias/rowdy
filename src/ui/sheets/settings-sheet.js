@@ -84,22 +84,6 @@
         tile(box, 'arr' + a[0], icon(a[1], 36), a[2], function () { choose('arr', a[0]); }, wanted === a[0]).setAttribute('data-arr', a[0]);
       });
     }
-    if (now.kind === 'touch') {
-      // a right-handed player turns with the right thumb: arrows on the left. Left-handed is the mirror of that
-      box = row();
-      for (var i = 0; i < players; i++) (function (p) {
-        var left = cleanPad(settings.pads && settings.pads[p]).side === 'right';
-        var b = tile(box, 'lefty' + p, Art.symbol(p, 36), 'Left-handed', function () {
-          settings.pads = [0, 1, 2, 3].map(function (i) { return cleanPad(settings.pads && settings.pads[i]); });
-          settings.pads[p].side = left ? 'left' : 'right';
-          saveSettings();
-          if (session) relayout();
-          renderControls('lefty' + p);
-        }, left);
-        b.setAttribute('data-lefty', p);
-        ariaLabel(b, who(p) + ' is left-handed');
-      })(i);
-    }
     box = row();
     if (now.kind === 'keys') tile(box, 'keys', icon('keyboard', 36), 'Keys', openKeysSheet);
     else tile(box, 'pads', icon('swapkeys', 36), 'Buttons', openPadsSheet);

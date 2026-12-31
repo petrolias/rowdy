@@ -62,7 +62,6 @@ RowdyLang.add('th', 'ไทย', {
   'Leave this match?': 'ออกจากแมตช์นี้?',
   'Left arrow': 'ลูกศรซ้าย',
   'Left': 'ซ้าย',
-  'Left-handed': 'ถนัดซ้าย',
   'Level': 'เลเวล',
   'Lv': 'Lv',
   'Make this window bigger or turn the screen.': 'ขยายหน้าต่างนี้หรือหมุนจอ',
