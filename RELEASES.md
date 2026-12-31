@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.30.0 | 2026-12-31 06:47 | v4.30.0 | #221 feat: one menu of pictures for Settings and pause |
 | 4.29.8 | 2026-12-30 20:43 | v4.29.8 | #214 Drawing: split art.js into one file per job |
 | 4.29.7 | 2026-12-30 20:25 | v4.29.7 | #213 Screens: one file owns the state (screen, pause, questions) |
 | 4.29.6 | 2026-12-30 20:07 | v4.29.6 | #212 Screens: folders by subject, the load order written in files.mjs |
