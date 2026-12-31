@@ -14,7 +14,6 @@
 .blocks-carousel .pick b { font-size: 17px; }
 .carousel .arrow {
   position: absolute; z-index: 3; top: 50%; margin-top: -26px; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; cursor: pointer; touch-action: manipulation;
-  background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 50%; box-shadow: 0 4px 0 var(--ink);
 }
 .carousel .arrow.prev { left: max(0px, calc(50% - var(--wide) * 1.05 - 24px)); }
 .carousel .arrow.next { right: max(0px, calc(50% - var(--wide) * 1.05 - 24px)); }

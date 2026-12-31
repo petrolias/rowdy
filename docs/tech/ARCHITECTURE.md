@@ -90,6 +90,7 @@ The screens reach the drawings only through `RowdyArt` (`drawing/art.js`). The f
 | add a character | `src/characters/<nn>-<name>/` | its `move.css` in the same folder, translate nothing |
 | change a screen | `src/ui/<subject>`, `src/styles` (a new file also goes in `page` of `src/files.mjs`) | a browser test |
 | change how choice cards look or move | `src/ui/cards/cards.json` (see its README) | `node test/ui-carousel.mjs` |
+| change the frame of cards, buttons or windows | `src/styles/01-frames.css` | screen tests |
 | add a language | `src/lang` | nothing, it is found by itself |
 
 `src/README.md` lists what each kind of file must contain. `docs/tech/ENGINE_API.md` is the contract between the rules and the screens.

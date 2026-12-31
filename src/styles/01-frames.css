@@ -1,0 +1,23 @@
+/* The frame of every card, button and window: line, corners and the flat shadow under it, written once.
+   Three variants. An element changes its variant's --line, --round or --lift, never the frame itself. */
+
+/* small: buttons and cards */
+.btn, .pick, .who-card, .face-pick, .slot, .ctl, .easy > span, .plate, .carousel .arrow {
+  --line: 3px; --round: 12px; --lift: 4px;
+  background: var(--button); color: var(--button-ink);
+}
+.btn, .easy > span { --round: 10px; }
+.ctl { --round: 14px; --lift: 5px; }
+.plate { --lift: 3px; }
+.carousel .arrow { --round: 50%; }
+
+/* big: the cards of Home; each has its own colour */
+.way, #playAgain { --line: 3px; --round: 18px; --lift: 6px; }
+#playAgain { --round: 16px; }
+
+/* window: sheets and pop-ups; a module puts .frame-window on its own */
+.card, .frame-window { --line: 4px; --round: 16px; --lift: 8px; background: var(--button); color: var(--button-ink); }
+
+.btn, .pick, .who-card, .face-pick, .slot, .ctl, .easy > span, .plate, .carousel .arrow, .way, #playAgain, .card, .frame-window {
+  border: var(--line) solid var(--ink); border-radius: var(--round); box-shadow: 0 var(--lift) 0 var(--ink);
+}

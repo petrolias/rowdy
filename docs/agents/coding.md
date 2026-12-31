@@ -18,7 +18,16 @@
 - One thing (a skill, a place, a character, a game, a card, a button) is one component: its drawing **and** its frame are written once and reused by every screen, so a change in one place applies everywhere.
 - A thing shown big here and small there is one component with named variants, written in the same place.
 - Before drawing or styling something, search for it. Never copy its markup or its styles into a second file.
-- The shared parts of the screens are in `src/ui/cards/parts.js` (page dots, back and next arrows). The dark outline colour is `RowdyInk` in scripts and `var(--bottle)` in styles (`--ink` changes with the place).
+- What is shared already, and where:
+
+| Part | Where |
+|---|---|
+| frame of a card, button or window (line, corners, shadow): small, big, window | `src/styles/01-frames.css`; a new one joins a variant there |
+| page dots, back and next arrows | `src/ui/cards/parts.js` |
+| title of a sheet, its X | `sheetTitle`, `closeX` in `src/ui/base/sheet.js` |
+| a neighbour: portrait, whole body | `RowdyCast.portrait`, `RowdyCast.whole` |
+| a place, a skill's icon, a block cell | `RowdyScenes.picture`, `RowdyArt.skill`, `RowdyGfx.piece` |
+| the dark outline colour | `RowdyInk` in scripts, `var(--bottle)` in styles (`--ink` changes with the place) |
 
 ## Code
 - Plain JavaScript, no framework, no runtime dependency. One page is built from `src/files.mjs`.
