@@ -14,7 +14,7 @@ It follows [AESTHETICS](../../../docs/game/AESTHETICS.md): flat paint, thick bot
 - **A sticker missing** is a dashed frame. Countries stay pale and grey, so a child can look at all of them. Pets and friends are only a shadow: something to guess.
 - **A new one** drops in big and settles, once.
 - **A frame** is flat bands of paint, never a gradient: plain gold, many colours, then gold with pink and turquoise and four white stars that grow and shrink (still with "reduce motion").
-- **What is next** is a bar, the count and a small picture of the prize; the cards also say it in words.
+- **What is next** is a bar and the count; the cards also say it in words.
 - **Motion** is 0.7 seconds, never flashing, none with "reduce motion".
 - No new drawings of pets, places or characters: the album shows the game's own, so a new theme or character is in it by itself.
 

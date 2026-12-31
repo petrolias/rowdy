@@ -74,7 +74,7 @@
           picture: function () { return Scenes.picture(s.id); }, pet: function () { return Scenes.pet(s.id); } };
       }),
       friends: (Cast ? Cast.LIST : []).filter(function (c) { return c.group !== 'mascot'; }).map(function (c) {
-        return { id: c.id, name: c.name, figure: function () { return Cast.whole(c.id, 'happy'); } };
+        return { id: c.id, name: c.name, group: c.group, figure: function () { return Cast.whole(c.id, 'happy'); } };
       }),
       // the mascot of a place, a character to play with
       mascots: (Cast ? Cast.LIST : []).filter(function (c) { return c.group === 'mascot'; }).map(function (c) {

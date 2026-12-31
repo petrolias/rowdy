@@ -44,3 +44,15 @@ test('broken or missing storage starts anew', () => {
   const closed = { getItem() { throw new Error('no'); }, setItem() { throw new Error('no'); } };
   assert.strictEqual(R.finish(closed, set, 'city').stars, 1);
 });
+
+test('the first group of characters is open, the others cost stars, and those played stay', () => {
+  const s = storage(), yiayia = { id: 'yiayia', group: 'other' };
+  assert.strictEqual(R.friendOpen(set, R.read(s, set), { id: 'moon', group: 'brick' }), true);
+  assert.strictEqual(R.friendOpen(set, R.read(s, set), yiayia), false);
+  for (let i = 0; i < set.price.friend; i++) R.finish(s, set, 'city');
+  assert.strictEqual(R.unlockFriend(s, set, yiayia), true);
+  assert.strictEqual(R.friendOpen(set, R.read(s, set), yiayia), true);
+  assert.strictEqual(R.read(s, set).stars, 0);
+  const old = storage({ 'rowdy.v1': JSON.stringify({ cast: ['robo'] }), 'rowdy.album': JSON.stringify({ have: { friends: ['gus'] } }) });
+  assert.deepStrictEqual(R.read(old, set).friends, ['gus', 'robo']);
+});

@@ -2,7 +2,7 @@
 .pick.locked .pic > svg, .pick.locked .pic > img { filter: grayscale(1) brightness(.3); }
 .face-pick.locked .face > svg { filter: brightness(0); opacity: .5; }
 .face-pick.locked > b { display: none; }
-.pick .price { display: inline-flex; align-items: center; gap: 3px; align-self: center; margin-top: 2px; padding: 0 7px; font-size: 13px; font-weight: 700; color: var(--bottle); background: #FFFFFF; border: 2px solid var(--bottle); border-radius: 12px; }
+.pick .price, .face-pick .price { display: inline-flex; align-items: center; gap: 3px; align-self: center; margin-top: 2px; padding: 0 7px; font-size: 13px; font-weight: 700; color: var(--bottle); background: #FFFFFF; border: 2px solid var(--bottle); border-radius: 12px; }
 .price > svg { width: 14px; height: 14px; }
 .starline { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 6px 0; font: 400 26px/1.2 var(--display); }
 .starline i, .starline i > svg { display: block; width: 28px; height: 28px; font-style: normal; }

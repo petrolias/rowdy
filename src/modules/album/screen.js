@@ -36,7 +36,7 @@
     if (s.next) host.el('p', 'need', parent, s.next.need.replace('{0}', s.next.games - games));
   }
 
-  // the way to the next step of a sticker: a bar, the count and a small picture of what comes. Nothing at the last step.
+  // the way to the next step of a sticker: a bar and the count. Nothing at the last step.
   // With words, what is needed is also said
   function progress(host, parent, games, words) {
     var s = A.step(games);
@@ -44,9 +44,6 @@
     var box = host.el('span', 'album-progress', parent), track = host.el('span', 'meter', box);
     host.el('i', '', track).style.width = games / s.next.games * 100 + '%';
     host.el('small', '', box, games + ' / ' + s.next.games);
-    var prize = host.el('span', 'prize', box);
-    if (s.next.frame) frame(host, prize, s.next.frame);
-    else prize.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">' + Art.button + '</svg>';
     if (words) need(host, parent, games);
   }
 

@@ -11,7 +11,7 @@
     function storage() {
       if (!app.flag('demoAllHidden') && !app.flag('demoStars')) return app.storage;
       if (!demo) {
-        var kept = JSON.stringify({ stars: app.flag('demoStars') ? set.demoStars : 0, open: [], plays: {} });
+        var kept = JSON.stringify({ stars: app.flag('demoStars') ? set.demoStars : 0, open: [], friends: [], plays: {} });
         demo = { getItem: function (k) { return k === R.KEY ? kept : null; }, setItem: function (k, v) { kept = v; } };
       }
       return demo;
@@ -56,25 +56,38 @@
       return pic;
     }
 
-    // a hidden world was tapped: its shadow, its price, and the button when the stars are enough
-    function tapPlace(place) {
-      var s = state(), cost = R.price(set, place);
-      var inner = card('Hidden world!');
-      picture(inner, place, true);
-      stars(inner, s.stars + ' / ' + cost);
-      meter(inner, s.stars, cost);
-      if (s.stars >= cost) button(inner, 'Open it!', 'ink', function () {
-        if (!R.unlock(storage(), set, place)) return;
+    // something with a price was tapped: its shadow, the stars held, and the button when they are enough.
+    // opt: { title, cost, show(inner, shadow), name, buy(), after() }
+    function offer(opt) {
+      var have = state().stars, inner = card(opt.title);
+      opt.show(inner, true);
+      stars(inner, have + ' / ' + opt.cost);
+      meter(inner, have, opt.cost);
+      if (have >= opt.cost) button(inner, 'Open it!', 'ink', function () {
+        if (!opt.buy()) return;
         app.sound('win');
         var done = card('It is open!');
-        picture(done, place);
-        app.el('b', 'name', done, place.name);
+        opt.show(done);
+        app.el('b', 'name', done, opt.name);
         var f = app.fx('confetti'); if (f) f.rain(90);
-        button(done, 'Got it', 'ink', function () { close(); app.redraw(); badge(); });
+        button(done, 'Got it', 'ink', function () { close(); opt.after(); badge(); });
       });
-      else app.el('p', 'line', inner, 'Stars left to open it: ' + (cost - s.stars));
+      else app.el('p', 'line', inner, 'Stars left to open it: ' + (opt.cost - have));
       button(inner, 'Got it', '', close);
       app.sound('tick');
+    }
+
+    function tapPlace(place) {
+      offer({ title: 'Hidden world!', cost: R.price(set, place), name: place.name, after: app.redraw,
+        show: function (inner, shadow) { picture(inner, place, shadow); },
+        buy: function () { return R.unlock(storage(), set, place); } });
+    }
+
+    // again() draws the choice of characters anew
+    function tapFriend(friend, again) {
+      offer({ title: 'Hidden friend!', cost: set.price.friend, name: friend.name, after: again,
+        show: function (inner, shadow) { app.el('div', 'who' + (shadow ? ' shadow' : ''), inner).innerHTML = friend.figure(); },
+        buy: function () { return R.unlockFriend(storage(), set, friend); } });
     }
 
     // a hidden mascot was tapped: where to play, and how far it is
@@ -107,6 +120,20 @@
             app.el('span', '', tag).textContent = R.price(set, place);
           },
           tap: function () { tapPlace(place); }
+        };
+      }
+      var friend = app.world().friends.filter(function (x) { return x.id === id; })[0];
+      if (friend) {
+        if (R.friendOpen(set, state(), friend)) return null;
+        return {
+          dress: function (node, face) {
+            node.classList.add('locked');
+            face.innerHTML = friend.figure();
+            var tag = app.el('span', 'price', node);
+            tag.innerHTML = STAR;
+            app.el('span', '', tag).textContent = set.price.friend;
+          },
+          tap: function (again) { tapFriend(friend, again); }
         };
       }
       var m = app.world().mascots.filter(function (x) { return x.id === id; })[0];

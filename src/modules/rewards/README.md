@@ -19,7 +19,8 @@ The mascot characters are made in `src/drawing/mascots.js` from the pet each the
 | Key | Says |
 |---|---|
 | `starsPerGame` | stars a finished game gives |
-| `price` | stars to open a `country` or a `world` |
+| `price` | stars to open a `country`, a `world` or a `friend` |
+| `openFriends` | the groups of characters that are always open |
 | `mascotGames` | finished games in a world that reveal its mascot |
 | `demoStars` | the stars of the flag `demoStars` |
 | `hiddenWorlds` | the worlds that start hidden (theme ids); move one in or out here |
@@ -28,7 +29,7 @@ The mascot characters are made in `src/drawing/mascots.js` from the pet each the
 | `kept` | the older keys read once, so nothing already played is taken away |
 
 ## What is kept
-`localStorage`, key `rowdy.rewards`: `{ "stars": n, "open": [place ids], "plays": { id: games } }`. It stays on the device.
+`localStorage`, key `rowdy.rewards`: `{ "stars": n, "open": [place ids], "friends": [character ids], "plays": { id: games } }`. It stays on the device.
 
 ## Flags
 `featureHiddenWorlds`, `demoAllOpen`, `demoAllHidden`, `demoStars`: [FLAGS](../../../docs/tech/FLAGS.md).

@@ -134,7 +134,7 @@
       if (lock) lock.dress(b, pic);
       b.addEventListener('click', function () {
         if (chosen) { chosen(); return; }               // a second tap does not wait for the show
-        if (lock) { lock.tap(); return; }
+        if (lock) { lock.tap(function () { closeSheet(); openPicker(seat, opener); }); return; }
         var mine = settings.cast[seat], at = settings.cast.indexOf(c.id);
         if (at >= 0) settings.cast[at] = mine;          // somebody has it: swap
         settings.cast[seat] = c.id;

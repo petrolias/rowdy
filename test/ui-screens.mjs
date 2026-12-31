@@ -141,7 +141,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 }
 
 { // keyboard: Enter all the way, Escape back, choices remembered
-  const { ctx, page, errs } = await open(b, 1280, 720);
+  const { ctx, page, errs } = await open(b, 1280, 720, { url: page_url + '?demoAllOpen=true' }); // any character may be chosen here
   await midWay(page, '#wayCpu'); await page.locator('#wayCpu').focus();
   for (let i = 0; i < 4; i++) await page.keyboard.press('Enter');
   const s = await state(page);

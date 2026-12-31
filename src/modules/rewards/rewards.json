@@ -1,6 +1,7 @@
 {
   "starsPerGame": 1,
-  "price": { "country": 3, "world": 10 },
+  "price": { "country": 3, "world": 10, "friend": 5 },
+  "openFriends": ["brick"],
   "mascotGames": 5,
   "demoStars": 30,
   "hiddenWorlds": [

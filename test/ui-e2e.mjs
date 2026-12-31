@@ -557,7 +557,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
 
 /* ---- people, places, tour, shadow, scores, old settings ---- */
 {
-  const { ctx, page, errs } = await open(b, 1280, 720);
+  const { ctx, page, errs } = await open(b, 1280, 720, { url: page_url + '?demoAllOpen=true' });
   await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ players: 2, kind: 'keys', mode: 'clock', rounds: 2, easy: [true, false, false, false], seating: 'side', muted: true })));
   await page.reload();
   let s = await st(page);

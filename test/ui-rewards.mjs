@@ -51,6 +51,25 @@ const shot = async (page, name) => { if (process.env.SHOTS) { await page.waitFor
   await ctx.close();
 }
 
+// a character of the second group is bought with 5 stars
+{
+  const { ctx, page, errs } = await open(browser, 390, 780);
+  await page.evaluate(() => localStorage.setItem('rowdy.rewards', JSON.stringify({ stars: 5, open: [], friends: [], plays: {} })));
+  await page.reload();
+  await pickWay(page, '#waySolo');
+  await page.locator('.who-card').first().click();
+  await page.locator('.face-pick[data-id="yiayia"]').waitFor();
+  ok('the first group is open, the second is locked', await page.locator('.face-pick[data-id="moon"].locked').count() === 0 && await page.locator('.face-pick[data-id="yiayia"].locked').count() === 1);
+  await shot(page, 'friends');
+  await page.locator('.face-pick[data-id="yiayia"]').click();
+  await page.locator('.rewards-card .btn.ink').click();
+  await page.locator('.rewards-card .btn').click();
+  await page.locator('.face-pick[data-id="yiayia"]:not(.locked)').waitFor();
+  ok('bought: open, and no stars left', await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('rowdy.rewards')); return s.stars === 0 && s.friends.join() === 'yiayia'; }));
+  ok('no errors buying: ' + errs.join(' | '), !errs.length);
+  await ctx.close();
+}
+
 // the fifth game in a world brings its mascot
 {
   const { ctx, page, errs } = await open(browser, 390, 780);

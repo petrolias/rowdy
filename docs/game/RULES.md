@@ -90,8 +90,9 @@ The numbers (games for each step, how near is near) and the special places are s
 Some places and characters are won by playing.
 - **Stars:** each finished game gives 1 star, win or lose. The stars show on the button that plays and over the places.
 - **Hidden worlds:** 12 worlds and every country but Greece, Cyprus, France, Italy, Spain, Germany, the United Kingdom, Portugal and the Netherlands start hidden, as shadows with a price. The country of the device language starts open too. A world costs 10 stars, a country 3; the child chooses which.
+- **Characters:** the first group (the brick shaped ones) is always open. Each character of the second group costs 5 stars.
 - **Mascots:** every world that is not a country has its mascot as a character, a shadow below the others. 5 finished games in that world reveal it. A hidden world is opened first.
-- **What was played stays:** a world already played before this stays open. The characters of before stay open. "Surprise" only visits open places.
+- **What was played stays:** a world already played before this stays open. A character already played with stays open. "Surprise" only visits open places.
 - **Nothing to buy:** stars are never sold. It stays on the device. The numbers and lists are [settings](../../src/modules/rewards/README.md).
 
 ## 6. How a game starts
