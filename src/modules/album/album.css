@@ -60,6 +60,7 @@
 :is(.stickers .stuck .art, .album-box .big, .closer .mini, .album-progress .prize).lv-sparkle { border: 8px solid transparent; outline: 0; box-shadow: 0 0 0 2px var(--bottle), 0 6px 0 2px var(--bottle);
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, repeating-conic-gradient(#E8AE1F 0 20deg, #FFE58A 0 30deg, #FF8FC0 0 40deg, #E8AE1F 0 60deg, #FFE58A 0 70deg, #5FD9CC 0 80deg, #E8AE1F 0 90deg) border-box; }
 .lv-sparkle { position: relative; }
+.stickers .art:is(.lv-gold, .lv-rainbow, .lv-sparkle) + b { margin-top: 10px; }
 .sparks { position: absolute; inset: 0; pointer-events: none; }
 .sparks > i { position: absolute; width: 34%; max-width: 40px; aspect-ratio: 1; animation: album-twinkle 1.4s ease-in-out infinite; }
 .sparks > i > svg { display: block; width: 100%; height: 100%; }
