@@ -134,7 +134,6 @@
   content: ""; position: absolute; left: calc(50% - 23px); top: 25px; width: 46px; height: 5px;
   background: var(--button-ink); border: 2px solid var(--button); border-radius: 4px; transform: rotate(-45deg);
 }
-.btn.tile[data-lefty] { flex-basis: 44%; }
 .tiles.top3 .btn.tile { flex-basis: calc((100% - 10px) / 2); }
 .tiles.top3 .btn.play { flex-basis: 100%; min-height: 84px; }
 .tiles.top3 + .tiles { border-top: 3px solid var(--ink); padding-top: 12px; }
@@ -150,7 +149,6 @@
   .btn.tile { flex-basis: calc((100% - 32px) / 5); }
   .tiles.top3 .btn.play { flex-basis: 40%; }
   .tiles.top3 .btn.tile:not(.play) { flex-basis: calc(30% - 8px); }
-  .btn.tile[data-lefty] { flex-basis: 28%; }
 }
 @media (max-height: 360px) {
   .tiles { gap: 6px; margin-top: 6px; }

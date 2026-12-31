@@ -62,7 +62,6 @@ RowdyLang.add('zh', '简体中文', {
   'Leave this match?': '要退出这场比赛吗？',
   'Left arrow': '左方向键',
   'Left': '左',
-  'Left-handed': '左撇子',
   'Level': '关卡',
   'Lv': '级',
   'Make this window bigger or turn the screen.': '请放大窗口或转动屏幕。',

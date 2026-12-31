@@ -62,7 +62,6 @@ RowdyLang.add('nl', 'Nederlands', {
   'Leave this match?': 'Wedstrijd verlaten?',
   'Left arrow': 'Pijl links',
   'Left': 'Links',
-  'Left-handed': 'Linkshandig',
   'Level': 'Level',
   'Lv': 'Lv',
   'Make this window bigger or turn the screen.': 'Maak dit venster groter of draai het scherm.',

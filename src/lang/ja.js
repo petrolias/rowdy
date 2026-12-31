@@ -62,7 +62,6 @@ RowdyLang.add('ja', '日本語', {
   'Leave this match?': 'この試合をやめる？',
   'Left arrow': '左矢印',
   'Left': '左',
-  'Left-handed': '左きき',
   'Level': 'レベル',
   'Lv': 'Lv',
   'Make this window bigger or turn the screen.': 'ウィンドウを大きくするか、画面を回してね。',

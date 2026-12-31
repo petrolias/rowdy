@@ -105,7 +105,7 @@ Then come the other cards, with big pictures and a Back button:
 
 After Start, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked (a game alone does not make it forget the game last played with others), and the chosen place is on screen when **Where?** opens. Which blocks fall (Rowdy on a first visit) is chosen there only. The rare options are in the menu of **Settings**, never on the way to the game.
 
-**The menu.** Settings (from Home) and the pause show the same picture buttons, each with one small word: **Sound** and **Music** (on or off), **Shadow**, **Controls** and the **language**. A button never changes colour: what is off or not chosen is crossed out. The pause has above them a big play button, **Again** and **Home** (both ask first). **Controls** has its own page: touch screen or keyboard (from Home), where the players sit (two or more), left-handed (touch), the keys or the buttons, and the controllers.
+**The menu.** Settings (from Home) and the pause show the same picture buttons, each with one small word: **Sound** and **Music** (on or off), **Shadow**, **Controls** and the **language**. A button never changes colour: what is off or not chosen is crossed out. The pause has above them a big play button, **Again** and **Home** (both ask first). **Controls** has its own page: touch screen or keyboard (from Home), where the players sit (two or more), the keys or the buttons, and the controllers.
 
 Where Next, Start, back and the X of a card are: [CARDS](CARDS.md).
 

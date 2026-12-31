@@ -62,7 +62,6 @@ RowdyLang.add('it', 'Italiano', {
   'Leave this match?': 'Lasciare la partita?',
   'Left arrow': 'Freccia sinistra',
   'Left': 'Sinistra',
-  'Left-handed': 'Mancino',
   'Level': 'Livello',
   'Lv': 'Liv',
   'Make this window bigger or turn the screen.': 'Allarga la finestra o gira lo schermo.',

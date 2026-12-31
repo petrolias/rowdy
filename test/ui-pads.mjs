@@ -1,4 +1,4 @@
-// Game controllers (a mocked navigator.getGamepads), the left-handed choice and the funny scenes. node test/ui-pads.mjs
+// Game controllers (a mocked navigator.getGamepads), and the funny scenes. node test/ui-pads.mjs
 import { chromium, open, inControls } from './ui-lib.mjs';
 import { toCards } from './ui-lib.mjs';
 let bad = 0, good = 0;
@@ -189,34 +189,6 @@ const KEYS = { players: 2, solo: false, kind: 'keys', mode: 'battle' };
   ok((await o.xs())[0] === a[0] - 1, 'solo: the first controller plays player 1');
   await o.plug();
   ok((await o.st()).paused, 'solo: unplugging pauses');
-  ok(!errs.length, 'errors ' + errs.join(' / '));
-  await o.ctx.close();
-}
-
-/* ---------- left-handed ---------- */
-{
-  const o = await fresh(390, 700, { touch: true }), { page, errs } = o;
-  const sides = () => page.evaluate(() => [0, 1].map((p) => {
-    const x = (c) => { const n = document.querySelector(`.mod.p${p} .ctl.${c}`); let l = n.offsetWidth / 2; for (let e = n; e && !e.classList.contains('mod'); e = e.offsetParent) l += e.offsetLeft; return l; };
-    return x('left') > x('turn') ? 'right' : 'left';
-  }));
-  await page.evaluate(() => window.__rowdy.manual(true));
-  const settings = (fn) => inControls(page, fn, 'tap');
-  const play = async () => { await toCards(page, { blocks: 'bricks' }); await o.tick(2); };
-  const home = async () => { await page.locator('#bar .back').tap(); if (await page.locator('#panel [data-act=yes]').isVisible()) await page.locator('#panel [data-act=yes]').tap(); };
-  await settings((press) => press('#sheetCard [data-kind=touch]'));
-  await page.locator('#wayParty').tap(); await page.locator('[data-players="2"]').tap(); await page.locator('#back').tap();
-  await play();
-  ok((await sides()).join() === 'left,left', 'arrows start on the left ' + await sides());
-  await home();
-  await settings((press) => press('#sheetCard [data-lefty="1"]'));
-  await page.reload(); await page.waitForTimeout(150);
-  if ((await o.st()).screen !== 'setup') await home();
-  const pressed = (p) => page.locator(`#sheetCard [data-lefty="${p}"]`).getAttribute('aria-pressed');
-  await settings(async () => ok(await pressed(1) === 'true' && await pressed(0) === 'false', 'left-handed persists'));
-  await page.evaluate(() => window.__rowdy.manual(true));
-  await play();
-  ok((await sides()).join() === 'left,right', 'only that player mirrors ' + await sides());
   ok(!errs.length, 'errors ' + errs.join(' / '));
   await o.ctx.close();
 }

@@ -11,7 +11,7 @@ When an ability is added, changed or removed, this page changes in the same pull
 | Two sets of blocks: Bricks and Rowdy | [RULES](game/RULES.md) §2 |
 | Skills found in pieces, kept in a pocket | [RULES](game/RULES.md) §4 |
 | Easy, for one player at a time | [RULES](game/RULES.md) §5 |
-| Touch, keyboard and controllers; keys and buttons can be moved; left-handed | [RULES](game/RULES.md) §6 "The menu" |
+| Touch, keyboard and controllers; keys and buttons can be moved | [RULES](game/RULES.md) §6 "The menu" |
 | Best scores, kept on the device | [RULES](game/RULES.md) §5 |
 
 ## Around the game

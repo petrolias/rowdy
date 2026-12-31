@@ -62,7 +62,6 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Leave this match?': 'Έξοδος από τον αγώνα;',
   'Left arrow': 'Βέλος αριστερά',
   'Left': 'Αριστερά',
-  'Left-handed': 'Αριστερόχειρας',
   'Level': 'Επίπεδο',
   'Lv': 'Επ.',
   'Make this window bigger or turn the screen.': 'Μεγάλωσε το παράθυρο ή γύρνα την οθόνη.',

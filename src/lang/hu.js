@@ -62,7 +62,6 @@ RowdyLang.add('hu', 'Magyar', {
   'Leave this match?': 'Kilépsz a meccsből?',
   'Left arrow': 'Bal nyíl',
   'Left': 'Balra',
-  'Left-handed': 'Balkezes',
   'Level': 'Szint',
   'Lv': 'Sz.',
   'Make this window bigger or turn the screen.': 'Nagyítsd az ablakot, vagy fordítsd el a képernyőt.',

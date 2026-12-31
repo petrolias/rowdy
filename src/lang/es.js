@@ -62,7 +62,6 @@ RowdyLang.add('es', 'Español', {
   'Leave this match?': '¿Salir de la partida?',
   'Left arrow': 'Flecha izquierda',
   'Left': 'Izquierda',
-  'Left-handed': 'Zurdo',
   'Level': 'Nivel',
   'Lv': 'Nv',
   'Make this window bigger or turn the screen.': 'Agranda la ventana o gira la pantalla.',

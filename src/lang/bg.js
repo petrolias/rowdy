@@ -62,7 +62,6 @@ RowdyLang.add('bg', 'Български', {
   'Leave this match?': 'Напускаш ли мача?',
   'Left arrow': 'Лява стрелка',
   'Left': 'Наляво',
-  'Left-handed': 'За левичар',
   'Level': 'Ниво',
   'Lv': 'Нв.',
   'Make this window bigger or turn the screen.': 'Уголеми прозореца или завърти екрана.',

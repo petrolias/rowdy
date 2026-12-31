@@ -62,7 +62,6 @@ RowdyLang.add('cs', 'Čeština', {
   'Leave this match?': 'Odejít ze zápasu?',
   'Left arrow': 'Šipka vlevo',
   'Left': 'Vlevo',
-  'Left-handed': 'Pro leváky',
   'Level': 'Úroveň',
   'Lv': 'Úr.',
   'Make this window bigger or turn the screen.': 'Zvětši okno nebo otoč obrazovku.',

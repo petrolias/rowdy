@@ -62,7 +62,6 @@ RowdyLang.add('uk', 'Українська', {
   'Leave this match?': 'Вийти з матчу?',
   'Left arrow': 'Стрілка ліворуч',
   'Left': 'Ліворуч',
-  'Left-handed': 'Для шульги',
   'Level': 'Рівень',
   'Lv': 'Рів.',
   'Make this window bigger or turn the screen.': 'Збільште вікно або поверніть екран.',

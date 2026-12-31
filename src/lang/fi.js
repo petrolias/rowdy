@@ -62,7 +62,6 @@ RowdyLang.add('fi', 'Suomi', {
   'Leave this match?': 'Lopetetaanko ottelu?',
   'Left arrow': 'Vasen nuoli',
   'Left': 'Vasen',
-  'Left-handed': 'Vasenkätinen',
   'Level': 'Taso',
   'Lv': 'Ts.',
   'Make this window bigger or turn the screen.': 'Suurenna ikkunaa tai käännä näyttöä.',

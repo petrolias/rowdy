@@ -62,7 +62,6 @@ RowdyLang.add('pl', 'Polski', {
   'Leave this match?': 'Wyjść z meczu?',
   'Left arrow': 'Strzałka w lewo',
   'Left': 'Lewo',
-  'Left-handed': 'Dla leworęcznych',
   'Level': 'Poziom',
   'Lv': 'Poz.',
   'Make this window bigger or turn the screen.': 'Powiększ to okno lub obróć ekran.',

@@ -62,7 +62,6 @@ RowdyLang.add('hi', 'हिन्दी', {
   'Leave this match?': 'मैच छोड़ें?',
   'Left arrow': 'बायाँ तीर',
   'Left': 'बाएँ',
-  'Left-handed': 'बाएँ हाथ वाले',
   'Level': 'लेवल',
   'Lv': 'लेवल',
   'Make this window bigger or turn the screen.': 'यह विंडो बड़ी करो या स्क्रीन घुमाओ।',

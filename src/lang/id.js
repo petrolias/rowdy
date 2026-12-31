@@ -62,7 +62,6 @@ RowdyLang.add('id', 'Indonesia', {
   'Leave this match?': 'Tinggalkan laga ini?',
   'Left arrow': 'Panah kiri',
   'Left': 'Kiri',
-  'Left-handed': 'Kidal',
   'Level': 'Level',
   'Lv': 'Lv',
   'Make this window bigger or turn the screen.': 'Besarkan jendela ini atau putar layar.',
