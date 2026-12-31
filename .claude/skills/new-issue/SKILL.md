@@ -13,5 +13,5 @@ Write the issue in English with the story template (`.github/ISSUE_TEMPLATE/stor
    - `area:content`: places, characters and tunes.
    - `area:platform`: Android app, offline and Google Play.
    - `needs-owner`: waits for a decision, an account or a test by the owner.
-4. Every issue is a ticket in the GitHub project "rowdy". Add it there; if you cannot, say so in the reply so the owner adds it.
+4. Every issue is a ticket in the GitHub project "Rowdy Bricks". Add it there; if you cannot, say so in the reply so the owner adds it.
 5. Reply in Greek with the issue number and link. Do not paste the body into chat.
