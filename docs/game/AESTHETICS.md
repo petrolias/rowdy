@@ -30,7 +30,7 @@ Where the X, back and next are, and how choices look: [CARDS](CARDS.md).
 
 ## The title
 On Home, "Rowdy Bricks" is written one letter to a tilted brick, in flat colours, with Yiayia sitting on the last one.
-Under the title stands the street with its windows, as big as the room allows; with no room (a phone on its side) it stays away.
+Under the title stands the street with its windows, as big as the room allows; with no room (a phone on its side) it stays away. Its windows shut and open by themselves, one at a time, on different characters.
 
 ## A theme is a small world
 How artists make a new one: `docs/game/THEMES.md`.

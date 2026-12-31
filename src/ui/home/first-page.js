@@ -99,6 +99,7 @@
     $('openSettings').addEventListener('click', function () { Sound.unlock(); openSettings(); });
     $('openInfo').addEventListener('click', function () { Sound.unlock(); openInfo(this); });
     $('facade').addEventListener('click', wake);
+    setInterval(stir, 2600);
     $('step').addEventListener('change', onSeatOption);
     // nor may the second tap of a double click, when the first one brought another card under the finger
     var tappedAt;

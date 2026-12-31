@@ -43,6 +43,9 @@
 #facade .lodger { cursor: pointer; }
 #facade .lodger .eyes { animation: blink calc(3.4s + var(--i, 0) * .23s) calc(var(--i, 0) * -.9s) infinite; }
 #facade .lodger .fig { transform-origin: 60px 112px; }
+/* a shutter rolls down from the top of its window, and up again */
+#facade .shut { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 0; transition: transform .45s ease-in-out; pointer-events: none; }
+#facade .win.down .shut { transform: none; }
 @keyframes breathe { to { transform: scale(1.018, .972); } }
 @keyframes blink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(.08); } }
 @keyframes sway { to { transform: rotate(5deg); } }

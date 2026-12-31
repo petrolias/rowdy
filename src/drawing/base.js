@@ -91,9 +91,10 @@
 
   /* ------------------------------------------------------------------ the street and the winner: the theme draws them */
 
-  function facade(playerCount) {
-    var n = Math.max(0, Math.min(4, playerCount | 0));
-    return scenes('facade').facade(themeId, PLAYERS.slice(0, n).map(function (p) { return p.id; }));
+  // who: how many of the players look out, or the ids of the four windows themselves (null: shut)
+  function facade(who) {
+    var ids = Array.isArray(who) ? who : PLAYERS.slice(0, Math.max(0, Math.min(4, who | 0))).map(function (p) { return p.id; });
+    return scenes('facade').facade(themeId, ids);
   }
 
   function tenant(i) {
