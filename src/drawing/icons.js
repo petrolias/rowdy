@@ -29,8 +29,9 @@
     play: ['M6 2.8L21 12L6 21.2Z'],
     sound: [SPEAKER, 'M15.2 7.6Q19.6 12 15.2 16.4L17.2 18.4Q23.6 12 17.2 5.6Z'],
     mute: [SPEAKER, 'M14.6 9.6L16.6 7.6L18.8 9.8L21 7.6L23 9.6L20.8 11.8L23 14L21 16L18.8 13.8L16.6 16L14.6 14L16.8 11.8Z'],
-    full: ['M3 3H10V7H7V10H3Z', 'M14 3H21V10H17V7H14Z', 'M3 14H7V17H10V21H3Z', 'M17 14H21V21H14V17H17Z'],
-    exitfull: ['M6 3H10V10H3V6H6Z', 'M14 3H18V6H21V10H14Z', 'M3 14H10V21H6V18H3Z', 'M14 14H21V18H18V21H14Z'],
+    music: ['M9 3L21 1V16.5A3.6 3.2 0 1 1 18 13.4V6.2L12 7.2V19A3.6 3.2 0 1 1 9 15.9Z'],
+    pad: ['M6 6H18Q22 6 23 13Q24 20 20 20Q18 20 16 17H8Q6 20 4 20Q0 20 1 13Q2 6 6 6Z' +
+      'M6 9V11H4V13H6V15H8V13H10V11H8V9Z' + circ(16, 10.5, 1.5) + circ(18.5, 13.5, 1.5)],
     keyboard: ['M1.5 5.5H22.5V18.5H1.5Z' + box(4, 8, 3, 3) + box(8.5, 8, 3, 3) + box(13, 8, 3, 3) + box(17.5, 8, 2.5, 3) + box(6.5, 13.5, 11, 2.5)],
     touch: ['M8.5 10.5a2 2 0 0 1 4 0V14L18.5 15.2Q20.6 15.8 20.2 18L19.4 23H10.6L5 16.4Q4.8 14.4 6.8 14.4L8.5 15.8Z',
       'M4.2 10.6A6.4 6.4 0 1 1 16.8 10.6L14.4 10.6A4 4 0 0 0 6.6 10.6Z'],
@@ -121,8 +122,19 @@
       pathsSvg([symbolD(i)]) + '</svg>';
   }
 
+  // the one icon in colours: a piece, the dashed shape of where it will land, and the floor
+  function shadowIcon(n) {
+    function piece(y, paint) {
+      return '<path d="' + box(5, y, 10, 10) + box(15, y, 10, 10) + box(25, y, 10, 10) + box(15, y + 10, 10, 10) + '" ' + paint + '/>';
+    }
+    return svgOpen('0 0 40 52', n, n, '') + piece(2, 'fill="#8E5BD0" stroke="' + INK + '" stroke-width="2"') +
+      piece(28, 'fill="#CFE6DB" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="3 2"') +
+      '<rect x="0" y="49" width="40" height="3" fill="currentColor"/></svg>';
+  }
+
   function icon(name, size) {
     var n = +size || 24;
+    if (name === 'shadow') return shadowIcon(n);
     // a skill may have a flat icon too: its own paths, or the name of one above
     var own = looks().skill[name], paths = own && own.flat ? (typeof own.flat === 'string' ? ICONS[own.flat] : own.flat) : ICONS[name];
     return svgOpen('0 0 24 24', n, n, ' fill="currentColor"') + pathsSvg(paths || ICONS.box) + '</svg>';

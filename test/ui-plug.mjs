@@ -41,7 +41,7 @@ const howToPlay = async page => {
   await page.waitForTimeout(600);
   ok(await page.locator('.tutorial canvas').isVisible(), 'the practice window');
   const text = await page.locator('#sheetCard').evaluate(e => e.innerHTML);
-  await page.locator('#sheetCard [data-act=close]').click();
+  await page.locator('#sheet [data-act=close]').click();
   await page.keyboard.press('Escape');
   return { cards, practice: text };
 };

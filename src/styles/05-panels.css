@@ -29,7 +29,7 @@
 /* the sheet over everything: character picker and keys */
 #sheet {
   position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
-  padding: max(10px, env(safe-area-inset-top, 0px)) 10px max(14px, env(safe-area-inset-bottom, 0px));
+  padding: max(26px, env(safe-area-inset-top, 0px)) 10px max(14px, env(safe-area-inset-bottom, 0px));
   background: var(--wall); background-image: var(--brick);
 }
 #sheetCard { touch-action: pan-y; overscroll-behavior: contain; }

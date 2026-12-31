@@ -1,5 +1,5 @@
 // One person against the computer, the Home button, the preview choice and the version line.
-import { chromium, open, toCards } from './ui-lib.mjs';
+import { chromium, open, toCards, setKind } from './ui-lib.mjs';
 import { readFileSync } from 'node:fs';
 const shots = process.argv[2], about = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
 let bad = 0, good = 0;
@@ -13,9 +13,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await hit('#openInfo');
   ok((await page.locator('#about').textContent()) === `Version ${about.version}` && (await page.locator('.card.info').textContent()).includes(`Made by ${about.author}`), tag + ' version');
   await page.keyboard.press('Escape');
-  await page.locator('#openSettings').evaluate(e => e.click());
-  await page.locator('input[name=kind][value=' + (touch ? 'touch' : 'keys') + ']').evaluate(e => e.click());
-  await page.locator('#sheetCard [data-act=close]').evaluate(e => e.click());
+  await setKind(page, touch ? 'touch' : 'keys', 'evaluate');
   await hit('#wayCpu');
   ok(await page.locator('.cpu-tag').count() === 1, tag + ' computer seat');
   ok(await page.locator('[data-cpu]').count() === 4 && await page.locator('input[name=easy]').count() === 1, tag + ' levels for the computer, easy only for you');
@@ -51,17 +49,10 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   ok((await st(page)).screen === 'countdown' && !(await st(page)).paused, tag + ' keep playing');
   await hit('#bar .back'); await hit('#panel [data-act=yes]');
   ok((await st(page)).screen === 'setup', tag + ' home');
-  const nexts = async (v) => { await page.locator('#openSettings').evaluate(e => e.click()); await page.locator(`input[name=nexts][value="${v}"]`).evaluate(e => e.click()); await page.locator('#sheetCard [data-act=close]').evaluate(e => e.click()); };
-  await nexts(0);
+  // the next two pieces are always shown
   await cards(); await page.evaluate(() => window.__rowdy.tick(400));
   const ink = () => page.evaluate(() => { const c = document.querySelector('.mod.p0 canvas.next'); if (!c || !c.width) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; });
-  ok(await ink() === 0, tag + ' preview off');
-  const seen = [];
-  for (const v of [1, 2]) {
-    await hit('#bar .back'); if (await page.locator('#panel [data-act=yes]').isVisible()) await hit('#panel [data-act=yes]');
-    await nexts(v); await cards(); await page.evaluate(() => window.__rowdy.tick(4)); seen.push(await ink());
-  }
-  ok(seen[0] > 0 && seen[1] > 0, tag + ' preview on ' + seen);
+  ok(await ink() > 0 && (await st(page)).settings.nexts === 2, tag + ' preview on');
   ok(!errs.length, tag + ' errors ' + errs.join(' / '));
   await ctx.close();
 }
@@ -71,9 +62,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   const tap = sel => page.locator(sel).tap(), hit = sel => page.locator(sel).evaluate(e => e.click());
   await tap('#openInfo');
   await page.keyboard.press('Escape'); // a finger has touched the page
-  await hit('#openSettings');
-  await hit('input[name=kind][value=touch]');
-  await hit('#sheetCard [data-act=close]');
+  await setKind(page, 'touch', 'evaluate');
   for (const sel of ['#waySolo', '#back']) await tap(sel);
   await toCards(page, { game: 'solo' }); // the game card comes before the blocks
   await tap('#start');

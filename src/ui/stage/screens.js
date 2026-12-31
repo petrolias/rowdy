@@ -190,7 +190,6 @@
     setClass(session.backButton, 'icon', !ready);
     show(session.startButton, ready);
     show(session.pauseButton, !net && !ready && ui.screen !== 'matchEnd');
-    if (session.fullButton) show(session.fullButton, !(layout && layout.kind === 'touch' && (ready || layout.barVertical)));
     setClass(session.startButton, 'waiting', ready);
   }
 
@@ -210,7 +209,7 @@
     var small = !!(layout && !layout.ok);
     var key = '';
     if (!small && ui.screen === 'matchEnd' && !session.skitUntil) key = 'match|' + session.match.winner + '|' + session.wins.join(',');
-    else if (!small && ui.paused) key = 'pause|' + ui.pauseReason + '|' + ui.confirm + '|' + ui.screen + '|' + settings.ghost + settings.music;
+    else if (!small && ui.paused) key = 'pause|' + ui.pauseReason + '|' + ui.confirm + '|' + ui.screen + '|' + settings.ghost + settings.music + settings.muted + Lang.current();
     if (small) renderSmall();
     show($('tooSmall'), small);
     show(veil, !!key);
@@ -285,27 +284,27 @@
       if (!atStart) acts.push({ label: 'Home', act: 'quit', fn: function () { uiAsk('quit', false); renderChrome(); } });
       panelButtons(panel, acts);
     } else {
-      title = el('h2', '', panel, 'Paused');
-      var list = [{ label: 'Resume', act: 'resume', cls: 'ink', fn: resume },
-        { label: 'Restart match', act: 'restart', fn: function () { uiAsk('restart', false); renderChrome(); } },
-        { label: 'Home', act: 'quit', fn: function () { uiAsk('quit', false); renderChrome(); } },
-        { label: 'Landing shadow: ' + (settings.ghost ? 'on' : 'off'), act: 'ghost', cls: 'small', fn: toggleGhost },
-        { label: 'Music: ' + (settings.music ? 'on' : 'off'), act: 'music', cls: 'small', fn: toggleMusic }];
-      list.push({ label: 'Controllers', act: 'controllers', cls: 'small', fn: function () { openControllers(null); } });
-      if (session.settings.kind === 'keys') list.push({ label: 'Keys', act: 'keys', cls: 'small', fn: function () { openKeysSheet(null); } });
-      else list.push({ label: 'Buttons', act: 'pads', cls: 'small', fn: function () { openPadsSheet(null); } });
-      panelButtons(panel, list);
+      panel.className = 'card menu';
+      title = el('h2', 'sr', panel, 'Paused');
+      var top3 = el('div', 'tiles top3', panel);
+      var play = button('btn tile ink play', top3);
+      play.setAttribute('data-act', 'resume');
+      svg(play, icon('play', 52));
+      ariaLabel(play, 'Resume');
+      onPress(play, resume);
+      tile(top3, 'restart', icon('turn', 36), 'Again', function () { uiAsk('restart', false); renderChrome(); });
+      tile(top3, 'quit', icon('home', 36), 'Home', function () { uiAsk('quit', false); renderChrome(); });
+      menuTiles(panel, menuChanged);
     }
     title.id = 'panelTitle';
   }
 
-  function toggleGhost() {
-    settings.ghost = !settings.ghost;
-    saveSettings();
+  // a choice of the pause menu has changed: show it at once
+  function menuChanged(act) {
     forgetDrawn();
     renderChrome();
     render(performance.now());
-    var b = $('panel').querySelector('[data-act=ghost]');
+    var b = $('panel').querySelector('[data-act=' + act + ']');
     if (b) b.focus();
   }
 

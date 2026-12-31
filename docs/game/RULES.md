@@ -9,7 +9,7 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 - Each player has a window 9 cells wide and 17 high. In Together everybody shares one wide window: 14 cells wide for one or two people, 21 for three and 28 for four.
 - Pieces fall one at a time. Move, turn both ways, go down faster, slam. A full row disappears.
 - While a piece is in the air, also on the last row before it lands, you may move it sideways as often as there is room: these moves do not count, and they do not slow its fall. Once it has landed it can still be moved for half a second (longer on Easy). A move or turn starts that time again, at most 12 times; reaching a lower row gives all 12 back.
-- A shadow shows where the piece will land (can be switched off). The next one or two pieces are shown (can be switched off).
+- A shadow shows where the piece will land (can be switched off). The next two pieces are always shown.
 
 ## 2. The two kinds of blocks
 | Choice | What falls |
@@ -101,7 +101,9 @@ Then come the other cards, with big pictures and a Back button:
 2. **Where?** The theme, in groups. A tap marks it and **Next** goes on. The top of the card stays put while the places scroll, and every group has its letters down the side: a letter jumps to its place.
 3. **Which game?** The last card: the game (Beat the clock, Race, Battle, Hot potato and Together for two to four people and against the computer; Solo has only Alone, shown on the same card), the numbers a game lets the players pick (Race) on its own card: the minutes, and one bar for the start and finish levels, tapped or slid, then the blocks (Bricks or Rowdy, remembered) and **Start now**. The game and the blocks are each a carousel: swipe or arrows, the one in the middle is marked ([cards](../../src/ui/cards/README.md)). A tap only marks; only Start starts.
 
-After Start, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked (a game alone does not make it forget the game last played with others), and the chosen place is on screen when **Where?** opens. Which blocks fall (Rowdy on a first visit) can also be changed in Settings. The rare options (keys, controllers, hands, shadow, preview, music, sound, language) are in Settings, never on the way to the game.
+After Start, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked (a game alone does not make it forget the game last played with others), and the chosen place is on screen when **Where?** opens. Which blocks fall (Rowdy on a first visit) is chosen there only. The rare options are in the menu of **Settings**, never on the way to the game.
+
+**The menu.** Settings (from Home) and the pause show the same picture buttons, each with one small word: **Sound** and **Music** (on or off), **Shadow**, **Controls** and the **language**. A button never changes colour: what is off or not chosen is crossed out. The pause has above them a big play button, **Again** and **Home** (both ask first). **Controls** has its own page: touch screen or keyboard (from Home), where the players sit (two or more), left-handed (touch), the keys or the buttons, and the controllers.
 
 **The buttons of a card**, for every card there is: a card that leads on has **Next** at its bottom, and the last one **Start** instead. A card you can go back from shows a back arrow, not an X. A card that only closes shows an X.
 

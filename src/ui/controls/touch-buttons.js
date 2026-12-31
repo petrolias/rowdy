@@ -135,7 +135,6 @@
 
   function renderTools() {
     var soundIcon = Art.icon(settings.muted ? 'mute' : 'sound', 24);
-    var fullIcon = Art.icon(document.fullscreenElement ? 'exitfull' : 'full', 24);
     var soundButtons = [$('setupSound'), session && session.soundButton];
     soundButtons.forEach(function (b) {
       if (!b || b.getAttribute('data-muted') === String(settings.muted)) return;
@@ -143,15 +142,6 @@
       b.innerHTML = soundIcon;
       ariaLabel(b, settings.muted ? 'Turn sound on' : 'Turn sound off');
       hoverText(b, settings.muted ? 'Sound off' : 'Sound on');
-    });
-    var fulls = [$('setupFull'), session && session.fullButton];
-    fulls.forEach(function (b) {
-      if (!b) return;
-      var key = String(!!document.fullscreenElement);
-      if (b.getAttribute('data-full') === key) return;
-      b.setAttribute('data-full', key);
-      b.innerHTML = fullIcon;
-      ariaLabel(b, document.fullscreenElement ? 'Leave full screen' : 'Full screen');
     });
   }
 
@@ -162,11 +152,4 @@
     if (session) renderMusic(); else if (settings.muted && Music) Music.stop();
     saveSettings();
     renderTools();
-  }
-
-  function toggleFull() {
-    try {
-      var p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-      if (p && p.catch) p.catch(function () {});
-    } catch (e) { /* refused */ }
   }

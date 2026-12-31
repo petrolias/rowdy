@@ -1,5 +1,5 @@
 // End-to-end behaviour of screens and controls against the built page. node test/ui-e2e.mjs
-import { chromium, open, root, page_url, toCards, setBlocks, choose } from './ui-lib.mjs';
+import { chromium, open, root, page_url, toCards, choose, setKind } from './ui-lib.mjs';
 import { readFileSync } from 'node:fs';
 const b = await chromium.launch();
 let fails = 0, passes = 0;
@@ -9,12 +9,6 @@ const R = (p, fn, arg) => p.evaluate(fn, arg);
 const noErr = async (page, errs, tag) => {
   const e = await R(page, () => window.__rowdy.errors);
   ok(!e.length && !errs.length, `${tag}: errors ${JSON.stringify(e)} ${JSON.stringify(errs)}`);
-};
-// a radio in the Settings sheet, set the way a player does it
-const setting = async (page, name, v, how = 'click') => {
-  await page.locator('#openSettings')[how]();
-  await page.locator(`input[name=${name}][value="${v}"]`)[how]();
-  await page.locator('#sheetCard [data-act=close]')[how]();
 };
 const pieceX = async (p) => (await st(p)).match.players.map((q) => q.piece && q.piece.x);
 async function toPlay(page, settings) {
@@ -41,15 +35,13 @@ async function toPlay(page, settings) {
   const { ctx, page, errs } = await open(b, 1280, 720);
   // setup by real clicks
   ok((await R(page, () => { const r = document.querySelector('#wayCpu').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })), 'Play visible at 1280x720');
-  await page.locator('#openSettings').click();
-  await page.locator('input[name=kind][value=keys]').click();
-  await page.locator('#sheetCard [data-act=close]').click();
+  await setKind(page, 'keys', 'click');
   await page.locator('#wayParty').click();
   await page.locator('[data-players="4"]').click();
   await page.locator('#back').click();
-  await page.locator('#openSettings').click();
+  await page.locator('#openSettings').click(); await page.locator('#sheetCard [data-act=controls]').click();
   ok((await page.locator('#kindNote').textContent()).includes('keyboards miss keys'), 'many-keys note');
-  await page.locator('#sheetCard [data-act=close]').click();
+  await page.locator('#sheet [data-act=close]').click(); await page.locator('#sheet [data-act=close]').click();
   await R(page, () => window.__rowdy.manual(true));
   await toCards(page, { players: 4, game: 'battle', blocks: 'bricks' });
   ok((await st(page)).screen === 'countdown', 'Start -> countdown');
@@ -223,9 +215,9 @@ for (const [w, h, players] of [[390, 700, 2], [360, 640, 2], [768, 1024, 4], [10
 
   await R(page, () => window.__rowdy.manual(true));
   // the default follows the pointer, and every player count can be chosen
-  await page.locator('#openSettings').tap();
-  ok((await R(page, () => document.querySelector('input[name=kind]:checked').value)) === 'touch', tag + ' touch default');
-  await page.locator('#sheetCard [data-act=close]').tap();
+  await page.locator('#openSettings').tap(); await page.locator('#sheetCard [data-act=controls]').tap();
+  ok((await page.locator('#sheetCard [data-kind=touch]').getAttribute('aria-pressed')) === 'true', tag + ' touch default');
+  await page.locator('#sheet [data-act=close]').tap(); await page.locator('#sheet [data-act=close]').tap();
   await page.locator('#wayCpu').tap();
   ok((await R(page, () => [...document.querySelectorAll('[data-players]')].every((i) => !i.disabled))), tag + ' no disabled player counts');
   await R(page, (s) => window.__rowdy.start(s), { players, kind: 'touch', mode: 'battle', rounds: 2, arr: players === 4 ? 'facing' : null });
@@ -394,12 +386,11 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await page.addInitScript(() => { window.__ROWDY_TEST__ = true; });
   await page.goto(page_url);
   await R(page, () => window.__rowdy.manual(true));
-  const checked = (name) => R(page, (n) => document.querySelector(`input[name=${n}]:checked`)?.value, name);
-  const tapInput = async (name, v) => {
-    const i = page.locator(`input[name=${name}][value="${v}"]`);
+  const tapTile = async (sel, want) => {
+    const i = page.locator(`#sheetCard ${sel}`);
     await i.scrollIntoViewIfNeeded();
     await i.tap();
-    ok((await checked(name)) === String(v), `phone: tapping ${name}=${v} selects it`);
+    ok((await i.getAttribute('aria-pressed')) === want, `phone: tapping ${sel} gives ${want}`);
   };
   // every target on the screen in front is at least 40px high
   const targets = async (where) => {
@@ -408,14 +399,14 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   };
   await targets('#home button');
   await page.locator('#openSettings').tap();
-  for (const a of ['row', 'grid', 'facing']) await tapInput('arr', a);
-  await tapInput('kind', 'keys'); await tapInput('kind', 'touch');
-  for (const [n, v] of [['ghost', 'off'], ['ghost', 'on'], ['skills', 'off'], ['skills', 'on']]) await tapInput(n, v);
-  await targets('#sheet button, #sheet label');
-  await page.locator('#openPads').scrollIntoViewIfNeeded(); await page.locator('#openPads').tap();
+  for (const want of ['false', 'true']) await tapTile('[data-act=ghost]', want);
+  await targets('#sheet button');
+  await page.locator('#sheetCard [data-act=controls]').tap();
+  for (const k of ['keys', 'touch']) await tapTile(`[data-kind=${k}]`, 'true');
+  await targets('#sheet button');
+  await page.locator('#sheetCard [data-act=pads]').scrollIntoViewIfNeeded(); await page.locator('#sheetCard [data-act=pads]').tap();
   ok(await page.locator('#sheet').isVisible(), 'phone: touch buttons opens');
-  await page.locator('#sheetCard [data-act=close]').scrollIntoViewIfNeeded(); await page.locator('#sheetCard [data-act=close]').tap();
-  await page.locator('#sheetCard [data-act=close]').scrollIntoViewIfNeeded(); await page.locator('#sheetCard [data-act=close]').tap();
+  for (let n = 0; n < 3; n++) { await page.locator('#sheet [data-act=close]').scrollIntoViewIfNeeded(); await page.locator('#sheet [data-act=close]').tap(); }
   ok(!(await page.locator('#sheet').isVisible()), 'phone: settings closes');
 
   await page.locator('#wayParty').tap();
@@ -505,9 +496,9 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
 /* ---- keys: remap, swap, refusals, blur, Space, reload, item by key ---- */
 {
   const { ctx, page, errs } = await open(b, 1280, 720);
-  await page.locator('#openSettings').click();
-  await page.locator('input[name=kind][value=keys]').click();
-  await page.locator('#openKeys').click();
+  await page.locator('#openSettings').click(); await page.locator('#sheetCard [data-act=controls]').click();
+  await page.locator('#sheetCard [data-kind=keys]').click();
+  await page.locator('#sheetCard [data-act=keys]').click();
   const bind = (set, a) => page.locator(`.bind[data-set=${set}][data-bind=${a}]`);
   const key = async (set, a) => (await bind(set, a).locator('b').textContent());
   await bind('A', 'TURN').click();
@@ -530,7 +521,9 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   ok((await key('D', 'USE')) === 'Space', 'still Space after keyup');
   await page.screenshot({ path: `${root}shots/v2-ui-keys-1280x720.png` });
   await page.keyboard.press('Escape');
-  ok((await page.locator('#openKeys').isVisible()), 'Escape goes back to Settings');
+  ok((await page.locator('#sheetCard [data-act=keys]').isVisible()), 'Escape goes back to Controls');
+  await page.keyboard.press('Escape');
+  ok((await page.locator('#sheetCard [data-act=controls]').isVisible()), 'Escape goes back to Settings');
   await page.keyboard.press('Escape');
   ok(!(await page.locator('#sheet').isVisible()), 'Escape closes the sheet');
   await page.reload();
@@ -552,9 +545,11 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   ok(s.match.players[0].stats.pieces === 0, 'Space no longer slams for player 1');
   // keys from the pause panel take effect at once
   await page.keyboard.press('Escape');
-  await page.locator('#panel [data-act=keys]').click();
+  await page.locator('#panel [data-act=controls]').click();
+  await page.locator('#sheetCard [data-act=keys]').click();
   await page.locator('[data-act=resetKeys]').click();
-  await page.locator('#sheetCard [data-act=close]').click();
+  await page.locator('#sheet [data-act=close]').click(); // back to Controls
+  await page.locator('#sheet [data-act=close]').click();
   ok((await page.locator('.mod.p0 .cap.k-turn .key').textContent()) === 'W' && (await st(page)).paused, 'reset keys from pause');
   await noErr(page, errs, 'keys');
   await ctx.close();
@@ -590,7 +585,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   ok(walls.size === 5, 'five different walls');
   // shadow off really reaches the drawing
   await page.reload();
-  await setting(page, 'ghost', 'off');
+  await page.locator('#openSettings').click(); await page.locator('#sheetCard [data-act=ghost]').click(); await page.locator('#sheet [data-act=close]').click();
   await R(page, () => {
     const make = RowdyArt.createBoard;
     window.__ghost = [];
@@ -600,7 +595,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   ok((await R(page, () => window.__ghost.length && window.__ghost.every((g) => g === false))), 'ghost:false passed');
   await page.keyboard.press('Escape');
   await page.locator('#panel [data-act=ghost]').click();
-  ok((await R(page, () => window.__ghost[window.__ghost.length - 1])) === true && (await page.locator('#panel [data-act=ghost]').textContent()) === 'Landing shadow: on', 'shadow switched in pause');
+  ok((await R(page, () => window.__ghost[window.__ghost.length - 1])) === true && (await page.locator('#panel [data-act=ghost]').getAttribute('aria-pressed')) === 'true', 'shadow switched in pause');
   await page.keyboard.press('Escape'); await R(page, () => window.__rowdy.tick(180));
   // tour: a new place every round, without a pause
   const places = [(await st(page)).place];
@@ -661,10 +656,10 @@ for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touc
   const { ctx, page, errs } = await open(b, 390, 700, { touch: true });
   const marked = () => page.evaluate(() => window.__rowdy.state().settings.blocks);
   ok(await marked() === 'rowdy', 'blocks default');
-  await setBlocks(page, 'bricks');
-  ok(await marked() === 'bricks', 'Settings changes the blocks');
-  await setBlocks(page, 'rowdy');
   await toCards(page, { game: 'clock' });
+  await choose(page, 'blocks', 'bricks', 'tap');
+  ok(await marked() === 'bricks', 'the game card changes the blocks');
+  await choose(page, 'blocks', 'rowdy', 'tap');
   await page.screenshot({ path: root + 'shots/v3-setup-390x700.png' });
   await page.locator('#start').tap();
   ok((await st(page)).match.blocks === 'rowdy', 'all blocks reach the match');
@@ -681,15 +676,14 @@ for (const [w, h, players, kind] of [[390, 700, 2, 'touch'], [360, 640, 2, 'touc
 // the button screen: swap two, move the arrows, keep it after a reload, reset
 {
   const { ctx, page, errs } = await open(b, 390, 700, { touch: true, dpr: 2 });
-  await page.locator('#openSettings').tap();
-  await page.locator('input[name=kind][value=touch]').tap();
-  await page.locator('#openPads').tap();
+  await page.locator('#openSettings').tap(); await page.locator('#sheetCard [data-act=controls]').tap();
+  await page.locator('#sheetCard [data-kind=touch]').tap();
+  await page.locator('#sheetCard [data-act=pads]').tap();
   await page.screenshot({ path: root + 'shots/ui-pads-390x700.png' });
   await page.locator('[data-slot="0inR"]').tap(); await page.locator('[data-slot="0mid"]').tap();
   ok((await page.locator('[data-slot="0inR"]').innerText()).trim() === 'Down', 'pads: turn and down swapped');
   await page.locator('[data-slot="1arrows"]').tap();
-  await page.locator('#sheetCard [data-act=close]').tap();
-  await page.locator('#sheetCard [data-act=close]').tap();
+  for (let n = 0; n < 3; n++) await page.locator('#sheet [data-act=close]').tap();
   const where = () => page.evaluate(() => [0, 1].map((p) => {
     const q = (c) => { const e = document.querySelector(`.mod.p${p} .ctl.${c}`); return { x: e.offsetLeft + (e.offsetParent.classList.contains('pad') ? e.offsetParent.offsetLeft : 0), y: e.offsetTop }; };
     return { left: q('left'), turn: q('turn'), down: q('down-b') };

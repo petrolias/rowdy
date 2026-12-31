@@ -67,9 +67,10 @@ if (wanted('match')) { // getting ready, the match and its music
   await page.keyboard.press('Escape'); await page.waitForTimeout(200);
   const p1 = await tune(page); await page.waitForTimeout(500); const p2 = await tune(page);
   ok(p1.held && p2.step === p1.step, 'pause holds the music');
-  ok(await page.evaluate(() => /Music: on/.test(document.querySelector('[data-act=music]').textContent)), 'music switch in the pause panel');
+  const musicOn = () => page.locator('#panel [data-act=music]').getAttribute('aria-pressed');
+  ok(await musicOn() === 'true', 'music switch in the pause panel');
   await page.locator('[data-act=music]').click(); await page.waitForTimeout(100);
-  ok((await tune(page)) === null && await page.evaluate(() => /Music: off/.test(document.querySelector('[data-act=music]').textContent)), 'music off');
+  ok((await tune(page)) === null && await musicOn() === 'false', 'music off');
   await page.locator('[data-act=music]').click(); await page.waitForTimeout(100);
   await page.locator('[data-act=resume]').click(); await page.waitForTimeout(300);
   ok((await tune(page)) && !(await tune(page)).held, 'music on again');
