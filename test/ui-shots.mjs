@@ -1,5 +1,5 @@
 // The key screens, for looking at. node test/ui-shots.mjs -> shots/v2-ui-*.png
-import { chromium, open, root, page_url } from './ui-lib.mjs';
+import { chromium, open, root, page_url, pickWay } from './ui-lib.mjs';
 const b = await chromium.launch();
 const shot = async (page, name, o = {}) => { await page.waitForTimeout(350); await page.screenshot({ path: `${root}shots/v2-ui-${name}.png`, ...o }); };
 const scene = (page, settings, play = true) => page.evaluate(([s, go]) => {
@@ -28,7 +28,7 @@ const scene = (page, settings, play = true) => page.evaluate(([s, go]) => {
   await page.locator('#openSettings').click();
   await shot(page, 'setup-more-1280x720');
   await page.locator('#sheet [data-act=close]').click();
-  await page.locator('#wayParty').click();
+  await pickWay(page, '#wayParty');
   await page.locator('[data-players="4"]').click();
   await page.locator('.who-card[data-seat="0"]').click();
   await page.locator('.card.picker').waitFor();
@@ -45,7 +45,7 @@ const scene = (page, settings, play = true) => page.evaluate(([s, go]) => {
   await page.locator('#sheetCard [data-act=keys]').tap();
   await shot(page, 'keys-390x700');
   await page.goto(page_url);
-  await page.locator('#wayParty').tap();
+  await pickWay(page, '#wayParty', 'tap');
   await page.locator('[data-players="3"]').tap();
   await page.locator('.who-card[data-seat="2"]').tap();
   await page.locator('.card.picker').waitFor();

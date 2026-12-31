@@ -22,6 +22,18 @@ export async function open(browser, w, h, opts = {}) {
   await page.waitForTimeout(150);
   return { ctx, page, errs };
 }
+// brings a card of Home to the middle of its carousel, as a player does with the arrow; elsewhere nothing to do
+export async function midWay(page, sel, how = 'click') {
+  const card = page.locator(sel);
+  for (let i = 0; i < 6 && await card.evaluate(e => e.classList.contains('turns') && !e.hasAttribute('data-middle')); i++) {
+    await page.locator('#home .carousel .arrow.next')[how]();
+    await page.waitForTimeout(300);
+  }
+}
+export async function pickWay(page, sel, how = 'click') {
+  await midWay(page, sel, how);
+  await page.locator(sel)[how]();
+}
 // marks a game or a kind of blocks and taps it, as a player does: with a carousel the arrow brings it to the middle first
 export async function choose(page, what, id, how = 'click') {
   const card = page.locator(`#step [data-${what}="${id}"], #sheetCard [data-${what}="${id}"]`).first();
@@ -41,7 +53,7 @@ export async function toCards(page, c = {}) {
     return Object.assign({ solo: true, cpu: 'easy' }, kept);
   });
   const one = c.players ? c.players === 1 : now.solo;
-  await page.locator(one ? (now.cpu === 'none' ? '#waySolo' : '#wayCpu') : '#wayParty').click();
+  await pickWay(page, one ? (now.cpu === 'none' ? '#waySolo' : '#wayCpu') : '#wayParty');
   if (c.players > 1) await page.locator(`[data-players="${c.players}"]`).click();
   await page.locator('#next').click();
   const place = c.place || 'city';
@@ -61,7 +73,7 @@ export async function toCards(page, c = {}) {
 // the shortest way from Home to a match with the saved choices
 export async function startSaved(page) {
   const way = await page.evaluate(() => { const s = window.__rowdy.state().settings; return !s.solo ? '#wayParty' : s.cpu === 'none' ? '#waySolo' : '#wayCpu'; });
-  await page.locator(way).click();
+  await pickWay(page, way);
   await page.locator('#next').click();
   await page.locator('#next').click();
   await page.locator('#start').click();

@@ -3,6 +3,7 @@
   'use strict';
 
   var last = {}; // where each carousel stood, so a card drawn again still moves from there
+  var swiped = 0; // when the last swipe ended: the click that may follow it chooses nothing
 
   function make(tag, cls, parent) {
     var e = document.createElement(tag);
@@ -20,7 +21,7 @@
     return d > n / 2 ? d - n : d;
   }
 
-  function place(card, d, look, flat) {
+  function place(card, d, look, flat, own) {
     var side = d < 0 ? -1 : d > 0 ? 1 : 0, far = Math.abs(d) > 1;
     var t = 'translate(' + side * look.shift + '%,' + (side ? look.drop : 0) + 'px)';
     if (side && !flat) t += ' perspective(600px) rotateY(' + -side * look.turn + 'deg) rotate(' + side * look.spin + 'deg)';
@@ -31,7 +32,8 @@
     card.style.visibility = far ? 'hidden' : 'visible';
     var face = card.querySelector('.pickface') || card, panel = card.querySelector('.panel');
     face.tabIndex = side ? -1 : 0;
-    face.setAttribute('aria-pressed', String(!side));
+    if (own) card.toggleAttribute('data-middle', !side); // a button that acts, not a choice that stays pressed
+    else face.setAttribute('aria-pressed', String(!side));
     if (panel) panel.inert = !!side; // at the side it is only seen: a tap brings the card to the middle
   }
 
@@ -49,7 +51,8 @@
 
   /* o: { name, items: [{ id, picture, label, add(panel) }], at: id, data: the attribute that says the id, look: a style of cards.json,
    *      motion, width, names, arrows, dots, labels: { prev, next }, move(id): another card came to the middle,
-   *      tap(id): the middle card was tapped } */
+   *      tap(id): the middle card was tapped }
+   * An item with el, a button that is already on the page, is carried as it is: its own click works in the middle only. */
   function carousel(parent, o) {
     var items = o.items, n = items.length, at = 0;
     items.forEach(function (item, i) { if (item.id === o.at) at = i; });
@@ -63,6 +66,12 @@
     function step(by) { var to = items[(at + by + n) % n]; if (to.id !== items[at].id) o.move(to.id); }
 
     var cards = items.map(function (item, i) {
+      if (item.el) {
+        item.el.classList.add('turns');
+        stage.appendChild(item.el);
+        place(item.el, offset(i, from, n), o.look, flat, true);
+        return item.el;
+      }
       var named = o.names && !item.noWord, made = cardOf(stage, item.picture, named ? item.label : '', item.add, item.under), b = made.card;
       made.face.setAttribute(o.data, item.id);
       made.face.setAttribute('data-at', item.id);
@@ -82,8 +91,23 @@
     });
     if (from !== at) {
       void stage.offsetWidth; // the old places are drawn first, then they move
-      cards.forEach(function (b, i) { place(b, offset(i, at, n), o.look, flat); });
+      cards.forEach(function (b, i) { place(b, offset(i, at, n), o.look, flat, !!items[i].el); });
     }
+
+    // the cards with a click of their own: heard before them, so that a card at the side only comes to the middle
+    function which(e) { for (var i = 0; i < n; i++) if (items[i].el && cards[i].contains(e.target)) return i; return -1; }
+    stage.addEventListener('click', function (e) {
+      var i = which(e);
+      if (i < 0 || (i === at && Date.now() - swiped > 100)) return;
+      e.stopPropagation();
+      if (Date.now() - swiped > 100) o.move(items[i].id);
+    }, true);
+    stage.addEventListener('keydown', function (e) {
+      if (which(e) < 0 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      step(e.key === 'ArrowLeft' ? -1 : 1);
+    });
 
     var x = null;
     stage.addEventListener('pointerdown', function (e) { x = e.clientX; dragged = false; });
@@ -94,6 +118,7 @@
       x = null;
       if (Math.abs(by) < o.motion.swipe) return;
       dragged = true;
+      swiped = Date.now();
       step(by < 0 ? 1 : -1);
     });
 

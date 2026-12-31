@@ -23,7 +23,7 @@
     var rows = layout.rows.map(function (row) {
       var names = Array.isArray(row) ? row : row.carousel;
       listed = listed.concat(names);
-      return { names: names, carousel: !Array.isArray(row), start: row.start,
+      return { names: names, carousel: !Array.isArray(row), spec: row,
         parts: names.map(homePart).filter(function (p) { return !!p; }) };
     });
     // the card of a module that the layout does not name: a row of its own, above the small buttons
@@ -32,7 +32,13 @@
     var now = layout.name + rows.map(function (r) { return r.parts.map(function (p) { return p.id + (p.hidden ? '-' : ''); }).join(); }).join(';');
     if (now === homeNow) return;
     homeNow = now;
-    var old = home.querySelectorAll('.row, .rowdots');
+    var old = home.querySelectorAll('.row');
+    Array.prototype.forEach.call(home.querySelectorAll('.turns'), function (p) {
+      p.classList.remove('turns');
+      p.removeAttribute('style');
+      p.removeAttribute('data-middle');
+      p.tabIndex = 0;
+    });
     rows.forEach(function (r) {
       // alone in its row: the title, the street and Play again as a wide button
       if (r.names[0] === 'title' || r.names[0] === 'street' || (r.names[0] === 'playAgain' && r.names.length === 1 && !r.carousel)) {
@@ -49,8 +55,9 @@
       box.setAttribute('data-n', shown.length);
       box.style.setProperty('--n', shown.length);
       if (r.carousel && shown.length) {
-        var start = homePart(r.start);
-        carouselRow(box, shown, shown.indexOf(start) >= 0 ? start : shown.indexOf($('waySolo')) >= 0 ? $('waySolo') : shown[0]);
+        var start = homePart(r.spec.start);
+        if (shown.indexOf(start) < 0) start = shown.indexOf($('waySolo')) >= 0 ? $('waySolo') : shown[0];
+        carouselRow(box, shown, r.spec, start.id);
       }
     });
     // a layout may leave Play again out altogether
@@ -58,22 +65,18 @@
     Array.prototype.forEach.call(old, function (e) { e.remove(); });
   }
 
-  // a carousel: the card of "start" in the middle, a dot for each card
-  function carouselRow(box, cards, start) {
-    var dots = el('div', 'rowdots', $('home'));
-    dots.setAttribute('aria-hidden', 'true');
-    cards.forEach(function () { el('i', '', dots); });
-    function middle(card) { var r = card.getBoundingClientRect(); return r.left + r.width / 2; }
-    function mark() {
-      var b = box.getBoundingClientRect(), mid = b.left + b.width / 2, at = 0;
-      cards.forEach(function (c, i) { if (Math.abs(middle(c) - mid) < Math.abs(middle(cards[at]) - mid)) at = i; });
-      Array.prototype.forEach.call(dots.children, function (dot, i) { dot.classList.toggle('on', i === at); });
-    }
-    box.addEventListener('scroll', mark, { passive: true });
-    new ResizeObserver(function () { // it shows, or the screen turns
-      var b = box.getBoundingClientRect();
-      if (!b.width) return;
-      box.scrollLeft += middle(start) - b.left - b.width / 2;
-      mark();
-    }).observe(box);
+  // the carousel of the choice cards, carrying the buttons of Home: arrows, dots, the neighbours behind the middle one
+  function carouselRow(box, cards, row, at) {
+    var old = box.querySelector('.carousel'), held = box.contains(document.activeElement);
+    RowdyCarousel(box, {
+      name: 'home', items: cards.map(function (c) { return { id: c.id, el: c }; }), at: at, look: RowdyCards.styles[row.style || 'depth'],
+      motion: RowdyCards.motion, width: 190, arrows: row.arrows !== false, dots: row.dots !== false,
+      labels: { prev: Lang.tr('Back'), next: Lang.tr('Next') },
+      move: function (id) { carouselRow(box, cards, row, id); }, tap: function () {}
+    });
+    if (old) old.remove();
+    if (held) box.querySelector('[data-middle]').focus({ preventScroll: true });
   }
+
+  // Home is shown again: every carousel starts where home.json says
+  function restartHome() { homeNow = ''; }

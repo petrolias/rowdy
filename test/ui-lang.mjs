@@ -1,5 +1,5 @@
 // Every language: can be chosen, fits, and leads back to English. node test/ui-lang.mjs [shots folder]
-import { chromium, open, choose } from './ui-lib.mjs';
+import { chromium, open, choose, pickWay } from './ui-lib.mjs';
 const shots = process.argv[2];
 let good = 0, bad = 0;
 const ok = (v, what) => { if (v) good++; else { bad++; console.log('FAIL', what); } };
@@ -27,7 +27,7 @@ await Promise.all([[390, 700, true], [1280, 800, false], [844, 390, true]].map(a
     out = out.concat(await views());
     await page.click('#openInfo'); out = out.concat(await views()); await page.keyboard.press('Escape');
     await page.click('#openHow'); out = out.concat(await views()); await page.click('[data-how=boomerang]'); out = out.concat(await views()); await page.keyboard.press('Escape');
-    await page.click('#wayCpu'); out = out.concat(await views()); await page.click('#next'); out = out.concat(await views());
+    await pickWay(page, '#wayCpu'); out = out.concat(await views()); await page.click('#next'); out = out.concat(await views());
     await page.click('.pick[data-place=city]'); await page.click('#next'); out = out.concat(await views()); await choose(page, 'game', 'battle', 'click'); out = out.concat(await views());
     await page.click('#back'); await page.click('#back'); await page.click('#back');
     ok(!out.length, tag + code + ' too long: ' + out.join(' | '));
@@ -54,7 +54,7 @@ await Promise.all([[390, 700, true], [1280, 800, false], [844, 390, true]].map(a
 { const { page, ctx } = await open(b, 1280, 1100); // tall: the street is on Home
   await page.locator('#facade .lodger').first().click(); ok(await page.locator('#facade .lodger.perform').count() === 1, 'the one tapped in the street moves');
   await page.waitForTimeout(1400); ok(await page.locator('#facade .perform').count() === 0, 'and settles');
-  await page.click('#wayCpu');
+  await pickWay(page, '#wayCpu');
   for (const id of await page.evaluate(() => RowdyCast.LIST.map(c => c.id))) {
     await page.locator('.who-card').first().click(); await page.locator(`.face-pick[data-id=${id}]`).click();
     const move = await page.evaluate(id => { const f = document.querySelector(`.face-pick[data-id=${id}] .face.perform[data-move] .fig, .face.perform[data-move=${id}] .fig`); return f ? getComputedStyle(f).animationName : ''; }, id);

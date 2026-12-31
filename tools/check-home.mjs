@@ -2,6 +2,7 @@
 const ALONE = ['title', 'street'];
 const CARDS = ['solo', 'cpu', 'party', 'link'];
 const BUTTONS = ['tutorial', 'scores', 'settings', 'info'];
+const STYLES = ['depth', 'edges', 'deck']; // as in src/ui/cards/cards.json
 
 // "module:<folder>" is the card of a module (src/modules/): it may be off or gone, so any folder name passes here
 const isCard = n => CARDS.includes(n) || n === 'playAgain' || /^module:[a-z0-9-]+$/.test(n);
@@ -26,6 +27,7 @@ export function checkHome(home) {
       if (!Array.isArray(row)) {
         if (!names.every(isCard)) fail(l.name, 'a carousel holds only cards');
         if (row.start && !names.includes(row.start)) fail(l.name, `"start" is not in the carousel`);
+        if (row.style && !STYLES.includes(row.style)) fail(l.name, `"style" is one of ${STYLES.join(', ')}`);
       } else if (names.some(n => ALONE.includes(n)) ? names.length > 1 : !(names.every(isCard) || names.every(n => BUTTONS.includes(n)))) {
         fail(l.name, `${ALONE.join(', ')} stand alone; cards and small buttons do not share a row`);
       }

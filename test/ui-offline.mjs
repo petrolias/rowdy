@@ -1,7 +1,7 @@
 // The page from a web address plays with no network.
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
-import { chromium, root, open } from './ui-lib.mjs';
+import { chromium, root, open, pickWay } from './ui-lib.mjs';
 
 let passed = 0, failed = 0;
 const ok = (what, yes) => { if (yes) passed++; else { failed++; console.log('FAIL ' + what); } };
@@ -32,7 +32,7 @@ const browser = await chromium.launch();
   up = false;
   await page.reload();
   ok('with no network the kept page opens', await shown() === 'second');
-  await page.locator('#waySolo').click();
+  await pickWay(page, '#waySolo');
   ok('and it can be played from there', await page.locator('#next').isVisible() || await page.locator('#step').isVisible());
   await ctx.close();
   server.close();

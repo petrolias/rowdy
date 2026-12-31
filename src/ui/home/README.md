@@ -13,8 +13,8 @@
 ```json
 { "layouts": [
   { "name": "phone", "width": [0, 599],
-    "rows": [["title"], ["street"], ["playAgain"],
-             { "carousel": ["party", "solo", "cpu"], "start": "solo" },
+    "rows": [["title"], ["street"],
+             { "carousel": ["party", "playAgain", "solo", "cpu"], "start": "playAgain" },
              ["link", "module:album"],
              ["tutorial", "scores", "settings", "info"]] },
   { "name": "everything else", "rows": [ ] }
@@ -25,7 +25,7 @@
 
 **Rows,** from top to bottom:
 - a list of names: they stand side by side, equally wide;
-- `{ "carousel": [names], "start": name }`: a carousel, the names from left to right, `start` in the middle when Home shows, one dot for each card.
+- `{ "carousel": [names], "start": name }`: a carousel, the names from left to right, `start` in the middle when Home shows. It is the carousel of the choice cards: arrows, swipe, one dot for each card, the neighbours behind the middle one; a tap on a neighbour brings it to the middle, a tap on the middle card chooses it. Optional: `"arrows": false`, `"dots": false`, `"style"`: `depth` (as shipped), `edges` or `deck`. A card that does not show (no last match yet) takes no place, and Solo is then in the middle.
 
 **Names.**
 
@@ -42,9 +42,9 @@
 A name stands once in a layout. A row where nothing shows takes no room. `home.json` says where things stand, not how big they are: the sizes are in `src/styles/02-first-page.css`, which makes everything fit.
 
 ## Examples
-- No carousel on a phone: write `["party", "solo", "cpu"]` in place of `{ "carousel": [...], "start": "solo" }`.
-- "Play again" in the carousel: delete the row `["playAgain"]` and write `{ "carousel": ["party", "solo", "cpu", "playAgain"], "start": "playAgain" }`. Until there is a last match, Solo is in the middle.
-- No "Play again" at all: delete the row `["playAgain"]`.
+- No carousel on a phone: write `["party", "playAgain", "solo", "cpu"]` in place of `{ "carousel": [...], "start": "playAgain" }`.
+- "Play again" as a wide button above the cards, as on a wide screen: take it out of the carousel and add the row `["playAgain"]`.
+- No "Play again" at all: take its name out, from its row or from the carousel.
 
 ## Check a change
 `node --test test/home.test.mjs`, then `node build.mjs` (it stops and says why on a wrong file; the rules are in `tools/check-home.mjs`), then look at it on a phone size and a desktop size. It reaches players with the next publish (a new APK for the Android app).

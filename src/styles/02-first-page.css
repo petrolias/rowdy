@@ -68,13 +68,11 @@ h1 {
 .row[hidden] { display: none; }
 .row.ways { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; width: 100%; max-width: calc(var(--n) * 215px); }
 @media (max-width: 759px) { .row.ways { gap: 8px; } .row.ways:is([data-n="3"], [data-n="4"], [data-n="5"]) .way { padding-left: 3px; padding-right: 3px; } .row.ways:is([data-n="3"], [data-n="4"], [data-n="5"]) b { font-size: 16px; } }
-/* a carousel: the cards side by side, one in the middle, a dot for each */
-.row.trio { --w: min(200px, 52vw); display: flex; gap: 10px; align-self: stretch; min-width: 0; margin: 0 -12px; padding: 0 calc((100% - var(--w)) / 2 + 12px) 8px;
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.row.trio .way { flex: 0 0 var(--w); scroll-snap-align: center; }
-.rowdots { display: flex; justify-content: center; gap: 8px; margin: -12px 0 -2px; }
-.rowdots i { width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; }
-.rowdots i.on { background: var(--ink); }
+/* a carousel of Home: the one of the choice cards (11-carousel.css), carrying Home's own buttons */
+.row.trio { align-self: stretch; max-width: none; margin: -4px -12px -6px; }
+#home .trio .stage > .turns { grid-area: 1 / 1; width: min(58%, var(--wide)); justify-content: center; user-select: none; -webkit-user-select: none;
+  transition: transform var(--ms) ease-out, opacity var(--ms) ease-out; }
+.trio .spots { margin-top: -6px; }
 .way {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; min-width: 0; padding: 7px 6px 8px; cursor: pointer;
   background: var(--way); color: var(--bottle); touch-action: manipulation;
@@ -161,7 +159,6 @@ h1 {
 /* home.json may leave Play again out, or put it among the cards: it then stands like one of them */
 #playAgain.off { display: none; }
 #home .row #playAgain.ascard:not([hidden]) { flex-direction: column; justify-content: center; gap: 3px; min-height: 0; min-width: 0; padding: 6px 4px; text-align: center; }
-#home .row.trio #playAgain.ascard { flex: 0 0 var(--w); scroll-snap-align: center; }
 #home .row #playAgain.ascard .pics { gap: 4px; }
 #home .row #playAgain.ascard .pics > span { width: min(40px, var(--art, 100px) * .5); height: min(40px, var(--art, 100px) * .5); }
 #home .row #playAgain.ascard .again-text { flex: none; max-width: 100%; }

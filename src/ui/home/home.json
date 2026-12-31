@@ -3,6 +3,7 @@
 // "width", "height"  [from, to] in CSS pixels, both included; null = no limit on that side.
 // "rows"     from top to bottom. A list is a row, side by side. { "carousel": [...], "start": "solo" } is a carousel:
 //            the names from left to right, "start" the one in the middle when Home shows.
+//            It may also say "arrows": false, "dots": false, "style": "depth" | "edges" | "deck".
 // Names:     title, street (each alone in its row)
 //            playAgain (may be left out; alone = a wide button, or a card among the cards, also in a carousel)
 //            solo, cpu, party, link, module:album (the cards)
@@ -28,8 +29,7 @@
       "rows": [
         ["title"],
         ["street"],
-        ["playAgain"],
-        { "carousel": ["party", "solo", "cpu"], "start": "solo" },
+        { "carousel": ["party", "playAgain", "solo", "cpu"], "start": "playAgain" },
         ["link", "module:album"],
         ["tutorial", "scores", "settings", "info"]
       ]

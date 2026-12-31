@@ -25,12 +25,13 @@
     view.tab = null;
     view.key = '';
     if (Music && step < 0) Music.stop();
+    if (step < 0) restartHome();
     renderSetup();
     $('setup').scrollTop = 0;
     // the place chosen last time is on screen, however long the list
     var place = step === 1 && $('step').querySelector('.pick[data-place][aria-pressed=true]');
     if (place) place.scrollIntoView({ block: 'nearest' });
-    var mark = step < 0 ? $(wayButton()) : $('step').querySelector('.forward'); // Enter goes on with what is marked
+    var mark = step < 0 ? $('home').querySelector('[data-middle]') || $(wayButton()) : $('step').querySelector('.forward'); // Enter goes on with what is marked
     if (mark) mark.focus({ preventScroll: true });
   }
 
@@ -64,6 +65,7 @@
     saveSettings();
     view.step = -1;
     view.key = '';
+    restartHome();
     startMatch();
   }
 

@@ -1,5 +1,5 @@
 // Everything before a match: Home, the four cards, Settings, Info, How to play, the tutorial. node test/ui-screens.mjs
-import { chromium, open, toCards, page_url, choose, setKind } from './ui-lib.mjs';
+import { chromium, open, toCards, page_url, choose, setKind, pickWay, midWay } from './ui-lib.mjs';
 let pass = 0, fail = 0;
 const ok = (v, what) => { if (v) pass++; else { fail++; console.log('FAIL', what); } };
 const b = await chromium.launch();
@@ -27,18 +27,18 @@ const looksRight = async (page, tag) => { const f = await fits(page); ok(f.wide,
 for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, false]]) {
   const { ctx, page, errs } = await open(b, w, h, { touch });
   const tag = `${w}x${h}`;
-  ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === (w < 600 ? 'wayParty,waySolo,wayCpu' : 'waySolo,wayCpu,wayParty') + ',openAlbum,openHow,openScores,openSettings,openInfo', tag + ' Home: the ways (no Link Play from a file), the album card and four buttons');
+  ok(await page.evaluate(() => [...document.querySelectorAll('#setup button')].filter(e => e.offsetWidth).map(e => e.id).join()) === (w < 600 ? 'wayParty,waySolo,wayCpu,,' : 'waySolo,wayCpu,wayParty') + ',openAlbum,openHow,openScores,openSettings,openInfo', tag + ' Home: the ways (no Link Play from a file), the album card and four buttons');
   await looksRight(page, tag + ' home');
   ok(await page.evaluate(() => {
     const scores = document.getElementById('openScores'), info = document.getElementById('openInfo');
     return scores.textContent.trim() === '' && scores.getAttribute('aria-label') === 'Best scores' && !!scores.querySelector('svg') &&
       info.getAttribute('aria-label') === 'Info' && !!info.querySelector('svg');
   }), tag + ' trophy and Info are pictures with a name');
-  await page.click('#wayCpu');
+  await pickWay(page, '#wayCpu');
   ok(await shown(page, '#cards') && await page.locator('[data-players]').count() === 0, tag + ' no count to choose against the computer');
   ok(await page.locator('[data-cpu]').count() === 4 && await page.locator('input[name=easy]').count() === 1, tag + ' four faces, Easy only for you');
   await looksRight(page, tag + ' who');
-  await page.click('#back'); await page.click('#wayParty');
+  await page.click('#back'); await pickWay(page, '#wayParty');
   await page.click('[data-players="4"]');
   ok(await page.locator('.who-card').count() === 4 && await page.locator('[data-cpu]').count() === 0, tag + ' four neighbours');
   await looksRight(page, tag + ' who, four');
@@ -87,7 +87,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
   await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ lang: 'el' })));
   await page.reload(); await page.waitForTimeout(150);
-  await page.click('#wayCpu'); await page.click('#next');
+  await pickWay(page, '#wayCpu'); await page.click('#next');
   for (const g of ['cute', 'fun', 'adventure', 'countries']) { await page.click(`[data-tab=${g}]`); ok(await inOrder(page), 'Greek order in ' + g); }
   ok(!errs.length, 'errors ' + errs);
   await ctx.close();
@@ -95,7 +95,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 
 { // one person with no computer plays only Alone; Together for four
   const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
-  await page.click('#waySolo'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
+  await pickWay(page, '#waySolo'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
   ok(await page.locator('[data-game]').count() === 1 && await page.locator('#start').count() === 1 &&
     await page.locator('#start').count() === 1 && await page.locator('#dots i').count() === 3, 'Solo gets the same card, with its one game');
   await page.click('#back');
@@ -104,7 +104,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   let s = await state(page);
   ok(s.screen === 'countdown' && s.match.mode === 'solo' && s.match.players.length === 1, 'Alone starts');
   await page.reload(); await page.waitForTimeout(150);
-  await page.click('#wayParty'); await page.click('[data-players="4"]');
+  await pickWay(page, '#wayParty'); await page.click('[data-players="4"]');
   const off = () => page.evaluate(() => { const r = [...document.querySelectorAll('#step [data-players]')].map(e => e.getBoundingClientRect()), w = document.documentElement.clientWidth; return Math.abs(r[0].left - (w - r[r.length - 1].right)); });
   ok(await off() < 3, 'Party Play: the row of 2, 3 and 4 is in the middle ' + await off()); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
   ok(await page.locator('[data-game=coop]').count() === 1, 'Together with four');
@@ -118,8 +118,8 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 { // Together against the computer: you and the computer in one window
   const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
   await setKind(page, 'touch', 'click');
-  await page.click('#wayParty'); await page.click('[data-players="4"]'); await page.click('#back'); // four were here before
-  await page.click('#wayCpu'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
+  await pickWay(page, '#wayParty'); await page.click('[data-players="4"]'); await page.click('#back'); // four were here before
+  await pickWay(page, '#wayCpu'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
   ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, 'Together against the computer');
   await choose(page, 'game', 'coop', 'click'); await page.click('#back'); await page.click('#back');
   await page.click('[data-cpu=hard]'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
@@ -142,14 +142,14 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 
 { // keyboard: Enter all the way, Escape back, choices remembered
   const { ctx, page, errs } = await open(b, 1280, 720);
-  await page.locator('#wayCpu').focus();
+  await midWay(page, '#wayCpu'); await page.locator('#wayCpu').focus();
   for (let i = 0; i < 4; i++) await page.keyboard.press('Enter');
   const s = await state(page);
   ok(s.screen === 'countdown' && s.settings.solo && s.settings.cpu === 'easy' && s.match.mode === 'clock' && s.match.blocks === 'rowdy' && s.settings.theme === 'city', 'Enter, Enter, Enter plays the first choices ' + JSON.stringify([s.screen, s.match?.mode]));
   await page.reload(); await page.waitForTimeout(150);
-  await page.click('#wayCpu'); await page.keyboard.press('Escape');
+  await pickWay(page, '#wayCpu'); await page.keyboard.press('Escape');
   ok(await shown(page, '#home'), 'Escape goes back');
-  await page.click('#wayCpu');
+  await pickWay(page, '#wayCpu');
   await page.click('.who-card[data-seat="0"]'); await page.waitForTimeout(500);
   ok(await page.locator('.face-pick').first().getAttribute('data-id') === 'zizela', 'the brick shapes come first');
   await page.click('.face-pick[data-id=zumzo]'); await page.click('.face-pick[data-id=zumzo]');
@@ -244,9 +244,9 @@ for (const junk of ['{', 'null', '7', '"x"', '[]', '{"players":99,"mode":"x","ro
 }
 { // impatient fingers
   const { ctx, page, errs } = await open(b, 1280, 720);
-  await page.locator('#wayCpu').dblclick();
+  await midWay(page, '#wayCpu'); await page.locator('#wayCpu').dblclick();
   ok((await state(page)).screen === 'setup' && await shown(page, '#cards'), 'a double click on Play starts nothing');
-  await page.click('#back'); await page.locator('#wayCpu').focus();
+  await page.click('#back'); await midWay(page, '#wayCpu'); await page.locator('#wayCpu').focus();
   await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
   ok(await page.locator('#ask').textContent() === 'How tough?', 'a held Enter goes one card');
   ok(!errs.length, 'errors ' + errs);
