@@ -85,8 +85,9 @@ h1 {
 .way .art { overflow: hidden; flex-wrap: nowrap; }
 #wayParty .art, #openFriends .art { flex-wrap: wrap; }
 .way b { font: 400 20px/1.1 var(--display); }
-/* the Solo card has no word: its picture takes that room too, with the play button under the character */
-#waySolo .art { flex: 1 0 auto; flex-direction: column; gap: 0; }
+/* the Solo card has no word: it is one big play button, which takes the room of the word too */
+#waySolo .art { flex: 1 0 auto; }
+#waySolo .go { width: calc(var(--art, 100px) * 1.05); height: calc(var(--art, 100px) * 1.05); margin: 0; }
 .way .go { width: 44px; height: 44px; margin-top: -16px; line-height: 0; position: relative; }
 .way .go > svg { display: block; width: 100%; height: 100%; }
 .way small { font-size: 13px; font-weight: 700; line-height: 1.2; }
@@ -119,7 +120,6 @@ h1 {
   #home { --art: clamp(56px, 20vh - 70px, 100px); gap: min(18px, 1.6vh); }
   .way .art { height: var(--art); }
   .way .head { width: calc(var(--art) * .86); height: calc(var(--art) * .86); }
-  #waySolo .head { width: calc(var(--art) * .76); height: calc(var(--art) * .76); }
   #wayCpu .head { width: calc(var(--art) * .58); height: calc(var(--art) * .58); }
   #wayParty .head { width: calc(var(--art) * .46); height: calc(var(--art) * .46); }
   #wayParty .art { padding: 0 max(0px, calc(50% - var(--art) * .46 - 3px)); } /* two heads to a row */
