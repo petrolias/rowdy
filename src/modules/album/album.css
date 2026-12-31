@@ -50,6 +50,10 @@
 .album-road .who > svg, .album-road .end > svg { display: block; width: 100%; height: 100%; }
 .album-road .end { position: absolute; right: -26px; bottom: -6px; width: 24px; height: 24px; }
 .album-road .said { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 2px 10px; color: #0E3B32; background: #FFD93D; border: 3px solid var(--ink); border-radius: 10px; }
+/* a clock hangs on the awning: the road runs under the board, its walker small enough to leave the blocks seen */
+.sill .album-road { top: -2px; bottom: auto; }
+.sill .album-road .who { bottom: -6px; width: 24px; height: 18px; }
+.sill .album-road .end { bottom: -7px; width: 20px; height: 20px; }
 /* something new in the album: a dot on its button on Home */
 #openAlbum { position: relative; }
 /* a special place wears its sign (album.json: special) */
