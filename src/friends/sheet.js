@@ -84,7 +84,7 @@
 
   // the pictures of the two ways in, so no reading is needed: a flag to start, a friend more to join
   function figureAt(id, x, y, size) {
-    var drawing = Cast ? Cast.figure(id, 'happy').replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') : '';
+    var drawing = Cast ? Cast.figure(id, 'happy') : '';
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + size / 120 + ')">' + drawing + '</g>';
   }
   function startArt() {
@@ -131,8 +131,7 @@
     if (!sheet || sheet.type !== 'friends') return;
     var card = $('sheetCard'), top = card.scrollTop;
     card.textContent = '';
-    var title = el('h2', '', card, 'Link Play');
-    title.id = 'sheetTitle';
+    var title = sheetTitle(card, 'Link Play');
     closeX(card, title);
     if (net.note) el('p', 'note', card, net.note).setAttribute('role', 'status');
     function big(label, cls, act, fn) {

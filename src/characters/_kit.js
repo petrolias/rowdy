@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var INK = '#0E3B32', WHITE = '#FFFFFF';
+  var INK = globalThis.RowdyInk, WHITE = '#FFFFFF';
 
   // ink = text colour on color; light = the second colour of the awning pattern
   var LIST = [];
@@ -211,6 +211,11 @@
       G(3.6, 9, figure(id, mood), 0, 0.94) + '</svg>';
   }
 
+  // the whole neighbour in a box of its own; attrs: what the screen puts on the <svg> (class, place, size)
+  function whole(id, mood, attrs) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" ' + (attrs ? attrs + ' ' : '') + 'viewBox="-6 -6 132 132">' + figure(id, mood) + '</svg>';
+  }
+
   // what a character file draws with
   var KIT = { P: P, L: L, R: R, C: C, E: E, G: G, body: body, arm: arm, limb: limb, eyes: eyes, mouth: mouth, cheeks: cheeks, tear: tear,
     INK: INK, WHITE: WHITE, n1: n1, stroke: stroke, at: at };
@@ -232,6 +237,7 @@
     symbol: symbol,
     figure: figure,
     portrait: portrait,
+    whole: whole,
     paintPattern: paintPattern
   };
 

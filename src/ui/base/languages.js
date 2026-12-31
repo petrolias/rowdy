@@ -8,8 +8,7 @@
     var card = $('sheetCard'), here = null;
     card.textContent = '';
     card.className = 'card languages';
-    var h = el('h2', '', card, 'Language');
-    h.id = 'sheetTitle';
+    var h = sheetTitle(card, 'Language');
     if (Lang.current() !== 'en') h.textContent += ' / Language';
     var x = closeX(card, h);
     var grid = el('div', 'tongues', card);

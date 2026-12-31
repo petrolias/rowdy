@@ -7,9 +7,7 @@
 
   // back: inside a book the X goes back to the books, not out of the album
   function head(host, sheet, title, back) {
-    var h = host.el('h2', '', sheet, title);
-    h.id = 'sheetTitle';
-    return host.closeX(sheet, h, back);
+    return host.closeX(sheet, host.sheetTitle(sheet, title), back);
   }
 
   function found(host, parent, n) { host.el('p', 'howmany', parent, 'Found ' + n.have + ' of ' + n.of); }

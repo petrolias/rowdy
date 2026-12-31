@@ -22,7 +22,7 @@ export const rules = ['blocks/blocks.json', 'balance/balance.json', ...['pieces'
   'skills/_list.js', ...rulesOf('skills'), 'modes/_list.js', ...rulesOf('modes'),
   'mechanics/_list.js', ...all('mechanics'), ...rulesOf('mechanics'), 'core/mechanics.js', 'core/engine.js', 'computer/bot.js'];
 // every character is a folder with its drawing and its move, every theme one with its drawing, tune and words
-export const characters = ['characters/_kit.js', ...characterFolders.map(d => d + '/character.js')];
+export const characters = ['drawing/_ink.js', 'characters/_kit.js', ...characterFolders.map(d => d + '/character.js')];
 export const themes = ['themes/_kit.js', 'themes/_country.js', ...themeFolders.flatMap(d => [d + '/theme.js', d + '/music.js'])];
 // the block cells on the canvas; piece.js first, the others use its kit
 export const graphics = ['piece', 'face', 'junk', 'solid'].map(f => `graphics/blocks/${f}.js`);
@@ -35,7 +35,7 @@ export const looks = ['drawing/looks.js', ...elements.filter(d => existsSync(new
 export const worker = 'offline/sw.js';
 // the target comes first; build.mjs swaps web.js for the one it is asked for
 export const platforms = all('platforms');
-export const scripts = ['platforms/web.js', ...languages, ...words, ...rules, ...effects, ...drawings, ...looks, 'flags.js', 'ui/cards/cards.json', 'ui/cards/carousel.js', ...moduleScripts, 'core/sound.js', 'core/music.js', 'core/input.js', 'friends/link.js', 'ui/layout.js', 'ui/together-layout.js'];
+export const scripts = ['platforms/web.js', ...languages, ...words, ...rules, ...effects, ...drawings, ...looks, 'flags.js', 'ui/cards/cards.json', 'ui/cards/parts.js', 'ui/cards/carousel.js', ...moduleScripts, 'core/sound.js', 'core/music.js', 'core/input.js', 'friends/link.js', 'ui/layout.js', 'ui/together-layout.js'];
 // The screens, joined into one function. The order is written here: a new screen file gets its place in this list.
 // "With friends" (docs/agents/connect.md) lives in friends/; its two files load before the start.
 export const page = [

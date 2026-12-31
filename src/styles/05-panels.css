@@ -55,7 +55,7 @@
 }
 .bind small { font-size: 13px; }
 .bind b { font-size: 14px; line-height: 1.1; }
-.bind.waiting { background: #FFDD55; color: #0E3B32; }
+.bind.waiting { background: #FFDD55; color: var(--bottle); }
 /* the button screen: a small drawing of the two sides, thumb row at the bottom */
 .padgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 10px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(3, 56px); gap: 6px; max-width: 320px; margin: 0 auto; }
 .padgrid .bind { flex-direction: row; gap: 7px; }

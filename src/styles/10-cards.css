@@ -3,10 +3,9 @@
 #cards { max-width: 760px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 10px; text-align: center; }
 .cardtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .cardtop .btn { width: 48px; height: 48px; }
-#dots { display: flex; gap: 8px; }
-#dots i, .how-dots i { display: block; width: 12px; height: 12px; border: 3px solid var(--ink); border-radius: 50%; background: var(--button); }
-#dots i { width: 16px; height: 16px; }
-#dots i.on, .how-dots i.on { background: var(--ink); }
+.spots { display: flex; justify-content: center; gap: 8px; }
+.spots i { display: block; width: 12px; height: 12px; border: 3px solid var(--ink); border-radius: 50%; background: var(--button); }
+.spots i.on { background: var(--ink); }
 #ask { margin: 0; font: 400 clamp(28px, 6vw, 40px)/1.15 var(--display); }
 #step { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 /* Next and Start stay in reach while a long card scrolls under them */
@@ -188,7 +187,7 @@
 .how-turn { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .how-turn .btn { width: 52px; height: 52px; }
 .how-turn .btn:disabled { opacity: .35; cursor: default; }
-.how-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.how-dots { flex-wrap: wrap; gap: 5px; }
 @media (max-height: 500px) {
   .card.how { max-width: 640px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; align-content: center; }
   .how-pic { grid-row: 1 / span 6; align-self: center; }
@@ -236,7 +235,7 @@
 @keyframes m-hop { 50% { transform: translateY(-16px); } }
 .tut-keys { display: flex; justify-content: center; gap: 10px; width: 100%; }
 .tut-keys .btn { flex: 1; max-width: 76px; min-height: 60px; padding: 0; }
-.tut-keys .btn.glow { background: #FFDD55; color: #0E3B32; animation: m-glow .7s ease-in-out infinite alternate; }
+.tut-keys .btn.glow { background: #FFDD55; color: var(--bottle); animation: m-glow .7s ease-in-out infinite alternate; }
 @keyframes m-glow { to { transform: translateY(-5px); box-shadow: 0 9px 0 var(--ink); } }
 @media (orientation: landscape) {
   .card.tutorial { max-width: 720px; flex-direction: row; justify-content: center; align-items: center; gap: 18px; }

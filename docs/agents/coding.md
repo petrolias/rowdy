@@ -14,6 +14,12 @@
 - The style in [AESTHETICS.md](../game/AESTHETICS.md) is approved by the owner. New things follow it; the style changes only if he asks.
 - Score and name have no colour behind them. Yellow behind words only means "something just happened".
 
+## One component for one thing
+- One thing (a skill, a place, a character, a game, a card, a button) is one component: its drawing **and** its frame are written once and reused by every screen, so a change in one place applies everywhere.
+- A thing shown big here and small there is one component with named variants, written in the same place.
+- Before drawing or styling something, search for it. Never copy its markup or its styles into a second file.
+- The shared parts of the screens are in `src/ui/cards/parts.js` (page dots, back and next arrows). The dark outline colour is `RowdyInk` in scripts and `var(--bottle)` in styles (`--ink` changes with the place).
+
 ## Code
 - Plain JavaScript, no framework, no runtime dependency. One page is built from `src/files.mjs`.
 - `core`, `skills`, `mechanics` and `balance` never touch the page, the clock or `Math.random`.

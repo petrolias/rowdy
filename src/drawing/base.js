@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var INK = '#0E3B32', DAY = '#E4F3EC', SHADE = '#CFE6DB', WALL = '#F4A9B8', CARD = '#BF8F5E',
+  var INK = globalThis.RowdyInk, DAY = '#E4F3EC', SHADE = '#CFE6DB', WALL = '#F4A9B8', CARD = '#BF8F5E',
       SHUTTER = '#2F8F74', WHITE = '#FFFFFF', GHOST = '#2F6B5A', BRICK = '#2A5B4F';
 
   var Cast = (typeof globalThis !== 'undefined' && globalThis.RowdyCast);

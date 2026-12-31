@@ -40,7 +40,7 @@
     card.textContent = '';
     card.className = 'card settings';
     closeX(card);
-    el('h2', 'sr', card, 'Settings').id = 'sheetTitle';
+    sheetTitle(card, 'Settings', 'sr');
     menuTiles(card, renderSettings);
     (card.querySelector('[data-act="' + focusAt + '"]') || $('sheet').querySelector('.close-x')).focus({ preventScroll: true });
   }
@@ -59,7 +59,7 @@
     card.textContent = '';
     card.className = 'card settings controls';
     var x = closeX(card);
-    el('h2', 'sr', card, 'Controls').id = 'sheetTitle';
+    sheetTitle(card, 'Controls', 'sr');
     function row() { return el('div', 'tiles', card); }
     function choose(key, value) { // the running match has its own copy of the settings
       settings[key] = value;

@@ -19,8 +19,7 @@
     var card = $('sheetCard'), sets = keySets(), top = card.scrollTop;
     card.textContent = '';
     card.className = 'card keys';
-    var title = el('h2', '', card, 'Keys');
-    title.id = 'sheetTitle';
+    var title = sheetTitle(card, 'Keys');
     var x = closeX(card, title);
     var note = el('p', 'keys-note', card, sheet.note || 'Click an action, then press the key you want for it.');
     note.setAttribute('role', 'status');

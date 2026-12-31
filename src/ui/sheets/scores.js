@@ -59,8 +59,7 @@
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card scores';
-    var title = el('h2', '', card, 'Best scores');
-    title.id = 'sheetTitle';
+    var title = sheetTitle(card, 'Best scores');
     var x = closeX(card, title);
     var games = el('div', 'games', card);
     function scoreRows(part, list) {

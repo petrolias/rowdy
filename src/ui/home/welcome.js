@@ -66,7 +66,7 @@
     w.style.setProperty('--i', mod.p * 2);
     el('div', 'w-porch', w).innerHTML = Scenes.porch(session.place);
     mod.waitWho = el('div', 'w-who face', w);
-    mod.waitWho.innerHTML = '<svg viewBox="-6 -6 132 132">' + Cast.figure(session.settings.cast[mod.p], 'idle') + '</svg>';
+    mod.waitWho.innerHTML = Cast.whole(session.settings.cast[mod.p], 'idle');
     el('div', 'w-pet' + (/fly|swim|float/.test(Scenes.petMove(session.place)) ? ' up' : ''), w).innerHTML = Scenes.pet(session.place);
   }
 
@@ -83,7 +83,7 @@
       if (session.ready[mod.p] && !mod.waitHappy) { // ready: it does its own move, and the pet jumps
         mod.waitHappy = true;
         var c = session.settings.cast[mod.p];
-        mod.waitWho.innerHTML = '<svg viewBox="-6 -6 132 132">' + Cast.figure(c, 'happy') + '</svg>';
+        mod.waitWho.innerHTML = Cast.whole(c, 'happy');
         mod.waitWho.setAttribute('data-move', c);
         setClass(mod.wait, 'yay', true);
         if (!calm()) mod.waitWho.classList.add('perform');

@@ -7,7 +7,7 @@
     var c = Cast.get(id), s = '<svg class="burst" viewBox="0 0 120 120" aria-hidden="true">';
     for (var k = 0; k < 8; k++) {
       s += '<g style="--a:' + (k * 45 + 12) + 'deg"><path transform="translate(49.200 49.200) scale(.9)" d="' + Cast.symbol(id).d + '" fill="' + (k % 2 ? c.light : c.color) +
-        '" fill-rule="evenodd" stroke="#0E3B32" stroke-width="2.4" stroke-linejoin="round"/></g>';
+        '" fill-rule="evenodd" stroke="' + RowdyInk + '" stroke-width="2.4" stroke-linejoin="round"/></g>';
     }
     return s + '</svg>';
   }
@@ -71,8 +71,7 @@
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card picker p' + seat;
-    var title = el('h2', '', card, 'Player ' + (seat + 1) + ', who are you?');
-    title.id = 'sheetTitle';
+    var title = sheetTitle(card, 'Player ' + (seat + 1) + ', who are you?');
     var x = closeX(card, title);
     // two sections: one neighbour for every brick, then the other neighbours
     var grids = {}, chosen = null;

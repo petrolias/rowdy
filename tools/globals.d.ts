@@ -11,6 +11,8 @@ declare var RowdyBlocks: any;
 declare var RowdyBot: any;
 declare var RowdyCards: any;
 declare var RowdyCarousel: any;
+declare var RowdyParts: any;
+declare var RowdyInk: any;
 declare var RowdyCast: any;
 declare var RowdyConfig: any;
 declare var RowdyCore: any;

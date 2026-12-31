@@ -17,6 +17,13 @@
   }
 
   // the one button on the top right corner of a card, half outside it: an X when it closes the card, an arrow when it
+  // the title of a sheet; cls 'sr': only a screen reader meets it
+  function sheetTitle(card, text, cls) {
+    var h = el('h2', cls, card, text);
+    h.id = 'sheetTitle';
+    return h;
+  }
+
   // goes back a step. It lies beside the card, not in it, so the card can scroll and nothing cuts it. The sheet's title,
   // if it is given, moves into a head that stays while the card scrolls
   var xWatch = null;

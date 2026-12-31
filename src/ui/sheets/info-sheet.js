@@ -7,8 +7,7 @@
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card info';
-    var title = el('h2', '', card, 'Rowdy Bricks');
-    title.id = 'sheetTitle';
+    var title = sheetTitle(card, 'Rowdy Bricks');
     var x = closeX(card, title);
     el('p', '', card, 'A falling block game for one to four neighbours on one device.');
     var cast = el('div', 'troupe live', card);

@@ -20,7 +20,7 @@
     var dots = $('dots');
     dots.textContent = '';
     var cards = cardsNow();
-    cards.forEach(function (c) { el('i', c === step ? 'on' : '', dots); });
+    RowdyParts.dots(dots, cards.length, cards.indexOf(step));
     ariaLabel(dots, 'Question ' + (cards.indexOf(step) + 1) + ' of ' + cards.length);
     [whoCard, whereCard, lastCard][step](box);
     var places = box.querySelector('.places');
