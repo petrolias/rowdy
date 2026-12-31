@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.31.0
+- Home has a new "Play again" button after the first match: one tap starts the last match again, with the same players, characters, place, game, blocks and difficulty. New rule in RULES.md §6.
+
 ## 4.30.2
 - In games with a clock, nothing hides the numbers of the clock any more: the sticker road now runs under the board and the clock is a little smaller. In a game on two or more devices, the name of the other player can be read above their small board.
 
