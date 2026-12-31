@@ -164,5 +164,6 @@ RowdyLang.add('fi', 'Suomi', {
   'Website': 'Verkkosivu',
   'Shadow': 'Varjo',
   'Controls': 'Ohjaimet',
+  'Play again': 'Pelaa uudelleen',
   'Again': 'Uudelleen'
 });

@@ -164,5 +164,6 @@ RowdyLang.add('hu', 'Magyar', {
   'Website': 'Weboldal',
   'Shadow': 'Árnyék',
   'Controls': 'Irányítás',
+  'Play again': 'Játssz újra',
   'Again': 'Újra'
 });

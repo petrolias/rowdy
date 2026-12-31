@@ -164,5 +164,6 @@ RowdyLang.add('cs', 'Čeština', {
   'Website': 'Web',
   'Shadow': 'Stín',
   'Controls': 'Ovládání',
+  'Play again': 'Hrát znovu',
   'Again': 'Znovu'
 });

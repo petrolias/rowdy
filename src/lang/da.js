@@ -164,5 +164,6 @@ RowdyLang.add('da', 'Dansk', {
   'Website': 'Hjemmeside',
   'Shadow': 'Skygge',
   'Controls': 'Styring',
+  'Play again': 'Spil igen',
   'Again': 'Igen'
 });

@@ -96,6 +96,8 @@ Home has big picture cards, the ways to play and, with them, the album (a card s
 
 The Solo card shows no word: the character with a play button under it (a screen reader says "Solo").
 
+**Play again.** After the first match started on this device, Home has a button above the cards with the last match: its character, its place, the game and who plays. One tap starts it with the same choices (players, characters, place, game, blocks and difficulty); a "Surprise" place stays a surprise. It does not bring back a Link Play match.
+
 Then come the other cards, with big pictures and a Back button:
 1. **Who plays?** (the table above)
 2. **Where?** The theme, in groups. A tap marks it and **Next** goes on. The top of the card stays put while the places scroll, and every group has its letters down the side: a letter jumps to its place.
