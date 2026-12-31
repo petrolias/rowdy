@@ -39,6 +39,20 @@ All flags, each with its link: [FLAGS](docs/tech/FLAGS.md).
 | [docs/tech/ENGINE_API.md](docs/tech/ENGINE_API.md) | contract between rules and screens |
 | [docs/DECISIONS.md](docs/DECISIONS.md), [CHANGELOG.md](CHANGELOG.md) | why, what changed (ideas are issues) |
 
+## Settings files
+Change what the game does or shows without touching code. A change reaches players with the next publish.
+
+| File | What it sets | How it works |
+|---|---|---|
+| [src/ui/home/home.json](src/ui/home/home.json) | what stands where on Home, per screen size: rows, carousel, "Play again" | [ui/home](src/ui/home/README.md) |
+| [src/ui/cards/cards.json](src/ui/cards/cards.json) | the choice cards: carousel or grid per screen, style, effects | [ui/cards](src/ui/cards/README.md) |
+| [src/balance/balance.json](src/balance/balance.json) | the numbers of the games: speeds, skills, computer players | [balance](src/balance/README.md) |
+| [src/blocks/blocks.json](src/blocks/blocks.json) | the blocks: shape, colour, face | [blocks](src/blocks/README.md) |
+| [src/modules/album/album.json](src/modules/album/album.json) | the sticker album: its books and how stickers are won | [album](src/modules/album/README.md) |
+| `src/modules/<name>/module.json` | a module: on or off, and its files | [modules](src/modules/README.md) |
+
+`home.json` and `balance.json` may hold `//` comments; the others are plain JSON.
+
 ## How the code is built
 The core does not know what it will play. It puts a match together from what the folders of `src/` hold and what [balance.json](src/balance/balance.json) asks for.
 

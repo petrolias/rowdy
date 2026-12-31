@@ -43,4 +43,4 @@ The cards of the games and the blocks. How to set them (`cards.json`, styles): [
 | Skills | each game card shows the skills it can hand out with the chosen blocks |
 
 ## Home on a phone
-Solo, Vs Computer and Party Play are one carousel: Solo starts in the middle, the others stand at its sides, a swipe moves them.
+What stands where, and which cards are a carousel, is set in `src/ui/home/home.json` ([ui/home](../../src/ui/home/README.md)). As shipped: on a phone, Solo, Vs Computer and Party Play are one carousel with Solo in the middle; a swipe moves them.

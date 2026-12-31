@@ -63,8 +63,18 @@ h1 {
   #playAgain .go { width: 36px; height: 36px; }
 }
 /* the four ways to play */
-.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 440px; flex: none; }
-@media (min-width: 760px) { .ways { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 860px; } }
+/* a row of cards, as home.json names them: equal widths, none wider than a card needs */
+.row { flex: none; max-width: 100%; }
+.row[hidden] { display: none; }
+.row.ways { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; width: 100%; max-width: calc(var(--n) * 215px); }
+@media (max-width: 759px) { .row.ways { gap: 8px; } .row.ways:is([data-n="3"], [data-n="4"], [data-n="5"]) .way { padding-left: 3px; padding-right: 3px; } .row.ways:is([data-n="3"], [data-n="4"], [data-n="5"]) b { font-size: 16px; } }
+/* a carousel: the cards side by side, one in the middle, a dot for each */
+.row.trio { --w: min(200px, 52vw); display: flex; gap: 10px; align-self: stretch; min-width: 0; margin: 0 -12px; padding: 0 calc((100% - var(--w)) / 2 + 12px) 8px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.row.trio .way { flex: 0 0 var(--w); scroll-snap-align: center; }
+.rowdots { display: flex; justify-content: center; gap: 8px; margin: -12px 0 -2px; }
+.rowdots i { width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; }
+.rowdots i.on { background: var(--ink); }
 .way {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; min-width: 0; padding: 7px 6px 8px; cursor: pointer;
   background: var(--way); color: var(--bottle); touch-action: manipulation;
@@ -91,7 +101,7 @@ h1 {
 .way .go { width: 44px; height: 44px; margin-top: -16px; line-height: 0; position: relative; }
 .way .go > svg { display: block; width: 100%; height: 100%; }
 .way small { font-size: 13px; font-weight: 700; line-height: 1.2; }
-.homerow { display: flex; justify-content: center; gap: 10px; max-width: 100%; }
+.homerow { display: flex; justify-content: center; gap: 10px; }
 .homerow .btn { min-height: 48px; padding: 4px 14px; }
 .homerow .btn.icon-only { min-width: 56px; padding: 4px 10px; flex: none; }
 /* a long word for Tutorial wraps inside its button, so the four stay in one row */
@@ -103,18 +113,6 @@ h1 {
 .btn.wide { width: 100%; margin-top: 14px; }
 
 @media (max-width: 379px) { .homerow { gap: 6px; } .homerow .btn { padding: 4px 8px; } .homerow .btn.icon-only { min-width: 48px; padding: 4px 6px; } #wayCpu .head { width: 46px; height: 46px; } .way em { font-size: 16px; } .way b { font-size: 18px; } }
-/* without Link Play (a file, a portal) the three cards stay in the middle */
-@media (max-width: 759px) { .trio:has(~ #openFriends[hidden]) #wayParty { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); } }
-@media (min-width: 760px) { .ways:has(#openFriends[hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; } }
-/* a card a module adds (.extra): alone in a third row, or the fourth card without Link Play; in the row on wide screens */
-.way.extra { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
-.ways:has(#openFriends[hidden]) .way.extra { grid-column: auto; justify-self: stretch; width: auto; }
-@media (max-width: 759px) { .ways:has(.extra) .trio:has(~ #openFriends[hidden]) #wayParty { grid-column: auto; justify-self: stretch; width: auto; } }
-@media (min-width: 760px) {
-  .ways:has(.extra) { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 1000px; }
-  .ways:has(.extra):has(#openFriends[hidden]) { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 860px; }
-  .way.extra { grid-column: auto; justify-self: stretch; width: auto; }
-}
 /* below 1000px of height the cards and, on a wide screen, the title get smaller, so the street has room */
 @media (max-height: 1000px) {
   #home { --art: clamp(56px, 20vh - 70px, 100px); gap: min(18px, 1.6vh); }
@@ -128,38 +126,19 @@ h1 {
 }
 /* a phone with the Play again button: everything under the title is shorter, to keep the street */
 @media (max-width: 599px) and (max-height: 1000px) {
-  #home:has(#playAgain:not([hidden])) { --art: clamp(50px, 20vh - 96px, 100px); }
-  #home:has(#playAgain:not([hidden])) #playAgain { min-height: 52px; padding-top: 3px; padding-bottom: 3px; }
-  #home:has(#playAgain:not([hidden])) #playAgain .pics > span { width: 38px; height: 38px; }
+  #home:has(> #playAgain:not([hidden]):not(.off)) { --art: clamp(50px, 20vh - 96px, 100px); }
+  #home:has(> #playAgain:not([hidden]):not(.off)) #playAgain { min-height: 52px; padding-top: 3px; padding-bottom: 3px; }
+  #home:has(> #playAgain:not([hidden]):not(.off)) #playAgain .pics > span { width: 38px; height: 38px; }
 }
 @media (min-width: 600px) and (max-height: 1000px) { h1 { font-size: clamp(56px, 8.4vh, 96px); } }
 @media (max-height: 700px) { #openFriends .waves { height: 20px; } .way small { display: none; } }
-/* a phone with all five cards: three and two, so the street always has its room */
-@media (max-width: 599px) and (min-height: 501px) {
-  #home .ways:has(.extra):not(:has(#openFriends[hidden])) { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 8px; }
-  #home .ways:has(.extra):not(:has(#openFriends[hidden])) .way { grid-column: span 2; width: auto; justify-self: stretch; padding-left: 3px; padding-right: 3px; }
-  #home .ways:has(.extra):not(:has(#openFriends[hidden])) :is(#openFriends, .extra) { grid-column: span 3; }
-  #home .ways:has(.extra):not(:has(#openFriends[hidden])) b { font-size: 16px; }
-}
 @media (max-width: 599px) and (max-height: 700px) { h1 { font-size: min(15.5vw, 56px); } .brick-title { padding-top: .35em; } }
-@media (max-width: 599px) and (min-height: 501px) and (max-height: 700px) { #home:has(#playAgain:not([hidden])) h1 { font-size: min(14vw, 50px); } }
-/* the ways to play: on a phone a carousel, Solo in the middle; elsewhere they are cards of the row like the others */
-.trio { display: contents; }
-.triodots { display: none; }
-@media (max-width: 599px) and (min-height: 501px) {
-  #home .trio { --w: min(200px, 52vw); grid-column: 1 / -1; display: flex; gap: 10px; min-width: 0; margin: 0 -12px; padding: 0 calc((100% - var(--w)) / 2 + 12px) 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  #home .trio .way { flex: 0 0 var(--w); width: auto; scroll-snap-align: center; }
-  #home .trio #wayParty { order: -1; }
-  #home .triodots { grid-column: 1 / -1; display: flex; justify-content: center; gap: 8px; margin: -12px 0 -2px; }
-  .triodots i { width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; }
-  .triodots i.on { background: var(--ink); }
-}
-/* a phone on its side: four cards in a row */
+@media (max-width: 599px) and (min-height: 501px) and (max-height: 700px) { #home:has(> #playAgain:not([hidden]):not(.off)) h1 { font-size: min(14vw, 50px); } }
+/* a phone on its side: everything shorter */
 @media (max-height: 500px) and (min-width: 560px) {
   #home { gap: 8px; }
   #home h1 { font-size: 40px; white-space: nowrap; }
   .brick-title .letter { border-width: 3px; border-radius: 8px; box-shadow: 0 3px 0 var(--ink); }
-  #home .ways { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; }
   #home { --art: 48px; gap: 5px; padding-top: 3px; padding-bottom: 3px; }
   .way .art { height: 48px; }
   .way { padding-top: 4px; padding-bottom: 5px; }
@@ -178,12 +157,17 @@ h1 {
   #wayParty .head, #openFriends .head { width: 22px; height: 22px; }
   #openFriends .waves { height: 14px; }
   #wayParty .art { padding: 0 max(0px, calc(50% - 26px)); }
-  #home .ways:has(#openFriends[hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 570px; }
-  #home .trio:has(~ #openFriends[hidden]) #wayParty { grid-column: auto; width: auto; justify-self: stretch; }
-  #home .ways:has(.extra) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  #home .ways:has(.extra):has(#openFriends[hidden]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  #home .way.extra { grid-column: auto; justify-self: stretch; width: auto; }
 }
+/* home.json may leave Play again out, or put it among the cards: it then stands like one of them */
+#playAgain.off { display: none; }
+#home .row #playAgain.ascard:not([hidden]) { flex-direction: column; justify-content: center; gap: 3px; min-height: 0; min-width: 0; padding: 6px 4px; text-align: center; }
+#home .row.trio #playAgain.ascard { flex: 0 0 var(--w); scroll-snap-align: center; }
+#home .row #playAgain.ascard .pics { gap: 4px; }
+#home .row #playAgain.ascard .pics > span { width: min(40px, var(--art, 100px) * .5); height: min(40px, var(--art, 100px) * .5); }
+#home .row #playAgain.ascard .again-text { flex: none; max-width: 100%; }
+#home .row #playAgain.ascard b { font-size: 16px; }
+#home .row #playAgain.ascard small { display: none; }
+#home .row #playAgain.ascard .go { width: 26px; height: 26px; }
 
 .note { font-size: 14px; margin-top: 8px; }
 .cpu-tag { display: block; width: 58px; height: 58px; margin: 0 auto; line-height: 0; }

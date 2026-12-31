@@ -1,0 +1,48 @@
+// WHAT STANDS WHERE ON HOME. The full story: README.md, next to this file.
+// "layouts"  one for each range of screen sizes. The FIRST that fits the screen is used; the last has no limits.
+// "width", "height"  [from, to] in CSS pixels, both included; null = no limit on that side.
+// "rows"     from top to bottom. A list is a row, side by side. { "carousel": [...], "start": "solo" } is a carousel:
+//            the names from left to right, "start" the one in the middle when Home shows.
+// Names:     title, street (each alone in its row)
+//            playAgain (may be left out; alone = a wide button, or a card among the cards, also in a carousel)
+//            solo, cpu, party, link, module:album (the cards)
+//            tutorial, scores, settings, info (the small buttons)
+// A change here needs a new publish. The build stops and says why if something is wrong.
+{
+  "layouts": [
+    {
+      "name": "phone on its side",
+      "width": [560, null],
+      "height": [0, 500],
+      "rows": [
+        ["title"],
+        ["street"],
+        ["playAgain"],
+        ["solo", "cpu", "party", "link", "module:album"],
+        ["tutorial", "scores", "settings", "info"]
+      ]
+    },
+    {
+      "name": "phone",
+      "width": [0, 599],
+      "rows": [
+        ["title"],
+        ["street"],
+        ["playAgain"],
+        { "carousel": ["party", "solo", "cpu"], "start": "solo" },
+        ["link", "module:album"],
+        ["tutorial", "scores", "settings", "info"]
+      ]
+    },
+    {
+      "name": "everything else",
+      "rows": [
+        ["title"],
+        ["street"],
+        ["playAgain"],
+        ["solo", "cpu", "party", "link", "module:album"],
+        ["tutorial", "scores", "settings", "info"]
+      ]
+    }
+  ]
+}
