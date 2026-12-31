@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.35.3
+- In Link Play, the one who starts a game now sees only the three pictures while friends connect. When somebody joins, the card says "Connected!", and Next leads to the choice of game and blocks. An arrow top left goes back to the pictures.
+
 ## 4.35.2
 - Nothing: this changes only the checks on GitHub.
 
