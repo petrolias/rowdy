@@ -22,7 +22,7 @@
     var box = el('div', 'tiles', card);
     tile(box, 'sound', icon(settings.muted ? 'mute' : 'sound', 36), 'Sound', function () { toggleSound(); after('sound'); }, !settings.muted);
     tile(box, 'music', icon('music', 36), 'Music', function () { toggleMusic(); after('music'); }, settings.music);
-    tile(box, 'ghost', icon('shadow', 36), 'Shadow', function () { settings.ghost = !settings.ghost; saveSettings(); after('ghost'); }, settings.ghost);
+    tile(box, 'ghost', icon('shadow', 42), 'Shadow', function () { settings.ghost = !settings.ghost; saveSettings(); after('ghost'); }, settings.ghost);
     tile(box, 'controls', icon('pad', 36), 'Controls', openControls);
     var lang = tile(box, 'languages', icon('globe', 36), '', openLanguages);
     el('b', 'tongue', lang).textContent = languageName();
