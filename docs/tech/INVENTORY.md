@@ -9,7 +9,7 @@ Marks: **ours** (made for this project), **PD** (public domain or generic, free 
 |---|---|---|
 | Game name "Rowdy Bricks", modes "Rowdy" and "Bricks" | `src/shell.html` | ours; a web search on 2026-12-28 found no game or toy of this name (not a trademark check) |
 | 23 character names: Moon, Volta, Clover, Fish, Yiayia, Robo, Yeti, Spike, Octi, Donut, Kiki, Zumzo, Bruno, Rita, Gus, Lola, Tex, Tiny, Poopy, Mizabu, Famimu, Zizela, Klak | `src/characters/` | ours (made up, or everyday words and first names) |
-| 49 place names (City block ... Dragon festival, and 17 countries) | `src/themes/` | PD (ordinary words) |
+| 108 place names (31 places and parties, 77 countries) | `src/themes/` | PD (ordinary words) |
 | Mode, skill and screen words, and their translations | `src/mechanics/`, `src/skills/`, `src/modes/`, `src/ui/`, `src/lang/` | ours |
 | Portal and host names (CrazyGames, Cloudflare) | `docs/`, `src/platforms/` | only to say where the game is published |
 
@@ -27,7 +27,7 @@ Marks: **ours** (made for this project), **PD** (public domain or generic, free 
 ## Tunes
 | Item | Where | Mark |
 |---|---|---|
-| 109 tunes, one for each place, written as notes | `src/themes/*/music.js` | ours; see below |
+| 108 tunes, one for each place, written as notes | `src/themes/*/music.js` | ours; see below |
 | Band that plays them (synthesised instruments, no samples) | `src/core/music.js` | ours |
 
 The notes were read, **not listened to**, and not compared by a tool with any catalogue. No obvious copy of a protected melody was seen; this is not proof. The first bar of the China tune is like the old folk song "Jasmine Flower" (Mo Li Hua), which is PD; the rest goes its own way.
@@ -50,7 +50,7 @@ Licence text: [00-fonts-OFL.txt](../../src/styles/00-fonts-OFL.txt). The built p
 | Item | Where | Mark |
 |---|---|---|
 | 23 characters in three moods, drawn as code | `src/characters/`, copies in `art/characters/` | ours |
-| 109 places: backdrop, house front, picture, pet, winner scene | `src/themes/`, copies in `art/places/` | ours |
+| 108 places: backdrop, house front, picture, pet, winner scene | `src/themes/`, copies in `art/places/` | ours |
 | Monuments and landmarks (Parthenon, pyramids and Sphinx, Eiffel Tower by day, Colosseum, Pisa tower, Westminster clock tower, Statue of Liberty, Taj Mahal, Great Wall and others) | country themes | PD subjects, our drawings |
 | Heroes, pirates, princesses, knights, mummies, zombies | places | PD (generic figures), our drawings |
 | Icons, symbols, effects and funny scenes | `src/drawing/`, `src/ui/`, `src/styles/` | ours |
@@ -58,5 +58,5 @@ Licence text: [00-fonts-OFL.txt](../../src/styles/00-fonts-OFL.txt). The built p
 
 ## Open points (issue #44)
 1. The seven shapes: ask a lawyer before adverts or a portal ([DECISIONS.md](../DECISIONS.md)).
-2. Somebody should listen to the 109 tunes.
+2. Somebody should listen to the 108 tunes.
 3. "Rowdy Bricks": a trademark search before a store.

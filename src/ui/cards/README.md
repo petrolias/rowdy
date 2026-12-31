@@ -1,6 +1,6 @@
 # Choice cards
 
-The cards a player picks from: one question, big pictures. This folder holds the rules they share and the carousel.
+The cards a player picks from: one question, big pictures. This folder holds their settings and the carousel.
 The look in general is in [AESTHETICS](../../../docs/game/AESTHETICS.md); this page does not repeat it.
 
 ## How it fits together
@@ -28,17 +28,7 @@ Every game's card is drawn by the same code. What is its own lives in its own fo
 To add or remove a game follow [modes](../../modes/README.md): no card code changes. Then run the screen tests (`node test/run-ui.mjs`); some of them count the games.
 
 ## Rules of every card and choice
-| What | Rule |
-|---|---|
-| Frame | 3px outline in the ink colour, round corners, a flat shadow below; a press moves the card down |
-| Chosen | dark background and a double ring (`aria-pressed=true`); never yellow |
-| Content | a picture first, then the name; few words |
-| Size | a touch target is at least 44px, arrows are 48px, cards much bigger |
-| Motion | short (`ms`); with "reduce motion" on the device, no tilt and no animation |
-| Ways to choose | tap, swipe, the arrows, the left and right keys |
-| Controls on a card | they stand under the picture and name, work only on the middle card, and sliding on them does not turn the carousel |
-| Choosing | only marks. A tap on the marked game explains it the first time, and so does Start |
-| Words | every visible word and label is in every language |
+They are in [docs/game/CARDS.md](../../../docs/game/CARDS.md), with where Back, Next and the X are.
 
 ## `cards.json`
 | Key | What it says |
