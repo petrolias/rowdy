@@ -99,6 +99,7 @@
     $('openSettings').addEventListener('click', function () { Sound.unlock(); openSettings(); });
     $('openInfo').addEventListener('click', function () { Sound.unlock(); openInfo(this); });
     $('facade').addEventListener('click', wake);
+    carouselOfWays();
     setInterval(stir, 2600);
     $('step').addEventListener('change', onSeatOption);
     // nor may the second tap of a double click, when the first one brought another card under the finger
@@ -112,6 +113,26 @@
     window.addEventListener('keydown', function (e) {
       if (e.code === 'Escape' && ui.screen === 'setup' && !sheet && view.step >= 0) { e.preventDefault(); go(view.step - 1); }
     });
+  }
+
+  // the carousel of a phone: Solo starts in the middle, the dots say which card is there
+  function carouselOfWays() {
+    var trio = document.querySelector('#home .trio'), dots = document.querySelectorAll('#home .triodots i');
+    function mark() {
+      var mid = trio.getBoundingClientRect().left + trio.clientWidth / 2, at = 0, best = Infinity;
+      ['wayParty', 'waySolo', 'wayCpu'].forEach(function (id, i) { // as they stand on the screen
+        var r = $(id).getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < best) { best = d; at = i; }
+      });
+      dots.forEach(function (dot, i) { dot.classList.toggle('on', i === at); });
+    }
+    trio.addEventListener('scroll', mark, { passive: true });
+    new ResizeObserver(function () { // it shows, or the screen turns
+      var r = $('waySolo').getBoundingClientRect(), box = trio.getBoundingClientRect();
+      if (!box.width) return;
+      trio.scrollLeft += r.left + r.width / 2 - box.left - box.width / 2;
+      mark();
+    }).observe(trio);
   }
 
   // called whenever something on Home or on the cards may have changed

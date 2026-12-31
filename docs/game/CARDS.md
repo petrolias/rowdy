@@ -41,3 +41,6 @@ The cards of the games and the blocks. How to set them (`cards.json`, styles): [
 | Controls on a card | under the picture and name; they work only on the middle card, and sliding on them does not turn the carousel |
 | Choosing | only marks. The games are explained in Tutorial only |
 | Skills | each game card shows the skills it can hand out with the chosen blocks |
+
+## Home on a phone
+Solo, Vs Computer and Party Play are one carousel: Solo starts in the middle, the others stand at its sides, a swipe moves them.
