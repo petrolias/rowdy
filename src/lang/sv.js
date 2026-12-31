@@ -164,5 +164,6 @@ RowdyLang.add('sv', 'Svenska', {
   'Website': 'Webbplats',
   'Shadow': 'Skugga',
   'Controls': 'Styrning',
+  'Play again': 'Spela igen',
   'Again': 'Igen'
 });

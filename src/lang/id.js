@@ -164,5 +164,6 @@ RowdyLang.add('id', 'Indonesia', {
   'Website': 'Situs web',
   'Shadow': 'Bayangan',
   'Controls': 'Kontrol',
+  'Play again': 'Main lagi',
   'Again': 'Lagi'
 });

@@ -164,5 +164,6 @@ RowdyLang.add('sr', 'Српски', {
   'Website': 'Сајт',
   'Shadow': 'Сенка',
   'Controls': 'Контроле',
+  'Play again': 'Играј поново',
   'Again': 'Поново'
 });

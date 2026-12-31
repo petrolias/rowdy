@@ -164,5 +164,6 @@ RowdyLang.add('de', 'Deutsch', {
   'Website': 'Website',
   'Shadow': 'Schatten',
   'Controls': 'Steuerung',
+  'Play again': 'Nochmal spielen',
   'Again': 'Nochmal'
 });

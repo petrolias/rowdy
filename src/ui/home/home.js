@@ -27,6 +27,23 @@
     for (var i = 0; i < marks.length; i++) marks[i].innerHTML = homeSvg('0 0 48 48', HOME_PICS[marks[i].getAttribute('data-pic')]);
   }
 
+  // the last match, on a button of its own: its character and place, the game and who plays
+  function drawAgain() {
+    var last = settings.last, card = $('playAgain');
+    var ok = !!last && Engine.MODES.indexOf(last.mode) >= 0 && validTheme(last.theme) && validCast(last.cast);
+    show(card, ok);
+    if (!ok) return;
+    var alone = last.solo && last.cpu === 'none';
+    var who_ = Cast ? Cast.portrait(last.cast[0], 'idle') : Art.symbol(0, 40);
+    var where = Scenes ? Scenes.picture(last.theme === 'tour' ? PLACES[1].id : last.theme) : '';
+    card.querySelector('.pics').innerHTML = '<span class="head">' + who_ + '</span><span class="where">' + where + '</span>';
+    card.querySelector('.go').innerHTML = homeSvg('0 0 48 48', PLAY);
+    var game = card.querySelector('.game');
+    show(game, !alone); // one person alone has one game: "Solo" says it
+    words(game, gameOf(last.mode).name);
+    words(card.querySelector('.way-name'), alone ? 'Solo' : last.solo ? 'Vs Computer' : 'Party Play');
+  }
+
   // drawn again when somebody changes their character
   function drawWays() {
     function art(id, html) { $(id).querySelector('.art').innerHTML = html; }

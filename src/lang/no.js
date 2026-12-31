@@ -164,5 +164,6 @@ RowdyLang.add('no', 'Norsk', {
   'Website': 'Nettside',
   'Shadow': 'Skygge',
   'Controls': 'Styring',
+  'Play again': 'Spill igjen',
   'Again': 'Igjen'
 });

@@ -164,5 +164,6 @@ RowdyLang.add('ro', 'Română', {
   'Website': 'Site web',
   'Shadow': 'Umbră',
   'Controls': 'Comenzi',
+  'Play again': 'Joacă din nou',
   'Again': 'Din nou'
 });

@@ -164,5 +164,6 @@ RowdyLang.add('pt', 'Português', {
   'Website': 'Site',
   'Shadow': 'Sombra',
   'Controls': 'Controles',
+  'Play again': 'Jogar de novo',
   'Again': 'De novo'
 });

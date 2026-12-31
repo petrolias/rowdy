@@ -164,5 +164,6 @@ RowdyLang.add('pl', 'Polski', {
   'Website': 'Strona',
   'Shadow': 'Cień',
   'Controls': 'Sterowanie',
+  'Play again': 'Zagraj jeszcze raz',
   'Again': 'Od nowa'
 });
