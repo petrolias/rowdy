@@ -29,6 +29,7 @@ h1 {
 /* a phone held up: big letters, so each brick is only as wide as its own */
 @media (max-width: 599px) {
   h1 { font-size: min(17vw, 84px); }
+  .brick-title { margin-bottom: 10px; } /* air between the title and the cards */
   .brick-title > span { gap: .5em .32em; }
   .brick-title .letter { width: auto; min-width: .7em; height: 1.16em; padding: 0 .06em; font-size: 1em; }
   .brick-title .sit { width: .72em; height: .72em; bottom: calc(100% - .16em); }
