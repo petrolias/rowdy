@@ -17,10 +17,11 @@
       sheet: function (opener) { openSheet({ type: name, opener: opener }); return $('sheetCard'); },
       closeSheet: closeSheet,
       over: function () { return $('sheet'); },
-      // the awning of the window of this device's player
+      // the awning of the window of this device's player; the sill under it when a clock hangs on the awning
       awning: function () {
         var seat = net ? net.me : 0;
-        return (session.mods.filter(function (m) { return m.p === seat; })[0] || session.mods[0]).awning;
+        var mod = session.mods.filter(function (m) { return m.p === seat; })[0] || session.mods[0];
+        return mod.clock ? mod.sill : mod.awning;
       },
       // the cards where a theme is chosen: those of these ids get the class, a module's own, and the others lose it
       markPlaces: function (ids, className) {
