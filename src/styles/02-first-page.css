@@ -21,7 +21,7 @@ h1 {
 .btn.big { width: 100%; max-width: 440px; min-height: 58px; font: 400 28px/1 var(--display); flex: none; }
 /* the last match, one tap away */
 #playAgain { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 440px; min-height: 72px; padding: 8px 12px; flex: none; text-align: left;
-  font: inherit; color: var(--ink); background: #FFD93D; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink); cursor: pointer; }
+  font: inherit; color: var(--ink); background: #FFD93D; cursor: pointer; }
 #playAgain[hidden] { display: none; }
 #playAgain:active { transform: translateY(6px); box-shadow: 0 0 0 var(--ink); }
 #playAgain .pics { display: flex; gap: 8px; flex: none; }
@@ -45,7 +45,7 @@ h1 {
 @media (min-width: 760px) { .ways { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 860px; } }
 .way {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; min-width: 0; padding: 7px 6px 8px; cursor: pointer;
-  background: var(--way); color: #0E3B32; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 6px 0 var(--ink); touch-action: manipulation;
+  background: var(--way); color: var(--bottle); touch-action: manipulation;
 }
 .way[hidden] { display: none; }
 .way:active { transform: translateY(6px); box-shadow: 0 0 0 var(--ink); }
@@ -126,7 +126,6 @@ h1 {
 .easy > span {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 4px 8px; text-align: center;
-  background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 10px; box-shadow: 0 4px 0 var(--ink);
   font-weight: 700; pointer-events: none;
 }
 .easy:active > span { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
@@ -137,7 +136,6 @@ h1 {
 .seat { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .who-card {
   display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; padding: 4px; cursor: pointer;
-  background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 4px 0 var(--ink);
 }
 .who-card:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
 .face { display: block; line-height: 0; aspect-ratio: 1; }

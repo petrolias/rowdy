@@ -3,7 +3,6 @@
 #veil.clickable { cursor: pointer; }
 .card {
   width: 100%; max-width: 330px; max-height: 100%; overflow: auto; padding: 16px 16px 20px; text-align: center;
-  background: var(--button); color: var(--button-ink); border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 8px 0 var(--ink);
 }
 .card h2 { font: 400 26px/1.15 var(--display); }
 .card p { margin-top: 8px; }
@@ -39,7 +38,6 @@
 .faces + .faces { border-top: 3px solid var(--ink); padding-top: 12px; }
 .face-pick {
   display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 4px; cursor: pointer; line-height: 1.15; font-size: 14px;
-  background: var(--button); color: var(--button-ink); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 4px 0 var(--ink);
 }
 .face-pick small { font-size: 13px; }
 .face-pick.mine { background: var(--chosen); color: var(--chosen-ink); }
@@ -55,7 +53,7 @@
 }
 .bind small { font-size: 13px; }
 .bind b { font-size: 14px; line-height: 1.1; }
-.bind.waiting { background: #FFDD55; color: #0E3B32; }
+.bind.waiting { background: #FFDD55; color: var(--bottle); }
 /* the button screen: a small drawing of the two sides, thumb row at the bottom */
 .padgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 10px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(3, 56px); gap: 6px; max-width: 320px; margin: 0 auto; }
 .padgrid .bind { flex-direction: row; gap: 7px; }

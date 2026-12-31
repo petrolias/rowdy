@@ -98,16 +98,14 @@
     });
 
     if (n < 2) return root;
-    if (o.arrows) [['prev', -1, '\u2039'], ['next', 1, '\u203a']].forEach(function (a) {
-      var b = make('button', 'arrow ' + a[0], root);
-      b.textContent = a[2];
+    if (o.arrows) [['prev', -1, 'left'], ['next', 1, 'right']].forEach(function (a) {
+      var b = RowdyParts.arrow(root, a[2], 'arrow ' + a[0]);
       b.setAttribute('aria-label', o.labels[a[0]]);
       b.setAttribute('data-at', o.name + '-' + a[0]);
       b.addEventListener('click', function () { step(a[1]); });
     });
     if (o.dots) {
-      var dots = make('div', 'spots', root);
-      items.forEach(function (item, i) { make('i', i === at ? 'on' : '', dots); });
+      RowdyParts.dots(make('div', '', root), items.length, at);
     }
     return root;
   }

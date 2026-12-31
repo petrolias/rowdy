@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var INK = '#0E3B32', WHITE = '#FFFFFF';
+  var INK = globalThis.RowdyInk, WHITE = '#FFFFFF';
   var TURNS = [0, 14, 28, 42, -14, -28]; // Together: the colours turn a little with each level
   var BLOCKS = globalThis.RowdyBlocks;
   var Gfx = globalThis.RowdyGfx = globalThis.RowdyGfx || {};

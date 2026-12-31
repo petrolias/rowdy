@@ -17,7 +17,7 @@
     return out;
   }
 
-  var K = '#0E3B32'; // outline colour of the place being drawn
+  var K = globalThis.RowdyInk; // outline colour of the place being drawn
   var W = '#FFFFFF';
   function ink(id) { K = TOKENS[id].ink; }
 
@@ -57,7 +57,7 @@
   function cast() { return root.RowdyCast; }
   function charOf(id) {
     var c = cast() && cast().get(id);
-    return c || { id: id, color: '#8FA3AD', ink: '#0E3B32' };
+    return c || { id: id, color: '#8FA3AD', ink: globalThis.RowdyInk };
   }
   function figure(id, mood) { return cast() ? cast().figure(id, mood) : ''; }
   function emblem(id, cx, cy, size) {

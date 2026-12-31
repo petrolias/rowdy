@@ -3,7 +3,7 @@
  * The drawing, the sound and the screens only ask this list; none of them names one. */
 (function () {
   'use strict';
-  var INK = '#0E3B32', WHITE = '#FFFFFF';
+  var INK = globalThis.RowdyInk, WHITE = '#FFFFFF';
 
   function circ(x, y, r) {
     return 'M' + (x - r) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 ' + (r * 2) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-r * 2) + ' 0Z';

@@ -24,7 +24,7 @@ Where the X, back and next are, and how choices look: [CARDS](CARDS.md).
 7. Every scene is a street of neighbours with small jokes in the corners. The middle stays calm because the game is played there.
 8. Boards stay pale in every theme, so bricks read the same everywhere.
 9. Letters: Gasoek One for titles, Atkinson Hyperlegible for the rest. Sentence case. Nothing under 13 px.
-10. Buttons are paper white with a thick outline and a hard shadow below, and sink when pressed.
+10. Buttons are paper white with a thick outline and a hard shadow below, and sink when pressed. Cards, buttons and windows take their frame from `src/styles/01-frames.css`; dots and arrows look the same everywhere.
 
 **On the stage** the theme must stay recognisable in every layout: names and scores stand directly on it, each letter with a thin hard edge and no panel behind. Yellow behind a word means "something just happened" and goes away.
 

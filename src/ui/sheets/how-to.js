@@ -12,8 +12,7 @@
   function howFace(card, c) {
     var pic = el('div', 'how-pic live', card);
     pic.innerHTML = c.picture();
-    var title = el('h2', '', card);
-    title.id = 'sheetTitle';
+    var title = sheetTitle(card);
     if (c.skill) svg(title, icon(c.id, 28));
     el('span', '', title, c.name);
     el('p', 'how-line', card, c.line);
@@ -31,8 +30,7 @@
     sheet.at = null;
     card.textContent = '';
     card.className = 'card how-all';
-    var title = el('h2', '', card, 'Tutorial');
-    title.id = 'sheetTitle';
+    var title = sheetTitle(card, 'Tutorial');
     closeX(card, title);
     var games = el('div', 'how-tiles', card);
     if (SKILLS.length) el('h3', '', card, 'Skills');
@@ -63,16 +61,14 @@
     x.id = 'howBack';
     var turn = el('div', 'how-turn', card);
     function arrow(cls, name, by) {
-      var b = button('btn icon ' + cls, turn);
-      svg(b, icon(cls, 26));
+      var b = RowdyParts.arrow(turn, cls, 'btn icon ' + cls);
       ariaLabel(b, name);
       b.disabled = at + by < 0 || at + by >= list.length;
       b.addEventListener('click', function () { turnHow(by); });
       return b;
     }
     var prev = arrow('left', 'Previous', -1);
-    var dots = el('span', 'how-dots', turn);
-    list.forEach(function (c, i) { el('i', i === at ? 'on' : '', dots); });
+    RowdyParts.dots(el('span', 'how-dots', turn), list.length, at);
     var next = arrow('right', 'Next', 1);
     var f = focusAt === 'left' ? prev : focusAt === 'right' ? next : null;
     (f && !f.disabled ? f : next.disabled ? x : next).focus({ preventScroll: true });

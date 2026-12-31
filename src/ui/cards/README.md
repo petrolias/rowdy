@@ -8,6 +8,7 @@ The look in general is in [AESTHETICS](../../../docs/game/AESTHETICS.md); this p
 |---|---|
 | `cards.json` | what each question shows, and how: the settings, no code |
 | `carousel.js` | the carousel. It is given items and a style; it knows nothing about games or blocks |
+| `parts.js` | the page dots and the drawn arrows, for the carousel and every other screen that shows them |
 | `src/ui/choose/cards.js` | `choiceCards()`: reads the settings, draws a carousel or a grid, says what a choice does |
 | `src/styles/10-cards.css`, `11-carousel.css` | how a grid and a carousel look |
 

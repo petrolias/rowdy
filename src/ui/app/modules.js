@@ -9,7 +9,7 @@
   // the "app": everything a module gets. docs: src/modules/README.md
   function moduleApp(name) {
     return {
-      storage: moduleStorage(), el: el, button: button, closeX: closeX, setText: words,
+      storage: moduleStorage(), el: el, button: button, closeX: closeX, sheetTitle: sheetTitle, setText: words,
       flag: function (name) { return window.RowdyFlags.get(name); },
       sound: function (what) { Sound.play(what); },
       fx: function (id) { return window.RowdyFx.get(id); },
@@ -51,7 +51,7 @@
           picture: function () { return Scenes.picture(s.id); }, pet: function () { return Scenes.pet(s.id); } };
       }),
       friends: (Cast ? Cast.LIST : []).map(function (c) {
-        return { id: c.id, name: c.name, figure: function () { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 132 132">' + Cast.figure(c.id, 'happy') + '</svg>'; } };
+        return { id: c.id, name: c.name, figure: function () { return Cast.whole(c.id, 'happy'); } };
       })
     };
   }

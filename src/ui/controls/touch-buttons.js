@@ -12,8 +12,7 @@
     var card = $('sheetCard'), top = card.scrollTop, focus = null;
     card.textContent = '';
     card.className = 'card keys pads';
-    var title = el('h2', '', card, 'Buttons');
-    title.id = 'sheetTitle';
+    var title = sheetTitle(card, 'Buttons');
     var x = closeX(card, title);
     el('p', 'keys-note', card, sheet.note || 'Tap two buttons to swap them. Tap the arrows to move them to the other side.')
       .setAttribute('role', 'status');

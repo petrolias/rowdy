@@ -9,8 +9,7 @@
     if (!settings.skits || !Cast || !session || winner === null || loser === null || winner === loser) return;
     var pick = SKITS[session.skits++ % SKITS.length], box = $('skit'), cast = session.settings.cast;
     function body(p, cls, was, now) {
-      var svg = '<svg viewBox="-6 -6 132 132" class="';
-      return '<div class="doll ' + cls + '">' + svg + 'was">' + Cast.figure(cast[p], was) + '</svg>' + svg + 'now">' + Cast.figure(cast[p], now) + '</svg></div>';
+      return '<div class="doll ' + cls + '">' + Cast.whole(cast[p], was, 'class="was"') + Cast.whole(cast[p], now, 'class="now"') + '</div>';
     }
     var back = Scenes ? '<div class="skit-back">' + Scenes.backdrop(session.place) + '</div>' : '';
     box.innerHTML = back + '<div class="scene ' + pick[0] + (calm() ? ' still' : '') + '"><b class="shout">' + Lang.tr(pick[1]) + '</b>' +

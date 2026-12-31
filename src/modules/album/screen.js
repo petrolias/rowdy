@@ -7,9 +7,7 @@
 
   // back: inside a book the X goes back to the books, not out of the album
   function head(host, sheet, title, back) {
-    var h = host.el('h2', '', sheet, title);
-    h.id = 'sheetTitle';
-    return host.closeX(sheet, h, back);
+    return host.closeX(sheet, host.sheetTitle(sheet, title), back);
   }
 
   function found(host, parent, n) { host.el('p', 'howmany', parent, 'Found ' + n.have + ' of ' + n.of); }
@@ -33,11 +31,11 @@
   function show(host, opt) {
     close();
     card = host.el('div', 'album-card', opt.over);
-    var box = host.el('div', 'album-box', card);
+    var box = host.el('div', 'album-box frame-window', card);
     box.setAttribute('role', 'dialog');
     host.popIn(box);
     if (opt.title) host.el('h2', '', box, opt.title);
-    var art = host.el('div', 'big', box);
+    var art = host.el('div', 'big frame-window', box);
     art.innerHTML = opt.item.art();
     mark(host, box, opt.book, opt.item);
     host.el('b', 'name', box, opt.item.name);
@@ -57,7 +55,7 @@
   function intoTheAlbum(host, art) {
     var from = art.cloneNode(true);
     art.parentNode.replaceChild(from, art);
-    var target = host.el('div', 'album-chip', document.body);
+    var target = host.el('div', 'album-chip frame-window', document.body);
     target.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">' + Art.button + '</svg>';
     host.fly(from, target, function () {
       host.hop(target);

@@ -2,11 +2,12 @@
    The colours below are the City block. ui.js overwrites them from RowdyScenes.tokens when the place changes. */
 :root {
   color-scheme: light;
-  --wall: #F4A9B8; --wall-deep: #E98FA2; --wall-ink: #0E3B32; --ink: #0E3B32;
+  --bottle: #0E3B32; /* the one dark colour; --ink changes with the place */
+  --wall: #F4A9B8; --wall-deep: #E98FA2; --wall-ink: var(--bottle); --ink: var(--bottle);
   --day: #E4F3EC; --day-b: #CFE6DB; --card: #BF8F5E; --shutter: #2F8F74; --shutter-b: #52AB91;
-  --button: #FFFFFF; --button-ink: #0E3B32; --chosen: #0E3B32; --chosen-ink: #FFFFFF; --title-shadow: #FFFFFF;
+  --button: #FFFFFF; --button-ink: var(--bottle); --chosen: var(--bottle); --chosen-ink: #FFFFFF; --title-shadow: #FFFFFF;
   --brick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64'%3E%3Cpath d='M8 16h30M70 16h18M40 48h24M96 48h20' stroke='%23E98FA2' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
-  --c0: #1D4FB8; --on0: #FFFFFF; --c1: #FFC928; --on1: #0E3B32; --c2: #7FE0C0; --on2: #0E3B32; --c3: #D93A2B; --on3: #FFFFFF;
+  --c0: #1D4FB8; --on0: #FFFFFF; --c1: #FFC928; --on1: var(--bottle); --c2: #7FE0C0; --on2: var(--bottle); --c3: #D93A2B; --on3: #FFFFFF;
   --display: "Gasoek One", "Arial Black", Impact, sans-serif;
   --text: "Atkinson Hyperlegible", Verdana, sans-serif;
 }
@@ -43,9 +44,6 @@ button, label, summary { -webkit-tap-highlight-color: transparent; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 44px; min-width: 44px; padding: 4px 18px;
-  background: var(--button); color: var(--button-ink);
-  border: 3px solid var(--ink); border-radius: 10px;
-  box-shadow: 0 4px 0 var(--ink);
   font-weight: 700; white-space: nowrap; cursor: pointer;
   touch-action: manipulation;
 }

@@ -2,7 +2,7 @@
 
   /* ================= small pictures ================= */
 
-  var INK = '#0E3B32';
+  var INK = globalThis.RowdyInk;
 
   function box_(x, y, w, h, fill, sw, rx) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '" fill="' + fill + '"' +
@@ -13,7 +13,7 @@
   }
   function svg_(vb, inner) { return '<svg viewBox="' + vb + '" aria-hidden="true" focusable="false">' + inner + '</svg>'; }
   function doll(p, x, y, size, mood) {
-    return Cast ? '<svg x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '" viewBox="-6 -6 132 132">' + Cast.figure(settings.cast[p], mood || 'idle') + '</svg>' : '';
+    return Cast ? Cast.whole(settings.cast[p], mood || 'idle', 'x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '"') : '';
   }
   function moving(how, inner) { return '<g class="m-' + how + '">' + inner + '</g>'; }
 

@@ -83,8 +83,7 @@
     var maps = Input.cleanPadMaps(settings.padMaps), seats = Input.cleanPadSeats(settings.padSeats), n = pads.list.length;
     card.textContent = '';
     card.className = 'card keys controllers';
-    var title = el('h2', '', card, 'Controllers');
-    title.id = 'sheetTitle';
+    var title = sheetTitle(card, 'Controllers');
     var x = closeX(card, title);
     el('p', 'keys-note', card, sheet.note || (n ? 'Click an action, then press the button you want for it. The left stick moves too.' :
       'No controller yet. Plug one in or pair it, then press any button on it.')).setAttribute('role', 'status');

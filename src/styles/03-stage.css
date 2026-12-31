@@ -70,11 +70,11 @@
 .points small, .level small { font-size: 13px; font-weight: 400; }
 .level { font-weight: 700; font-size: 15px; }
 /* points just won: a short yellow flash, then nothing behind the score again */
-.points.won { background: #FFDD55; color: #0E3B32; box-shadow: 0 0 0 2px #FFDD55; border-radius: 3px; text-shadow: none; }
+.points.won { background: #FFDD55; color: var(--bottle); box-shadow: 0 0 0 2px #FFDD55; border-radius: 3px; text-shadow: none; }
 .lv-short, .faster, .head.shortlv .lv-long, .tally.slim .lv-long { display: none; }
 .head.shortlv .lv-short, .tally.slim .lv-short, .level.is-faster .faster { display: inline; }
 .level.level.is-faster > :not(.faster) { display: none; }
-.level.is-faster { background: #FFDD55; color: #0E3B32; border-radius: 5px; text-shadow: none; }
+.level.is-faster { background: #FFDD55; color: var(--bottle); border-radius: 5px; text-shadow: none; }
 .level.is-faster .faster { font-size: 13px; animation: faster 0.4s steps(1) 3; }
 @keyframes faster { 50% { visibility: hidden; } }
 .reduced .level.is-faster .faster { animation: none; }
@@ -133,7 +133,7 @@
   background: var(--button); color: var(--button-ink); border: 2px solid var(--ink); border-radius: 6px;
 }
 .waiting .badge { border-width: 1px; }
-.potato { background: #FFDD55; color: #0E3B32; }
+.potato { background: #FFDD55; color: var(--bottle); }
 .potato b { font: 400 20px/1 var(--display); min-width: 1.6em; text-align: center; }
 
 /* the window */
@@ -248,7 +248,6 @@
 .mode-solo .head.compact .level { font-size: 17px; }
 
 /* ---------- the card of a player ---------- */
-.plate { background: var(--button); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 var(--ink); }
 .plate ~ .head, .plate ~ .tally { color: var(--button-ink); text-shadow: none; }
 .mod:not(.carded) > .plate ~ .head { color: var(--button-ink); text-shadow: none; }
 .carded > .head, .carded > .next { background: var(--button); border-radius: 8px; }
@@ -276,9 +275,9 @@
 .head.panel .mybest svg { width: 18px; height: 18px; }
 .head.panel .rival { flex-direction: row; font-size: 26px; border-left: 0; padding-left: 0; gap: 4px; }
 .head.panel.shared-level .level { display: none; }
-.head.panel .level { background: #FFDD55; color: #0E3B32; border: 2px solid var(--ink); border-radius: 99px; padding: 1px 9px; text-shadow: none; }
+.head.panel .level { background: #FFDD55; color: var(--bottle); border: 2px solid var(--ink); border-radius: 99px; padding: 1px 9px; text-shadow: none; }
 #midLevel { position: absolute; display: flex; align-items: center; justify-content: center; gap: 5px; z-index: 2;
-  background: #FFDD55; color: #0E3B32; border: 3px solid var(--ink); border-radius: 99px; font-weight: 700; font-size: 14px; }
+  background: #FFDD55; color: var(--bottle); border: 3px solid var(--ink); border-radius: 99px; font-weight: 700; font-size: 14px; }
 #midLevel[hidden] { display: none; }
 #midLevel b { font: 700 19px/1 var(--text); }
 .arr-flank.carded > .head { align-content: center; }
