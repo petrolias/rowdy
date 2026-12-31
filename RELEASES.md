@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.32.2 | 2026-12-31 12:07 | v4.32.2 | #237 refactor: every repeated graphic and UI part is one reused component |
 | 4.32.1 | 2026-12-31 11:36 | v4.32.1 | #234 fix: remove the Left-handed buttons from Controls |
 | 4.32.0 | 2026-12-31 11:25 | v4.32.0 | #232 feat: game cards show their skills, no explaining cards before a match |
 | 4.31.0 | 2026-12-31 11:07 | v4.31.0 | #228 feat: Play again button on Home |

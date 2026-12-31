@@ -2,6 +2,10 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.32.2
+- Page dots are one small size everywhere, and the back and next arrows of the carousels are now the drawn arrow of the Tutorial. Nothing else looks different.
+- Under the hood, every graphic and UI part that repeats is now written once and reused: the frame of cards, buttons and windows, page dots, arrows, sheet titles, the whole neighbour and the dark outline colour. New rule in `docs/agents/coding.md` ("One component for one thing"); AESTHETICS rule 10 points to the frame file.
+
 ## 4.32.1
 - Controls has no "Left-handed" buttons any more. The arrows can still be moved to the other side on the Buttons page.
 
