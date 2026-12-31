@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.30.2
+- In games with a clock, nothing hides the numbers of the clock any more: the sticker road now runs under the board and the clock is a little smaller. In a game on two or more devices, the name of the other player can be read above their small board.
+
 ## 4.30.1
 - Back is an arrow only, on the pages before a game and on a Tutorial card. A Tutorial card goes back with the round button on its top right corner. The Controls page no longer shows a controller picture on top.
 - Documents: new `docs/game/CARDS.md` (rules all cards share), `docs/FEATURES.md` and `.github/workflows/README.md`; `AGENTS.md` lists one document per subject and says the owner is told before what one says changes. Stale lines in `THEMES.md`, `INVENTORY.md` and `deploy.md` are fixed.
