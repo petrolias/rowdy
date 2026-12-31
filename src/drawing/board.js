@@ -3,7 +3,7 @@
   'use strict';
 
   var K = globalThis.RowdyArtKit, INK = K.INK, PLAYERS = K.PLAYERS, T = K.T, Fx = K.Fx, looks = K.looks, paintSkill = K.paintSkill,
-      makeCanvas = K.Gfx.kit.canvas, spriteCache = K.spriteCache, themeImages = K.themeImages,
+      makeCanvas = K.Gfx.kit.canvas, spriteCache = K.spriteCache,
       FULL = K.FULL, HID = K.HID, ROWS = K.ROWS, cellsOf = K.cellsOf, eyeCell = K.eyeCell, fits = K.fits,
       linkMasks = K.linkMasks, otherFace = K.otherFace, faceCells = K.faceCells;
 
@@ -18,6 +18,8 @@
     var stack = null, stackKey = '', stackBoard = null;
     var clearStart = null, riseStart = null, riseRows = 0, lookDir = 0, lookUntil = 0, lastSig = '';
     var falling = null, drawnGen = 0;
+    var landed = []; // pieces that just came to rest: { start, cells, piece, rows (of a drop) }
+    var landing = Fx.get('landing');
     var kept = {}; // what each skill keeps for this window: state stays, cache is emptied with the window
 
     // every skill that draws on a window, with what it may use
@@ -51,12 +53,14 @@
 
     function onEvents(events, p, now) {
       if (!events) return;
-      var reduced = K.reduced();
+      var reduced = K.reduced(), dropped = {};
       for (var i = 0; i < events.length; i++) {
         var ev = events[i];
         if (p !== null && ev.p !== p) continue; // null: the shared window hears everybody
         skillBoards({}, now).forEach(function (s) { if (s.board.event) s.board.event(ev, s.c.state, now); });
         if (ev.type === 'clear') clearStart = now;
+        else if (ev.type === 'slam') dropped[ev.p] = ev.rows;
+        else if (ev.type === 'lock') { if (!reduced && ev.cells) landed.push({ start: now, cells: ev.cells, piece: ev.piece, rows: dropped[ev.p] || 0 }); }
         else if (ev.type === 'move') { lookDir = ev.dx < 0 ? -1 : 1; lookUntil = now + 220; }
         else if (ev.type === 'junkLand') {
           if (!reduced && ev.cells) {
@@ -68,7 +72,7 @@
           else riseRows = 1;
           riseStart = now;
         } else if (ev.type === 'spawn') { lookUntil = 0; }
-        else if (ev.type === 'wipe') { falling = null; riseStart = null; clearStart = null; }
+        else if (ev.type === 'wipe') { falling = null; landed = []; riseStart = null; clearStart = null; }
       }
     }
 
@@ -102,22 +106,40 @@
       }
     }
 
+    // the window behind the blocks is plain: the two board colours
     function drawBackground() {
       g.fillStyle = T().boardA;
       g.fillRect(0, 0, COLS * S, ROWS * S);
       g.fillStyle = T().boardB;
       for (var x = 1; x < COLS; x += 2) g.fillRect(x * S, 0, S, ROWS * S);
-      var art = themeImages();
-      if (!art) return;
-      var w = COLS * S, h = ROWS * S;
+    }
+
+    // where a landed piece stands: its sides and top, and the feet of its lowest row, in pixels
+    function footing(cells) {
+      var xs = cells.map(function (c) { return c[0]; }), ys = cells.map(function (c) { return c[1]; });
+      var low = Math.max.apply(null, ys);
+      var feet = cells.filter(function (c) { return c[1] === low; }).map(function (c) { return c[0]; });
+      return { left: Math.min.apply(null, xs) * S, right: (Math.max.apply(null, xs) + 1) * S, top: (Math.min.apply(null, ys) - HID) * S,
+        footL: Math.min.apply(null, feet) * S, footR: (Math.max.apply(null, feet) + 1) * S, bottom: (low - HID + 1) * S };
+    }
+
+    // a landed piece is drawn apart from the stack while it squashes, with its dust
+    function drawLanded(field, l, now, push) {
+      var t = (now - l.start) / landing.MS, at = footing(l.cells), sq = landing.squash(t, l.rows > 0);
+      var cx = (at.left + at.right) / 2, faces = faceCells(field, COLS);
       g.save();
-      g.globalAlpha = 0.2;
-      if (art.street.complete && art.street.naturalWidth) { // the street along the bottom, cut at the sides
-        var sh = Math.min(h * 0.42, w * 0.9);
-        g.drawImage(art.street, (w - sh * 5 / 3) / 2, h - sh, sh * 5 / 3, sh);
-      }
-      if (art.pet && art.pet.complete && art.pet.naturalWidth) g.drawImage(art.pet, w * 0.12, h * 0.2, w * 0.76, w * 0.65);
+      g.translate(cx, at.bottom + push);
+      g.scale(sq.x, sq.y);
+      g.translate(-cx, -at.bottom);
+      l.cells.forEach(function (c) {
+        if (c[1] < HID) return;
+        var i = c[1] * COLS + c[0];
+        drawCell(g, field, i, field.links ? field.links[i] & 15 : 0, 1, faces, c[0] * S, (c[1] - HID) * S);
+      });
       g.restore();
+      if (!l.rows) return;
+      landing.lines(g, at.left, at.right, at.top, S, l.rows, t, T().ghost);
+      landing.dust(g, at.footL, at.footR, at.bottom + push, S, t, INK);
     }
 
     // Together: a ring in the owner's colour round the falling piece
@@ -178,8 +200,17 @@
       // junk that just landed is drawn on its way down
       var fallT = falling ? (now - falling.start) / 260 : 1;
       if (fallT >= 1 || fallT < 0 || isClearing) falling = null;
-      var skip = {};
+      // a landing ends early when its cells go: a cleared row, a risen floor, another skill
+      landed = landed.filter(function (l) {
+        return !isClearing && !rise && now >= l.start && now - l.start < landing.MS &&
+          l.cells.every(function (c) { return field.board[c[1] * COLS + c[0]] === l.piece; });
+      });
+      var skip = {}, push = 0;
       if (falling) falling.cells.forEach(function (c) { skip[c[1] * COLS + c[0]] = 1; });
+      landed.forEach(function (l) {
+        l.cells.forEach(function (c) { skip[c[1] * COLS + c[0]] = 1; });
+        if (l.rows) push = Math.max(push, Math.round(landing.nudge((now - l.start) / landing.MS) * S));
+      });
       var skills = skillBoards(effects, now), ceiling = 0, skillSig = [], moving = false;
       skills.forEach(function (s) {
         var state = s.board.step(s.c);
@@ -194,11 +225,11 @@
       var sig = [generation, ghostOn, match.seed, p, field.boardRev, isClearing ? rows.join('.') : '',
         pieces.map(function (q) { return q ? [q.type, q.rot, q.x, q.y, q.good ? q.good.id + q.good.cell : ''].join(':') : ''; }).join(';'),
         skillSig.join(), look, S].join('|');
-      var animating = isClearing || falling !== null || rise > 0 || riseStart !== null || moving;
+      var animating = isClearing || falling !== null || landed.length > 0 || rise > 0 || riseStart !== null || moving;
       if (!animating && sig === lastSig && stackBoard === field.board) return look !== 0;
       lastSig = animating ? '' : sig;
 
-      var key = [match.seed, p, field.boardRev, isClearing ? rows.join('.') : '', falling ? falling.start : '', S].join('|');
+      var key = [match.seed, p, field.boardRev, isClearing ? rows.join('.') : '', falling ? falling.start : '', landed.map(function (l) { return l.start; }).join(), S].join('|');
       if (key !== stackKey || stackBoard !== field.board) {
         stackKey = key;
         stackBoard = field.board;
@@ -207,7 +238,8 @@
 
       drawBackground();
       if (rise > 0) g.drawImage(stack, 0, rise);
-      else g.drawImage(stack, 0, 0);
+      else g.drawImage(stack, 0, push);
+      landed.forEach(function (l) { drawLanded(field, l, now, push); });
       if (falling) falling.cells.forEach(function (c) {
         var at = c[1] * COLS + c[0], deep = c[1] - HID + 1;
         if (field.board[at] > 20) g.drawImage(cellSprite(field, at, 0, 0, {}), c[0] * S, Math.round((deep * fallT * fallT - 1) * S));

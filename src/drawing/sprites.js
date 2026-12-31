@@ -1,4 +1,4 @@
-/* The canvas sprites and the piece geometry that the board and the next previews share, and the theme's pictures inside a window. */
+/* The canvas sprites and the piece geometry that the board and the next previews share. */
 (function () {
   'use strict';
 
@@ -89,28 +89,7 @@
     return out;
   }
 
-  /* ------------------------------------------------------------------ the theme inside the window */
-
-  var faint = {}; // theme id -> the images, made once
-
-  function themeImage(markup, w, h) {
-    var img = new window.Image();
-    img.onload = function () { K.changed(); };
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-      markup.replace('width="100%" height="100%"', 'width="' + w + '" height="' + h + '"'));
-    return img;
-  }
-  function themeImages() {
-    if (!scenes('picture') || typeof window === 'undefined' || !window.Image) return null;
-    var themeId = K.themeId();
-    if (!faint[themeId]) {
-      var S0 = scenes('picture');
-      faint[themeId] = { street: themeImage(S0.picture(themeId), 480, 288), pet: S0.pet ? themeImage(S0.pet(themeId), 280, 240) : null };
-    }
-    return faint[themeId];
-  }
-
-  K.spriteCache = spriteCache; K.themeImages = themeImages;
+  K.spriteCache = spriteCache;
   K.COLS = COLS; K.FULL = FULL; K.HID = HID; K.ROWS = ROWS;
   K.cellsOf = cellsOf; K.eyeCell = eyeCell; K.fits = fits; K.linkMasks = linkMasks; K.otherFace = otherFace; K.faceCells = faceCells;
 })();

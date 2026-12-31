@@ -28,6 +28,17 @@ test('every effect file registers one effect under its own id', () => {
   }
 });
 
+test('landing: squashes from the feet and ends at rest', () => {
+  const land = FX.get('landing');
+  assert.ok(land.squash(0, true).y < land.squash(0, false).y, 'a drop squashes more');
+  for (const dropped of [true, false]) {
+    assert.ok(land.squash(0, dropped).x > 1 && land.squash(0, dropped).y < 1);
+    assert.deepEqual({ ...land.squash(1, dropped) }, { x: 1, y: 1 });
+  }
+  assert.ok(land.nudge(0) > 0);
+  assert.equal(land.nudge(1), 0);
+});
+
 test('the registry answers nothing for an unknown id', () => {
   assert.equal(FX.get('nope'), undefined);
 });
