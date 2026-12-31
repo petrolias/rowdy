@@ -218,13 +218,14 @@
       if (over) top = Math.max(top, mine.y + head.y + head.h + 4);
     }
     var each = Math.min(300, Math.floor((args.h - top - 8) / (n - 1)));
-    var cell = Math.max(2, Math.min(14, Math.floor((side - 14) / COLS), Math.floor((each - 40) / ROWS)));
+    var gap = 12; // room for the clock, so it does not hide the name above
+    var cell = Math.max(2, Math.min(14, Math.floor((side - 14) / COLS), Math.floor((each - 40 - gap) / ROWS)));
     var w = cell * COLS + 2 * FRAME, h = cell * ROWS + 2 * FRAME, x = middle - Math.floor(w / 2), k = 0;
     for (var p = 0; p < n; p++) {
       if (p === me) continue;
-      var m = rect(x, top + k++ * each, w, h + 36);
+      var m = rect(x, top + k++ * each, w, h + 36 + gap);
       m.p = p; m.flip = false; m.arr = 'mini'; m.mini = true; m.cell = cell;
-      m.parts = { head: rect(0, 0, w, 20), awning: rect(0, 20, w, 12), win: rect(0, 32, w, h), sill: rect(0, 32 + h, w, 4) };
+      m.parts = { head: rect(0, 0, w, 20), awning: rect(0, 20 + gap, w, 12), win: rect(0, 32 + gap, w, h), sill: rect(0, 32 + gap + h, w, 4) };
       out.modules.push(m);
     }
     return out;
