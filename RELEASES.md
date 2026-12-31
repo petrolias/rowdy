@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.30.2 | 2026-12-31 10:14 | v4.30.2 | #225 fix: nothing covers the clock or the other player's name |
 | 4.30.1 | 2026-12-31 09:22 | v4.30.1 | #222 docs: one document per subject, common card rules, back as an arrow (#218) |
 | 4.30.0 | 2026-12-31 06:47 | v4.30.0 | #221 feat: one menu of pictures for Settings and pause |
 | 4.29.8 | 2026-12-30 20:43 | v4.29.8 | #214 Drawing: split art.js into one file per job |

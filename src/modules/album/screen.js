@@ -113,7 +113,7 @@
     if (!road || road.done) return;
     var p = Math.min(1, part);
     road.fill.style.width = p * 100 + '%';
-    road.who.style.left = 'calc(' + p + ' * (100% - 34px))';
+    road.who.style.left = 'calc(' + p + ' * (100% - ' + road.who.offsetWidth + 'px))';
     if (p > 0) host.hop(road.who);
     if (p < 1) return;
     road.done = true;
