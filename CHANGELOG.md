@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.35.2
+- Nothing: this changes only the checks on GitHub.
+
 ## 4.35.1
 - On a phone the title letters are a little smaller, so the street with its balconies fills the full width of the screen (360 to 430 px wide). Tablet and desktop are unchanged.
 
