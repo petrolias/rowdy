@@ -29,6 +29,20 @@ await close();
 // a game against the computer in a country
 const country = await page.evaluate(() => RowdyScenes.LIST.find(s => s.group === 'countries').id);
 await page.evaluate(id => localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3, theme: id })), country);
+// every sticker one game short of being won
+const almost = () => page.evaluate(() => {
+  const all = (list, n) => Object.fromEntries(list.map(x => [x.id, n]));
+  localStorage.setItem('rowdy.album', JSON.stringify({ games: { countries: all(RowdyScenes.LIST, 4), pets: all(RowdyScenes.LIST, 4), friends: all(RowdyCast.LIST || [], 4) } }));
+});
+await page.reload();
+await startSaved(page);
+await finish();
+await page.locator('.album-card').waitFor();
+ok('a first game says how far the sticker is', await page.locator('.album-card .closer li').count() === 2 &&
+  /: 4$/.test(await page.locator('.album-card .closer .need').first().textContent()));
+if (process.env.SHOTS) { await page.waitForTimeout(600); await page.screenshot({ path: process.env.SHOTS + '/closer.png' }); }
+await page.locator('.album-card .btn').click();
+await almost();
 await page.reload();
 await startSaved(page);
 await finish();
@@ -53,6 +67,7 @@ await close();
 
 // a game alone in another place collects too
 await page.evaluate(() => { localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3, theme: RowdyScenes.LIST.find(s => s.group !== 'countries').id, solo: true, cpu: 'none' })); });
+await almost();
 await page.reload();
 await startSaved(page);
 await finish();
@@ -72,7 +87,7 @@ await page.locator('.album-card .btn').click();
 await close();
 
 // during a game the pet walks as rows are cleared, and at the end of the road it is won at once
-await page.evaluate(() => localStorage.removeItem('rowdy.album'));
+await almost();
 await page.reload();
 await startSaved(page);
 await page.evaluate(() => { const r = window.__rowdy; r.manual(true); r.tick(600); });
@@ -105,6 +120,23 @@ for (const [asked, least, most] of [['', 0, 0], ['?demoAlbumHalf=true', 10, 20],
   const n = await page.locator('.album li.stuck').count();
   ok((asked || 'no flag') + ' has ' + n + ' stickers', n >= least && n <= most);
   ok('nothing is saved: ' + errs.join(' | '), !errs.length && await page.evaluate(() => localStorage.getItem('rowdy.album')) === null);
+  await ctx.close();
+}
+
+// the frames: a full made-up album wears all of them
+{
+  const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(root, 'build/index.html')).href + '?demoAlbumFull=true', keepCards: true });
+  await page.locator('#openAlbum').click();
+  await page.locator('.album [data-book="pets"]').click();
+  for (const f of ['gold', 'rainbow', 'sparkle']) ok('there is a ' + f + ' frame', await page.locator('.album li.stuck .art.lv-' + f).count() > 0);
+  if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/frames.png' });
+  await page.locator('.album li.stuck .tap').nth(1).click();
+  ok('a card says what the next frame needs', /: 15$/.test(await page.locator('.album-card .need').textContent()));
+  if (process.env.SHOTS) { await page.waitForTimeout(700); await page.screenshot({ path: process.env.SHOTS + '/card-gold.png' }); }
+  await page.locator('.album-card .btn').click();
+  await page.locator('.album li.stuck .tap').nth(3).click();
+  if (process.env.SHOTS) { await page.waitForTimeout(700); await page.screenshot({ path: process.env.SHOTS + '/card-sparkle.png' }); }
+  ok('no errors with the frames: ' + errs.join(' | '), !errs.length);
   await ctx.close();
 }
 

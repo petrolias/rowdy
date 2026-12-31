@@ -107,6 +107,12 @@ const finish = async (p, win) => {
   const calm = () => page.waitForFunction(() => !document.querySelector('#cheer').firstChild);
   const measure = async () => await calm() && ({ win: await listeners('window'), doc: await listeners('document'), veil: await listeners("document.getElementById('veil')"),
     nodes: await page.evaluate(() => document.getElementsByTagName('*').length), intervals: await page.evaluate(() => window.__count.timers) });
+  // an album with every sticker at its last step: nothing of it moves on between the two counts
+  await page.evaluate(() => {
+    const ids = (list) => list.map((x) => x.id), all = (list) => Object.fromEntries(list.map((x) => [x.id, 1000]));
+    localStorage.setItem('rowdy.album', JSON.stringify({ have: { countries: ids(RowdyScenes.LIST), pets: ids(RowdyScenes.LIST), friends: ids(RowdyCast.LIST) },
+      games: { countries: all(RowdyScenes.LIST), pets: all(RowdyScenes.LIST), friends: all(RowdyCast.LIST) } }));
+  });
   await toPlay(page, { players: 4, kind: 'keys', mode: 'battle', rounds: 1 });
   let first;
   for (let i = 0; i < 10; i++) {

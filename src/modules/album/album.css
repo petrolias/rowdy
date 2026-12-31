@@ -56,6 +56,46 @@
 .sill .album-road .end { bottom: -7px; width: 20px; height: 20px; }
 /* something new in the album: a dot on its button on Home */
 #openAlbum { position: relative; }
+/* the frames earned by playing again: flat bands of paint (album.json: levels). A new one joins here and in check.mjs */
+:is(.stickers .stuck .art, .album-box .big, .closer .mini, .album-progress .prize).lv-gold { border: 6px solid #E8AE1F; box-shadow: inset 0 0 0 3px #FFE58A, 0 0 0 2px var(--bottle), 0 6px 0 2px var(--bottle); outline: 0; }
+:is(.stickers .stuck .art, .album-box .big, .closer .mini, .album-progress .prize).lv-rainbow { border: 7px solid transparent; outline: 0; box-shadow: 0 0 0 2px var(--bottle), 0 6px 0 2px var(--bottle);
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, repeating-conic-gradient(#F4665C 0 15deg, #FFB24D 0 30deg, #FFD93D 0 45deg, #4DD69A 0 60deg, #4DA8FF 0 75deg, #B57BFF 0 90deg) border-box; }
+:is(.stickers .stuck .art, .album-box .big, .closer .mini, .album-progress .prize).lv-sparkle { border: 8px solid transparent; outline: 0; box-shadow: 0 0 0 2px var(--bottle), 0 6px 0 2px var(--bottle);
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, repeating-conic-gradient(#E8AE1F 0 20deg, #FFE58A 0 30deg, #FF8FC0 0 40deg, #E8AE1F 0 60deg, #FFE58A 0 70deg, #5FD9CC 0 80deg, #E8AE1F 0 90deg) border-box; }
+.lv-sparkle { position: relative; }
+.sparks { position: absolute; inset: 0; pointer-events: none; }
+.sparks > i { position: absolute; width: 34%; max-width: 40px; aspect-ratio: 1; animation: album-twinkle 1.4s ease-in-out infinite; }
+.sparks > i > svg { display: block; width: 100%; height: 100%; }
+.sparks > i:nth-child(1) { top: -18%; left: -12%; }
+.sparks > i:nth-child(2) { top: -12%; right: -14%; width: 40%; max-width: 46px; animation-delay: .35s; }
+.sparks > i:nth-child(3) { bottom: -16%; left: -8%; width: 26%; animation-delay: .7s; }
+.sparks > i:nth-child(4) { bottom: -14%; right: -12%; animation-delay: 1.05s; }
+@keyframes album-twinkle { 0%, 100% { transform: scale(.65) rotate(0); } 50% { transform: scale(1.15) rotate(20deg); } }
+@media (prefers-reduced-motion: reduce) { .sparks > i { animation: none; } }
+/* the way to the next step: a bar, the count, what comes */
+.album-progress { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-weight: 700; }
+.album-progress .track { flex: 1; height: 9px; overflow: hidden; background: #FFFFFF; border: 2px solid var(--bottle); border-radius: 6px; }
+.album-progress .track > i { display: block; height: 100%; background: #FFD93D; }
+.album-progress small { font-size: 11px; white-space: nowrap; }
+.album-progress .prize { flex: none; display: block; width: 24px; height: 24px; box-sizing: border-box; background: #FFFFFF; border: 2px solid var(--bottle); border-radius: 6px; }
+.album-progress .prize > svg { display: block; width: 100%; height: 100%; }
+.album-progress .prize:is(.lv-gold, .lv-rainbow, .lv-sparkle) { border-width: 5px; box-shadow: 0 0 0 2px var(--bottle); }
+.album-progress .prize .sparks > i:nth-child(n+3) { display: none; }
+.album-progress .prize .sparks > i { width: 70%; }
+.album-card .album-progress { max-width: 220px; margin: 0 auto 10px; }
+.album-card .album-progress small { font-size: 14px; }
+.need { margin: 4px 0 0; font-size: 12px; font-weight: 700; line-height: 1.25; }
+.album-card .album-box > .need { margin: 0 0 12px; font-size: 15px; }
+/* the card of what is near */
+.closer { list-style: none; margin: 12px 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.closer li { display: flex; align-items: center; gap: 12px; text-align: left; }
+.closer .mini { flex: none; display: block; width: 64px; height: 56px; box-sizing: border-box; padding: 4px; background: #FFFFFF; border: 3px solid var(--bottle); border-radius: 12px; }
+.closer .mini > svg { display: block; width: 100%; height: 100%; }
+.closer .missing .mini { border-style: dashed; }
+.closer .missing.shape .mini > svg { filter: brightness(0); opacity: .16; }
+.closer .missing.grey .mini > svg { filter: grayscale(1); opacity: .4; }
+.closer .text { flex: 1; min-width: 0; }
+.closer .album-progress { max-width: none; margin: 4px 0 0; }
 /* a special place wears its sign (album.json: special) */
 .stickers li { position: relative; }
 .stickers .mark { position: absolute; top: -8px; left: -4px; font-style: normal; font-size: 26px; line-height: 1; color: #FFD93D; -webkit-text-stroke: 2px var(--bottle); pointer-events: none; }

@@ -4,7 +4,7 @@
 
   globalThis.RowdyModules.add('album', function (app) {
     var Album = globalThis.RowdyAlbum, Screen = globalThis.RowdyAlbumScreen, set = app.config;
-    var early = [], tried = null, last = { screen: 'setup' };
+    var early = [], counted = false, tried = null, last = { screen: 'setup' };
     Album.load(set);
 
     var home = app.homeCard({ id: 'openAlbum', className: 'album-home', press: function (opener) { Screen.open(host(), opener); } });
@@ -17,11 +17,15 @@
     }
     function triedStorage(world, fill) {
       if (!tried) {
-        var state = { have: {}, fresh: {} };
+        var state = { have: {}, fresh: {}, games: {} }, steps = set.levels;
         var keeps = { empty: function () { return false; }, half: function (item, i) { return i % 2 === 0; }, full: function () { return true; } };
         Album.books().forEach(function (b) {
           state.have[b.id] = b.items(world).filter(keeps[fill]).map(function (item) { return item.id; });
           state.fresh[b.id] = [];
+          // every frame is seen among the won ones; a half album also has some on their way
+          var games = state.games[b.id] = {};
+          state.have[b.id].forEach(function (id, i) { games[id] = steps[i % steps.length].games; });
+          if (fill === 'half') b.items(world).forEach(function (item, i) { if (i % 4 === 1) games[item.id] = steps[0].games - 1; });
         });
         var kept = JSON.stringify(state);
         tried = { getItem: function (k) { return k === Album.KEY ? kept : null; }, setItem: function (k, v) { kept = v; } };
@@ -90,7 +94,7 @@
     app.on('screen', function (news) {
       last = news;
       var h = host();
-      if (news.screen === 'ready') { early = []; Screen.endRoad(); }
+      if (news.screen === 'ready') { early = []; counted = false; Screen.endRoad(); }
       if (['ready', 'countdown', 'play'].indexOf(news.screen) >= 0 && Album.rule(now()).rows) Screen.startRoad(h, news.place);
       else Screen.endRoad();
       if (news.screen !== 'matchEnd') Screen.close();
@@ -103,18 +107,20 @@
       var h = host(), need = Album.rule(now()).rows;
       if (!need) return;
       Screen.walk(h, news.rows / need, function () {
-        var won = why(Album.finish(h.storage, h.world(), now({ friends: [], road: true })));
-        early = early.concat(won);
+        var done = why(Album.finish(h.storage, h.world(), now({ friends: [], road: true })));
+        early = early.concat(done);
+        counted = done.length > 0;
         dot();
-        return won.length > 0;
+        return done[0];
       });
     });
 
     app.on('finished', function (news) {
       last = news;
-      var h = host(), won = why(Album.finish(h.storage, h.world(), now({ friends: news.people, won: news.won })));
-      Screen.celebrate(h, early.concat(won));
+      var h = host(), done = why(Album.finish(h.storage, h.world(), now({ friends: news.people, won: news.won, counted: counted })));
+      Screen.celebrate(h, early.concat(done));
       early = [];
+      counted = false;
       dot();
     });
 
