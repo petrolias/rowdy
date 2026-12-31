@@ -2,6 +2,14 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.33.0
+- Playing alone, against the computer or on Link Play, the buttons stand where they stand when two people play on one screen, and the board is as big as the screen allows.
+- Upright phone: arrows and turns under the board; the others are small windows above the next pieces.
+- Phone held sideways: the board reaches the top; Home, pause and sound move to a top corner.
+- Tablet: one column of buttons on each side, the others small above the next pieces.
+- Keyboard: the board is in the middle; the others are full windows side by side.
+- Rule changed: RULES.md §3 (against the computer, one person on a phone or tablet) and §6 (Link Play).
+
 ## 4.32.2
 - Page dots are one small size everywhere, and the back and next arrows of the carousels are now the drawn arrow of the Tutorial. Nothing else looks different.
 - Under the hood, every graphic and UI part that repeats is now written once and reused: the frame of cards, buttons and windows, page dots, arrows, sheet titles, the whole neighbour and the dark outline colour. New rule in `docs/agents/coding.md` ("One component for one thing"); AESTHETICS rule 10 points to the frame file.

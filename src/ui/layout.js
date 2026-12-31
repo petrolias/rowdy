@@ -9,6 +9,7 @@
   var Rules = typeof window !== 'undefined' ? window.RowdyEngine : require('../core/engine.js'); // the layout test runs in node
   var COLS = Rules.W, ROWS = Rules.H - Rules.HIDDEN;
   var ARRS = ['row', 'facing', 'grid'];
+  var One = typeof window !== 'undefined' ? window.RowdyOneLayout : require('./one-layout.js');
 
   function rect(x, y, w, h) { return { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) }; }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -311,19 +312,6 @@
   // arrows next to each other are worth one pixel of block, as long as the blocks are not tiny
   function rank(t) { return t.cell + (t.arr !== 'split' && t.cell >= 12 ? 1 : 0); }
 
-  // A phone held sideways shows the other players in a column. It goes between the window and the right
-  // thumb's keys, so those keys reach the edge of the screen. Widens `m` and returns the middle of the gap.
-  function toEdge(m, side) {
-    var left = m.parts.win.x, board = left + m.parts.win.w, at = m.w;
-    Object.keys(m.parts).forEach(function (k) {
-      var r = m.parts[k];
-      if (r.x >= board) { at = Math.min(at, r.x); r.x += side; }
-      else if (r.x < left && r.x + r.w > board) r.w += side; // the line on top spans the board
-    });
-    m.w += side;
-    return Math.floor((board + at + side) / 2);
-  }
-
   // block size and style do not depend on where a player likes the buttons, so everyone gets the same board
   function touchModule(w, h, tablet, item) {
     var f = flankParts(w, h, tablet, item, PAD), u = underParts(w, h, tablet, item, PAD), s = splitParts(w, h, item, PAD);
@@ -383,13 +371,18 @@
     var safe = Object.assign({ top: 0, right: 0, bottom: 0, left: 0 }, o.safe);
     var item = o.item !== false;
     var kind = o.kind === 'touch' ? 'touch' : 'keys';
+    if (o.players === 1) {
+      var one = kind === 'touch' ? One.solveOne({ w: o.w, h: o.h, safe: safe, item: item, pad: cleanPad(o.pads && o.pads[0]), rivals: o.rivals }) :
+        One.centred(solveKeys(o.w, o.h, 1, 'row', safe, item), PANEL);
+      one.wanted = 'row'; one.fallback = false;
+      return one;
+    }
     function solve(arr) {
       return kind === 'touch' ? arrangeTouch(o.w, o.h, o.players, arr, safe, item, o.pads) : solveKeys(o.w, o.h, o.players, arr, safe, item);
     }
-    // one player has nobody to sit across from: one module, whatever was chosen for more
-    var wanted = o.players === 1 ? 'row' : ARRS.indexOf(o.arr) >= 0 ? o.arr : defaultArr(kind, o.w, o.h);
+    var wanted = ARRS.indexOf(o.arr) >= 0 ? o.arr : defaultArr(kind, o.w, o.h);
     var out = solve(wanted);
-    if (!out.ok && o.players > 1) {
+    if (!out.ok) {
       ARRS.forEach(function (a) {
         if (a === wanted) return;
         var other = solve(a);
@@ -410,7 +403,7 @@
     return 'none';
   }
 
-  var RowdyLayout = { solveLayout: solveLayout, fitState: fitState, defaultArr: defaultArr, cleanPad: cleanPad, toEdge: toEdge,
+  var RowdyLayout = { solveLayout: solveLayout, fitState: fitState, defaultArr: defaultArr, cleanPad: cleanPad,
     COLS: COLS, ROWS: ROWS, FRAME: FRAME, SLOTS: SLOTS, clamp: clamp, rect: rect, seats: seats };
   if (typeof globalThis !== 'undefined') globalThis.RowdyLayout = RowdyLayout;
   if (typeof module !== 'undefined' && module.exports) module.exports = RowdyLayout;
