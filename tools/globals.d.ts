@@ -23,6 +23,7 @@ declare var RowdyGfx: any;
 declare var RowdyInput: any;
 declare var RowdyLang: any;
 declare var RowdyLayout: any;
+declare var RowdyOneLayout: any;
 declare var RowdyLink: any;
 declare var RowdyLooks: any;
 declare var RowdyMechanics: any;
