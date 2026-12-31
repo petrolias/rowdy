@@ -2,6 +2,9 @@
 .card.friends { max-width: 520px; text-align: center; }
 .card.friends .btn.wide { display: flex; width: 100%; justify-content: center; align-items: center; gap: 12px; margin-top: 10px; }
 .card.friends .note { font-weight: 700; }
+/* the arrow back to the code stands in the head, left of the title */
+.card.friends .sheet-head { grid-template-columns: 48px minmax(0, 1fr) 48px; }
+#sheetCard.friends .btn.to-code { grid-column: 1; grid-row: 1; width: 48px; min-width: 48px; height: 48px; padding: 0; border-radius: 50%; }
 .ways-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
 .card.friends .btn.way-in { display: flex; flex-direction: column; align-items: center; width: 100%; margin: 0; padding: 8px 4px; font-size: 14px; }
 .way-in > svg { display: block; width: 100%; height: auto; max-height: 38vh; }

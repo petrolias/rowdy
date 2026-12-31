@@ -146,6 +146,8 @@ RowdyLang.add('id', 'Indonesia', {
   'Join a game': 'Gabung permainan',
   'Your friends tap these pictures.': 'Temanmu mengetuk gambar-gambar ini.',
   'Wait for the start.': 'Tunggu mulai.',
+  'Waiting for friends…': 'Menunggu teman…',
+  'Connected!': 'Terhubung!',
   'Looking for games…': 'Mencari permainan…',
   'Or tap the three pictures.': 'Atau ketuk tiga gambarnya.',
   'No game with these pictures.': 'Tidak ada permainan dengan gambar ini.',

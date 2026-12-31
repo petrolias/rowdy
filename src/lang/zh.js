@@ -146,6 +146,8 @@ RowdyLang.add('zh', '简体中文', {
   'Join a game': '加入游戏',
   'Your friends tap these pictures.': '让朋友点这些图片。',
   'Wait for the start.': '等待开始。',
+  'Waiting for friends…': '正在等朋友…',
+  'Connected!': '连上了！',
   'Looking for games…': '正在找游戏…',
   'Or tap the three pictures.': '或者点那三张图片。',
   'No game with these pictures.': '没有这些图片的游戏。',

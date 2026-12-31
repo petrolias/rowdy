@@ -146,6 +146,8 @@ RowdyLang.add('ar', 'العربية', {
   'Join a game': 'انضم إلى لعبة',
   'Your friends tap these pictures.': 'أصدقاؤك يضغطون على هذه الصور.',
   'Wait for the start.': 'انتظر البداية.',
+  'Waiting for friends…': 'بانتظار الأصدقاء…',
+  'Connected!': 'تم الاتصال!',
   'Looking for games…': 'نبحث عن ألعاب…',
   'Or tap the three pictures.': 'أو اضغط على الصور الثلاث.',
   'No game with these pictures.': 'لا توجد لعبة بهذه الصور.',

@@ -146,6 +146,8 @@ RowdyLang.add('cs', 'Čeština', {
   'Join a game': 'Přidat se ke hře',
   'Your friends tap these pictures.': 'Kamarádi ťuknou na tyhle obrázky.',
   'Wait for the start.': 'Počkej na začátek.',
+  'Waiting for friends…': 'Čekám na kamarády…',
+  'Connected!': 'Připojeno!',
   'Looking for games…': 'Hledám hry…',
   'Or tap the three pictures.': 'Nebo ťukni na tři obrázky.',
   'No game with these pictures.': 'S těmito obrázky žádná hra není.',

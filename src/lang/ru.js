@@ -146,6 +146,8 @@ RowdyLang.add('ru', 'Русский', {
   'Join a game': 'Войти в игру',
   'Your friends tap these pictures.': 'Друзья нажимают на эти картинки.',
   'Wait for the start.': 'Жди старта.',
+  'Waiting for friends…': 'Ждём друзей…',
+  'Connected!': 'Подключились!',
   'Looking for games…': 'Ищем игры…',
   'Or tap the three pictures.': 'Или нажми три картинки.',
   'No game with these pictures.': 'Нет игры с такими картинками.',

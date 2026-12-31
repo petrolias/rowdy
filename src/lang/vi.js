@@ -146,6 +146,8 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Join a game': 'Vào trò chơi',
   'Your friends tap these pictures.': 'Bạn bè chạm vào các hình này.',
   'Wait for the start.': 'Chờ bắt đầu.',
+  'Waiting for friends…': 'Đang chờ bạn bè…',
+  'Connected!': 'Đã kết nối!',
   'Looking for games…': 'Đang tìm trò chơi…',
   'Or tap the three pictures.': 'Hoặc chạm vào ba hình.',
   'No game with these pictures.': 'Không có trò chơi với các hình này.',

@@ -146,6 +146,8 @@ RowdyLang.add('sr', 'Српски', {
   'Join a game': 'Уђи у игру',
   'Your friends tap these pictures.': 'Другови притисну ове сличице.',
   'Wait for the start.': 'Сачекај почетак.',
+  'Waiting for friends…': 'Чекамо другаре…',
+  'Connected!': 'Повезани сте!',
   'Looking for games…': 'Тражим игре…',
   'Or tap the three pictures.': 'Или притисни три сличице.',
   'No game with these pictures.': 'Нема игре са тим сличицама.',

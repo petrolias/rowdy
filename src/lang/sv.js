@@ -146,6 +146,8 @@ RowdyLang.add('sv', 'Svenska', {
   'Join a game': 'Gå med i ett spel',
   'Your friends tap these pictures.': 'Dina kompisar trycker på de här bilderna.',
   'Wait for the start.': 'Vänta på start.',
+  'Waiting for friends…': 'Väntar på kompisar…',
+  'Connected!': 'Anslutna!',
   'Looking for games…': 'Letar efter spel…',
   'Or tap the three pictures.': 'Eller tryck på de tre bilderna.',
   'No game with these pictures.': 'Inget spel med de bilderna.',

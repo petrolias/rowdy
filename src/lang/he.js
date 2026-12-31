@@ -146,6 +146,8 @@ RowdyLang.add('he', 'עברית', {
   'Join a game': 'הצטרפות למשחק',
   'Your friends tap these pictures.': 'החברים לוחצים על התמונות האלה.',
   'Wait for the start.': 'מחכים להתחלה.',
+  'Waiting for friends…': 'מחכים לחברים…',
+  'Connected!': 'התחברתם!',
   'Looking for games…': 'מחפשים משחקים…',
   'Or tap the three pictures.': 'או לחצו על שלוש התמונות.',
   'No game with these pictures.': 'אין משחק עם התמונות האלה.',

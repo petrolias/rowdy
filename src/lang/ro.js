@@ -146,6 +146,8 @@ RowdyLang.add('ro', 'Română', {
   'Join a game': 'Intră într-un joc',
   'Your friends tap these pictures.': 'Prietenii tăi ating aceste poze.',
   'Wait for the start.': 'Așteaptă startul.',
+  'Waiting for friends…': 'Aștept prietenii…',
+  'Connected!': 'Conectat!',
   'Looking for games…': 'Caut jocuri…',
   'Or tap the three pictures.': 'Sau atinge cele trei poze.',
   'No game with these pictures.': 'Niciun joc cu aceste poze.',
