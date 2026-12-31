@@ -122,6 +122,7 @@ h1 {
   #waySolo .head { width: calc(var(--art) * .76); height: calc(var(--art) * .76); }
   #wayCpu .head { width: calc(var(--art) * .58); height: calc(var(--art) * .58); }
   #wayParty .head { width: calc(var(--art) * .46); height: calc(var(--art) * .46); }
+  #wayParty .art { padding: 0 max(0px, calc(50% - var(--art) * .46 - 3px)); } /* two heads to a row */
   #openFriends .head { width: calc(var(--art) * .52); height: calc(var(--art) * .52); }
   .way .go { width: calc(var(--art) * .42); height: calc(var(--art) * .42); margin-top: calc(var(--art) * -.15); }
 }
