@@ -72,7 +72,15 @@ request to `main`, where everyone may add. A new collaborator gets a new
 Preview builds are on. Push any branch that is not `main` and Cloudflare builds
 it the same way, then gives it its own preview address, without touching the
 live page. The address is in the Cloudflare dashboard under the Worker, and in
-the comment Cloudflare leaves on the pull request. A branch build says its
+the comment Cloudflare leaves on the pull request.
+
+**For agents:** after you push a new branch, always give the owner its link. It
+is `https://<branch, with - for every />-rowdy-bricks.petroliaschristopher.workers.dev`.
+Keep the branch name at most 50 characters, or the address cannot hold it. The
+`Workers Builds` check of the commit says when the build is ready, and the link
+in its details has the exact name after `previews/`.
+
+A branch build says its
 branch name next to the version in the game, so a preview cannot be mistaken
 for the live page.
 
