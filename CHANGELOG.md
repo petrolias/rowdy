@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.35.0
+- Playing now opens new things. A sticker is won after 5 games in its world or with its friend, and playing on gives it a gold frame (15), a many-coloured one (30) and a sparkling one (50). Every finished game gives a star. Twelve worlds, most countries and the second group of characters start hidden and open with stars. Every world has a hidden mascot you can play with after 5 games there. What you have already played stays yours.
+
 ## 4.34.0
 - "Rowdy Bricks" is written in brick letters, with Yiayia on the last one.
 - The street with the windows is always there, on a phone too; its shutters close and open by themselves on different characters.
