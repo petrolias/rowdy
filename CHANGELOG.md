@@ -2,6 +2,11 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.32.0
+- The match starts at once: the card that explained the game and the card that explained new skills are gone. Tutorial on Home explains everything.
+- Each game card shows the skills it can hand out with the chosen blocks.
+- The arrows of the games carousel stand at the middle of the card.
+
 ## 4.31.0
 - Home has a new "Play again" button after the first match: one tap starts the last match again, with the same players, characters, place, game, blocks and difficulty. New rule in RULES.md §6.
 

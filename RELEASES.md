@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.32.0 | 2026-12-31 11:25 | v4.32.0 | #232 feat: game cards show their skills, no explaining cards before a match |
 | 4.31.0 | 2026-12-31 11:07 | v4.31.0 | #228 feat: Play again button on Home |
 | 4.30.2 | 2026-12-31 10:14 | v4.30.2 | #225 fix: nothing covers the clock or the other player's name |
 | 4.30.1 | 2026-12-31 09:22 | v4.30.1 | #222 docs: one document per subject, common card rules, back as an arrow (#218) |
