@@ -105,7 +105,7 @@ After Start, confetti flies and **3, 2, 1** starts the game: there is no welcome
 
 **The menu.** Settings (from Home) and the pause show the same picture buttons, each with one small word: **Sound** and **Music** (on or off), **Shadow**, **Controls** and the **language**. A button never changes colour: what is off or not chosen is crossed out. The pause has above them a big play button, **Again** and **Home** (both ask first). **Controls** has its own page: touch screen or keyboard (from Home), where the players sit (two or more), left-handed (touch), the keys or the buttons, and the controllers.
 
-**The buttons of a card**, for every card there is: a card that leads on has **Next** at its bottom, and the last one **Start** instead. A card you can go back from shows a back arrow, not an X. A card that only closes shows an X.
+Where Next, Start, back and the X of a card are: [CARDS](CARDS.md).
 
 In Beat the clock a full window puts you out too. In Together, pieces that lock into each other in the air land as one after half a second.
 

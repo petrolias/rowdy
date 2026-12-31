@@ -35,4 +35,4 @@ Several artists may work at the same time, never on the same folder. Artists do 
 3. Report in a few words: folders, display names, anything not checked.
 
 ## 6. Finishing (planner)
-Translate the names, run `docs/tech/TESTING.md`, look at the theme on a phone size and a desktop size, add a line to `CHANGELOG.md`.
+Translate the names, run `docs/tech/TESTING.md`, look at the theme on a phone size and a desktop size. `CHANGELOG.md` is written by the release robot.

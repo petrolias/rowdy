@@ -2,7 +2,7 @@
 
 #cards { max-width: 760px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 10px; text-align: center; }
 .cardtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.cardtop .btn { min-height: 48px; }
+.cardtop .btn { width: 48px; height: 48px; }
 #dots { display: flex; gap: 8px; }
 #dots i, .how-dots i { display: block; width: 12px; height: 12px; border: 3px solid var(--ink); border-radius: 50%; background: var(--button); }
 #dots i { width: 16px; height: 16px; }
@@ -123,7 +123,6 @@
 #sheetCard .btn.icon { min-width: 52px; }
 /* the menu of picture buttons: in Settings and in the pause */
 .card.settings, .card.menu { max-width: 360px; }
-.card h2.pic { display: flex; justify-content: center; line-height: 0; }
 .tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
 .btn.tile {
   position: relative; flex: 0 1 calc((100% - 20px) / 3); flex-direction: column; gap: 3px;
@@ -192,8 +191,6 @@
 .how-turn .btn { width: 52px; height: 52px; }
 .how-turn .btn:disabled { opacity: .35; cursor: default; }
 .how-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
-.how .actions { margin-top: 12px; }
-.how .actions .btn { flex: 1; min-height: 48px; }
 @media (max-height: 500px) {
   .card.how { max-width: 640px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; align-content: center; }
   .how-pic { grid-row: 1 / span 6; align-self: center; }
