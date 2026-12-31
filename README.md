@@ -17,6 +17,11 @@ The game is on Cloudflare Workers (it was on Vercel before). After a merge to `m
 
 ## Flags: try things
 A flag in the address shows something that players do not get. Examples:
+- [hidden worlds and friends as a new player](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAllHidden=true)
+- [30 stars, to open a hidden world](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoStars=true)
+- [every world and friend open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAllOpen=true)
+- [no hidden worlds at all](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureHiddenWorlds=false)
+- [sticker frames: a full album](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAlbumFull=true)
 - [full sticker album](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAlbumFull=true)
 - [half full sticker album](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAlbumHalf=true)
 - [choice cards as a deck](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoCarouselDeck=true)

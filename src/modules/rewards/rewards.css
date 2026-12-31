@@ -1,0 +1,28 @@
+/* hidden worlds and mascots: what is locked, the card that says how to open it, the stars */
+.pick.locked .pic > svg, .pick.locked .pic > img { filter: grayscale(1) brightness(.3); }
+.face-pick.locked .face > svg { filter: brightness(0); opacity: .5; }
+.face-pick.locked > b { display: none; }
+.pick .price, .face-pick .price { display: inline-flex; align-items: center; gap: 3px; align-self: center; margin-top: 2px; padding: 0 7px; font-size: 13px; font-weight: 700; color: var(--bottle); background: #FFFFFF; border: 2px solid var(--bottle); border-radius: 12px; }
+.price > svg { width: 14px; height: 14px; }
+.starline { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 6px 0; font: 400 26px/1.2 var(--display); }
+.starline i, .starline i > svg { display: block; width: 28px; height: 28px; font-style: normal; }
+.starline .total { margin-left: 12px; font-size: 20px; }
+.rewards-card .scene { height: min(130px, 22vh); margin: 8px 0; overflow: hidden; }
+.rewards-card .scene > svg { display: block; width: 100%; height: 100%; }
+.rewards-card .scene.shadow > svg { filter: grayscale(1) brightness(.3); }
+.rewards-card .who { width: 110px; height: 96px; margin: 0 auto; }
+.rewards-card .who > svg { display: block; width: 100%; height: 100%; }
+.rewards-card .who.shadow > svg { filter: brightness(0); opacity: .6; }
+.rewards-card .line { margin: 8px 0; font-weight: 700; }
+.rewards-card .meter { display: block; margin: 0 0 8px; }
+.rewards-card .btn { margin-top: 8px; }
+.rewards-strip { position: fixed; z-index: 20; left: 50%; top: max(8px, env(safe-area-inset-top, 0px)); transform: translateX(-50%); min-width: 170px; padding: 2px 16px; text-align: center; background: #FFF4D6; color: var(--bottle); pointer-events: none; }
+.rewards-strip .joined { display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+.rewards-strip .joined .who { display: block; width: 46px; height: 40px; }
+.rewards-strip .joined .who > svg { display: block; width: 100%; height: 100%; }
+/* the stars on the button that plays, and over the places */
+#waySolo { position: relative; }
+.play-badge, .places-note { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; color: var(--bottle); background: #FFFFFF; border: 3px solid var(--bottle); border-radius: 18px; padding: 1px 9px; }
+.play-badge { position: absolute; z-index: 3; top: -10px; right: -8px; }
+.places-note { position: absolute; right: 12px; top: 46px; }
+.play-badge > svg, .places-note > svg { width: 20px; height: 20px; }

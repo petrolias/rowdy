@@ -420,7 +420,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await easy.scrollIntoViewIfNeeded(); await easy.tap();
   ok(await easy.isChecked(), 'phone: easy in the card');
   await page.locator('.who-card[data-seat="1"]').tap(); await page.locator('.card.picker').waitFor();
-  ok(await page.locator('.card.picker').isVisible() && (await page.locator('.face-pick').count()) === 23, 'phone: picker with 23');
+  ok(await page.locator('.card.picker').isVisible() && (await page.locator('.face-pick:not([data-id^="pet-"])').count()) === 23 && await page.locator('.face-pick[data-id^="pet-"].locked').count() > 20, 'phone: picker with 23 and the locked mascots');
   await page.locator('.face-pick[data-id=yeti]').tap(); await page.locator('.card.picker').waitFor({ state: 'hidden' });
   ok((await page.locator('.who-card[data-seat="1"]').textContent()).includes('Yeti'), 'phone: Yeti picked');
   ok((await R(page, () => document.activeElement.getAttribute('data-seat'))) === '1', 'focus returns to the card');
@@ -433,7 +433,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
     ok((await R(page, () => JSON.parse(localStorage.getItem('rowdy.v1')).theme)) === t, `phone: place ${t}`);
   }
   await page.locator('[data-tab]').first().tap();
-  await page.locator('.pick[data-place]').nth(1).tap();
+  await page.locator('.pick[data-place]:not(.locked)').nth(1).tap();
   await page.locator('#next').tap();
   for (const m of ['clock', 'potato', 'battle']) {
     await choose(page, 'game', m, 'tap');
@@ -557,7 +557,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
 
 /* ---- people, places, tour, shadow, scores, old settings ---- */
 {
-  const { ctx, page, errs } = await open(b, 1280, 720);
+  const { ctx, page, errs } = await open(b, 1280, 720, { url: page_url + '?demoAllOpen=true' });
   await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ players: 2, kind: 'keys', mode: 'clock', rounds: 2, easy: [true, false, false, false], seating: 'side', muted: true })));
   await page.reload();
   let s = await st(page);

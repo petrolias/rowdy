@@ -13,6 +13,8 @@ It follows [AESTHETICS](../../../docs/game/AESTHETICS.md): flat paint, thick bot
 - **A sticker** won is white, cut out, outlined, a little crooked, with a shadow under it, as if stuck by hand.
 - **A sticker missing** is a dashed frame. Countries stay pale and grey, so a child can look at all of them. Pets and friends are only a shadow: something to guess.
 - **A new one** drops in big and settles, once.
+- **A frame** is flat bands of paint, never a gradient: plain gold, many colours, then gold with pink and turquoise and four white stars that grow and shrink (still with "reduce motion").
+- **What is next** is a bar and the count; the cards also say it in words.
 - **Motion** is 0.7 seconds, never flashing, none with "reduce motion".
 - No new drawings of pets, places or characters: the album shows the game's own, so a new theme or character is in it by itself.
 
@@ -23,6 +25,7 @@ It follows [AESTHETICS](../../../docs/game/AESTHETICS.md): flat paint, thick bot
 |---|---|---|
 | Countries have no pet sticker | they are in the passport; 109 pets would never fill | a country's pet is not a sticker |
 | Everything counts, win or lose | small children lose often | the fastest way is to start and finish games |
+| Steps of 5, 15, 30, 50 games (#249) | a favourite place keeps giving something | the first game no longer gives a sticker |
 | A module that only listens | the album can change without the game, and the other way | the world is built again at each open, which is cheap |
 | Books are data | a new book is one entry in `album.json` | a book that needs something new also changes the seam |
 
@@ -36,6 +39,7 @@ The album is a big story: `feat/album/main` collects it and goes to `main` once,
 | Cards, a road to a sticker, more effects, the card on Home (#133) | built |
 | A module that listens (#155); flags to try it half or full (#154) | built |
 | A check mark on won themes (#160), an empty frame on the others (#183) | built |
+| Games counted, frames at more games (#249) | built |
 | Hidden places to reveal (#153), outside the album | idea |
 | Tap a shadow to start a game with that place or friend | idea, needs a yes |
 | A sound of its own when a sticker drops | idea |

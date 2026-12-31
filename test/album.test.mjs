@@ -5,7 +5,9 @@ import { readFileSync } from 'node:fs';
 
 const at = f => readFileSync(new URL('../src/modules/album/' + f, import.meta.url), 'utf8');
 (0, eval)(at('album.js'));
-globalThis.RowdyAlbumConfig = JSON.parse(at('album.json'));
+const real = JSON.parse(at('album.json'));
+// the books are tried with one game for a sticker; the steps of the real settings have their own tests below
+globalThis.RowdyAlbumConfig = { ...real, levels: [{ games: 1 }] };
 globalThis.RowdyAlbum.load(globalThis.RowdyAlbumConfig);
 const A = globalThis.RowdyAlbum, art = () => '';
 const world = {
@@ -13,7 +15,7 @@ const world = {
   friends: [{ id: 'ann', name: 'Ann', figure: art }, { id: 'bob', name: 'Bob', figure: art }]
 };
 const storage = (start = {}) => ({ all: { ...start }, getItem(k) { return this.all[k] ?? null; }, setItem(k, v) { this.all[k] = String(v); } });
-const won = list => list.map(w => w.book.id + ':' + w.item.id);
+const won = list => list.filter(w => w.got).map(w => w.book.id + ':' + w.item.id);
 
 test('a country goes to Countries, another place to Pets, the people to Friends', () => {
   const s = storage();
@@ -24,7 +26,7 @@ test('a country goes to Countries, another place to Pets, the people to Friends'
 test('nothing twice, nothing that does not exist, the same friend once', () => {
   const s = storage();
   assert.deepStrictEqual(won(A.finish(s, world, { place: 'moon', friends: ['bob', 'bob', 'who'] })), ['friends:bob']);
-  assert.deepStrictEqual(A.finish(s, world, { place: 'moon', friends: ['bob'] }), []);
+  assert.deepStrictEqual(won(A.finish(s, world, { place: 'moon', friends: ['bob'] })), []);
 });
 
 test('a sticker is new until its book is opened', () => {
@@ -87,4 +89,42 @@ test('the won places, for the check marks', () => {
   const missing = A.missingPlaces(s, world);
   assert.ok(missing.length && !missing.includes('land'));
   assert.strictEqual(missing.length + 1, world.places.length);
+});
+
+test('a sticker is won and framed at the games of the settings', () => {
+  A.load(real);
+  const s = storage(), seen = [];
+  for (let n = 1; n <= 51; n++) {
+    const [e] = A.finish(s, world, { place: 'sea', friends: [] });
+    if (e.got) seen.push(n + ' sticker');
+    if (e.framed) seen.push(n + ' ' + A.step(e.games).frame);
+  }
+  assert.deepStrictEqual(seen, ['5 sticker', '15 gold', '30 rainbow', '50 sparkle']);
+  assert.strictEqual(A.step(51).next, undefined);
+  A.load(globalThis.RowdyAlbumConfig);
+});
+
+test('a card for the first game and when a step is near, none between', () => {
+  A.load(real);
+  const s = storage(), news = [];
+  for (let n = 1; n <= 15; n++) if (A.finish(s, world, { place: 'sea', friends: [] })[0].news) news.push(n);
+  assert.deepStrictEqual(news, [1, 3, 4, 5, 13, 14, 15]);
+  A.load(globalThis.RowdyAlbumConfig);
+});
+
+test('a sticker had from before the counting is kept, and counts from the games that win it', () => {
+  A.load(real);
+  const s = storage({ 'rowdy.passport': '["land"]' });
+  assert.strictEqual(A.read(s).games.countries.land, 5);
+  assert.strictEqual(A.finish(s, world, { place: 'land', friends: [] })[0].games, 6);
+  assert.deepStrictEqual(A.read(s).have.countries, ['land']);
+  A.load(globalThis.RowdyAlbumConfig);
+});
+
+test('a game counted on the road is not counted again when it ends', () => {
+  const s = storage();
+  A.finish(s, world, { place: 'sea', road: true, friends: [] });
+  A.finish(s, world, { place: 'sea', counted: true, friends: ['ann'] });
+  assert.strictEqual(A.read(s).games.pets.sea, 1);
+  assert.strictEqual(A.read(s).games.friends.ann, 1);
 });

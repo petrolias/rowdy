@@ -3,6 +3,7 @@
 declare var RowdyAlbum: any;
 declare var RowdyAlbumArt: any;
 declare var RowdyAlbumScreen: any;
+declare var RowdyRewards: any;
 declare var RowdyAppId: any;
 declare var RowdyArt: any;
 declare var RowdyArtKit: any;

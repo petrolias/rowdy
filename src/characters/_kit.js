@@ -229,8 +229,29 @@
     if (DEFAULT.length < 4) DEFAULT.push(c.id);
   }
 
+  // the mascot of every world that is not a country is a character too, drawn with the pet its theme already has
+  var PAW = 'M12 11c4 0 8 5 6 8s-4 1-6 1-4 2-6-1 2-8 6-8zM4 8a2.5 3 0 1 0 .1 0zM9 3a2.5 3 0 1 0 .1 0zM15 3a2.5 3 0 1 0 .1 0zM20 8a2.5 3 0 1 0 .1 0z';
+  function addMascots(scenes) {
+    var byLetter = scenes.GROUPS.filter(function (g) { return g.abc; }).map(function (g) { return g.id; });
+    scenes.LIST.forEach(function (place) {
+      if (byLetter.indexOf(place.group) >= 0 || !scenes.pet(place.id)) return;
+      add(function () {
+        var t = scenes.tokens(place.id);
+        return {
+          id: 'pet-' + place.id, name: place.name, group: 'mascot',
+          color: t.wall, light: '#FFF4D6', ink: t.wallInk, pattern: 'dots', symbol: PAW,
+          // every mood is the same pet: the theme draws it once
+          figure: function () {
+            return scenes.pet(place.id).replace(/width="[^"]*"/, 'width="120"').replace(/height="[^"]*"/, 'height="104" x="0" y="8"');
+          }
+        };
+      });
+    });
+  }
+
   var RowdyCast = {
     add: add,
+    addMascots: addMascots,
     LIST: LIST,
     DEFAULT: DEFAULT,
     get: get,

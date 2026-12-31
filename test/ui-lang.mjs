@@ -1,5 +1,5 @@
 // Every language: can be chosen, fits, and leads back to English. node test/ui-lang.mjs [shots folder]
-import { chromium, open, choose, pickWay } from './ui-lib.mjs';
+import { chromium, open, choose, pickWay, page_url } from './ui-lib.mjs';
 const shots = process.argv[2];
 let good = 0, bad = 0;
 const ok = (v, what) => { if (v) good++; else { bad++; console.log('FAIL', what); } };
@@ -51,7 +51,7 @@ await Promise.all([[390, 700, true], [1280, 800, false], [844, 390, true]].map(a
   await ctx.close();
 }));
 // the neighbours move: in the street, on their card, when chosen
-{ const { page, ctx } = await open(b, 1280, 1100); // tall: the street is on Home
+{ const { page, ctx } = await open(b, 1280, 1100, { url: page_url + '?demoAllOpen=true' }); // tall: the street is on Home; no friend locked
   await page.locator('#facade .lodger').first().click(); ok(await page.locator('#facade .lodger.perform').count() === 1, 'the one tapped in the street moves');
   await page.waitForTimeout(1400); ok(await page.locator('#facade .perform').count() === 0, 'and settles');
   await pickWay(page, '#wayCpu');

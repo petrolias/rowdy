@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "scripts": [
+    "rewards.js",
+    "main.js"
+  ],
+  "styles": [
+    "rewards.css"
+  ],
+  "words": "words.json",
+  "config": "rewards.json",
+  "logic": [
+    "rewards.js"
+  ],
+  "check": "check.mjs"
+}

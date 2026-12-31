@@ -21,6 +21,34 @@
     card = chip = null;
   }
 
+  // the frame a sticker has earned, on the box that holds its picture
+  function frame(host, art, id) {
+    if (!id) return;
+    art.classList.add('lv-' + id);
+    if (id !== 'sparkle') return;
+    var sparks = host.el('i', 'sparks', art);
+    for (var i = 0; i < 4; i++) host.el('i', '', sparks).innerHTML = Art.spark;
+  }
+
+  // what is still needed for the next step, in words
+  function need(host, parent, games) {
+    var s = A.step(games);
+    if (s.next) host.el('p', 'need', parent, s.next.need.replace('{0}', s.next.games - games));
+  }
+
+  // the way to the next step of a sticker: a bar and the count. Nothing at the last step.
+  // With words, what is needed is also said
+  function progress(host, parent, games, words) {
+    var s = A.step(games);
+    if (!s.next) return;
+    var box = host.el('span', 'album-progress', parent), track = host.el('span', 'meter', box);
+    host.el('i', '', track).style.width = games / s.next.games * 100 + '%';
+    host.el('small', '', box, games + ' / ' + s.next.games);
+    if (words) need(host, parent, games);
+  }
+
+  function gamesOf(host, b, item) { return A.read(host.storage).games[b.id][item.id] || 0; }
+
   // the sign of a special place, on its sticker
   function mark(host, parent, b, item) {
     var sign = b.kind === 'place' ? A.symbol({ place: item.id, group: item.group }) : '';
@@ -30,15 +58,18 @@
   // opt: { over, title, book, item, line, button, press }
   function show(host, opt) {
     close();
-    card = host.el('div', 'album-card', opt.over);
-    var box = host.el('div', 'album-box frame-window', card);
+    card = host.el('div', 'popcard album-card', opt.over);
+    var box = host.el('div', 'popbox album-box frame-window', card);
     box.setAttribute('role', 'dialog');
     host.popIn(box);
     if (opt.title) host.el('h2', '', box, opt.title);
     var art = host.el('div', 'big frame-window', box);
     art.innerHTML = opt.item.art();
+    var games = gamesOf(host, opt.book, opt.item);
+    frame(host, art, A.step(games).frame);
     mark(host, box, opt.book, opt.item);
     host.el('b', 'name', box, opt.item.name);
+    progress(host, box, games, true);
     var n = A.count(A.read(host.storage), opt.book, host.world()), where = host.el('p', 'where', box);
     host.el('span', '', where, opt.book.title);
     host.el('span', '', where, n.have + ' / ' + n.of);
@@ -67,20 +98,52 @@
     chip = target;
   }
 
-  // the stickers just won, one card each, so a child sees what it was and why. won: [{ book, item, why }]
-  function celebrate(host, won) {
+  // one card for all that moved on and won nothing yet: how far each one is from its next step
+  function closer(host, list) {
     close();
+    card = host.el('div', 'popcard album-card', document.body);
+    var box = host.el('div', 'popbox album-box frame-window', card);
+    box.setAttribute('role', 'dialog');
+    host.popIn(box);
+    host.el('h2', '', box, 'Getting closer!');
+    var rows = host.el('ul', 'closer', box), state = A.read(host.storage);
+    list.forEach(function (w) {
+      var had = state.have[w.book.id].indexOf(w.item.id) >= 0, li = host.el('li', had ? '' : 'missing ' + w.book.shadow, rows);
+      var art = host.el('span', 'mini', li);
+      art.innerHTML = w.item.art();
+      if (had) frame(host, art, A.step(w.games).frame);
+      var text = host.el('span', 'text', li);
+      host.el('b', '', text, w.item.name);
+      progress(host, text, w.games, true);
+    });
+    var go = host.button('btn ink wide', box, 'Got it');
+    go.addEventListener('click', close);
+    go.focus({ preventScroll: true });
+    host.sound('tick');
+  }
+
+  // after a game: a card for each new sticker or frame, so a child sees what it was and why, and one for what is near.
+  // done: the entries of RowdyAlbum.finish, each with "why"
+  function celebrate(host, done) {
+    close();
+    var won = done.filter(function (w) { return w.got || w.framed; });
+    var near = done.filter(function (w) { return !w.got && !w.framed && w.news; });
     var at = 0;
     function next() {
-      var w = won[at], last = at === won.length - 1;
+      var w = won[at];
+      if (!w) return closer(host, near);
+      var last = at === won.length - 1 && !near.length;
       host.balloons(9);
       var n = A.count(A.read(host.storage), w.book, host.world());
-      var art = show(host, { over: document.body, title: 'New sticker!', book: w.book, item: w.item, line: w.book.why.replace('{0}', w.why),
-        button: last ? 'Got it' : 'Next', press: function (shown) { at++; if (last) intoTheAlbum(host, shown); else next(); } });
+      var art = show(host, { over: document.body, title: w.got ? 'New sticker!' : 'New frame!', book: w.book, item: w.item, line: w.book.why.replace('{0}', w.why),
+        button: last ? 'Got it' : 'Next', press: function (shown) {
+          at++;
+          if (last) intoTheAlbum(host, shown); else next();
+        } });
       host.confetti(90);
-      if (n.have >= n.of) host.effect(host.fullBookEffect, art, 36);
+      if (w.got && n.have >= n.of) host.effect(host.fullBookEffect, art, 36);
     }
-    if (won.length) timer = setTimeout(next, WAIT_MS);
+    if (won.length || near.length) timer = setTimeout(next, WAIT_MS);
   }
 
   /* ---------- the road during a game ---------- */
@@ -106,8 +169,8 @@
     });
   }
 
-  // part: 0 to 1 of the way. At the end win() is called once; true from it means the sticker was won now
-  function walk(host, part, win) {
+  // part: 0 to 1 of the way. At the end reach() is called once; it returns the entry of the place that was counted
+  function walk(host, part, reach) {
     if (!road || road.done) return;
     var p = Math.min(1, part);
     road.fill.style.width = p * 100 + '%';
@@ -115,26 +178,31 @@
     if (p > 0) host.hop(road.who);
     if (p < 1) return;
     road.done = true;
-    if (!win()) return;
-    host.confetti(60);
-    host.sound('item');
-    host.el('b', 'said', road.box, 'New sticker!');
+    var w = reach();
+    if (!w) return;
+    if (w.got) host.confetti(60);
+    host.sound(w.got ? 'item' : 'tick');
+    if (w.got) host.el('b', 'said', road.box, 'New sticker!');
+    else host.el('b', 'said', road.box, w.games + ' / ' + A.step(w.games).next.games);
   }
 
   /* ---------- the books ---------- */
 
-  function sticker(host, parent, b, item, got, fresh) {
+  function sticker(host, parent, b, item, got, fresh, games) {
     var li = host.el('li', (got ? 'stuck' : 'empty ' + b.shadow) + (fresh ? ' fresh' : ''), parent);
     var tap = host.button('tap', li);
     var art = host.el('span', 'art', tap);
     art.innerHTML = item.art();
+    if (got) frame(host, art, A.step(games).frame);
     var name = host.el('b', '', tap, item.name);
+    if (games) progress(host, tap, games);
     mark(host, li, b, item);
     if (fresh) host.popIn(art);
     tap.addEventListener('click', function () {
       if (!got) { // the shadow answers: how to win it
         host.wiggle(art);
         host.setText(name, b.how);
+        if (!li.querySelector('.need')) need(host, li, games);
         host.sound('tick');
         return;
       }
@@ -176,7 +244,7 @@
     var x = head(host, sheet, b.title, function () { bookcase(host, sheet, b.id); });
     found(host, sheet, n);
     var grid = host.el('ul', 'stickers' + (b.look ? ' ' + b.look : ''), sheet);
-    items.forEach(function (i) { sticker(host, grid, b, i, state.have[b.id].indexOf(i.id) >= 0, fresh.indexOf(i.id) >= 0); });
+    items.forEach(function (i) { sticker(host, grid, b, i, state.have[b.id].indexOf(i.id) >= 0, fresh.indexOf(i.id) >= 0, state.games[b.id][i.id] || 0); });
     sheet.scrollTop = 0;
     x.focus({ preventScroll: true });
   }

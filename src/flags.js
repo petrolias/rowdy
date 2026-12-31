@@ -11,6 +11,10 @@
     // two kinds, by the name: feature... is a feature of the game (value: what players get), demo... is only for a try
     // (value: always false). usedIn: the files that ask (npm test checks)
     list: {
+      featureHiddenWorlds: { value: true, about: 'Some worlds and mascots are hidden until they are won.', usedIn: ['modules/rewards/main.js'] },
+      demoAllOpen: { value: false, about: 'Every world and mascot open.', usedIn: ['modules/rewards/main.js'] },
+      demoAllHidden: { value: false, about: 'Like a new player: nothing opened, no stars.', usedIn: ['modules/rewards/main.js'] },
+      demoStars: { value: false, about: 'A made-up pile of stars, to try opening.', usedIn: ['modules/rewards/main.js'] },
       demoAlbumEmpty: { value: false, about: 'The sticker album with nothing in it.', usedIn: ['modules/album/main.js'] },
       demoAlbumHalf: { value: false, about: 'The sticker album half full.', usedIn: ['modules/album/main.js'] },
       demoAlbumFull: { value: false, about: 'The sticker album full.', usedIn: ['modules/album/main.js'] },

@@ -75,14 +75,25 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 ### Sticker album
 The album is part of the game. It is a card on Home, shaped like a book, with the last stickers and how many were found.
 - **Three books:** the **Passport** (a stamp for every country place), **Pets** (the pet of every other place) and **Friends** (the characters). The album and each book say how many were found out of all.
-- **Winning:** a finished game, won or lost, alone or together, gives the sticker of its place and of each person's character. A game type or a place may ask more.
-- **The road:** a place's sticker can also be won during the game. It walks along a road on the awning, a step for every row the people at this device clear; 5 rows win it.
-- **Who collects:** the computer collects nothing. In Link Play each device collects its own. A game left before the end gives only what was won on the road.
+- **Winning:** a finished game, won or lost, alone or together, counts one game for its place and for each person's character. 5 games win the sticker. A game type or a place may ask more of a game before it counts.
+- **Frames:** playing on gives a won sticker a frame: gold at 15 games, many-coloured at 30, gold with colours and twinkling stars at 50. The highest one is worn.
+- **What is next:** the cards and the books show how many games are still needed, and for what. After a game a card says so on the first game of a sticker and when the next step is 2 games away or less.
+- **The road:** while a place's sticker is not won, it walks along a road on the awning, a step for every row the people at this device clear. At 5 rows the game counts for the place there and then (once), and the 5th game wins the sticker on the road.
+- **Who collects:** the computer collects nothing. In Link Play each device collects its own. A game left before the end counts only what the road reached.
 - **A win** is celebrated with a card that says what was won and why, confetti and balloons.
 - **Seeing it:** where the theme is chosen, a won one has a check mark and one still to be won has an empty dashed frame. A sticker still missing says how to win it. A special place can wear a sign; none does now.
-- **Nothing to lose:** no streaks, no luck, no dates, nothing locked, nothing to buy. It stays on the device.
+- **Nothing to lose:** no streaks, no luck, no dates, the album locks nothing (see "Hidden worlds and friends" below), nothing to buy. It stays on the device.
 
-The numbers and the special places are settings of the module ([album.json](../../src/modules/album/README.md#albumjson)). How it is built: [its README](../../src/modules/album/README.md).
+The numbers (games for each step, how near is near) and the special places are settings of the module ([album.json](../../src/modules/album/README.md#albumjson)). How it is built: [its README](../../src/modules/album/README.md).
+
+### Hidden worlds and friends
+Some places and characters are won by playing.
+- **Stars:** each finished game gives 1 star, win or lose. The stars show on the button that plays and over the places.
+- **Hidden worlds:** 12 worlds and every country but Greece, Cyprus, France, Italy, Spain, Germany, the United Kingdom, Portugal and the Netherlands start hidden, as shadows with a price. The country of the device language starts open too. A world costs 10 stars, a country 3; the child chooses which.
+- **Characters:** the first group (the brick shaped ones) is always open. Each character of the second group costs 5 stars.
+- **Mascots:** every world that is not a country has its mascot as a character, a shadow below the others. 5 finished games in that world reveal it. A hidden world is opened first.
+- **What was played stays:** a world already played before this stays open. A character already played with stays open. "Surprise" only visits open places.
+- **Nothing to buy:** stars are never sold. It stays on the device. The numbers and lists are [settings](../../src/modules/rewards/README.md).
 
 ## 6. How a game starts
 Home has big picture cards, the ways to play and, with them, the album (a card shaped like a book), then Tutorial, and three picture buttons: the trophy (Best scores), a wrench (Settings) and a speech bubble (Info).

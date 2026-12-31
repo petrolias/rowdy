@@ -8,6 +8,13 @@
       }
     }
   ],
+  "levels": [
+    { "games": 5, "need": "Games left for the sticker: {0}" },
+    { "games": 15, "frame": "gold", "need": "Games left for the gold frame: {0}" },
+    { "games": 30, "frame": "rainbow", "need": "Games left for the colourful frame: {0}" },
+    { "games": 50, "frame": "sparkle", "need": "Games left for the sparkling frame: {0}" }
+  ],
+  "near": 2,
   "special": [],
   "fullBookEffect": "fireworks",
   "books": [
@@ -25,7 +32,7 @@
       },
       "art": "picture",
       "why": "You finished a game in {0}!",
-      "how": "Finish a game here to win it!",
+      "how": "Play here to win it!",
       "effect": "stars"
     },
     {
@@ -39,7 +46,7 @@
       },
       "art": "pet",
       "why": "You finished a game in {0}!",
-      "how": "Finish a game here to win it!",
+      "how": "Play here to win it!",
       "effect": "bubbles"
     },
     {
@@ -50,7 +57,7 @@
       "from": "friends",
       "art": "figure",
       "why": "You finished a game with {0}!",
-      "how": "Finish a game with this friend to win it!",
+      "how": "Play with this friend to win it!",
       "effect": "hearts"
     }
   ]

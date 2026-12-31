@@ -23,6 +23,9 @@
   globalThis.RowdyAlbumArt = {
     // a book of album.json names one of these
     covers: covers,
+    // a star that twinkles on the last frame
+    spark: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z" fill="#FFFFFF" style="stroke:var(--bottle)" stroke-width="2" stroke-linejoin="round"/></svg>',
     // the inside of a 48 x 48 picture: an open book with a star sticker
     button: '<path d="M24 13Q14 7 4 10v29q10-3 20 3z" fill="#7EE0C0" ' + INK + '/><path d="M24 13q10-6 20-3v29q-10-3-20 3z" fill="#FFFFFF" ' + INK + '/>' +
       '<path d="M34 16l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8-5.3-2.8-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z" fill="#FFD93D" style="stroke:var(--bottle)" stroke-width="2.5" stroke-linejoin="round"/>'
