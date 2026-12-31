@@ -37,10 +37,11 @@
 
   /* One card: a button. With add, its own controls stand on it under the face, so the card is a box that holds the button
    * (a button cannot hold buttons). Returns { card, face }. */
-  function cardOf(parent, picture, name, add) {
+  function cardOf(parent, picture, name, add, under) {
     var card = make(add ? 'div' : 'button', add ? 'pick holds' : 'pick', parent), face = add ? make('button', 'pickface', card) : card;
     make('span', 'pic', face).innerHTML = picture;
     if (name) make('b', '', face).textContent = name;
+    if (under) make('span', 'card-skills', face).innerHTML = under;
     if (add) add(make('div', 'panel', card));
     return { card: card, face: face };
   }
@@ -62,7 +63,7 @@
     function step(by) { var to = items[(at + by + n) % n]; if (to.id !== items[at].id) o.move(to.id); }
 
     var cards = items.map(function (item, i) {
-      var named = o.names && !item.noWord, made = cardOf(stage, item.picture, named ? item.label : '', item.add), b = made.card;
+      var named = o.names && !item.noWord, made = cardOf(stage, item.picture, named ? item.label : '', item.add, item.under), b = made.card;
       made.face.setAttribute(o.data, item.id);
       made.face.setAttribute('data-at', item.id);
       if (!named) made.face.setAttribute('aria-label', item.label);

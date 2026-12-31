@@ -34,12 +34,6 @@
     if (mark) mark.focus({ preventScroll: true });
   }
 
-  // the new skills of the game are explained before it starts
-  function beforeGame(then) {
-    var fresh = newSkillsFor(settings.mode);
-    if (fresh.length) explainSkills(fresh, then); else then();
-  }
-
   // the card of Home that matches the last choices
   function wayNow() { return !settings.solo ? 'party' : settings.cpu === 'none' ? 'one' : 'cpu'; }
   function wayButton() { return { one: 'waySolo', cpu: 'wayCpu', party: 'wayParty' }[wayNow()]; }
@@ -70,7 +64,7 @@
     saveSettings();
     view.step = -1;
     view.key = '';
-    beforeGame(startMatch);
+    startMatch();
   }
 
   // what a match was started with, so that Home can start the same one again

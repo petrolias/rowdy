@@ -1,4 +1,4 @@
-// The skills: their cards in How to play, and the new skills explained before a game starts.
+// The skills: their cards in How to play, and no card before a game starts.
 import { chromium, page_url, root, startSaved } from './ui-lib.mjs';
 let pass = 0, fail = 0;
 const ok = (v, what) => { if (v) pass++; else { fail++; console.log('FAIL', what); } };
@@ -25,7 +25,7 @@ for (const [w, h, touch, lang] of [[390, 700, true, 'en'], [1280, 720, false, 'e
   page.on('console', m => { if (/error|warning/.test(m.type())) errs.push(m.text()); });
   page.on('pageerror', e => errs.push(e.message));
   await page.addInitScript(l => {
-    window.__ROWDY_TEST__ = true; window.__ROWDY_HOWTO__ = true;
+    window.__ROWDY_TEST__ = true;
     if (!localStorage.getItem('rowdy.v1')) localStorage.setItem('rowdy.v1', JSON.stringify({ v: 3, lang: l, mode: 'battle' }));
   }, lang);
   await page.goto(page_url); await page.waitForTimeout(150);
@@ -42,29 +42,17 @@ for (const [w, h, touch, lang] of [[390, 700, true, 'en'], [1280, 720, false, 'e
   await page.keyboard.press('Escape');
   ok(await page.evaluate(() => document.getElementById('sheet').hidden), tag + ' the screen closes');
 
-  // before the first battle game: the skills of battle are explained, then the game starts
+  // a match starts at once: no card explains the game or the skills
   await page.evaluate(() => { __rowdy.manual(true); });
   await startSaved(page);
   await page.waitForTimeout(200);
-  ok(await page.locator('#sheet').isVisible() && await page.locator('.card.skills li').count() === 5, tag + ' five skills of battle explained before the game');
-  ok((await state(page)).screen === 'setup', tag + ' the game has not started yet');
-  await page.screenshot({ path: `/tmp/h/skills-before-${w}.png` });
-  await page.locator('#sheet [data-act=close]').click();
-  ok((await state(page)).screen === 'countdown', tag + ' then the game starts');
+  ok(await page.locator('#sheet').isHidden() && (await state(page)).screen === 'countdown', tag + ' the game starts with no card');
   await page.evaluate(() => { __rowdy.tick(260); });
   await win(page, 0, ['rush', 'cloud']);
   await useBomb(page);
   ok(!(await state(page)).paused && await page.locator('.card.skill').count() === 0, tag + ' no card in the middle of a game');
   await page.evaluate(() => __rowdy.tick(20));
   ok(!(await state(page)).paused, tag + ' the game keeps going');
-  // a later game on the same device: nothing new to explain, so it starts at once
-  const stored = await page.evaluate(() => localStorage.getItem('rowdy.v1'));
-  ok(['skill:rush', 'skill:cloud', 'skill:bomb'].every(x => JSON.parse(stored).seen.includes(x)), tag + ' kept on the device');
-  await page.addInitScript(s => localStorage.setItem('rowdy.v1', s), stored);
-  await page.reload(); await page.waitForTimeout(150);
-  await startSaved(page);
-  await page.waitForTimeout(200);
-  ok(await page.locator('#sheet').isHidden(), tag + ' no explanation a second time after a reload');
   ok(errs.length === 0, `${tag}: no errors ${errs}`);
   await ctx.close();
 }

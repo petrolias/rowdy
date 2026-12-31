@@ -8,7 +8,7 @@
   var settings = {
     v: 3, players: 2, solo: true, cpu: 'easy', kind: 'keys', mode: newcomer, rival: newcomer, blocks: Engine.BLOCK_SETS[Engine.BLOCK_SETS.length - 1].id, rounds: 1, easy: [false, false, false, false], arr: null, muted: false,
     theme: PLACES[0].id, ghost: true, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, skills: true, cast: CAST_IDS.slice(0, 4), keys: null, pads: null,
-    seen: [], choices: {}, last: null
+    choices: {}, last: null
   };
   var chosen = { kind: false, rounds: true };
 
@@ -46,7 +46,6 @@
     if (data.padMaps) settings.padMaps = Input.cleanPadMaps(data.padMaps);
     if (data.padSeats) settings.padSeats = Input.cleanPadSeats(data.padSeats);
     if (data.choices && typeof data.choices === 'object') settings.choices = copy(data.choices); // the engine ignores what it does not offer
-    if (Array.isArray(data.seen)) settings.seen = data.seen.filter(function (id) { return typeof id === 'string'; });
     if (data.last && typeof data.last === 'object') settings.last = copy(data.last); // checked when it is used
     if (validCast(data.cast)) settings.cast = data.cast.slice();
     if (data.keys && typeof data.keys === 'object') settings.keys = Input.cleanSets(data.keys);

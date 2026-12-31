@@ -32,7 +32,6 @@ declare var RowdyScenes: any;
 declare var RowdySkills: any;
 declare var RowdySound: any;
 declare var RowdyTogetherLayout: any;
-declare var __ROWDY_HOWTO__: any;
 declare var __ROWDY_SKITS__: any;
 declare var __ROWDY_TEST__: any;
 declare var __rowdy: any;

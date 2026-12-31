@@ -85,22 +85,6 @@
     renderHow(by < 0 ? 'left' : 'right');
   }
 
-  // the first time a game is chosen; then: what closing it leads on to
-  function openHowCard(mode, then) {
-    openSheet({ type: 'howcard', opener: $('step').querySelector('.pick[aria-pressed=true]') || $('step').querySelector('.pick') });
-    var card = $('sheetCard');
-    card.textContent = '';
-    card.className = 'card how';
-    howFace(card, howCards().filter(function (c) { return c.id === mode; })[0]);
-    var x = closeX(card);
-    x.addEventListener('click', function () { // after closeSheet: on, or back to the game that was chosen
-      if (then) { then(); return; }
-      var b = $('step').querySelector('[aria-pressed=true]') || $('step').querySelector('.pick');
-      if (b) b.focus({ preventScroll: true });
-    });
-    x.focus({ preventScroll: true });
-  }
-
   // registered before the sheet's own key listener, which stops every key from going further
   window.addEventListener('keydown', function (e) {
     if (!sheet || sheet.type !== 'how' || sheet.at === null || (e.code !== 'ArrowLeft' && e.code !== 'ArrowRight')) return;

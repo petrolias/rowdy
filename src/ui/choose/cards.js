@@ -264,15 +264,6 @@
 
   /* ---------- 3. the last card: game, blocks, Start ---------- */
 
-  // the game is chosen; true when its rules have not been shown yet
-  function takeGame(id) {
-    settings.mode = id;
-    var first = settings.seen.indexOf(id) < 0 && (!TESTING || window.__ROWDY_HOWTO__ === true);
-    if (first) settings.seen.push(id);
-    saveSettings();
-    return first;
-  }
-
   // the settings of the choice cards (src/ui/cards/): the first screen that fits this window
   function screenName() {
     var w = window.innerWidth, h = window.innerHeight;
@@ -290,7 +281,7 @@
     items = items.slice().sort(function (a, b) { return rank(a.id) - rank(b.id); });
     if (card.layout[screen] === 'carousel') {
       RowdyCarousel(box, {
-        name: name, items: items.map(function (i) { return { id: i.id, picture: i.picture, label: Lang.tr(i.label), noWord: i.noWord, add: i.add }; }), at: at, data: data, look: carouselStyle(card), motion: RowdyCards.motion, width: card.width,
+        name: name, items: items.map(function (i) { return { id: i.id, picture: i.picture, label: Lang.tr(i.label), noWord: i.noWord, add: i.add, under: i.under }; }), at: at, data: data, look: carouselStyle(card), motion: RowdyCards.motion, width: card.width,
         names: card.names, arrows: card.arrows, dots: card.dots, labels: { prev: Lang.tr('Back'), next: Lang.tr('Next') },
         move: function (id) { Sound.unlock(); move(id); }, tap: function (id) { Sound.unlock(); tap(id); }
       });
@@ -300,8 +291,8 @@
     grid.style.setProperty('--cols', cols);
     items.forEach(function (item) {
       var b, named = card.names && !item.noWord;
-      if (item.add) { // a card with its own controls on it
-        var made = RowdyCarousel.card(grid, item.picture, named ? Lang.tr(item.label) : '', item.add);
+      if (item.add || item.under) { // a card with more on it than a picture and a name
+        var made = RowdyCarousel.card(grid, item.picture, named ? Lang.tr(item.label) : '', item.add, item.under);
         b = made.face;
         b.setAttribute('data-at', item.id);
         b.setAttribute('aria-pressed', String(at === item.id));
@@ -318,7 +309,10 @@
     choiceCards(box, 'games', 'games', 'data-game', games.map(function (m) {
       // the numbers a game lets the players pick stand on its own card
       var add = m.choices.length ? function (panel) { choiceBars(panel, m.choices, redraw); } : null;
-      return { id: m.id, picture: gamePicture(m.id), label: m.name, noWord: m.alone, add: add }; // the card of the game alone shows its picture only
+      // the skills this game can hand out with the chosen blocks
+      var allowed = SKILLS.filter(function (s) { return (m.skills[settings.blocks] || []).indexOf(s.id) >= 0; });
+      var under = allowed.map(function (s) { return '<span role="img" aria-label="' + Lang.tr(s.name) + '">' + Art.skill(s.id, 30) + '</span>'; }).join('');
+      return { id: m.id, under: under, picture: gamePicture(m.id), label: m.name, noWord: m.alone, add: add }; // the card of the game alone shows its picture only
     }), now,
       // a game that only slides to the middle is not explained yet: Start does that
       function (id) { Sound.play('tick'); settings.mode = id; saveSettings(); redraw(); },
@@ -336,12 +330,9 @@
   // one game or many, it is the same card
   function lastCard(box) {
     matchPicks(box, gamesNow(), renderSetup, function (id) {
-      var first = takeGame(id);
+      settings.mode = id;
+      saveSettings();
       renderSetup();
-      if (first) openHowCard(id);
     });
-    forward(box, 'start', 'Start now', function () {
-      // a game that was marked already and never tapped is explained before its first start
-      if (takeGame(settings.mode)) openHowCard(settings.mode, playNow); else playNow();
-    });
+    forward(box, 'start', 'Start now', playNow);
   }
