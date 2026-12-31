@@ -196,7 +196,8 @@
     for (var i = 0; net && net.seat && ui.screen === 'play' && net.frames.length > 2 * BATCH && i < 600; i++) playTick(net.frames.shift(), now);
   }
 
-  // this device's window big with its buttons, the others small in a column at the side
+  // several devices, or one person against the computer. Touch: this device's window with its buttons and the
+  // others small above the next pieces. Keyboard: all windows side by side, as people at one screen
   function solveFriends(args) {
     var me = args.me, n = args.players, one = Object.assign({}, args, { players: 1, me: null });
     if (args.together) {
@@ -204,28 +205,18 @@
       shared.modules[0].p = me;
       return shared;
     }
-    var side = clamp(Math.round(args.w * 0.2), 72, 190);
-    one.w = args.w - side;
-    var out = solveLayout(one);
-    var mine = out.modules[0];
-    mine.p = me;
-    out.w = args.w;
-    var top = out.barVertical ? 8 : out.bar.h + 4;
-    var middle = args.w - side + Math.floor(side / 2);
-    if (args.kind === 'touch' && args.w > args.h && args.h < 600 && mine.arr !== 'under') { // a phone held sideways
-      var head = mine.parts.head, over = head.x + head.w > mine.parts.win.x && head.x < mine.parts.win.x;
-      middle = mine.x + toEdge(mine, side);
-      if (over) top = Math.max(top, mine.y + head.y + head.h + 4);
+    if (args.kind !== 'touch') {
+      var all = solveLayout(Object.assign({}, args, { me: null, arr: 'row' }));
+      all.modules.forEach(function (m) { if (m.p !== me) delete m.parts.hints; }); // only my keys are explained
+      return all;
     }
-    var each = Math.min(300, Math.floor((args.h - top - 8) / (n - 1)));
-    var gap = 12; // room for the clock, so it does not hide the name above
-    var cell = Math.max(2, Math.min(14, Math.floor((side - 14) / COLS), Math.floor((each - 40 - gap) / ROWS)));
-    var w = cell * COLS + 2 * FRAME, h = cell * ROWS + 2 * FRAME, x = middle - Math.floor(w / 2), k = 0;
+    one.rivals = n - 1;
+    var out = solveLayout(one), k = 0;
+    out.modules[0].p = me;
     for (var p = 0; p < n; p++) {
       if (p === me) continue;
-      var m = rect(x, top + k++ * each, w, h + 36 + gap);
-      m.p = p; m.flip = false; m.arr = 'mini'; m.mini = true; m.cell = cell;
-      m.parts = { head: rect(0, 0, w, 20), awning: rect(0, 20 + gap, w, 12), win: rect(0, 32 + gap, w, h), sill: rect(0, 32 + gap + h, w, 4) };
+      var m = out.rivals[k++];
+      m.p = p; m.flip = false; m.arr = 'mini'; m.mini = true;
       out.modules.push(m);
     }
     return out;

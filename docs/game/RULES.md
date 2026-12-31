@@ -19,9 +19,9 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 
 ## 3. The games
 ### Against each other (2 to 4 players, or 1 against the computer)
-Every player gets their own random bricks, the computer too. Against the computer (not in Together, which has one window) the person's window is big with its buttons and the computer's is small at the side, as on Link Play. The skills come to all after the same number of pieces.
+Every player gets their own random bricks, the computer too. Against the computer (not in Together, which has one window) the screen is the one of Link Play (§6). The skills come to all after the same number of pieces.
 
-On a phone held sideways, one person holds it like a game console: Left and Right are under the left thumb with the pocket above them; the two turns are under the right thumb at the screen's edge with Down and Slam above them. The others' small windows stand between the player's window and those keys.
+**One person on a phone or a tablet** (Solo, against the computer, Link Play) has the buttons where two people at one screen have them: the name, the pocket and the arrows on one side, the next pieces, Slam, Down and the turns on the other. The window is in the middle and as big as the screen allows. On an upright phone the arrows and the turns go under the window; on a phone held sideways the window reaches the top and Home, pause and sound move to the top corner above the arrows. **With a keyboard** the window of one person is in the middle of the screen.
 
 1. **Battle.** Every row you clear goes to a rival, one for one, except that four rows cleared at once send only two. It drops on the pile as a row of junk with one gap. Rows removed by a bomb are not sent. Rows waiting to fall on you are cancelled by rows you clear. Skills: bomb, rush, cloud, press, boomerang.
 2. **Beat the clock.** Everybody has a clock. Every row you clear takes time from a rival. Your clock at zero and you are out.
@@ -117,7 +117,7 @@ In Beat the clock a full window puts you out too. In Together, pieces that lock 
 - A game is named by three pictures out of eight. Devices on the same Wi-Fi see it listed; anyone can also tap its three pictures.
 - Each player keeps their own character; if two are the same, the later one gets the next free one.
 - The starter picks the game (Battle, Beat the clock, Hot potato, Race, Together) its numbers and the blocks and taps Start now. Their last place and skills count. Nobody joins a match that has started.
-- Each device shows its own window big with its buttons and the others small; Together shows the one shared window.
+- On a phone or a tablet each device shows its own window big with its buttons and the others small, above the next pieces. With a keyboard all the windows stand side by side, as with people at one screen. Together shows the one shared window.
 - If a device stops matching the starter's, it takes the starter's match by itself.
 - There is no pause. Only the starter can ask for a rematch. A guest who leaves is left out; if the starter leaves, the match ends for all.
 

@@ -49,7 +49,9 @@ for (const [w, h] of sizes) for (const kind of ['keys', 'touch']) for (const pla
     if (L.modules.length !== players) bad(tag + ' module count');
     L.modules.forEach((m, i) => {
       if (!inside(m, w, h)) bad(`${tag} module ${i} outside ${JSON.stringify([m.x, m.y, m.w, m.h])}`);
-      if (overlap(m, L.bar)) bad(`${tag} module ${i} overlaps bar`);
+      // one person on a phone held sideways: the module takes the whole height and the pause strip sits in its corner
+      const taken = Object.values(m.parts).map((r) => ({ ...r, x: m.x + r.x, y: m.y + r.y }));
+      if ((players === 1 && kind === 'touch' ? taken : [m]).some((r) => overlap(r, L.bar))) bad(`${tag} module ${i} overlaps bar`);
       L.modules.slice(i + 1).forEach((o) => { if (overlap(m, o)) bad(tag + ' modules overlap'); });
       const parts = Object.entries(m.parts);
       for (const [name, r] of parts) if (!inside(r, m.w, m.h)) bad(`${tag} part ${name} outside module ${m.w}x${m.h} ${JSON.stringify(r)}`);
@@ -112,24 +114,35 @@ for (const [w, h, kind, players] of [[390, 780, 'touch', 1], [390, 780, 'touch',
   const L = solveTogether({ w, h, kind, players, cols: [14, 14, 21, 28][players - 1], item: true });
   if (!L.ok || L.cell < 10) bad(`together ${w}x${h} ${kind} ${players}p must fit, cell ${L.cell}`);
 }
-// a phone held sideways, one person: left and right under the left thumb, the turns under the right one
-const { toEdge } = require('../src/ui/layout.js');
-for (const [w, h] of [[844, 390], [667, 375], [844, 340], [667, 320], [568, 320]]) for (const item of [true, false]) {
-  const side = Math.min(190, Math.max(72, Math.round(w * 0.2)));
-  const vs = solveLayout({ w: w - side, h, players: 1, kind: 'touch', item }).modules[0];
-  toEdge(vs, side);
-  for (const [name, L] of [['solo', solveLayout({ w, h, players: 1, kind: 'touch', item })], ['computer', { modules: [vs] }],
-    ['together', solveTogether({ w, h, players: 1, kind: 'touch', item, cols: 14 })]]) {
-    const m = L.modules[0], P = m.parts, tag = `held ${w}x${h} ${name}${item ? '' : ' noitem'}`;
-    n++;
-    for (const b of P.pad ? ['pad'] : ['left', 'right']) if (m.x + P[b].x + P[b].w > w * 0.45) bad(`${tag} ${b} not on the left`);
-    for (const b of ['turnl', 'turn']) if (m.x + P[b].x < w * 0.55 || P[b].y + P[b].h < m.h - (m.arr === 'split' ? m.h : 1)) bad(`${tag} ${b} not low on the right`);
-    if (m.x + Math.max(P.turn.x + P.turn.w, P.turnl.x + P.turnl.w) < w - 12) bad(`${tag} turns not at the edge`);
-    for (const [a, r] of Object.entries(P)) {
-      if (!inside(r, m.w, m.h)) bad(`${tag} ${a} outside`);
-      for (const [b, s] of Object.entries(P)) if (a < b && overlap(r, s)) bad(`${tag} ${a}/${b} overlap`);
-    }
-  }
+// one person on touch: the places of two people at one screen, the board as big as it gets, the others small
+const one = [[390, 780], [411, 822], [390, 700], [390, 600], [360, 640], [844, 390], [667, 375], [844, 340], [667, 320], [568, 320],
+  [800, 1232], [768, 1024], [1280, 752], [1024, 768]];
+for (const [w, h] of one) for (const item of [true, false]) for (const rivals of [0, 1, 2, 3]) for (const side of ['left', 'right']) {
+  const L = solveLayout({ w, h, players: 1, kind: 'touch', item, rivals, pads: [{ side, near: 'item', top: 'slam', mid: 'down', inL: 'turnl', inR: 'turn' }] });
+  const m = L.modules[0], P = m.parts, tag = `one ${w}x${h} ${side} ${rivals} others${item ? '' : ' noitem'}`;
+  n++;
+  if (!L.ok) { bad(tag + ' does not fit'); continue; }
+  const all = Object.entries(P).map(([a, r]) => [a, { ...r, x: m.x + r.x, y: m.y + r.y }]);
+  L.rivals.forEach((r, i) => all.push(['other' + i, r]));
+  all.push(['bar', L.bar]);
+  if (L.rivals.length !== rivals) bad(tag + ' rivals');
+  all.forEach(([a, r], j) => {
+    if (!inside(r, w, h)) bad(`${tag} ${a} outside ${JSON.stringify(r)}`);
+    if (BUTTONS.includes(a) && (r.h < 44 || r.w < 40)) bad(`${tag} ${a} small ${r.w}x${r.h}`);
+    all.slice(j + 1).forEach(([b, s]) => { if (overlap(r, s)) bad(`${tag} ${a}/${b} overlap`); });
+  });
+  const c = (r) => m.x + r.x + r.w / 2;
+  if ((c(P.pad) < w / 2) !== (side === 'left') || (c(P.next) < w / 2) === (side === 'left')) bad(tag + ' wrong sides');
+  if (P.turnl.x >= P.turn.x) bad(tag + ' inL must be left of inR');
+  if (Math.abs(c(P.win) - w / 2) > 1) bad(tag + ' board not in the middle');
+  if (w > h && h < 600 && P.win.h < (h - 16) * 0.75) bad(tag + ' board does not take the height');
+  L.rivals.forEach((r) => { if (r.y + r.h > m.y + P.next.y || Math.abs(r.x + r.w / 2 - c(P.next)) > m.w / 4) bad(tag + ' others not above the next pieces'); });
+}
+// one person with a keyboard: the window in the middle of the screen
+for (const [w, h] of [[1280, 720], [1440, 900], [1024, 768]]) {
+  const m = solveLayout({ w, h, players: 1, kind: 'keys' }).modules[0];
+  n++;
+  if (Math.abs(m.x + m.parts.win.x + m.parts.win.w / 2 - w / 2) > 1) bad(`keys ${w}x${h} board not in the middle`);
 }
 console.log(`${n} layouts, ${fails} failures, ${smallTargets} targets between 40 and 44px`);
 process.exit(fails ? 1 : 0);
