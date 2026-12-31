@@ -49,6 +49,35 @@
     setTimeout(function () { who.classList.remove('perform'); }, 1250);
   }
 
+  // The street of Home lives by itself: now and then one window shuts, or opens on a different neighbour.
+  var street = { svg: null, ids: [], last: -1 };
+  function stir() {
+    var box = $('facade'), svg = box.firstElementChild;
+    if (calm() || document.hidden || view.step >= 0 || !$('sheet').hidden || !svg || !svg.getBoundingClientRect().height || box.querySelector('.perform')) return;
+    if (svg !== street.svg) { // drawn again: the players look out, as drawn
+      street.svg = svg;
+      street.ids = [0, 1, 2, 3].map(function (k) { return k < settings.players ? settings.cast[k] : null; });
+    }
+    var i = (street.last + 1 + Math.floor(Math.random() * 3)) % 4; // never the same window twice in a row
+    var open = street.ids.filter(Boolean).length, win = svg.querySelectorAll('.win')[i];
+    var others = Cast.LIST.map(function (c) { return c.id; }).filter(function (id) { return street.ids.indexOf(id) < 0; });
+    var next = street.ids[i] && open > 2 && Math.random() < 0.3 ? null : others[Math.floor(Math.random() * others.length)];
+    street.last = i;
+    function change() {
+      if (!win.isConnected) return;
+      street.ids[i] = next;
+      var fresh = document.createElement('div');
+      fresh.innerHTML = Art.facade(street.ids);
+      win.classList.toggle('down', !!next); // a new neighbour waits behind the shutter
+      win.innerHTML = fresh.querySelectorAll('.win')[i].innerHTML;
+      win.getBoundingClientRect();
+      win.classList.remove('down'); // and up it rolls
+    }
+    if (!win.querySelector('.shut')) { change(); return; } // shut already
+    win.classList.add('down');
+    setTimeout(change, 550);
+  }
+
   // back on the first page it drops into its window
   function land(seat) {
     var face = $('seats').querySelector('.p' + seat + ' .face');

@@ -1,5 +1,5 @@
 // QA: nasty input, repeated use, hostile environment. node test/qa-nasty.mjs
-import { chromium, open, page_url, toCards, choose, setKind } from './ui-lib.mjs';
+import { chromium, open, page_url, toCards, choose, setKind, pickWay, midWay } from './ui-lib.mjs';
 const b = await chromium.launch();
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.log('FAIL', m); } };
@@ -238,14 +238,14 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
   console.log('tab order', seen.join(' '));
   // every card answers the keyboard, down to the match
   const enter = async (sel) => { await page.locator(sel).focus(); await page.keyboard.press('Enter'); };
-  await enter('#wayParty'); await enter('[data-players="3"]');
+  await midWay(page, '#wayParty'); await enter('#wayParty'); await enter('[data-players="3"]');
   ok((await page.locator('[data-players="3"]').getAttribute('aria-pressed')) === 'true', 'Enter chooses the players');
   await enter('#next'); await enter('.pick[data-place="tour"]'); await enter('#next'); await choose(page, 'game', 'battle'); await page.locator('[data-game="battle"]').press('Enter');
   await page.locator('#start').dblclick();
   ok((await st(page)).screen === 'countdown', 'double click on Start ' + (await st(page)).screen);
   await page.locator('#bar .back').click(); await page.locator('#panel [data-act=yes]').click(); ok((await st(page)).screen === 'setup', 'back');
   // Enter held down on a focused Play must not run through the cards
-  await page.locator('#wayCpu').focus(); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
+  await midWay(page, '#wayCpu'); await page.locator('#wayCpu').focus(); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
   ok((await st(page)).screen === 'setup' && await page.locator('#cards').isVisible() && await page.locator('[data-cpu]').first().isVisible(), 'held Enter stays on the first card');
   await clean(page, errs, 'setup');
   await ctx.close();
@@ -254,7 +254,7 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
 {
   const { ctx, page, errs } = await open(b, 390, 844, { touch: true });
   await setKind(page, 'touch', 'tap');
-  await page.locator('#wayCpu').tap(); await page.locator('#next').tap(); await page.locator('.pick[data-place="city"]').tap(); await page.locator('#next').tap();
+  await pickWay(page, '#wayCpu', 'tap'); await page.locator('#next').tap(); await page.locator('.pick[data-place="city"]').tap(); await page.locator('#next').tap();
   await choose(page, 'game', 'battle', 'tap'); await page.locator('#start').tap();
   ok((await st(page)).screen === 'countdown', 'tap Start -> countdown');
   await tick(page, 260); ok((await st(page)).screen === 'play', 'the countdown leads into the game');

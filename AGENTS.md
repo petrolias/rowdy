@@ -49,6 +49,7 @@ These files say how things are today, and agents follow them. **The owner is tol
 | game rules: change what the game does | [RULES](docs/game/RULES.md) |
 | cards and buttons: where X, back and next are, carousels | [CARDS](docs/game/CARDS.md) |
 | anything that is seen or heard | [AESTHETICS](docs/game/AESTHETICS.md) |
+| Home: what stands where, rows, carousel, "Play again" | [ui/home](src/ui/home/README.md) |
 | effects (confetti, balloons, ...) | [effects](src/effects/README.md) |
 | assets: whose every name, tune, font and picture is | [INVENTORY](docs/tech/INVENTORY.md) |
 | add a character, theme, skill, game or language | [src](src/README.md) |

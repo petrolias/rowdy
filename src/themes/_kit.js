@@ -165,7 +165,7 @@
   function n4(x) { return Math.max(0, Math.min(3, Math.floor(x / 170))); }
 
   // x,y,w,h is the opening; charId null = shut
-  function windowUnit(id, x, y, w, h, charId, mood, roof) {
+  function windowUnit(id, x, y, w, h, charId, mood, roof, shutter) {
     var lk = LOOK[id], s = '', k, cx = x + w / 2, sy = y + h;
     var arch = MORE[id].frame === 'arch', round = MORE[id].frame === 'round';
     if (arch) s += P('M' + (x - 7) + ' ' + (sy + 2) + 'V' + (y + 6) + 'Q' + (x - 2) + ' ' + (y - 24) + ' ' + cx + ' ' + (y - 46) + 'Q' + (x + w + 2) + ' ' + (y - 24) + ' ' + (x + w + 7) + ' ' + (y + 6) + 'V' + (sy + 2) + 'Z', lk.frame, 3);
@@ -177,6 +177,8 @@
       for (k = 1; k < 6; k += 2) s += R(x + k * w / 6, y + 1.5, w / 6, h - 3, lk.stripe);
       // the whole window can be tapped: see .lodger in style.css and ui.js
       s += G(cx - 60, sy - 110 + 2, 1, '<g class="lodger" data-move="' + charId + '" style="--i:' + (cx % 7) + '"><rect width="120" height="112" fill="none" pointer-events="all"/>' + figure(charId, mood) + '</g>');
+      // rolled up out of sight: the street of Home lowers it, see .win in the styles
+      if (shutter) s += '<g class="shut" transform="scale(0)">' + MORE[id].closed(x, y, w, h) + '</g>'; // hidden in a picture without styles too
     } else {
       s += MORE[id].closed(x, y, w, h);
     }
@@ -191,8 +193,8 @@
     return s;
   }
 
-  function unit(id, x, y, w, h, charId, mood, ah) {
-    var s = windowUnit(id, x, y, w, h, charId, mood, ah);
+  function unit(id, x, y, w, h, charId, mood, ah, shutter) {
+    var s = windowUnit(id, x, y, w, h, charId, mood, ah, shutter);
     var top = y - ((ah || 50) - 12);
     if (charId) s += emblem(charId, x + w / 2, top + (ah || 50) * (MORE[id].emblemAt || 0.4), 27);
     return s;
@@ -224,7 +226,7 @@
     var ids = (castIds || []).slice(0, 4), s = MORE[id].back(ids), i;
     var moods = ['happy', 'idle', 'idle', 'happy'];
     for (i = 0; i < 4; i++) {
-      var u = unit(id, CX[i] - WW / 2, WY, WW, WH, ids[i] || null, moods[i], AH[id]);
+      var u = '<g class="win">' + unit(id, CX[i] - WW / 2, WY, WW, WH, ids[i] || null, moods[i], AH[id], true) + '</g>';
       s += MORE[id].tilt ? '<g transform="rotate(' + MORE[id].tilt[i] + ' ' + CX[i] + ' 236)">' + u + '</g>' : u;
     }
     s += MORE[id].front(ids);

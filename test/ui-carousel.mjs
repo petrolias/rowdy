@@ -1,10 +1,10 @@
 // The carousel of choice cards: arrows, swipe, keys, the styles of the demo flags, and the grid. node test/ui-carousel.mjs
-import { chromium, open, page_url, pastCards } from './ui-lib.mjs';
+import { chromium, open, page_url, pastCards, pickWay } from './ui-lib.mjs';
 let good = 0, bad = 0;
 const ok = (v, what) => { if (v) good++; else { bad++; console.log('FAIL', what); } };
 const b = await chromium.launch();
 const middle = page => page.locator('.games-carousel [data-game][aria-pressed=true]').getAttribute('data-game');
-const lastCard = async page => { await page.locator('#wayParty').click(); await page.locator('#next').click(); await page.locator('#next').click(); };
+const lastCard = async page => { await pickWay(page, '#wayParty'); await page.locator('#next').click(); await page.locator('#next').click(); };
 const tilt = page => page.evaluate(() => [...document.querySelectorAll('.games-carousel .pick')].map(e => e.style.transform).join(' '));
 
 for (const [w, h] of [[390, 760], [820, 1180], [1280, 800], [740, 360]]) {

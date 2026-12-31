@@ -89,6 +89,7 @@ The screens reach the drawings only through `RowdyArt` (`drawing/art.js`). The f
 | add a theme | `src/themes/<nn>-<name>/` | its name in its `words.json`; `node test/theme-shot.mjs <id> out.png` |
 | add a character | `src/characters/<nn>-<name>/` | its `move.css` in the same folder, translate nothing |
 | change a screen | `src/ui/<subject>`, `src/styles` (a new file also goes in `page` of `src/files.mjs`) | a browser test |
+| change what stands where on Home | `src/ui/home/home.json` (see its README) | `node --test test/home.test.mjs` |
 | change how choice cards look or move | `src/ui/cards/cards.json` (see its README) | `node test/ui-carousel.mjs` |
 | change the frame of cards, buttons or windows | `src/styles/01-frames.css` | screen tests |
 | add a language | `src/lang` | nothing, it is found by itself |
@@ -102,6 +103,7 @@ What can change without code is in a JSON file beside the part it sets, with a R
 |---|---|---|
 | `balance/balance.json` | every number of how the game plays | [balance](../../src/balance/README.md) |
 | `blocks/blocks.json` | the blocks: shape, colour, face | [blocks](../../src/blocks/README.md) |
+| `ui/home/home.json` | Home: the rows and the carousel for each screen size | [home](../../src/ui/home/README.md) |
 | `ui/cards/cards.json` | the choice cards: carousel or grid for each screen, style, effects | [cards](../../src/ui/cards/README.md) |
 | `modules/<name>/<name>.json` | the settings of one module | that module's README |
 | `words.json` in an element's folder | its words in every language | [src](../../src/README.md) |

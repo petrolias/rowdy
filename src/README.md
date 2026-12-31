@@ -32,6 +32,8 @@ Best example: `themes/13-aquarium`.
 
 **Screen** `ui/<subject>/<name>.js`: one screen or one job; the subjects are `base`, `home`, `choose`, `sheets`, `controls`, `stage` and `app`. The files are joined into one function, in the order of the `page` list in `files.mjs`: a new file gets its line there. Visible words go through `t()` and into `lang/keys.json`, or into the `words.json` of the skill, mode, mechanic or theme that says them. A screen never names a block, a mechanic, a skill or a mode (the guard checks it).
 
+**Home** `ui/home/`: what stands where is in `home.json` ([README](ui/home/README.md)); a new module card or button gets its name there.
+
 **Choice cards** `ui/cards/`: the carousel and its settings `cards.json` ([README](ui/cards/README.md)). The rules of every card: [CARDS](../docs/game/CARDS.md).
 
 ## Flags

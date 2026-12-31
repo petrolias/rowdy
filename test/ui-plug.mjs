@@ -2,7 +2,7 @@
 // a removed skill and game type show nowhere, also on a device that had chosen that game. node test/ui-plug.mjs
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
-import { chromium, open, toCards, choose } from './ui-lib.mjs';
+import { chromium, open, toCards, choose, pickWay } from './ui-lib.mjs';
 import { addDummies, without } from './plug/copy.mjs';
 
 let pass = 0, fail = 0;
@@ -48,7 +48,7 @@ const howToPlay = async page => {
 
 {
   const game = addDummies(), { page, errs } = await pageOf(game);
-  await page.locator('#wayCpu').click();
+  await pickWay(page, '#wayCpu');
   await page.locator('[data-seat="0"]').click();
   await page.locator('[data-id="dummyhero"]').click();
   await page.waitForTimeout(900);

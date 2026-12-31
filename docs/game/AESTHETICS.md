@@ -28,6 +28,10 @@ Where the X, back and next are, and how choices look: [CARDS](CARDS.md).
 
 **On the stage** the theme must stay recognisable in every layout: names and scores stand directly on it, each letter with a thin hard edge and no panel behind. Yellow behind a word means "something just happened" and goes away.
 
+## The title
+On Home, "Rowdy Bricks" is written one letter to a tilted brick, in flat colours, with Yiayia sitting on the last one.
+Under the title stands the street with its windows, as big as the room allows; it is always there, and everything else gets smaller for it. Its windows shut and open by themselves, one at a time, on different characters.
+
 ## A theme is a small world
 How artists make a new one: `docs/game/THEMES.md`.
 
@@ -43,6 +47,8 @@ Each has a personality in one sentence (top of its file) and one signature move 
 
 ## Movement
 - Movement answers something: a tap, a cleared row, a skill, a win. While playing, only the living things breathe.
+- The window behind the blocks is plain: the two board colours, no picture.
+- A piece that lands squashes for a moment. A dropped one also kicks up two puffs of dust and nudges the pile.
 - The character by a window smiles after 3 or more rows and frowns when junk lands, for a moment.
 - Squash and stretch from the feet, quick start, soft end, 0.2 to 0.6 seconds. Never flashing.
 - With "reduce motion" nothing moves and nothing is lost.
