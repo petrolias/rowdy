@@ -12,8 +12,12 @@ The web game updates by itself after a merge. **The app does not**: it changes o
 
 A pull request that needs something special for the app says so under "Still doubtful".
 
-## The icon
-Yiayia's face, the same as the web page icon and the Play listing. The source picture is `assets/icon.png` (1024x1024); `res/` holds the sizes Android needs, and the workflows copy `res/` into the generated Android project. To change the icon, replace `assets/icon.png`, regenerate the `res/mipmap-*` sizes from it, and check the result on a phone.
+## The icon and the banner
+Which picture is the icon and which is the logo: [AESTHETICS](../../docs/game/AESTHETICS.md#the-icon-and-the-logo). In `assets/`:
+- `icon.png` (1024x1024): the source of the app icon. `res/` holds the sizes Android needs, and the workflows copy `res/` into the generated Android project.
+- `play-icon.png` (512x512) and `feature-graphic.png` (1024x500): the icon and the banner of the Play listing. A build does not send them: upload them by hand in Play Console (Store listing).
+
+To change the icon, replace all of these, the `res/mipmap-*` sizes, the background colour in `res/values/` and the two icons in `src/shell.html`, and check the result on a phone.
 
 ## Publish on Google Play
 Google Play takes a signed bundle (AAB), not the debug APK.
