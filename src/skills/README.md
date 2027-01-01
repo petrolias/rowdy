@@ -24,7 +24,7 @@ A skill whose `target` is `guard` works by itself: it sends back what comes, and
 ## look.js
 | Key | |
 |---|---|
-| `line`, `icon`, `picture(H)` | required: the sentence, the icon (layers on a 24 grid), the little scene of How to play |
+| `line`, `icon`, `picture(H)` | required: the sentence, the icon (layers on a 24 grid), the whole scene of How to play, starting with `H.street` |
 | `flat` | a one-colour icon: paths, or the name of one in `drawing/icons.js` |
 | `sounds`, `useSound` | its sounds by name; the sound when it is used (`use` if missing, `null` for none) |
 | `event(ev, a)` | what the screen does on the event that has its id |

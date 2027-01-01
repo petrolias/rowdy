@@ -29,11 +29,18 @@
 
   Looks.add('skill', 'press', {
     line: 'A rival’s ceiling comes down for a while.',
-    icon: [['M3 2.500H21V13H3Z', '#9AA8B2', 1.8], ['M6 5.500L10.500 7.500M18 5.500L13.500 7.500', null, 1.8], [D.circ(8.500, 8.800, 1.200) + D.circ(15.500, 8.800, 1.200), D.INK, 0],
-      ['M9 11.800Q12 10 15 11.800', null, 1.6], ['M5 15.500H10L7.500 21ZM14 15.500H19L16.500 21Z', '#FF8A3D', 1.4]],
+    icon: [['M3 2H21V13.500H3Z', '#9AA8B2', 1.8], ['M5 4H19', 'none:#D5DDE3', 1.5], ['M4 11H20V12.500H4Z', '#6F7E89', 0], ['M6 5L10.500 7.500M18 5L13.500 7.500', null, 2],
+      [D.circ(8.500, 8.800, 1.300) + D.circ(15.500, 8.800, 1.300), D.INK, 0], ['M9.500 11.500Q12 9.500 14.500 11.500', null, 1.5],
+      ['M4.500 15H10.500L7.500 22ZM13.500 15H19.500L16.500 22Z', '#FF8A3D', 1.5]],
     picture: function (H) {
-      var moving = H.moving, line_ = H.line_, box_ = H.box_, stack = H.stack;
-      return stack + moving('press', box_(52, 6, 56, 20, '#2F8F74', 3, 2) + line_('M66 13l8 4M94 13l-8 4M70 22h20'));
+      var moving = H.moving, line_ = H.line_, box_ = H.box_, brick = H.brick, id = H.brickIds, INK = D.INK, spikes = '';
+      for (var x = 58; x < 100; x += 14) spikes += 'M' + x + ' 34h10l-5 8Z';
+      var shutter = line_('M66 2v12M94 2v12', INK, 4) + box_(54, 12, 52, 22, '#9AA8B2', 3, 2) + line_('M58 16h44', '#C9D3DA', 3) +
+        '<rect x="56" y="28" width="48" height="4.500" fill="' + INK + '" opacity=".22"/>' + line_('M66 18l9 4M94 18l-9 4', INK, 3) +
+        '<circle cx="71" cy="24" r="2.5" fill="' + INK + '"/><circle cx="89" cy="24" r="2.5" fill="' + INK + '"/>' + line_('M74 30q6 -4 12 0', INK, 2.5) +
+        '<path d="' + spikes + '" fill="#FF8A3D" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>';
+      return H.street('#EDB48D', '#DD9E74') + H.house(48, 18, 64, 61, '#2F8F74') + brick(id[0], 53, 79, 8, true) + brick(id[3], 85, 79, 8, true) +
+        moving('press', shutter) + H.doll(0, 2, 40, 50, 'happy') + H.doll(1, 110, 40, 50, 'sad');
     },
     sounds: {
       press: function (S) {

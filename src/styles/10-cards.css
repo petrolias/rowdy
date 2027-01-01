@@ -207,6 +207,8 @@
 .how-pic .m-back { animation: m-back 1.8s ease-in-out infinite alternate; }
 .how-pic .m-rise { animation: m-rise 1.4s ease-out infinite; }
 .how-pic .m-turn { animation: m-turn 4s linear infinite; transform-origin: bottom !important; }
+/* a part shakes, turns and spins where it is, not around the corner of the picture */
+.how-pic .m-shake, .how-pic .m-turn, .how-pic .m-back { transform-box: fill-box; transform-origin: 50% 50%; }
 @keyframes m-fly { 0% { transform: translate(-18px, 6px); } 50% { transform: translate(0, -6px); } 100% { transform: translate(18px, 6px); } }
 @keyframes m-toss { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
 @keyframes m-drop { from { transform: translateY(-10px); } 70%, to { transform: translateY(22px); } }
