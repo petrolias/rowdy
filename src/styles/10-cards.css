@@ -169,11 +169,13 @@
 .how-tiles .pick .pic > svg { max-height: 60px; }
 .how-tiles .pick b { font-size: 14px; max-width: 100%; }
 .how-all .actions .btn { flex: 1; min-height: 48px; }
-@media (min-width: 560px) { .how-tiles { column-gap: 8px; } .how-tiles .pick { flex-basis: calc((100% - 48px) / 7); } /* seven games stay in one row */ }
+@media (min-width: 560px) { .how-tiles { column-gap: 8px; } .how-tiles .pick { flex-basis: calc((100% - 40px) / 6); } }
 @media (max-height: 500px) {
   .how-all h3 { margin-top: 6px; }
   .how-tiles { margin-top: 4px; }
-  .how-tiles .pick .pic > svg { max-height: 48px; }
+  .how-tiles { row-gap: 4px; }
+  .how-tiles .pick { padding: 2px 0; }
+  .how-tiles .pick .pic > svg { max-height: 28px; }
   .how-all .actions { margin-top: 10px; }
 }
 
