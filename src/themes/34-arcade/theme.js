@@ -74,11 +74,11 @@
       return G(x, y, s, px(-20, -45, 4, ['....XXX...', '....XWXX..', '....XXXX..', '.....XX...', '.....SS...', '.....SS...', '....SS....',
         '..G.SS....', 'BBBBBBBBBB', 'BBBBBBBBBB', 'BBBBBBBBBB'], { X: col, W: W, S: '#C9CBE6', G: LIME, B: BODY }));
     }
-    var CAR = ['.......PPPPPPPPP........', '......PPDDDPDDDPP.......', '.....PPDDDDPDDDDPP......', '....PPPDDDDPDDDDDPP.....',
-      '.PPPPPPPPPPPPPPPPPPPPPP.', 'OPPPPPPPPPPPPPPPPPPPPPPY', 'PCCCCCCCCCCCCCCCCCCCCCCP', 'PPKKKKPPPPPPPPPPPKKKKPPP',
-      '.KKSSKK.........KKSSKK..', '..KKKK...........KKKK...'];
-    function car(x, y, s) { // a low retro sports car seen from the side, stands on y
-      return G(x, y, s, px(-48, -40, 4, CAR, { P: PINK, D: '#10263D', O: ORA, Y: YEL, C: CYAN, K: '#7457D6', S: '#F4EEFF' }));
+    var CAR = ['....PPPPPPPPPP....', '...PPDDDDDDDDPP...', '...PDDWDDDDDDDP...', '..PPDWDDDDDDDDPP..', '.MPPPPPPPPPPPPPPM.',
+      'PPPPPPPPPPPPPPPPPP', 'PRRRRPPPPPPPPRRRRP', 'PRROOPPYYYYPPOORRP', 'PPPPPPPYYYYPPPPPPP', 'CCCCCCCCCCCCCCCCCC',
+      '.KKKK.SS..SS.KKKK.', '.KKKK........KKKK.'];
+    function car(x, y, s) { // a low retro sports car seen from behind, stands on y
+      return G(x, y, s, px(-36, -48, 4, CAR, { P: PINK, D: '#10263D', W: W, M: VIO, R: '#FF3B4E', O: ORA, Y: YEL, C: CYAN, K: '#7457D6', S: '#F4EEFF' }));
     }
     // a little arcade cabinet, stands on y; with a face it is the mascot
     function cabinet(x, y, s, col, face) {
@@ -103,10 +103,10 @@
       tokens: { wall: NIGHT, wallLine: '#3B2A72', wallInk: '#F4EEFF', ink: '#140B2E', boardA: '#F3F0FF', boardB: '#E5E0FA',
         ghost: '#5A4A8A', shutterA: BODY, shutterB: '#7457D6', junk: VIO, junkEdge: '#D3BFFF', solidA: '#34246E',
         solidB: '#5B43B0', fog: '#FBF9FF', button: '#F4EEFF', buttonInk: '#140B2E', chosen: CYAN, chosenInk: '#140B2E', dark: true },
-      pet: { move: 'hop', draw: function () {
+      pet: { move: 'hop', draw: function () { // Retro, with 1983 on the chest
         var k = K.ink();
         return L('M-12 40v10h-8M12 40v10h8', k, 5) + L('M-26 2q-14 -2 -17 -15', k, 5) + L('M26 2q14 6 17 16', k, 5) +
-          cabinet(0, 42, 1.1, PINK, true) + K.live('bob', coin(-48, -30, 0.9)) + K.live('bob', coin(48, -36, 0.7));
+          cabinet(0, 42, 1.1, PINK, true) + year(0, 11, 0.4) + K.live('bob', coin(-48, -30, 0.9)) + K.live('bob', coin(48, -36, 0.7));
       } },
       look: { frame: BODY, inside: '#EEE9FF', stripe: '#DFD7FB', sill: '#7457D6', under: PINK },
       awningHeight: 46,
