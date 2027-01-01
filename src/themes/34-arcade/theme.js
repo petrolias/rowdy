@@ -50,6 +50,13 @@
       return G(x, y, s, R(-22, -12, 44, 12, BODY, 3, 4) + L('M0 -12L6 -34', K.ink(), 8) + L('M0 -12L6 -34', '#C9CBE6', 4) +
         C(7, -40, 11, col, 3) + C(3, -44, 3, W) + C(-13, -14, 4.5, LIME, 2.4));
     }
+    function car(x, y, s) { // a low retro sports car seen from the side, stands on y
+      var k = K.ink();
+      function wheel(wx) { return C(wx, -9, 10, k, 0) + C(wx, -9, 4.5, '#C9CBE6', 2) + C(wx, -9, 1.5, k); }
+      return G(x, y, s, P('M-46 -10V-24Q-44 -28 -34 -29L-20 -42Q-17 -45 -12 -45H9Q14 -45 18 -40L28 -29Q46 -27 49 -19V-10Z', PINK, 3) +
+        P('M-27 -29L-16 -40H-3V-29ZM3 -40H10L20 -29H3Z', '#10263D', 2.4) + tube('M-40 -19H36', CYAN, 3) +
+        R(43, -23, 6, 6, YEL, 2, 2) + R(-46, -24, 5, 7, ORA, 2, 1) + L('M-30 -31H-8', W, 2.5) + wheel(-26) + wheel(28));
+    }
     // a little arcade cabinet, stands on y; with a face it is the mascot
     function cabinet(x, y, s, col, face) {
       var k = K.ink();
@@ -97,7 +104,7 @@
       front: function () {
         var s = grid(264, 300, -400, 1120) + tube('M-400 264H1120', CYAN, 4), i, xs = [108, 276, 444, 612];
         for (i = 0; i < 4; i++) s += coin(xs[i], 284, 0.7);
-        return s + cabinet(20, 292, 0.9, VIO, false) + joystick(192, 292, 0.8, PINK) + joystick(360, 292, 0.8, CYAN) +
+        return s + cabinet(20, 292, 0.9, VIO, false) + joystick(192, 292, 0.8, PINK) + car(360, 294, 1.05) +
           joystick(528, 292, 0.8, ORA) + cabinet(700, 292, 0.9, PINK, false);
       },
       backdrop: function () {
@@ -107,12 +114,12 @@
         s += tube('M330 170Q600 210 870 170', YEL, 6);
         s += spark(110, 200, 55) + crescent(1100, 210, 50) + bolt(290, 290, 48) + bolt(920, 285, 48);
         s += cabinet(90, 650, 2, PINK, false) + cabinet(230, 640, 1.6, CYAN, false) + cabinet(1110, 650, 2, VIO, false) + cabinet(970, 640, 1.6, ORA, false);
-        return s + cabinet(460, 720, 1.2, LIME, false) + joystick(600, 730, 1.6, PINK) + cabinet(740, 720, 1.2, VIO, false) +
-          coin(380, 740, 1.5) + coin(820, 745, 1.5) + coin(530, 665, 1) + coin(676, 660, 1);
+        return s + cabinet(460, 720, 1.2, LIME, false) + car(600, 742, 1.9) + cabinet(740, 720, 1.2, VIO, false) +
+          coin(380, 740, 1.5) + coin(820, 745, 1.5) + coin(530, 636, 1) + coin(676, 632, 1);
       },
       picture: function () {
         return twinkles(6, 6, 148, 50, 9) + sun(80, 68, 34) + grid(68, 27, 1, 159) + tube('M1 68H159', CYAN, 2.5) +
-          year(80, 8, 0.7) + cabinet(28, 90, 0.62, PINK, true) + cabinet(134, 90, 0.62, VIO, false) + joystick(82, 90, 0.6, ORA);
+          year(80, 8, 0.7) + cabinet(28, 90, 0.62, PINK, true) + cabinet(134, 90, 0.62, VIO, false) + car(81, 91, 0.7);
       },
       winnerBack: function () {
         return R(0, 0, 160, 200, NIGHT) + twinkles(6, 6, 148, 180, 16) + grid(176, 22, 2, 158) + tube('M6 8H154', PINK, 3);
