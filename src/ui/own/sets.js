@@ -4,6 +4,7 @@
 
   var Own = globalThis.RowdyOwn, SETS_STORE = 'rowdy.sets', SCRATCH = 99; // a code that only pictures use
   var newSetAt = false; // the card for a new set stands in the middle
+  var openMySets = null; // the page of the player's sets, for Settings; own/editor.js gives it
   var whichBlocks = null; // draws the cards of the sets; own/cards.js gives it, after the files it uses
 
   // what the game gives a set to take: the blocks of blocks.json that some set deals

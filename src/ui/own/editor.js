@@ -4,9 +4,10 @@
 
   var COLORS = ['#C92F2F', '#F2882E', '#FFDD55', '#BDE665', '#0F7F63', '#3E7BF0', '#6B2E7E', '#F78FC4'];
 
-  // open: { ready: id } shows a set of the game; { place, def } edits one of the player's (place -1: a new one)
-  function openSets(opener, open, redraw) {
-    openSheet({ type: 'sets', opener: opener });
+  // open: { ready: id } shows a set of the game; { place, def } edits one of the player's (place -1: a new one).
+  // home: where its back button leads, when it was opened from the list of sets
+  function openSets(opener, open, redraw, home) {
+    if (!sheet || sheet.type !== 'sets') openSheet({ type: 'sets', opener: opener });
     var card = $('sheetCard');
     var draft = open.ready ? null : copy(open.def);
     var drawn = []; // own blocks that can be picked
@@ -14,11 +15,16 @@
       s.blocks.forEach(function (b) { if (typeof b !== 'string' && !drawn.some(function (d) { return sameSet(d, b); })) drawn.push(b); });
     });
 
-    function page(title) {
+    function page(title, back) {
       card.textContent = '';
       card.className = 'card sets';
       var h = sheetTitle(card, title);
-      closeX(card, h);
+      closeX(card, h, back || home);
+    }
+    function leave() {
+      if (home) home();
+      else closeSheet();
+      redraw();
     }
     function has(block) { return draft.blocks.some(function (b) { return sameSet(b, block); }); }
     function toggle(block) {
@@ -29,9 +35,9 @@
     }
     function grid(title, blocks, extra) {
       el('h3', 'setshead', card, title);
-      var box = el('div', 'tiles', card);
+      var box = el('div', 'blockbtns', card);
       blocks.forEach(function (block) {
-        var b = button('btn tile', box);
+        var b = button('btn blockbtn', box);
         b.innerHTML = blockPicture(block, 16);
         ariaLabel(b, typeof block === 'string' ? 'The game\'s blocks' : 'My blocks');
         if (!draft) { b.disabled = true; return; }
@@ -52,7 +58,7 @@
       page(open.place < 0 ? 'New set' : 'My set');
       grid('The game\'s blocks', Engine.READY);
       grid('My blocks', drawn, function (box) {
-        var add = button('btn tile newblock', box);
+        var add = button('btn blockbtn newblock', box);
         add.textContent = '+';
         ariaLabel(add, 'New block');
         add.addEventListener('click', function () { Sound.play('tick'); piece(); });
@@ -70,8 +76,7 @@
         settings.blocks = 'own';
         settings.own = ownUse(fine);
         saveSettings();
-        closeSheet();
-        redraw();
+        leave();
       });
       if (fine) {
         var link = button('btn', foot, 'Copy link');
@@ -93,8 +98,7 @@
           keepSets(all);
           if (settings.blocks === 'own' && sameSet(settings.own, open.def)) settings.blocks = Engine.BLOCK_SETS[0].id;
           saveSettings();
-          closeSheet();
-          redraw();
+          leave();
         });
       }
       card.scrollTop = top;
@@ -113,7 +117,7 @@
         return { shape: rows, color: color, mouth: mouth, sleep: 'o' };
       }
       function draw() {
-        page('New block');
+        page('New block', list);
         el('p', 'hint', card, '2, 3 or 5 squares that touch');
         var board = el('div', 'cells', card), now = made(), fine = Own.piece(now);
         var Gfx = globalThis.RowdyGfx, dpr = window.devicePixelRatio || 1, S = Math.round(44 * dpr);
@@ -145,9 +149,9 @@
           b.setAttribute('aria-pressed', String(c === color));
           b.addEventListener('click', function () { Sound.play('tick'); color = c; draw(); });
         });
-        var mouths = el('div', 'tiles mouths', card);
+        var mouths = el('div', 'blockbtns mouths', card);
         Own.MOUTHS.forEach(function (m) {
-          var b = button('btn tile', mouths);
+          var b = button('btn blockbtn', mouths);
           b.innerHTML = blockPicture({ shape: ['E'], color: color, eyes: Own.piece({ shape: ['EX'], color: color }).eyes, mouth: m, sleep: 'o' }, 40, 2);
           b.setAttribute('data-mouth', m);
           b.setAttribute('aria-label', m);
@@ -170,3 +174,26 @@
 
     list();
   }
+
+  // the player's sets, and one more to make: what Settings opens
+  openMySets = function () {
+    if (!sheet || sheet.type !== 'sets') openSheet({ type: 'sets', opener: $('openSettings') });
+    var card = $('sheetCard');
+    function again() { openMySets(); }
+    card.textContent = '';
+    card.className = 'card sets';
+    closeX(card, sheetTitle(card, 'My blocks'));
+    var box = el('div', 'blockbtns', card), mine = ownSets();
+    mine.forEach(function (def, i) {
+      var b = button('btn blockbtn', box);
+      b.innerHTML = setPicture(def);
+      ariaLabel(b, 'My set');
+      b.addEventListener('click', function () { Sound.play('tick'); openSets(null, { place: i, def: def }, function () {}, again); });
+    });
+    var add = button('btn blockbtn newblock', box);
+    add.textContent = '+';
+    add.setAttribute('data-sets', 'new');
+    ariaLabel(add, 'New set');
+    add.disabled = mine.length >= Own.MOST;
+    add.addEventListener('click', function () { Sound.play('tick'); openSets(null, { place: -1, def: { blocks: [] } }, function () {}, again); });
+  };
