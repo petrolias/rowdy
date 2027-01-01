@@ -78,7 +78,11 @@ ok('its pet is in the book', await page.locator('.album li.stuck').count() === 1
 // a shadow answers, a sticker you have opens big
 const shadow = page.locator('.album li.empty').first(), before = await shadow.locator('b').textContent();
 await shadow.locator('.tap').click();
-ok('a shadow says how to win it', await shadow.locator('b').textContent() !== before);
+ok('a shadow opens a card that says how to win it', await page.locator('.album-card .big.missing svg').count() === 1 &&
+  /: \d+$/.test(await page.locator('.album-card .need').textContent()) && await page.locator('.album-card .album-progress').count() === 1);
+ok('and nothing is written under the shadow', await shadow.locator('b').textContent() === before && await shadow.locator('.need').count() === 0);
+if (process.env.SHOTS) { await page.waitForTimeout(600); await page.screenshot({ path: process.env.SHOTS + '/missing.png' }); }
+await page.locator('.album-card .btn').click();
 await page.locator('.album li.stuck .tap').first().click();
 ok('a sticker you have opens big', await page.locator('.album-card .big svg').count() === 1);
 ok('and its card has its full height', await page.locator('.album-card .album-box').evaluate(e => e.offsetHeight > 250));

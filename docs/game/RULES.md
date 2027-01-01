@@ -81,7 +81,7 @@ The album is part of the game. It is a card on Home, shaped like a book, with th
 - **The road:** while a place's sticker is not won, it walks along a road on the awning, a step for every row the people at this device clear. At 5 rows the game counts for the place there and then (once), and the 5th game wins the sticker on the road.
 - **Who collects:** the computer collects nothing. In Link Play each device collects its own. A game left before the end counts only what the road reached.
 - **A win** is celebrated with a card that says what was won and why, confetti and balloons.
-- **Seeing it:** where the theme is chosen, a won one has a check mark and one still to be won has an empty dashed frame. A sticker still missing says how to win it. A special place can wear a sign; none does now.
+- **Seeing it:** where the theme is chosen, a won one has a check mark and one still to be won has an empty dashed frame. A tap on a sticker still missing opens a card that says how to win it. A special place can wear a sign; none does now.
 - **Nothing to lose:** no streaks, no luck, no dates, the album locks nothing (see "Hidden worlds and friends" below), nothing to buy. It stays on the device.
 
 The numbers (games for each step, how near is near) and the special places are settings of the module ([album.json](../../src/modules/album/README.md#albumjson)). How it is built: [its README](../../src/modules/album/README.md).
