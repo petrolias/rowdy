@@ -27,6 +27,7 @@ Every new thing is built in its own `feature/...` branch. It reaches `main`, and
 - The icon of the game is now Yiayia as she is drawn in the game, happy: browser tab, phone home screen and Android app. The painted picture is gone.
 
 ## 4.38.0
+- A new place, Pitsi Pitsi: a pink garden of hearts with its own tune, and two little hearts as its mascot.
 - A new place, 1983: a neon arcade night in pixel art, with its own tune, a car and the mascot Retro.
 
 ## 4.37.2
