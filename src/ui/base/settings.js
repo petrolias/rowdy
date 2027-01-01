@@ -31,8 +31,10 @@
     var rival = Engine.MODES.indexOf(data.rival) >= 0 ? data.rival : settings.mode;
     if (gameOf(rival).rivals) settings.rival = rival;
     // 'plain' and 'all' are what was saved before the sets had ids
-    if (data.blocks === 'own' && ownUse(data.own)) { settings.blocks = 'own'; settings.own = copy(data.own); }
-    else if (data.blocks === 'plain' || data.blocks === 'all' || data.blocks === Engine.setId(data.blocks)) settings.blocks = Engine.setId(data.blocks);
+    // "Play again" names no set of its own: it takes the chosen one, when there still is one
+    var mine = data.blocks === 'own' && data.own ? keptSet(data.own) : null;
+    if (mine && ownUse(mine)) { settings.blocks = 'own'; settings.own = copy(mine); }
+    else if (data.blocks === 'own' ? settings.own : data.blocks === 'plain' || data.blocks === 'all' || data.blocks === Engine.setId(data.blocks)) settings.blocks = Engine.setId(data.blocks);
     if ([1, 2, 3, 5].indexOf(data.rounds) >= 0) settings.rounds = data.rounds;
     if (Array.isArray(data.easy)) settings.easy = [0, 1, 2, 3].map(function (i) { return data.easy[i] === true; });
     if (data.arr === null || data.arr === 'row' || data.arr === 'facing' || data.arr === 'grid') settings.arr = data.arr;

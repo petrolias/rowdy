@@ -12,16 +12,24 @@
     return b;
   }
 
+  // writes the store. lost: the places of the sets that go with it; the chosen set keeps its place among the others
+  function changeStore(next, lost) {
+    var at = settings.blocks === 'own' ? placeOfSet(ownSets(), settings.own) : -1;
+    keepStore(next);
+    if (at >= 0) {
+      if (lost.indexOf(at) >= 0) { settings.blocks = Engine.BLOCK_SETS[0].id; delete settings.own; }
+      else settings.own = ownUse(ownSets()[at - lost.filter(function (i) { return i < at; }).length]);
+    }
+    saveSettings();
+  }
+
   // open: { ready: id } shows a set of the game; { place, def } edits one of the player's (place -1: a new one).
   // home: where its back button leads, when it was opened from the list of sets
   function openSets(opener, open, redraw, home) {
     if (!sheet || sheet.type !== 'sets') openSheet({ type: 'sets', opener: opener });
     var card = $('sheetCard');
     var draft = open.ready ? null : copy(open.def);
-    var drawn = []; // own blocks that can be picked
-    ownSets().concat(draft ? [draft] : []).forEach(function (s) {
-      s.blocks.forEach(function (b) { if (typeof b !== 'string' && !drawn.some(function (d) { return sameSet(d, b); })) drawn.push(b); });
-    });
+    var drawn = ownStore().blocks; // own blocks that can be picked
 
     // a title is seen only when it is the name of a set
     function page(title, back, named) {
@@ -52,8 +60,52 @@
         if (!draft) { b.disabled = true; return; }
         b.setAttribute('aria-pressed', String(has(block)));
         b.addEventListener('click', function () { Sound.play('tick'); toggle(block); list(); });
+        if (typeof block === 'string') return;
+        // an own block stands over its pencil: the one way to change or remove it
+        var cell = el('div', 'ownblock', box);
+        cell.appendChild(b);
+        var edit = picButton(cell, 'pencil', 'Edit', 'btn blockbtn editblock');
+        edit.addEventListener('click', function () { Sound.play('tick'); piece(block); });
       });
       if (extra) extra(box);
+    }
+
+    // before sets go: which ones, and the safe answer first
+    function ask(places, yes) {
+      var sets = ownSets();
+      page('These sets go too', list, true);
+      var shown = el('div', 'blockbtns', card);
+      places.forEach(function (i) {
+        var s = el('div', 'btn blockbtn', shown);
+        s.innerHTML = setPicture(sets[i]);
+        el('b', '', s, nameOf(sets[i], i));
+      });
+      var foot = el('div', 'setsfoot', card);
+      var keep = button('btn ink', foot, 'Keep it');
+      keep.setAttribute('data-sets', 'keep');
+      keep.addEventListener('click', function () { Sound.play('tick'); list(); });
+      var go = button('btn', foot, 'Delete');
+      go.setAttribute('data-sets', 'yes');
+      go.addEventListener('click', function () { Sound.play('tick'); yes(); });
+    }
+    function dropSet() {
+      var all = ownSets();
+      all.splice(open.place, 1);
+      changeStore({ blocks: ownStore().blocks, sets: all }, [open.place]);
+      leave();
+    }
+    // an own block leaves the list and every set; when the set on screen goes with it, so does its page
+    function remove(block) {
+      var store = ownStore(), places = Own.lost(store, block, readyShapes());
+      function go() {
+        changeStore(Own.swap(store, block, null, readyShapes()), places);
+        if (places.indexOf(open.place) >= 0) { leave(); return; }
+        open.place -= places.filter(function (i) { return i < open.place; }).length;
+        drawn = ownStore().blocks;
+        if (has(block)) toggle(block);
+        list();
+      }
+      if (places.length) ask(places, go); else go();
     }
 
     function list() {
@@ -68,49 +120,58 @@
       else page(nameOf(open.def, open.place), null, true);
       grid('The game\'s blocks', Engine.READY);
       grid('My blocks', drawn, function (box) {
-        // an empty square for every block the player can still draw: a tap on one draws it there
-        for (var k = drawn.length; k < Own.MINE; k++) {
-          var add = button('btn blockbtn newblock empty', box);
-          add.textContent = '+';
-          ariaLabel(add, 'New block');
-          add.addEventListener('click', function () { Sound.play('tick'); piece(); });
-        }
+        // always one empty square: a tap on it draws a new block there
+        var add = button('btn blockbtn newblock empty', box);
+        add.textContent = '+';
+        ariaLabel(add, 'New block');
+        add.addEventListener('click', function () { Sound.play('tick'); piece(); });
       });
       var foot = el('div', 'setsfoot', card), fine = Own.set(draft, Engine.READY);
       el('span', 'ncount', foot).textContent = draft.blocks.length + ' / ' + Own.MOST;
       var done = picButton(foot, 'check', 'Done', 'btn ink');
       done.setAttribute('data-sets', 'done');
-      done.disabled = !fine;
+      var small = draft.blocks.length < Own.FEWEST;
+      done.disabled = small ? open.place < 0 : !fine; // a kept set with too few blocks is deleted, after a question
       done.addEventListener('click', function () {
+        if (small) { ask([open.place], dropSet); return; }
         var all = ownSets();
         if (fine.name === undefined) fine.name = newName(all);
         if (open.place >= 0) all[open.place] = fine; else all.push(fine);
-        keepSets(all.slice(-Own.MOST));
+        keepSets(all);
         newSetAt = false;
         settings.blocks = 'own';
         settings.own = ownUse(fine);
         saveSettings();
         leave();
       });
-      if (!fine) el('p', 'hint', card, 'Pick at least 3 blocks');
+      if (small) el('p', 'hint', card, 'Pick at least 5 blocks');
       if (open.place >= 0) {
         var gone = picButton(foot, 'trash', 'Delete', 'btn');
         gone.setAttribute('data-sets', 'delete');
-        gone.addEventListener('click', function () {
-          var all = ownSets();
-          all.splice(open.place, 1);
-          keepSets(all);
-          if (settings.blocks === 'own' && sameSet(settings.own, open.def)) settings.blocks = Engine.BLOCK_SETS[0].id;
-          saveSettings();
-          leave();
-        });
+        gone.addEventListener('click', dropSet);
       }
       card.scrollTop = top;
     }
 
     // a tap on an empty square fills it, on a filled one gives it the face, on the face empties it
-    function piece() {
+    // old: the own block that is changed; none for a new one
+    function piece(old) {
       var cells = {}, color = COLORS[drawn.length % COLORS.length], mouth = Own.MOUTHS[0], eyes = Own.LOOKS[0], face = null;
+      if (old) {
+        color = old.color; mouth = old.mouth; eyes = old.look;
+        old.shape.forEach(function (row, y) {
+          for (var x = 0; x < row.length; x++) {
+            if (row[x] !== '.') cells[x + ',' + y] = true;
+            if (row[x] === 'E') face = x + ',' + y;
+          }
+        });
+      }
+      // a shape is there once, whatever its colour and face
+      function taken(shape) {
+        var f = Own.form(shape), ready = readyShapes();
+        return Object.keys(ready).some(function (k) { return Own.form(ready[k]) === f; }) ||
+          drawn.some(function (b) { return Own.form(b.shape) === f && !(old && sameSet(b, old)); });
+      }
       function made() {
         var rows = [];
         for (var y = 0; y < Own.GRID; y++) {
@@ -121,8 +182,9 @@
         return { shape: rows, color: color, look: eyes, mouth: mouth, sleep: 'o' };
       }
       function draw() {
-        page('New block', list);
+        page(old ? 'My blocks' : 'New block', list);
         var board = el('div', 'cells', card), now = made(), fine = Own.piece(now);
+        var twice = !!fine && taken(fine.shape);
         var Gfx = globalThis.RowdyGfx, dpr = window.devicePixelRatio || 1, S = Math.round(44 * dpr);
         Gfx.define(SCRATCH, { shape: ['XX', 'X.'], color: color, eyes: 'ink', look: eyes, mouth: mouth, sleep: 'o' });
         if (fine) Gfx.define(SCRATCH, { shape: fine.shape, color: color, eyes: fine.eyes, look: eyes, mouth: mouth, sleep: 'o' });
@@ -168,16 +230,27 @@
         faces(Own.LOOKS, eyes, 'look', function (v) { eyes = v; });
         faces(Own.MOUTHS, mouth, 'mouth', function (v) { mouth = v; });
         var foot = el('div', 'setsfoot', card);
-        el('span', 'ncount', foot).textContent = Object.keys(cells).length + ' \u2192 ' + Own.SIZES.join(' \u00b7 ');
         var done = picButton(foot, 'check', 'Done', 'btn ink');
         done.setAttribute('data-sets', 'made');
-        done.disabled = !fine;
-        if (!fine) el('p', 'hint', card, '2, 3 or 5 squares that touch');
+        done.disabled = !fine || twice;
+        if (twice) el('p', 'hint', card, 'You already have this shape');
         done.addEventListener('click', function () {
-          drawn.push(fine);
-          toggle(fine);
+          var store = ownStore();
+          if (old) {
+            changeStore(Own.swap(store, old, fine, readyShapes()), []);
+            draft.blocks = draft.blocks.map(function (b) { return sameSet(b, old) ? fine : b; });
+          } else {
+            keepStore({ blocks: store.blocks.concat([fine]), sets: store.sets });
+            toggle(fine);
+          }
+          drawn = ownStore().blocks;
           list();
         });
+        if (old) {
+          var gone = picButton(foot, 'trash', 'Delete', 'btn');
+          gone.setAttribute('data-sets', 'delete');
+          gone.addEventListener('click', function () { Sound.play('tick'); remove(old); });
+        }
       }
       draw();
     }
@@ -209,10 +282,10 @@
       el('b', '', b, nameOf(def, i));
       b.addEventListener('click', function () { Sound.play('tick'); openSets(null, { place: i, def: def }, function () {}, again); });
     });
+    if (mine.length >= Own.SETS) return;
     var add = button('btn blockbtn newblock', box);
     add.textContent = '+';
     add.setAttribute('data-sets', 'new');
     ariaLabel(add, 'New set');
-    add.disabled = mine.length >= Own.MOST;
     add.addEventListener('click', function () { Sound.play('tick'); openSets(null, { place: -1, def: { blocks: [] } }, function () {}, again); });
   };
