@@ -17,9 +17,11 @@
     more: 'Reach the finish level and the race ends. The most points win.',
     shortRule: 'The most points win the race.',
     picture: function (H) {
-      var doll = H.doll, moving = H.moving, line_ = H.line_;
-      return flag(H, 116, 12) + moving('fly', line_('M6 40h16M4 54h12M8 68h16', D.INK, 3)) + doll(0, 20, 38, 50, 'happy') + doll(1, 66, 46, 46, 'happy') +
-        line_('M8 90h144', D.INK, 3, ' stroke-dasharray="8 8"');
+      var doll = H.doll, moving = H.moving, line_ = H.line_, INK = D.INK, squares = '';
+      for (var i = 0; i < 4; i++) squares += H.box_(112 + (i % 2) * 8, 81 + i * 3.75, 8, 3.75, INK, 0);
+      return H.street('#9DC8E8', '#FFFFFF') + squares + flag(H, 116, 10) + moving('fly', line_('M6 46h16M4 60h12M9 73h15', INK, 3)) +
+        doll(0, 18, 36, 54, 'sad') + doll(1, 68, 30, 58, 'happy') +
+        line_('M74 40h-10M72 49h-6', INK, 2.5);
     }
   });
 })();

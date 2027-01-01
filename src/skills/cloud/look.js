@@ -52,12 +52,18 @@
 
   Looks.add('skill', 'cloud', {
     line: 'A cloud hides part of a rival’s window.',
-    icon: [['M6 19Q1.5 19 1.8 14.8Q2.2 11.5 5.6 11.6Q5.8 6 11.5 5.5Q16 5.5 17.3 9.6Q22.5 9 22.5 14Q22.3 19 17.500 19Z', '#DDF1FF', 1.8],
-      [D.circ(9, 13.500, 1.2) + D.circ(15, 13.500, 1.2), D.INK, 0], ['M9.500 16Q12 18 14.500 16', null, 1.6]],
+    icon: [['M6 19Q1.5 19 1.8 14.8Q2.2 11.5 5.6 11.6Q5.8 6 11.5 5.5Q16 5.5 17.3 9.6Q22.5 9 22.5 14Q22.3 19 17.500 19Z', '#FFFFFF', 1.8],
+      ['M3.800 16.500Q8 18.500 13 17.200T20.600 16.500Q19.500 18 17.500 18H6Q4.500 18 3.800 16.500Z', '#BFDDF5', 0], ['M7.800 10Q8.800 7.800 11.500 7.500', 'none:#BFDDF5', 1.6],
+      [D.circ(9, 12.800, 1.200) + D.circ(15, 12.800, 1.200), D.INK, 0], [D.circ(6.400, 14.800, 1.200) + D.circ(17.600, 14.800, 1.200), '#F7A0AE', 0], ['M10 15Q12 17 14 15', null, 1.5]],
     picture: function (H) {
-      var moving = H.moving, INK = D.INK, stack = H.stack;
-      return stack + moving('drift', '<path d="M58 60c-10 0-10-16 2-16c0-14 20-16 24-4c10-10 28-2 20 10c10 2 8 12-2 12z" fill="#fff" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
-        '<circle cx="74" cy="50" r="3" fill="' + INK + '"/><circle cx="88" cy="50" r="3" fill="' + INK + '"/>');
+      var moving = H.moving, line_ = H.line_, brick = H.brick, id = H.brickIds, INK = D.INK;
+      var cloud = '<path d="M55 74c-14 0-14-20 2-20c0-16 22-20 28-7c12-13 34-3 25 12c13 1 11 15-2 15Z" fill="#fff" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+        '<path d="M50 69q10 6 30 2t32 -1q-1 4 -4 4H55q-4 0 -5 -5Z" fill="#CBE3F5"/>' + line_('M58 51q2-8 10-9', '#CBE3F5', 3) +
+        '<circle cx="72" cy="60" r="3" fill="' + INK + '"/><circle cx="90" cy="60" r="3" fill="' + INK + '"/>' +
+        '<circle cx="65" cy="65" r="3.500" fill="#F7A0AE"/><circle cx="97" cy="65" r="3.500" fill="#F7A0AE"/>' + line_('M76 65q5 5 10 0', INK, 2.5);
+      return H.street('#AEBBEA', '#98A7DE') + H.house(52, 18, 56, 61, '#FFC928') + brick(id[2], 68, 42, 9) +
+        brick(id[0], 56, 79, 8, true) + brick(id[3], 88, 79, 8, true) + moving('drift', cloud) +
+        H.doll(0, 2, 40, 50, 'happy') + H.doll(1, 110, 40, 50, 'sad');
     },
     sounds: {
       cloud: function (S) { S.noise({ filter: 'lowpass', f: 300, to: 1200, dur: 0.45, gain: 0.55 }); }

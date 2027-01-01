@@ -3,6 +3,9 @@
   'use strict';
   var Looks = globalThis.RowdyLooks, D = Looks.pen;
 
+  // the grey cap that holds the fuse
+  function box_(H, x, y, w, h) { return H.box_(x, y, w, h, '#9AA8B2', 2.5, 2); }
+
   // flat puffs where blasted rows burst: they swell and shrink once, nothing flashes
   function drawPuffs(c, rows, t) {
     var g = c.g, S = c.S, COLS = c.COLS, HID = c.HID, dpr = c.dpr, reduced = c.reduced, INK = D.INK, WHITE = D.WHITE;
@@ -36,12 +39,22 @@
 
   Looks.add('skill', 'bomb', {
     line: 'It clears your three lowest rows.',
-    icon: [['M14 8Q14.5 3 19.5 4.5', null, 2.4], ['M8 7.5H14L15.5 10.5H6.5Z', '#14171A', 1.4], [D.circ(11, 15, 7.8), '#2B333A', 1.6],
-      [D.circ(8.4, 12.4, 1.9), '#FFFFFF', 0], ['M19.5 1L20.8 3.4L23.5 3.4L21.8 5.4L23 8L20.2 7L18.4 9L18.4 6.2L16 5L18.8 4.2Z', '#FFC928', 1.2]],
+    icon: [['M15 7.5Q15.500 2.500 20.500 4', null, 2.4], ['M10 5.500L15.500 7L17 10.500L13 11Z', '#9AA8B2', 1.6], [D.circ(11, 14.5, 8.6), '#2B333A', 1.8],
+      ['M5 13.500Q5.500 9.500 9.500 8.200', 'none:#8996A3', 1.8],
+      ['M5.800 13L10 14.800Q8 17.200 5.800 13ZM16.200 13L12 14.800Q14 17.200 16.200 13Z', '#FFFFFF', 0], [D.circ(8.4, 14.8, 0.9) + D.circ(13.6, 14.8, 0.9), D.INK, 0],
+      ['M7.500 18Q11 22 14.800 17.600Z', '#FFFFFF', 0.8],
+      ['M20.500 0.500L21.600 3L23.700 3.200L22 5L23 7.600L20.500 6.400L18.500 8L18.700 5.400L16.800 4L19.200 3.300Z', '#FFC928', 1.2]],
     flat: 'fuse',
     picture: function (H) {
-      var moving = H.moving, line_ = H.line_, INK = D.INK, stack = H.stack;
-      return moving('gone', stack) + moving('shake', '<circle cx="80" cy="42" r="14" fill="' + INK + '"/>' + line_('M88 32q4 -10 12 -8') + '<circle cx="102" cy="23" r="5" fill="#FFDD55" stroke="' + INK + '" stroke-width="2"/>');
+      var moving = H.moving, line_ = H.line_, brick = H.brick, id = H.brickIds, INK = D.INK;
+      var pile = brick(id[0], 53, 79, 8, true) + brick(id[3], 85, 79, 8, true) + brick(id[1], 56, 71, 8) + brick(id[2], 81, 63, 8);
+      var bomb = '<circle cx="80" cy="38" r="17" fill="#2B333A" stroke="' + INK + '" stroke-width="3"/>' +
+        line_('M68 35q2-10 12-13', '#8996A3', 3) + box_(H, 81, 17, 11, 9) + line_('M88 18q3-10 13-7', INK, 3) +
+        '<path d="M103 2l3 6l7 1l-5 5l2 7l-7-3l-6 4v-7l-6-4l7-2Z" fill="#FFC928" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>' +
+        '<path d="M69 36l10 4q-6 6-10-4ZM93 36l-10 4q6 6 10-4Z" fill="#fff"/><circle cx="76" cy="40" r="2" fill="' + INK + '"/><circle cx="86" cy="40" r="2" fill="' + INK + '"/>' +
+        '<path d="M72 46q9 10 18-2Z" fill="#fff" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+      return H.street('#9DC8E8', '#83B4D8') + H.house(48, 18, 64, 61, '#E0524A') + moving('gone', pile) + moving('shake', bomb) +
+        H.doll(0, 3, 40, 50, 'happy') + H.doll(1, 110, 40, 50, 'sad');
     },
     useSound: null,
     sounds: {
