@@ -93,11 +93,11 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await ctx.close();
 }
 
-{ // one person with no computer plays only Alone; Together for four
+{ // one person with no computer plays the two games alone; Together for four
   const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
   await pickWay(page, '#waySolo'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
-  ok(await page.locator('[data-game]').count() === 1 && await page.locator('#start').count() === 1 &&
-    await page.locator('#start').count() === 1 && await page.locator('#dots i').count() === 3, 'Solo gets the same card, with its one game');
+  ok(await page.locator('[data-game]').count() === 2 && await page.locator('#start').count() === 1 &&
+    await page.locator('#start').count() === 1 && await page.locator('#dots i').count() === 3, 'Solo gets the same card, with its two games');
   await page.click('#back');
   ok(await page.locator('[data-place=tour]').count() === 1, 'Back from the last card goes to the places');
   await page.click('#next'); await page.click('#start');
@@ -197,7 +197,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   const tag = `${w}x${h}`;
   await page.click('#openHow');
   const cards = await page.locator('.how-tiles .pick').count();
-  ok(cards === 12, tag + ' a picture for every game and skill ' + cards);
+  ok(cards === 13, tag + ' a picture for every game and skill ' + cards);
   await page.waitForTimeout(300); await looksRight(page, tag + ' how, all');
   ok(await page.evaluate(() => { const c = document.getElementById('sheetCard'); return c.scrollHeight <= c.clientHeight + 1; }), tag + ' all pictures without scrolling'); await page.screenshot({ path: `/tmp/h/how-all-${w}.png` });
   await page.click('[data-how=bomb]');

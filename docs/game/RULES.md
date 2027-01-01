@@ -38,9 +38,11 @@ Every player gets their own random bricks, the computer too. Against the compute
 Battle always has everything, with either kind of blocks.
 
 ### Alone (1 player)
+Two games to choose from. **Hurry:** the level comes with time, a new one every 20 seconds. **Climb:** a new level every 5 rows, and the points of a clear are multiplied by the level (level 3: three times). Each has its own best scores and stars.
+
 - One window, no rival and no computer. Both key sets work.
-- Fill rows for points; the game speeds up with time. A full window ends the game.
-- The sill under the window empties until the next level, with the pet of the place at its end. At a new level the pet pops up with the number of the level.
+- Fill rows for points; the game speeds up with the level. A full window ends the game.
+- The sill under the window shows the way to the next level, with the pet of the place at its end: in Hurry it empties, in Climb it fills row by row. At a new level the pet pops up with the number of the level.
 - The five best games are shown at the end (see Best scores). One to three stars for the points. The only skill is the bomb.
 
 ### Together (2 to 4 people, or one against the computer)
@@ -113,7 +115,7 @@ The Solo card shows no word and no character: one big play button (a screen read
 Then come the other cards, with big pictures and a Back button:
 1. **Who plays?** (the table above)
 2. **Where?** (no title on screen) The theme, in groups. A tap marks it and **Next** goes on. The top of the card stays put while the places scroll, and every group has its letters down the side: a letter jumps to its place.
-3. **Which game?** The last card: the game (Beat the clock, Race, Battle, Hot potato and Together for two to four people and against the computer; Solo has only Alone, shown on the same card), the numbers a game lets the players pick (Race) on its own card: the minutes, and one bar for the start and finish levels, tapped or slid, then the blocks (Bricks or Rowdy, remembered) and **Start now**. The game and the blocks are each a carousel: swipe or arrows, the one in the middle is marked ([cards](../../src/ui/cards/README.md)). A tap only marks; only Start starts.
+3. **Which game?** The last card: the game (Beat the clock, Race, Battle, Hot potato and Together for two to four people and against the computer; Solo has Hurry and Climb, shown on the same card), the numbers a game lets the players pick (Race) on its own card: the minutes, and one bar for the start and finish levels, tapped or slid, then the blocks (Bricks or Rowdy, remembered) and **Start now**. The game and the blocks are each a carousel: swipe or arrows, the one in the middle is marked ([cards](../../src/ui/cards/README.md)). A tap only marks; only Start starts.
 
 After Start, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked (a game alone does not make it forget the game last played with others), and the chosen place is on screen when **Where?** opens. Which blocks fall (Rowdy on a first visit) is chosen there only. The rare options are in the menu of **Settings**, never on the way to the game.
 

@@ -7,7 +7,7 @@ When an ability is added, changed or removed, this page changes in the same pull
 | Ability | Details |
 |---|---|
 | Four ways to play: Solo, Vs Computer (four levels), Party Play on one screen, Link Play on several devices | [RULES](game/RULES.md) §6 |
-| Games: Battle, Beat the clock, Hot potato, Race, Together, Alone | [RULES](game/RULES.md) §3 |
+| Games: Battle, Beat the clock, Hot potato, Race, Together, Hurry, Climb | [RULES](game/RULES.md) §3 |
 | Two sets of blocks: Bricks and Rowdy | [RULES](game/RULES.md) §2 |
 | Skills found in pieces, kept in a pocket | [RULES](game/RULES.md) §4 |
 | Easy, for one player at a time | [RULES](game/RULES.md) §5 |

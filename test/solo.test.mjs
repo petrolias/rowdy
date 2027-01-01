@@ -28,3 +28,15 @@ test('alone: both key sets move the one player', () => {
   assert.equal(map.ArrowLeft.p, 0);
   assert.equal(map.KeyA.p, 0);
 });
+
+test('climb: rows raise the level, not time, and multiply the points', () => {
+  const match = Engine.createMatch({ mode: 'climb', players: 1, seed: 1 });
+  const idle = [{ held: 0, pressed: 0 }];
+  for (let i = 0; i < 25 * 60; i++) { Engine.step(match, idle); if (match.tick === 60) match.players[0].board.fill(0); }
+  assert.equal(match.level, 0);
+  match.players[0].stats.lines = 10;
+  const events = Engine.step(match, idle);
+  assert.equal(match.level, 2);
+  assert.equal(match.players[0].times, 3);
+  assert.ok(events.some(e => e.type === 'levelUp' && e.level === 2));
+});
