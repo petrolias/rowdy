@@ -13,6 +13,8 @@
     list: {
       featureHiddenWorlds: { value: true, about: 'Some worlds and mascots are hidden until they are won.', usedIn: ['modules/rewards/main.js'] },
       demoAllOpen: { value: false, about: 'Every world and mascot open.', usedIn: ['modules/rewards/main.js'] },
+      demoWorldsOpen: { value: false, about: 'Every world open.', usedIn: ['modules/rewards/main.js'] },
+      demoFriendsOpen: { value: false, about: 'Every character and mascot open.', usedIn: ['modules/rewards/main.js'] },
       demoAllHidden: { value: false, about: 'Like a new player: nothing opened, no stars.', usedIn: ['modules/rewards/main.js'] },
       demoStars: { value: false, about: 'A made-up pile of stars, to try opening.', usedIn: ['modules/rewards/main.js'] },
       demoAlbumEmpty: { value: false, about: 'The sticker album with nothing in it.', usedIn: ['modules/album/main.js'] },
@@ -22,12 +24,16 @@
       demoCarouselDeck: { value: false, about: 'The choice cards in the carousel style "deck".', usedIn: ['ui/choose/cards.js'] }
     },
 
-    // what the address says (?name=true or ?name=false), else the value of the list
+    // the demo flags switched on by a secret code (modules/codes)
+    codes: [],
+
+    // what the address says (?name=true or ?name=false), else on by a code, else the value of the list
     get: function (name) {
       var flag = FLAGS.list[name];
       if (!flag) return false;
       var asked = FLAGS.on && globalThis.location && new URLSearchParams(globalThis.location.search).get(name);
-      return asked === 'true' || asked === 'false' ? asked === 'true' : flag.value;
+      if (asked === 'true' || asked === 'false') return asked === 'true';
+      return (FLAGS.on && FLAGS.codes.indexOf(name) >= 0) || flag.value;
     }
   };
 

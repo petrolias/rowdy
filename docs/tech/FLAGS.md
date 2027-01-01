@@ -14,15 +14,17 @@ Each link opens the live game with the flag on. Album: open the sticker album fr
 |---|---|---|---|
 | `featureHiddenWorlds` | `true` | some worlds and mascots are hidden until won ([rewards](../../src/modules/rewards/README.md)); `false` opens all | [off](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureHiddenWorlds=false) |
 | `demoAllOpen` | `false` | every world and mascot open | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAllOpen=true) |
+| `demoWorldsOpen` | `false` | every world open | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoWorldsOpen=true) |
+| `demoFriendsOpen` | `false` | every character and mascot open | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoFriendsOpen=true) |
 | `demoAllHidden` | `false` | like a new player: nothing opened, no stars | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAllHidden=true) |
-| `demoStars` | `false` | 30 made-up stars, to try opening | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoStars=true) |
+| `demoStars` | `false` | 30 made-up stars on top of what the player has, to try opening | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoStars=true) |
 | `demoAlbumEmpty` | `false` | the sticker album with nothing in it | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAlbumEmpty=true) |
 | `demoAlbumHalf` | `false` | the sticker album half full | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAlbumHalf=true) |
 | `demoAlbumFull` | `false` | the sticker album full | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAlbumFull=true) |
 | `demoCarouselEdges` | `false` | the choice cards in the carousel style `edges` | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoCarouselEdges=true) |
 | `demoCarouselDeck` | `false` | the choice cards in the carousel style `deck` | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoCarouselDeck=true) |
 
-With `demoAllHidden` or `demoStars` the stars and what is open are made up and nothing is saved. With one of the album flags the album is made up and nothing is saved. If more than one is `true`: full, then half, then empty. Of the two carousel flags, `edges` wins ([cards](../../src/ui/cards/README.md)).
+With `demoAllHidden` or `demoStars` nothing of stars and opening is saved: `demoAllHidden` starts like a new player, `demoStars` from what the player has. With one of the album flags the album is made up and nothing is saved. If more than one is `true`: full, then half, then empty. Of the two carousel flags, `edges` wins ([cards](../../src/ui/cards/README.md)).
 
 ## Using one
 - **In the address**, on any build, previews and the live page: `?demoAlbumFull=true`. Several are joined with `&`: [a full album and the `deck` cards](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAlbumFull=true&demoCarouselDeck=true).
@@ -31,6 +33,9 @@ With `demoAllHidden` or `demoStars` the stars and what is open are made up and n
 - **The switch:** `on: false` in `flags.js`, and the address changes nothing.
 
 Anyone who knows a name can use it on the live page, like an old game cheat: that is fine (the owner's word, #153). A flag only changes what is shown or how it behaves: it never saves over what a player has, and never opens anything that is sold.
+
+## Secret codes
+Three faces of characters, tapped in Settings (the lock), switch demo flags on until the code that switches all off. The list of codes: [the codes module](../../src/modules/codes/README.md). An address with `?name=false` wins over a code.
 
 ## Adding and removing a flag
 1. **Add:** an entry in `flags.js` with `value`, `about` and `usedIn`, the code that asks, and a row with its link above. A new flag changes nothing for players.

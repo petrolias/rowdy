@@ -103,6 +103,9 @@ Some places and characters are won by playing.
 - **What was played stays:** a world already played before this stays open. A character already played with stays open. "Surprise" only visits open places.
 - **Nothing to buy:** stars are never sold. It stays on the device. The numbers and lists are [settings](../../src/modules/rewards/README.md).
 
+### Secret codes
+The lock in Settings (not in the pause) takes a code of three faces, like Link Play; never numbers or letters. A right code gives stars, opens every character, opens every world, or fills the sticker album. It lasts until the code that switches all off, and never saves over what the player has. The list: [the codes module](../../src/modules/codes/README.md).
+
 ## 6. How a game starts
 Home has big picture cards, the ways to play and, with them, the album (a card shaped like a book), then Tutorial, and three picture buttons: the trophy (Best scores), a wrench (Settings) and a speech bubble (Info).
 

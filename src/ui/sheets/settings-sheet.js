@@ -2,6 +2,9 @@
 
   /* ================= the menu ================= */
 
+  // buttons that modules add to the menu of Settings, not of the pause
+  var menuExtras = [];
+
   // one button: a picture with a small word under it. on: true or false when it is chosen or switched on, or not.
   // The button keeps its colour; one that is off or not chosen is crossed out
   function tile(box, act, pic, word, fn, on) {
@@ -23,6 +26,9 @@
     tile(box, 'sound', icon(settings.muted ? 'mute' : 'sound', 36), 'Sound', function () { toggleSound(); after('sound'); }, !settings.muted);
     tile(box, 'music', icon('music', 36), 'Music', function () { toggleMusic(); after('music'); }, settings.music);
     if (!session) tile(box, 'sets', icon('brush', 42), 'My blocks', function () { openMySets(true); });
+    if (!session) menuExtras.forEach(function (x) {
+      var b = tile(box, x.act, icon(x.icon, 36), x.title, function () { x.press(b); });
+    });
     tile(box, 'controls', icon('pad', 36), 'Controls', openControls);
     var lang = tile(box, 'languages', icon('globe', 36), '', openLanguages);
     el('b', 'tongue', lang).textContent = languageName();

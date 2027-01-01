@@ -1,0 +1,10 @@
+{
+  "codes": [
+    { "faces": ["moon", "moon", "moon"], "flags": ["demoStars"] },
+    { "faces": ["octi", "octi", "octi"], "flags": ["demoFriendsOpen"] },
+    { "faces": ["fish", "fish", "fish"], "flags": ["demoWorldsOpen"] },
+    { "faces": ["donut", "donut", "donut"], "flags": ["demoAlbumFull"] },
+    { "faces": ["moon", "volta", "clover"], "flags": ["demoStars", "demoFriendsOpen", "demoWorldsOpen", "demoAlbumFull"] },
+    { "faces": ["yeti", "yeti", "yeti"], "flags": [] }
+  ]
+}

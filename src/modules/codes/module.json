@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "scripts": [
+    "codes.js",
+    "main.js"
+  ],
+  "styles": [
+    "codes.css"
+  ],
+  "words": "words.json",
+  "config": "codes.json",
+  "logic": [
+    "codes.js"
+  ],
+  "check": "check.mjs"
+}

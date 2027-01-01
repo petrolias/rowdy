@@ -45,6 +45,9 @@ All flags, each with its link: [FLAGS](docs/tech/FLAGS.md).
 | [docs/tech/ENGINE_API.md](docs/tech/ENGINE_API.md) | contract between rules and screens |
 | [docs/DECISIONS.md](docs/DECISIONS.md), [CHANGELOG.md](CHANGELOG.md) | why, what changed (ideas are issues) |
 
+## Secret codes
+In Settings, the lock takes three **faces of characters** (never numbers or letters, as everywhere in the game): [the list of codes](src/modules/codes/README.md).
+
 ## Settings files
 Change what the game does or shows without touching code. A change reaches players with the next publish.
 
@@ -54,6 +57,7 @@ Change what the game does or shows without touching code. A change reaches playe
 | [src/ui/cards/cards.json](src/ui/cards/cards.json) | the choice cards: carousel or grid per screen, style, effects | [ui/cards](src/ui/cards/README.md) |
 | [src/balance/balance.json](src/balance/balance.json) | the numbers of the games: speeds, skills, computer players | [balance](src/balance/README.md) |
 | [src/blocks/blocks.json](src/blocks/blocks.json) | the blocks: shape, colour, face | [blocks](src/blocks/README.md) |
+| [src/modules/codes/codes.json](src/modules/codes/codes.json) | the secret codes and what each one opens | [codes](src/modules/codes/README.md) |
 | [src/modules/album/album.json](src/modules/album/album.json) | the sticker album: its books and how stickers are won | [album](src/modules/album/README.md) |
 | `src/modules/<name>/module.json` | a module: on or off, and its files | [modules](src/modules/README.md) |
 

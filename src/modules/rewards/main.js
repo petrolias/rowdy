@@ -7,19 +7,25 @@
     var STAR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.5 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#FFD93D" style="stroke:var(--bottle)" stroke-width="2" stroke-linejoin="round"/></svg>';
 
     function on() { return app.flag('featureHiddenWorlds') && !app.flag('demoAllOpen'); }
+    function locks(kind) { return on() && !(kind === 'place' ? app.flag('demoWorldsOpen') : app.flag('demoFriendsOpen')); }
     // the demo flags: a made-up state kept in memory, never the player's own
     function storage() {
-      if (!app.flag('demoAllHidden') && !app.flag('demoStars')) return app.storage;
-      if (!demo) {
-        var kept = JSON.stringify({ stars: app.flag('demoStars') ? set.demoStars : 0, open: [], friends: [], plays: {} });
-        demo = { getItem: function (k) { return k === R.KEY ? kept : null; }, setItem: function (k, v) { kept = v; } };
+      var hidden = app.flag('demoAllHidden'), extra = app.flag('demoStars') ? set.demoStars : 0;
+      if (!hidden && !extra) { demo = null; return app.storage; }
+      var made = hidden + ' ' + extra;
+      if (!demo || demo.made !== made) {
+        // like a new player, or what the player has, with the made-up stars on top
+        var start = hidden ? { stars: 0, open: [], friends: [], plays: {} } : R.read(app.storage, set);
+        start.stars += extra;
+        var kept = JSON.stringify(start);
+        demo = { made: made, getItem: function (k) { return k === R.KEY ? kept : null; }, setItem: function (k, v) { kept = v; } };
       }
       return demo;
     }
     function state() { return R.read(storage(), set); }
     function places() { return app.world().places; }
     function placeOf(id) { return places().filter(function (p) { return p.id === id; })[0]; }
-    function open(place, s) { return !on() || R.isOpen(set, s || state(), place, app.lang()); }
+    function open(place, s) { return !locks('place') || R.isOpen(set, s || state(), place, app.lang()); }
 
     /* ---------- the card ---------- */
 
@@ -108,7 +114,7 @@
 
     // the game asks, for a world or a friend: locked? Then how it looks and what a tap does
     app.lock(function (kind, id) {
-      if (!on()) return null;
+      if (!locks(kind)) return null;
       if (kind === 'place') {
         var place = placeOf(id);
         if (!place || open(place)) return null;

@@ -11,6 +11,7 @@ declare var RowdyBalance: any;
 declare var RowdyBlocks: any;
 declare var RowdyBot: any;
 declare var RowdyCards: any;
+declare var RowdyCodes: any;
 declare var RowdyHome: any;
 declare var RowdyCarousel: any;
 declare var RowdyParts: any;

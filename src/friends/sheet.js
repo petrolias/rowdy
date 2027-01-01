@@ -3,7 +3,6 @@
   /* ================= with friends ================= */
 
   // the eight pictures that name a game; their places must match server/hub.mjs
-  var FACES = ['moon', 'volta', 'clover', 'fish', 'robo', 'octi', 'donut', 'yeti'];
   var net = null; // {line, view, seat, code, seats, list, tapped, note, playing, ...}
 
   function canFriends() { return !!(RowdyPlatform.together && window.RowdyLink && window.RowdyLink.possible()); }
@@ -52,16 +51,6 @@
     else if (m.t === 'all') netRound(m.d);
     else if (m.t === 'up') netInput(m.seat, m.d);
   }
-
-  function facePicture(id) { return Cast ? Cast.portrait(id, 'idle') : ''; }
-
-  // three pictures: the name of one game
-  function codeRow(parent, code) {
-    var row = el('span', 'code', parent);
-    code.split('').forEach(function (n) { el('span', 'face', row).innerHTML = facePicture(FACES[n]); });
-    return row;
-  }
-  function codeWords(code) { return code.split('').map(function (n) { return Cast ? Cast.get(FACES[n]).name : n; }).join(', '); }
 
   // who is in: the faces the players will be
   function castNow() {
@@ -191,21 +180,11 @@
         b.addEventListener('click', function () { Sound.unlock(); net.line.send(hello_('join', { code: room.code })); });
       });
       el('p', '', card, 'Or tap the three pictures.');
-      var taps = el('div', 'code taps', card);
-      for (var i = 0; i < 3; i++) el('span', 'face', taps).innerHTML = i < net.tapped.length ? facePicture(FACES[net.tapped[i]]) : '';
-      var keys = el('div', 'faces eight', card);
-      FACES.forEach(function (id, n) {
-        var b = button('face-pick', keys);
-        b.setAttribute('data-face', n);
-        ariaLabel(b, Cast ? Cast.get(id).name : id);
-        el('span', 'face', b).innerHTML = facePicture(id);
-        b.addEventListener('click', function () {
-          Sound.unlock(); Sound.play('tick');
-          net.tapped += n;
-          if (net.tapped.length === 3) { net.line.send(hello_('join', { code: net.tapped })); net.tapped = ''; }
-          net.note = '';
-          drawFriends();
-        });
+      codePad(card, net.tapped, function (n) {
+        net.tapped += n;
+        if (net.tapped.length === 3) { net.line.send(hello_('join', { code: net.tapped })); net.tapped = ''; }
+        net.note = '';
+        drawFriends();
       });
     }
     card.scrollTop = top;
