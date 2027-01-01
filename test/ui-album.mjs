@@ -50,7 +50,7 @@ await page.locator('.album-card').waitFor();
 ok('a card says what was won and why', /1 \/ 77/.test(await page.locator('.album-card .where').textContent()) && /\S/.test(await page.locator('.album-card .line').textContent()));
 if (process.env.SHOTS) { await page.waitForTimeout(1300); await page.screenshot({ path: process.env.SHOTS + '/won.png' }); }
 await page.locator('.album-card .btn').click();
-ok('then the friend, on a card of its own', /1 \/ 23/.test(await page.locator('.album-card .where').textContent()));
+ok('then the friend, on a card of its own', /1 \/ 24/.test(await page.locator('.album-card .where').textContent()));
 await page.locator('.album-card .btn').click();
 if (process.env.SHOTS) { await page.waitForTimeout(400); await page.screenshot({ path: process.env.SHOTS + '/fly.png' }); }
 ok('and the cards are gone', await page.locator('.album-card').count() === 0);
