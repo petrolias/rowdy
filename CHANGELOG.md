@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.46.0
+- The pictures of all six games and all six skills are new and richer: every scene is a street with windows and neighbours. The Bomb, Rush, Cloud, Press, Boomerang and Clock icons are redrawn, also during a match. Parts of the moving pictures now shake and turn around their own middle.
+
 ## 4.45.0
 - A new place, Secret garden: a hidden door in a hedge, flowers, butterflies, a ladybird and its own tune.
 
