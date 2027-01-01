@@ -1,5 +1,6 @@
 # Deploy
 
+- All that runs on Cloudflare, GitHub and Google Play, in one page: [INFRASTRUCTURE.md](../tech/INFRASTRUCTURE.md).
 - The web page goes live from `main`. After a merge, the release robot raises the version, commits it to `main` and tags it; Cloudflare builds that commit. Nobody changes the version by hand, except a new major. Releases and versions: [WORKFLOW.md](../WORKFLOW.md).
 - Before publishing anywhere, follow [PLATFORMS.md](../tech/PLATFORMS.md).
 - The host is Cloudflare Workers (free plan), project `rowdy-bricks`:

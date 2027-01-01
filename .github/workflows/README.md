@@ -28,6 +28,7 @@ When an action is added, changed or removed, this page changes in the same pull 
 ## The rest of the infrastructure
 | What | Where |
 |---|---|
+| Everything on Cloudflare, GitHub and Google Play, in one page | [INFRASTRUCTURE.md](../../docs/tech/INFRASTRUCTURE.md) |
 | Publishing, beta and preview addresses (Cloudflare builds them by itself, not GitHub) | [deploy.md](../../docs/agents/deploy.md) |
 | The Cloudflare Worker and the relay for Link Play | [wrangler.jsonc](../../wrangler.jsonc), `server/` |
 | How the page is built | [build.mjs](../../build.mjs), `src/files.mjs` |
