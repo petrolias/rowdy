@@ -1,92 +1,122 @@
 {
  "ar": {
-  "Fill rows for points.": "املأ الصفوف لتجمع النقاط."
+  "Speedy": "سريع",
+  "Faster and faster.": "أسرع فأسرع."
  },
  "bg": {
-  "Fill rows for points.": "Пълни редове за точки."
+  "Speedy": "Бързак",
+  "Faster and faster.": "Все по-бързо."
  },
  "cs": {
-  "Fill rows for points.": "Plň řady a sbírej body."
+  "Speedy": "Fofr",
+  "Faster and faster.": "Rychleji a rychleji."
  },
  "da": {
-  "Fill rows for points.": "Fyld rækker og få point."
+  "Speedy": "Lynhurtig",
+  "Faster and faster.": "Hurtigere og hurtigere."
  },
  "de": {
-  "Fill rows for points.": "Fülle Reihen für Punkte."
+  "Speedy": "Flitzer",
+  "Faster and faster.": "Immer schneller."
  },
  "el": {
-  "Fill rows for points.": "Γέμισε γραμμές και μάζεψε πόντους."
+  "Speedy": "Σβούρα",
+  "Faster and faster.": "Όλο και πιο γρήγορα."
  },
  "es": {
-  "Fill rows for points.": "Llena filas y suma puntos."
+  "Speedy": "Veloz",
+  "Faster and faster.": "Cada vez más rápido."
  },
  "fi": {
-  "Fill rows for points.": "Täytä rivejä ja kerää pisteitä."
+  "Speedy": "Vilkas",
+  "Faster and faster.": "Aina vain nopeammin."
  },
  "fr": {
-  "Fill rows for points.": "Remplis des lignes pour marquer."
+  "Speedy": "Rapido",
+  "Faster and faster.": "De plus en plus vite."
  },
  "he": {
-  "Fill rows for points.": "מלאו שורות וצברו נקודות."
+  "Speedy": "זריז",
+  "Faster and faster.": "מהר ויותר מהר."
  },
  "hi": {
-  "Fill rows for points.": "पंक्तियाँ भरो और अंक पाओ।"
+  "Speedy": "फुर्तीला",
+  "Faster and faster.": "तेज़ और तेज़।"
  },
  "hu": {
-  "Fill rows for points.": "Tölts meg sorokat a pontokért."
+  "Speedy": "Fürge",
+  "Faster and faster.": "Egyre gyorsabban."
  },
  "id": {
-  "Fill rows for points.": "Isi baris untuk dapat poin."
+  "Speedy": "Gesit",
+  "Faster and faster.": "Makin lama makin cepat."
  },
  "it": {
-  "Fill rows for points.": "Riempi le righe per fare punti."
+  "Speedy": "Scheggia",
+  "Faster and faster.": "Sempre più veloce."
  },
  "ja": {
-  "Fill rows for points.": "列をそろえて点をとろう。"
+  "Speedy": "はやいぞ",
+  "Faster and faster.": "どんどん速くなる。"
  },
  "ko": {
-  "Fill rows for points.": "줄을 채워 점수를 얻어요."
+  "Speedy": "쌩쌩",
+  "Faster and faster.": "점점 더 빠르게."
  },
  "nl": {
-  "Fill rows for points.": "Vul rijen en scoor punten."
+  "Speedy": "Vliegensvlug",
+  "Faster and faster.": "Steeds sneller."
  },
  "no": {
-  "Fill rows for points.": "Fyll rader og få poeng."
+  "Speedy": "Lynrask",
+  "Faster and faster.": "Raskere og raskere."
  },
  "pl": {
-  "Fill rows for points.": "Wypełniaj rzędy i zdobywaj punkty."
+  "Speedy": "Śmigacz",
+  "Faster and faster.": "Coraz szybciej."
  },
  "pt": {
-  "Fill rows for points.": "Enche filas para ganhar pontos."
+  "Speedy": "Veloz",
+  "Faster and faster.": "Cada vez mais rápido."
  },
  "ro": {
-  "Fill rows for points.": "Umple rânduri pentru puncte."
+  "Speedy": "Iute",
+  "Faster and faster.": "Tot mai repede."
  },
  "ru": {
-  "Fill rows for points.": "Заполняй ряды и набирай очки."
+  "Speedy": "Шустрик",
+  "Faster and faster.": "Всё быстрее и быстрее."
  },
  "sr": {
-  "Fill rows for points.": "Попуњавај редове за поене."
+  "Speedy": "Брзић",
+  "Faster and faster.": "Све брже и брже."
  },
  "sv": {
-  "Fill rows for points.": "Fyll rader och få poäng."
+  "Speedy": "Blixtsnabb",
+  "Faster and faster.": "Snabbare och snabbare."
  },
  "th": {
-  "Fill rows for points.": "เติมแถวให้เต็มเพื่อเก็บคะแนน"
+  "Speedy": "ว่องไว",
+  "Faster and faster.": "เร็วขึ้นเรื่อย ๆ"
  },
  "tr": {
-  "Fill rows for points.": "Sıraları doldur, puan topla."
+  "Speedy": "Hızlı",
+  "Faster and faster.": "Gittikçe hızlanır."
  },
  "uk": {
-  "Fill rows for points.": "Заповнюй ряди та набирай очки."
+  "Speedy": "Шустрик",
+  "Faster and faster.": "Дедалі швидше."
  },
  "vi": {
-  "Fill rows for points.": "Lấp đầy hàng để ghi điểm."
+  "Speedy": "Nhanh nhẹn",
+  "Faster and faster.": "Ngày càng nhanh."
  },
  "zh-Hant": {
-  "Fill rows for points.": "填滿橫排得分。"
+  "Speedy": "快手",
+  "Faster and faster.": "越來越快。"
  },
  "zh": {
-  "Fill rows for points.": "填满横排得分。"
+  "Speedy": "快手",
+  "Faster and faster.": "越来越快。"
  }
 }

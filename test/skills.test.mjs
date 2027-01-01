@@ -377,7 +377,7 @@ test('together: random presses never make the pieces overlap, and replay the sam
 test('each set deals its own shapes and no other over 500 pieces', () => {
   const Game = createRequire(import.meta.url)('../src/core/engine.js');
   for (const { id: blocks, blocks: want } of Game.BLOCK_SETS) for (const mode of Game.MODES) {
-    const m = Game.createMatch({ mode, seed: 31, blocks, players: mode === 'solo' ? [{}] : [{}, {}] });
+    const m = Game.createMatch({ mode, seed: 31, blocks, players: mode === 'solo' || mode === 'climb' ? [{}] : [{}, {}] });
     const seen = new Set(), count = [0, 0];
     for (let t = 0; count[0] < 500; t++) {
       for (const p of m.players) { const f = m.shared || p; f.board.fill(0); f.links.fill(0); p.queue = []; if (p.clock !== null) p.clock = 3000; }

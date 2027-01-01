@@ -18,6 +18,7 @@
 
 ## The match
 `v: 2, mode, tick, level, over, winner, blocks, skills, squeeze, bomb (the potato; only in a game type with `hotPotato`), players, shared, rows, score`.
+A game type with `rowLevels` adds `levelByRows` (rows for each level) and `player.times` (what the points of a clear are multiplied by).
 
 `player.board`, `links`, `goods` are flat arrays, `y * cols + x`. `goods` holds the skill id in that cell or `0`. `piece`: `{ type, rot, x, y, good: {id, cell} | null }`; `nextGoods` the same beside `next`.
 `player.pocket`: skill ids, oldest first, at most 3. `player.clock`: ticks (clock mode; in a race the time left, the same for everybody).
