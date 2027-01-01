@@ -19,6 +19,7 @@ The mascot characters are made in `src/drawing/mascots.js` from the pet each the
 | Key | Says |
 |---|---|
 | `starsPerGame` | stars a finished game gives |
+| `starSeconds` | how long a game must last to give them, without pauses |
 | `price` | stars to open a `country`, a `world` or a `friend` |
 | `openFriends` | the groups of characters that are always open |
 | `mascotGames` | finished games in a world that reveal its mascot |
