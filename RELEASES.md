@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.37.2 | 2027-01-01 12:21 | v4.37.2 | #267 chore: the app is called Rowdy Bricks everywhere |
 | 4.37.1 | 2027-01-01 11:33 | v4.37.1 | #264 fix: setup-android without the removed tools package |
 | 4.37.0 | 2027-01-01 11:20 | v4.37.0 | #261 feat: Yiayia face as the icon everywhere |
 | 4.36.0 | 2027-01-01 11:11 | v4.36.0 | #259 feat: signed release bundle workflow for Google Play |
