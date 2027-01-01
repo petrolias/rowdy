@@ -19,15 +19,23 @@
     return clean;
   }
 
-  function ownSets() {
-    try {
-      var kept = JSON.parse(window.localStorage.getItem(SETS_STORE));
-      return kept.sets.map(function (s) { return Own.set(s, Engine.READY); }).filter(Boolean).slice(0, Own.MOST);
-    } catch (e) { return []; }
+  function readyShapes() {
+    var out = {};
+    Engine.READY.forEach(function (key) { out[key] = globalThis.RowdyBlocks[key].shape; });
+    return out;
   }
-  function keepSets(list) {
-    try { window.localStorage.setItem(SETS_STORE, JSON.stringify({ v: 1, sets: list })); } catch (e) { /* storage is not available here */ }
+  // the player's own blocks and sets; version 1 had only sets, their blocks are found in them
+  function ownStore() {
+    var kept = null;
+    try { kept = JSON.parse(window.localStorage.getItem(SETS_STORE)); } catch (e) { /* nothing is kept */ }
+    return Own.tidy(kept, readyShapes());
   }
+  function keepStore(store) {
+    var clean = Own.tidy(store, readyShapes());
+    try { window.localStorage.setItem(SETS_STORE, JSON.stringify({ v: 2, blocks: clean.blocks, sets: clean.sets })); } catch (e) { /* storage is not available here */ }
+  }
+  function ownSets() { return ownStore().sets; }
+  function keepSets(list) { keepStore({ blocks: ownStore().blocks, sets: list }); }
   function sameSet(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function nameOf(def, i) { return Own.NAMES[def.name === undefined ? i % Own.NAMES.length : def.name]; }
   // a name that no other set has yet, by chance
@@ -37,6 +45,12 @@
     return free[Math.floor(Math.random() * free.length)];
   }
   function placeOfSet(list, def) { for (var i = 0; i < list.length; i++) if (sameSet(list[i], def)) return i; return -1; }
+  // the kept set that a saved choice means: the same one, else the one with its name; null when it is gone
+  function keptSet(def) {
+    var list = ownSets(), i = placeOfSet(list, def);
+    if (i >= 0) return list[i];
+    return list.filter(function (s) { return def && def.name !== undefined && s.name === def.name; })[0] || null;
+  }
 
   // one block as a picture, painted by the painter of the game; each cell `css` wide
   function blockPicture(block, css, face) {
@@ -70,9 +84,8 @@
     out.style.width = '64px'; out.style.height = '32px';
     return out;
   }
-  // the picture of a set's card: what is in it, the player's own blocks first
+  // the picture of a set's card: its first three blocks
   function setPicture(def) {
-    var own = def.blocks.filter(function (b) { return typeof b !== 'string'; }), rest = def.blocks.filter(function (b) { return typeof b === 'string'; });
-    return '<span class="setpic">' + own.concat(rest).slice(0, 4).map(function (b) { return blockPicture(b, 11); }).join('') +
+    return '<span class="setpic">' + def.blocks.slice(0, 3).map(function (b) { return blockPicture(b, 11); }).join('') +
       '<i class="pencil">' + icon('pencil', 14) + '</i></span>';
   }

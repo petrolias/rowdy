@@ -2,6 +2,17 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.56.0
+- Blocks of your own: as many as you like, with always one empty square for the next. The pencil under a block changes or removes it, in every set.
+- A drawn block may be a single square, or squares that do not join (1, 2, 3 or 5; never 4). The text under the drawing is gone.
+- No shape twice, whatever the colour or face; a turned shape counts as the same.
+- At most 5 sets, each of 5 to 12 blocks. A set left with fewer is deleted, after a question. The game's rule changed from "3 to 12".
+- The picture of a set shows its first three blocks.
+- Sets saved before with 3 or 4 blocks go; their blocks stay. More than 5 old sets all stay.
+
+## 4.55.0
+- Together is now two games on the shared window. Team Speedy: a new level every 20 seconds, the sill empties, no goal. Team Step Up: a new level every 10 rows, the points of a clear times the level, the sill fills, the team wins at 30 rows. Each has its own best scores; the old list of Together goes to Team Step Up. RULES.md says it.
+
 ## 4.54.0
 - A new place, Cheese, in the Fun group: hills and shelves of different cheeses, a mouse and its own tune.
 - A new neighbour, Kaseris, a triangle of cheese with a moustache.

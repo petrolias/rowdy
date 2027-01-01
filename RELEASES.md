@@ -6,6 +6,8 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.56.0 | 2027-01-01 23:47 | v4.56.0 | #336 feat: blocks of your own can be changed and removed; at most 5 sets of at least 5 |
+| 4.55.0 | 2027-01-01 23:40 | v4.55.0 | #333 feat: Together has two games, Team Speedy and Team Step Up |
 | 4.54.0 | 2027-01-01 23:29 | v4.54.0 | #329 feat: Cheese place and the neighbour Kaseris |
 | 4.53.2 | 2027-01-01 23:22 | v4.53.2 | #332 Link Play: a tap on the game card starts the match |
 | 4.53.1 | 2027-01-01 23:12 | v4.53.1 | #328 chore: actions that run on Node.js 24, no more deprecation warnings |

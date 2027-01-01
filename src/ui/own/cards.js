@@ -5,10 +5,14 @@
   // ?set=... in the address: the set is kept with the player's own and chosen
   function ownFromAddress() {
     var def = null;
-    try { def = Own.decode(new URLSearchParams(window.location.search).get('set'), Engine.READY); } catch (e) { return; }
+    try { def = Own.decode(new URLSearchParams(window.location.search).get('set'), readyShapes()); } catch (e) { return; }
     if (!def) return;
     var list = ownSets();
-    if (placeOfSet(list, def) < 0) { list.push(def); keepSets(list.slice(-Own.MOST)); }
+    if (placeOfSet(list, def) < 0) {
+      if (list.length >= Own.SETS) return; // no place is free
+      keepSets(list.concat([def]));
+      def = keptSet(def) || def;
+    }
     ownUse(def);
     settings.blocks = 'own';
     settings.own = def;
@@ -17,11 +21,13 @@
   whichBlocks = function (box, redraw) {
     // in Link Play the one who starts only picks: the editor is not opened from there
     var online = !!sheet && sheet.type === 'friends';
-    var mine = ownSets(), at = newSetAt ? 'new' : settings.blocks;
+    var mine = ownSets(), full = mine.length >= Own.SETS;
+    if (full) newSetAt = false;
+    var at = newSetAt ? 'new' : settings.blocks;
     if (!newSetAt && settings.blocks === 'own') at = 'mine' + Math.max(0, placeOfSet(mine, settings.own));
     var items = Engine.BLOCK_SETS.map(function (set) { return { id: set.id, picture: blocksPicture(set.id), label: set.name }; })
       .concat(mine.map(function (def, i) { return { id: 'mine' + i, picture: setPicture(def), label: nameOf(def, i) }; }))
-      .concat(online ? [] : [{ id: 'new', picture: '<span class="setpic plus">+</span>', label: 'New set', noWord: true }]);
+      .concat(online || full ? [] : [{ id: 'new', picture: '<span class="setpic plus">+</span>', label: 'New set', noWord: true }]);
     function choose(id) {
       Sound.play('tick');
       newSetAt = id === 'new';
