@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.48.1
+- The rows that come from rivals are plain grey, in every place, so they look solid instead of see-through.
+
 ## 4.48.0
 - No set deals the long bar of four or the zigzags of four any more. Bricks has a straight three, a corner of three and two pairs that touch at a corner instead; Rowdy has two long stairs of five. Clover is drawn longer, as a long stair. RULES, "the block sets", changed.
 
