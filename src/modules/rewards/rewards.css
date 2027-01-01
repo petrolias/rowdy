@@ -29,6 +29,8 @@
   .play-badge { order: 1; }
 }
 .places-note, .friends-note { flex: none; align-self: center; margin: 0 auto 6px; color: var(--bottle); }
+/* in the head that stays while the faces scroll under it */
+.friends-note { grid-column: 2; grid-row: 1; justify-self: center; margin: 0; }
 .play-badge > svg, .places-note > svg, .friends-note > svg, .stars-held > svg { width: 20px; height: 20px; }
 .result-note { display: block; flex: none; align-self: center; margin: 0 auto 6px; }
 .result-note .stars-held { margin: 0 auto; }

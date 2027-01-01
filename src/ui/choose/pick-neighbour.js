@@ -100,7 +100,7 @@
     var card = $('sheetCard');
     card.textContent = '';
     card.className = 'card picker p' + seat;
-    var title = sheetTitle(card, 'Player ' + (seat + 1) + ', who are you?');
+    var title = sheetTitle(card, 'Player ' + (seat + 1) + ', who are you?', 'sr'); // not seen: the faces need the room
     var x = closeX(card, title);
     // two sections: one neighbour for every brick, then the other neighbours
     var grids = {}, chosen = null;

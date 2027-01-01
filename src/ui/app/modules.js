@@ -56,7 +56,7 @@
       playBadge: function (html) { note(document.getElementById('waySolo'), 'play-badge', html); },
       // the same over the cards of the themes, under the title where a character is chosen, and on the card of a finished game
       placesNote: function (html) { var tabs = document.querySelector('.places') && document.querySelector('.tabs'); if (tabs) note(tabs.parentNode, 'places-note', html, tabs); },
-      friendsNote: function (html) { var grid = document.querySelector('#sheetCard .faces'); if (grid) note(grid.parentNode, 'friends-note', html, grid); },
+      friendsNote: function (html) { var head = document.querySelector('#sheetCard .sheet-head'); if (head) note(head, 'friends-note', html); },
       resultNote: function (html) { resultHtml = html; putResultNote(); }
     };
   }
