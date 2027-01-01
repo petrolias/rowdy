@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.36.0 | 2027-01-01 11:11 | v4.36.0 | #259 feat: signed release bundle workflow for Google Play |
 | 4.35.3 | 2026-12-31 19:03 | v4.35.3 | #258 fix: Link Play shows only the code while friends connect |
 | 4.35.2 | 2026-12-31 18:52 | v4.35.2 | #256 ci: do not test again on main what the pull request already tested |
 | 4.35.1 | 2026-12-31 18:17 | v4.35.1 | #254 fix: smaller phone title so the street fills the width (#253) |

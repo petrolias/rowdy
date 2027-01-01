@@ -29,6 +29,23 @@ test('the rollback action pushes nothing and deploys only version tags on main',
   assert.match(text, /wrangler deploy/);
 });
 
+test('the Android release action runs only by hand, builds only the signed bundle, and uploads nothing', () => {
+  const text = read('android-release.yml');
+  assert.match(text, /^on:\n  workflow_dispatch:/m);
+  assert.doesNotMatch(text, /^  (push|pull_request|schedule):/m);
+  assert.match(text, /bundleRelease/);
+  assert.doesNotMatch(text, /assemble(Debug|Release)/);
+  assert.equal(pushLines(text).length, 0);
+  assert.doesNotMatch(text, /gh release|fastlane|publishReleaseBundle|google-play|play-publisher/i);
+  for (const secret of ['ANDROID_UPLOAD_KEYSTORE_BASE64', 'ANDROID_UPLOAD_KEYSTORE_PASSWORD',
+    'ANDROID_UPLOAD_KEY_ALIAS', 'ANDROID_UPLOAD_KEY_PASSWORD']) {
+    assert.match(text, new RegExp(`secrets\\.${secret}\\b`), secret);
+  }
+  // the version code input reaches commands only through the environment
+  assert.match(text, /VERSION_CODE: \$\{\{ inputs\.version_code \}\}/);
+  assert.doesNotMatch(text, /run:[^\n]*\$\{\{ inputs\./);
+});
+
 test('only the release robot in check.yml pushes to main, and it never forces', () => {
   for (const name of files) {
     const text = read(name);
