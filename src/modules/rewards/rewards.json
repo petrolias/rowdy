@@ -1,5 +1,6 @@
 {
   "starsPerGame": 1,
+  "starSeconds": 120,
   "price": { "country": 3, "world": 10, "friend": 5 },
   "openFriends": ["brick"],
   "mascotGames": 5,

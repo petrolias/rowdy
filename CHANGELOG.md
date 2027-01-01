@@ -2,6 +2,12 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.48.0
+- No set deals the long bar of four or the zigzags of four any more. Bricks has a straight three, a corner of three and two pairs that touch at a corner instead; Rowdy has two long stairs of five. Clover is drawn longer, as a long stair. RULES, "the block sets", changed.
+
+## 4.47.0
+- A game gives its star only when it was played for at least 2 minutes; time in the pause does not count. A shorter game gives no star, but it still counts towards the mascot of the place. RULES, "Stars", changed.
+
 ## 4.46.0
 - The pictures of all six games and all six skills are new and richer: every scene is a street with windows and neighbours. The Bomb, Rush, Cloud, Press, Boomerang and Clock icons are redrawn, also during a match. Parts of the moving pictures now shake and turn around their own middle.
 

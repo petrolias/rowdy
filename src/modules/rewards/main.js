@@ -161,16 +161,18 @@
     }
     app.on('finished', function (news) {
       if (!on()) return;
-      var got = R.finish(storage(), set, news.place);
-      if (!got.gained) return;
+      var got = R.finish(storage(), set, news.place, news.seconds);
+      var m = got.mascot && app.world().mascots.filter(function (x) { return x.place === news.place; })[0];
+      if (!got.gained && !m) return;
       noStrip();
       strip = app.el('div', 'rewards-strip frame-window', document.body);
       strip.setAttribute('role', 'status');
-      var line = app.el('p', 'starline', strip);
-      app.el('span', '', line).textContent = '+' + got.gained + ' ';
-      app.el('i', '', line).innerHTML = STAR;
-      app.el('span', 'total', line).textContent = got.stars;
-      var m = got.mascot && app.world().mascots.filter(function (x) { return x.place === news.place; })[0];
+      if (got.gained) {
+        var line = app.el('p', 'starline', strip);
+        app.el('span', '', line).textContent = '+' + got.gained + ' ';
+        app.el('i', '', line).innerHTML = STAR;
+        app.el('span', 'total', line).textContent = got.stars;
+      }
       if (m) {
         var who = app.el('div', 'joined', strip);
         app.el('span', 'who', who).innerHTML = m.figure();
