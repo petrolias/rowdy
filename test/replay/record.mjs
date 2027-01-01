@@ -170,7 +170,7 @@ function cases() {
   add('battle', 'all', 2, 11, { mash: 93 });
   add('potato', 'all', 4, 12, { mash: 94 });
   add('coop', 'all', 2, 11, { levels: ['expert', 'easy'] }); // these two get their pieces hooked
-  add('coop', 'all', 3, 53, { levels: ['normal', 'hard', 'expert'] });
+  add('coop', 'all', 3, 3, { levels: ['normal', 'hard', 'expert'] });
   return list;
 }
 
