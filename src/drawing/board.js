@@ -80,7 +80,7 @@
     function cellSprite(player, idx, mask, faceState, faces) {
       var v = player.board[idx];
       if (v === 20) return cache.brick(idx % COLS);
-      if (v > 20) return player.links && player.links[idx] & 10 ? cache.long(v, player.links[idx] & 10) : cache.junk(v);
+      if (v > 20) return cache.junk(player.links ? player.links[idx] & 10 : 0);
       return cache.piece(v, mask, faces[idx] ? faceState : 0);
     }
 
