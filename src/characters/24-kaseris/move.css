@@ -1,0 +1,3 @@
+/* The move of Kaseris: he rocks from side to side like a wheel of cheese that wants to roll. */
+.perform[data-move=kaseris] .fig { animation-name: mv-kaseris; }
+@keyframes mv-kaseris { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-18deg); } 45% { transform: rotate(18deg); } 65% { transform: rotate(-11deg) translateY(-6%); } 85% { transform: rotate(6deg); } }
