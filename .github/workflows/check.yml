@@ -15,9 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - name: The pull request follows docs/WORKFLOW.md
         env:
@@ -38,7 +38,7 @@ jobs:
     outputs:
       tested: ${{ steps.look.outputs.tested }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Was this tree tested?
         id: look
         env:
@@ -58,9 +58,9 @@ jobs:
       group: check-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - name: The pull request follows docs/WORKFLOW.md
         if: github.event_name == 'pull_request'
@@ -98,7 +98,7 @@ jobs:
       matrix:
         part: [1, 2, 3, 4]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - name: Did the UI change?
         id: changed
@@ -106,7 +106,7 @@ jobs:
           FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           if files=$(git diff --name-only "$FROM"...HEAD) && answer=$(printf '%s\n' "$files" | node tools/screens-needed.mjs); then echo "$answer"; else echo ui=true; fi >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.changed.outputs.ui == 'true'
         with: { node-version: 22, cache: npm }
       - if: steps.changed.outputs.ui == 'true'
@@ -118,7 +118,7 @@ jobs:
       - name: The browser, from cache when it is there
         id: browser-cache
         if: steps.changed.outputs.ui == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ steps.playwright.outputs.version }}-${{ runner.os }}
@@ -140,13 +140,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Which files were tested?
         id: tree
         run: |
           echo "tree=$(git rev-parse 'HEAD^{tree}')" | tee -a "$GITHUB_OUTPUT"
           git rev-parse 'HEAD^{tree}' > tested.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: tested-${{ steps.tree.outputs.tree }}
           path: tested.txt
@@ -174,9 +174,9 @@ jobs:
     outputs:
       version: ${{ steps.raise.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - name: Which pull request landed, and does it need a new version?
         id: plan
