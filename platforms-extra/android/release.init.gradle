@@ -1,0 +1,33 @@
+// Signs the release bundle with the owner's upload key and stamps its version, both from
+// the environment, so no secret and no version number lives in the repository. The
+// android-release workflow passes this file to Gradle with -I; the Android project itself
+// is made fresh by `cap add android` in that workflow and is never committed.
+allprojects {
+    afterEvaluate { project ->
+        if (!project.plugins.hasPlugin('com.android.application')) return
+        def need = { name ->
+            def value = System.getenv(name)
+            if (!value) throw new GradleException("$name is not set")
+            value
+        }
+        project.android {
+            signingConfigs {
+                release {
+                    storeFile = file(need('ROWDY_KEYSTORE_PATH'))
+                    storePassword = need('ROWDY_KEYSTORE_PASSWORD')
+                    keyAlias = need('ROWDY_KEY_ALIAS')
+                    keyPassword = need('ROWDY_KEY_PASSWORD')
+                }
+            }
+            buildTypes {
+                release {
+                    signingConfig = signingConfigs.release
+                }
+            }
+            defaultConfig {
+                versionCode = need('ROWDY_VERSION_CODE').toInteger()
+                versionName = need('ROWDY_VERSION_NAME')
+            }
+        }
+    }
+}

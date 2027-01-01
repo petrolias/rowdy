@@ -13,4 +13,9 @@ The web game updates by itself after a merge. **The app does not**: it changes o
 A pull request that needs something special for the app says so under "Still doubtful".
 
 ## Publish on Google Play
-Not possible yet: the workflow builds only a debug APK. The steps, and which are yours, are in the [Play launch checklist](../../docs/tech/PLATFORMS.md#play-launch-checklist) (issue #128).
+Google Play takes a signed bundle (AAB), not the debug APK.
+1. Once: make the upload key and set the four GitHub secrets, as written in the [Play launch checklist](../../docs/tech/PLATFORMS.md#play-launch-checklist) (issue #128). The key file and its passwords never go in this repository.
+2. On GitHub: Actions, `android-release`, Run workflow, on `main`. Type a version code higher than every earlier Play upload; the first upload is `1`.
+3. When the run is green, download `rowdy-release-aab` from the run's Artifacts.
+4. In Play Console, upload that AAB to the closed test, or later to production, by hand. Nothing uploads it for you.
+The rest of the launch steps, and which are yours, are in the checklist.

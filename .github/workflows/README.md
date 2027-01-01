@@ -9,6 +9,7 @@ When an action is added, changed or removed, this page changes in the same pull 
 | `beta-publish.yml` | by hand | copies one branch onto `beta` or `beta-tassosk`; Cloudflare builds it at that beta address | only those two branches |
 | `rollback.yml` | by hand | with no tag it lists the versions; with a tag it puts that version on the live page | the live page, nothing in git |
 | `android-apk.yml` | by hand | builds a debug APK, keeps it as a download and as a prerelease | a GitHub release and its tag |
+| `android-release.yml` | by hand | builds the signed release bundle (AAB) for Google Play, keeps it as a download for 30 days | nothing in git, nothing in Play: the owner uploads the AAB by hand |
 
 ## The jobs of `check.yml`
 | Job | When |
@@ -22,6 +23,7 @@ When an action is added, changed or removed, this page changes in the same pull 
 
 ## Secrets
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, set by the owner, used by `rollback.yml`.
+`ANDROID_UPLOAD_KEYSTORE_BASE64`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS` and `ANDROID_UPLOAD_KEY_PASSWORD`, set by the owner, used by `android-release.yml` to sign the bundle with the Play upload key. How the owner makes the key and sets these: [PLATFORMS.md](../../docs/tech/PLATFORMS.md#play-launch-checklist).
 
 ## The rest of the infrastructure
 | What | Where |
