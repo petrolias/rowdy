@@ -71,6 +71,7 @@ After a pull request is merged and the checks on `main` are green (or its files 
 2. It writes the `CHANGELOG.md` entry from the pull request's "What changes for the player", and a row in `RELEASES.md` with the version, the date and time (UTC) and the pull request (`tools/release.mjs`).
 3. It commits `package.json`, `package-lock.json`, `CHANGELOG.md` and `RELEASES.md` to `main` — the one exception to "nobody commits to `main`" — and tags it `v<version>`. Two merges close together wait for each other in a queue; neither is dropped.
 4. Cloudflare builds that commit, and the new version is live. Production builds watch only `package.json` (see [deploy.md](agents/deploy.md)), so the merge commit itself is not built and each merge is built once. If the robot fails, nothing new is published and the old version stays live: fix it and run the job again.
+5. The same run then builds the signed Android bundle of the new version ([deploy.md](agents/deploy.md#android-release-bundle-for-google-play-after-128)).
 
 ## Learning from corrections
 If the owner has to say something twice, it becomes a rule: in `tools/guard.mjs` when a machine can check it, otherwise one line in `AGENTS.md` or `docs/agents/`. Remove rules that no longer apply.
