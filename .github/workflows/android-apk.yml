@@ -26,6 +26,7 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
+          cp -r res/. android/app/src/main/res/
       - name: Build the debug APK
         working-directory: platforms-extra/android/android
         run: chmod +x gradlew && ./gradlew assembleDebug

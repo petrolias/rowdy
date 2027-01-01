@@ -16,7 +16,7 @@ Marks: **ours** (made for this project), **PD** (public domain or generic, free 
 ## Logos
 | Item | Where | Mark |
 |---|---|---|
-| Page icon (a small shape on pink) and the title written in Gasoek One | `src/shell.html`, `src/styles/` | ours |
+| Yiayia's face as the icon (web page, Android app, Play listing) and the title written in Gasoek One | `src/shell.html`, `platforms-extra/android/assets/icon.png`, `src/styles/` | ours, drawn for the owner and approved by him on 2027-01-01 |
 | Logos of others | none found | - |
 
 ## Game design

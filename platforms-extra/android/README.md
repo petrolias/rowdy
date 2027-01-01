@@ -12,6 +12,9 @@ The web game updates by itself after a merge. **The app does not**: it changes o
 
 A pull request that needs something special for the app says so under "Still doubtful".
 
+## The icon
+Yiayia's face, the same as the web page icon and the Play listing. The source picture is `assets/icon.png` (1024x1024); `res/` holds the sizes Android needs, and the workflows copy `res/` into the generated Android project. To change the icon, replace `assets/icon.png`, regenerate the `res/mipmap-*` sizes from it, and check the result on a phone.
+
 ## Publish on Google Play
 Google Play takes a signed bundle (AAB), not the debug APK.
 1. Once: make the upload key and set the four GitHub secrets, as written in the [Play launch checklist](../../docs/tech/PLATFORMS.md#play-launch-checklist) (issue #128). The key file and its passwords never go in this repository.
