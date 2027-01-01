@@ -1,16 +1,21 @@
 name: android-release
-# Run by hand: Actions, android-release, Run workflow. Builds the signed release bundle
+# Runs after every release: check.yml calls it with the new version tag. It can also be run
+# by hand (Actions, android-release, Run workflow, on main). Builds the signed release bundle
 # (AAB) that Google Play takes, in the Capacitor shell (platforms-extra/android), and keeps
 # it as a download for 30 days. It uploads nothing to Play and pushes nothing to git:
 # the owner uploads the AAB in Play Console by hand.
+# The version name is the version in package.json, and the version code comes from it
+# (tools/version-code.mjs).
 # The upload key comes from GitHub secrets set by the owner, never from the repository:
 # ANDROID_UPLOAD_KEYSTORE_BASE64, ANDROID_UPLOAD_KEYSTORE_PASSWORD,
-# ANDROID_UPLOAD_KEY_ALIAS and ANDROID_UPLOAD_KEY_PASSWORD. Steps: docs/tech/PLATFORMS.md.
+# ANDROID_UPLOAD_KEY_ALIAS and ANDROID_UPLOAD_KEY_PASSWORD. Without them the run after a
+# release is skipped, and a run by hand fails. Steps: docs/tech/PLATFORMS.md.
 on:
   workflow_dispatch:
+  workflow_call:
     inputs:
-      version_code:
-        description: "Version code: a whole number higher than every earlier Play upload (first upload: 1)"
+      ref:
+        description: "The version tag to build"
         required: true
         type: string
 permissions:
@@ -19,11 +24,33 @@ concurrency:
   group: android-release
   cancel-in-progress: false
 jobs:
+  # No secrets yet (before the Play launch): the run after a release must not turn main red.
+  ready:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.look.outputs.build }}
+    steps:
+      - name: Are the signing secrets set?
+        id: look
+        env:
+          CALLED_WITH: ${{ inputs.ref }}
+          ANY: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 != '' || secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD != '' || secrets.ANDROID_UPLOAD_KEY_ALIAS != '' || secrets.ANDROID_UPLOAD_KEY_PASSWORD != '' }}
+        run: |
+          if [ -n "$CALLED_WITH" ] && [ "$ANY" != true ]; then
+            echo "::notice::No Android signing secrets yet: no bundle for this release."
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
   aab:
+    needs: ready
+    if: needs.ready.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.ref }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
@@ -31,20 +58,13 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
-      - name: Check the version code and the signing secrets
+      - name: Check the signing secrets
         env:
-          VERSION_CODE: ${{ inputs.version_code }}
           KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
         run: |
-          case "$VERSION_CODE" in
-            ''|*[!0-9]*|0*) echo "version_code must be a whole number above 0, got: $VERSION_CODE" >&2; exit 1 ;;
-          esac
-          if [ "$VERSION_CODE" -gt 2100000000 ]; then
-            echo "version_code must be at most 2100000000, got: $VERSION_CODE" >&2; exit 1
-          fi
           missing=""
           [ -n "$KEYSTORE_BASE64" ] || missing="$missing ANDROID_UPLOAD_KEYSTORE_BASE64"
           [ -n "$KEYSTORE_PASSWORD" ] || missing="$missing ANDROID_UPLOAD_KEYSTORE_PASSWORD"
@@ -74,13 +94,13 @@ jobs:
       - name: Build the signed release bundle
         working-directory: platforms-extra/android/android
         env:
-          ROWDY_VERSION_CODE: ${{ inputs.version_code }}
           ROWDY_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
           ROWDY_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
           ROWDY_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
         run: |
           export ROWDY_KEYSTORE_PATH="$RUNNER_TEMP/rowdy-upload.jks"
           export ROWDY_VERSION_NAME="$(node -p "require('../../../package.json').version")"
+          export ROWDY_VERSION_CODE="$(node "$GITHUB_WORKSPACE/tools/version-code.mjs")"
           chmod +x gradlew
           ./gradlew bundleRelease --no-daemon -I "$GITHUB_WORKSPACE/platforms-extra/android/release.init.gradle"
           aab=app/build/outputs/bundle/release/app-release.aab

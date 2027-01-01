@@ -112,7 +112,7 @@ These rules are written here and checked by `test/workflows.test.mjs`, which run
 - `main` does not test again files (a git tree) that passed all the tests on a pull request. Any other tree runs all of them on `main`, and the release waits for them.
 - The screen tests run only when a changed file can change what the player sees or touches; the path list is `tools/screens-needed.mjs`, and a path it does not know runs them.
 - The actions read the branch and the tag from their inputs through environment variables, never by putting them straight into a command.
-- The Android release action runs only by hand, builds only the signed bundle (`bundleRelease`), pushes nothing to git and uploads nothing to Play: the owner uploads the bundle in Play Console. Its signing key comes only from the owner's GitHub secrets.
+- The Android release action runs by hand or after a release, builds only the signed bundle (`bundleRelease`), pushes nothing to git and uploads nothing to Play: the owner uploads the bundle in Play Console. Its signing key comes only from the owner's GitHub secrets.
 
 ## Android APK by hand (after #127)
 The workflow `android-apk` is run by hand, from the branch you choose.
@@ -123,11 +123,11 @@ The workflow `android-apk` is run by hand, from the branch you choose.
 The APK holds the game itself. A new version of the game needs a new APK, made by running the action again. See [PLATFORMS.md](../tech/PLATFORMS.md).
 
 ## Android release bundle for Google Play (after #128)
-The workflow `android-release` is run by hand, from `main`. It tests, builds the page, makes the Android project, signs the release bundle with the owner's upload key from GitHub secrets, and keeps the AAB as a download for 30 days. It uploads nothing to Play.
-1. On GitHub, open Actions, choose android-release, press Run workflow, and type a version code higher than every earlier Play upload (the first upload is `1`).
+The workflow `android-release` runs by itself after every release: `check.yml` calls it with the new version tag. It can also be run by hand, from `main`. It tests, builds the page, makes the Android project, signs the release bundle with the owner's upload key from GitHub secrets, and keeps the AAB as a download for 30 days. It uploads nothing to Play. Until the four signing secrets are set, the run after a release is skipped. A merge of documents only makes no release, so no bundle.
+1. On GitHub, open Actions, then the `check` run of the merge (or an `android-release` run started by hand).
 2. When the run is green, open it and download `rowdy-release-aab` from Artifacts. The run summary names the version, the version code and the SHA-256 of the file.
 3. In Play Console, upload that AAB to the closed test (or, later, to production) by hand.
-The version name is the version in `package.json`. The key, the secrets and the rest of the launch steps: [PLATFORMS.md](../tech/PLATFORMS.md#play-launch-checklist).
+The version name is the version in `package.json`, and the version code comes from it (`tools/version-code.mjs`): 4.49.0 is 4049000. Play takes each code once. The key, the secrets and the rest of the launch steps: [PLATFORMS.md](../tech/PLATFORMS.md#play-launch-checklist).
 
 ## By hand before a release
 A real iPhone and Android phone (sound, two people touching at once), a real controller, one child who has never seen it: can they start a game without help?

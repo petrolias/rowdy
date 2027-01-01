@@ -12,7 +12,7 @@ flowchart LR
   check -->|squash merge| main[main]
   main --> robot[release job:<br/>version, changelog, tag]
   robot --> live[Cloudflare production<br/>the live page and the relay]
-  main -->|by hand| aab[android-release.yml<br/>signed AAB]
+  robot -->|new version| aab[android-release.yml<br/>signed AAB]
   aab -->|by hand| play[Play Console]
 ```
 
@@ -67,7 +67,7 @@ Nothing is sent to Play by a machine. GitHub builds the file; the owner uploads 
 | What | How | Where it is explained |
 |---|---|---|
 | Debug APK, to try on a phone | `android-apk.yml`, by hand | `platforms-extra/android/README.md` |
-| Signed bundle (AAB) | `android-release.yml`, by hand, with a version code | `platforms-extra/android/README.md` |
+| Signed bundle (AAB) | `android-release.yml`, after every release or by hand | `platforms-extra/android/README.md` |
 | Upload key | made once by the owner; kept outside the repository and as GitHub secrets | [checklist](PLATFORMS.md#play-launch-checklist) |
 | App signing key | held by Google (Play App Signing) | [checklist](PLATFORMS.md#play-launch-checklist) |
 | Account, store listing, testers, rating, data safety, privacy policy, rollout | by hand in Play Console | [checklist](PLATFORMS.md#play-launch-checklist): what is done and what is not |
