@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.52.0
+- Solo has two games. Speedy: a new level every 20 seconds (the old game, its best scores stay). Step Up: a new level every 5 rows, the points of a clear times the level, the sill fills row by row. Each has its own best scores and stars. RULES.md says it.
+
 ## 4.51.0
 - In Solo the sill under the window empties until the next level, with the pet of the place at its end. At every new level the pet pops up with the number of the level. New rule line in RULES.md.
 
