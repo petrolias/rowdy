@@ -1,5 +1,5 @@
 {
-  "name": "rowdy",
+  "name": "rowdy-bricks",
   "version": "4.37.1",
   "description": "A falling-block battle for 2 to 4 people on one device, by keyboard or touch. Clear rows and shove your junk next door.",
   "main": "index.js",
@@ -14,15 +14,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/petrolias/rowdy.git"
+    "url": "git+https://github.com/petrolias/rowdy-bricks.git"
   },
   "keywords": [],
   "author": "petroliaschristopher@gmail.com",
   "license": "UNLICENSED",
   "bugs": {
-    "url": "https://github.com/petrolias/rowdy/issues"
+    "url": "https://github.com/petrolias/rowdy-bricks/issues"
   },
-  "homepage": "https://github.com/petrolias/rowdy#readme",
+  "homepage": "https://github.com/petrolias/rowdy-bricks#readme",
   "devDependencies": {
     "esbuild": "^0.28.2",
     "typescript": "^5.9.3"
