@@ -159,7 +159,8 @@
       if (across) slot = 48; else slot = Math.floor(clamp((room - 8) / 3, 0, 56));
       if (slot < least || room < slot) return { cell: 0 };
       // one or two players: the slots give some height to the card above them, never below their least
-      if (card && !across) slot = Math.max(least, Math.min(slot, Math.floor((room - 72) / 3)));
+      var less = Math.max(least, Math.min(slot, Math.floor((room - 72) / 3)));
+      if (card && !across && h - padH - nearH - nearGap - 3 * less - 24 >= 100) slot = less; // only if the card then fits
       pocketH = across ? slot : 3 * slot + 8;
     }
     var parts = {
