@@ -6,7 +6,7 @@
   S.add(function (K) {
     var P = K.P, L = K.L, R = K.R, C = K.C, E = K.E, G = K.G, W = '#FFFFFF';
     var RED = '#E8453C', YEL = '#FFD23F', BLUE = '#3FA7E0', PINK = '#F2709C', LIME = '#8FD65A';
-    var NIGHT = '#2B2238', FLOOR = '#7A4A32', BOX = '#3E3350', STEEL = '#C5CAD6', SKIN = '#F2B98C', HAIR = '#E8453C', DARK = '#5A2338';
+    var NIGHT = '#2B2238', FLOOR = '#7A4A32', BOX = '#3E3350', STEEL = '#C5CAD6', SKIN = '#F2B98C', DARK = '#5A2338';
     var COLS = [RED, YEL, BLUE, PINK, LIME];
 
     function note(x, y, s, col) {
@@ -25,6 +25,7 @@
         P('M-22 -88Q-16 -108 6 -104Q22 -100 22 -88Q4 -98 -8 -92Q-16 -88 -22 -88Z', col, 3);
       else if (hair === 'curly') s = C(-18, -96, 12, col, 3) + C(0, -104, 14, col, 3) + C(18, -96, 12, col, 3) + C(-23, -80, 10, col, 3) + C(23, -80, 10, col, 3) + s +
         C(-9, -99, 8, col) + C(8, -100, 8, col);
+      else if (hair === 'bald') s += L('M-14 -94q6 -8 16 -8', W, 3.5);
       else s += P('M-22 -86Q-26 -104 -10 -102L-8 -114L0 -103L8 -116L12 -102Q28 -102 22 -84Q12 -96 0 -93Q-12 -90 -22 -86Z', col, 3);
       if (shades) s += R(-16, -87, 13, 9, k, 2, 4) + R(3, -87, 13, 9, k, 2, 4) + L('M-3 -84h6', k, 2.5) + L('M-13 -84h4M6 -84h4', W, 2);
       else s += C(-8, -83, 2.8, k) + C(8, -83, 2.8, k);
@@ -35,16 +36,16 @@
         P('M-20 -62Q0 -70 20 -62L18 -26H-18Z', shirt, 3);
     }
     function joe(x, y, s) { // the guitar player, stands on y
-      return G(x, y, s, body(NIGHT, '#3D5A99') + P('M-4 -58l10 2l-6 9h8l-13 15l3 -12h-7Z', YEL, 2) + head('spikes', HAIR, true) +
+      return G(x, y, s, body(NIGHT, '#3D5A99') + P('M-4 -58l10 2l-6 9h8l-13 15l3 -12h-7Z', YEL, 2) + head('bald', null, true) +
         P('M-8 -72q8 11 16 0Z', W, 2.4) + guitar(-2, -40, 0.95, YEL, -18) + C(-17, -40, 6, SKIN, 2.6) + C(27, -52, 6, SKIN, 2.6));
     }
     function bassist(x, y, s) {
-      return G(x, y, s, body(RED, NIGHT) + K.star(0, -50, 9, W) + head('long', '#3B2A22', false) + L('M-7 -73q7 6 14 0', K.ink(), 2.4) +
+      return G(x, y, s, body(RED, NIGHT) + K.star(0, -50, 9, W) + head('curly', '#3B2A22', false) + L('M-7 -73q7 6 14 0', K.ink(), 2.4) +
         guitar(0, -40, 1.1, BLUE, -14) + C(-17, -39, 6, SKIN, 2.6) + C(30, -50, 6, SKIN, 2.6));
     }
     function singer(x, y, s) { // with a microphone on a stand
       var k = K.ink();
-      return G(x, y, s, body(PINK, NIGHT) + head('curly', '#7A3FB0', false) + E(0, -71, 7, 8, DARK, 2.4) +
+      return G(x, y, s, body(PINK, NIGHT) + head('long', '#7A3FB0', false) + E(0, -71, 7, 8, DARK, 2.4) +
         L('M20 -58q18 -2 20 -22', SKIN, 9) + L('M-20 -58Q-34 -56 -22 -44L-4 -50', SKIN, 9) +
         L('M8 0L14 -30L4 -62M14 -30L24 0', STEEL, 3.5) + E(2, -65, 6, 8, STEEL, 2.6) + C(42, -82, 6, SKIN, 2.6) + C(-2, -50, 6, SKIN, 2.6));
     }
