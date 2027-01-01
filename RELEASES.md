@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.39.0 | 2027-01-01 12:51 | v4.39.0 | #273 feat: the Yiayia character is the icon |
 | 4.38.0 | 2027-01-01 12:43 | v4.38.0 | #271 feat: 1983, a new neon arcade place in pixel art |
 | 4.37.2 | 2027-01-01 12:21 | v4.37.2 | #267 chore: the app is called Rowdy Bricks everywhere |
 | 4.37.1 | 2027-01-01 11:33 | v4.37.1 | #264 fix: setup-android without the removed tools package |
