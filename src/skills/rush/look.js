@@ -19,12 +19,20 @@
 
   Looks.add('skill', 'rush', {
     line: 'A rival’s pieces fall much faster.',
-    icon: [['M1.5 7H6M1 12H5M2 17H7', null, 2.2], [D.circ(16.5, 5, 3.6), '#FF8A3D', 1.6],
-      ['M14.5 9.5L12 15L17 17.5L16 22.5M12 15L8 19.5L4.500 19M14 10.500L9.500 10.500M14.500 11L18 13.500L22 12', null, 2.9]],
+    icon: [['M1.500 6H6M1 11H5M1.500 16H6', null, 2.2],
+      ['M12.500 2.500H18.500V8.500H22.500V16H8.500V8.500H12.500Z', '#FF8A3D', 1.8],
+      ['M9.800 10V14.500M13.500 3.800H17', 'none:#FFD3B0', 1.5],
+      ['M12 16L9.500 20.500L6.500 20M18.500 16L20 21.500H23', null, 2.4],
+      [D.circ(14, 9.200, 1.900) + D.circ(19, 9.200, 1.900), '#FFFFFF', 0.9], [D.circ(14.600, 9.400, 0.800) + D.circ(19.600, 9.400, 0.800), D.INK, 0],
+      ['M14.500 12.500Q16.500 15.500 19 12.500Z', D.INK, 0]],
     flat: ['M2.5 3L11.5 12L2.5 21V15L5.5 12L2.5 9Z', 'M12 3L21.5 12L12 21V15L15 12L12 9Z'],
     picture: function (H) {
-      var moving = H.moving, line_ = H.line_, block_ = H.block_, stack = H.stack;
-      return stack + moving('drop', line_('M72 8v10M84 4v12M96 8v10') + block_(2, 74, 24, 11));
+      var moving = H.moving, line_ = H.line_, brick = H.brick, id = H.brickIds, INK = D.INK;
+      return H.street('#FFD47A', '#EFBB55') + H.house(52, 18, 56, 61, '#2F8F74') +
+        brick(id[0], 56, 79, 8, true) + brick(id[3], 88, 79, 8, true) +
+        moving('drop', line_('M72 25v9M81 21v15M90 25v9', INK, 3) + brick(id[2], 65, 55, 10)) +
+        H.doll(0, 3, 40, 50, 'happy') + H.doll(1, 108, 40, 50, 'sad') +
+        line_('M116 38l-5-7M127 34v-9M139 38l5-7', INK, 2.5);
     },
     sounds: {
       rush: function (S) { S.notes('triangle', [440, 587, 740, 988], 0.045, 0.45); }
