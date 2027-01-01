@@ -136,7 +136,7 @@ In Beat the clock a full window puts you out too. In Together, pieces that lock 
 - A game is named by three pictures out of eight. Devices on the same Wi-Fi see it listed; anyone can also tap its three pictures.
 - Each player keeps their own character; if two are the same, the later one gets the next free one.
 - The starter first sees only the three pictures. When friends join, the card says they are connected and **Next** leads to the choice; an arrow top left goes back to the pictures.
-- The starter picks the game (Battle, Beat the clock, Hot potato, Race, Team Speedy, Team Step Up) its numbers and the blocks and taps Start now. Their last place and skills count. Nobody joins a match that has started.
+- The starter picks the game (Battle, Beat the clock, Hot potato, Race, Team Speedy, Team Step Up) its numbers and the blocks; a tap on the card of the game starts the match (the blocks are picked before it; there is no Start button). Their last place and skills count. Nobody joins a match that has started.
 - On a phone or a tablet each device shows its own window big with its buttons and the others small, above the next pieces. With a keyboard all the windows stand side by side, as with people at one screen. Together shows the one shared window.
 - If a device stops matching the starter's, it takes the starter's match by itself.
 - There is no pause. Only the starter can ask for a rematch. A guest who leaves is left out; if the starter leaves, the match ends for all.

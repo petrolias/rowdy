@@ -557,3 +557,13 @@ test('team step up: rows raise the level and multiply the points; team speedy: t
   Game.step(fast, idle);
   assert.strictEqual(fast.over, false);
 });
+
+test('a team match saved before the two team games still counts rows', () => {
+  const Game = createRequire(import.meta.url)('../src/core/engine.js');
+  const saved = Game.createMatch({ mode: 'coop', seed: 3, players: 2 });
+  delete saved.levelByRows;
+  saved.tick = 20 * 60 - 1;
+  Game.step(saved, [{ held: 0, pressed: 0 }, { held: 0, pressed: 0 }]);
+  assert.strictEqual(saved.level, 0);
+  assert.ok(saved.levelByRows > 0);
+});

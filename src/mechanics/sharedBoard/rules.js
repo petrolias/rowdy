@@ -65,11 +65,14 @@ RowdyMechanics.add('sharedBoard', { keys: ['columns', 'rowsPerLevel', 'goalRows'
       field.timer = 0;
       field.clearBy = 0;
       field.hooked = 0;
-      if (N.rowsPerLevel) match.levelByRows = N.rowsPerLevel; // else the engine raises the level with time
+      // a shared window counts rows unless it says time: so a match saved before this goes on as it was
+      if (N.rowsPerLevel) match.levelByRows = N.rowsPerLevel;
+      else match.levelByTime = true;
     },
     lock: onLock,
     tick: function (match, events) {
       var field = match.shared;
+      if (N.rowsPerLevel) match.levelByRows = N.rowsPerLevel; // also for a match saved without it
       unhook(match);
       if (!field.clearRows.length || --field.timer > 0) return;
       var by = match.players[field.clearBy];

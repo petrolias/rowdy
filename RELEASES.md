@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.53.2 | 2027-01-01 23:22 | v4.53.2 | #332 Link Play: a tap on the game card starts the match |
 | 4.53.1 | 2027-01-01 23:12 | v4.53.1 | #328 chore: actions that run on Node.js 24, no more deprecation warnings |
 | 4.53.0 | 2027-01-01 23:08 | v4.53.0 | #327 feat: the shadow only on Easy, and a paintbrush for My blocks |
 | 4.52.1 | 2027-01-01 22:59 | v4.52.1 | #324 Home on a phone: Link Play goes back beside the album |
