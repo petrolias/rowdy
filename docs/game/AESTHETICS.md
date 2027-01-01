@@ -62,6 +62,7 @@ The album has its own page of looks: [the album's design](../../src/modules/albu
 
 ## Music and sound
 - Every tune is ours. 8 to 16 bars, a melody a child can hum, one idea. The scale and the instruments give the place its flavour; never a known song, carol or anthem.
+- The tune of the chosen theme plays on the menus too, from the first tap or key (a browser allows no sound before it).
 - Music stays under the effects. It gets a little quicker with the levels, waits in pause, has its own switch.
 - Effects are short and round: wood, bells, soft thuds. Nothing shrill, no failure buzzers.
 
@@ -107,4 +108,4 @@ At 32px cells: outline 3px; awake eyes two white ovals 9x11 with 4px ink pupils 
 move square 180Hz 25ms gain .15; turn triangle 320->420Hz 50ms; lock sine 140->70Hz 80ms; slam sine 110->45Hz 140ms + 30ms noise; clear(n) triangle 392/494/587/784Hz 60ms each, one note per row; throw bandpass noise 400->1600Hz 250ms; land square 95Hz 90ms lowpass 500; drop three sine thuds 80Hz 60ms apart; out sawtooth 300->70Hz 500ms lowpass 900; tick triangle 440Hz 90ms; go triangle 880Hz 250ms; win triangle 392,523,659,784Hz 110ms each; prank two square notes 330, 262Hz 90ms lowpass 1200; steal triangle 988->1319Hz 80ms twice; boom sine 90->30Hz 450ms + noise lowpass 600 300ms; ready triangle 587Hz 80ms. No music.
 
 ## The card of a player (issue #87)
-The character, level, score and next pieces stand on a white card with an ink outline. Alone, or two side by side, by keyboard, the card stands beside the board (side by side: both in the middle, the level once below them). Three or four: each card is above its board. Face to face: each card also shows the other one's score. Where the screen has no room beside a board, the card stays above it. Alone, the card shows the best score to beat. No flower pots for rounds anywhere.
+The character, level, score and next pieces stand on a white card with an ink outline. Alone, or two side by side, by keyboard, the card stands beside the board (side by side: both in the middle, each with its own level). Three or four: each card is above its board. Face to face: each card also shows the other one's score. Where the screen has no room beside a board, the card stays above it. By touch, one or two players: the column beside the board holds the same card (face, score, level), where it is high enough; the next pieces stand on the other side. Alone, the card shows the best score to beat. No flower pots for rounds anywhere.

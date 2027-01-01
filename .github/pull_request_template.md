@@ -5,6 +5,7 @@ Closes #
 
 
 **How it was checked** (commands and screens, not hopes)
+<!-- Only .json files changed? Start with: JSON only. -->
 
 
 - [ ] `npm test` passes

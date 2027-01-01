@@ -74,10 +74,14 @@ if (wanted('match')) { // getting ready, the match and its music
   await page.locator('[data-act=music]').click(); await page.waitForTimeout(100);
   await page.locator('[data-act=resume]').click(); await page.waitForTimeout(300);
   ok((await tune(page)) && !(await tune(page)).held, 'music on again');
-  await page.evaluate(() => { RowdySound.setMuted(true); });
   await page.keyboard.press('Escape'); await page.waitForTimeout(100);
   await page.locator('[data-act=quit]').click(); await page.locator('[data-act=yes]').click(); await page.waitForTimeout(100);
-  ok((await tune(page)) === null, 'home is quiet');
+  await page.reload(); await page.waitForFunction(() => window.RowdyMusic); await page.mouse.click(5, 5);
+  const home = await tune(page); await page.waitForTimeout(700);
+  const later = await tune(page), theme = await page.evaluate(() => JSON.parse(Object.values(localStorage).find(v => v.includes('"theme"'))).theme);
+  ok(home && later && home.id === theme && later.step > home.step, 'home plays the chosen theme ' + JSON.stringify([home, later, theme]));
+  await page.click('#openSettings'); await page.click('#sheetCard [data-act=sound]'); await page.waitForTimeout(100);
+  ok((await tune(page)) === null, 'sound off: home is quiet');
   ok(await page.evaluate(() => JSON.parse(Object.values(localStorage).find(v => v.includes('"theme"'))).music === true), 'the choice is remembered');
   ok(errs.length === 0, 'no errors ' + errs);
   await ctx.close();

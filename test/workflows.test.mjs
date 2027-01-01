@@ -29,9 +29,9 @@ test('the rollback action pushes nothing and deploys only version tags on main',
   assert.match(text, /wrangler deploy/);
 });
 
-test('the Android release action runs only by hand, builds only the signed bundle, and uploads nothing', () => {
+test('the Android release action runs by hand or after a release, builds only the signed bundle, and uploads nothing', () => {
   const text = read('android-release.yml');
-  assert.match(text, /^on:\n  workflow_dispatch:/m);
+  assert.match(text, /^on:\n  workflow_dispatch:\n  workflow_call:/m);
   assert.doesNotMatch(text, /^  (push|pull_request|schedule):/m);
   assert.match(text, /bundleRelease/);
   assert.doesNotMatch(text, /assemble(Debug|Release)/);
@@ -41,9 +41,16 @@ test('the Android release action runs only by hand, builds only the signed bundl
     'ANDROID_UPLOAD_KEY_ALIAS', 'ANDROID_UPLOAD_KEY_PASSWORD']) {
     assert.match(text, new RegExp(`secrets\\.${secret}\\b`), secret);
   }
-  // the version code input reaches commands only through the environment
-  assert.match(text, /VERSION_CODE: \$\{\{ inputs\.version_code \}\}/);
+  // the version code comes from the version, and an input never reaches a command directly
+  assert.match(text, /tools\/version-code\.mjs/);
   assert.doesNotMatch(text, /run:[^\n]*\$\{\{ inputs\./);
+});
+
+test('a release builds the Android bundle of its own tag', () => {
+  const text = read('check.yml');
+  assert.match(text, /uses: \.\/\.github\/workflows\/android-release\.yml/);
+  assert.match(text, /ref: v\$\{\{ needs\.release\.outputs\.version \}\}/);
+  assert.match(text, /echo "version=\$version" >> "\$GITHUB_OUTPUT"/);
 });
 
 test('only the release robot in check.yml pushes to main, and it never forces', () => {

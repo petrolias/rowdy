@@ -46,8 +46,11 @@
       if (!shown || !parts) return;
       show(mod.nextCanvas, !!parts.next);
       place(mod.head, parts.head);
-      setClass(mod.head, 'panel', !!m.panel);
-      setClass(mod.head, 'shared-level', !!layout.level);
+      // one or two players by touch: the column beside the board holds the same card, where it is high enough
+      m.card = layout.kind === 'touch' && session.mods.length <= 2 && !together() && m.arr !== 'split' && m.arr !== 'under' &&
+        parts.head.h >= 100 && parts.head.w < 140;
+      setClass(mod.head, 'panel', !!m.panel || m.card);
+      setClass(mod.head, 'slimcard', m.card);
       setClass(mod.root, 'with-rival', !!mod.rival && layout.arr === 'facing');
       placePlate(mod, m);
       show(mod.tally, !!parts.tally);
@@ -96,15 +99,6 @@
       placeModule(shared, Object.assign({ arr: 'together', cell: layout.cell }, layout.shared));
       placeScreen(shared, layout.shared.parts, layout.cell, dpr);
     }
-    var chip = $('midLevel');
-    if (!chip) {
-      chip = el('div', '', $('mods'));
-      chip.id = 'midLevel';
-      el('small', '', chip, 'Level ');
-      el('b', '', chip, '1');
-    }
-    show(chip, !!layout.level && shown);
-    if (layout.level) place(chip, layout.level);
     forgetDrawn();
     paintFloor(w, h);
 
@@ -136,10 +130,12 @@
     var h = m.parts.head, n = m.parts.next;
     if (!mod.plate) { mod.plate = el('div', 'plate', mod.root); mod.root.insertBefore(mod.plate, mod.root.firstChild); }
     var beside = n && Math.abs(n.y - h.y) < 8 && Math.min(Math.abs(n.x - h.x - h.w), Math.abs(h.x - n.x - n.w)) < 10;
-    var one = m.panel || beside;
+    var one = m.panel || m.card || beside;
     setClass(mod.root, 'carded', !one);
+    setClass(mod.root, 'next-apart', !!m.card);
     show(mod.plate, !!one);
     if (!one) return;
+    if (m.card) n = h; // the next pieces stand across the board
     var x = Math.min(h.x, n.x), y = Math.min(h.y, n.y);
     var right = Math.max(h.x + h.w, n.x + n.w), low = Math.max(h.y + h.h, n.y + n.h);
     var pad = m.panel ? 4 : 0;

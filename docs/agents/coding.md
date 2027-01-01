@@ -33,13 +33,25 @@
 - Plain JavaScript, no framework, no runtime dependency. One page is built from `src/files.mjs`.
 - `core`, `skills`, `mechanics` and `balance` never touch the page, the clock or `Math.random`.
 - Files stay under 420 lines. A file starts with one sentence saying what it is for.
-- Do not add an option, setting or word that nobody asked for.
+- Do not add a feature, option or word that nobody asked for. What a feature does have (numbers, sizes, order, lists, times, on or off) goes in JSON, not in code (below).
 - Fix the cause, not the test. Never weaken a check to get a green result.
 
 - Which screen is up, paused and the question asked are written only by `src/ui/base/state.js`; call its helpers.
 - A new screen file gets its line in the `page` list of `src/files.mjs`. It uses no name of a file that loads after it, and nothing is added to `tools/backward.json`.
 - A new global name gets a line in `tools/globals.d.ts`.
 - The screens reach the drawings only through `RowdyArt`.
+
+## Settings in JSON
+- The owner wants to change the app by editing JSON. When you build or change something, what he may want to tune is in a JSON file beside that part, with a README line for every key ([the files there are](../tech/ARCHITECTURE.md#settings-in-json)). The code reads it and writes none of those values itself.
+- A value written in code that he asks to change moves to JSON in the same change.
+
+## Modular: many features at once, no conflicts
+Several branches are built side by side. Build so that two of them rarely touch the same lines.
+- A new feature lives in its own folder, with its own code, `words.json`, settings JSON, styles and test file. Shared code learns of it by as little as one line, or finds it by itself.
+- In a file that many branches change (`src/files.mjs`, `tools/globals.d.ts`, `balance.json` and its README, `src/lang/`, `RULES.md`, `FEATURES.md`), change only your own lines, beside their neighbours. Never reorder, reformat or rename the rest on the way.
+- Before you start, look at the open pull requests. If one changes the same files, tell the owner and say which should merge first.
+- Take `main` into your branch often, and again before the pull request.
+- A shared file that keeps giving conflicts is split by subject: that is a structural change, so ask first.
 
 ## Folders, templates, numbers
 - One subject, one folder: characters, themes, skills, mechanics, languages, platforms, screens.

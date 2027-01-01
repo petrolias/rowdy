@@ -2,6 +2,18 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.49.2
+- Nothing in the game. The Android bundle now has the same version as the game and is built after every release.
+
+## 4.49.1
+- The tune of the chosen theme now plays on the first page and the menus, starting with the first tap or key. Choosing another theme changes it. The music and sound switches still silence it. (AESTHETICS.md, "Music and sound", says so now; before, choosing a theme played a short taste only.).
+
+## 4.49.0
+- With one or two players, the score card looks the same on a computer and on a phone: face, score and level. On a computer with two players each card shows its own level. The score is no longer cut off on a phone with one player.
+
+## 4.48.5
+- Nothing. Documents and rules for agents only.
+
 ## 4.48.4
 - In the sticker album, a tap on a sticker still to be won opens a card that says how to win it, how many games are left and the bar. No text is added under the sticker any more.
 

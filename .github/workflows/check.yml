@@ -171,6 +171,8 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
+    outputs:
+      version: ${{ steps.raise.outputs.version }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -217,6 +219,7 @@ jobs:
             git push origin "refs/tags/$tag"
           fi
       - name: Raise the version, write the changelog, commit and tag
+        id: raise
         if: steps.plan.outputs.release == 'true'
         env:
           NUMBER: ${{ steps.plan.outputs.number }}
@@ -239,4 +242,14 @@ jobs:
           git commit -m "release: version $version" -m "Release-PR: #$NUMBER"
           git tag "v$version"
           git push --atomic origin HEAD:main "refs/tags/v$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Version $version is on main with tag v$version."
+
+  # A new version: build its signed Android bundle too (android-release.yml).
+  bundle:
+    needs: release
+    if: ${{ !cancelled() && needs.release.outputs.version != '' }}
+    uses: ./.github/workflows/android-release.yml
+    with:
+      ref: v${{ needs.release.outputs.version }}
+    secrets: inherit

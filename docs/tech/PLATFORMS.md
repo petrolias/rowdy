@@ -46,7 +46,7 @@ Sources: <https://docs.crazygames.com/requirements/gameplay/>, <https://docs.cra
 Status: a debug APK is built by the `android-apk` workflow, and the signed release bundle (AAB) for Google Play by the `android-release` workflow; neither is tested on a phone yet. The Android app is a Capacitor shell: `node build.mjs` makes `build/index.html`, and `cap sync` puts that page inside the app. The game works without internet for one phone. A new version of the game needs a new APK or bundle. The project lives in `platforms-extra/android/`; the Android project itself is made fresh in each workflow run and is never committed.
 The relay for "together" (phones on one Wi-Fi) is still the Cloudflare Worker. In the app, `src/friends/link.js` names it (`APP_RELAY`), and the guard in `tools/guard.mjs` allows only that name.
 
-To build the APK and try it on a phone, follow the owner's steps in `platforms-extra/android/README.md`. The APK is debug-signed. The bundle is signed with the owner's Play upload key, which the workflow reads from GitHub secrets through `platforms-extra/android/release.init.gradle`; that file also stamps the version name (from `package.json`) and the version code (typed when the workflow is run).
+To build the APK and try it on a phone, follow the owner's steps in `platforms-extra/android/README.md`. The APK is debug-signed. The bundle is signed with the owner's Play upload key, which the workflow reads from GitHub secrets through `platforms-extra/android/release.init.gradle`; that file also stamps the version name (from `package.json`) and the version code (made from that version by `tools/version-code.mjs`). The bundle is built after every release, once the signing secrets are set.
 
 The app holds the page inside the APK, so it needs no offline copy of its own; the web page gets one from `src/offline/` (issue #129). The store rules are below.
 
@@ -84,8 +84,8 @@ Marks: **[x]** checked by an agent in the repo, **[ ]** not yet, **(owner)** onl
 - [ ] (owner) Upload key created, copied in two places, and stored as GitHub secrets (never in the repo). Make it once, on a computer with a JDK, and keep the file and both passwords in a password manager and one more place:
   `keytool -genkeypair -v -keystore rowdy-upload.jks -alias rowdy-upload -keyalg RSA -keysize 2048 -validity 10000`
   Then in the repository, Settings, Secrets and variables, Actions, set `ANDROID_UPLOAD_KEYSTORE_BASE64` (the file as base64: `base64 -w0 rowdy-upload.jks`), `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS` (`rowdy-upload`) and `ANDROID_UPLOAD_KEY_PASSWORD`. In Play Console, keep Play App Signing on: Google holds the app signing key, this key only uploads.
-- [ ] Release signing key set in the Capacitor build (AAB), and the app's `versionCode` raised for each upload. Ready in the repo: the `android-release` workflow and `platforms-extra/android/release.init.gradle`. Check this after the first green run with the real key.
-- [ ] AAB builds in CI, with a `versionCode` higher than the last upload. The version code is typed when the workflow is run; Play refuses a code that was uploaded before, even to a test track.
+- [ ] Release signing key set in the Capacitor build (AAB), and the app's `versionCode` raised for each upload (it follows the version). Ready in the repo: the `android-release` workflow and `platforms-extra/android/release.init.gradle`. Check this after the first green run with the real key.
+- [ ] AAB builds in CI, with a `versionCode` higher than the last upload. The version code follows the version; Play refuses a code that was uploaded before, even to a test track.
 - [ ] Closed test running with 12 or more testers opted in, for 14 days before production access is requested. Testers are (owner).
 - [ ] Pre-launch report: no crashes or security warnings.
 - [ ] Tested by hand on two or three phones of different sizes, one low-end, using the rules in [TESTING.md](TESTING.md).

@@ -22,7 +22,7 @@ To change the icon, replace all of these, the `res/mipmap-*` sizes, the backgrou
 ## Publish on Google Play
 Google Play takes a signed bundle (AAB), not the debug APK.
 1. Once: make the upload key and set the four GitHub secrets, as written in the [Play launch checklist](../../docs/tech/PLATFORMS.md#play-launch-checklist) (issue #128). The key file and its passwords never go in this repository.
-2. On GitHub: Actions, `android-release`, Run workflow, on `main`. Type a version code higher than every earlier Play upload; the first upload is `1`.
-3. When the run is green, download `rowdy-release-aab` from the run's Artifacts.
+2. GitHub builds the bundle by itself after every release. To build one by hand: Actions, `android-release`, Run workflow, on `main`. The version code comes from the version (4.49.0 is 4049000).
+3. When the run is green, download `rowdy-release-aab` from the run's Artifacts (after a merge, it is in the `check` run).
 4. In Play Console, upload that AAB to the closed test, or later to production, by hand. Nothing uploads it for you.
 The rest of the launch steps, and which are yours, are in the checklist.

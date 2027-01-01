@@ -51,9 +51,6 @@
       mod.score.textContent = score;
     }
     var faster = session.fasterUntil > ui.clock;
-    // one level for all sits between the boards, when there is room; a level of one's own stays on the card
-    var between = !!layout.level && !pl.goal;
-    if (mod.head.classList.contains('shared-level') !== between) { setClass(mod.head, 'shared-level', between); refit = true; }
     // a player with a level of their own shows it with the level to reach
     var shown = pl.goal ? pl.level + '/' + pl.goal : String((m.level || 0) + 1);
     var level = shown + (faster ? '!' : '');
@@ -135,11 +132,6 @@
       view = Object.assign({}, m, { players: m.players.map(function (pl) { return Object.assign({}, pl, { piece: null }); }) });
     }
     session.mods.forEach(renderHud);
-    var level = $('midLevel');
-    if (level) {
-      show(level, !!layout.level && !m.players[0].goal);
-      setText(level.querySelector('b'), String((m.level || 0) + 1));
-    }
     session.screens.forEach(function (mod) {
       renderOver(mod);
       var field = m.shared || m.players[mod.p];

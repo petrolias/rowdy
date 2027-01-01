@@ -24,9 +24,9 @@
     view.step = step;
     view.tab = null;
     view.key = '';
-    if (Music && step < 0) Music.stop();
     if (step < 0) restartHome();
     renderSetup();
+    renderMusic();
     $('setup').scrollTop = 0;
     // the place chosen last time is on screen, however long the list
     var place = step === 1 && $('step').querySelector('.pick[data-place][aria-pressed=true]');

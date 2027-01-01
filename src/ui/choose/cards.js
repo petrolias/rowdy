@@ -174,7 +174,7 @@
     saveSettings();
     applyLook();
     parade(id);
-    tasteMusic(currentPlace());
+    renderMusic();
     renderSetup();
   }
 

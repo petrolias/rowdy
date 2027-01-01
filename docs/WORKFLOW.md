@@ -37,7 +37,7 @@ gitGraph
 3. **Build** from `main`. Bugs get a test that fails first. Big stories are split.
 4. **Check** with [TESTING.md](tech/TESTING.md).
 5. **Pull request** to `main` that says `Closes #<issue>`: what changes for the player, how it was checked, what is doubtful. A title that starts with `feat:` means a new feature for the player and raises the middle version number; any other title raises the last one. "What changes for the player" becomes the `CHANGELOG.md` entry, so write it for the player.
-6. **Merge** when the list below is met. Check that the issue is closed.
+6. **Merge** when the list below is met. An agent offers the choice ([AGENTS.md](../AGENTS.md)); choosing a merge is the owner saying it may go live. Check that the issue is closed.
 
 ## Helpers
 Only for a large story that splits into parts that do not share files. Each gets the goal, the files, the rules and a cap on its report; one folder, one owner:
@@ -60,7 +60,7 @@ All of these, checked by `.github/workflows/check.yml` unless marked *(person)*:
 2. **On GitHub**: the `check` workflow runs on every pull request and on `main`. The screen tests run on the pull request, in four parts on four machines. After the merge `main` tests again only if its files differ from the ones that passed on the pull request (for example `main` moved in between). A draft runs only the quick `check`: the screen tests start when it is marked ready for review.
 3. **On Cloudflare**: the build runs the guard and the rule tests first. If they fail, nothing goes live.
 
-GitHub rulesets and branch protection are not enforced on this private repository on the free plan (checked 2026-12-28: GitHub asks for a Team or Enterprise organization account, or a public repository). So the no-force-push, no-delete rule for `main` above is a rule for people and agents, not a GitHub block. If the plan ever allows it, add a ruleset for `main` with only restrict deletions and block force pushes — no required pull request, because the release robot commits the version directly to `main`.
+GitHub blocks a force push and a delete of `main` with the ruleset `Protect main` ([INFRASTRUCTURE](tech/INFRASTRUCTURE.md#github)). It does not ask for a pull request, because the release robot commits the version directly to `main`; "nobody commits to `main`" stays a rule for people and agents.
 
 ## Versions
 `MAJOR.MINOR.PATCH` in `package.json`, shown at the bottom of the home page. Nobody changes the version or `CHANGELOG.md` by hand, with one exception: a different game (a new major) is set by hand in its pull request, with its changelog entry, and the robot only tags it.
@@ -71,6 +71,7 @@ After a pull request is merged and the checks on `main` are green (or its files 
 2. It writes the `CHANGELOG.md` entry from the pull request's "What changes for the player", and a row in `RELEASES.md` with the version, the date and time (UTC) and the pull request (`tools/release.mjs`).
 3. It commits `package.json`, `package-lock.json`, `CHANGELOG.md` and `RELEASES.md` to `main` — the one exception to "nobody commits to `main`" — and tags it `v<version>`. Two merges close together wait for each other in a queue; neither is dropped.
 4. Cloudflare builds that commit, and the new version is live. Production builds watch only `package.json` (see [deploy.md](agents/deploy.md)), so the merge commit itself is not built and each merge is built once. If the robot fails, nothing new is published and the old version stays live: fix it and run the job again.
+5. The same run then builds the signed Android bundle of the new version ([deploy.md](agents/deploy.md#android-release-bundle-for-google-play-after-128)).
 
 ## Learning from corrections
 If the owner has to say something twice, it becomes a rule: in `tools/guard.mjs` when a machine can check it, otherwise one line in `AGENTS.md` or `docs/agents/`. Remove rules that no longer apply.

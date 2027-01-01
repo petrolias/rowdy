@@ -148,7 +148,7 @@
     settings.muted = !settings.muted;
     Sound.setMuted(settings.muted);
     if (!settings.muted) { Sound.unlock(); Sound.play('ready'); }
-    if (session) renderMusic(); else if (settings.muted && Music) Music.stop();
+    renderMusic();
     saveSettings();
     renderTools();
   }

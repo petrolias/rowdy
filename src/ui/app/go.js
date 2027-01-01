@@ -24,6 +24,7 @@
       navigator.serviceWorker.register('sw.js').catch(function () { /* the game works without it */ });
     }
     restore(data);
+    renderMusic(); // the menus have the tune of the chosen theme, from the first tap on
     window.requestAnimationFrame(frame);
   }
 
