@@ -74,7 +74,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.click('#back'); await page.click('#back');
   await page.click('[data-players="3"]'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
   ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, tag + ' Together with three');
-  ok(await page.locator('[data-blocks]').count() === 2 && await page.locator('[data-blocks=rowdy]').getAttribute('aria-pressed') === 'true', tag + ' two kinds of blocks, Rowdy marked');
+  ok(await page.locator('[data-blocks]').count() === 3 && await page.locator('[data-blocks=rowdy]').getAttribute('aria-pressed') === 'true', tag + ' two kinds of blocks and a new set, Rowdy marked');
   ok(await page.locator('.blocksask').textContent() === 'Which blocks?', tag + ' the blocks have a title');
   await choose(page, 'game', 'coop', 'click'); await choose(page, 'blocks', 'rowdy', 'click'); await page.click('#start');
   const s = await state(page);
@@ -168,7 +168,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   ok(await page.locator('[data-game=clock]').getAttribute('aria-pressed') === 'true', 'an old game becomes the first one, Beat the clock');
   await page.click('#back'); await page.click('#back'); await page.click('#back');
   await page.click('#openSettings'); await looksRight(page, 'settings');
-  ok((await page.locator('#sheetCard .tile').evaluateAll(all => all.map(e => e.dataset.act))).join() === 'sound,music,ghost,controls,languages', 'the five choices of the menu');
+  ok((await page.locator('#sheetCard .tile').evaluateAll(all => all.map(e => e.dataset.act))).join() === 'sound,music,ghost,sets,controls,languages', 'the six choices of the menu');
   for (const act of ['music', 'ghost', 'sound']) await page.click(`#sheetCard [data-act=${act}]`);
   await page.click('#sheetCard [data-act=controls]'); await looksRight(page, 'controls');
   for (const sel of ['[data-kind=touch]', '[data-arr=grid]']) await page.click(`#sheetCard ${sel}`);

@@ -40,7 +40,8 @@ export async function choose(page, what, id, how = 'click') {
   await card.waitFor({ state: 'attached' });
   const next = page.locator(`.${what === 'game' ? 'games' : what}-carousel .arrow.next`);
   for (let i = 0; i < 12 && await next.count() && await card.getAttribute('aria-pressed') !== 'true'; i++) await next.first()[how]();
-  await card[how]();
+  // the chosen kind of blocks is left alone: a second tap opens what is inside it
+  if (what !== 'blocks' || await card.getAttribute('aria-pressed') !== 'true') await card[how]();
 }
 // walks the cards from Home as far as the choices given: { players, place, game, blocks }. With blocks, Start is pressed
 // and the match opens

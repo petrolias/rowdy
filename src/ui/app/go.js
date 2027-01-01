@@ -4,6 +4,7 @@
 
   function start(data) {
     loadSettings();
+    ownFromAddress();
     if (!chosen.kind) {
       settings.kind = window.matchMedia && window.matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys';
     }

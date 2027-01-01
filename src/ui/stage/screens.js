@@ -5,7 +5,7 @@
   // the short rule of the ready window; a mode may say it differently for a block set
   function gameRule(s) {
     var rule = gameOf(s.mode).shortRule;
-    return typeof rule === 'function' ? rule(blockSet(s.blocks)) : rule;
+    return typeof rule === 'function' ? rule(Engine.setOf(s.blocks)) : rule;
   }
 
   // what the end of a game says: a team that reaches its goal, a winner, or nobody
