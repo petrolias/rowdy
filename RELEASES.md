@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.44.0 | 2027-01-01 13:36 | v4.44.0 | #285 feat: Painter, a new studio with Bob |
 | 4.43.0 | 2027-01-01 13:32 | v4.43.0 | #284 feat: Sushi bar, a new place |
 | 4.42.0 | 2027-01-01 13:28 | v4.42.0 | #283 feat: Pizza, a new place with Special |
 | 4.41.0 | 2027-01-01 13:24 | v4.41.0 | #282 feat: Lambs, a new meadow with a wolf far away |
