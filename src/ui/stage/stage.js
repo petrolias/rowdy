@@ -341,6 +341,7 @@
     show($('setup'), true);
     uiClosed();
     renderSetup();
+    renderMusic();
     $(wayButton()).focus({ preventScroll: true });
   }
 
