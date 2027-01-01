@@ -12,6 +12,7 @@
 - `E.PIECES`: `[{ id, name, shape: ['X..','XXX','...'], plain }]`, ids 1..16: 1 bar, 2 square, 3 step, 4 corner J, 5 corner L, 6 zigzag S, 7 zigzag Z, 8 mat, 9 shelf, 10 bath, 11 sofa, 12 broom, 13 stair S, 14 stair Z, 15 pair S, 16 pair Z (1, 6 and 7 are dealt by no set). `plain` is true for the blocks of the first set. The list comes from `src/blocks/blocks.json`: the id is the position of the key. `E.cellsOf(id, rot)`; `E.eyeCell(id)` is the index in that list of the cell that wears the face.
 - `E.SKILLS`: `[{ id, name, target: 'self'|'rival'|'guard', games, bot, wobble }]` (the last two are for the computer). `E.GAMES`: `[{ id, name, players, stars, board, mechanics, skills: { set: [ids] }, choices: [{ key, mechanic, pick, first }] }]`, what the screens ask instead of naming a game. `E.MODES`: the ids of `gameTypes`, in order: `['battle','clock','potato','race','coop','solo']`.
 - `E.BLOCK_SETS`: `[{ id, name, potatoTo: 'next'|'anyone', blocks: [piece ids in bag order] }]`. `E.setId(value)` turns any saved value into an id.
+- Own set: `createMatch({ blocks: 'own', own: { blocks } })` keeps it in `match.own`; `E.useOwn(set)` makes it the set `own` (codes from 26), `E.setOf(id)` is a set as `BLOCK_SETS` lists one, `E.READY` the block names a set may take.
 - `E.upgrade(match)`: a match saved by an older version, changed in place; call it before playing one on.
 - Board codes `E.CELL`: `0` empty, `1..16` piece id, `SOLID: 20` (risen floor), `JUNK: 21` + sender's seat (21..24), `BLAST: 25` (what a blast drops).
 

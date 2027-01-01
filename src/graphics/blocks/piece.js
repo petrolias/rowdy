@@ -33,6 +33,7 @@
   // the arrays are filled in place: art.js holds them
   function paintColors() {
     for (var i = 1; i < LOOKS.length; i++) {
+      if (!LOOKS[i]) continue;
       PC[i] = TURNS[shade] ? turnHue(LOOKS[i].color, TURNS[shade]) : LOOKS[i].color;
       PL[i] = mix(PC[i], WHITE, 0.4);
       PD[i] = mix(PC[i], '#000000', 0.28);
@@ -55,11 +56,18 @@
     return w > 1 && h > 1 && xs.length === w * h;
   }
 
-  for (var i = 1; i < LOOKS.length; i++) {
+  function dress(i) {
     EYE[i] = LOOKS[i].eyes === 'ink' ? INK : WHITE;
     FILLED[i] = filled(LOOKS[i].shape);
   }
+  for (var i = 1; i < LOOKS.length; i++) dress(i);
   paintColors();
+  // a block of a player's own set takes its look under its code
+  Gfx.define = function (code, look) {
+    LOOKS[code] = look;
+    dress(code);
+    paintColors();
+  };
 
   function canvas(w, h) {
     var c = document.createElement('canvas');

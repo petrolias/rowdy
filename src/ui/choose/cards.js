@@ -7,7 +7,7 @@
   function renderCard() {
     var step = view.step, box = $('step');
     var key = [step, view.tab, settings.players, settings.solo, settings.cast.join(), settings.easy.join(), settings.cpu, settings.theme,
-      settings.mode, settings.blocks, JSON.stringify(settings.choices), settings.kind, window.innerWidth, window.innerHeight, Lang.current()].join('|');
+      settings.mode, settings.blocks, newSetAt, JSON.stringify(settings.own), JSON.stringify(settings.choices), settings.kind, window.innerWidth, window.innerHeight, Lang.current()].join('|');
     if (view.key === key) return;
     view.key = key;
     // keep the finger's place when the card is drawn again
@@ -315,7 +315,7 @@
       // the numbers a game lets the players pick stand on its own card
       var add = m.choices.length ? function (panel) { choiceBars(panel, m.choices, redraw); } : null;
       // the skills this game can hand out with the chosen blocks
-      var allowed = SKILLS.filter(function (s) { return (m.skills[settings.blocks] || []).indexOf(s.id) >= 0; });
+      var allowed = SKILLS.filter(function (s) { return (m.skills[Engine.skillSet(settings.blocks)] || []).indexOf(s.id) >= 0; });
       var under = allowed.map(function (s) { return '<span role="img" aria-label="' + Lang.tr(s.name) + '">' + Art.skill(s.id, 30) + '</span>'; }).join('');
       return { id: m.id, under: under, picture: gamePicture(m.id), label: m.name, noWord: m.alone, add: add }; // the card of the game alone shows its picture only
     }), now,
@@ -323,13 +323,7 @@
       function (id) { Sound.play('tick'); settings.mode = id; saveSettings(); redraw(); },
       function (id) { Sound.play('tick'); chosen(id); });
     el('h3', 'blocksask', box, 'Which blocks?');
-    function blocks(id) {
-      Sound.play('tick');
-      settings.blocks = id;
-      saveSettings();
-      redraw();
-    }
-    choiceCards(box, 'blocks', 'blockpicks', 'data-blocks', Engine.BLOCK_SETS.map(function (set) { return { id: set.id, picture: blocksPicture(set.id), label: set.name }; }), settings.blocks, blocks, blocks);
+    whichBlocks(box, redraw);
   }
 
   // one game or many, it is the same card

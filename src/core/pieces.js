@@ -24,28 +24,34 @@
 
   function add(K) {
     // ROTATIONS[type-1][rot] = [[dx,dy],...]. Cell i is the same physical cell in every rotation.
-    var ROTATIONS = K.game.shapes.map(function (rows) {
-      var size = rows.length, base = [];
+    var ROTATIONS = [], SIZE = [];
+    K.FACE_CELL = [];
+
+    // the shape of a board code: its turns, its size and the cell of its face ('E'; without one, the best-connected cell)
+    K.define = function (code, rows) {
+      var size = rows.length, base = [], marked = -1;
       rows.forEach(function (row, y) {
-        for (var x = 0; x < size; x++) if (row[x] === 'X' || row[x] === 'E') base.push([x, y]);
+        for (var x = 0; x < size; x++) {
+          if (row[x] === 'E') marked = base.length;
+          if (row[x] === 'X' || row[x] === 'E') base.push([x, y]);
+        }
       });
       var all = [base];
       for (var r = 1; r < 4; r++) all.push(all[r - 1].map(function (c) { return [size - 1 - c[1], c[0]]; }));
-      return all;
-    });
-
-    // The face sits on the 'E' cell; a shape without one wears it on the best-connected cell (first one on a tie).
-    K.FACE_CELL = ROTATIONS.map(function (all, type) {
-      var cells = all[0], best = 0, bestCount = -1;
-      var marked = K.game.shapes[type].join('').replace(/\./g, '').indexOf('E');
-      if (marked >= 0) return marked;
-      cells.forEach(function (a, i) {
-        var n = 0;
-        cells.forEach(function (b) { if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === 1) n++; });
-        if (n > bestCount) { bestCount = n; best = i; }
-      });
-      return best;
-    });
+      if (marked < 0) {
+        var bestCount = -1;
+        base.forEach(function (a, i) {
+          var n = 0;
+          base.forEach(function (b) { if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === 1) n++; });
+          if (n > bestCount) { bestCount = n; marked = i; }
+        });
+      }
+      ROTATIONS[code - 1] = all;
+      SIZE[code - 1] = size;
+      K.FACE_CELL[code - 1] = marked;
+    };
+    K.game.shapes.forEach(function (rows, i) { K.define(i + 1, rows); });
+    K.sizeOf = function (code) { return SIZE[code - 1]; };
 
     K.KICKS = KICKS;
     K.cellsRef = function (type, rot) { return ROTATIONS[type - 1][((rot % 4) + 4) % 4]; };

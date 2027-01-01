@@ -21,6 +21,7 @@
       if (s.keys) s.keys = Input.cleanSets(s.keys);
       if (!validMatch(data.match, s.players) || !Array.isArray(data.wins) || data.wins.length !== s.players) return;
       Engine.hash(data.match);
+      if (data.match.own) ownUse(data.match.own);
       s.blocks = Engine.setId(s.blocks);
       openStage(copy(s));
       session.wins = data.wins.map(function (n) { return n | 0; });

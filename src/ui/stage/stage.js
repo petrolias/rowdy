@@ -14,7 +14,7 @@
     var s = session.settings, players = [];
     for (var i = 0; i < s.players; i++) players.push({ easy: s.easy[i] && !(s.solo && i === 1) }); // the computer has levels of its own
     return Engine.createMatch({
-      mode: s.mode, blocks: s.blocks, choices: s.choices, players: players, seed: net ? net.seed : newSeed(), skills: skillsOn(s),
+      mode: s.mode, blocks: s.blocks, own: s.own, choices: s.choices, players: players, seed: net ? net.seed : newSeed(), skills: skillsOn(s),
       handling: s.handling || (s.kind === 'touch' ? { das: 12, arr: 3 } : { das: 10, arr: 2 })
     });
   }
@@ -241,6 +241,7 @@
   }
 
   function openStage(s) {
+    if (s.own) ownUse(s.own);
     closeStage();
     session = {
       settings: s, input: null, wins: [], scores: [], mods: [], screens: [], cols: COLS, keyUse: [], tap: [], match: null, flights: [], ready: [], skits: Math.floor(Math.random() * 4), skitUntil: 0, lastHit: {}, brain: {}, round: 0, place: null,
