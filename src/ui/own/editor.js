@@ -44,10 +44,10 @@
     }
     function grid(title, blocks, extra) {
       el('h3', 'sr', card, title);
-      var box = el('div', 'blockbtns', card);
+      var box = el('div', 'blockbtns four', card);
       blocks.forEach(function (block) {
         var b = button('btn blockbtn', box);
-        b.innerHTML = blockPicture(block, 16);
+        b.innerHTML = blockPicture(block, 12);
         ariaLabel(b, typeof block === 'string' ? 'The game\'s blocks' : 'My blocks');
         if (!draft) { b.disabled = true; return; }
         b.setAttribute('aria-pressed', String(has(block)));
@@ -68,10 +68,13 @@
       else page(nameOf(open.def, open.place), null, true);
       grid('The game\'s blocks', Engine.READY);
       grid('My blocks', drawn, function (box) {
-        var add = button('btn blockbtn newblock', box);
-        add.textContent = '+';
-        ariaLabel(add, 'New block');
-        add.addEventListener('click', function () { Sound.play('tick'); piece(); });
+        // an empty square for every block the player can still draw: a tap on one draws it there
+        for (var k = drawn.length; k < Own.MINE; k++) {
+          var add = button('btn blockbtn newblock empty', box);
+          add.textContent = '+';
+          ariaLabel(add, 'New block');
+          add.addEventListener('click', function () { Sound.play('tick'); piece(); });
+        }
       });
       var foot = el('div', 'setsfoot', card), fine = Own.set(draft, Engine.READY);
       el('span', 'ncount', foot).textContent = draft.blocks.length + ' / ' + Own.MOST;

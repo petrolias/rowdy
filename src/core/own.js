@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var SIZES = [2, 3, 5], GRID = 5, FEWEST = 3, MOST = 12;
+  var SIZES = [2, 3, 5], GRID = 5, FEWEST = 3, MOST = 12, MINE = 10;
   var MOUTHS = ['smile', 'frown'], SLEEPS = ['o', 'flat', 'wave', 'frown', 'smile'];
 
   // what a set is called: one of these, kept as its place in the list, so every language reads its own
@@ -76,7 +76,7 @@
     try { return text && text.length < 4000 ? set(JSON.parse(atob(text.replace(/-/g, '+').replace(/_/g, '/'))), ready) : null; } catch (e) { return null; }
   }
 
-  var RowdyOwn = { SIZES: SIZES, GRID: GRID, FEWEST: FEWEST, MOST: MOST, MOUTHS: MOUTHS, NAMES: NAMES, piece: piece, set: set, encode: encode, decode: decode };
+  var RowdyOwn = { SIZES: SIZES, GRID: GRID, FEWEST: FEWEST, MOST: MOST, MINE: MINE, MOUTHS: MOUTHS, NAMES: NAMES, piece: piece, set: set, encode: encode, decode: decode };
   globalThis.RowdyOwn = RowdyOwn;
   if (typeof module !== 'undefined' && module.exports) module.exports = RowdyOwn;
 })();
