@@ -12,5 +12,8 @@ The web game updates by itself after a merge. **The app does not**: it changes o
 
 A pull request that needs something special for the app says so under "Still doubtful".
 
+## The icon
+Yiayia's face, the same as the web page icon and the Play listing. The source picture is `assets/icon.png` (1024x1024); `res/` holds the sizes Android needs, and the workflows copy `res/` into the generated Android project. To change the icon, replace `assets/icon.png`, regenerate the `res/mipmap-*` sizes from it, and check the result on a phone.
+
 ## Publish on Google Play
 Not possible yet: the workflow builds only a debug APK. The steps, and which are yours, are in the [Play launch checklist](../../docs/tech/PLATFORMS.md#play-launch-checklist) (issue #128).
