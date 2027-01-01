@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.37.1
+- Nothing in the game; the Android builds work again.
+
 ## 4.37.0
 - Yiayia is now the face of the game in the browser tab and on the phone home screen.
 
