@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.39.1
+- Nothing. The workflow that builds the Google Play bundle can be read again.
+
 ## 4.39.0
 - The icon of the game is now Yiayia as she is drawn in the game, happy: browser tab, phone home screen and Android app. The painted picture is gone.
 
