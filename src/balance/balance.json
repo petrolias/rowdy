@@ -47,7 +47,7 @@
   "blockSets": {
     "bricks": {
       "name": "Bricks",
-      "blocks": ["mat", "square", "step", "corner_j", "corner_l", "shelf", "pair_s", "pair_z"],
+      "blocks": ["mat", "square", "step", "corner_j", "corner_l", "shelf"],
       "potatoTo": "next"  // the hot potato flies to the next rival
     },
     "rowdy": {

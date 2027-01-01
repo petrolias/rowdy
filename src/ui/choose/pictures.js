@@ -23,9 +23,13 @@
   function blocksPicture(id) {
     var plain = Engine.BLOCK_SETS[0].blocks, codes = blockSet(id).blocks;
     var own = codes.filter(function (code) { return plain.indexOf(code) < 0; });
-    var dpr = window.devicePixelRatio || 1, S = Math.round(13 * dpr), gap = Math.round(S / 2);
-    var shapes = (own.length ? own : codes).slice(0, 3).map(function (code) {
-      var type = Engine.PIECES[code - 1].id, cells = Engine.cellsOf(type, 0);
+    return shapesPicture((own.length ? own : codes).slice(0, 3), 13);
+  }
+  // blocks side by side, by their board codes, each cell `css` wide
+  function shapesPicture(codes, css) {
+    var dpr = window.devicePixelRatio || 1, S = Math.round(css * dpr), gap = Math.round(S / 2);
+    var shapes = codes.map(function (code) {
+      var type = code, cells = Engine.cellsOf(type, 0);
       var x = Math.min.apply(null, cells.map(function (c) { return c[0]; })), y = Math.min.apply(null, cells.map(function (c) { return c[1]; }));
       cells = cells.map(function (c) { return [c[0] - x, c[1] - y]; });
       return { code: code, cells: cells, eye: Engine.eyeCell(type),

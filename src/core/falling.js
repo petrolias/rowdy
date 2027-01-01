@@ -295,7 +295,7 @@
     function spawn(match, player, events) {
       var m = player.motion, field = fieldOf(match, player);
       var type = player.next[0]; // only taken from the sequence once it actually fits
-      var size = K.game.shapes[type - 1].length;
+      var size = K.sizeOf(type);
       var part = match.shared ? Math.floor(field.cols / match.players.length) : W;
       var x = (match.shared ? player.id * part : 0) + Math.floor((part - size) / 2);
       var y = 3 - K.bottomRow(type, 0, 0);

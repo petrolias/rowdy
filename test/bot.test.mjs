@@ -23,7 +23,7 @@ test('the pieces: 9 wide, what the file lists, and the simple set', () => {
   assert.deepStrictEqual([E.W, E.H - E.HIDDEN], [9, 17]);
   assert.deepStrictEqual(E.PIECES.map(p => p.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
   assert.deepStrictEqual(E.PIECES.map(p => E.cellsOf(p.id, 0).length), [4, 4, 4, 4, 4, 4, 4, 3, 3, 5, 5, 5, 5, 5, 2, 2]);
-  assert.deepStrictEqual(E.PIECES.filter(p => p.plain).map(p => p.id), [2, 3, 4, 5, 8, 9, 15, 16]);
+  assert.deepStrictEqual(E.PIECES.filter(p => p.plain).map(p => p.id), [2, 3, 4, 5, 8, 9]);
 });
 const order = Bot.LEVELS, show = process.env.SHOW;
 for (const mode of E.MODES) for (const blocks of ['all', 'plain']) test(`every level plays ${mode} ${blocks} to the end`, () => {

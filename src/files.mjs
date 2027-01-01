@@ -17,8 +17,8 @@ export const languages = ['core/lang.js', ...all('lang')];
 export const modules = dirs('modules').map(dir => ({ dir, ...JSON.parse(readFileSync(new URL(dir + '/module.json', here), 'utf8')) })).filter(m => m.enabled !== false);
 const ofModules = pick => modules.flatMap(m => [].concat(pick(m) || []).map(f => m.dir + '/' + f));
 export const moduleScripts = ['modules/_bus.js', ...ofModules(m => m.config), ...ofModules(m => m.scripts)];
-export const words = [...[...elements, ...themeFolders].map(d => d + '/words.json'), ...ofModules(m => m.words)];
-export const rules = ['blocks/blocks.json', 'balance/balance.json', ...['pieces', 'board', 'junk', 'pocket', 'falling'].map(f => `core/${f}.js`),
+export const words = [...[...elements, ...themeFolders].map(d => d + '/words.json'), ...ofModules(m => m.words), 'ui/own/words.json'];
+export const rules = ['blocks/blocks.json', 'balance/balance.json', 'core/own.js', ...['pieces', 'board', 'junk', 'pocket', 'falling'].map(f => `core/${f}.js`),
   'skills/_list.js', ...rulesOf('skills'), 'modes/_list.js', ...rulesOf('modes'),
   'mechanics/_list.js', ...all('mechanics'), ...rulesOf('mechanics'), 'core/mechanics.js', 'core/engine.js', 'computer/bot.js'];
 // every character is a folder with its drawing and its move, every theme one with its drawing, tune and words
@@ -39,13 +39,13 @@ export const scripts = ['platforms/web.js', ...languages, ...words, ...rules, ..
 // The screens, joined into one function. The order is written here: a new screen file gets its place in this list.
 // "With friends" (docs/agents/connect.md) lives in friends/; its two files load before the start.
 export const page = [
-  'ui/base/start-here.js', 'ui/base/state.js', 'ui/base/settings.js',
+  'ui/base/start-here.js', 'ui/base/state.js', 'ui/own/sets.js', 'ui/base/settings.js',
   'ui/home/home.js', 'ui/home/arrange.js', 'ui/home/first-page.js',
   'ui/choose/cards.js', 'ui/choose/choices.js', 'ui/choose/pictures.js',
   'ui/base/qr.js',
   'ui/sheets/settings-sheet.js', 'ui/sheets/info-sheet.js', 'ui/sheets/how-to.js', 'ui/sheets/tutorial.js', 'ui/sheets/scores.js',
   'ui/app/modules.js',
-  'ui/base/sheet.js',
+  'ui/base/sheet.js', 'ui/own/editor.js', 'ui/own/cards.js',
   'ui/choose/pick-neighbour.js',
   'ui/controls/keys.js', 'ui/controls/controllers.js',
   'ui/base/languages.js',
