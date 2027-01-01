@@ -1,0 +1,122 @@
+{
+ "ar": {
+  "Step Up": "درجة درجة",
+  "Fill rows and climb.": "املأ الصفوف وتسلّق."
+ },
+ "bg": {
+  "Step Up": "Стъпка нагоре",
+  "Fill rows and climb.": "Пълни редове и се катери."
+ },
+ "cs": {
+  "Step Up": "Krok výš",
+  "Fill rows and climb.": "Plň řady a stoupej."
+ },
+ "da": {
+  "Step Up": "Trin op",
+  "Fill rows and climb.": "Fyld rækker og klatr."
+ },
+ "de": {
+  "Step Up": "Stufe hoch",
+  "Fill rows and climb.": "Fülle Reihen und klettere."
+ },
+ "el": {
+  "Step Up": "Σκαλί σκαλί",
+  "Fill rows and climb.": "Γέμισε γραμμές και ανέβα."
+ },
+ "es": {
+  "Step Up": "Peldaños",
+  "Fill rows and climb.": "Llena filas y sube."
+ },
+ "fi": {
+  "Step Up": "Askel ylös",
+  "Fill rows and climb.": "Täytä rivejä ja kiipeä."
+ },
+ "fr": {
+  "Step Up": "Marche à marche",
+  "Fill rows and climb.": "Remplis des lignes et grimpe."
+ },
+ "he": {
+  "Step Up": "צעד למעלה",
+  "Fill rows and climb.": "מלאו שורות וטפסו."
+ },
+ "hi": {
+  "Step Up": "सीढ़ी दर सीढ़ी",
+  "Fill rows and climb.": "पंक्तियाँ भरो और ऊपर चढ़ो।"
+ },
+ "hu": {
+  "Step Up": "Lépcsőfok",
+  "Fill rows and climb.": "Tölts meg sorokat és mássz."
+ },
+ "id": {
+  "Step Up": "Naik Tangga",
+  "Fill rows and climb.": "Isi baris dan naik."
+ },
+ "it": {
+  "Step Up": "Gradini",
+  "Fill rows and climb.": "Riempi le righe e sali."
+ },
+ "ja": {
+  "Step Up": "一段ずつ",
+  "Fill rows and climb.": "列をそろえてのぼろう。"
+ },
+ "ko": {
+  "Step Up": "한 계단씩",
+  "Fill rows and climb.": "줄을 채워 올라가요."
+ },
+ "nl": {
+  "Step Up": "Trapje op",
+  "Fill rows and climb.": "Vul rijen en klim."
+ },
+ "no": {
+  "Step Up": "Trinn opp",
+  "Fill rows and climb.": "Fyll rader og klatre."
+ },
+ "pl": {
+  "Step Up": "Krok w górę",
+  "Fill rows and climb.": "Wypełniaj rzędy i się wspinaj."
+ },
+ "pt": {
+  "Step Up": "Degraus",
+  "Fill rows and climb.": "Enche filas e sobe."
+ },
+ "ro": {
+  "Step Up": "Pas cu pas",
+  "Fill rows and climb.": "Umple rânduri și urcă."
+ },
+ "ru": {
+  "Step Up": "Ступеньки",
+  "Fill rows and climb.": "Заполняй ряды и поднимайся."
+ },
+ "sr": {
+  "Step Up": "Степеник",
+  "Fill rows and climb.": "Пуни редове и пењи се."
+ },
+ "sv": {
+  "Step Up": "Steg upp",
+  "Fill rows and climb.": "Fyll rader och klättra."
+ },
+ "th": {
+  "Step Up": "ก้าวขึ้น",
+  "Fill rows and climb.": "เติมแถวแล้วปีนขึ้นไป"
+ },
+ "tr": {
+  "Step Up": "Basamak",
+  "Fill rows and climb.": "Satırları doldur ve tırman."
+ },
+ "uk": {
+  "Step Up": "Сходинки",
+  "Fill rows and climb.": "Заповнюй ряди й піднімайся."
+ },
+ "vi": {
+  "Step Up": "Từng bậc",
+  "Fill rows and climb.": "Lấp đầy hàng và leo lên."
+ },
+ "zh-Hant": {
+  "Step Up": "步步高",
+  "Fill rows and climb.": "填滿一行，往上爬。"
+ },
+ "zh": {
+  "Step Up": "步步高",
+  "Fill rows and climb.": "填满一行，往上爬。"
+ }
+}

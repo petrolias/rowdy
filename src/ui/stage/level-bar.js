@@ -1,4 +1,4 @@
-/* Alone: the sill counts down to the next level, and the mascot of the place pops up when it comes. */
+/* Alone: the sill shows how far the next level is, and the mascot of the place pops up when it comes. */
 
   function buildLevelBar(mod) {
     var bar = el('div', 'lvbar', mod.sill);
@@ -8,13 +8,14 @@
     return { fill: el('i', 'fill', bar), pet: el('span', 'lvpet', bar), pop: pop, popPet: el('span', 'lvpet', pop), popNum: el('b', '', pop) };
   }
 
-  // the level of a game alone comes with time (balance.json, common.fall.secondsPerLevel)
+  // the level comes with time (balance.json, common.fall.secondsPerLevel) or with rows (rowLevels)
   function renderLevelBar(mod) {
     var m = session.match;
     if (!gameOf(m.mode).alone) return;
     var bar = mod.levelBar || (mod.levelBar = buildLevelBar(mod)), c = mod.cache;
     var ticks = window.RowdyBalance.common.fall.secondsPerLevel * Engine.TICK_HZ;
-    var left = Math.round(1000 * (1 - (m.tick % ticks) / ticks)) / 1000;
+    // with time the bar empties; where the rows raise the level it fills, one step a row
+    var left = m.levelByRows ? (m.players[0].stats.lines % m.levelByRows) / m.levelByRows : Math.round(1000 * (1 - (m.tick % ticks) / ticks)) / 1000;
     if (c.lvLeft !== left) {
       c.lvLeft = left;
       bar.fill.style.width = left * 100 + '%';

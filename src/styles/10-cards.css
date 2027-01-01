@@ -173,7 +173,9 @@
 @media (max-height: 500px) {
   .how-all h3 { margin-top: 6px; }
   .how-tiles { margin-top: 4px; }
-  .how-tiles .pick .pic > svg { max-height: 48px; }
+  .how-tiles { row-gap: 4px; }
+  .how-tiles .pick { padding: 2px 0; }
+  .how-tiles .pick .pic > svg { max-height: 28px; }
   .how-all .actions { margin-top: 10px; }
 }
 

@@ -11,7 +11,7 @@
       var rows = K.fullRows(player), n = rows.length;
       if (n) {
         player.streak++;
-        player.score += score.rowPoints[n] + Math.min(score.streakBonusMax, score.streakBonusPerClear * (player.streak - 1));
+        player.score += (score.rowPoints[n] + Math.min(score.streakBonusMax, score.streakBonusPerClear * (player.streak - 1))) * (player.times || 1);
         player.stats.lines += n;
         player.stats.bestStreak = Math.max(player.stats.bestStreak, player.streak);
         events.push({ type: 'clear', p: player.id, rows: rows.slice(), n: n, streak: player.streak });

@@ -251,7 +251,7 @@
     for (var i = 0; i < s.players; i++) { session.wins.push(0); session.scores.push(0); session.ready.push(false); }
     show($('setup'), false);
     show($('stage'), true);
-    $('stage').className = 'kind-' + s.kind + ' mode-' + s.mode;
+    $('stage').className = 'kind-' + s.kind + ' mode-' + s.mode + (gameOf(s.mode).alone ? ' alone' : '');
     $('backdrop').removeAttribute('data-place');
     applyLook();
     buildBar();

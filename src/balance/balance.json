@@ -169,6 +169,21 @@
       "mechanics": {
         "lastStanding": {}
       }
+    },
+    {
+      "id": "climb",
+      "description": "One player alone. Rows raise the level, and the points grow with it.",
+      "players": [1, 1],  // fewest and most players
+      "sameBricksForAll": false,  // false = every player gets their own bricks
+      "stars": [2000, 8000, 20000],  // points for one, two and three stars
+      "skills": {
+        "bricks": { "bomb": {} },
+        "rowdy": { "bomb": {} }
+      },
+      "mechanics": {
+        "rowLevels": { "rowsPerLevel": 5 },  // rows for the next level; a clear gives its points times the level
+        "lastStanding": {}
+      }
     }
   ],
 

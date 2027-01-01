@@ -1,2 +1,2 @@
-/* Alone: one player, rows for points. */
-RowdyModes.add('solo', { name: 'Alone' });
+/* Speedy: one player, the level comes with time. */
+RowdyModes.add('solo', { name: 'Speedy' });

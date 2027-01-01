@@ -66,7 +66,7 @@ Their order is the order of the games.
 | `description` | one short sentence for the reader; the game does not show it |
 | `players` | fewest and most players |
 | `sameBricksForAll` | `false` = every player gets their own bricks; `true` = all get the same, in the same order. No effect with one player |
-| `stars` | only Alone: points for one, two and three stars |
+| `stars` | only a game alone: points for one, two and three stars |
 | `skills` | the skills of the game, for each block set: `bricks`, `rowdy` |
 | `bricks`, `rowdy` | per skill: `{}` = used, with the numbers in `common.skills`. A skill not listed is not used |
 | `mechanics` | what the game is made of ([src/mechanics](../mechanics/README.md)). The order of the keys is the order they act in |
@@ -94,6 +94,7 @@ Every mechanic takes exactly these keys. Lists by player count are `[1 player, 2
 | `hotPotato` | `maxRowsPerBlast` | most rows one blast drops |
 | `floorRise` | `afterSeconds` | the floor starts to rise after this long |
 | `floorRise` | `everySeconds` | once it rises, one row this often |
+| `rowLevels` | `rowsPerLevel` | rows for the next level of a game alone; the points of a clear are multiplied by the level |
 | `scoreRace` | `rowsPerLevel` | rows a player clears for their next level |
 | `scoreRace` | `minutes` | how long a race can take: `pick` = the choices before the start, `first` = the one marked |
 | `scoreRace` | `startLevel` | the level everybody starts at (higher = faster pieces), `pick` and `first` as above |

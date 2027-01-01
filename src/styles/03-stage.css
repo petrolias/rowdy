@@ -239,13 +239,13 @@
 
 /* alone: no rounds to win and nobody to aim at */
 /* and one window, so the score and the level take the room, big */
-.mode-solo .head .tgt, .mode-solo .head .name, .mode-solo .head .r1, .mode-solo .head > .badge { display: none; }
-.mode-solo .head .r2 { gap: 10px; line-height: 1.25; }
-.mode-solo .head .htext { padding-left: 1px; padding-right: 1px; }
-.mode-solo .head .points { font-size: 26px; }
-.mode-solo .head .level { font-size: 20px; }
-.mode-solo .head.compact .points { font-size: 22px; }
-.mode-solo .head.compact .level { font-size: 17px; }
+.alone .head .tgt, .alone .head .name, .alone .head .r1, .alone .head > .badge { display: none; }
+.alone .head .r2 { gap: 10px; line-height: 1.25; }
+.alone .head .htext { padding-left: 1px; padding-right: 1px; }
+.alone .head .points { font-size: 26px; }
+.alone .head .level { font-size: 20px; }
+.alone .head.compact .points { font-size: 22px; }
+.alone .head.compact .level { font-size: 17px; }
 
 /* ---------- the card of a player ---------- */
 .plate ~ .head, .plate ~ .tally { color: var(--button-ink); text-shadow: none; }

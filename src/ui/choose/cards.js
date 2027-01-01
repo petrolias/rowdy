@@ -317,7 +317,7 @@
       // the skills this game can hand out with the chosen blocks
       var allowed = SKILLS.filter(function (s) { return (m.skills[Engine.skillSet(settings.blocks)] || []).indexOf(s.id) >= 0; });
       var under = allowed.map(function (s) { return '<span role="img" aria-label="' + Lang.tr(s.name) + '">' + Art.skill(s.id, 30) + '</span>'; }).join('');
-      return { id: m.id, under: under, picture: gamePicture(m.id), label: m.name, noWord: m.alone, add: add }; // the card of the game alone shows its picture only
+      return { id: m.id, under: under, picture: gamePicture(m.id), label: m.name, noWord: m.alone && games.length === 1, add: add }; // a lone card needs no word
     }), now,
       // a game that only slides to the middle is not explained yet: Start does that
       function (id) { Sound.play('tick'); settings.mode = id; saveSettings(); redraw(); },
