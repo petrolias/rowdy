@@ -88,8 +88,8 @@ const shot = async (page, name) => { if (process.env.SHOTS) { await page.waitFor
   await page.reload();
   await startSaved(page);
   await finish(page);
-  await page.locator('.rewards-strip').waitFor();
-  ok('a star and the mascot after the game', /\+1/.test(await page.locator('.rewards-strip').textContent()) && await page.locator('.rewards-strip .joined').count() === 1);
+  await page.locator('.result-note').waitFor();
+  ok('a star and the mascot after the game', (await page.locator('.result-note .stars-held').textContent()) === '1' && await page.locator('.result-note .joined').count() === 1);
   await shot(page, 'joined');
   await page.reload();
   await pickWay(page, '#waySolo');

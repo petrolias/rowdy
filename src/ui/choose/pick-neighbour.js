@@ -152,5 +152,6 @@
         perform(pic, c.id, chosen);
       });
     });
+    tellModules('friends');
     (focus || x).focus();
   }

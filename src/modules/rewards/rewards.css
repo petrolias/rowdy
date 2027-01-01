@@ -6,7 +6,6 @@
 .price > svg { width: 14px; height: 14px; }
 .starline { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 6px 0; font: 400 26px/1.2 var(--display); }
 .starline i, .starline i > svg { display: block; width: 28px; height: 28px; font-style: normal; }
-.starline .total { margin-left: 12px; font-size: 20px; }
 .rewards-card .scene { height: min(130px, 22vh); margin: 8px 0; overflow: hidden; }
 .rewards-card .scene > svg { display: block; width: 100%; height: 100%; }
 .rewards-card .scene.shadow > svg { filter: grayscale(1) brightness(.3); }
@@ -16,13 +15,23 @@
 .rewards-card .line { margin: 8px 0; font-weight: 700; }
 .rewards-card .meter { display: block; margin: 0 0 8px; }
 .rewards-card .btn { margin-top: 8px; }
-.rewards-strip { position: fixed; z-index: 20; left: 50%; top: max(8px, env(safe-area-inset-top, 0px)); transform: translateX(-50%); min-width: 170px; padding: 2px 16px; text-align: center; background: #FFF4D6; color: var(--bottle); pointer-events: none; }
-.rewards-strip .joined { display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
-.rewards-strip .joined .who { display: block; width: 46px; height: 40px; }
-.rewards-strip .joined .who > svg { display: block; width: 100%; height: 100%; }
-/* the stars on the button that plays, and over the places */
-#waySolo { position: relative; }
-.play-badge, .places-note { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; color: var(--bottle); background: #FFFFFF; border: 3px solid var(--bottle); border-radius: 18px; padding: 1px 9px; }
-.play-badge { position: absolute; z-index: 3; top: -10px; right: -8px; }
-.places-note { position: absolute; right: 12px; top: 46px; }
-.play-badge > svg, .places-note > svg { width: 20px; height: 20px; }
+/* the stars held: inside the button that plays, and in its own line on the cards, so it covers nothing */
+.play-badge, .places-note > b, .friends-note > b, .stars-held { font-weight: 700; color: var(--bottle); }
+.play-badge, .places-note, .friends-note, .stars-held { display: flex; align-items: center; justify-content: center; gap: 3px; width: max-content; background: #FFFFFF; border: 3px solid var(--bottle); border-radius: 18px; padding: 1px 9px; }
+/* on the button that plays the number has its own place above the circle, which gets smaller; on a low screen, beside it */
+.play-badge { order: -1; flex: none; }
+#waySolo:has(> .play-badge) .art { height: calc(var(--art, 100px) - 28px); }
+#waySolo:has(> .play-badge) .go { width: calc(var(--art, 100px) - 28px); height: calc(var(--art, 100px) - 28px); }
+@media (max-height: 700px) {
+  #waySolo:has(> .play-badge) { flex-direction: row; justify-content: center; align-items: center; }
+  #waySolo:has(> .play-badge) .art { flex: none; width: auto; height: auto; }
+  #waySolo:has(> .play-badge) .go { width: 44px; height: 44px; }
+  .play-badge { order: 1; }
+}
+.places-note, .friends-note { flex: none; align-self: center; margin: 0 auto 6px; color: var(--bottle); }
+.play-badge > svg, .places-note > svg, .friends-note > svg, .stars-held > svg { width: 20px; height: 20px; }
+.result-note { display: block; flex: none; align-self: center; margin: 0 auto 6px; }
+.result-note .stars-held { margin: 0 auto; }
+.result-note .joined { display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+.result-note .joined .who { display: block; width: 46px; height: 40px; }
+.result-note .joined .who > svg { display: block; width: 100%; height: 100%; }
