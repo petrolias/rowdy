@@ -30,8 +30,8 @@ for (const mode of E.MODES) for (const blocks of ['all', 'plain']) test(`every l
   order.forEach((level, k) => {
     let lines = 0;
     for (const seed of [77 + k, 177 + k]) { // one game is one board, so count the rows of two
-      const m = play(mode, mode === 'solo' || mode === 'climb' ? [level] : [level, order[(k + 1) % 4]], seed, blocks, 60 * 60 * (mode === 'coop' || mode === 'solo' || mode === 'climb' ? 4 : 20));
-      if (mode !== 'coop' && mode !== 'solo' && mode !== 'climb') assert.ok(m.over, level + ': the round ends'); // two computers together can go on for hours
+      const m = play(mode, mode === 'solo' || mode === 'climb' ? [level] : [level, order[(k + 1) % 4]], seed, blocks, 60 * 60 * (mode === 'coop' || mode === 'teamspeedy' || mode === 'solo' || mode === 'climb' ? 4 : 20));
+      if (mode !== 'coop' && mode !== 'teamspeedy' && mode !== 'solo' && mode !== 'climb') assert.ok(m.over, level + ': the round ends'); // two computers together can go on for hours
       lines += m.players[0].stats.lines;
     }
     assert.ok(lines > 2, level + ' clears rows');

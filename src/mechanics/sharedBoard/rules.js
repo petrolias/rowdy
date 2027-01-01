@@ -1,6 +1,7 @@
 /* Shared board: everybody's pieces fall into one wide window. Score, rows, level and pocket are shared.
+ * The level comes with the rows or with time, and a goal of rows may end the game.
  * A piece that is only blocked by another falling piece waits (src/core/falling.js). A full window ends it for all. */
-RowdyMechanics.add('sharedBoard', { keys: ['columns', 'rowsPerLevel', 'goalRows'] }, function (K, N) {
+RowdyMechanics.add('sharedBoard', { keys: ['columns', 'rowsPerLevel', 'goalRows', 'pointsTimesLevel'] }, function (K, N) {
   'use strict';
   var score = K.common.score, HIDDEN = K.HIDDEN;
 
@@ -14,14 +15,14 @@ RowdyMechanics.add('sharedBoard', { keys: ['columns', 'rowsPerLevel', 'goalRows'
       return true;
     }
     var n = fresh.length;
-    match.score += score.rowPoints[n];
+    match.score += score.rowPoints[n] * (N.pointsTimesLevel ? match.level + 1 : 1);
     match.rows += n;
     player.stats.lines += n;
     events.push({ type: 'clear', p: player.id, rows: fresh, n: n, streak: 1 });
     field.clearRows = full;
     field.clearBy = player.id;
     field.timer = K.CLEAR_TICKS;
-    var level = Math.floor(match.rows / N.rowsPerLevel);
+    var level = N.rowsPerLevel ? Math.floor(match.rows / N.rowsPerLevel) : match.level; // 0: the level comes with time
     if (level !== match.level) {
       match.level = level;
       events.push({ type: 'coopLevel', p: null, level: level });
@@ -64,10 +65,14 @@ RowdyMechanics.add('sharedBoard', { keys: ['columns', 'rowsPerLevel', 'goalRows'
       field.timer = 0;
       field.clearBy = 0;
       field.hooked = 0;
+      // a shared window counts rows unless it says time: so a match saved before this goes on as it was
+      if (N.rowsPerLevel) match.levelByRows = N.rowsPerLevel;
+      else match.levelByTime = true;
     },
     lock: onLock,
     tick: function (match, events) {
       var field = match.shared;
+      if (N.rowsPerLevel) match.levelByRows = N.rowsPerLevel; // also for a match saved without it
       unhook(match);
       if (!field.clearRows.length || --field.timer > 0) return;
       var by = match.players[field.clearBy];
@@ -78,7 +83,7 @@ RowdyMechanics.add('sharedBoard', { keys: ['columns', 'rowsPerLevel', 'goalRows'
     },
     end: function (match, events) {
       // the team reaches the goal together: the game ends, and it is nobody's win
-      if (match.rows >= N.goalRows) {
+      if (N.goalRows && match.rows >= N.goalRows) {
         match.over = true;
         match.goal = true;
         events.push({ type: 'matchEnd', p: null, winner: null });

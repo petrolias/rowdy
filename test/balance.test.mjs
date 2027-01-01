@@ -23,6 +23,7 @@ test('together: the team has a goal of rows, a whole number', () => {
 });
 test('together widths grow with the people, two players as before', () => {
   assert.deepStrictEqual(game('coop').sharedBoard.columns, [14, 14, 21, 28]);
+  assert.deepStrictEqual(game('teamspeedy').sharedBoard.columns, [14, 14, 21, 28]);
 });
 test('junk fits in the board, and pieces get faster', () => {
   for (const g of B.gameTypes) assert.strictEqual(typeof g.sameBricksForAll, 'boolean', g.id);

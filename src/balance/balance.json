@@ -140,8 +140,8 @@
       }
     },
     {
-      "id": "coop",
-      "description": "One to four players share one wide board.",
+      "id": "teamspeedy",
+      "description": "One to four players share one wide board; the level comes with time.",
       "players": [1, 4],  // fewest and most players
       "sameBricksForAll": false,  // false = every player gets their own bricks
       "skills": {
@@ -151,8 +151,27 @@
       "mechanics": {
         "sharedBoard": {
           "columns": [14, 14, 21, 28],  // width of the shared board for 1, 2, 3 and 4 players
-          "rowsPerLevel": 10,  // rows to clear for the next level
-          "goalRows": 30  // rows the team clears together to win: the game ends there, and nobody is out
+          "rowsPerLevel": 0,  // rows to clear for the next level. 0 = the level comes with time
+          "goalRows": 0,  // rows the team clears together to win: the game ends there, and nobody is out. 0 = no goal
+          "pointsTimesLevel": false  // the points of a clear are multiplied by the level
+        }
+      }
+    },
+    {
+      "id": "coop",
+      "description": "One to four players share one wide board; rows raise the level, and there is a goal.",
+      "players": [1, 4],  // fewest and most players
+      "sameBricksForAll": false,  // false = every player gets their own bricks
+      "skills": {
+        "bricks": { "bomb": {} },
+        "rowdy": { "bomb": {} }
+      },
+      "mechanics": {
+        "sharedBoard": {
+          "columns": [14, 14, 21, 28],  // width of the shared board for 1, 2, 3 and 4 players
+          "rowsPerLevel": 10,  // rows to clear for the next level. 0 = the level comes with time
+          "goalRows": 30,  // rows the team clears together to win: the game ends there, and nobody is out. 0 = no goal
+          "pointsTimesLevel": true  // the points of a clear are multiplied by the level
         }
       }
     },
