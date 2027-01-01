@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.47.0 | 2027-01-01 17:49 | v4.47.0 | #295 feat: a star needs at least 2 minutes of play |
 | 4.46.0 | 2027-01-01 15:15 | v4.46.0 | #291 feat: richer pictures for the games and skills |
 | 4.45.0 | 2027-01-01 13:39 | v4.45.0 | #286 feat: Secret garden, a new place full of flowers |
 | 4.44.0 | 2027-01-01 13:36 | v4.44.0 | #285 feat: Painter, a new studio with Bob |
