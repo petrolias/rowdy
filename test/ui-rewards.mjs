@@ -6,7 +6,7 @@ const ok = (what, yes) => { if (yes) passed++; else { failed++; console.log('FAI
 const browser = await chromium.launch();
 const finish = page => page.evaluate(() => {
   const r = window.__rowdy; r.manual(true); r.tick(600);
-  const m = r.state().match; m.players.forEach(p => { p.motion.doomed = true; }); r.load(m);
+  const m = r.state().match; m.players.forEach(p => { p.motion.doomed = true; }); m.tick = 60 * 120; r.load(m);
   for (let i = 0; i < 20000 && r.state().screen === 'play'; i++) r.tick(1);
 });
 const toPlaces = async page => {
