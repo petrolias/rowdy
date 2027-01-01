@@ -19,6 +19,7 @@
     pencil: ['M3 21L4.5 15L15.5 4L20 8.5L9 19.5Z', 'M17 2.5L18.5 1Q19.5 .2 20.5 1L23 3.5Q23.8 4.5 23 5.5L21.5 7Z'],
     check: ['M2.5 12.5L6.5 8.5L10 12L18 4L22 8L10 20Z'],
     trash: ['M9 2H15L16 4H21V7H3V4H8Z', 'M5 9H19L18 22H6Z'],
+    blocks: ['M2 13H9V20H2Z', 'M10 13H17V20H10Z', 'M10 5H17V12H10Z', 'M19 2L23 6L16 13L12 14L13 10Z'],
     globe: ['M12 1.5A10.5 10.5 0 1 0 12 22.5A10.5 10.5 0 1 0 12 1.5ZM12 4C13.6 4 15.4 7 15.6 10.8H8.4C8.6 7 10.4 4 12 4ZM7.6 5.2C6.8 6.8 6.2 8.7 6 10.8H4.1C4.4 8.4 5.700 6.400 7.600 5.200ZM16.400 5.200C18.300 6.400 19.600 8.400 19.900 10.800H18C17.800 8.700 17.200 6.800 16.400 5.200ZM4.100 13.200H6C6.200 15.300 6.800 17.200 7.600 18.800C5.700 17.600 4.400 15.600 4.100 13.200ZM8.400 13.200H15.600C15.400 17 13.600 20 12 20C10.400 20 8.600 17 8.400 13.200ZM18 13.200H19.900C19.600 15.600 18.300 17.600 16.400 18.800C17.200 17.200 17.800 15.300 18 13.200Z'],
     home: ['M12 2.5L22 11.5H19V21H14V14.5H10V21H5V11.5H2Z'],
     left: ['M11.5 3L2.5 12L11.5 21V15.5H21.5V8.5H11.5Z'],
@@ -125,14 +126,9 @@
       pathsSvg([symbolD(i)]) + '</svg>';
   }
 
-  // the one icon in colours: a piece, the dashed shape of where it will land, and the floor
+  // the piece, its empty outline below, and the floor
   function shadowIcon(n) {
-    function piece(y, paint) {
-      return '<path d="' + box(5, y, 10, 10) + box(15, y, 10, 10) + box(25, y, 10, 10) + box(15, y + 10, 10, 10) + '" ' + paint + '/>';
-    }
-    return svgOpen('0 0 40 52', n, n, '') + piece(2, 'fill="#8E5BD0" stroke="' + INK + '" stroke-width="2"') +
-      piece(28, 'fill="#CFE6DB" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="3 2"') +
-      '<rect x="0" y="49" width="40" height="3" fill="currentColor"/></svg>';
+    return svgOpen('0 0 24 24', n, n, ' fill="currentColor"') + '<path d="' + box(6, 1, 12, 4) + box(10, 5, 4, 4) + '"/><path d="M6.8 12.8H17.2V15.2H13.6V19H10.4V15.2H6.8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="' + box(2, 21, 20, 2) + '"/>' + '</svg>';
   }
 
   function icon(name, size) {
