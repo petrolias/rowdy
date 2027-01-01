@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: android-actions/setup-android@v3
+          with:
+          packages: platform-tools
       - name: Check the version code and the signing secrets
         env:
           VERSION_CODE: ${{ inputs.version_code }}
