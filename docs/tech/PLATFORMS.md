@@ -90,7 +90,7 @@ Marks: **[x]** checked by an agent in the repo, **[ ]** not yet, **(owner)** onl
 - [ ] Pre-launch report: no crashes or security warnings.
 - [ ] Tested by hand on two or three phones of different sizes, one low-end, using the rules in [TESTING.md](TESTING.md).
 - [ ] Offline: opens and plays with no connection, and picks up the newest version when online (issue for offline play).
-- [ ] Store listing: title, short and full description, screenshots for phone and tablet, icon, feature graphic.
+- [ ] Store listing: title, short and full description, screenshots for phone and tablet, icon, feature graphic (the last two are ready in `platforms-extra/android/assets/`).
 - [ ] Content rating questionnaire answered.
 - [ ] Data safety form matches the code, including any analytics or ads.
 - [ ] Privacy policy at a public address, with the same data as the form.

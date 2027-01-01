@@ -32,6 +32,10 @@ Where the X, back and next are, and how choices look: [CARDS](CARDS.md).
 On Home, "Rowdy Bricks" is written one letter to a tilted brick, in flat colours, with Yiayia sitting on the last one.
 Under the title stands the street with its windows, as big as the room allows; it is always there, and everything else gets smaller for it. Its windows shut and open by themselves, one at a time, on different characters.
 
+## The icon and the logo
+- **The icon** is Yiayia, the character as the game draws her, happy. Her purple goes to the edges, with no frame. The web page (tab and phone home screen), the Android app and the Play listing use her, and no other picture of Yiayia.
+- **The logo** (banner) is the title of Home with the street and its windows under it, on City block. Its file, 1024x500, is `platforms-extra/android/assets/feature-graphic.png`.
+
 ## A theme is a small world
 How artists make a new one: `docs/game/THEMES.md`.
 
