@@ -54,15 +54,28 @@
       redraw: function () { view.key = null; if (ui.screen === 'setup') renderSetup(); },
       // small notes of a module's own: on the button that plays, and over the cards of the themes. '' takes it away
       playBadge: function (html) { note(document.getElementById('waySolo'), 'play-badge', html); },
-      placesNote: function (html) { var grid = document.querySelector('.places'); if (grid) note(grid.parentNode, 'places-note', html); }
+      // the same between back and the dots over the themes, as high as the X where a character is chosen, and on the card of a finished game
+      placesNote: function (html) { if (document.querySelector('.places')) note(document.querySelector('.cardtop'), 'top-note', html); },
+      friendsNote: function (html) { var card = $('sheetCard'); if (card.querySelector('.faces')) note(card.parentNode, 'sheet-note', html); },
+      resultNote: function (html) { resultHtml = html; putResultNote(); }
     };
   }
 
-  function note(parent, className, html) {
+  // a card is built again now and then, so the note of a finished game is kept and put back
+  var resultHtml = '';
+  function putResultNote() {
+    var card = $('panel');
+    if (card && ui.screen === 'matchEnd') note(card, 'result-note', resultHtml, card.firstChild);
+  }
+
+  function note(parent, className, html, before) {
     if (!parent) return;
     var old = parent.querySelector(':scope > .' + className);
     if (old) old.remove();
-    if (html) el('span', className, parent).innerHTML = html;
+    if (!html) return;
+    var made = el('span', className, parent);
+    made.innerHTML = html;
+    if (before) parent.insertBefore(made, before);
   }
 
   // what the game has, as it is now: a new theme or character is here by itself

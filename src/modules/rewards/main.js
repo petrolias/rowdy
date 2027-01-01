@@ -149,46 +149,40 @@
 
     /* ---------- stars seen ---------- */
 
+    function total() { return STAR + '<b>' + state().stars + '</b>'; }
     function badge() {
-      app.playBadge(on() ? STAR + '<b>' + state().stars + '</b>' : '');
+      app.playBadge(on() ? total() : '');
     }
 
-    // after a game: the star won, the stars held, and a mascot that joined. A strip that does not stand in the way
-    var strip = null;
-    function noStrip() {
-      if (strip) strip.remove();
-      strip = null;
-    }
+    // after a game, on its card: the stars held now, and a mascot that joined
     app.on('finished', function (news) {
       if (!on()) return;
       var got = R.finish(storage(), set, news.place, news.seconds);
       var m = got.mascot && app.world().mascots.filter(function (x) { return x.place === news.place; })[0];
       if (!got.gained && !m) return;
-      noStrip();
-      strip = app.el('div', 'rewards-strip frame-window', document.body);
-      strip.setAttribute('role', 'status');
-      if (got.gained) {
-        var line = app.el('p', 'starline', strip);
-        app.el('span', '', line).textContent = '+' + got.gained + ' ';
-        app.el('i', '', line).innerHTML = STAR;
-        app.el('span', 'total', line).textContent = got.stars;
-      }
+      var html = got.gained ? '<span class="stars-held">' + total() + '</span>' : '';
       if (m) {
-        var who = app.el('div', 'joined', strip);
+        var who = document.createElement('div');
+        who.className = 'joined';
         app.el('span', 'who', who).innerHTML = m.figure();
         app.el('b', '', who, 'New friend!');
+        html += who.outerHTML;
         var f = app.fx('confetti'); if (f) f.rain(70);
       }
+      app.resultNote(html);
       badge();
     });
 
     app.on('screen', function (news) {
-      if (news.screen !== 'matchEnd') noStrip();
+      if (news.screen !== 'matchEnd') app.resultNote('');
       close();
       badge();
     });
     app.on('places', function () {
-      if (on()) app.placesNote(STAR + '<b>' + state().stars + '</b>');
+      if (on()) app.placesNote(total());
+    });
+    app.on('friends', function () {
+      if (on()) app.friendsNote(total());
     });
 
     badge();

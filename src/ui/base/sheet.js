@@ -30,6 +30,8 @@
   function dropX(card) {
     var old = card.parentNode.querySelector(':scope > .close-x');
     if (old) old.remove();
+    var note = card.parentNode.querySelector(':scope > .sheet-note');
+    if (note) note.remove();
     if (xWatch) xWatch.disconnect();
   }
 
@@ -49,6 +51,9 @@
     xWatch = new ResizeObserver(function () {
       x.style.left = card.offsetLeft + card.offsetWidth - 38 + 'px';
       x.style.top = card.offsetTop - 24 + 'px';
+      // a module's note, in the middle of the top edge, as high as the X
+      var note = card.parentNode.querySelector(':scope > .sheet-note');
+      if (note) { note.style.left = card.offsetLeft + card.offsetWidth / 2 + 'px'; note.style.top = card.offsetTop + 'px'; }
     });
     xWatch.observe(card);
     xWatch.observe(card.parentNode); // the card moves when the window changes, even if it keeps its size

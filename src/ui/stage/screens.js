@@ -266,6 +266,7 @@
       var after = [{ label: 'Home', act: 'setup', fn: function () { if (ui.wall - ui.matchEndAt >= 600) quit(); } }];
       if (!isGuest()) after.unshift({ label: 'Rematch', act: 'rematch', cls: 'ink', fn: rematch });
       panelButtons(panel, after);
+      putResultNote();
     } else if (ui.confirm) {
       var restart = ui.confirm === 'restart';
       title = el('h2', '', panel, (restart ? 'Restart this match?' : 'Leave this match?'));

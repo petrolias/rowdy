@@ -88,7 +88,7 @@ The numbers (games for each step, how near is near) and the special places are s
 
 ### Hidden worlds and friends
 Some places and characters are won by playing.
-- **Stars:** each finished game of at least 2 minutes gives 1 star, win or lose; time in the pause does not count. A shorter game gives none, but it still counts for the mascot. The stars show on the button that plays and over the places.
+- **Stars:** each finished game of at least 2 minutes gives 1 star, win or lose; time in the pause does not count. A shorter game gives none, but it still counts for the mascot. The stars you hold show on the button that plays, over the places, where a character is chosen and on the card of a finished game that gave one. They cover nothing.
 - **Hidden worlds:** 12 worlds and every country but Greece, Cyprus, France, Italy, Spain, Germany, the United Kingdom, Portugal and the Netherlands start hidden, as shadows with a price. The country of the device language starts open too. A world costs 10 stars, a country 3; the child chooses which.
 - **Characters:** the first group (the brick shaped ones) is always open. Each character of the second group costs 5 stars.
 - **Mascots:** every world that is not a country has its mascot as a character, a shadow below the others. 5 finished games in that world reveal it. A hidden world is opened first.
@@ -111,7 +111,7 @@ The Solo card shows no word and no character: one big play button (a screen read
 
 Then come the other cards, with big pictures and a Back button:
 1. **Who plays?** (the table above)
-2. **Where?** The theme, in groups. A tap marks it and **Next** goes on. The top of the card stays put while the places scroll, and every group has its letters down the side: a letter jumps to its place.
+2. **Where?** (no title on screen) The theme, in groups. A tap marks it and **Next** goes on. The top of the card stays put while the places scroll, and every group has its letters down the side: a letter jumps to its place.
 3. **Which game?** The last card: the game (Beat the clock, Race, Battle, Hot potato and Together for two to four people and against the computer; Solo has only Alone, shown on the same card), the numbers a game lets the players pick (Race) on its own card: the minutes, and one bar for the start and finish levels, tapped or slid, then the blocks (Bricks or Rowdy, remembered) and **Start now**. The game and the blocks are each a carousel: swipe or arrows, the one in the middle is marked ([cards](../../src/ui/cards/README.md)). A tap only marks; only Start starts.
 
 After Start, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked (a game alone does not make it forget the game last played with others), and the chosen place is on screen when **Where?** opens. Which blocks fall (Rowdy on a first visit) is chosen there only. The rare options are in the menu of **Settings**, never on the way to the game.
