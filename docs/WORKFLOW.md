@@ -37,7 +37,7 @@ gitGraph
 3. **Build** from `main`. Bugs get a test that fails first. Big stories are split.
 4. **Check** with [TESTING.md](tech/TESTING.md).
 5. **Pull request** to `main` that says `Closes #<issue>`: what changes for the player, how it was checked, what is doubtful. A title that starts with `feat:` means a new feature for the player and raises the middle version number; any other title raises the last one. "What changes for the player" becomes the `CHANGELOG.md` entry, so write it for the player.
-6. **Merge** when the list below is met. Check that the issue is closed.
+6. **Merge** when the list below is met. An agent offers the choice ([AGENTS.md](../AGENTS.md)); choosing a merge is the owner saying it may go live. Check that the issue is closed.
 
 ## Helpers
 Only for a large story that splits into parts that do not share files. Each gets the goal, the files, the rules and a cap on its report; one folder, one owner:
