@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.48.4
+- In the sticker album, a tap on a sticker still to be won opens a card that says how to win it, how many games are left and the bar. No text is added under the sticker any more.
+
 ## 4.48.3
 - On a phone, Link Play is now a card of the carousel on Home, next to Party Play, and the sticker album stands alone below it. Wider screens do not change. [CARDS.md](docs/game/CARDS.md) says the new carousel.
 
