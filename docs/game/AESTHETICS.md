@@ -62,6 +62,7 @@ The album has its own page of looks: [the album's design](../../src/modules/albu
 
 ## Music and sound
 - Every tune is ours. 8 to 16 bars, a melody a child can hum, one idea. The scale and the instruments give the place its flavour; never a known song, carol or anthem.
+- The tune of the chosen theme plays on the menus too, from the first tap or key (a browser allows no sound before it).
 - Music stays under the effects. It gets a little quicker with the levels, waits in pause, has its own switch.
 - Effects are short and round: wood, bells, soft thuds. Nothing shrill, no failure buzzers.
 

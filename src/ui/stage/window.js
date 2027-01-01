@@ -55,9 +55,9 @@
       if (session && session.settings.kind === 'keys') pause(ui.screen === 'ready' ? 'focus' : 'blur');
     });
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { cancelCapture(); releaseEverything(); pause('hidden'); if (!session && Music) Music.stop(); }
+      if (document.hidden) { cancelCapture(); releaseEverything(); pause('hidden'); }
       else if (Sound.context()) Sound.unlock();
-      if (session) renderMusic();
+      renderMusic();
     });
     window.addEventListener('pagehide', function () { releaseEverything(); pause('hidden'); });
     window.addEventListener('resize', queueRelayout);
@@ -75,7 +75,7 @@
       }
     }, true);
     // phones only let sound start when a finger lifts or clicks, not when it lands
-    ['keydown', 'pointerup', 'touchend', 'click'].forEach(function (t) { window.addEventListener(t, function () { Sound.unlock(); }, true); });
+    ['keydown', 'pointerup', 'touchend', 'click'].forEach(function (t) { window.addEventListener(t, function () { Sound.unlock(); if (!session) renderMusic(); }, true); });
 
     var motion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     function applyMotion() {
