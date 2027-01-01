@@ -39,6 +39,39 @@
         R(-32, -40, 14, 14, SKY, 2.4, 2) + R(18, -40, 14, 14, SKY, 2.4, 2) + wedge(0, -63, 0.4, 0));
     }
     function flower(x, y) { return C(x, y, 6, W, 2) + C(x, y, 2.4, CHEESE); }
+    // the other cheeses of the shop, each stands on y
+    function edam(x, y, s) { // a ball in red wax, with a slice cut out
+      return G(x, y, s, E(0, -30, 34, 30, '#D8432F', 3) + P('M0 -30L24 -50Q36 -36 34 -24Z', CHEESE, 2.6) + L('M-22 -42q6 -10 16 -12', W, 4));
+    }
+    function feta(x, y, s) { // two white blocks
+      var one = function (dx, dy) {
+        return R(dx - 30, dy - 30, 60, 30, '#FFFDF4', 3, 4) + P('M' + (dx - 30) + ' ' + (dy - 30) + 'l10 -10h60l-10 10Z', W, 2.6) +
+          P('M' + (dx + 30) + ' ' + (dy - 30) + 'l10 -10v30l-10 10Z', '#E8E4D6', 2.6) + C(dx - 14, dy - 16, 2, '#D9D4C2') + C(dx + 8, dy - 9, 2.5, '#D9D4C2');
+      };
+      return G(x, y, s, one(-8, 0) + one(0, -30));
+    }
+    function blue(x, y, s) { // a wedge with blue veins
+      return G(x, y, s, P('M-34 -24L20 -48Q34 -42 34 -30V0H-34Z', '#F4EFD8', 3) + P('M-34 -24L20 -48Q34 -42 34 -30Q2 -34 -34 -24Z', W, 2.4) +
+        L('M-24 -14q8 -6 14 2M2 -22q10 -2 8 8M14 -6l10 -6M-14 -4l8 -2', '#4F7FA8', 4));
+    }
+    function mozzarella(x, y, s) { // a white ball tied at the top
+      return G(x, y, s, P('M-6 -50Q-30 -46 -30 -22Q-30 0 0 0Q30 0 30 -22Q30 -46 6 -50L12 -62H-12Z', '#FFFDF4', 3) +
+        L('M-8 -50h16', GREEN, 5) + L('M-19 -30q2 -10 10 -13', '#D9E6F0', 4));
+    }
+    function smoked(x, y, s) { // a brown smoked roll with strings
+      return G(x, y, s, R(-20, -66, 40, 66, '#C77B35', 3, 18) + L('M-19 -46h38M-19 -22h38', '#7A4A20', 3.5) + E(0, -66, 7, 5, '#7A4A20', 2.4) +
+        L('M-11 -56v40', '#E3A04F', 4));
+    }
+    function swiss(x, y, s) { // a tall wedge with big holes
+      return G(x, y, s, P('M-40 0V-34L28 -66Q40 -58 40 -46V0Z', CHEESE, 3) + P('M-40 -34L28 -66Q40 -58 40 -46Q2 -46 -40 -34Z', LIGHT, 2.4) +
+        holes([[-20, -18, 9], [12, -30, 7], [20, -10, 10], [-4, -6, 5]]));
+    }
+    function shelf(y, x, w) { return R(x, y, w, 14, WOOD, 3) + R(x, y + 14, w, 6, '#8A5A2E', 2.4); }
+    function row(x, y, to, s, k) { // one cheese after the other, on a shelf
+      var all = [swiss, edam, blue, feta, mozzarella, smoked], out = shelf(y, x, to - x);
+      for (var px = x + 45; px < to - 30; px += 90) out += all[k++ % all.length](px, y, s);
+      return out;
+    }
     function cloud(x, y, s) { return G(x, y, s, P('M-34 10Q-46 -8 -24 -10Q-20 -30 2 -24Q22 -34 28 -10Q46 -8 36 10Z', W, 3)); }
 
     return {
@@ -59,7 +92,7 @@
       },
       back: function () {
         return R(-400, -400, 1520, 1100, SKY) + cloud(20, 70, 1) + cloud(700, 50, 1.1) + hill(-40, 300, 300, 170) + hill(770, 300, 320, 200) +
-          hill(360, 300, 420, 90) + wedge(22, 140, 0.8, -14) + wedge(700, 190, 0.8, 14);
+          hill(360, 300, 420, 90) + row(-70, 130, 860, 0.75, 0) + row(-30, 220, 820, 0.85, 3);
       },
       front: function () {
         var s = R(-406, 270, 1526, 56, GRASS, 3) + R(-400, 262, 1520, 10, WOOD, 3), i;
@@ -69,15 +102,20 @@
       },
       backdrop: function () {
         var s = R(-10, -10, 1220, 830, SKY), i;
-        s += cloud(150, 110, 1.8) + cloud(560, 70, 1.4) + cloud(1040, 140, 1.8);
-        s += hill(120, 690, 620, 400) + hill(1090, 690, 660, 460) + hill(600, 690, 760, 240);
+        s += cloud(150, 70, 1.4) + cloud(600, 50, 1.2) + cloud(1040, 90, 1.4);
+        s += hill(120, 690, 620, 280) + hill(1090, 690, 660, 320) + hill(600, 690, 760, 180);
+        s += shelf(270, 20, 360) + swiss(80, 270, 1.3) + edam(200, 270, 1.4) + blue(320, 270, 1.3);
+        s += shelf(270, 820, 360) + feta(880, 270, 1.2) + mozzarella(1005, 270, 1.4) + smoked(1120, 270, 1.4);
+        s += shelf(460, 20, 300) + smoked(70, 460, 1.4) + wheel(160, 460, 1.4) + mozzarella(268, 460, 1.3);
+        s += shelf(460, 880, 300) + blue(935, 460, 1.3) + swiss(1045, 460, 1.2) + edam(1140, 460, 1.1);
+        s += row(390, 190, 810, 0.9, 1) + row(390, 330, 810, 0.9, 4) + row(390, 470, 810, 0.9, 2) + row(390, 610, 810, 0.9, 5);
         s += R(-10, 690, 1226, 126, GRASS, 3) + R(-10, 680, 1220, 14, WOOD, 3);
         for (i = 20; i < 1200; i += 110) s += flower(i, 740 + (i % 4) * 14);
-        return s + dairy(150, 692, 2) + dairy(1050, 692, 1.7) + wheel(350, 730, 1.6) + churn(870, 720, 1.5) + mouse(600, 750, 1.7, true) +
-          mouse(780, 640, 0.7, false) + wedge(420, 300, 1, -12) + wedge(800, 250, 1, 14);
+        return s + dairy(150, 692, 1.8) + dairy(1050, 692, 1.6) + wheel(310, 720, 1.5) + edam(420, 715, 1.2) + feta(760, 715, 1.2) +
+          swiss(890, 720, 1.4) + mouse(600, 750, 1.7, true);
       },
       picture: function () {
-        return R(1, 1, 158, 94, SKY) + hill(28, 76, 96, 56) + hill(140, 76, 100, 66) + R(1, 74, 158, 21, GRASS, 3) +
+        return R(1, 1, 158, 94, SKY) + hill(28, 76, 96, 56) + hill(140, 76, 100, 66) + blue(62, 36, 0.45) + edam(100, 34, 0.45) + smoked(140, 44, 0.5) + R(1, 74, 158, 21, GRASS, 3) +
           dairy(30, 78, 0.6) + wheel(128, 82, 0.6) + mouse(80, 90, 0.9, true) + flower(54, 86) + flower(108, 88);
       },
       winnerBack: function () {
