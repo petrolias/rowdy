@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.53.0 | 2027-01-01 23:08 | v4.53.0 | #327 feat: the shadow only on Easy, and a paintbrush for My blocks |
 | 4.52.1 | 2027-01-01 22:59 | v4.52.1 | #324 Home on a phone: Link Play goes back beside the album |
 | 4.52.0 | 2027-01-01 22:51 | v4.52.0 | #322 feat: Solo has two games, Speedy and Step Up |
 | 4.51.0 | 2027-01-01 22:45 | v4.51.0 | #319 feat: Solo shows the time to the next level, and the mascot pops up |
