@@ -18,6 +18,7 @@
 
   function loadMatch(m) {
     if (!session || !validMatch(m, session.settings.players)) return false;
+    if (m.own) ownUse(m.own);
     session.match = Engine.upgrade(copy(m));
     session.settings.mode = m.mode;
     session.flights = [];

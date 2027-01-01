@@ -37,6 +37,25 @@ The names become `E.PIECES[].name` in capitals. Which blocks a player is dealt i
 
 **Keep it this way (copyright, [DECISIONS](../../docs/DECISIONS.md)):** no set holds all seven shapes of four cells. The four in a line and the two zigzags of four are not dealt, drawn on screens or offered as a ready-made choice.
 
+## A player's own sets
+Before a game, "Which blocks?" has the game's sets, the player's own and "New set". A tap on the chosen card opens it.
+In the editor the game's blocks are on top and the player's own below; a tap takes a block into the set or out of it (3 to 12 blocks).
+
+| In a new block | Choices |
+|---|---|
+| squares | 2, 3 or 5 on a 5 by 5 grid, touching by a side or a corner; never 4 |
+| face | a tap on a filled square moves the face there |
+| colour | 8 colours; closed eyes and mouth are white or dark by themselves |
+| mouth | smile or frown |
+
+A set is JSON, kept on the device (`localStorage`, `rowdy.sets`), the drawings with it:
+
+```json
+{ "blocks": ["mat", "step", { "shape": ["..X", "EX.", "..."], "color": "#F78FC4", "eyes": "ink", "mouth": "smile", "sleep": "o" }] }
+```
+
+A game's block is its name in this file, an own block is written out. "Copy link" gives the set as `?set=...` (the same JSON in base64); whoever opens it keeps it and plays it. A link can carry only what the editor allows (`src/core/own.js`). A match keeps its set in `match.own`, so saved games and Link Play have it. Its blocks take the board codes from 26.
+
 ## Add, remove
 Add an entry at the end and list its name in a block set. To stop dealing a block, take it out of the block sets and keep its entry here: its position is its code. The practice window lays the first block of the first set to clear a row of three, so that one stays a flat three.
 

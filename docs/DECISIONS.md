@@ -33,4 +33,5 @@ The fuzz cases run side by side (`test/pool.mjs`) and build a failure message on
 | 2026-12-30 | Settings and pause are one menu of pictures. No switches for next pieces, skills, funny scenes or full screen (issue #217) | a child reads pictures, and fewer choices are enough |
 | 2026-12-31 | The X and the back arrow are a round picture half outside the card's top right corner; a button that is off is crossed out, not recoloured (issue #217) | a child sees them at once and needs no words |
 | 2027-01-01 | No set deals the four in a line or the zigzags of four: Bricks has a mat, a shelf and two corner-touching pairs in their place, Rowdy has two long stairs of five (issue #296) | the seven shapes of four together are the part closest to another game (copyright) |
+| 2027-01-01 | Players draw their own blocks, of 2, 3 or 5 squares, never 4 (issue #293) | nobody can rebuild the seven shapes of four with the editor or a link |
 | 2026-12-31 | Each subject has one document; the owner is told before what it says changes, and the same pull request updates it (issue #218) | rules that are written but stale are not followed |

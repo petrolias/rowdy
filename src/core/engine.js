@@ -6,6 +6,7 @@
   'use strict';
 
   if (typeof require === 'function' && typeof module !== 'undefined') { // in tests and tools
+    require('./own.js');
     require('./pieces.js');
     require('./board.js');
     require('./junk.js');
@@ -50,9 +51,26 @@
         return keys.indexOf(key) + 1;
       }) };
     });
+    // a player's own set (own.js): its pieces take the codes from OWN_CODE on, and the match carries it
+    var Own = globalThis.RowdyOwn, OWN = 'own', OWN_CODE = 26, used = null;
+    var READY = keys.filter(function (key) { return setIds.some(function (id) { return B.blockSets[id].blocks.indexOf(key) >= 0; }); });
+    function useOwn(def) {
+      var clean = Own.set(def, READY);
+      if (!clean) return null;
+      var bag = clean.blocks.map(function (b, i) {
+        if (typeof b === 'string') return keys.indexOf(b) + 1;
+        K.define(OWN_CODE + i, b.shape);
+        return OWN_CODE + i;
+      });
+      sets[OWN] = { id: OWN, name: 'My set', potatoTo: sets[setIds[setIds.length - 1]].potatoTo, bag: bag };
+      used = def;
+      return clean;
+    }
+    // what a set that a player made may do is what the last set of the game does
+    K.skillSet = function (id) { return id === OWN ? setIds[setIds.length - 1] : id; };
     // Saved values from before the sets had ids: 'plain' was the first set, 'all' (and nothing) the second.
     function setId(value) {
-      return setIds.indexOf(value) >= 0 ? value : setIds[value === 'plain' ? 0 : Math.min(1, setIds.length - 1)];
+      return setIds.indexOf(value) >= 0 || (value === OWN && sets[OWN]) ? value : setIds[value === 'plain' ? 0 : Math.min(1, setIds.length - 1)];
     }
     Core.pieces(K);
     Core.board(K);
@@ -150,14 +168,16 @@
       if (typeof list === 'number') list = Array.apply(null, Array(list)).map(function () { return {}; });
       if (!Array.isArray(list) || list.length < rules.players[0] || list.length > rules.players[1]) fail(rules.players.join(' to ') + ' players');
       if (!isWhole(config.seed, 4294967295)) fail('seed must be a uint32');
+      var own = config.blocks === OWN ? useOwn(config.own) : null;
       var match = {
         v: 2, mode: config.mode, seed: config.seed, tick: 0, level: 0, over: false, winner: null,
         squeeze: false, nextSqueezeTick: -1,
         handling: readHandling(config.handling), skills: config.skills !== false,
-        blocks: setId(config.blocks),
+        blocks: own ? OWN : setId(config.blocks === OWN ? null : config.blocks),
         rngMode: (config.seed ^ 0x5851F42D) >>> 0,
         shared: null, score: 0, rows: 0, players: []
       };
+      if (own) { match.own = own; used = own; }
       if (rules.board) {
         var cols = rules.board(match, list.length);
         match.shared = emptyField(cols);
@@ -245,6 +265,7 @@
     }
 
     function step(match, inputs) {
+      if (match.own && match.own !== used) useOwn(match.own);
       if (match.over) return [];
       var events = [], rules = RULES[match.mode];
       advanceTime(match, events);
@@ -262,6 +283,7 @@
 
     // a match saved by an older version: block sets have ids now
     function upgrade(match) {
+      if (match.own) useOwn(match.own);
       if (match.blocks === setId(match.blocks)) return match;
       match.blocks = setId(match.blocks);
       match.players.forEach(function (player) {
@@ -294,6 +316,11 @@
       }),
       BLOCK_SETS: setIds.map(function (id) { var s = sets[id]; return { id: id, name: s.name, potatoTo: s.potatoTo, blocks: s.bag.slice() }; }),
       setId: setId,
+      READY: READY,
+      useOwn: useOwn,
+      skillSet: K.skillSet,
+      // the set a match or a choice is played with, as the screens need it
+      setOf: function (id) { var s = sets[id] || sets[setIds[0]]; return { id: s.id, name: s.name, potatoTo: s.potatoTo, blocks: s.bag.slice() }; },
       upgrade: upgrade,
       SKILLS: K.SKILL_LIST.map(function (s) {
         return { id: s.id, name: s.name, target: s.target, games: s.games.slice(), bot: s.bot || null, wobble: s.wobble || null };

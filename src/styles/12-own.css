@@ -1,0 +1,24 @@
+/* ---------- own sets of blocks: their cards and the sheet that makes them ---------- */
+
+.setpic { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; min-height: 48px; }
+.setpic.plus { font: 400 44px/1 var(--display); }
+.card.sets { max-width: 420px; text-align: center; }
+.setshead { margin: 14px 0 8px; font-size: 16px; }
+.tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; }
+.tiles .tile { display: flex; align-items: center; justify-content: center; min-width: 64px; min-height: 56px; padding: 6px; line-height: 0; }
+.tiles .tile[aria-pressed=true] { background: var(--chosen); box-shadow: 0 0 0 3px var(--button), 0 0 0 6px var(--ink); }
+.tiles .tile:disabled { opacity: 1; cursor: default; }
+.tiles .newblock { font: 400 32px/1 var(--display); }
+.hint { margin: 4px 0 10px; font-weight: 700; }
+.cells { display: grid; grid-template-columns: repeat(5, 44px); justify-content: center; gap: 0; }
+.cells .cell { width: 44px; height: 44px; padding: 0; background: #FFFFFF; border: 1px dashed #5E8A7B; line-height: 0; cursor: pointer; }
+.cells .cell[aria-pressed=true] { border: 0; }
+.cells canvas { width: 44px; height: 44px; }
+.swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0; }
+.swatch { width: 40px; height: 40px; border: 3px solid var(--ink); border-radius: 50%; cursor: pointer; }
+.swatch[aria-pressed=true] { box-shadow: 0 0 0 3px var(--button), 0 0 0 6px var(--ink); }
+.setsfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; }
+.setsfoot .btn { min-height: 48px; padding: 0 16px; }
+.setsfoot .btn:disabled { opacity: .45; }
+.setsfoot .ncount { font-weight: 700; }
+.setlink { width: 100%; margin-top: 10px; padding: 8px; font-size: 12px; }
