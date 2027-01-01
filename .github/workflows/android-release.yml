@@ -61,6 +61,7 @@ jobs:
           npm ci
           npx cap add android
           npx cap sync android
+          cp -r res/. android/app/src/main/res/
       - name: Unpack the upload key
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
