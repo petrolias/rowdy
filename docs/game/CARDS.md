@@ -43,4 +43,4 @@ The cards of the games and the blocks. How to set them (`cards.json`, styles): [
 | Skills | each game card shows the skills it can hand out with the chosen blocks |
 
 ## Home on a phone
-What stands where, and which cards are a carousel, is set in `src/ui/home/home.json` ([ui/home](../../src/ui/home/README.md)). As shipped: on a phone, Link Play (where it can work), Party Play, "Play again", Solo and Vs Computer are one carousel; "Play again" is in the middle when there is a last match, else Solo; a swipe moves them.
+What stands where, and which cards are a carousel, is set in `src/ui/home/home.json` ([ui/home](../../src/ui/home/README.md)). As shipped: on a phone, "Play again", Solo, Vs Computer and Party Play are one carousel; "Play again" is in the middle when there is a last match, else Solo; a swipe moves them.

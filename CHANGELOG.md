@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.52.1
+- On a phone, Link Play stands beside the album again, not in the carousel. This reverts #305.
+
 ## 4.52.0
 - Solo has two games. Speedy: a new level every 20 seconds (the old game, its best scores stay). Step Up: a new level every 5 rows, the points of a clear times the level, the sill fills row by row. Each has its own best scores and stars. RULES.md says it.
 
