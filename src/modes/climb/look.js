@@ -1,4 +1,4 @@
-/* Climb on the screen: what it says of itself and its little scene. */
+/* Step Up on the screen: what it says of itself and its little scene. */
 (function () {
   'use strict';
   var Looks = globalThis.RowdyLooks;

@@ -1,2 +1,2 @@
-/* Hurry: one player, the level comes with time. */
-RowdyModes.add('solo', { name: 'Hurry' });
+/* Speedy: one player, the level comes with time. */
+RowdyModes.add('solo', { name: 'Speedy' });

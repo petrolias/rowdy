@@ -1,4 +1,4 @@
-/* Hurry on the screen: what it says of itself and its little scene. */
+/* Speedy on the screen: what it says of itself and its little scene. */
 (function () {
   'use strict';
   var Looks = globalThis.RowdyLooks;
