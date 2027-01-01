@@ -113,12 +113,14 @@ await openBook('pets');
 await ctx.close();
 
 // the demo flags of the album: the address turns them on, and a made-up album saves nothing
-for (const [asked, least, most] of [['', 0, 0], ['?demoAlbumHalf=true', 10, 20], ['?demoAlbumFull=true', 31, 31], ['?demoAlbumEmpty=true', 0, 0]]) {
+for (const [asked, least, most] of [['', 0, 0], ['?demoAlbumHalf=true', 10, 20], ['?demoAlbumFull=true', 'all', 'all'], ['?demoAlbumEmpty=true', 0, 0]]) {
   const { ctx, page, errs } = await open(browser, 390, 780, { url: pathToFileURL(join(root, 'build/index.html')).href + asked, keepCards: true });
   await page.locator('#openAlbum').click();
   await page.locator('.album [data-book="pets"]').click();
   const n = await page.locator('.album li.stuck').count();
-  ok((asked || 'no flag') + ' has ' + n + ' stickers', n >= least && n <= most);
+  // a full album holds the pet of every place that is not a country, however many there are
+  const all = await page.evaluate(() => RowdyScenes.LIST.filter(s => s.group !== 'countries').length);
+  ok((asked || 'no flag') + ' has ' + n + ' stickers', least === 'all' ? n === all : n >= least && n <= most);
   ok('nothing is saved: ' + errs.join(' | '), !errs.length && await page.evaluate(() => localStorage.getItem('rowdy.album')) === null);
   await ctx.close();
 }
