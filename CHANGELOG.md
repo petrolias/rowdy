@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.38.0
+- A new place, 1983: a neon arcade night in pixel art, with its own tune, a car and the mascot Retro.
+
 ## 4.37.2
 - "Rowdy Bricks" under the icon on the phone home screen. The package name app.rowdy.game stays unchanged on purpose.
 
