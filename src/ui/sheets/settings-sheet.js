@@ -24,7 +24,7 @@
     tile(box, 'music', icon('music', 36), 'Music', function () { toggleMusic(); after('music'); }, settings.music);
     tile(box, 'ghost', icon('shadow', 42), 'Shadow', function () { settings.ghost = !settings.ghost; saveSettings(); after('ghost'); }, settings.ghost);
     // the player's own blocks: from Home only, never in the middle of a game
-    if (!session) tile(box, 'sets', icon('blocks', 42), 'My blocks', function () { openMySets(true); });
+    if (!session) tile(box, 'sets', icon('brush', 42), 'My blocks', function () { openMySets(true); });
     tile(box, 'controls', icon('pad', 36), 'Controls', openControls);
     var lang = tile(box, 'languages', icon('globe', 36), '', openLanguages);
     el('b', 'tongue', lang).textContent = languageName();
