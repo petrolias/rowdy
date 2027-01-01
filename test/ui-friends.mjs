@@ -51,9 +51,9 @@ for (const game of ['battle', 'coop']) {
   await a.page.locator('[data-act=code]').tap();
   ok(await a.page.locator('.code.big').getAttribute('data-code') === code, game + ': the arrow goes back to the code');
   await a.page.locator('[data-act=next]').tap();
-  await choose(a.page, 'game', game, 'tap');
+  ok(!await a.page.locator('[data-act=go]').count(), game + ': no start button under the cards');
   await a.page.screenshot({ path: `/tmp/h/friends-lobby-${game}.png` });
-  await a.page.locator('[data-act=go]').tap();
+  await choose(a.page, 'game', game, 'tap');
   for (const d of [a, b, c]) await wait(d, () => window.__rowdy.state().screen === 'play');
 
   // each one moves their own piece, and everybody sees it
@@ -116,7 +116,6 @@ for (const game of ['battle', 'coop']) {
   await wait(a, () => document.querySelectorAll('.crowd .face').length === 2);
   await a.page.locator('[data-act=next]').click();
   await choose(a.page, 'game', 'battle', 'click');
-  await a.page.locator('[data-act=go]').click();
   // the guest slams everything down until the match is over
   for (let i = 0; i < 1500 && (await state(a)).screen !== 'matchEnd'; i++) {
     await b.page.keyboard.press('Enter');

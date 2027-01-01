@@ -174,9 +174,8 @@
       crowd(card);
       var list = MODES.filter(function (m) { return !m.alone; });
       if (!list.some(function (m) { return m.id === settings.mode; })) settings.mode = settings.rival;
-      matchPicks(card, list, drawFriends, function (id) { settings.mode = id; saveSettings(); drawFriends(); });
-      var go_ = big('Start now', 'ink', 'go', startFriends);
-      go_.disabled = castNow().n < 2;
+      // the card of a game starts it: there is no button under the cards
+      matchPicks(card, list, drawFriends, function (id) { settings.mode = id; saveSettings(); drawFriends(); startFriends(); });
     } else if (net.view === 'wait') {
       codeRow(card, net.code);
       crowd(card);
