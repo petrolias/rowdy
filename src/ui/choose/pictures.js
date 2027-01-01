@@ -96,7 +96,8 @@
   }
   // what the looks of the skills and modes draw their scenes with
   var DRAW = { box_: box_, line_: line_, moving: moving, doll: doll, clockFace: clockFace,
-    street: street, house: house, cat: cat, brick: brick, brickIds: Engine.PIECES.map(function (p) { return p.id; }) };
+    street: street, house: house, cat: cat, brick: brick, // only blocks that a set still deals are drawn
+    brickIds: Engine.BLOCK_SETS.reduce(function (ids, set) { return ids.concat(set.blocks.filter(function (id) { return ids.indexOf(id) < 0; })); }, []) };
 
   function gamePicture(mode) { return svg_('0 0 160 96', gameOf(mode).picture(DRAW)); }
 

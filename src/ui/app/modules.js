@@ -107,6 +107,7 @@
     now.group = place && place.group;
     now.mode = s.mode;
     if (!m) return now;
+    now.seconds = m.tick / 60; // how long it was played: a pause makes no ticks
     // the seats of the people at this device: not the computer's, and in Link Play only our own
     var seats = net ? [net.me] : m.players.map(function (p, i) { return i; }).filter(function (i) { return !s.solo || i === 0; });
     now.people = seats.map(function (p) { return s.cast[p]; });

@@ -43,15 +43,16 @@
 
   function mascotOpen(set, state, placeId) { return (state.plays[placeId] || 0) >= set.mascotGames; }
 
-  // a finished game in a place: the stars and the count. Says what came of it
-  function finish(storage, set, placeId) {
+  // a finished game in a place: the count, and the stars when it was played long enough. Says what came of it
+  function finish(storage, set, placeId, seconds) {
     var state = read(storage, set), before = state.stars;
     if (!placeId) return { stars: before, gained: 0, mascot: false, state: state };
     var had = mascotOpen(set, state, placeId);
-    state.stars += set.starsPerGame;
+    var gained = seconds >= set.starSeconds ? set.starsPerGame : 0;
+    state.stars += gained;
     state.plays[placeId] = (state.plays[placeId] || 0) + 1;
     write(storage, state);
-    return { stars: state.stars, gained: set.starsPerGame, mascot: !had && mascotOpen(set, state, placeId), state: state };
+    return { stars: state.stars, gained: gained, mascot: !had && mascotOpen(set, state, placeId), state: state };
   }
 
   // pay a price and add the id to a list; false when there are not stars enough, or it is there already

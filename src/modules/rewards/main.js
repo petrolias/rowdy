@@ -157,10 +157,10 @@
     // after a game, on its card: the stars held now, and a mascot that joined
     app.on('finished', function (news) {
       if (!on()) return;
-      var got = R.finish(storage(), set, news.place);
-      if (!got.gained) return;
-      var html = '<span class="stars-held">' + total() + '</span>';
+      var got = R.finish(storage(), set, news.place, news.seconds);
       var m = got.mascot && app.world().mascots.filter(function (x) { return x.place === news.place; })[0];
+      if (!got.gained && !m) return;
+      var html = got.gained ? '<span class="stars-held">' + total() + '</span>' : '';
       if (m) {
         var who = document.createElement('div');
         who.className = 'joined';

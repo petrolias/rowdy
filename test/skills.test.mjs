@@ -374,9 +374,9 @@ test('together: random presses never make the pieces overlap, and replay the sam
 
 // ---------- blocks ----------
 
-test('plain deals only the seven shapes over 500 pieces; all deals all twelve', () => {
+test('each set deals its own shapes and no other over 500 pieces', () => {
   const Game = createRequire(import.meta.url)('../src/core/engine.js');
-  for (const [blocks, want] of [['plain', 7], ['all', 12]]) for (const mode of Game.MODES) {
+  for (const { id: blocks, blocks: want } of Game.BLOCK_SETS) for (const mode of Game.MODES) {
     const m = Game.createMatch({ mode, seed: 31, blocks, players: mode === 'solo' ? [{}] : [{}, {}] });
     const seen = new Set(), count = [0, 0];
     for (let t = 0; count[0] < 500; t++) {
@@ -386,7 +386,7 @@ test('plain deals only the seven shapes over 500 pieces; all deals all twelve', 
       for (const p of m.players) for (const type of p.next) seen.add(type);
       assert.ok(t < 20000, 'stuck');
     }
-    assert.deepStrictEqual([...seen].sort((a, b) => a - b), Array.from({ length: want }, (_, i) => i + 1), `${blocks} ${mode}`);
+    assert.deepStrictEqual([...seen].sort((a, b) => a - b), [...want].sort((a, b) => a - b), `${blocks} ${mode}`);
   }
 });
 

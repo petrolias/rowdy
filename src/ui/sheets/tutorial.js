@@ -93,8 +93,8 @@
     lower(p);
     if (lesson.done === 'clear') {
       // a flat piece two steps to the right of the gap clears the bottom row
-      cells(match, function (x, y) { return y === last && (x < 1 || x > 4); });
-      if (p.piece) { p.piece.type = 1; p.piece.rot = 0; p.piece.x = 3; }
+      cells(match, function (x, y) { return y === last && (x < 1 || x > 3); });
+      if (p.piece) { p.piece.type = Engine.BLOCK_SETS[0].blocks[0]; p.piece.rot = 0; p.piece.x = 3; }
     } else if (isSkillButton(lesson.done)) {
       cells(match, function (x, y) { return TUT_LESSON.pile(x, y, last, Engine.W); });
       p.pocket.length = 0;
