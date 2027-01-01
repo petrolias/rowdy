@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.42.0 | 2027-01-01 13:28 | v4.42.0 | #283 feat: Pizza, a new place with Special |
 | 4.41.0 | 2027-01-01 13:24 | v4.41.0 | #282 feat: Lambs, a new meadow with a wolf far away |
 | 4.40.0 | 2027-01-01 13:18 | v4.40.0 | #281 feat: Rock, a new place with Joe and his band |
 | 4.39.1 | 2027-01-01 13:15 | v4.39.1 | #287 fix: android-release workflow is valid YAML again |
