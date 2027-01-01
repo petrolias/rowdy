@@ -6,7 +6,7 @@ When an ability is added, changed or removed, this page changes in the same pull
 ## Playing
 | Ability | Details |
 |---|---|
-| Own sets of blocks: pick and draw them, send them as a link | [blocks](../src/blocks/README.md#a-players-own-sets) |
+| Own sets of blocks: pick and draw them | [blocks](../src/blocks/README.md#a-players-own-sets) |
 | Four ways to play: Solo, Vs Computer (four levels), Party Play on one screen, Link Play on several devices | [RULES](game/RULES.md) §6 |
 | Games: Battle, Beat the clock, Hot potato, Race, Together, Alone | [RULES](game/RULES.md) §3 |
 | Two sets of blocks: Bricks and Rowdy | [RULES](game/RULES.md) §2 |

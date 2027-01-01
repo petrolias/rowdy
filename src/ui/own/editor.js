@@ -4,6 +4,14 @@
 
   var COLORS = ['#C92F2F', '#F2882E', '#FFDD55', '#BDE665', '#0F7F63', '#3E7BF0', '#6B2E7E', '#F78FC4'];
 
+  // a button with a picture and no word; the word is for a screen reader
+  function picButton(parent, pic, word, cls) {
+    var b = button(cls, parent);
+    svg(b, icon(pic, 26));
+    ariaLabel(b, word);
+    return b;
+  }
+
   // open: { ready: id } shows a set of the game; { place, def } edits one of the player's (place -1: a new one).
   // home: where its back button leads, when it was opened from the list of sets
   function openSets(opener, open, redraw, home) {
@@ -15,10 +23,11 @@
       s.blocks.forEach(function (b) { if (typeof b !== 'string' && !drawn.some(function (d) { return sameSet(d, b); })) drawn.push(b); });
     });
 
-    function page(title, back) {
+    // a title is seen only when it is the name of a set
+    function page(title, back, named) {
       card.textContent = '';
       card.className = 'card sets';
-      var h = sheetTitle(card, title);
+      var h = sheetTitle(card, title, named ? '' : 'sr');
       closeX(card, h, back || home);
     }
     function leave() {
@@ -34,7 +43,7 @@
       else if (draft.blocks.length < Own.MOST) draft.blocks.push(block);
     }
     function grid(title, blocks, extra) {
-      el('h3', 'setshead', card, title);
+      el('h3', 'sr', card, title);
       var box = el('div', 'blockbtns', card);
       blocks.forEach(function (block) {
         var b = button('btn blockbtn', box);
@@ -55,7 +64,8 @@
         return;
       }
       var top = card.scrollTop;
-      page(open.place < 0 ? 'New set' : 'My set');
+      if (open.place < 0) page('New set');
+      else page(nameOf(open.def, open.place), null, true);
       grid('The game\'s blocks', Engine.READY);
       grid('My blocks', drawn, function (box) {
         var add = button('btn blockbtn newblock', box);
@@ -65,11 +75,12 @@
       });
       var foot = el('div', 'setsfoot', card), fine = Own.set(draft, Engine.READY);
       el('span', 'ncount', foot).textContent = draft.blocks.length + ' / ' + Own.MOST;
-      var done = button('btn ink', foot, 'Done');
+      var done = picButton(foot, 'check', 'Done', 'btn ink');
       done.setAttribute('data-sets', 'done');
       done.disabled = !fine;
       done.addEventListener('click', function () {
         var all = ownSets();
+        if (fine.name === undefined) fine.name = newName(all);
         if (open.place >= 0) all[open.place] = fine; else all.push(fine);
         keepSets(all.slice(-Own.MOST));
         newSetAt = false;
@@ -78,19 +89,8 @@
         saveSettings();
         leave();
       });
-      if (fine) {
-        var link = button('btn', foot, 'Copy link');
-        link.addEventListener('click', function () {
-          var address = window.location.href.split(/[?#]/)[0] + '?set=' + Own.encode(fine);
-          var shown = card.querySelector('.setlink') || el('input', 'setlink', card);
-          shown.readOnly = true;
-          shown.value = address;
-          shown.select();
-          if (navigator.clipboard) navigator.clipboard.writeText(address).then(function () { setText(link, 'Copied!'); }, function () { /* the address is shown */ });
-        });
-      }
       if (open.place >= 0) {
-        var gone = button('btn', foot, 'Delete');
+        var gone = picButton(foot, 'trash', 'Delete', 'btn');
         gone.setAttribute('data-sets', 'delete');
         gone.addEventListener('click', function () {
           var all = ownSets();
@@ -118,7 +118,6 @@
       }
       function draw() {
         page('New block', list);
-        el('p', 'hint', card, '2, 3 or 5 squares that touch');
         var board = el('div', 'cells', card), now = made(), fine = Own.piece(now);
         var Gfx = globalThis.RowdyGfx, dpr = window.devicePixelRatio || 1, S = Math.round(44 * dpr);
         Gfx.define(SCRATCH, { shape: ['XX', 'X.'], color: color, eyes: 'ink', mouth: mouth, sleep: 'o' });
@@ -159,8 +158,8 @@
           b.addEventListener('click', function () { Sound.play('tick'); mouth = m; draw(); });
         });
         var foot = el('div', 'setsfoot', card);
-        el('span', 'ncount', foot).textContent = String(Object.keys(cells).length);
-        var done = button('btn ink', foot, 'Done');
+        el('span', 'ncount', foot).textContent = Object.keys(cells).length + ' \u2192 ' + Own.SIZES.join(' \u00b7 ');
+        var done = picButton(foot, 'check', 'Done', 'btn ink');
         done.setAttribute('data-sets', 'made');
         done.disabled = !fine;
         done.addEventListener('click', function () {
@@ -182,12 +181,13 @@
     function again() { openMySets(); }
     card.textContent = '';
     card.className = 'card sets';
-    closeX(card, sheetTitle(card, 'My blocks'));
+    closeX(card, sheetTitle(card, 'My blocks', 'sr'));
     var box = el('div', 'blockbtns', card), mine = ownSets();
     mine.forEach(function (def, i) {
       var b = button('btn blockbtn', box);
       b.innerHTML = setPicture(def);
-      ariaLabel(b, 'My set');
+      ariaLabel(b, nameOf(def, i));
+      el('b', '', b, nameOf(def, i));
       b.addEventListener('click', function () { Sound.play('tick'); openSets(null, { place: i, def: def }, function () {}, again); });
     });
     var add = button('btn blockbtn newblock', box);

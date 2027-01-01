@@ -1,6 +1,9 @@
 /* ---------- own sets of blocks: their cards and the sheet that makes them ---------- */
 
 .setpic { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; min-height: 48px; }
+.setpic .pencil { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 2px solid var(--ink); border-radius: 50%; background: var(--button); color: var(--ink); line-height: 0; }
+.blockbtn b { display: block; width: 100%; margin-top: 4px; font-size: 13px; line-height: 1.1; }
+.card.sets .blockbtn:has(b) { flex-direction: column; }
 .setpic.plus { font: 400 44px/1 var(--display); }
 .card.sets { max-width: 420px; text-align: center; }
 .setshead { margin: 14px 0 8px; font-size: 16px; }

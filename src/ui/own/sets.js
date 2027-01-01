@@ -29,6 +29,13 @@
     try { window.localStorage.setItem(SETS_STORE, JSON.stringify({ v: 1, sets: list })); } catch (e) { /* storage is not available here */ }
   }
   function sameSet(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function nameOf(def, i) { return Own.NAMES[def.name === undefined ? i % Own.NAMES.length : def.name]; }
+  // a name that no other set has yet, by chance
+  function newName(list) {
+    var free = Own.NAMES.map(function (n, i) { return i; }).filter(function (i) { return !list.some(function (s) { return s.name === i; }); });
+    if (!free.length) free = [0];
+    return free[Math.floor(Math.random() * free.length)];
+  }
   function placeOfSet(list, def) { for (var i = 0; i < list.length; i++) if (sameSet(list[i], def)) return i; return -1; }
 
   // one block as a picture, painted by the painter of the game; each cell `css` wide
@@ -52,5 +59,6 @@
   // the picture of a set's card: what is in it, the player's own blocks first
   function setPicture(def) {
     var own = def.blocks.filter(function (b) { return typeof b !== 'string'; }), rest = def.blocks.filter(function (b) { return typeof b === 'string'; });
-    return '<span class="setpic">' + own.concat(rest).slice(0, 4).map(function (b) { return blockPicture(b, 11); }).join('') + '</span>';
+    return '<span class="setpic">' + own.concat(rest).slice(0, 4).map(function (b) { return blockPicture(b, 11); }).join('') +
+      '<i class="pencil">' + icon('pencil', 14) + '</i></span>';
   }

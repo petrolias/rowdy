@@ -6,6 +6,10 @@
   var SIZES = [2, 3, 5], GRID = 5, FEWEST = 3, MOST = 12;
   var MOUTHS = ['smile', 'frown'], SLEEPS = ['o', 'flat', 'wave', 'frown', 'smile'];
 
+  // what a set is called: one of these, kept as its place in the list, so every language reads its own
+  var NAMES = ['Wobbly Waffles', 'Sleepy Socks', 'Jumpy Jellies', 'Noisy Noodles', 'Giggly Goats', 'Dancing Donuts', 'Silly Sausages',
+    'Bouncy Bananas', 'Sneezy Penguins', 'Ticklish Turnips'];
+
   function cellsOf(shape) {
     var out = [];
     shape.forEach(function (row, y) {
@@ -62,7 +66,8 @@
   function set(def, ready) {
     if (!def || !Array.isArray(def.blocks) || def.blocks.length < FEWEST || def.blocks.length > MOST) return null;
     var blocks = def.blocks.map(function (b) { return typeof b === 'string' ? (ready.indexOf(b) >= 0 ? b : null) : piece(b); });
-    return blocks.indexOf(null) >= 0 ? null : { blocks: blocks };
+    if (blocks.indexOf(null) >= 0) return null;
+    return NAMES[def.name] ? { name: def.name, blocks: blocks } : { blocks: blocks };
   }
 
   // the set as one word of an address (?set=...)
@@ -71,7 +76,7 @@
     try { return text && text.length < 4000 ? set(JSON.parse(atob(text.replace(/-/g, '+').replace(/_/g, '/'))), ready) : null; } catch (e) { return null; }
   }
 
-  var RowdyOwn = { SIZES: SIZES, GRID: GRID, FEWEST: FEWEST, MOST: MOST, MOUTHS: MOUTHS, piece: piece, set: set, encode: encode, decode: decode };
+  var RowdyOwn = { SIZES: SIZES, GRID: GRID, FEWEST: FEWEST, MOST: MOST, MOUTHS: MOUTHS, NAMES: NAMES, piece: piece, set: set, encode: encode, decode: decode };
   globalThis.RowdyOwn = RowdyOwn;
   if (typeof module !== 'undefined' && module.exports) module.exports = RowdyOwn;
 })();
