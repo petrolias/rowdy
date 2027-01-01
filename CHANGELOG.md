@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.50.0
+- Make your own blocks. An editor draws a block (2, 3 or 5 squares that touch), with a colour, one of three pairs of eyes and one of three mouths. A player keeps sets of their own, made of the game's blocks and up to ten drawn ones; each set gets a funny name. The editor is in Settings ("My blocks") and on the block cards before a game. In Link Play everybody plays with the blocks of the one who started. The Bricks set no longer deals the two corner-touching pairs: it has six shapes.
+
 ## 4.49.2
 - Nothing in the game. The Android bundle now has the same version as the game and is built after every release.
 
