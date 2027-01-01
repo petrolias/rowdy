@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.48.2
+- After a game you see how many stars you hold, without the "+1". The number is also where you choose a character, and it no longer lies on top of other graphics. The choice of a character and of a theme have no title, so there is more room.
+
 ## 4.48.1
 - The rows that come from rivals are plain grey, in every place, so they look solid instead of see-through.
 
