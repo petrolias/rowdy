@@ -126,14 +126,8 @@
       pathsSvg([symbolD(i)]) + '</svg>';
   }
 
-  // the piece, its empty outline below, and the floor
-  function shadowIcon(n) {
-    return svgOpen('0 0 24 24', n, n, ' fill="currentColor"') + '<path d="' + box(6, 1, 12, 4) + box(10, 5, 4, 4) + '"/><path d="M6.8 12.8H17.2V15.2H13.6V19H10.4V15.2H6.8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="' + box(2, 21, 20, 2) + '"/>' + '</svg>';
-  }
-
   function icon(name, size) {
     var n = +size || 24;
-    if (name === 'shadow') return shadowIcon(n);
     // a skill may have a flat icon too: its own paths, or the name of one above
     var own = looks().skill[name], paths = own && own.flat ? (typeof own.flat === 'string' ? ICONS[own.flat] : own.flat) : ICONS[name];
     return svgOpen('0 0 24 24', n, n, ' fill="currentColor"') + pathsSvg(paths || ICONS.box) + '</svg>';

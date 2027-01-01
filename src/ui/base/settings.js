@@ -7,7 +7,7 @@
   var newcomer = RowdyCards.cards.games.order.filter(function (id) { return MODES.some(function (m) { return m.id === id && m.rivals; }); })[0] || firstGame('rivals');
   var settings = {
     v: 3, players: 2, solo: true, cpu: 'easy', kind: 'keys', mode: newcomer, rival: newcomer, blocks: Engine.BLOCK_SETS[Engine.BLOCK_SETS.length - 1].id, rounds: 1, easy: [false, false, false, false], arr: null, muted: false,
-    theme: PLACES[0].id, ghost: true, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, skills: true, cast: CAST_IDS.slice(0, 4), keys: null, pads: null,
+    theme: PLACES[0].id, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, skills: true, cast: CAST_IDS.slice(0, 4), keys: null, pads: null,
     choices: {}, last: null
   };
   var chosen = { kind: false, rounds: true };
@@ -41,7 +41,6 @@
     else if (data.seating === 'side') settings.arr = 'row';
     if (typeof data.muted === 'boolean') settings.muted = data.muted;
     if (validTheme(data.theme)) settings.theme = data.theme;
-    if (typeof data.ghost === 'boolean') settings.ghost = data.ghost;
     if (typeof data.music === 'boolean') settings.music = data.music;
     if (typeof data.lang === 'string') settings.lang = data.lang;
     if (data.padMaps) settings.padMaps = Input.cleanPadMaps(data.padMaps);

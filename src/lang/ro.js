@@ -163,7 +163,6 @@ RowdyLang.add('ro', 'Română', {
   'Try it': 'Încearcă',
   'How tough?': 'Cât de greu?',
   'Website': 'Site web',
-  'Shadow': 'Umbră',
   'Controls': 'Comenzi',
   'Play again': 'Joacă din nou',
   'Again': 'Din nou'

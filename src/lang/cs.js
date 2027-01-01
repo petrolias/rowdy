@@ -163,7 +163,6 @@ RowdyLang.add('cs', 'Čeština', {
   'Try it': 'Vyzkoušej',
   'How tough?': 'Jak těžké?',
   'Website': 'Web',
-  'Shadow': 'Stín',
   'Controls': 'Ovládání',
   'Play again': 'Hrát znovu',
   'Again': 'Znovu'

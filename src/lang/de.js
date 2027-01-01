@@ -163,7 +163,6 @@ RowdyLang.add('de', 'Deutsch', {
   'Try it': 'Ausprobieren',
   'How tough?': 'Wie schwer?',
   'Website': 'Website',
-  'Shadow': 'Schatten',
   'Controls': 'Steuerung',
   'Play again': 'Nochmal spielen',
   'Again': 'Nochmal'

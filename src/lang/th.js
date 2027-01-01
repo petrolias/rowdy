@@ -163,7 +163,6 @@ RowdyLang.add('th', 'ไทย', {
   'Try it': 'ลองดู',
   'How tough?': 'ยากแค่ไหน?',
   'Website': 'เว็บไซต์',
-  'Shadow': 'เงา',
   'Controls': 'การควบคุม',
   'Play again': 'เล่นอีกครั้ง',
   'Again': 'อีกครั้ง'
