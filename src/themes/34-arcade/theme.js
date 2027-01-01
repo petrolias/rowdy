@@ -1,4 +1,4 @@
-/* Rowdy - 1983. An old arcade hall at night: neon tubes, a striped sunset, a grid floor, cabinets and coins.
+/* Rowdy - 1983. An old arcade hall at night, in pixel art: neon tubes, a striped sunset, a grid floor, cabinets and coins.
    Neon is flat paint: a dark edge, a bright tube and a pale line in its middle. No blur, no glow. */
 (function () {
   'use strict';
@@ -13,27 +13,51 @@
     function tube(d, col, w) {
       return L(d, K.ink(), w + 4) + L(d, col, w) + L(d, W, Math.max(1, w * 0.28));
     }
-    // "1983" written with neon tubes, each digit 20 x 36
-    var DIGITS = ['M4 8L12 0V36', 'M20 14Q20 20 10 20Q0 20 0 10Q0 0 10 0Q20 0 20 12Q20 36 4 36',
-      'M10 17Q2 17 2 9Q2 0 10 0Q18 0 18 9Q18 17 10 17Q0 17 0 26Q0 36 10 36Q20 36 20 26Q20 17 10 17',
-      'M2 3Q8 -2 15 2Q22 10 8 17Q22 18 19 29Q14 40 1 33'];
-    function year(x, y, s) { // centred on x, top at y
-      var out = '', i;
-      for (i = 0; i < 4; i++) out += G(-56 + i * 30, 0, 1, tube(DIGITS[i], i % 2 ? CYAN : PINK, 5));
-      return G(x, y, s, out);
-    }
-    function bolt(x, y, r) { return tube('M' + (x + r * 0.3) + ' ' + (y - r) + 'l' + (-r * 0.9) + ' ' + r * 1.15 + 'h' + r * 0.8 + 'l' + (-r * 0.5) + ' ' + r * 0.85, YEL, r * 0.22); }
-    function spark(x, y, r) {
-      return tube('M' + x + ' ' + (y - r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y + r) +
-        'Q' + x + ' ' + y + ' ' + (x - r) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y - r) + 'Z', PINK, r * 0.18);
-    }
-    function crescent(x, y, r) { return tube('M' + x + ' ' + (y - r) + 'A' + r + ' ' + r + ' 0 1 0 ' + x + ' ' + (y + r) + 'Q' + (x - r * 0.9) + ' ' + y + ' ' + x + ' ' + (y - r) + 'Z', CYAN, r * 0.18); }
-    function sun(x, y, r) { // a striped sunset, sitting on y
-      var s = P('M' + (x - r) + ' ' + y + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + r) + ' ' + y + 'Z', ORA, 3), i;
-      s += P('M' + (x - r * 0.8) + ' ' + (y - r * 0.6) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + r * 0.8) + ' ' + (y - r * 0.6) + 'Z', YEL);
-      for (i = 0; i < 4; i++) s += R(x - r, y - r * 0.12 - i * r * 0.17, r * 2, Math.max(2, r * (0.07 - i * 0.012)), NIGHT);
+    // pixel art: each letter of a map is one square of its colour, '.' is empty; a dark edge goes round the shape
+    function px(x, y, c, map, cols, edge) {
+      var e = edge === undefined ? c * 0.45 : edge, under = '', runs = {}, r, i, j, ch, s = '';
+      function box(bx, by, w, h) { return 'M' + K.n(bx) + ' ' + K.n(by) + 'h' + K.n(w) + 'v' + K.n(h) + 'h' + K.n(-w) + 'Z'; }
+      for (r = 0; r < map.length; r++) {
+        for (i = 0; i < map[r].length; i = j) {
+          ch = map[r].charAt(i);
+          for (j = i + 1; j < map[r].length && map[r].charAt(j) === ch; j++);
+          if (ch === '.') continue;
+          if (e) under += box(x + i * c - e, y + r * c - e, (j - i) * c + e * 2, c + e * 2);
+          runs[ch] = (runs[ch] || '') + box(x + i * c, y + r * c, (j - i) * c + 0.3, c + 0.3);
+        }
+      }
+      if (under) s += P(under, K.ink());
+      for (ch in runs) s += P(runs[ch], cols[ch]);
       return s;
     }
+    var DIGITS = [['..XX.', '.XXX.', '..XX.', '..XX.', '..XX.', '..XX.', 'XXXXX'], ['.XXX.', 'XX.XX', 'XX.XX', '.XXXX', '...XX', '..XX.', 'XXX..'],
+      ['.XXX.', 'XX.XX', 'XX.XX', '.XXX.', 'XX.XX', 'XX.XX', '.XXX.'], ['XXXX.', '...XX', '...XX', '.XXX.', '...XX', '...XX', 'XXXX.']];
+    function year(x, y, s) { // "1983" centred on x, top at y
+      var out = '', i;
+      for (i = 0; i < 4; i++) {
+        out += px(-57 + i * 30, 0, 5, DIGITS[i], { X: i % 2 ? CYAN : PINK }) + R(-57 + i * 30 + (i ? 5 : 10), i === 3 ? 0 : 5, 2, 2, W);
+      }
+      return G(x, y, s, out);
+    }
+    function sun(x, y, r) { // a sunset in steps, sitting on y
+      var s = '', n = 12, h = r / n, i, w;
+      for (i = 0; i < n; i++) {
+        w = Math.round(Math.sqrt(1 - (i / n) * (i / n)) * n) * h;
+        s += R(x - w - 3, y - (i + 1) * h - 3, w * 2 + 6, h + 6, K.ink());
+      }
+      for (i = 0; i < n; i++) {
+        w = Math.round(Math.sqrt(1 - (i / n) * (i / n)) * n) * h;
+        s += R(x - w, y - (i + 1) * h, w * 2, h + 0.3, i < 6 ? ORA : YEL);
+        if (i % 2 && i < 8) s += R(x - w, y - (i + 1) * h, w * 2, h * (0.55 - i * 0.05), NIGHT);
+      }
+      return s;
+    }
+    var BOLT = ['...XXX', '..XXX.', '.XXX..', 'XXXXXX', '...XX.', '..XX..', '.XX...', 'X.....'];
+    var SPARK = ['...X...', '...X...', '..XXX..', 'XXXWXXX', '..XXX..', '...X...', '...X...'];
+    var MOON = ['..XXX..', '.XXX...', 'XXX....', 'XXX....', 'XXX....', '.XXX...', '..XXX..'];
+    function bolt(x, y, r) { var c = r / 4; return px(x - c * 3, y - c * 4, c, BOLT, { X: YEL }); }
+    function spark(x, y, r) { var c = r / 3.5; return px(x - c * 3.5, y - c * 3.5, c, SPARK, { X: PINK, W: W }); }
+    function crescent(x, y, r) { var c = r / 3.5; return px(x - c * 3.5, y - c * 3.5, c, MOON, { X: CYAN }); }
     function grid(y, h, x0, x1) { // floor lines running away to the middle
       var s = R(x0, y, x1 - x0, h, FLOOR, 3), i, mid = (x0 + x1) / 2, k;
       for (i = -12; i <= 12; i++) {
@@ -44,34 +68,33 @@
       return s;
     }
     function coin(x, y, s) {
-      return G(x, y, s, C(0, 0, 12, YEL, 3) + C(0, 0, 7, '#F2B42A', 2) + L('M0 -4v8', W, 2.5) + L('M-8 -5q3 -5 8 -5', W, 2));
+      return G(x, y, s, px(-10.5, -12, 3, ['..YYY..', '.YWOOY.', 'YWOYOOY', 'YWOYOOY', 'YOOYOOY', 'YOOYOOY', '.YOOOY.', '..YYY..'], { Y: YEL, W: W, O: '#F2A82A' }));
     }
     function joystick(x, y, s, col) { // stands on y
-      return G(x, y, s, R(-22, -12, 44, 12, BODY, 3, 4) + L('M0 -12L6 -34', K.ink(), 8) + L('M0 -12L6 -34', '#C9CBE6', 4) +
-        C(7, -40, 11, col, 3) + C(3, -44, 3, W) + C(-13, -14, 4.5, LIME, 2.4));
+      return G(x, y, s, px(-20, -45, 4, ['....XXX...', '....XWXX..', '....XXXX..', '.....XX...', '.....SS...', '.....SS...', '....SS....',
+        '..G.SS....', 'BBBBBBBBBB', 'BBBBBBBBBB', 'BBBBBBBBBB'], { X: col, W: W, S: '#C9CBE6', G: LIME, B: BODY }));
     }
+    var CAR = ['.......PPPPPPPPP........', '......PPDDDPDDDPP.......', '.....PPDDDDPDDDDPP......', '....PPPDDDDPDDDDDPP.....',
+      '.PPPPPPPPPPPPPPPPPPPPPP.', 'OPPPPPPPPPPPPPPPPPPPPPPY', 'PCCCCCCCCCCCCCCCCCCCCCCP', 'PPKKKKPPPPPPPPPPPKKKKPPP',
+      '.KKSSKK.........KKSSKK..', '..KKKK...........KKKK...'];
     function car(x, y, s) { // a low retro sports car seen from the side, stands on y
-      var k = K.ink();
-      function wheel(wx) { return C(wx, -9, 10, k, 0) + C(wx, -9, 4.5, '#C9CBE6', 2) + C(wx, -9, 1.5, k); }
-      return G(x, y, s, P('M-46 -10V-24Q-44 -28 -34 -29L-20 -42Q-17 -45 -12 -45H9Q14 -45 18 -40L28 -29Q46 -27 49 -19V-10Z', PINK, 3) +
-        P('M-27 -29L-16 -40H-3V-29ZM3 -40H10L20 -29H3Z', '#10263D', 2.4) + tube('M-40 -19H36', CYAN, 3) +
-        R(43, -23, 6, 6, YEL, 2, 2) + R(-46, -24, 5, 7, ORA, 2, 1) + L('M-30 -31H-8', W, 2.5) + wheel(-26) + wheel(28));
+      return G(x, y, s, px(-48, -40, 4, CAR, { P: PINK, D: '#10263D', O: ORA, Y: YEL, C: CYAN, K: '#7457D6', S: '#F4EEFF' }));
     }
     // a little arcade cabinet, stands on y; with a face it is the mascot
     function cabinet(x, y, s, col, face) {
-      var k = K.ink();
-      var b = P('M-24 0V-46L-18 -54L-24 -62V-84Q-24 -90 -18 -90H18Q24 -90 24 -84V-62L18 -54L24 -46V0Z', col, 3) +
-        R(-19, -86, 38, 10, YEL, 2.4, 3) + tube('M-12 -81h24', PINK, 2) + R(-18, -73, 36, 24, '#10263D', 2.6, 4) +
-        P('M-18 -54L-24 -46H24L18 -54Z', BODY, 2.6) + C(-9, -50, 2.8, PINK, 1.6) + C(9, -50, 2.8, LIME, 1.6) +
-        L('M-1 -49l2 -5', k, 3) + C(1.5, -55, 2.8, CYAN, 1.6) + R(-9, -30, 18, 16, BODY, 2.4, 2) + L('M0 -27v8', YEL, 2.6) +
-        L('M-18 -44v38', W, 2.5);
-      if (face) b += C(-8, -65, 4, CYAN) + C(8, -65, 4, CYAN) + C(-8, -65, 1.8, k) + C(8, -65, 1.8, k) +
-        L('M-7 -57q7 6 14 0', CYAN, 2.6) + E(-13, -59, 2.6, 1.8, PINK) + E(13, -59, 2.6, 1.8, PINK);
-      return G(x, y, s, b);
+      var screen = face ? ['X.DDDDDDDD.X', 'X.DCCDDCCD.X', 'X.DCKDDCKD.X', 'X.QDDDDDDQ.X', 'X.DDCDDCDD.X', 'X.DDDCCDDD.X'] :
+        ['X.DDDDDDDD.X', 'X.DDDDDDDD.X', 'X.DDDDDDDD.X', 'X.DDDCDDDD.X', 'X.DDDDDDDD.X', 'X.DDDDDDDD.X'];
+      return G(x, y, s, px(-24, -88, 4, ['.XXXXXXXXXX.', 'XXYYYYYYYYXX', 'XXYPPPPPPYXX', 'XXXXXXXXXXXX'].concat(screen,
+        ['XXXXXXXXXXXX', '.BBBBBBBBBB.', 'BBPBBCBBGBBB', 'BBBBBBBBBBBB', '.XXXXXXXXXX.', '.XXXBBBBXXX.', '.XXXBYYBXXX.', '.XXXBYYBXXX.',
+          '.XXXBBBBXXX.', '.XXXXXXXXXX.', '.XXXXXXXXXX.', '.XXXXXXXXXX.']),
+        { X: col, Y: YEL, P: PINK, D: '#10263D', C: CYAN, K: K.ink(), Q: PINK, B: BODY, G: LIME }));
     }
     function twinkles(x, y, w, h, n) {
-      var s = '', i;
-      for (i = 0; i < n; i++) s += K.star(x + (i * 293) % w, y + (i * 167) % h, 4 + (i % 3) * 2, COLS[i % 6]);
+      var s = '', i, d, bx, by;
+      for (i = 0; i < n; i++) {
+        d = 2 + (i % 3); bx = x + (i * 293) % w; by = y + (i * 167) % h;
+        s += R(bx - d / 2, by - d * 1.5, d, d * 3, COLS[i % 6]) + R(bx - d * 1.5, by - d / 2, d * 3, d, COLS[i % 6]);
+      }
       return s;
     }
 
@@ -83,7 +106,7 @@
       pet: { move: 'hop', draw: function () {
         var k = K.ink();
         return L('M-12 40v10h-8M12 40v10h8', k, 5) + L('M-26 2q-14 -2 -17 -15', k, 5) + L('M26 2q14 6 17 16', k, 5) +
-          cabinet(0, 42, 1.05, PINK, true) + K.live('bob', coin(-48, -30, 0.9)) + K.live('bob', coin(48, -36, 0.7));
+          cabinet(0, 42, 1.1, PINK, true) + K.live('bob', coin(-48, -30, 0.9)) + K.live('bob', coin(48, -36, 0.7));
       } },
       look: { frame: BODY, inside: '#EEE9FF', stripe: '#DFD7FB', sill: '#7457D6', under: PINK },
       awningHeight: 46,
@@ -127,17 +150,17 @@
       winnerFront: function () {
         return cabinet(22, 196, 0.55, VIO, false) + joystick(138, 194, 0.6, ORA)  + coin(62, 188, 0.7) + coin(98, 190, 0.6);
       },
-      confetti: function (k, x, y, rot, col) { return k % 3 ? K.star(x, y, 7, col) : coin(x, y, 0.42); },
-      junk: function (g, x, y, s, color, path, u, lw) { // a dark screen with a frame of neon in the sender's colour
+      confetti: function (k, x, y, rot, col) { return k % 3 ? R(x - 4, y - 4, 8, 8, col, 1.8) : coin(x, y, 0.42); },
+      junk: function (g, x, y, s, color, path, u, lw) { // a square dark screen with a frame of neon in the sender's colour
         var k = K.ink(), p = lw / 2;
-        K.box2(g, x + p, y + p, s - lw, s - lw, s * 0.14, NIGHT2, lw, k);
-        K.box2(g, x + u(0.18), y + u(0.18), u(0.64), u(0.64), s * 0.1, color, Math.max(1, lw * 0.7), W);
+        K.box2(g, x + p, y + p, s - lw, s - lw, 0, NIGHT2, lw, k);
+        K.box2(g, x + u(0.18), y + u(0.18), u(0.64), u(0.64), 0, color, Math.max(1, lw * 0.7), W);
         if (s >= 20) K.mark(g, path, color, x + s / 2, y + s / 2, u(0.44));
       },
-      solid: function (g, x, y, s, col, u) { // a neon line and a round button
+      solid: function (g, x, y, s, col, u) { // two neon lines and a square button
         K.rect(g, x, y + u(0.18), s, Math.max(1, u(0.12)), PINK);
         K.rect(g, x, y + u(0.72), s, Math.max(1, u(0.12)), CYAN);
-        K.dot(g, x + u(0.5), y + u(0.51), s * 0.12, (col | 0) % 2 ? YEL : LIME);
+        K.rect(g, x + u(0.38), y + u(0.39), u(0.24), u(0.24), (col | 0) % 2 ? YEL : LIME);
       }
     };
   });
