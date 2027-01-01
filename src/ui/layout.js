@@ -113,14 +113,7 @@
       if (panel) m.panel = at;
       return m;
     });
-    var level = null;
-    if (panel && arr === 'row' && n === 2) {
-      var a = modules[0], head = a.parts.head, low = a.parts.next.y + a.parts.next.h;
-      var mid = Math.round((a.x + a.w + modules[1].x) / 2);
-      level = rect(mid - 56, a.y + low + 14, 112, 34);
-      if (head.h < 90) level = null;
-    }
-    return { level: level, ok: f.cell >= MIN_CELL, kind: 'keys', arr: arr, cell: cell, w: w, h: h, bar: bar, barVertical: false, modules: modules };
+    return { ok: f.cell >= MIN_CELL, kind: 'keys', arr: arr, cell: cell, w: w, h: h, bar: bar, barVertical: false, modules: modules };
   }
 
   // Where a player's touch buttons go. The arrows take the bottom of one side with one button above them (near);
@@ -142,7 +135,7 @@
   }
 
   // the inside of one touch module, in its own upright coordinates
-  function flankParts(w, h, tablet, item, pad) {
+  function flankParts(w, h, tablet, item, pad, card) {
     var colMin = tablet && w >= 420 ? 124 : 94;
     if (tablet && w < 420) colMin = 98;
     var cell = Math.min(Math.floor((h - 44) / ROWS), Math.floor((w - 2 * colMin - 8) / COLS), 40);
@@ -165,6 +158,8 @@
       var room = h - padH - nearH - nearGap - 8 - (small ? 40 : 56); // what is left above the buttons, under a small head
       if (across) slot = 48; else slot = Math.floor(clamp((room - 8) / 3, 0, 56));
       if (slot < least || room < slot) return { cell: 0 };
+      // one or two players: the slots give some height to the card above them, never below their least
+      if (card && !across) slot = Math.max(least, Math.min(slot, Math.floor((room - 72) / 3)));
       pocketH = across ? slot : 3 * slot + 8;
     }
     var parts = {
@@ -313,14 +308,14 @@
   function rank(t) { return t.cell + (t.arr !== 'split' && t.cell >= 12 ? 1 : 0); }
 
   // block size and style do not depend on where a player likes the buttons, so everyone gets the same board
-  function touchModule(w, h, tablet, item) {
-    var f = flankParts(w, h, tablet, item, PAD), u = underParts(w, h, tablet, item, PAD), s = splitParts(w, h, item, PAD);
+  function touchModule(w, h, tablet, item, card) {
+    var f = flankParts(w, h, tablet, item, PAD, card), u = underParts(w, h, tablet, item, PAD), s = splitParts(w, h, item, PAD);
     var best = f, arr = 'flank';
     if (u.cell > best.cell) { best = u; arr = 'under'; }
     // split only for narrow boards: blocks that are already comfortable keep the wide buttons
     if (best.cell < 16 && s.cell > rank({ cell: best.cell, arr: arr })) { best = s; arr = 'split'; }
     return { cell: Math.max(0, best.cell), arr: arr, partsFor: function (pad) {
-      return (arr === 'flank' ? flankParts(w, h, tablet, item, pad) : arr === 'under' ? underParts(w, h, tablet, item, pad) :
+      return (arr === 'flank' ? flankParts(w, h, tablet, item, pad, card) : arr === 'under' ? underParts(w, h, tablet, item, pad) :
         splitParts(w, h, item, pad)).parts || {};
     } };
   }
@@ -347,7 +342,7 @@
       var mid = where_ === 'mid';
       if (mid) aw -= 48 - gap;
       var mw = Math.floor((aw - gap * (cols - 1)) / cols), mh = Math.floor(ah / rows);
-      var t = touchModule(mw, mh, tablet, item);
+      var t = touchModule(mw, mh, tablet, item, n <= 2);
       if (best && rank(t) <= rank(best.t)) return;
       if (mid) { bar = rect(P.l + (n / 2) * mw + (n / 2 - 1) * gap + 2, P.t, 44, ih); vertical = true; }
       if (where_ === 'between') bar = rect(x0, P.t + mh, aw, strip);
