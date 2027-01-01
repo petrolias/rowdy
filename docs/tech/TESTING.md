@@ -67,7 +67,7 @@ Bad examples for the newer ones: `test/guard.test.mjs`.
 
 ## Before a pull request
 - [ ] `npm test`, `npm run test:fuzz`, build and browser tests pass, run once at the end. The output was read, not assumed.
-- [ ] Bricks deals only the seven simple shapes.
+- [ ] Bricks deals only its eight simple shapes: no four in a line and no zigzag.
 - [ ] Each game starts from the cards, runs, ends and names the winner.
 - [ ] Each skill can be won, chosen by a tap, used, and seen by the rival.
 - [ ] A full window or an empty clock puts that player out. Bombed rows are not sent.

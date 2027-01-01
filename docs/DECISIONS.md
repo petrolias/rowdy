@@ -10,7 +10,7 @@ Only what still matters. One line of what, one of why. Older history is in git.
 | 2026-12-26 | Board 9 wide with our own drawing, junk falls from above as things | our own game, not a copy |
 | 2026-12-26 | The words listed in `tools/guard.mjs` are never used | trademarks |
 | 2026-12-26 | Brazil shows the Sugarloaf, the Eiffel Tower is shown by day | the statue and the night lights are protected |
-| 2026-12-27 | Bricks deals only the seven four-cell shapes; Rowdy adds the furniture | the owner's choice. Before adverts or a portal, have a lawyer look at this choice: these seven shapes are the part closest to other games |
+| 2026-12-27 | Bricks deals only the seven four-cell shapes; Rowdy adds the furniture | the owner's choice; replaced on 2027-01-01 (below) |
 | 2026-12-27 | Skills: bomb, rush, cloud, press, boomerang, clock. Cherries, umbrella, heart, flip and clunkers are gone | fewer, clearer, chosen by a tap |
 | 2026-12-27 | One cleared row sends one row | a child can count it |
 | 2026-12-27 | Git flow, stories as GitHub issues, plan with Opus and build with cheaper models | the owner's way of working |
@@ -32,4 +32,5 @@ Only what still matters. One line of what, one of why. Older history is in git.
 The fuzz cases run side by side (`test/pool.mjs`) and build a failure message only when a check fails. Same cases, seeds, rounds and checks.
 | 2026-12-30 | Settings and pause are one menu of pictures. No switches for next pieces, skills, funny scenes or full screen (issue #217) | a child reads pictures, and fewer choices are enough |
 | 2026-12-31 | The X and the back arrow are a round picture half outside the card's top right corner; a button that is off is crossed out, not recoloured (issue #217) | a child sees them at once and needs no words |
+| 2027-01-01 | No set deals the four in a line or the zigzags of four: Bricks has a mat, a shelf and two corner-touching pairs in their place, Rowdy has two long stairs of five (issue #296) | the seven shapes of four together are the part closest to another game (copyright) |
 | 2026-12-31 | Each subject has one document; the owner is told before what it says changes, and the same pull request updates it (issue #218) | rules that are written but stale are not followed |

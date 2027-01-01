@@ -14,8 +14,8 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 ## 2. The two kinds of blocks
 | Choice | What falls |
 |---|---|
-| **Bricks** | Only the seven simple shapes of four cells: bar, square, step, two corners, two zigzags. Never anything else. |
-| **Rowdy** | The seven simple shapes and the odd furniture: mat (3), shelf (3), bath (5), sofa (5), broom (5). |
+| **Bricks** | Eight simple shapes: a mat (3 in a line), a shelf (a corner of 3), two pairs that touch only at a corner, the square, the step and two corners of four. Never anything else. |
+| **Rowdy** | The mat, the shelf, the square, the step, two corners of four, two long stairs (5), and the bath (5), sofa (5) and broom (5). |
 
 ## 3. The games
 ### Against each other (2 to 4 players, or 1 against the computer)
@@ -88,7 +88,7 @@ The numbers (games for each step, how near is near) and the special places are s
 
 ### Hidden worlds and friends
 Some places and characters are won by playing.
-- **Stars:** each finished game gives 1 star, win or lose. The stars show on the button that plays and over the places.
+- **Stars:** each finished game of at least 2 minutes gives 1 star, win or lose; time in the pause does not count. A shorter game gives none, but it still counts for the mascot. The stars show on the button that plays and over the places.
 - **Hidden worlds:** 12 worlds and every country but Greece, Cyprus, France, Italy, Spain, Germany, the United Kingdom, Portugal and the Netherlands start hidden, as shadows with a price. The country of the device language starts open too. A world costs 10 stars, a country 3; the child chooses which.
 - **Characters:** the first group (the brick shaped ones) is always open. Each character of the second group costs 5 stars.
 - **Mascots:** every world that is not a country has its mascot as a character, a shadow below the others. 5 finished games in that world reveal it. A hidden world is opened first.

@@ -47,12 +47,12 @@
   "blockSets": {
     "bricks": {
       "name": "Bricks",
-      "blocks": ["bar", "square", "step", "corner_j", "corner_l", "zig_s", "zig_z"],
+      "blocks": ["mat", "square", "step", "corner_j", "corner_l", "shelf", "pair_s", "pair_z"],
       "potatoTo": "next"  // the hot potato flies to the next rival
     },
     "rowdy": {
       "name": "Rowdy",
-      "blocks": ["bar", "square", "step", "corner_j", "corner_l", "zig_s", "zig_z", "mat", "shelf", "bath", "sofa", "broom"],
+      "blocks": ["mat", "square", "step", "corner_j", "corner_l", "stair_s", "stair_z", "shelf", "bath", "sofa", "broom"],
       "potatoTo": "anyone"  // to any rival
     }
   },
