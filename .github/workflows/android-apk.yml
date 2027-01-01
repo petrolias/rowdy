@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - name: Build the web page
         run: npm install && node build.mjs
       - name: Make the Android project and copy the page into it
