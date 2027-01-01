@@ -29,8 +29,8 @@
       "rows": [
         ["title"],
         ["street"],
-        { "carousel": ["party", "playAgain", "solo", "cpu"], "start": "playAgain" },
-        ["link", "module:album"],
+        { "carousel": ["link", "party", "playAgain", "solo", "cpu"], "start": "playAgain" },
+        ["module:album"],
         ["tutorial", "scores", "settings", "info"]
       ]
     },

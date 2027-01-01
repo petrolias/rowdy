@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.48.3 | 2027-01-01 20:54 | v4.48.3 | #305 Home on a phone: Link Play moves into the carousel |
 | 4.48.2 | 2027-01-01 19:58 | v4.48.2 | #303 Stars show only the total and cover nothing; no titles on the choice cards |
 | 4.48.1 | 2027-01-01 17:59 | v4.48.1 | #301 fix: the rows from rivals are plain grey |
 | 4.48.0 | 2027-01-01 17:53 | v4.48.0 | #297 feat: new ready-made shapes and a longer Clover |

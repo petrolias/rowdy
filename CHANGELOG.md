@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.48.3
+- On a phone, Link Play is now a card of the carousel on Home, next to Party Play, and the sticker album stands alone below it. Wider screens do not change. [CARDS.md](docs/game/CARDS.md) says the new carousel.
+
 ## 4.48.2
 - After a game you see how many stars you hold, without the "+1". The number is also where you choose a character, and it no longer lies on top of other graphics. The choice of a character and of a theme have no title, so there is more room.
 
