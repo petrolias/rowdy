@@ -13,7 +13,7 @@ Read this when the owner asks for a new theme (a place, a country, a party, a se
 Several artists may work at the same time, never on the same folder. Artists do not commit.
 
 ## 2. Before drawing
-- **Number:** 01 to 39 for places and parties, 40 and up for countries. After 99 comes 100; the list follows the number.
+- **Number:** 01 to 39 and 117 and up for places and parties, 40 to 116 for countries. After 99 comes 100; the list follows the number.
 - **Group:** `cute`, `fun`, `adventure` or `countries`.
 - **Idea, one line:** the big thing behind, three or four small things, the pet and the funny scene.
 - Only ask the owner when the name can mean two very different things. Otherwise choose, and say what was chosen.
