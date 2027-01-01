@@ -176,7 +176,7 @@
       var player = match.players[p], field = match.shared || player;
       var owners = match.shared ? match.players : [player];
       var effects = (!match.shared && player.effects) || {};
-      var ghostOn = !opts || opts.ghost !== false;
+      var shadowForAll = !!(opts && opts.ghost); // the tutorial; in a game only a player on Easy has a shadow
       cache.reset(S, dpr);
       if (drawnGen !== generation) { drawnGen = generation; stackKey = ''; forget(); lastSig = ''; }
       var clearing = {}, i, y, x;
@@ -222,7 +222,7 @@
       function layer(name, a, b, c) { skills.forEach(function (s) { if (s.board[name]) s.board[name](s.c, a, b, c); }); }
       var look = lookUntil > now ? lookDir : 0;
       var pieces = owners.map(function (o) { return o.piece; });
-      var sig = [generation, ghostOn, match.seed, p, field.boardRev, isClearing ? rows.join('.') : '',
+      var sig = [generation, shadowForAll, owners.map(function (o) { return o.easy ? 1 : 0; }).join(''), match.seed, p, field.boardRev, isClearing ? rows.join('.') : '',
         pieces.map(function (q) { return q ? [q.type, q.rot, q.x, q.y, q.good ? q.good.id + q.good.cell : ''].join(':') : ''; }).join(';'),
         skillSig.join(), look, S].join('|');
       var animating = isClearing || falling !== null || landed.length > 0 || rise > 0 || riseStart !== null || moving;
@@ -282,7 +282,7 @@
         var masks = linkMasks(cells);
         var gy = piece.y;
         while (fits(field, cells, piece.x, gy + 1, COLS)) gy++;
-        if (ghostOn && gy !== piece.y) drawShadow(cells, piece.x, gy);
+        if ((shadowForAll || owner.easy) && gy !== piece.y) drawShadow(cells, piece.x, gy);
         layer('piece', cells, piece.x, piece.y);
         var fi = eyeCell(piece.type);
         var fs = look < 0 ? 3 : look > 0 ? 4 : 2;

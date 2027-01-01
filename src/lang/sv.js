@@ -163,7 +163,6 @@ RowdyLang.add('sv', 'Svenska', {
   'Try it': 'Prova',
   'How tough?': 'Hur svårt?',
   'Website': 'Webbplats',
-  'Shadow': 'Skugga',
   'Controls': 'Styrning',
   'Play again': 'Spela igen',
   'Again': 'Igen'

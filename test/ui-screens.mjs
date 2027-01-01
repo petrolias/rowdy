@@ -168,12 +168,12 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   ok(await page.locator('[data-game=clock]').getAttribute('aria-pressed') === 'true', 'an old game becomes the first one, Beat the clock');
   await page.click('#back'); await page.click('#back'); await page.click('#back');
   await page.click('#openSettings'); await looksRight(page, 'settings');
-  ok((await page.locator('#sheetCard .tile').evaluateAll(all => all.map(e => e.dataset.act))).join() === 'sound,music,ghost,sets,controls,languages', 'the six choices of the menu');
-  for (const act of ['music', 'ghost', 'sound']) await page.click(`#sheetCard [data-act=${act}]`);
+  ok((await page.locator('#sheetCard .tile').evaluateAll(all => all.map(e => e.dataset.act))).join() === 'sound,music,sets,controls,languages', 'the five choices of the menu');
+  for (const act of ['music', 'sound']) await page.click(`#sheetCard [data-act=${act}]`);
   await page.click('#sheetCard [data-act=controls]'); await looksRight(page, 'controls');
   for (const sel of ['[data-kind=touch]', '[data-arr=grid]']) await page.click(`#sheetCard ${sel}`);
   let v = await saved(page);
-  ok(!v.music && !v.ghost && v.muted && v.arr === 'grid' && v.rounds === 1, 'settings are kept ' + JSON.stringify(v));
+  ok(!v.music && v.muted && v.arr === 'grid' && v.rounds === 1, 'settings are kept ' + JSON.stringify(v));
   ok(v.skills && v.nexts === 2, 'a stored choice that is gone is not used ' + JSON.stringify([v.skills, v.nexts]));
   await page.click('#sheetCard [data-act=pads]'); await page.click('#sheet [data-act=close]');
   ok(await shown(page, '#sheetCard [data-act=pads]'), 'the buttons sheet leads back to Controls');

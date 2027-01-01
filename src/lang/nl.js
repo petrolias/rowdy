@@ -163,7 +163,6 @@ RowdyLang.add('nl', 'Nederlands', {
   'Try it': 'Probeer het',
   'How tough?': 'Hoe moeilijk?',
   'Website': 'Website',
-  'Shadow': 'Schaduw',
   'Controls': 'Besturing',
   'Play again': 'Nog eens spelen',
   'Again': 'Opnieuw'

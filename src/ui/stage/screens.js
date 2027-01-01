@@ -209,7 +209,7 @@
     var small = !!(layout && !layout.ok);
     var key = '';
     if (!small && ui.screen === 'matchEnd' && !session.skitUntil) key = 'match|' + session.match.winner + '|' + session.wins.join(',');
-    else if (!small && ui.paused) key = 'pause|' + ui.pauseReason + '|' + ui.confirm + '|' + ui.screen + '|' + settings.ghost + settings.music + settings.muted + Lang.current();
+    else if (!small && ui.paused) key = 'pause|' + ui.pauseReason + '|' + ui.confirm + '|' + ui.screen + '|' + settings.music + settings.muted + Lang.current();
     if (small) renderSmall();
     show($('tooSmall'), small);
     show(veil, !!key);

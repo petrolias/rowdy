@@ -186,7 +186,15 @@
   }
 
   // the player's sets, and one more to make: what Settings opens
-  openMySets = function () {
+  // direct: with no set yet there is nothing to list, so the editor opens at once
+  openMySets = function (direct) {
+    if (direct && !ownSets().length) {
+      openSets($('openSettings'), { place: -1, def: { blocks: [] } }, function () {}, function () {
+        if (ownSets().length) openMySets();
+        else closeSheet();
+      });
+      return;
+    }
     if (!sheet || sheet.type !== 'sets') openSheet({ type: 'sets', opener: $('openSettings') });
     var card = $('sheetCard');
     function again() { openMySets(); }

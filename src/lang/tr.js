@@ -163,7 +163,6 @@ RowdyLang.add('tr', 'Türkçe', {
   'Try it': 'Dene',
   'How tough?': 'Ne kadar zor?',
   'Website': 'Web sitesi',
-  'Shadow': 'Gölge',
   'Controls': 'Kontroller',
   'Play again': 'Tekrar oyna',
   'Again': 'Yeniden'

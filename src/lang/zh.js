@@ -163,7 +163,6 @@ RowdyLang.add('zh', '简体中文', {
   'Try it': '试一试',
   'How tough?': '要多难？',
   'Website': '网站',
-  'Shadow': '影子',
   'Controls': '操作',
   'Play again': '再玩一次',
   'Again': '再来'

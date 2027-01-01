@@ -163,7 +163,6 @@ RowdyLang.add('hu', 'Magyar', {
   'Try it': 'Próbáld ki',
   'How tough?': 'Milyen nehéz?',
   'Website': 'Weboldal',
-  'Shadow': 'Árnyék',
   'Controls': 'Irányítás',
   'Play again': 'Játssz újra',
   'Again': 'Újra'

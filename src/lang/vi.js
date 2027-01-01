@@ -163,7 +163,6 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Try it': 'Thử xem',
   'How tough?': 'Khó cỡ nào?',
   'Website': 'Trang web',
-  'Shadow': 'Bóng',
   'Controls': 'Điều khiển',
   'Play again': 'Chơi lại nhé',
   'Again': 'Chơi lại'

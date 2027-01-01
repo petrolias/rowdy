@@ -163,7 +163,6 @@ RowdyLang.add('he', 'עברית', {
   'Try it': 'נסו',
   'How tough?': 'כמה קשה?',
   'Website': 'אתר',
-  'Shadow': 'צל',
   'Controls': 'שליטה',
   'Play again': 'לשחק שוב',
   'Again': 'שוב'
