@@ -57,6 +57,6 @@ Licence text: [00-fonts-OFL.txt](../../src/styles/00-fonts-OFL.txt). The built p
 | Photos or picture files from others | none | - |
 
 ## Open points (issue #44)
-1. The seven shapes: ask a lawyer before adverts or a portal ([DECISIONS.md](../DECISIONS.md)).
+1. The shapes of the sets: the seven of four are no longer dealt together; still ask a lawyer before adverts or a portal ([DECISIONS.md](../DECISIONS.md)).
 2. Somebody should listen to the 108 tunes.
 3. "Rowdy Bricks": a trademark search before a store.
