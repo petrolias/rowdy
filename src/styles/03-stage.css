@@ -274,13 +274,19 @@
 .head.panel .points small, .head.panel .level small { font: 400 13px/1.2 var(--text); }
 .head.panel .mybest svg { width: 18px; height: 18px; }
 .head.panel .rival { flex-direction: row; font-size: 26px; border-left: 0; padding-left: 0; gap: 4px; }
-.head.panel.shared-level .level { display: none; }
 .head.panel .level { background: #FFDD55; color: var(--bottle); border: 2px solid var(--ink); border-radius: 99px; padding: 1px 9px; text-shadow: none; }
-#midLevel { position: absolute; display: flex; align-items: center; justify-content: center; gap: 5px; z-index: 2;
-  background: #FFDD55; color: var(--bottle); border: 3px solid var(--ink); border-radius: 99px; font-weight: 700; font-size: 14px; }
-#midLevel[hidden] { display: none; }
-#midLevel b { font: 700 19px/1 var(--text); }
 .arr-flank.carded > .head { align-content: center; }
 .arr-flank.carded > .head, .arr-flank.carded > .next { box-shadow: inset 0 0 0 2px var(--ink); }
 .head.norival .rival { display: none; }
-#midLevel small { font-size: 13px; }
+/* its next pieces stand on the other side, on a white card of their own */
+.next-apart > .next { background: var(--button); border: 2px solid var(--ink); border-radius: 6px; }
+/* the same card in the narrow column of a phone: smaller, and the word "Score" only where it is high enough */
+.head.panel.slimcard { gap: 3px; line-height: 1.05; }
+.head.panel.slimcard .portrait { width: 30px; height: 30px; }
+.with-rival .head.panel.slimcard .name { display: none; }
+.head.panel.slimcard .htext, .head.panel.slimcard .r2 { gap: 3px; }
+.head.panel.slimcard .points { font-size: 18px; }
+.head.panel.slimcard .level { font-size: 13px; line-height: 14px; padding: 0 6px; }
+.head.panel.slimcard .rival, .head.panel.slimcard .mybest { font-size: 14px; }
+.head.panel.slimcard .rival .badge { width: 17px; height: 17px; }
+.with-rival .head.panel.slimcard .points small { display: none; }

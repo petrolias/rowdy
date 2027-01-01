@@ -2,6 +2,12 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.49.0
+- With one or two players, the score card looks the same on a computer and on a phone: face, score and level. On a computer with two players each card shows its own level. The score is no longer cut off on a phone with one player.
+
+## 4.48.5
+- Nothing. Documents and rules for agents only.
+
 ## 4.48.4
 - In the sticker album, a tap on a sticker still to be won opens a card that says how to win it, how many games are left and the bar. No text is added under the sticker any more.
 

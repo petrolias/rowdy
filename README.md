@@ -35,6 +35,7 @@ All flags, each with its link: [FLAGS](docs/tech/FLAGS.md).
 | [docs/FEATURES.md](docs/FEATURES.md) | what the app can do |
 | [docs/game/CARDS.md](docs/game/CARDS.md) | where X, back and next are; how choices look |
 | [.github/workflows/README.md](.github/workflows/README.md) | what runs on GitHub |
+| [docs/tech/INFRASTRUCTURE.md](docs/tech/INFRASTRUCTURE.md) | Cloudflare, GitHub, Google Play: what and how |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | start here if you are new |
 | [AGENTS.md](AGENTS.md) | how AI agents write code here |
 | [docs/tech/ARCHITECTURE.md](docs/tech/ARCHITECTURE.md) | the parts, diagrams, where things go |

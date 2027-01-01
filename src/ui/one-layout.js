@@ -65,7 +65,7 @@
     var slot = Math.min(62, Math.floor((ah - by - 56 - 16) / 3));
     var low = ah;
     if (item) { parts.pocket = pocketAt(ax, ah, col, slot); low = parts.pocket.y - 8; }
-    parts.head = rect(ax, by, col, Math.min(110, low - by));
+    parts.head = rect(ax, by, col, Math.min(170, low - by));
     parts.pad = rect(left ? 0 : mw - half, ah + 8, half, rowH);
     pair(parts, pad, left ? mw - half : 0, ah + 8, half, rowH);
     parts.next = rect(ox, by, col, 56);

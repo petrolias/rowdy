@@ -21,6 +21,8 @@ Read this before touching anything. `CLAUDE.md` holds one line that loads this f
 - Before you start, look at the last `check` run on `main`. If it is red, fix that first.
 - Know what "done" looks like before you build, and show the output that proves it.
 - While building, run only the test file that covers the change; all of them once, at the end.
+- **A screenshot shown to the owner is the real game:** the built page (`node build.mjs`) in a browser, set up with [flags or the test hook](docs/tech/TESTING.md#keeping-the-screen-tests-fast). Never a drawing, a mock-up or a made-up page. If he asks for an idea that does not exist yet, say "mock-up, not the game" with the picture. If you cannot take it, say so.
+- **Say "JSON only"** when a change touches only `.json` files: before you build, in your answer, and in the pull request under "How it was checked". With documents or recorded replays too, say "JSON only, plus documents" (or "replays"). If code is needed, say that JSON is not enough and why.
 
 ## Structural changes
 A change is structural when it adds, moves or removes a folder or a kind of file, changes who may use whom, or changes a contract (`src/files.mjs`, `build.mjs`, [ENGINE_API](docs/tech/ENGINE_API.md), the keys of `balance.json`, the checks and these rules). Adding one more theme, character, skill or language is not.
@@ -32,7 +34,7 @@ Before any change, read [coding.md](docs/agents/coding.md) (rules that always ho
 **No branch without an issue first.** Every change, however small, by any person or agent, needs its GitHub issue before a branch is made or anything is pushed to it; no issue yet means open one (`.claude/skills/new-issue`). `beta` takes only copies, so it needs none.
 **An issue is a ticket in the owner's GitHub project "Rowdy Bricks".** When the owner says "open an issue", it always means: in that project too. After opening it, check that it is there. If you cannot add it (a cloud session has no access to projects), give him the link and say it still has to be added.
 **The branch name carries the number of its issue:** `feature/<issue>-<name>` or `fix/<issue>-<name>` ([WORKFLOW.md](docs/WORKFLOW.md)). This holds also when a session proposes a name of its own (`claude/...`): use the numbered name.
-Git: short branch from `main`, pull request, squash merge. A big story may have its own `feat/<epic>/main` with branches under it ([WORKFLOW.md](docs/WORKFLOW.md)). Never commit to `main` directly (the release robot's version commit is the one exception); merge only when the owner has said so. Nobody — person or agent — force-pushes `main`, deletes `main`, or rewrites its history: without a force push the history of `main` cannot be replaced or lost. The free private plan cannot enforce this on GitHub, so this rule is the protection. The `beta` branch is disposable and is never merged; throw anything on it to try it ([deploy.md](docs/agents/deploy.md)). Nobody changes the version or `CHANGELOG.md` by hand, except a new major: a `feat:` pull request title raises the middle number, any other title the last one, after the merge ([WORKFLOW.md](docs/WORKFLOW.md)).
+Git: short branch from `main`, pull request, squash merge. A big story may have its own `feat/<epic>/main` with branches under it ([WORKFLOW.md](docs/WORKFLOW.md)). Never commit to `main` directly (the release robot's version commit is the one exception); merge only when the owner has said so. Nobody — person or agent — force-pushes `main`, deletes `main`, or rewrites its history: without a force push the history of `main` cannot be replaced or lost. GitHub also blocks both ([INFRASTRUCTURE](docs/tech/INFRASTRUCTURE.md#github)). The `beta` branch is disposable and is never merged; throw anything on it to try it ([deploy.md](docs/agents/deploy.md)). Nobody changes the version or `CHANGELOG.md` by hand, except a new major: a `feat:` pull request title raises the middle number, any other title the last one, after the merge ([WORKFLOW.md](docs/WORKFLOW.md)).
 
 The Android app holds its own copy of the page. When a change needs something special there (a new APK to try, a difference between the app and the browser), say so in the pull request under "Still doubtful" (`platforms-extra/android/README.md`). Otherwise the app never delays a pull request.
 
@@ -60,7 +62,8 @@ These files say how things are today, and agents follow them. **The owner is tol
 | anything about joining or playing from two or more devices | [connect](docs/agents/connect.md) |
 | tests: check a change | [TESTING](docs/tech/TESTING.md) |
 | a flag (`feature...` or `demo...`) | [FLAGS](docs/tech/FLAGS.md) |
-| infrastructure: publish, beta, roll back | [deploy](docs/agents/deploy.md) |
+| infrastructure: everything on Cloudflare, GitHub and Google Play; **any change there changes it** | [INFRASTRUCTURE](docs/tech/INFRASTRUCTURE.md) |
+| publish, beta, roll back | [deploy](docs/agents/deploy.md) |
 | GitHub Actions | [workflows](.github/workflows/README.md) |
 | a portal, a store, a device, or anything sold | [PLATFORMS](docs/tech/PLATFORMS.md) |
 | plan a task, branches, issues, pull requests, releases, helpers | [WORKFLOW](docs/WORKFLOW.md) |

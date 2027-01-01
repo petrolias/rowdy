@@ -60,7 +60,7 @@ All of these, checked by `.github/workflows/check.yml` unless marked *(person)*:
 2. **On GitHub**: the `check` workflow runs on every pull request and on `main`. The screen tests run on the pull request, in four parts on four machines. After the merge `main` tests again only if its files differ from the ones that passed on the pull request (for example `main` moved in between). A draft runs only the quick `check`: the screen tests start when it is marked ready for review.
 3. **On Cloudflare**: the build runs the guard and the rule tests first. If they fail, nothing goes live.
 
-GitHub rulesets and branch protection are not enforced on this private repository on the free plan (checked 2026-12-28: GitHub asks for a Team or Enterprise organization account, or a public repository). So the no-force-push, no-delete rule for `main` above is a rule for people and agents, not a GitHub block. If the plan ever allows it, add a ruleset for `main` with only restrict deletions and block force pushes — no required pull request, because the release robot commits the version directly to `main`.
+GitHub blocks a force push and a delete of `main` with the ruleset `Protect main` ([INFRASTRUCTURE](tech/INFRASTRUCTURE.md#github)). It does not ask for a pull request, because the release robot commits the version directly to `main`; "nobody commits to `main`" stays a rule for people and agents.
 
 ## Versions
 `MAJOR.MINOR.PATCH` in `package.json`, shown at the bottom of the home page. Nobody changes the version or `CHANGELOG.md` by hand, with one exception: a different game (a new major) is set by hand in its pull request, with its changelog entry, and the robot only tags it.
