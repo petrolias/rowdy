@@ -8,7 +8,7 @@ The owner is told before one of these rules changes, and this page changes in th
 |---|---|---|
 | **Close** a card over the game or Home | one round button on the top right corner, half outside the card | an X, no word |
 | **Back** from a card opened from another card (Settings to Controls, a Tutorial card to all of them) | the same button, in the same place | an arrow, no word |
-| **Back** on the pages before a game (Who plays? Where? Which game?) | top left, above the question; the dots beside it | an arrow, no word |
+| **Back** on the pages before a game (Who plays? Where? Which game?) | top left, above the question where one is shown (Where? shows none); the dots beside it | an arrow, no word |
 | **Next** | bottom of the page; stays in sight while it scrolls | "Next" |
 | **Start** | the same place, on the last page only | "Start now" |
 | Turn to another **Tutorial** card | under the card: arrows left and right, dots between, and the keyboard's arrows | arrows |
@@ -43,4 +43,4 @@ The cards of the games and the blocks. How to set them (`cards.json`, styles): [
 | Skills | each game card shows the skills it can hand out with the chosen blocks |
 
 ## Home on a phone
-What stands where, and which cards are a carousel, is set in `src/ui/home/home.json` ([ui/home](../../src/ui/home/README.md)). As shipped: on a phone, "Play again", Solo, Vs Computer and Party Play are one carousel; "Play again" is in the middle when there is a last match, else Solo; a swipe moves them.
+What stands where, and which cards are a carousel, is set in `src/ui/home/home.json` ([ui/home](../../src/ui/home/README.md)). As shipped: on a phone, Link Play (where it can work), Party Play, "Play again", Solo and Vs Computer are one carousel; "Play again" is in the middle when there is a last match, else Solo; a swipe moves them.

@@ -55,7 +55,7 @@
     if (sign) host.el('i', 'mark', parent, sign);
   }
 
-  // opt: { over, title, book, item, line, button, press }
+  // opt: { over, title, book, item, missing, line, button, press }. missing: still to be won, so a shadow and no cheering
   function show(host, opt) {
     close();
     card = host.el('div', 'popcard album-card', opt.over);
@@ -63,7 +63,7 @@
     box.setAttribute('role', 'dialog');
     host.popIn(box);
     if (opt.title) host.el('h2', '', box, opt.title);
-    var art = host.el('div', 'big frame-window', box);
+    var art = host.el('div', 'big frame-window' + (opt.missing ? ' missing ' + opt.book.shadow : ''), box);
     art.innerHTML = opt.item.art();
     var games = gamesOf(host, opt.book, opt.item);
     frame(host, art, A.step(games).frame);
@@ -77,8 +77,8 @@
     var go = host.button('btn ink wide', box, opt.button);
     go.addEventListener('click', function () { opt.press(art); });
     go.focus({ preventScroll: true });
-    if (opt.book.effect) host.effect(opt.book.effect, art, 24);
-    host.sound('win');
+    if (opt.book.effect && !opt.missing) host.effect(opt.book.effect, art, 24);
+    host.sound(opt.missing ? 'tick' : 'win');
     return art;
   }
 
@@ -194,19 +194,13 @@
     var art = host.el('span', 'art', tap);
     art.innerHTML = item.art();
     if (got) frame(host, art, A.step(games).frame);
-    var name = host.el('b', '', tap, item.name);
+    host.el('b', '', tap, item.name);
     if (games) progress(host, tap, games);
     mark(host, li, b, item);
     if (fresh) host.popIn(art);
+    // a tap opens the big card: a sticker you have, or a shadow with how to win it
     tap.addEventListener('click', function () {
-      if (!got) { // the shadow answers: how to win it
-        host.wiggle(art);
-        host.setText(name, b.how);
-        if (!li.querySelector('.need')) need(host, li, games);
-        host.sound('tick');
-        return;
-      }
-      show(host, { over: host.over(), book: b, item: item, button: 'Close', press: close });
+      show(host, { over: host.over(), book: b, item: item, missing: !got, line: got ? '' : b.how, button: 'Close', press: close });
       card.addEventListener('click', function (e) { if (e.target === card) close(); });
     });
   }

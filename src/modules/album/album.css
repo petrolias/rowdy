@@ -34,6 +34,9 @@
 /* the big card: what was won, or a sticker you have */
 .album-card .big { height: min(170px, 30vh); margin: 10px 0 8px; padding: 10px; background: #FFFFFF; --round: 18px; --lift: 6px; }
 .album-card .big > svg, .fx-flying > svg { display: block; width: 100%; height: 100%; }
+.album-card .big.missing { border-style: dashed; }
+.album-card .big.missing.shape > svg { filter: brightness(0); opacity: .16; }
+.album-card .big.missing.grey > svg { filter: grayscale(1); opacity: .4; }
 .album-card b.name { display: block; font: 400 24px/1.15 var(--display); }
 .album-card .where { display: flex; justify-content: center; gap: 10px; margin: 4px 0 10px; font-weight: 700; font-size: 14px; }
 .album-card .line { margin: 0 0 12px; }

@@ -2,6 +2,18 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.48.4
+- In the sticker album, a tap on a sticker still to be won opens a card that says how to win it, how many games are left and the bar. No text is added under the sticker any more.
+
+## 4.48.3
+- On a phone, Link Play is now a card of the carousel on Home, next to Party Play, and the sticker album stands alone below it. Wider screens do not change. [CARDS.md](docs/game/CARDS.md) says the new carousel.
+
+## 4.48.2
+- After a game you see how many stars you hold, without the "+1". The number is also where you choose a character, and it no longer lies on top of other graphics. The choice of a character and of a theme have no title, so there is more room.
+
+## 4.48.1
+- The rows that come from rivals are plain grey, in every place, so they look solid instead of see-through.
+
 ## 4.48.0
 - No set deals the long bar of four or the zigzags of four any more. Bricks has a straight three, a corner of three and two pairs that touch at a corner instead; Rowdy has two long stairs of five. Clover is drawn longer, as a long stair. RULES, "the block sets", changed.
 

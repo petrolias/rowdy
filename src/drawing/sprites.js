@@ -2,13 +2,13 @@
 (function () {
   'use strict';
 
-  var K = globalThis.RowdyArtKit, Gfx = K.Gfx, PLAYERS = K.PLAYERS, T = K.T, scenes = K.scenes, symbolD = K.symbolD, paintSkill = K.paintSkill;
+  var K = globalThis.RowdyArtKit, Gfx = K.Gfx, scenes = K.scenes, paintSkill = K.paintSkill;
 
   /* ------------------------------------------------------------------ canvas sprites */
 
-  // what the theme and the cast give to the junk and solid cells
+  // what the theme gives to the solid cells
   function dress() {
-    return { scenes: scenes(), theme: K.themeId(), players: PLAYERS, ink: T().ink, symbol: symbolD };
+    return { scenes: scenes(), theme: K.themeId() };
   }
 
   function spriteCache() {
@@ -27,8 +27,7 @@
       piece: function (type, mask, face) {
         return get(type * 1000 + (mask & 15) * 10 + face, function () { return Gfx.piece(type, mask & 15, face, S, dpr); });
       },
-      long: function (code, sides) { return get('l' + code + '.' + sides, function () { return Gfx.long(code, sides, S, dpr, PLAYERS); }); },
-      junk: function (code) { return get('j' + code, function () { return Gfx.junk(code, S, dpr, dress()); }); },
+      junk: function (sides) { return get('j' + sides, function () { return Gfx.junk(sides, S, dpr); }); },
       good: function (kind) { return get('g' + kind, function () { return Gfx.goodie(S, dpr, function (g, x, y, size) { paintSkill(g, kind, x, y, size); }); }); },
       brick: function (col) { return get('b' + col, function () { return Gfx.solid(col, S, dpr, dress()); }); } // squeeze rows
     };

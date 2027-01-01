@@ -17,6 +17,9 @@
     box.className = 'step' + step;
     $('cards').classList.toggle('fixedtop', step === 1); // on Where? only the places scroll
     setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
+    $('ask').classList.toggle('sr', step === 1); // the themes need the room
+    var said = document.querySelector('.cardtop > .top-note'); // a module's note belongs to one card only
+    if (said) said.remove();
     var dots = $('dots');
     dots.textContent = '';
     var cards = cardsNow();
