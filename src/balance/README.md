@@ -11,7 +11,7 @@ After a change run `node tools/guard.mjs`, `node --test test/*.test.mjs` and `no
 | `fall` | the falling pieces |
 | `secondsPerRow` | seconds to fall one row at level 1; smaller is faster |
 | `levelTimeFactor` | each level keeps this share of the time of the level before |
-| `secondsPerLevel` | a new level starts after this many seconds (Together counts rows instead) |
+| `secondsPerLevel` | a new level starts after this many seconds (a game that counts rows ignores it) |
 | `fastestSecondsPerRow` | no row falls quicker than this |
 | `lockSeconds` | time a landed piece can still be moved |
 | `lockResetMoves` | this many moves may start the lock time again |
@@ -100,8 +100,9 @@ Every mechanic takes exactly these keys. Lists by player count are `[1 player, 2
 | `scoreRace` | `startLevel` | the level everybody starts at (higher = faster pieces), `pick` and `first` as above |
 | `scoreRace` | `finishLevel` | whoever reaches this level ends the race, `pick` and `first` as above |
 | `sharedBoard` | `columns` | width of the shared board for 1, 2, 3 and 4 players |
-| `sharedBoard` | `rowsPerLevel` | rows to clear for the next level |
-| `sharedBoard` | `goalRows` | rows the team clears together to win; the game ends there and nobody is out |
+| `sharedBoard` | `rowsPerLevel` | rows to clear for the next level; `0` = the level comes with time |
+| `sharedBoard` | `goalRows` | rows the team clears together to win; the game ends there and nobody is out; `0` = no goal |
+| `sharedBoard` | `pointsTimesLevel` | `true` = the points of a clear are multiplied by the level |
 | `lastStanding` | none | a player who is over the top or out of time leaves; the last one wins |
 
 ## `computer`: the four levels

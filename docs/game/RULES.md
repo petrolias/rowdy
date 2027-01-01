@@ -46,8 +46,12 @@ Two games to choose from. **Speedy:** the level comes with time, a new one every
 - The sill under the window shows the way to the next level, with the pet of the place at its end: in Speedy it empties, in Step Up it fills row by row. At a new level the pet pops up with the number of the level.
 - The five best games are shown at the end (see Best scores). One to three stars for the points. The only skill is the bomb.
 
-### Together (2 to 4 people, or one against the computer)
-One piece falls into the shared wide window for each player. Solo does not offer it. Against the computer, you and the computer share the window; its score counts for one person. The score, the rows, the level and the pocket are shared, and anybody may use what is in the pocket. Every 10 rows is a new level: pieces fall faster and the bricks change colour a little. Skill: bomb, in the shared pocket. The game ends when the pile reaches the top. There is no loser: the end screen shows level, score and the best score on this device for that number of people. The team has a goal: 30 rows cleared together. When it is reached the game ends with **"Goal reached!"**; nobody is out and nobody wins alone.
+### Together: Team Speedy and Team Step Up (2 to 4 people, or one against the computer)
+One piece falls into the shared wide window for each player. Solo does not offer it. Against the computer, you and the computer share the window; its score counts for one person. The score, the rows, the level and the pocket are shared, and anybody may use what is in the pocket. A new level makes the pieces fall faster and the bricks change colour a little. Skill: bomb, in the shared pocket. The game ends when the pile reaches the top. There is no loser: the end screen shows level, score and the best score on this device for that number of people.
+
+Two games to choose from, each with its own best scores:
+- **Team Speedy:** a new level every 20 seconds. The sill under the window empties until the next one.
+- **Team Step Up:** a new level every 10 rows, and the points of a clear are multiplied by the level. The sill fills row by row. The team has a goal: 30 rows cleared together. When it is reached the game ends with **"Goal reached!"**; nobody is out and nobody wins alone.
 
 ## 4. Skills
 A piece sometimes carries a skill in one cell. Clear that row and the skill goes into your pocket. The pocket holds three. **You choose which one to use by tapping it.** On a keyboard the item key uses the marked skill and holding it moves the mark to the next one; a controller does the same.
@@ -72,7 +76,7 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 
 ### Score and best scores
 - The score is on screen during play in every game. It flashes yellow when points are won. The points are in `common.score` of `balance.json`.
-- **Best scores** is the trophy button on Home, with no words on it. It lists the five best games of each game type with their dates; Together has one list for each number of people, and the list from before belongs to two people. A finished game adds one score: in a game against each other, the highest score of a person (never the computer's). A game left early adds nothing.
+- **Best scores** is the trophy button on Home, with no words on it. It lists the five best games of each game type with their dates; Team Speedy and Team Step Up have one list for each number of people, and the list of Together from before belongs to Team Step Up for two. A finished game adds one score: in a game against each other, the highest score of a person (never the computer's). A game left early adds nothing.
 - The end screen says **"New best!"** when the game enters that list.
 - The lists are kept in this browser only (`localStorage`, key `rowdy.board`). No names, no account, nothing leaves the device.
 
@@ -116,7 +120,7 @@ The Solo card shows no word and no character: one big play button (a screen read
 Then come the other cards, with big pictures and a Back button:
 1. **Who plays?** (the table above)
 2. **Where?** (no title on screen) The theme, in groups. A tap marks it and **Next** goes on. The top of the card stays put while the places scroll, and every group has its letters down the side: a letter jumps to its place.
-3. **Which game?** The last card: the game (Beat the clock, Race, Battle, Hot potato and Together for two to four people and against the computer; Solo has Speedy and Step Up, shown on the same card), the numbers a game lets the players pick (Race) on its own card: the minutes, and one bar for the start and finish levels, tapped or slid, then the blocks (Bricks or Rowdy, remembered) and **Start now**. The game and the blocks are each a carousel: swipe or arrows, the one in the middle is marked ([cards](../../src/ui/cards/README.md)). A tap only marks; only Start starts.
+3. **Which game?** The last card: the game (Beat the clock, Race, Battle, Hot potato, Team Speedy and Team Step Up for two to four people and against the computer; Solo has Speedy and Step Up, shown on the same card), the numbers a game lets the players pick (Race) on its own card: the minutes, and one bar for the start and finish levels, tapped or slid, then the blocks (Bricks or Rowdy, remembered) and **Start now**. The game and the blocks are each a carousel: swipe or arrows, the one in the middle is marked ([cards](../../src/ui/cards/README.md)). A tap only marks; only Start starts.
 
 After Start, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked (a game alone does not make it forget the game last played with others), and the chosen place is on screen when **Where?** opens. Which blocks fall (Rowdy on a first visit) is chosen there only. The rare options are in the menu of **Settings**, never on the way to the game.
 
@@ -132,7 +136,7 @@ In Beat the clock a full window puts you out too. In Together, pieces that lock 
 - A game is named by three pictures out of eight. Devices on the same Wi-Fi see it listed; anyone can also tap its three pictures.
 - Each player keeps their own character; if two are the same, the later one gets the next free one.
 - The starter first sees only the three pictures. When friends join, the card says they are connected and **Next** leads to the choice; an arrow top left goes back to the pictures.
-- The starter picks the game (Battle, Beat the clock, Hot potato, Race, Together) its numbers and the blocks and taps Start now. Their last place and skills count. Nobody joins a match that has started.
+- The starter picks the game (Battle, Beat the clock, Hot potato, Race, Team Speedy, Team Step Up) its numbers and the blocks and taps Start now. Their last place and skills count. Nobody joins a match that has started.
 - On a phone or a tablet each device shows its own window big with its buttons and the others small, above the next pieces. With a keyboard all the windows stand side by side, as with people at one screen. Together shows the one shared window.
 - If a device stops matching the starter's, it takes the starter's match by itself.
 - There is no pause. Only the starter can ask for a rematch. A guest who leaves is left out; if the starter leaves, the match ends for all.

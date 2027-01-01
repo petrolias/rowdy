@@ -6,6 +6,11 @@
   Looks.add('mechanic', 'sharedBoard', {
     label: 'The window you share',
     events: {
+      // where the level comes with time: the bricks change colour as with the rows
+      levelUp: function (ev, a) {
+        a.Art.setLevel(ev.level);
+        a.forgetDrawn();
+      },
       coopLevel: function (ev, a) {
         a.Art.setLevel(ev.level);
         a.forgetDrawn();

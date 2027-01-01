@@ -542,3 +542,18 @@ test('beat the clock and hot potato: no row ever falls on a rival', () => {
     assert.strictEqual(of(clear(m, { 0: 2 }), 'sentRows').length > 0 || of(run(m, 60), 'sentRows').length > 0, false, mode + ' ' + blocks);
   }
 });
+
+test('team step up: rows raise the level and multiply the points; team speedy: time does, and there is no goal', () => {
+  const Game = createRequire(import.meta.url)('../src/core/engine.js');
+  const idle = [{ held: 0, pressed: 0 }, { held: 0, pressed: 0 }];
+  const up = Game.createMatch({ mode: 'coop', seed: 3, players: 2 }), fast = Game.createMatch({ mode: 'teamspeedy', seed: 3, players: 2 });
+  assert.ok(up.levelByRows > 0);
+  assert.strictEqual(fast.levelByRows, undefined);
+  fast.tick = 20 * 60 - 1;
+  const events = Game.step(fast, idle);
+  assert.strictEqual(fast.level, 1);
+  assert.ok(events.some(e => e.type === 'levelUp'));
+  fast.rows = 100;
+  Game.step(fast, idle);
+  assert.strictEqual(fast.over, false);
+});

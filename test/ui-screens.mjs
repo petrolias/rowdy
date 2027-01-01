@@ -67,13 +67,13 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.mouse.up();
   ok(await page.locator('.abc b').isHidden() && await at() === 'V', tag + ' the big letter goes, the mark stays');
   await page.click('[data-tab=cute]'); await page.click('[data-place=candy]'); await page.click('#next');
-  ok(await page.locator('[data-game]').count() === 5, tag + ' Together with two');
+  ok(await page.locator('[data-game]').count() === 6, tag + ' the team games with two');
   await looksRight(page, tag + ' game');
   await choose(page, 'game', 'coop', 'click');
   await looksRight(page, tag + ' blocks');
   await page.click('#back'); await page.click('#back');
   await page.click('[data-players="3"]'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
-  ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, tag + ' Together with three');
+  ok(await page.locator('[data-game]').count() === 6 && await page.locator('[data-game=coop]').count() === 1 && await page.locator('[data-game=teamspeedy]').count() === 1, tag + ' both team games with three');
   ok(await page.locator('[data-blocks]').count() === 3 && await page.locator('[data-blocks=rowdy]').getAttribute('aria-pressed') === 'true', tag + ' two kinds of blocks and a new set, Rowdy marked');
   ok(await page.locator('.blocksask').textContent() === 'Which blocks?', tag + ' the blocks have a title');
   await choose(page, 'game', 'coop', 'click'); await choose(page, 'blocks', 'rowdy', 'click'); await page.click('#start');
@@ -120,7 +120,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await setKind(page, 'touch', 'click');
   await pickWay(page, '#wayParty'); await page.click('[data-players="4"]'); await page.click('#back'); // four were here before
   await pickWay(page, '#wayCpu'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
-  ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-game=coop]').count() === 1, 'Together against the computer');
+  ok(await page.locator('[data-game]').count() === 6 && await page.locator('[data-game=coop]').count() === 1, 'Together against the computer');
   await choose(page, 'game', 'coop', 'click'); await page.click('#back'); await page.click('#back');
   await page.click('[data-cpu=hard]'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
   ok(await page.locator('[data-game=coop]').getAttribute('aria-pressed') === 'true', 'a new level keeps Together');
@@ -197,7 +197,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   const tag = `${w}x${h}`;
   await page.click('#openHow');
   const cards = await page.locator('.how-tiles .pick').count();
-  ok(cards === 13, tag + ' a picture for every game and skill ' + cards);
+  ok(cards === 14, tag + ' a picture for every game and skill ' + cards);
   await page.waitForTimeout(300); await looksRight(page, tag + ' how, all');
   ok(await page.evaluate(() => { const c = document.getElementById('sheetCard'); return c.scrollHeight <= c.clientHeight + 1; }), tag + ' all pictures without scrolling'); await page.screenshot({ path: `/tmp/h/how-all-${w}.png` });
   await page.click('[data-how=bomb]');
