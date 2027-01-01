@@ -38,7 +38,7 @@ The names become `E.PIECES[].name` in capitals. Which blocks a player is dealt i
 **Keep it this way (copyright, [DECISIONS](../../docs/DECISIONS.md)):** no set holds all seven shapes of four cells. The four in a line and the two zigzags of four are not dealt, drawn on screens or offered as a ready-made choice.
 
 ## A player's own sets
-Before a game, "Which blocks?" has the game's sets, the player's own and "New set". A tap on the chosen card opens it. A player has ten empty squares for blocks of their own (`MINE`); a drawn block is kept as long as a saved set holds it. A block of the player has its own colour, eyes (`plain`, `glasses`, `lashes`) and mouth (`smile`, `tongue`, `moustache`). The editor's buttons have only pictures, and a grey ✓ says why; "Done" gives a new set one of ten funny names (`NAMES` in `src/core/own.js`), translated for each player. Settings (from Home) has "My blocks": the player's sets and a new one.
+Before a game, "Which blocks?" has the game's sets, the player's own and "New set". A tap on the chosen card opens it. A player has ten empty squares for blocks of their own (`MINE`); a drawn block is kept as long as a saved set holds it. A block of the player has its own colour, eyes (`plain`, `glasses`, `lashes`) and mouth (`smile`, `tongue`, `moustache`). The editor's buttons have only pictures, and a grey ✓ says why; "Done" gives a new set one of ten funny names (`NAMES` in `src/core/own.js`), translated for each player. Settings (from Home) has "My blocks": the player's sets and a new one; with no set yet it opens the editor at once.
 In the editor the game's blocks are on top and the player's own below; a tap takes a block into the set or out of it (3 to 12 blocks).
 
 | In a new block | Choices |

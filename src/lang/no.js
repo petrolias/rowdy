@@ -163,7 +163,6 @@ RowdyLang.add('no', 'Norsk', {
   'Try it': 'Prøv',
   'How tough?': 'Hvor vanskelig?',
   'Website': 'Nettside',
-  'Shadow': 'Skygge',
   'Controls': 'Styring',
   'Play again': 'Spill igjen',
   'Again': 'Igjen'

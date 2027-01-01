@@ -399,7 +399,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   };
   await targets('#home button');
   await page.locator('#openSettings').tap();
-  for (const want of ['false', 'true']) await tapTile('[data-act=ghost]', want);
+  for (const want of ['false', 'true']) await tapTile('[data-act=music]', want);
   await targets('#sheet button');
   await page.locator('#sheetCard [data-act=controls]').tap();
   for (const k of ['keys', 'touch']) await tapTile(`[data-kind=${k}]`, 'true');
@@ -561,7 +561,7 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
   await page.evaluate(() => localStorage.setItem('rowdy.v1', JSON.stringify({ players: 2, kind: 'keys', mode: 'clock', rounds: 2, easy: [true, false, false, false], seating: 'side', muted: true })));
   await page.reload();
   let s = await st(page);
-  ok(s.settings.mode === 'clock' && s.settings.easy[0] && s.settings.arr === 'row' && s.settings.ghost && s.settings.skills, 'version 1 settings load ' + JSON.stringify(s.settings));
+  ok(s.settings.mode === 'clock' && s.settings.easy[0] && s.settings.arr === 'row' && s.settings.skills, 'version 1 settings load ' + JSON.stringify(s.settings));
   await pickWay(page, '#wayCpu');
   await page.locator('.who-card[data-seat="0"]').click(); await page.locator('.card.picker').waitFor();
   ok((await R(page, () => document.activeElement.getAttribute('data-id'))) === 'moon', 'picker focuses the current one');
@@ -583,20 +583,16 @@ const box = (page, sel) => page.locator(sel).first().boundingBox();
     ok(look.wall === look.want && look.attr === null && look.svg, 'theme ' + t);
   }
   ok(walls.size === 5, 'five different walls');
-  // shadow off really reaches the drawing
+  // the drawing is not told to show a shadow: the board shows it to a player on Easy only
   await page.reload();
-  await page.locator('#openSettings').click(); await page.locator('#sheetCard [data-act=ghost]').click(); await page.locator('#sheet [data-act=close]').click();
   await R(page, () => {
     const make = RowdyArt.createBoard;
     window.__ghost = [];
-    RowdyArt.createBoard = (c) => { const bd = make(c), draw = bd.draw; bd.draw = (m, p, now, o) => { window.__ghost.push(o && o.ghost); return draw(m, p, now, o); }; return bd; };
+    RowdyArt.createBoard = (c) => { const bd = make(c), draw = bd.draw; bd.draw = (m, p, now, o) => { window.__ghost.push(!!(o && o.ghost)); return draw(m, p, now, o); }; return bd; };
   });
   await toPlay(page, { players: 2, kind: 'keys', mode: 'battle', rounds: 3, theme: 'tour' });
-  ok((await R(page, () => window.__ghost.length && window.__ghost.every((g) => g === false))), 'ghost:false passed');
-  await page.keyboard.press('Escape');
-  await page.locator('#panel [data-act=ghost]').click();
-  ok((await R(page, () => window.__ghost[window.__ghost.length - 1])) === true && (await page.locator('#panel [data-act=ghost]').getAttribute('aria-pressed')) === 'true', 'shadow switched in pause');
-  await page.keyboard.press('Escape'); await R(page, () => window.__rowdy.tick(180));
+  ok((await R(page, () => window.__ghost.length && window.__ghost.every((g) => g === false))), 'no shadow forced in a game');
+  await R(page, () => window.__rowdy.tick(180));
   // tour: a new place every round, without a pause
   const places = [(await st(page)).place];
   const slamOut = () => R(page, () => {

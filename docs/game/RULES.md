@@ -9,7 +9,7 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 - Each player has a window 9 cells wide and 17 high. In Together everybody shares one wide window: 14 cells wide for one or two people, 21 for three and 28 for four.
 - Pieces fall one at a time. Move, turn both ways, go down faster, slam. A full row disappears.
 - While a piece is in the air, also on the last row before it lands, you may move it sideways as often as there is room: these moves do not count, and they do not slow its fall. Once it has landed it can still be moved for half a second (longer on Easy). A move or turn starts that time again, at most 12 times; reaching a lower row gives all 12 back.
-- A shadow shows where the piece will land (can be switched off). The next two pieces are always shown.
+- A shadow shows where the piece will land, for a player on Easy only (§5). The next two pieces are always shown.
 
 ## 2. The two kinds of blocks
 | Choice | What falls |
@@ -67,7 +67,7 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 - One game is one run. There are no lives and no second chance inside a game.
 - The pile reaches the ceiling: you are out. The last one in the window wins (in Race the points decide, see above). The end screen says **"Winner: <name>"**. If the last ones go out together, the one with the most rows wins; if that is a draw, nobody wins.
 - The end screen keeps the score of that game, with a button to play again and a button to go Home. Playing again starts the score from zero.
-- **Easy** is a kindness per player: slower pieces, and only half of the junk sent at them arrives (rounded up). It is one more exception to the rule above.
+- **Easy** is a kindness per player: slower pieces, a shadow that shows where the piece will land, and only half of the junk sent at them arrives (rounded up). It is one more exception to the rule above.
 - After a while the floor rises for everybody, so a round ends in about two to three minutes (Race has its own time and no rising floor).
 
 ### Score and best scores
@@ -120,7 +120,7 @@ Then come the other cards, with big pictures and a Back button:
 
 After Start, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked (a game alone does not make it forget the game last played with others), and the chosen place is on screen when **Where?** opens. Which blocks fall (Rowdy on a first visit) is chosen there only. The rare options are in the menu of **Settings**, never on the way to the game.
 
-**The menu.** Settings (from Home) and the pause show the same picture buttons, each with one small word: **Sound** and **Music** (on or off), **Shadow**, **Controls** and the **language**. A button never changes colour: what is off or not chosen is crossed out. The pause has above them a big play button, **Again** and **Home** (both ask first). **Controls** has its own page: touch screen or keyboard (from Home), where the players sit (two or more), the keys or the buttons, and the controllers.
+**The menu.** Settings (from Home) and the pause show the same picture buttons, each with one small word: **Sound** and **Music** (on or off), **Controls** and the **language**. Settings has one more, **My blocks** (a paintbrush): the player's own sets, and the editor at once when there is none yet. A button never changes colour: what is off or not chosen is crossed out. The pause has above them a big play button, **Again** and **Home** (both ask first). **Controls** has its own page: touch screen or keyboard (from Home), where the players sit (two or more), the keys or the buttons, and the controllers.
 
 Where Next, Start, back and the X of a card are: [CARDS](CARDS.md).
 

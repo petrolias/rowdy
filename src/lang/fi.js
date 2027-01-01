@@ -163,7 +163,6 @@ RowdyLang.add('fi', 'Suomi', {
   'Try it': 'Kokeile',
   'How tough?': 'Kuinka vaikea?',
   'Website': 'Verkkosivu',
-  'Shadow': 'Varjo',
   'Controls': 'Ohjaimet',
   'Play again': 'Pelaa uudelleen',
   'Again': 'Uudelleen'

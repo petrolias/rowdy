@@ -145,7 +145,7 @@
       if (mod.dirty || mod.animating || mod.sig !== sig) {
         mod.sig = sig;
         mod.dirty = false;
-        mod.animating = !!mod.board.draw(view, mod.p, now, { ghost: settings.ghost });
+        mod.animating = !!mod.board.draw(view, mod.p, now);
       }
     });
     if (fx) {

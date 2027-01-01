@@ -163,7 +163,6 @@ RowdyLang.add('ja', '日本語', {
   'Try it': 'ためす',
   'How tough?': 'つよさは？',
   'Website': 'ウェブサイト',
-  'Shadow': 'かげ',
   'Controls': 'そうさ',
   'Play again': 'もう一度遊ぶ',
   'Again': 'もう一度'

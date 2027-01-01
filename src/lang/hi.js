@@ -163,7 +163,6 @@ RowdyLang.add('hi', 'हिन्दी', {
   'Try it': 'आज़माओ',
   'How tough?': 'कितना कठिन?',
   'Website': 'वेबसाइट',
-  'Shadow': 'परछाई',
   'Controls': 'कंट्रोल',
   'Play again': 'फिर से खेलें',
   'Again': 'फिर से'

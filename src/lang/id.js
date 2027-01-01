@@ -163,7 +163,6 @@ RowdyLang.add('id', 'Indonesia', {
   'Try it': 'Coba',
   'How tough?': 'Seberapa sulit?',
   'Website': 'Situs web',
-  'Shadow': 'Bayangan',
   'Controls': 'Kontrol',
   'Play again': 'Main lagi',
   'Again': 'Lagi'
