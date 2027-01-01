@@ -16,8 +16,12 @@
 .rewards-card .meter { display: block; margin: 0 0 8px; }
 .rewards-card .btn { margin-top: 8px; }
 /* the stars held: inside the button that plays, and in its own line on the cards, so it covers nothing */
-.play-badge, .places-note > b, .friends-note > b, .stars-held { font-weight: 700; color: var(--bottle); }
-.play-badge, .places-note, .friends-note, .stars-held { display: flex; align-items: center; justify-content: center; gap: 3px; width: max-content; background: #FFFFFF; border: 3px solid var(--bottle); border-radius: 18px; padding: 1px 9px; }
+.play-badge, .top-note, .sheet-note, .stars-held { display: flex; align-items: center; justify-content: center; gap: 3px; width: max-content; font-weight: 700; color: var(--bottle); background: #FFFFFF; border: 3px solid var(--bottle); border-radius: 18px; padding: 1px 9px; }
+/* in the middle of the top line, as high as back or the X, which stay where they are */
+.cardtop { position: relative; }
+.top-note, .sheet-note { position: absolute; z-index: 5; transform: translate(-50%, -50%); }
+.top-note { left: 50%; top: 50%; }
+.play-badge > svg, .top-note > svg, .sheet-note > svg, .stars-held > svg { width: 20px; height: 20px; }
 /* on the button that plays the number has its own place above the circle, which gets smaller; on a low screen, beside it */
 .play-badge { order: -1; flex: none; }
 #waySolo:has(> .play-badge) .art { height: calc(var(--art, 100px) - 28px); }
@@ -28,10 +32,6 @@
   #waySolo:has(> .play-badge) .go { width: 44px; height: 44px; }
   .play-badge { order: 1; }
 }
-.places-note, .friends-note { flex: none; align-self: center; margin: 0 auto 6px; color: var(--bottle); }
-/* in the head that stays while the faces scroll under it */
-.friends-note { grid-column: 2; grid-row: 1; justify-self: center; margin: 0; }
-.play-badge > svg, .places-note > svg, .friends-note > svg, .stars-held > svg { width: 20px; height: 20px; }
 .result-note { display: block; flex: none; align-self: center; margin: 0 auto 6px; }
 .result-note .stars-held { margin: 0 auto; }
 .result-note .joined { display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }

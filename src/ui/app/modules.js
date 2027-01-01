@@ -54,9 +54,9 @@
       redraw: function () { view.key = null; if (ui.screen === 'setup') renderSetup(); },
       // small notes of a module's own: on the button that plays, and over the cards of the themes. '' takes it away
       playBadge: function (html) { note(document.getElementById('waySolo'), 'play-badge', html); },
-      // the same over the cards of the themes, under the title where a character is chosen, and on the card of a finished game
-      placesNote: function (html) { var tabs = document.querySelector('.places') && document.querySelector('.tabs'); if (tabs) note(tabs.parentNode, 'places-note', html, tabs); },
-      friendsNote: function (html) { var head = document.querySelector('#sheetCard .sheet-head'); if (head) note(head, 'friends-note', html); },
+      // the same between back and the dots over the themes, as high as the X where a character is chosen, and on the card of a finished game
+      placesNote: function (html) { if (document.querySelector('.places')) note(document.querySelector('.cardtop'), 'top-note', html); },
+      friendsNote: function (html) { var card = $('sheetCard'); if (card.querySelector('.faces')) note(card.parentNode, 'sheet-note', html); },
       resultNote: function (html) { resultHtml = html; putResultNote(); }
     };
   }

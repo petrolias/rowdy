@@ -44,7 +44,7 @@ const shot = async (page, name) => { if (process.env.SHOTS) { await page.waitFor
   await page.locator('.rewards-card .btn.ink').click();
   await shot(page, 'opened');
   await page.locator('.rewards-card .btn').click();
-  ok('it is open and two stars are left', await page.locator('.places [data-place="poop"].locked').count() === 0 && (await page.locator('.places-note').textContent()) === '2');
+  ok('it is open and two stars are left', await page.locator('.places [data-place="poop"].locked').count() === 0 && (await page.locator('.top-note').textContent()) === '2');
   await page.reload();
   ok('and stays so', await page.evaluate(() => JSON.parse(localStorage.getItem('rowdy.rewards')).open.join()) === 'poop');
   ok('no errors opening: ' + errs.join(' | '), !errs.length);
