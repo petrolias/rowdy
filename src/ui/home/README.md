@@ -14,8 +14,8 @@
 { "layouts": [
   { "name": "phone", "width": [0, 599],
     "rows": [["title"], ["street"],
-             { "carousel": ["party", "playAgain", "solo", "cpu"], "start": "playAgain" },
-             ["link", "module:album"],
+             { "carousel": ["link", "party", "playAgain", "solo", "cpu"], "start": "playAgain" },
+             ["module:album"],
              ["tutorial", "scores", "settings", "info"]] },
   { "name": "everything else", "rows": [ ] }
 ] }

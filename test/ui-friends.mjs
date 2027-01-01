@@ -1,7 +1,7 @@
 // Phones on one Wi-Fi: three separate devices start a game by its pictures and play it, and their windows stay the same.
 // The relay is the real server/hub.mjs; the browser's WebSocket is wired straight to it.
 import { readFileSync, mkdirSync } from 'node:fs';
-import { chromium, root, pastCards, choose } from './ui-lib.mjs';
+import { chromium, root, pastCards, choose, pickWay } from './ui-lib.mjs';
 import { createHub } from '../server/hub.mjs';
 
 const hub = createHub(), sent = [], html = readFileSync(root + 'build/index.html', 'utf8');
@@ -31,7 +31,7 @@ const wait = (d, fn, arg) => d.page.waitForFunction(fn, arg, { timeout: 20000 })
 for (const game of ['battle', 'coop']) {
   sent.length = 0;
   const a = await device(390, 780, true), b = await device(844, 390, true), c = await device(1280, 720, false);
-  await a.page.locator('#openFriends').tap();
+  await pickWay(a.page, '#openFriends', 'tap');
   const code_ = () => a.page.locator('.home-code').getAttribute('data-url');
   ok(await code_() === 'http://rowdy.test/', game + ': the code holds the address of the site');
   await a.page.locator('[data-place=store]').tap();
@@ -39,10 +39,10 @@ for (const game of ['battle', 'coop']) {
   await a.page.locator('[data-act=host]').tap();
   const code = await a.page.locator('.code.big').getAttribute('data-code');
   // one finds it in the list, the other taps the three pictures
-  await b.page.locator('#openFriends').tap();
+  await pickWay(b.page, '#openFriends', 'tap');
   await b.page.locator('[data-act=join]').tap();
   await b.page.locator(`[data-room="${code}"]`).tap();
-  await c.page.locator('#openFriends').click();
+  await pickWay(c.page, '#openFriends', 'click');
   await c.page.locator('[data-act=join]').click();
   for (const n of code) await c.page.locator(`[data-face="${n}"]`).click();
   await wait(a, () => document.querySelectorAll('.crowd .face').length === 3);
@@ -107,10 +107,10 @@ for (const game of ['battle', 'coop']) {
 // whole match: rounds follow each other, it ends for both, and the starter deals a rematch
 {
   const a = await device(1280, 720, false), b = await device(1280, 720, false);
-  await a.page.locator('#openFriends').click();
+  await pickWay(a.page, '#openFriends', 'click');
   await a.page.locator('[data-act=host]').click();
   const code = await a.page.locator('.code.big').getAttribute('data-code');
-  await b.page.locator('#openFriends').click();
+  await pickWay(b.page, '#openFriends', 'click');
   await b.page.locator('[data-act=join]').click();
   await b.page.locator(`[data-room="${code}"]`).click();
   await wait(a, () => document.querySelectorAll('.crowd .face').length === 2);
