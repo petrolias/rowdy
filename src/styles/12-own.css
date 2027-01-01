@@ -19,6 +19,7 @@
 .blockbtn[aria-pressed=true], .swatch[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--ink), 0 4px 0 var(--ink); }
 .swatch[aria-pressed=true] { box-shadow: 0 0 0 3px var(--button), 0 0 0 6px var(--ink); }
 .blockbtn[aria-pressed=true]::after { content: '\2713'; position: absolute; top: -7px; right: -6px; width: 19px; height: 19px; border-radius: 50%; background: var(--ink); color: var(--button); font: 700 12px/19px sans-serif; }
+.blockbtns.mouths + .blockbtns.mouths { margin-top: 14px; }
 .blockbtn:disabled { opacity: 1; cursor: default; }
 .blockbtn.newblock { font: 400 32px/1 var(--display); }
 .hint { margin: 4px 0 10px; font-weight: 700; }

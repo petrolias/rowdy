@@ -92,6 +92,7 @@
         saveSettings();
         leave();
       });
+      if (!fine) el('p', 'hint', card, 'Pick at least 3 blocks');
       if (open.place >= 0) {
         var gone = picButton(foot, 'trash', 'Delete', 'btn');
         gone.setAttribute('data-sets', 'delete');
@@ -109,7 +110,7 @@
 
     // a tap on an empty square fills it, on a filled one gives it the face, on the face empties it
     function piece() {
-      var cells = {}, color = COLORS[drawn.length % COLORS.length], mouth = Own.MOUTHS[0], face = null;
+      var cells = {}, color = COLORS[drawn.length % COLORS.length], mouth = Own.MOUTHS[0], eyes = Own.LOOKS[0], face = null;
       function made() {
         var rows = [];
         for (var y = 0; y < Own.GRID; y++) {
@@ -117,14 +118,14 @@
           for (var x = 0; x < Own.GRID; x++) row += !cells[x + ',' + y] ? '.' : face === x + ',' + y ? 'E' : 'X';
           rows.push(row);
         }
-        return { shape: rows, color: color, mouth: mouth, sleep: 'o' };
+        return { shape: rows, color: color, look: eyes, mouth: mouth, sleep: 'o' };
       }
       function draw() {
         page('New block', list);
         var board = el('div', 'cells', card), now = made(), fine = Own.piece(now);
         var Gfx = globalThis.RowdyGfx, dpr = window.devicePixelRatio || 1, S = Math.round(44 * dpr);
-        Gfx.define(SCRATCH, { shape: ['XX', 'X.'], color: color, eyes: 'ink', mouth: mouth, sleep: 'o' });
-        if (fine) Gfx.define(SCRATCH, { shape: fine.shape, color: color, eyes: fine.eyes, mouth: mouth, sleep: 'o' });
+        Gfx.define(SCRATCH, { shape: ['XX', 'X.'], color: color, eyes: 'ink', look: eyes, mouth: mouth, sleep: 'o' });
+        if (fine) Gfx.define(SCRATCH, { shape: fine.shape, color: color, eyes: fine.eyes, look: eyes, mouth: mouth, sleep: 'o' });
         for (var y = 0; y < Own.GRID; y++) for (var x = 0; x < Own.GRID; x++) (function (x, y) {
           var key = x + ',' + y, b = button('cell', board);
           b.setAttribute('data-cell', key);
@@ -151,20 +152,27 @@
           b.setAttribute('aria-pressed', String(c === color));
           b.addEventListener('click', function () { Sound.play('tick'); color = c; draw(); });
         });
-        var mouths = el('div', 'blockbtns mouths', card);
-        Own.MOUTHS.forEach(function (m) {
-          var b = button('btn blockbtn', mouths);
-          b.innerHTML = blockPicture({ shape: ['E'], color: color, eyes: Own.piece({ shape: ['EX'], color: color }).eyes, mouth: m, sleep: 'o' }, 40, 2);
-          b.setAttribute('data-mouth', m);
-          b.setAttribute('aria-label', m);
-          b.setAttribute('aria-pressed', String(m === mouth));
-          b.addEventListener('click', function () { Sound.play('tick'); mouth = m; draw(); });
-        });
+        // a row of faces for the eyes, one for the mouth
+        function faces(list, now, mark, pick) {
+          var row = el('div', 'blockbtns mouths', card);
+          list.forEach(function (v) {
+            var b = button('btn blockbtn', row), look = { look: eyes, mouth: mouth };
+            look[mark] = v;
+            b.appendChild(partPicture(mark === 'look' ? 'eyes' : 'mouth', look));
+            b.setAttribute('data-' + mark, v);
+            b.setAttribute('aria-label', v);
+            b.setAttribute('aria-pressed', String(v === now));
+            b.addEventListener('click', function () { Sound.play('tick'); pick(v); draw(); });
+          });
+        }
+        faces(Own.LOOKS, eyes, 'look', function (v) { eyes = v; });
+        faces(Own.MOUTHS, mouth, 'mouth', function (v) { mouth = v; });
         var foot = el('div', 'setsfoot', card);
         el('span', 'ncount', foot).textContent = Object.keys(cells).length + ' \u2192 ' + Own.SIZES.join(' \u00b7 ');
         var done = picButton(foot, 'check', 'Done', 'btn ink');
         done.setAttribute('data-sets', 'made');
         done.disabled = !fine;
+        if (!fine) el('p', 'hint', card, '2, 3 or 5 squares that touch');
         done.addEventListener('click', function () {
           drawn.push(fine);
           toggle(fine);

@@ -4,7 +4,7 @@
   'use strict';
 
   var SIZES = [2, 3, 5], GRID = 5, FEWEST = 3, MOST = 12, MINE = 10;
-  var MOUTHS = ['smile', 'frown'], SLEEPS = ['o', 'flat', 'wave', 'frown', 'smile'];
+  var MOUTHS = ['smile', 'tongue', 'moustache'], LOOKS = ['plain', 'glasses', 'lashes'], SLEEPS = ['o', 'flat', 'wave', 'frown', 'smile'];
 
   // what a set is called: one of these, kept as its place in the list, so every language reads its own
   var NAMES = ['Wobbly Waffles', 'Sleepy Socks', 'Jumpy Jellies', 'Noisy Noodles', 'Giggly Goats', 'Dancing Donuts', 'Silly Sausages',
@@ -59,6 +59,7 @@
     var cells = cellsOf(p.shape);
     if (SIZES.indexOf(cells.length) < 0 || !joined(cells) || !/^#[0-9a-fA-F]{6}$/.test(p.color)) return null;
     return { shape: gridOf(cells), color: p.color.toUpperCase(), eyes: eyesFor(p.color),
+      look: LOOKS.indexOf(p.look) >= 0 ? p.look : LOOKS[0],
       mouth: MOUTHS.indexOf(p.mouth) >= 0 ? p.mouth : MOUTHS[0], sleep: SLEEPS.indexOf(p.sleep) >= 0 ? p.sleep : SLEEPS[0] };
   }
 
@@ -76,7 +77,7 @@
     try { return text && text.length < 4000 ? set(JSON.parse(atob(text.replace(/-/g, '+').replace(/_/g, '/'))), ready) : null; } catch (e) { return null; }
   }
 
-  var RowdyOwn = { SIZES: SIZES, GRID: GRID, FEWEST: FEWEST, MOST: MOST, MINE: MINE, MOUTHS: MOUTHS, NAMES: NAMES, piece: piece, set: set, encode: encode, decode: decode };
+  var RowdyOwn = { SIZES: SIZES, GRID: GRID, FEWEST: FEWEST, MOST: MOST, MINE: MINE, MOUTHS: MOUTHS, LOOKS: LOOKS, NAMES: NAMES, piece: piece, set: set, encode: encode, decode: decode };
   globalThis.RowdyOwn = RowdyOwn;
   if (typeof module !== 'undefined' && module.exports) module.exports = RowdyOwn;
 })();

@@ -56,6 +56,20 @@
     return '<img alt="" width="' + Math.round(out.width / dpr) + '" src="' + out.toDataURL() + '">';
   }
 
+  // the eyes or the mouth of a face alone, as a choice shows it: nothing behind it
+  function partPicture(part, look) {
+    var Gfx = globalThis.RowdyGfx, dpr = window.devicePixelRatio || 1, S = Math.round(64 * dpr), out = document.createElement('canvas');
+    out.width = S; out.height = Math.round(S / 2);
+    Gfx.define(SCRATCH, { shape: ['E'], color: '#FFFFFF', eyes: 'ink', look: look.look, mouth: look.mouth, sleep: 'o' });
+    var g = out.getContext('2d');
+    var zoom = part === 'eyes' ? 1 : 1.6;
+    g.translate(S / 2, S / 4);
+    g.scale(zoom, zoom);
+    g.translate(-S / 2, -(part === 'eyes' ? 13 : 24.5) * S / 32);
+    Gfx.face(g, SCRATCH, S, dpr, 2, part);
+    out.style.width = '64px'; out.style.height = '32px';
+    return out;
+  }
   // the picture of a set's card: what is in it, the player's own blocks first
   function setPicture(def) {
     var own = def.blocks.filter(function (b) { return typeof b !== 'string'; }), rest = def.blocks.filter(function (b) { return typeof b === 'string'; });
