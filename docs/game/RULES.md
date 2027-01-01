@@ -41,6 +41,7 @@ Battle always has everything, with either kind of blocks.
 ### Alone (1 player)
 - One window, no rival and no computer. Both key sets work.
 - Fill rows for points; the game speeds up with time. A full window ends the game.
+- The sill under the window empties until the next level, with the pet of the place at its end. At a new level the pet pops up with the number of the level.
 - The five best games are shown at the end (see Best scores). One to three stars for the points. The only skill is the bomb.
 
 ### Together (2 to 4 people, or one against the computer)

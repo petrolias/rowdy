@@ -54,7 +54,7 @@ export const page = [
   'ui/home/welcome.js',
   'ui/app/music.js',
   'ui/controls/buttons.js',
-  'ui/stage/stage.js', 'ui/stage/screens.js', 'ui/stage/fit.js', 'ui/stage/hud.js', 'ui/stage/events.js', 'ui/stage/pocket.js', 'ui/stage/load-match.js',
+  'ui/stage/stage.js', 'ui/stage/screens.js', 'ui/stage/fit.js', 'ui/stage/level-bar.js', 'ui/stage/hud.js', 'ui/stage/events.js', 'ui/stage/pocket.js', 'ui/stage/load-match.js',
   'ui/controls/controls.js',
   'ui/stage/together.js', 'ui/stage/loop.js', 'ui/stage/window.js',
   'friends/sheet.js', 'friends/play.js',

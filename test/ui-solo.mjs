@@ -34,6 +34,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   ok(s.screen === 'play' && s.match.players[1].stats.pieces >= 6, tag + ' the computer plays ' + s.match.players[1].stats.pieces);
   ok(await page.locator('.mod.cpu button:visible').count() === 0, tag + ' no buttons on the computer side');
   ok(await page.locator('.mod.flip').count() === 0, tag + ' both boards upright');
+  ok(await page.locator('.lvbar').count() === 0, tag + ' no level bar against the computer');
   // junk of every kind on show
   await page.evaluate(() => { const r = window.__rowdy, m = r.state().match; m.players[0].board = m.players[0].board.map(() => 0); m.players[0].links = m.players[0].board.slice(); m.players[0].goods = m.players[0].board.slice(); m.players[0].queue = [{ rows: 3, from: 1, ready: 0 }]; m.players[0].stats.created += 3; r.load(m); while (true) { const q = r.state().match, pl = q.players[0]; if (pl.piece && q.tick - pl.motion.spawnTick > 8 && pl.piece.y < 8) break; r.tick(1); } });
   if (touch) await page.locator('.mod.p0 .slam').tap(); else await page.keyboard.press('Space');
@@ -69,6 +70,17 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   const box = await page.locator('.mod.p0 .awning').first().boundingBox().catch(() => null);
   const s = await st(page);
   ok(s.settings.kind === 'touch' && s.match.players.length === 1 && box && Math.abs(box.x + box.width / 2 - 225) < 30 && box.width > 200, 'alone, big and in the middle: ' + JSON.stringify([s.match.players.length, box]));
+  // the countdown to the next level on the sill, and the mascot at a new one
+  const left = () => page.evaluate(() => parseFloat(document.querySelector('.sill .lvbar .fill').style.width));
+  await page.evaluate(() => { window.__rowdy.manual(true); window.__rowdy.tick(600); });
+  await page.waitForFunction(() => document.querySelector('.sill .lvbar .fill').style.width);
+  const first = await left();
+  await page.evaluate(() => window.__rowdy.tick(120));
+  await page.waitForFunction(was => parseFloat(document.querySelector('.sill .lvbar .fill').style.width) < was, first);
+  ok(await page.locator('.lvbar .lvpet svg').count() === 1 && await page.locator('.lvpop.up').count() === 0, 'the bar empties, no pop yet');
+  await page.evaluate(() => { const r = window.__rowdy; while (r.state().match.level < 1) r.tick(30); });
+  await page.waitForFunction(() => document.querySelector('.lvpop.up b')?.textContent === '2');
+  ok(await left() > 90 && await page.locator('.lvpop.up .lvpet svg').count() === 1, 'a new level: the bar is full again and the mascot pops up');
   await ctx.close();
 }
 await b.close();

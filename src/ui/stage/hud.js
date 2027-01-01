@@ -97,6 +97,7 @@
   function renderOver(mod) {
     var m = session.match, pl = m.players[mod.p];
     renderComing(mod);
+    renderLevelBar(mod);
     var at = onStage(0);
     mechanicLooks(m.mode).forEach(function (look) { if (look.over) look.over(mod, pl, at); });
   }

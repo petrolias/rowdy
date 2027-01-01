@@ -1,0 +1,17 @@
+/* Alone: the countdown to the next level on the sill, and the mascot that pops up (ui/stage/level-bar.js). */
+.lvbar { position: absolute; inset: 0; background: var(--card); }
+.lvbar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bottle); }
+.lvbar .lvpet { position: absolute; top: 50%; width: 42px; height: 36px; transform: translate(-50%, -50%); line-height: 0; z-index: 3; }
+.lvbar .lvpet svg, .lvpop .lvpet svg { width: 100%; height: 100%; }
+.lvpop { position: absolute; left: 50%; bottom: 8%; width: 58%; max-width: 190px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; opacity: 0; pointer-events: none; z-index: 4; }
+.lvpop .lvpet { width: 100%; aspect-ratio: 120 / 104; line-height: 0; }
+.lvpop b { font: 700 28px/1.2 var(--text); background: #FFDD55; color: var(--bottle); border: 3px solid var(--bottle); border-radius: 99px; padding: 0 16px; }
+.lvpop.up { animation: lvpop 1.4s ease-out forwards; }
+.reduced .lvpop.up { animation: lvshow 1.4s steps(1) forwards; }
+@keyframes lvpop {
+  0% { opacity: 0; transform: translate(-50%, 60%) scale(0.4); }
+  20% { opacity: 1; transform: translate(-50%, -12%) scale(1.08); }
+  30%, 75% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, 40%) scale(0.7); }
+}
+@keyframes lvshow { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
