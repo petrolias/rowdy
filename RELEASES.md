@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.49.1 | 2027-01-01 21:21 | v4.49.1 | #312 Play the chosen theme's tune when the app starts |
 | 4.49.0 | 2027-01-01 21:10 | v4.49.0 | #308 feat: one player card for one and two players |
 | 4.48.5 | 2027-01-01 21:07 | v4.48.5 | #311 Agent rules and one infrastructure page |
 | 4.48.4 | 2027-01-01 21:02 | v4.48.4 | #307 A tap on a missing sticker opens a card with how to win it |
