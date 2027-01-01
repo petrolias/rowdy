@@ -106,7 +106,7 @@
       pet: { move: 'hop', draw: function () { // Retro, with 1983 on the chest
         var k = K.ink();
         return L('M-12 40v10h-8M12 40v10h8', k, 5) + L('M-26 2q-14 -2 -17 -15', k, 5) + L('M26 2q14 6 17 16', k, 5) +
-          cabinet(0, 42, 1.1, PINK, true) + year(0, 11, 0.4) + K.live('bob', coin(-48, -30, 0.9)) + K.live('bob', coin(48, -36, 0.7));
+          cabinet(0, 42, 1.1, PINK, true) + R(-26, 7, 52, 22, '#10263D', 2.5) + year(0, 11, 0.4) + K.live('bob', coin(-48, -30, 0.9)) + K.live('bob', coin(48, -36, 0.7));
       } },
       look: { frame: BODY, inside: '#EEE9FF', stripe: '#DFD7FB', sill: '#7457D6', under: PINK },
       awningHeight: 46,
