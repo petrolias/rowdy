@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.51.0 | 2027-01-01 22:45 | v4.51.0 | #319 feat: Solo shows the time to the next level, and the mascot pops up |
 | 4.50.0 | 2027-01-01 22:10 | v4.50.0 | #317 feat: make your own blocks |
 | 4.49.2 | 2027-01-01 21:31 | v4.49.2 | #316 The Android bundle follows the game version and is built after every release |
 | 4.49.1 | 2027-01-01 21:21 | v4.49.1 | #312 Play the chosen theme's tune when the app starts |
