@@ -151,6 +151,9 @@ for (const [asked, least, most] of [['', 0, 0], ['?demoAlbumHalf=true', 10, 20],
   await page.mouse.click(8, 400);
   await page.locator('.album li.stuck .tap').nth(3).click();
   if (process.env.SHOTS) { await page.waitForTimeout(700); await page.screenshot({ path: process.env.SHOTS + '/card-sparkle.png' }); }
+  // the twinkle is held at its widest
+  await page.addStyleTag({ content: '.sparks > i { animation: none !important; transform: scale(1.15) rotate(20deg); }' });
+  ok('a sparkle card has nothing to scroll', await page.locator('.album-card .popbox').evaluate(b => b.scrollWidth <= b.clientWidth && b.scrollHeight <= b.clientHeight && !!b.querySelector('.lv-sparkle')));
   ok('no errors with the frames: ' + errs.join(' | '), !errs.length);
   await ctx.close();
 }
