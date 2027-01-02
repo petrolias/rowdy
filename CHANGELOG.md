@@ -2,6 +2,13 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.57.0
+- A new lock button in Settings, "Codes". Tap three faces of characters, like in Link Play:.
+- a right code gives 30 stars, opens every character, opens every world, or fills the sticker album; one code does all four.
+- it lasts until the code that switches all off, and never saves over what the player has.
+- the codes are listed in `src/modules/codes/README.md`.
+- Rules that changed: new "Secret codes" section in RULES; new coding rule: a code is always faces of characters, never numbers or letters. The flag `demoStars` now adds its stars to what the player has, not to an empty player.
+
 ## 4.56.0
 - Blocks of your own: as many as you like, with always one empty square for the next. The pencil under a block changes or removes it, in every set.
 - A drawn block may be a single square, or squares that do not join (1, 2, 3 or 5; never 4). The text under the drawing is gone.
