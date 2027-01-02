@@ -14,8 +14,11 @@ const start = async c => {
   await toCards(page, c);
 };
 const card = page.locator('#skit .versus');
+await start({ players: 2, game: 'coop', blocks: 'rowdy' });
+ok(await page.locator('#skit .versus.team .vs-heart').count() === 1, 'no team card with a heart');
 await start({ players: 2, game: 'battle', blocks: 'rowdy' });
 ok(await card.count() === 1, 'no card against a neighbour');
+ok(await page.locator('#skit .versus.team').count() === 0, 'a team card against a neighbour');
 await card.waitFor({ state: 'detached', timeout: 4000 });
 await start({ players: 2, game: 'battle', blocks: 'rowdy' });
 await card.dispatchEvent('pointerdown');

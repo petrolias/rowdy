@@ -10,7 +10,8 @@ const ok = (yes, what) => { checks++; if (!yes) { bad++; console.log('FAIL ' + w
 mkdirSync('/tmp/h', { recursive: true });
 const browser = await chromium.launch();
 
-async function device(w, h, touch) {
+// skits: the funny scenes and the card before a match, left out unless a check looks at them
+async function device(w, h, touch, skits) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
   const page = await ctx.newPage(), errs = [];
   await pastCards(page);
@@ -21,7 +22,7 @@ async function device(w, h, touch) {
     ws.onMessage(m => { sent.push(String(m)); line.message(m); });
     ws.onClose(() => line.close());
   });
-  await page.addInitScript(() => { window.__ROWDY_TEST__ = true; });
+  await page.addInitScript(on => { window.__ROWDY_TEST__ = true; window.__ROWDY_SKITS__ = on; }, !!skits);
   await page.goto('http://rowdy.test/');
   return { ctx, page, errs };
 }
@@ -30,7 +31,7 @@ const wait = (d, fn, arg) => d.page.waitForFunction(fn, arg, { timeout: 20000 })
 
 for (const game of ['battle', 'coop']) {
   sent.length = 0;
-  const a = await device(390, 780, true), b = await device(844, 390, true), c = await device(1280, 720, false);
+  const a = await device(390, 780, true, true), b = await device(844, 390, true, true), c = await device(1280, 720, false, true);
   await a.page.locator('#openFriends').tap();
   const code_ = () => a.page.locator('.home-code').getAttribute('data-url');
   ok(await code_() === 'http://rowdy.test/', game + ': the code holds the address of the site');
@@ -54,6 +55,8 @@ for (const game of ['battle', 'coop']) {
   ok(!await a.page.locator('[data-act=go]').count(), game + ': no start button under the cards');
   await a.page.screenshot({ path: `/tmp/h/friends-lobby-${game}.png` });
   await choose(a.page, 'game', game, 'tap');
+  for (const d of [a, b, c]) await wait(d, () => document.querySelector('#skit .versus'));
+  for (const d of [a, b, c]) ok(await d.page.locator('#skit .versus.team').count() === (game === 'coop' ? 1 : 0), game + ': every device shows its card');
   for (const d of [a, b, c]) await wait(d, () => window.__rowdy.state().screen === 'play');
 
   // each one moves their own piece, and everybody sees it

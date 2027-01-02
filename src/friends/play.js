@@ -30,7 +30,7 @@
     openFriendsStage(friendsStage(shared));
     newRound();
     startCountdown();
-    celebrate();
+    if (!playVersus(true)) celebrate();
     relayout(true);
   }
 
@@ -81,7 +81,7 @@
     session.scores = d.scores.slice();
     newRound();
     startCountdown();
-    if (opening) celebrate();
+    if (opening && !playVersus(true)) celebrate();
     relayout(true);
   }
 
