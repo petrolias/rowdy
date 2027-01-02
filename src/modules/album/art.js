@@ -2,23 +2,16 @@
 (function () {
   'use strict';
   var INK = 'style="stroke:var(--bottle)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
-  function face(x, y, fill) {
-    return '<rect x="' + x + '" y="' + y + '" width="38" height="38" rx="12" fill="' + fill + '" ' + INK + '/>' +
-      '<circle cx="' + (x + 13) + '" cy="' + (y + 15) + '" r="3.5" style="fill:var(--bottle)"/><circle cx="' + (x + 25) + '" cy="' + (y + 15) + '" r="3.5" style="fill:var(--bottle)"/>' +
-      '<path d="M' + (x + 11) + ' ' + (y + 25) + 'q8 8 16 0" fill="none" ' + INK + '/>';
-  }
+  var globe = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +
+    '<circle cx="34" cy="38" r="30" fill="#9FC4E8" ' + INK + '/>' +
+    '<path d="M12 22q12-6 20 4t-8 14q-10 2-6 16M52 14q-10 8 0 14t12 6" fill="none" ' + INK + '/>' +
+    '<path d="M54 18l9-2 11-11q5-2 3 3l-9 13 1 11-5 3-5-10-8 3-3-4z" fill="#FF9D86" ' + INK + '/></svg>';
+  function who(item, n) { return item ? '<i class="who who' + n + '">' + item.art() + '</i>' : ''; }
+  // a cover shows characters of the game: it is handed the book's own stickers and one friend, and names none itself
   var covers = {
-    passport: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +
-      '<rect x="15" y="6" width="50" height="68" rx="8" fill="#2F8F74" ' + INK + '/>' +
-      '<circle cx="40" cy="34" r="15" fill="#FFD93D" ' + INK + '/>' +
-      '<path d="M25 34h30M40 19q-14 15 0 30M40 19q14 15 0 30" fill="none" ' + INK + '/>' +
-      '<path d="M28 62h24" fill="none" stroke="#FFD93D" stroke-width="5" stroke-linecap="round"/></svg>',
-    paw: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +
-      '<path d="M40 38c12 0 24 16 19 26-4 8-12 2-19 2s-15 6-19-2c-5-10 7-26 19-26z" fill="#FF9D86" ' + INK + '/>' +
-      '<circle cx="16" cy="36" r="8" fill="#FFD93D" ' + INK + '/><circle cx="29" cy="18" r="8" fill="#FFD93D" ' + INK + '/>' +
-      '<circle cx="51" cy="18" r="8" fill="#FFD93D" ' + INK + '/><circle cx="64" cy="36" r="8" fill="#FFD93D" ' + INK + '/></svg>',
-    faces: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +
-      face(8, 14, '#9FC4E8') + face(34, 30, '#F78FC4') + '</svg>'
+    passport: function (items, friend) { return globe + who(friend, 0); },
+    paw: function (items) { return who(items[0], 1); },
+    faces: function (items) { return who(items[0], 2) + who(items[1], 3); }
   };
   globalThis.RowdyAlbumArt = {
     // a book of album.json names one of these

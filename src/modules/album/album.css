@@ -1,16 +1,32 @@
 /* the sticker album: a shelf of books, pages of stickers, and the new ones after a game */
 .card.album { max-width: 720px; }
-.album .books { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 14px 0 8px; }
+.album .books { display: flex; flex-direction: column; align-items: stretch; gap: 16px; max-width: 460px; margin: 14px auto 8px; }
 .album .book {
-  position: relative; flex: 1 1 130px; max-width: 200px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px 10px; cursor: pointer;
+  position: relative; display: grid; grid-template-columns: 92px 1fr; align-items: center; column-gap: 14px; padding: 12px 14px; text-align: left; cursor: pointer;
   background: var(--button); color: var(--button-ink); border: 4px solid var(--ink); border-left-width: 14px; border-radius: 6px 16px 16px 6px; box-shadow: 0 6px 0 var(--ink);
 }
 .album .book:active { transform: translateY(6px); box-shadow: none; }
-.album .book .cover { width: 88px; height: 88px; }
+.album .book .cover { grid-row: 1 / 3; position: relative; width: 92px; height: 92px; }
 .album .book .cover > svg { display: block; width: 100%; height: 100%; }
-.album .book b { font: 400 22px/1.15 var(--display); }
+.album .book .cover .who { position: absolute; }
+.album .book .cover .who > svg { display: block; width: 100%; height: 100%; }
+.album .book .cover .who0 { right: -8%; bottom: -8%; width: 72%; height: 72%; }
+.album .book .cover .who1 { inset: 0; }
+.album .book .cover .who2 { left: -10%; bottom: 0; width: 76%; height: 90%; }
+.album .book .cover .who3 { right: -10%; bottom: -6%; width: 76%; height: 90%; }
+.album .book b { align-self: end; font: 400 30px/1.15 var(--display); overflow-wrap: anywhere; }
+.album .book .album-tally { align-self: start; display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.album .book .album-tally .meter { flex: 1; min-width: 0; height: 18px; }
+.album .book small { font-size: 24px; font-weight: 700; white-space: nowrap; }
 .album .book .dot { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%; background: #FFD93D; border: 3px solid var(--ink); }
-.album .howmany { font-weight: 700; margin: 8px 0 10px; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .album .books { flex-direction: row; max-width: none; }
+  .album .book { flex: 1; min-width: 0; grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .album .book .cover { grid-row: auto; width: 76px; height: 76px; }
+  .album .book b { font-size: 24px; }
+  .album .book .album-tally { justify-self: stretch; }
+}
+.album .howmany { font-size: 24px; font-weight: 700; margin: 8px 0 10px; }
 .stickers { list-style: none; margin: 0; padding: 4px; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
 .stickers li { min-width: 0; }
 .stickers .art { display: flex; align-items: center; justify-content: center; aspect-ratio: 5 / 4; padding: 6px; border: 3px dashed var(--ink); border-radius: 14px; }

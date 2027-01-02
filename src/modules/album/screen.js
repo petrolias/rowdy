@@ -217,9 +217,14 @@
     A.books().forEach(function (b) {
       var n = A.count(state, b, world), open = host.button('book', row);
       open.setAttribute('data-book', b.id);
-      host.el('span', 'cover', open).innerHTML = Art.covers[b.cover];
+      // a traveller for the passport who is not one of the two on the friends' cover
+      var friend = world.friends[2] || world.friends[0];
+      host.el('span', 'cover', open).innerHTML = Art.covers[b.cover](b.items(world), friend && { art: friend.figure });
       host.el('b', '', open, b.title);
-      host.el('small', '', open, n.have + ' / ' + n.of);
+      var how = host.el('span', 'album-tally', open);
+      // any sticker at all is seen on the bar, however big the book
+      host.el('i', '', host.el('span', 'meter', how)).style.width = (n.have ? Math.max(6, n.have / n.of * 100) : 0) + '%';
+      host.el('small', '', how, n.have + ' / ' + n.of);
       if (state.fresh[b.id].length) host.el('i', 'dot', open);
       open.addEventListener('click', function () { host.confetti(45); page(host, sheet, b); });
       if (b.id === at || !focus) focus = open;

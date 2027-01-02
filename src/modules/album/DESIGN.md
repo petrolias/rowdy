@@ -8,7 +8,7 @@ It follows [AESTHETICS](../../../docs/game/AESTHETICS.md): flat paint, thick bot
 - **On Home** it is a card among the ways to play, shaped like a book: a spine, the edge of its pages, a ribbon, three sticker places.
 - **Where a theme is chosen** a won theme has a yellow check mark in its corner; one still to be won has an empty dashed frame there, the sign of a missing sticker (#183). Its picture stays in full colour: nothing is locked.
 - **A win** is a card over the screen, confetti raining from the top and balloons.
-- **A book** is a card with a thick spine on the left and a drawn cover: a passport, a paw, two faces. A big title and `3 / 77`; the top of the album and of each book says how many were found.
+- **A book** is a card with a thick spine on the left and a cover with characters of the game: a globe with a plane and a friend who travels, a pet, two friends. The books stand one under the other (side by side on a low wide screen), each with a big title, a bar and a big `3 / 77`; the top of the album and of each book says how many were found.
 - **The passport** is not a sticker book: cream pages, a red stamp frame and a tick on each country visited.
 - **A sticker** won is white, cut out, outlined, a little crooked, with a shadow under it, as if stuck by hand.
 - **A sticker missing** is a dashed frame. Countries stay pale and grey, so a child can look at all of them. Pets and friends are only a shadow: something to guess.
