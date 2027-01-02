@@ -2,6 +2,13 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.79.0
+- Speedy and Step Up share one card, called Rowdy, with a picture switch: an hourglass (the level comes with time) or stairs (with rows).
+- Two or more players, also against the computer and in Link Play, can play them as rivals (VS) or together (a heart). One person alone plays as before.
+- Rivals: everybody has their own window and the last one in it wins. In Step Up each climbs with their own rows.
+- The last card has no titles, and how tough the computer is stands there as four faces (it left "Who plays?").
+- While a game is played, its name stands faint in the corner of the window.
+
 ## 4.78.0
 - Pieces carry only three skills: the bomb in every game, the cloud in every game with a rival (Battle, Beat the clock, Hot potato, Race), with Bricks and with Rowdy, and the clock only in Beat the clock. Rush, press and boomerang no longer come.
 
