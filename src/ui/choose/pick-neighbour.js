@@ -20,7 +20,9 @@
     bruno: ['moonwalk', 'cartwheel'], rita: ['dance', 'flip'], gus: ['balloon', 'moonwalk'], lola: ['cartwheel', 'triple'],
     tex: ['triple', 'spin'], tiny: ['flip', 'dance'], poop: ['peekaboo', 'dance'],
     zizela: ['balloon', 'dance'], mizabu: ['flip', 'peekaboo'], famimu: ['cartwheel', 'balloon'], klak: ['spin', 'triple'],
-    kaseris: ['flip', 'dance']
+    kaseris: ['flip', 'dance'],
+    pikilo: ['peekaboo', 'spin'], kaltsina: ['dance', 'triple'], pikpok: ['flip', 'cartwheel'],
+    tokso: ['balloon', 'dance'], sbouro: ['cartwheel', 'moonwalk'], fotis: ['triple', 'peekaboo']
   }, taken = {};
   function moveOf(id) {
     taken[id] = taken[id] === undefined ? 0 : (taken[id] + 1) % 3;
