@@ -58,7 +58,7 @@
     if (ui.screen === 'ready' && reason !== 'focus') { releaseEverything(); return; }
     if (ui.paused || (net && reason !== 'user')) return; // the others do not stop
     uiPause(reason);
-    if (session.versus) stopSkit();
+    if (session.versus && !net) stopSkit();
     releaseEverything();
     blurFocus();
     renderChrome();

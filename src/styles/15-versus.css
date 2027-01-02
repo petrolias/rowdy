@@ -6,6 +6,10 @@
 .vs-side::before { content: ""; position: absolute; top: -8px; bottom: -8px; left: -4%; right: -4%; z-index: -1; background: var(--side); border: 4px solid var(--bottle); transform: skewX(-9deg); }
 .vs-side:first-of-type::before { left: -20%; }
 .vs-side:nth-last-of-type(2)::before { right: -20%; }
+/* one team: one shared colour, no dividing lines, a heart in the burst */
+.team .vs-side::before { background: #2F8F74; border-color: #2F8F74; }
+.team .vs-burst .vs-heart { fill: #D93A2B; }
+
 .vs-in { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 94%; }
 .vs-in svg { width: var(--u); height: var(--u); max-width: 100%; overflow: visible; animation: vs-hop .4s .3s ease-out both; }
 .vs-name { padding: 6px 18px; background: #fff; border: 4px solid var(--bottle); border-radius: 16px 9px 14px 11px; box-shadow: 0 5px 0 var(--bottle); color: var(--bottle);
@@ -20,6 +24,7 @@
 #skit .versus.n4 { --u: min(240px, 20vw, 40vh); }
 .n3 .vs-burst, .n4 .vs-burst { top: 12%; width: calc(var(--u) * .46); height: calc(var(--u) * .46); }
 .n3 .vs-burst b, .n4 .vs-burst b { font-size: calc(var(--u) * .17); }
+.n3 .vs-burst { left: 33.3%; } /* between two neighbours, not on the one in the middle */
 
 /* a phone held upright: one above the other */
 @media (orientation: portrait) {

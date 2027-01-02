@@ -19,7 +19,7 @@ When an ability is added, changed or removed, this page changes in the same pull
 | Ability | Details |
 |---|---|
 | Home with picture cards, Tutorial and a practice window | [RULES](game/RULES.md) §6, §7 |
-| A VS card before a match of neighbours against each other | [RULES](game/RULES.md) §6 |
+| A card before a match: VS against each other, a heart for a team | [RULES](game/RULES.md) §6 |
 | Play again: the last match, one tap from Home | [RULES](game/RULES.md) §6 |
 | One menu of pictures for Settings and pause: sound, music, controls, language | [CARDS](game/CARDS.md) |
 | Secret codes of four faces in Settings: stars, all characters, all worlds, a full album | [codes](../src/modules/codes/README.md) |
