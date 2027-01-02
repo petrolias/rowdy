@@ -1,4 +1,4 @@
-/* Rowdy - sound. Everything is synthesised with WebAudio. Nothing in here may ever throw. */
+/* Rowdy - sound. Synthesised with WebAudio, but for the few voices of voices.js. Nothing in here may ever throw. */
 (function () {
   'use strict';
 
@@ -160,6 +160,38 @@
     } catch (e) { /* sound is never worth a crash */ }
   }
 
+  // the recorded voices: each is opened once, the first time it is wanted
+  var opened = {}, YOOHOO_GAP = 8000, lastYoohoo = -YOOHOO_GAP, turnOf = 0;
+
+  function say(buffer) {
+    if (!ctx || !master || muted) return;
+    var src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = buffer;
+    g.gain.value = 1.6;
+    src.connect(g);
+    g.connect(master);
+    src.start();
+    register(src, g);
+  }
+
+  function voice(name) {
+    try {
+      var data = (globalThis.RowdyVoices || {})[name];
+      if (!ctx || !master || muted || !data) return;
+      if (opened[name]) { say(opened[name]); return; }
+      var raw = atob(data), bytes = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      ctx.decodeAudioData(bytes.buffer, function (b) { opened[name] = b; try { say(b); } catch (e) { /* quiet */ } }, function () {});
+    } catch (e) { /* sound is never worth a crash */ }
+  }
+
+  // the two yoohoos take turns, and not one right after the other
+  function yoohoo() {
+    if (clock() - lastYoohoo < YOOHOO_GAP) return;
+    lastYoohoo = clock();
+    voice(turnOf++ % 2 ? 'yoohoo2' : 'yoohoo1');
+  }
+
   function setMuted(v) {
     muted = !!v;
     try {
@@ -171,6 +203,8 @@
   var RowdySound = {
     unlock: unlock,
     play: play,
+    voice: voice,
+    yoohoo: yoohoo,
     setMuted: setMuted,
     isMuted: function () { return muted; },
     context: function () { return ctx; }, // the band in music.js plays through the same loudspeaker
