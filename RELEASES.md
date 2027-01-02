@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.74.0 | 2027-01-02 15:10 | v4.74.0 | #400 feat: Rowdy Bricks before a match, and a yoohoo after three or more rows |
 | 4.73.0 | 2027-01-02 15:04 | v4.73.0 | #398 feat: the card before a match also in Link Play and for a team |
 | 4.72.0 | 2027-01-02 14:39 | v4.72.0 | #390 feat: Speedy gets a level every 60 seconds, or sooner with enough rows |
 | 4.71.0 | 2027-01-02 14:28 | v4.71.0 | #395 feat: a VS card before a match of neighbours |
