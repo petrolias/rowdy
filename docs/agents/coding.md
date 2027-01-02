@@ -7,7 +7,7 @@
 ## Players
 - Children first: big pictures, few words, one question per screen, nothing scary, nothing to buy.
 - Pictures before words, wherever it can be done: a function is a picture button that does one clear thing. A word is added only when the picture cannot say it (a screen reader still gets a name).
-- A code that a player sees or types is made of **faces of characters, never numbers or letters** (Link Play, the secret codes): three faces, the same one may repeat. It is shown and tapped with `src/ui/base/face-code.js`; a new code feature uses it.
+- A code that a player sees or types is made of **faces of characters, never numbers or letters** (Link Play, the secret codes): three faces in Link Play and four in the secret codes, the same one may repeat. It is shown and tapped with `src/ui/base/face-code.js`; a new code feature uses it.
 - No personal data, nothing loaded from other sites.
 - English is always first in the language list. Every visible word exists in every language.
 
@@ -25,7 +25,7 @@
 |---|---|
 | frame of a card, button or window (line, corners, shadow): small, big, window | `src/styles/01-frames.css`; a new one joins a variant there |
 | page dots, back and next arrows | `src/ui/cards/parts.js` |
-| a code of three faces: shown and tapped | `codeRow`, `codePad` in `src/ui/base/face-code.js` |
+| a code of faces: shown and tapped | `codeRow`, `codePad` in `src/ui/base/face-code.js` |
 | title of a sheet, its X | `sheetTitle`, `closeX` in `src/ui/base/sheet.js` |
 | a neighbour: portrait, whole body | `RowdyCast.portrait`, `RowdyCast.whole` |
 | a place, a skill's icon, a block cell | `RowdyScenes.picture`, `RowdyArt.skill`, `RowdyGfx.piece` |

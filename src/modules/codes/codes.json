@@ -1,10 +1,10 @@
 {
   "codes": [
-    { "faces": ["moon", "moon", "moon"], "flags": ["demoStars"] },
-    { "faces": ["octi", "octi", "octi"], "flags": ["demoFriendsOpen"] },
-    { "faces": ["fish", "fish", "fish"], "flags": ["demoWorldsOpen"] },
-    { "faces": ["donut", "donut", "donut"], "flags": ["demoAlbumFull"] },
-    { "faces": ["moon", "volta", "clover"], "flags": ["demoStars", "demoFriendsOpen", "demoWorldsOpen", "demoAlbumFull"] },
-    { "faces": ["yeti", "yeti", "yeti"], "flags": [] }
+    { "faces": ["clover", "robo", "octi", "donut"], "flags": ["demoStars"] },
+    { "faces": ["robo", "donut", "clover", "moon"], "flags": ["demoFriendsOpen"] },
+    { "faces": ["donut", "clover", "fish", "octi"], "flags": ["demoWorldsOpen"] },
+    { "faces": ["octi", "moon", "donut", "clover"], "flags": ["demoAlbumFull"] },
+    { "faces": ["fish", "octi", "volta", "robo"], "flags": ["demoStars", "demoFriendsOpen", "demoWorldsOpen", "demoAlbumFull"] },
+    { "faces": ["yeti", "fish", "moon", "volta"], "flags": [] }
   ]
 }

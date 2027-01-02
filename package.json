@@ -1,6 +1,6 @@
 {
   "name": "rowdy-bricks",
-  "version": "4.59.2",
+  "version": "4.60.1",
   "description": "A falling-block battle for 2 to 4 people on one device, by keyboard or touch. Clear rows and shove your junk next door.",
   "main": "index.js",
   "directories": {

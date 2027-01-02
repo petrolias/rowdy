@@ -1,7 +1,7 @@
-/* Secret codes: which flags a code of three faces switches on, and how that is kept. No page, no game. */
+/* Secret codes: which flags a code of four faces switches on, and how that is kept. No page, no game. */
 (function (root) {
   'use strict';
-  var KEY = 'rowdy.codes';
+  var KEY = 'rowdy.codes', LENGTH = 4;
 
   // faces: the three ids that were tapped. The code, or nothing
   function find(set, faces) {
@@ -19,5 +19,5 @@
     try { storage.setItem(KEY, JSON.stringify(on)); } catch (e) { /* storage is not available here */ }
   }
 
-  root.RowdyCodes = { KEY: KEY, find: find, use: use, read: read, write: write };
+  root.RowdyCodes = { KEY: KEY, LENGTH: LENGTH, find: find, use: use, read: read, write: write };
 })(globalThis);
