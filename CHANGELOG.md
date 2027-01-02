@@ -2,6 +2,12 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.57.1
+- On a phone the street with the windows fills the width of the screen, with a small gap on each side. The title has no extra space above it.
+- The yellow "Play again" card is a little bigger.
+- The version number no longer shows in the bottom-right corner; it stays in the info sheet.
+- The info sheet lists only the 12 main neighbours, not the others and the mascots.
+
 ## 4.57.0
 - A new lock button in Settings, "Codes". Tap three faces of characters, like in Link Play:.
 - a right code gives 30 stars, opens every character, opens every world, or fills the sticker album; one code does all four.
