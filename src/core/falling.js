@@ -298,7 +298,9 @@
       var size = K.sizeOf(type);
       var part = match.shared ? Math.floor(field.cols / match.players.length) : W;
       var x = (match.shared ? player.id * part : 0) + Math.floor((part - size) / 2);
-      var y = 3 - K.bottomRow(type, 0, 0);
+      // a piece 5 tall has no room above its bottom in the hidden rows: it starts at the very top instead
+      var top = Math.min.apply(null, K.cellsRef(type, 0).map(function (c) { return c[1]; }));
+      var y = Math.max(3 - K.bottomRow(type, 0, 0), -top);
       K.LASTING.forEach(function (skill) {
         if (skill.spawnY && player.effects[skill.id]) y = skill.spawnY(match, player, field, type, x, y);
       });

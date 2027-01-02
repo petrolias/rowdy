@@ -6,6 +6,17 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.67.1 | 2027-01-02 13:09 | v4.67.1 | #381 Rename local names in the built page |
+| 4.67.0 | 2027-01-02 12:29 | v4.67.0 | #379 feat: a drawn block may have any number of squares |
+| 4.66.3 | 2027-01-02 12:05 | v4.66.3 | #377 fix: choosing a friend scrolls smoothly and is not built again when the browser bar hides |
+| 4.66.2 | 2027-01-02 11:54 | v4.66.2 | #375 fix: only the friends scroll, and Easy is a small button beside Next |
+| 4.66.1 | 2027-01-02 11:51 | v4.66.1 | #376 fix: a tap adds or removes a square in the block editor, and 4 shows why not |
+| 4.66.0 | 2027-01-02 11:27 | v4.66.0 | #364 feat: six new friends, 30 in all |
+| 4.65.1 | 2027-01-02 11:14 | v4.65.1 | #371 fix: make the hop of the chosen card smooth |
+| 4.65.0 | 2027-01-02 11:10 | v4.65.0 | #372 feat: letter bar in the album's passport, as for the countries |
+| 4.64.0 | 2027-01-02 11:06 | v4.64.0 | #369 feat: cards and buttons get a hand-made relief look |
+| 4.63.0 | 2027-01-02 11:03 | v4.63.0 | #365 feat: show the chosen theme like the chosen character |
+| 4.62.1 | 2027-01-02 10:54 | v4.62.1 | #362 Try two other looks for cards and buttons, behind demo flags |
 | 4.62.0 | 2027-01-02 10:43 | v4.62.0 | #359 feat: a ring and playful numbers on the card of a sticker |
 | 4.61.0 | 2027-01-02 10:38 | v4.61.0 | #358 feat: show fading shapes while the app loads and while Link Play waits |
 | 4.60.1 | 2027-01-02 10:29 | v4.60.1 | #354 fix: on phones the street takes almost the whole width |

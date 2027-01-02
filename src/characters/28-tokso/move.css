@@ -1,0 +1,3 @@
+/* The move of Tokso. */
+.perform[data-move=tokso] .fig { animation-name: mv-tokso; }
+@keyframes mv-tokso { 18% { transform: scale(1.14, .78); } 36% { transform: translateY(-14px) scale(.84, 1.16); } 52% { transform: scale(1.1, .86); } 68% { transform: rotate(-9deg); } 84% { transform: rotate(9deg); } 100% { transform: none; } }

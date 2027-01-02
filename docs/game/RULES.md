@@ -16,7 +16,7 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 |---|---|
 | **Bricks** | Six simple shapes: a mat (3 in a line), a shelf (a corner of 3), the square, the step and two corners of four. Never anything else. |
 | **Rowdy** | The mat, the shelf, the square, the step, two corners of four, two long stairs (5), and the bath (5), sofa (5) and broom (5). |
-| **My set** | What the player picked: 5 to 12 blocks, from the ones above and own drawings of 1, 2, 3 or 5 squares, joined or apart, no shape twice. A player keeps at most 5 sets. Skills and hot potato as with Rowdy. It gets a funny name. In Link Play everybody plays with the blocks picked by the one who started. |
+| **My set** | What the player picked: 5 to 12 blocks, from the ones above and own drawings of any number of squares on a 5 by 5 grid, joined or apart, no shape twice. A player keeps at most 5 sets. Skills and hot potato as with Rowdy. It gets a funny name. In Link Play everybody plays with the blocks picked by the one who started. |
 
 ## 3. The games
 ### Against each other (2 to 4 players, or 1 against the computer)
@@ -83,6 +83,7 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 ### Sticker album
 The album is part of the game. It is a card on Home, shaped like a book, with a few stickers that change every few seconds (won ones in colour, shadows of the others) and how many were found.
 - **Three books:** the **Passport** (a stamp for every country place), **Pets** (the pet of every other place) and **Friends** (the characters). The album and each book say how many were found out of all.
+- **Finding one:** the Passport is listed A to Z by the name the player reads, with the letters down the side, as the countries of "Where?" are: a letter jumps to its place.
 - **Winning:** a finished game, won or lost, alone or together, counts one game for its place and for each person's character. 5 games win the sticker. A game type or a place may ask more of a game before it counts.
 - **Frames:** playing on gives a won sticker a frame: gold at 15 games, many-coloured at 30, gold with colours and twinkling stars at 50. The highest one is worn.
 - **What is next:** the cards and the books show how many games are still needed, and for what. The card of one sticker shows it without words: a ring that fills, the next frame in it, and the games counted out of the games needed. After a game a card says so on the first game of a sticker and when the next step is 2 games away or less.
@@ -121,7 +122,7 @@ The Solo card shows no word and no character: one big play button (a screen read
 **Play again.** After the first match started on this device, Home has a button with the last match (where it stands, or whether it shows, is set in `src/ui/home/home.json`; as shipped, a card in the middle of the carousel on a phone, and a button above the cards elsewhere): its character, its place, the game and who plays. One tap starts it with the same choices (players, characters, place, game, blocks and difficulty); a "Surprise" place stays a surprise. It does not bring back a Link Play match.
 
 Then come the other cards, with big pictures and a Back button:
-1. **Who plays?** (the table above). In **Solo** it shows no question: the stars held are at the top, every character is on the card, and the chosen one is bigger, has a tick and hops when tapped. Next keeps it; a tap on another one changes it. **Easy** stays in sight above Next (beside it on a phone held sideways).
+1. **Who plays?** (the table above). In **Solo** it shows no question: the stars held are at the top, every character is on the card, and the chosen one is bigger, has a tick and hops when tapped. Next keeps it; a tap on another one changes it. The top and the two buttons stay still: only the characters scroll, and only the chosen one keeps moving. **Easy** is a small button with a sleepy face beside Next; a tick shows that it is on.
 2. **Where?** (no title on screen) The theme, in groups. A tap marks it and **Next** goes on. The top of the card stays put while the places scroll, and every group has its letters down the side: a letter jumps to its place.
 3. **Which game?** The last card: the game (Beat the clock, Race, Battle, Hot potato, Team Speedy and Team Step Up for two to four people and against the computer; Solo has Speedy and Step Up, shown on the same card), the numbers a game lets the players pick (Race) on its own card: the minutes, and one bar for the start and finish levels, tapped or slid, then the blocks (Bricks or Rowdy, remembered) and **Start now**. The game and the blocks are each a carousel: swipe or arrows, the one in the middle is marked ([cards](../../src/ui/cards/README.md)). A tap only marks; only Start starts.
 

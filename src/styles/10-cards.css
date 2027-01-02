@@ -35,24 +35,49 @@
 .levels b { font-size: 14px; }
 
 /* one player alone: the faces on the card, Easy and Next stay in reach */
-.one-faces { width: 100%; max-width: 720px; }
+/* the top and the two buttons stay put: only the faces scroll between them */
+.one-faces { width: 100%; max-width: 720px; flex: 1; min-height: 120px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 24px 16px 14px; }
 .one-faces .faces:first-child { margin-top: 0; }
-.one-faces .face-pick { position: relative; scroll-margin-block: 12px 150px; }
+/* only the chosen one breathes: a long list of moving drawings scrolls badly on a phone */
+.one-faces .face-pick:not(.mine) .face:not(.peek) * { animation: none !important; }
+.one-faces .face-pick { position: relative; scroll-margin-block: 14px; }
 .one-faces .face-pick.mine { z-index: 2; transform: scale(1.12); box-shadow: 0 0 0 3px var(--button), 0 0 0 7px var(--ink); }
-.one-faces .face-pick.mine::after {
+.one-faces .face-pick.mine::after, .places .pick[aria-pressed=true]::before {
   content: "\2713"; position: absolute; top: -9px; right: -9px; width: 26px; height: 26px; border-radius: 50%;
   border: 3px solid var(--ink); background: #1F9D55; color: #FFFFFF; font: 900 18px/26px sans-serif; text-align: center;
 }
-.one-faces .face-pick.mine.hop { animation: pick-hop .6s; }
-@keyframes pick-hop { 25% { transform: scale(1.2, 1.04); } 50% { transform: translateY(-14px) scale(1.1, 1.18); } 75% { transform: scale(1.18, 1.06); } }
+.one-faces .face-pick.mine.hop { animation: pick-hop .65s; }
+/* the hop moves translate and scale, on top of the size of the chosen one, so nothing jumps: duck, up, down, squash, rest */
+@keyframes pick-hop {
+  0% { translate: 0 0; scale: 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  18% { translate: 0 0; scale: 1.07 .93; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  48% { translate: 0 -16px; scale: .96 1.07; animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  74% { translate: 0 0; scale: 1.07 .93; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  88% { translate: 0 -3px; scale: .99 1.02; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  100% { translate: 0 0; scale: 1; }
+}
 @media (prefers-reduced-motion: reduce) { .one-faces .face-pick.mine.hop { animation: none; } }
-.one-foot { position: sticky; bottom: 0; z-index: 3; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 420px; }
-.one-foot .forward { width: 100%; }
+.one-foot { display: flex; align-items: stretch; gap: 10px; width: 100%; max-width: 420px; }
+.one-foot .forward { flex: 1; width: auto; }
+.one-foot .easy { flex: 0 0 76px; }
+.one-foot .easy > span { flex-direction: column; gap: 0; width: 100%; font-size: 13px; line-height: 1.1; }
+.one-foot .easy > span::before { display: none; }
+.one-foot .easy svg { width: 36px; height: 36px; }
+.one-foot .easy input:checked + span { background: var(--chosen); color: var(--chosen-ink); }
+.one-foot .easy input:checked + span::after {
+  content: "\2713"; position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%;
+  border: 3px solid var(--ink); background: #1F9D55; color: #FFFFFF; font: 900 15px/22px sans-serif; text-align: center;
+}
 
 /* where */
 .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .tabs .btn { min-height: 48px; padding: 4px 12px; }
 .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* the chosen theme is marked like the chosen character: bigger, with the same green tick, and it hops */
+.places .pick { position: relative; }
+.places .pick[aria-pressed=true] { z-index: 2; transform: scale(1.05); box-shadow: 0 0 0 3px var(--button), 0 0 0 7px var(--ink); }
+.places .pick[aria-pressed=true].hop { animation: pick-hop .65s; }
+@media (prefers-reduced-motion: reduce) { .places .pick[aria-pressed=true].hop { animation: none; } }
 .places .pic { aspect-ratio: 160 / 96; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
 .places .pic > svg { height: 100%; }
 .places .tour .pic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; background: var(--ink); }
@@ -61,9 +86,9 @@
 /* the top of Where? stays put: only the places scroll, under the groups */
 #cards.fixedtop { height: 100%; min-height: 0; }
 .fixedtop #step { flex: 1; min-height: 0; }
-.fixedtop .places { flex: 1; min-height: 140px; align-content: start; grid-auto-rows: max-content; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 6px 7px 10px; }
+.fixedtop .places { flex: 1; min-height: 140px; align-content: start; grid-auto-rows: max-content; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 12px; }
 .places .pick { scroll-margin-block: 8px; }
-#step.lettered { padding-right: 32px; }
+#step.lettered, .card.lettered { padding-right: 32px; }
 .lettered .tabs { gap: 4px; }
 .lettered .tabs .btn { padding: 4px 8px; }
 .abc {
@@ -106,10 +131,10 @@
   .step0 { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; justify-items: center; }
   .step0.one-player { display: flex !important; align-items: center; }
   .one-faces .faces { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-  .one-faces .face-pick { scroll-margin-block: 12px 70px; }
-  .one-foot { flex-direction: row; align-items: stretch; max-width: 520px; }
-  .one-foot .easy { flex: 0 0 160px; }
-  .one-foot .forward { flex: 1; width: auto; }
+  .one-foot { max-width: 520px; }
+  .one-foot .easy > span { flex-direction: row; gap: 4px; }
+  .one-foot .easy { flex-basis: 120px; }
+  .one-foot .easy svg { width: 30px; height: 30px; }
   .step0 .heads { grid-column: 1; }
   .step0 .seats { grid-column: 2; grid-row: 1 / span 2; }
   .step0 .levels { grid-column: 1; }

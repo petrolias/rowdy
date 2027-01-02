@@ -20,7 +20,9 @@
     bruno: ['moonwalk', 'cartwheel'], rita: ['dance', 'flip'], gus: ['balloon', 'moonwalk'], lola: ['cartwheel', 'triple'],
     tex: ['triple', 'spin'], tiny: ['flip', 'dance'], poop: ['peekaboo', 'dance'],
     zizela: ['balloon', 'dance'], mizabu: ['flip', 'peekaboo'], famimu: ['cartwheel', 'balloon'], klak: ['spin', 'triple'],
-    kaseris: ['flip', 'dance']
+    kaseris: ['flip', 'dance'],
+    pikilo: ['peekaboo', 'spin'], kaltsina: ['dance', 'triple'], pikpok: ['flip', 'cartwheel'],
+    tokso: ['balloon', 'dance'], sbouro: ['cartwheel', 'moonwalk'], fotis: ['triple', 'peekaboo']
   }, taken = {};
   function moveOf(id) {
     taken[id] = taken[id] === undefined ? 0 : (taken[id] + 1) % 3;
@@ -95,10 +97,27 @@
     return Cast.LIST.slice().sort(function (a, b) { return at(a) - at(b); });
   }
 
+  // A phone paints every moving drawing again at each frame. So only the faces in sight move, and they hold still
+  // while their list scrolls (styles/08-motion.css)
+  var inSight = window.IntersectionObserver ? new window.IntersectionObserver(function (seen) {
+    seen.forEach(function (s) { s.target.classList.toggle('away', !s.isIntersecting); });
+  }) : null;
+  var scrollEnd = null, scrolled = null;
+  document.addEventListener('scroll', function (e) {
+    var list = e.target;
+    if (!list.classList || !list.querySelector('.faces')) return;
+    clearTimeout(scrollEnd);
+    if (scrolled && scrolled !== list) scrolled.classList.remove('scrolling');
+    scrolled = list;
+    list.classList.add('scrolling');
+    scrollEnd = setTimeout(function () { list.classList.remove('scrolling'); }, 160);
+  }, { capture: true, passive: true });
+
   // the neighbours, group by group: one for every brick, then the others, then the mascots. `tap` is told which one
   // was tapped; `busy` says a show is on, so nobody else perks up
   function faceGrids(box, seat, tap, busy) {
     var grids = {}, chosen = null, people = oneNoCpu() ? 1 : settings.players;
+    if (inSight) inSight.disconnect(); // one list of faces at a time
     ['brick', 'other', 'mascot'].forEach(function (g) {
       grids[g] = el('div', 'faces live', box);
       grids[g].setAttribute('data-group', g);
@@ -127,6 +146,7 @@
       if (other === seat) { b.classList.add('mine'); b.setAttribute('aria-pressed', 'true'); chosen = b; }
       else if (other >= 0 && other < people) el('small', '', b, 'Player ' + (other + 1));
       if (lock) lock.dress(b, pic);
+      if (inSight) inSight.observe(b);
       b.addEventListener('click', function () { tap({ id: c.id, button: b, face: pic, lock: lock }); });
     });
     return { grids: grids, mine: chosen };

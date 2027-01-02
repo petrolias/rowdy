@@ -1,11 +1,11 @@
 /* A set of blocks that a player made: what a piece and a set may be, and the set as text for an address. No page here.
- * A set is { blocks: [key of blocks.json | { shape, color, eyes, mouth, sleep }] }. Own pieces never have four cells.
+ * A set is { blocks: [key of blocks.json | { shape, color, eyes, mouth, sleep }] }. Own pieces have 1 to GRID x GRID cells, joined or apart.
  * A store is what a player keeps: { blocks: [own pieces], sets: [sets] }. No shape is in it twice, turned or not.
  * `ready` is { key of blocks.json: shape }, the game's blocks a set may take. */
 (function () {
   'use strict';
 
-  var SIZES = [1, 2, 3, 5], GRID = 5, MOST = 12;
+  var GRID = 5, MOST = 12;
   // FEWEST and SETS: what a player keeps. A match also takes PLAYS blocks, so one saved with fewer still opens
   var FEWEST = 5, SETS = 5, PLAYS = 3;
   var MOUTHS = ['smile', 'tongue', 'moustache'], LOOKS = ['plain', 'glasses', 'lashes'], SLEEPS = ['o', 'flat', 'wave', 'frown', 'smile'];
@@ -49,7 +49,7 @@
     if (!p || !Array.isArray(p.shape) || p.shape.length > GRID) return null;
     if (!p.shape.every(function (row) { return typeof row === 'string' && row.length <= GRID && /^[.XE]*$/.test(row); })) return null;
     var cells = cellsOf(p.shape);
-    if (SIZES.indexOf(cells.length) < 0 || !/^#[0-9a-fA-F]{6}$/.test(p.color)) return null;
+    if (!cells.length || !/^#[0-9a-fA-F]{6}$/.test(p.color)) return null;
     return { shape: gridOf(cells), color: p.color.toUpperCase(), eyes: eyesFor(p.color),
       look: LOOKS.indexOf(p.look) >= 0 ? p.look : LOOKS[0],
       mouth: MOUTHS.indexOf(p.mouth) >= 0 ? p.mouth : MOUTHS[0], sleep: SLEEPS.indexOf(p.sleep) >= 0 ? p.sleep : SLEEPS[0] };
@@ -127,7 +127,7 @@
     } catch (e) { return null; }
   }
 
-  var RowdyOwn = { SIZES: SIZES, GRID: GRID, FEWEST: FEWEST, MOST: MOST, SETS: SETS, MOUTHS: MOUTHS, LOOKS: LOOKS, NAMES: NAMES, piece: piece, set: set, form: form, tidy: tidy, lost: lost, swap: swap, encode: encode, decode: decode };
+  var RowdyOwn = { GRID: GRID, FEWEST: FEWEST, MOST: MOST, SETS: SETS, MOUTHS: MOUTHS, LOOKS: LOOKS, NAMES: NAMES, piece: piece, set: set, form: form, tidy: tidy, lost: lost, swap: swap, encode: encode, decode: decode };
   globalThis.RowdyOwn = RowdyOwn;
   if (typeof module !== 'undefined' && module.exports) module.exports = RowdyOwn;
 })();

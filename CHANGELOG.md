@@ -2,6 +2,40 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.67.1
+- Nothing. The built page is a little harder to read.
+
+## 4.67.0
+- A drawn block may have any number of squares, from 1 to all 25 of the grid, joined or apart, the shapes of four included. The crossed out number is gone.
+- A block 5 squares tall no longer puts its player out as it appears.
+
+## 4.66.3
+- The choice cards are no longer built again when only the height changes (a phone hiding its browser bar), so nothing jumps while you scroll. In the list of friends of a seat, only the friends in sight move, and they hold still while you scroll.
+
+## 4.66.2
+- With one player, the top (back, stars, dots) and the buttons stay still: only the friends scroll, smoothly. Only the chosen friend keeps moving. Easy is a small button with a sleepy face beside Next.
+
+## 4.66.1
+- In the block editor a tap on an empty square fills it and a tap on a filled one empties it; the face places itself. No sixth square can be filled. With 4 squares a crossed-out 4 shows next to the grey ✓.
+
+## 4.66.0
+- Six new friends, 30 in all: Kaltsina (a caterpillar of bricks) and Pik Pok (two dice) are brick shaped and open from the start. Pikilo (a chameleon), Tokso (a rainbow), Sbouro (a hamster) and Fotis (a firefly firefighter) open with stars.
+
+## 4.65.1
+- The hop of the chosen character and theme is smooth: no jump at the start and no stops on the way.
+
+## 4.65.0
+- The album's Passport has letters down the side, as the countries of "Where?" do: a tap or a slide on a letter jumps to its first country.
+
+## 4.64.0
+- Cards, buttons and windows have a new look: a light edge, a darker band and uneven corners.
+
+## 4.63.0
+- On "Where?", the chosen theme (also Surprise) is a little bigger, has a green tick and hops when tapped, like the chosen character on Solo. The sticker album's marks on a theme moved from the top right to the top left.
+
+## 4.62.1
+- Nothing. Two other looks of cards and buttons can be tried with `?demoCardsRelief=true` or `?demoCardsRetro=true` in the address.
+
 ## 4.62.0
 - The card of a sticker is made for little children. A ring fills up with the next frame in the middle, and beside it the games played and the games needed are written in big playful digits. The sentence "Games left ..." and the count of the book are gone from the card. The card opened from a book has no Close button: a tap beside it closes it.
 

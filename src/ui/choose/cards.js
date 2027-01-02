@@ -7,15 +7,17 @@
   function renderCard() {
     var step = view.step, box = $('step');
     var key = [step, view.tab, settings.players, settings.solo, settings.cast.join(), settings.easy.join(), settings.cpu, settings.theme,
-      settings.mode, settings.blocks, newSetAt, JSON.stringify(settings.own), JSON.stringify(settings.choices), settings.kind, window.innerWidth, window.innerHeight, Lang.current()].join('|');
+      settings.mode, settings.blocks, newSetAt, JSON.stringify(settings.own), JSON.stringify(settings.choices), settings.kind,
+      // not the height itself: a phone hides its browser bar while you scroll, and the card must not be built again
+      window.innerWidth, screenName(), step === 0 ? crowdState() : '', Lang.current()].join('|');
     if (view.key === key) return;
     view.key = key;
     // keep the finger's place when the card is drawn again
     var at = box.contains(document.activeElement) ? document.activeElement.getAttribute('data-at') : null;
-    var was = box.querySelector('.places'), scrolled = was && was.getAttribute('data-group'), top = was ? was.scrollTop : 0;
+    var was = box.querySelector('.places, .one-faces'), scrolled = was && was.getAttribute('data-group'), top = was ? was.scrollTop : 0;
     box.textContent = '';
     box.className = 'step' + step;
-    $('cards').classList.toggle('fixedtop', step === 1); // on Where? only the places scroll
+    $('cards').classList.toggle('fixedtop', step === 1 || (step === 0 && oneNoCpu())); // on Where? and with one player only the list scrolls
     setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
     $('ask').classList.toggle('sr', step === 1 || (step === 0 && oneNoCpu())); // the themes and the faces need the room
     var said = document.querySelector('.cardtop > .top-note'); // a module's note belongs to one card only
@@ -26,8 +28,8 @@
     RowdyParts.dots(dots, cards.length, cards.indexOf(step));
     ariaLabel(dots, 'Question ' + (cards.indexOf(step) + 1) + ' of ' + cards.length);
     [whoCard, whereCard, lastCard][step](box);
-    var places = box.querySelector('.places');
-    if (places && places.getAttribute('data-group') === scrolled) places.scrollTop = top;
+    var list = box.querySelector('.places, .one-faces');
+    if (list && list.getAttribute('data-group') === scrolled) list.scrollTop = top;
     if (at) {
       var again = box.querySelector('[data-at="' + at + '"]');
       if (again) again.focus({ preventScroll: true });
@@ -68,6 +70,18 @@
     renderSetup();
   }
 
+  // whether everybody's buttons fit on this screen
+  function crowdState() {
+    var size = screenSize();
+    return fitState({ w: size.w, h: size.h, players: oneNoCpu() ? 1 : settings.players, kind: settings.kind, arr: settings.arr,
+      safe: safeArea(), item: settings.skills, long: longSide() });
+  }
+
+  function crowdNote(box) {
+    var state = crowdState();
+    if (state !== 'ok') el('p', 'note strong', box, state === 'rotate' ? 'Turn the screen to fit everybody.' : 'This needs a bigger screen.').id = 'crowdNote';
+  }
+
   function whoCard(box) {
     if (oneNoCpu() && Cast) { soloCard(box); return; }
     var many = wayNow() === 'party' ? el('div', 'picks heads', box) : null;
@@ -79,9 +93,7 @@
       b.classList.add('n' + n);
       ariaLabel(b, n + ' players');
     });
-    var size = screenSize(), state = fitState({ w: size.w, h: size.h, players: oneNoCpu() ? 1 : settings.players, kind: settings.kind, arr: settings.arr,
-      safe: safeArea(), item: settings.skills, long: longSide() });
-    if (state !== 'ok') el('p', 'note strong', box, state === 'rotate' ? 'Turn the screen to fit everybody.' : 'This needs a bigger screen.').id = 'crowdNote';
+    crowdNote(box);
 
     var seatsBox = el('div', 'seats live', box);
     seatsBox.id = 'seats';
@@ -108,12 +120,11 @@
   // one player alone: everybody to choose from, and Easy and Next in reach under them
   function soloCard(box) {
     box.classList.add('one-player');
-    var size = screenSize(), state = fitState({ w: size.w, h: size.h, players: 1, kind: settings.kind, arr: settings.arr,
-      safe: safeArea(), item: settings.skills, long: longSide() });
-    if (state !== 'ok') el('p', 'note strong', box, state === 'rotate' ? 'Turn the screen to fit everybody.' : 'This needs a bigger screen.').id = 'crowdNote';
+    crowdNote(box);
     soloFaces(box);
     var foot = el('div', 'one-foot', box);
-    easyBox(foot, 0);
+    // beside Next, as a small picture: the sleepy face of the easy computer
+    easyBox(foot, 0).querySelector('span').insertAdjacentHTML('afterbegin', levelFace('easy'));
     forward(foot, 'next', 'Next', function () { go(1); });
   }
 
@@ -125,6 +136,7 @@
     input.checked = settings.easy[p];
     ariaLabel(input, 'Easy for ' + who(p));
     el('span', '', label, 'Easy');
+    return label;
   }
 
   function seatCard(parent, p) {
@@ -193,6 +205,11 @@
     parade(id);
     renderMusic();
     renderSetup();
+    var on = document.querySelector('.places .pick[aria-pressed=true]');
+    if (!on) return;
+    on.classList.remove('hop');
+    on.getBoundingClientRect(); // so a second tap hops again
+    on.classList.add('hop');
   }
 
   function whereCard(box) {
@@ -223,7 +240,8 @@
       if (lock) lock.dress(b);
     });
     forward(box, 'next', 'Next', function () { go(2); });
-    letterBar(box, grid, tab);
+    var names = placesOf(tab).map(function (s) { return Lang.tr(s.name); });
+    letterBar(box, grid, names, grid.querySelectorAll('.pick:not(.tour)'), box);
     tellModules('places');
   }
 
@@ -237,15 +255,18 @@
 
   // down the right side: a tap or a slide on a letter brings its first place to the top,
   // and the letter we are at is filled in, big beside the finger while it slides
-  function letterBar(box, grid, group) {
-    var firsts = [], mine = [], cards = grid.querySelectorAll('.pick:not(.tour)'), held = null, now = -1;
-    placesOf(group).forEach(function (s, i) {
-      var letter = letterOf(Lang.tr(s.name));
+  // box: gets the room for the bar; scroller: what scrolls; names: as the player reads them, in the order of cards;
+  // holder: where the bar is put; head: what stays on top of the scroller and hides what goes under it
+  function letterBar(box, scroller, names, cards, holder, head) {
+    var firsts = [], mine = [], held = null, now = -1;
+    function edge() { return head ? head.getBoundingClientRect().bottom : scroller.getBoundingClientRect().top; }
+    names.forEach(function (name, i) {
+      var letter = letterOf(name);
       if (!firsts.length || firsts[firsts.length - 1].letter !== letter) firsts.push({ letter: letter, card: cards[i] });
       mine.push(firsts.length - 1);
     });
     box.classList.add('lettered');
-    var bar = el('div', 'abc', box);
+    var bar = el('div', 'abc', holder);
     bar.setAttribute('aria-hidden', 'true');
     // too many letters for this screen: some show as a dot, and every one still answers the finger
     var every = Math.max(1, Math.ceil(14 * firsts.length / (bar.clientHeight || window.innerHeight)));
@@ -264,19 +285,19 @@
     // after a jump it is the letter asked for; after a scroll, that of the first place in sight
     function follow() {
       if (!bar.isConnected) return;
-      if (held && Math.abs(grid.scrollTop - held.top) < 1) { show(held.i); return; }
+      if (held && Math.abs(scroller.scrollTop - held.top) < 1) { show(held.i); return; }
       held = null;
-      var top = grid.getBoundingClientRect().top, i = 0;
+      var top = edge(), i = 0;
       while (i < cards.length - 1 && cards[i].getBoundingClientRect().top + cards[i].offsetHeight / 2 < top) i++;
       show(mine[i]);
     }
-    grid.onscroll = follow;
+    scroller.onscroll = follow;
     follow();
     function jump(e) {
       var r = bar.getBoundingClientRect(), i = Math.floor((e.clientY - r.top) / r.height * firsts.length);
       i = Math.max(0, Math.min(firsts.length - 1, i));
-      grid.scrollTop += firsts[i].card.getBoundingClientRect().top - grid.getBoundingClientRect().top - 8;
-      held = { i: i, top: grid.scrollTop };
+      scroller.scrollTop += firsts[i].card.getBoundingClientRect().top - edge() - 8;
+      held = { i: i, top: scroller.scrollTop };
       show(i);
     }
     bar.addEventListener('pointerdown', function (e) { e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('held'); jump(e); });

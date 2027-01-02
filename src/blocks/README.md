@@ -35,19 +35,20 @@ The names become `E.PIECES[].name` in capitals. Which blocks a player is dealt i
 
 `bar`, `zig_s` and `zig_z` stay in the file and are dealt by no set.
 
-**Keep it this way (copyright, [DECISIONS](../../docs/DECISIONS.md)):** no set holds all seven shapes of four cells. The four in a line and the two zigzags of four are not dealt, drawn on screens or offered as a ready-made choice.
+**Keep it this way (copyright, [DECISIONS](../../docs/DECISIONS.md)):** no set holds all seven shapes of four cells. The four in a line and the two zigzags of four are not dealt, drawn on screens or offered as a ready-made choice. A player may draw them (issue #378).
 
 ## A player's own sets
 Before a game, "Which blocks?" has the game's sets, the player's own and "New set". A tap on the chosen card opens it. The picture of a card shows the first three blocks of its set (the game's sets after the first show the first three that the first set has not). A player keeps at most 5 sets (`SETS`), with one place for a new one while fewer; and any number of blocks of their own, with always one empty square for the next. A block of the player has its own colour, eyes (`plain`, `glasses`, `lashes`) and mouth (`smile`, `tongue`, `moustache`). The editor's buttons have only pictures, and a grey ✓ waits until the drawing can be kept; "Done" gives a new set one of ten funny names (`NAMES` in `src/core/own.js`), translated for each player. Settings (from Home) has "My blocks": the player's sets and a new one; with no set yet it opens the editor at once.
 In the editor the game's blocks are on top and the player's own below; a tap takes a block into the set or out of it (5 to 12 blocks).
 
+- **Drawing:** a tap fills an empty square and empties a filled one. The face places itself. Any number of squares can be filled.
 - **No shape twice**, whatever its colour, eyes or mouth. A turned shape is the same shape; a mirrored one is not. A drawing cannot repeat a game's block either.
 - **Only own blocks** are changed or removed, with the pencil under each. The change shows in every set; a removed block leaves every set.
 - **A set with fewer than 5 blocks is deleted.** Before that the game shows which sets and asks ("Keep it" or "Delete").
 
 | In a new block | Choices |
 |---|---|
-| squares | 1, 2, 3 or 5 anywhere on a 5 by 5 grid, joined or apart; never 4 |
+| squares | 1 to 25, anywhere on a 5 by 5 grid, joined or apart |
 | face | a tap on a filled square moves the face there |
 | colour | 8 colours; closed eyes and mouth are white or dark by themselves |
 | mouth | smile or frown |

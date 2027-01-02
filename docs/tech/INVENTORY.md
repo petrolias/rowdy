@@ -8,7 +8,7 @@ Marks: **ours** (made for this project), **PD** (public domain or generic, free 
 | Item | Where | Mark |
 |---|---|---|
 | Game name "Rowdy Bricks", modes "Rowdy" and "Bricks" | `src/shell.html` | ours; a web search on 2026-12-28 found no game or toy of this name (not a trademark check) |
-| 24 character names: Moon, Volta, Clover, Fish, Yiayia, Robo, Yeti, Spike, Octi, Donut, Kiki, Zumzo, Bruno, Rita, Gus, Lola, Tex, Tiny, Poopy, Mizabu, Famimu, Zizela, Klak, Kaseris | `src/characters/` | ours (made up, or everyday words and first names) |
+| 30 character names: Moon, Volta, Clover, Fish, Yiayia, Robo, Yeti, Spike, Octi, Donut, Kiki, Zumzo, Bruno, Rita, Gus, Lola, Tex, Tiny, Poopy, Mizabu, Famimu, Zizela, Klak, Kaseris, Pikilo, Kaltsina, Pik Pok, Tokso, Sbouro, Fotis | `src/characters/` | ours (made up, or everyday words and first names); a web search on 2027-01-02 for the last six found no character of that name (not a trademark check) |
 | 109 place names (32 places and parties, 77 countries) | `src/themes/` | PD (ordinary words) |
 | Mode, skill and screen words, and their translations | `src/mechanics/`, `src/skills/`, `src/modes/`, `src/ui/`, `src/lang/` | ours |
 | Portal and host names (CrazyGames, Cloudflare) | `docs/`, `src/platforms/` | only to say where the game is published |
@@ -22,7 +22,7 @@ Marks: **ours** (made for this project), **PD** (public domain or generic, free 
 ## Game design
 | Item | Where | Mark |
 |---|---|---|
-| The seven four-cell shapes | `src/core/pieces.js` | **owner**: they are the pieces of the known falling-block game |
+| The seven four-cell shapes | `src/core/pieces.js`; a player may also draw them in the block editor (issue #378) | **owner**: they are the pieces of the known falling-block game |
 
 ## Tunes
 | Item | Where | Mark |
@@ -49,7 +49,7 @@ Licence text: [00-fonts-OFL.txt](../../src/styles/00-fonts-OFL.txt). The built p
 ## Pictures
 | Item | Where | Mark |
 |---|---|---|
-| 24 characters in three moods, drawn as code | `src/characters/`, copies in `art/characters/` | ours |
+| 30 characters in three moods, drawn as code | `src/characters/`, copies in `art/characters/` | ours |
 | 109 places: backdrop, house front, picture, pet, winner scene | `src/themes/`, copies in `art/places/` | ours |
 | Monuments and landmarks (Parthenon, pyramids and Sphinx, Eiffel Tower by day, Colosseum, Pisa tower, Westminster clock tower, Statue of Liberty, Taj Mahal, Great Wall and others) | country themes | PD subjects, our drawings |
 | Heroes, pirates, princesses, knights, mummies, zombies | places | PD (generic figures), our drawings |

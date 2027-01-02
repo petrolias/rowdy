@@ -153,7 +153,7 @@
       card.scrollTop = top;
     }
 
-    // a tap on an empty square fills it, on a filled one gives it the face, on the face empties it
+    // a tap fills an empty square and empties a filled one; the face places itself
     // old: the own block that is changed; none for a new one
     function piece(old) {
       var cells = {}, color = COLORS[drawn.length % COLORS.length], mouth = Own.MOUTHS[0], eyes = Own.LOOKS[0], face = null;
@@ -199,9 +199,9 @@
           }
           b.addEventListener('click', function () {
             Sound.play('tick');
-            if (!cells[key]) { cells[key] = true; if (!face) face = key; }
-            else if (face !== key) face = key;
-            else { delete cells[key]; face = Object.keys(cells)[0] || null; }
+            if (cells[key]) delete cells[key];
+            else cells[key] = true;
+            if (!cells[face]) face = Object.keys(cells)[0] || null;
             draw();
           });
         })(x, y);

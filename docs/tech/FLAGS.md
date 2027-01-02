@@ -12,6 +12,7 @@ Each link opens the live game with the flag on. Album: open the sticker album fr
 
 | Flag | Value | What `true` does | Try it |
 |---|---|---|---|
+| `featureCardsRelief` | `true` | cards and buttons with a light edge, a darker band and uneven corners; `false` gives the plain frame | [off](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureCardsRelief=false) |
 | `featureHiddenWorlds` | `true` | some worlds and mascots are hidden until won ([rewards](../../src/modules/rewards/README.md)); `false` opens all | [off](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureHiddenWorlds=false) |
 | `demoAllOpen` | `false` | every world and mascot open | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAllOpen=true) |
 | `demoWorldsOpen` | `false` | every world open | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoWorldsOpen=true) |
@@ -23,8 +24,9 @@ Each link opens the live game with the flag on. Album: open the sticker album fr
 | `demoAlbumFull` | `false` | the sticker album full | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAlbumFull=true) |
 | `demoCarouselEdges` | `false` | the choice cards in the carousel style `edges` | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoCarouselEdges=true) |
 | `demoCarouselDeck` | `false` | the choice cards in the carousel style `deck` | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoCarouselDeck=true) |
+| `demoCardsRetro` | `false` | cards and buttons with a light edge, a darker band and square corners | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoCardsRetro=true) |
 
-With `demoAllHidden` or `demoStars` nothing of stars and opening is saved: `demoAllHidden` starts like a new player, `demoStars` from what the player has. With one of the album flags the album is made up and nothing is saved. If more than one is `true`: full, then half, then empty. Of the two carousel flags, `edges` wins ([cards](../../src/ui/cards/README.md)).
+With `demoAllHidden` or `demoStars` nothing of stars and opening is saved: `demoAllHidden` starts like a new player, `demoStars` from what the player has. With one of the album flags the album is made up and nothing is saved. If more than one is `true`: full, then half, then empty. Of the two carousel flags, `edges` wins ([cards](../../src/ui/cards/README.md)). `demoCardsRetro` wins over `featureCardsRelief`.
 
 ## Using one
 - **In the address**, on any build, previews and the live page: `?demoAlbumFull=true`. Several are joined with `&`: [a full album and the `deck` cards](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAlbumFull=true&demoCarouselDeck=true).

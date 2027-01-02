@@ -6,8 +6,8 @@ import { checkHome } from './tools/check-home.mjs';
 import numbers from './src/balance/read.js';
 // NO_MINIFY=1 node build.mjs keeps the readable source for debugging
 const minify = !process.env.NO_MINIFY;
-// Whitespace and syntax only: names are kept, so the page reads the same to tests and to the globals.
-const squeezeJs = code => minify ? transformSync(code, { minifyWhitespace: true, minifySyntax: true, legalComments: 'none' }).code : code;
+// Local names are renamed too; top-level names are kept, for the globals (docs/tech/INFRASTRUCTURE.md).
+const squeezeJs = code => minify ? transformSync(code, { minifyWhitespace: true, minifySyntax: true, minifyIdentifiers: true, legalComments: 'none' }).code : code;
 const squeezeCss = code => minify ? transformSync(code, { loader: 'css', minify: true, legalComments: 'none' }).code : code;
 const read = f => readFileSync(new URL('src/' + f, import.meta.url), 'utf8');
 const target = process.argv[2] || process.env.TARGET || 'web';

@@ -32,6 +32,9 @@
     if (old) old.remove();
     var note = card.parentNode.querySelector(':scope > .sheet-note');
     if (note) note.remove();
+    var letters = card.parentNode.querySelector(':scope > .abc');
+    if (letters) letters.remove();
+    card.classList.remove('lettered');
     if (xWatch) xWatch.disconnect();
   }
 
