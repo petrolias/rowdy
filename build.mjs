@@ -1,7 +1,7 @@
 // Joins src/ into one page: node build.mjs [target]  ->  build/index.html, or build/<target>/index.html
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { transformSync } from 'esbuild';
-import { scripts, page, styles, platforms, worker, modules } from './src/files.mjs';
+import { scripts, page, styles, platforms, worker, updater, modules } from './src/files.mjs';
 import { checkHome } from './tools/check-home.mjs';
 import numbers from './src/balance/read.js';
 // NO_MINIFY=1 node build.mjs keeps the readable source for debugging
@@ -41,10 +41,15 @@ const about = JSON.parse(readFileSync(new URL('package.json', import.meta.url), 
 // a build of any branch but main says which one it is
 const branch = process.env.WORKERS_CI_BRANCH;
 const version = about.version + (branch && branch !== 'main' ? ` (${branch.replace(/[^\w./-]/g, '')})` : '');
+// the Android app's updates, in a script of its own; the site also says its version in a small file, asked first
+html = html.replace('<!--UPDATE-->', () => platform.offline ? `<script id="rowdy-update" data-version="${about.version}">\n${wrap(updater, read(updater))}\n</script>` : '');
 html = html.replace('<!--VERSION-->', () => version).replace('<!--AUTHOR-->', () => about.author);
 if (/tetri[s]/i.test(html)) throw new Error('forbidden word in the page');
 const out = new URL(target === 'web' ? 'build/' : `build/${target}/`, import.meta.url);
 mkdirSync(out, { recursive: true });
 writeFileSync(new URL('index.html', out), html);
-if (platform.offline) writeFileSync(new URL('sw.js', out), squeezeJs(read(worker)));
+if (platform.offline) {
+  writeFileSync(new URL('sw.js', out), squeezeJs(read(worker)));
+  writeFileSync(new URL('version.txt', out), about.version + '\n');
+}
 console.log(target, (html.length / 1024).toFixed(0) + ' KB');

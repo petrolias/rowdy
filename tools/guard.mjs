@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { runInThisContext } from 'node:vm';
-import { scripts, page, styles, modules, characters, themes, graphics, languages, rules, platforms, words, looks, worker } from '../src/files.mjs';
+import { scripts, page, styles, modules, characters, themes, graphics, languages, rules, platforms, words, looks, worker, updater } from '../src/files.mjs';
 import numbers from '../src/balance/read.js';
 import { checkSettings } from './settings-shape.mjs';
 import { unknownNames, backward, realParts, realSources } from './names.mjs';
@@ -33,7 +33,7 @@ for (const f of [...characters, ...themes]) if (/\b(document|localStorage|RowdyE
 const inModules = walk('src/modules').filter(f => f.endsWith('.js'));
 for (const f of inModules) if (/\bRowdy(Engine|UI|Art|Scenes|Cast|Sound|Fx)\b/.test(strip(read(f)))) no(f, 'a module reaches the game only through its app');
 for (const m of modules) for (const f of m.logic || []) if (/\b(document|window|localStorage)\b/.test(strip(read(`src/${m.dir}/${f}`)))) no(`src/${m.dir}/${f}`, 'the logic of a module may not touch the page');
-const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles, worker].map(f => 'src/' + f));
+const listed = new Set([...scripts, ...platforms, ...page.map(f => f), ...styles, worker, updater].map(f => 'src/' + f));
 const off = readdirSync(new URL('src/modules/', root), { withFileTypes: true }).filter(e => e.isDirectory() && !modules.some(m => m.dir === 'modules/' + e.name)).map(e => `src/modules/${e.name}/`);
 for (const f of code) if (/\.(js|css)$/.test(f) && !listed.has(f) && !off.some(d => f.startsWith(d)) && !f.includes('/_template/') && f !== 'src/balance/read.js') no(f, 'is in no list in src/files.mjs, so it never loads');
 for (const f of code) {
@@ -84,6 +84,8 @@ for (const f of code) if (f.endsWith('.js') || f.endsWith('.css') || f.endsWith(
   if (f === 'src/friends/link.js') for (const address of ["'https://' + APP_RELAY + '/'", "'https://play.google.com/store/apps/details?id=' + window.RowdyAppId"]) text = text.replace(address, '');
   // friends/link.js alone may open a WebSocket: to the address the page itself came from, and in the Android app to the one game relay (APP_RELAY)
   const own = f === 'src/friends/link.js' && read(f).includes("'//' + location.host + '/together'") && read(f).includes("var APP_RELAY = 'rowdy-bricks.petroliaschristopher.workers.dev';");
+  // offline/update.js may name the game's own site, and only that: the Android app gets its new page there
+  if (f === 'src/' + updater) text = text.replace("var SITE = 'https://rowdy-bricks.petroliaschristopher.workers.dev/';", '');
   // offline/sw.js alone may fetch, and only the page it was installed for
   const home = f === 'src/' + worker && read(f).includes('url.origin !== home.origin');
   if (/https?:\/\//.test(text) || (/\bfetch\(/.test(text) && !home) || /XMLHttpRequest|sendBeacon/.test(text) || (/WebSocket/.test(text) && !own)) no(f, 'talks to another site');

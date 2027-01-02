@@ -2,13 +2,13 @@
 
 The app is a shell around the same page as the web game. There is one code base: a change is never written twice, and pull requests do not wait for the app. How it is built and the store rules: [PLATFORMS](../../docs/tech/PLATFORMS.md) ("Mobile apps").
 
-The web game updates by itself after a merge. **The app does not**: it changes only when a new APK is built and installed.
+The web game updates by itself after a merge, and so does the app: at a start with internet it gets the site's newer page, and shows it at the next start ([how](../../docs/tech/PLATFORMS.md#the-app-updates-itself-issue-383)). A new APK is needed only for a change in the Android app itself. An APK built from a branch shows the site's page once the site's version differs.
 
 ## Try a new version on your phone
 1. On GitHub: Actions, `android-apk`, Run workflow, on `main`.
 2. When the run is green, open Releases and download `rowdy-<version>-debug.apk` (or take it from the run's Artifacts).
 3. Install it on the phone (allow installs from that source). The APK is debug-signed with a new key on each run, so expect to remove the old app first. That also removes its scores and settings.
-4. Check by hand: it opens with no connection; a solo game plays; sound; the screen fits; "together" with a second phone, if something there changed.
+4. Check by hand: after a release, two starts with internet show the new version (on the About card); it opens with no connection; a solo game plays; sound; the screen fits; "together" with a second phone, if something there changed.
 
 A pull request that needs something special for the app says so under "Still doubtful".
 
