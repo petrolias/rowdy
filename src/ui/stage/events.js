@@ -46,6 +46,14 @@
     globalThis.RowdyFx.get('lineParty').show(win.win, rows, Scenes ? Scenes.pet(session.place) : '');
   }
 
+  // junk landed on a window: its owner huffs, and the window shakes (src/effects/grumpy.js)
+  function grumpy(p) {
+    var win = screenOf(p), mod = session.mods[p];
+    if (!win || !mod || !Cast || !layout || !layout.ok) return;
+    globalThis.RowdyFx.get('grumpy').show(win.win, Cast.portrait(session.settings.cast[p], 'sad'));
+    globalThis.RowdyFx.get('boardShake').start(mod.root, 500);
+  }
+
   // a collected skill flies from the window into the pocket
   function flyToPocket(p, id, now) {
     var mod = session.mods[p], win = screenOf(p);
@@ -108,6 +116,7 @@
         case 'lock':
           Sound.play('lock');
           if (globalThis.RowdyFlags.get('demoLineParty')) party(p, (session.partyTry = (session.partyTry || 0) % 4 + 1));
+          if (globalThis.RowdyFlags.get('demoGrumpy')) grumpy(p);
           break;
         case 'slam': Sound.play('slam'); break;
         case 'clear': Sound.play('clear', ev.n); tellModules('rows'); if (globalThis.RowdyFlags.get('featureLineParty')) party(p, ev.n); if (ev.n >= 3) { cheer(p); if (!m.shared) react(p, 'happy'); } break;
@@ -136,7 +145,7 @@
           break;
         case 'blocked': Sound.play('blocked'); break;
         case 'levelUp': renderMusic(); session.fasterUntil = ui.clock + 1200; say(m.players[0].goal ? 'Faster!' : 'Faster! Level ' + (ev.level + 1) + '.'); break; // own levels: the number would mislead
-        case 'junkLand': Sound.play('drop'); react(p, 'sad'); break;
+        case 'junkLand': Sound.play('drop'); react(p, 'sad'); if (globalThis.RowdyFlags.get('featureGrumpy')) grumpy(p); break;
         case 'out':
           Sound.play('out');
           say(who(p) + ' is out.');

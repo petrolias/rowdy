@@ -1,0 +1,5 @@
+/* Grumpy: the portrait and its two puffs of steam. Started by grumpy.js. */
+.fx-grumpy { position: fixed; z-index: 41; pointer-events: none; }
+.fx-grumpy svg { display: block; width: 100%; height: auto; }
+.fx-grumpy i { position: absolute; top: -8%; left: -10%; width: 24%; height: 18%; border: 3px solid #0E3B32; border-radius: 50%; background: #FFFFFF; }
+.fx-grumpy i + i { left: auto; right: -10%; }

@@ -89,7 +89,7 @@
       if (player.goods && player.goods[idx]) to.drawImage(cache.good(player.goods[idx]), x, y);
     }
 
-    function rebuildStack(player, clearing, skip) {
+    function rebuildStack(player, clearing, skip, scared) {
       var sg = stack.getContext('2d');
       sg.clearRect(0, 0, stack.width, stack.height);
       var faces = faceCells(player, COLS);
@@ -101,7 +101,8 @@
           var mask = player.links ? player.links[idx] & 15 : 0;
           if (clearing[y - 1]) mask &= ~1;
           if (clearing[y + 1]) mask &= ~4;
-          drawCell(sg, player, idx, mask, 1, faces, x * S, (y - HID) * S);
+          drawCell(sg, player, idx, mask, scared ? 5 : 1, faces, x * S, (y - HID) * S);
+          if (scared && faces[idx]) Fx.get('sweat').paint(sg, x * S, (y - HID) * S, S, INK);
         }
       }
     }
@@ -206,6 +207,9 @@
           l.cells.every(function (c) { return field.board[c[1] * COLS + c[0]] === l.piece; });
       });
       var skip = {}, push = 0;
+      // opts.fear: once the stack reaches the upper half of the window, its faces open wide
+      var scared = false;
+      for (i = (HID + 8) * COLS - 1; i >= 0 && opts && opts.fear && !scared; i--) scared = !!field.board[i] && !clearing[(i / COLS) | 0];
       if (falling) falling.cells.forEach(function (c) { skip[c[1] * COLS + c[0]] = 1; });
       landed.forEach(function (l) {
         l.cells.forEach(function (c) { skip[c[1] * COLS + c[0]] = 1; });
@@ -224,16 +228,16 @@
       var pieces = owners.map(function (o) { return o.piece; });
       var sig = [generation, shadowForAll, owners.map(function (o) { return o.easy ? 1 : 0; }).join(''), match.seed, p, field.boardRev, isClearing ? rows.join('.') : '',
         pieces.map(function (q) { return q ? [q.type, q.rot, q.x, q.y, q.good ? q.good.id + q.good.cell : ''].join(':') : ''; }).join(';'),
-        skillSig.join(), look, S].join('|');
+        skillSig.join(), look, !!scared, S].join('|');
       var animating = isClearing || falling !== null || landed.length > 0 || rise > 0 || riseStart !== null || moving;
       if (!animating && sig === lastSig && stackBoard === field.board) return look !== 0;
       lastSig = animating ? '' : sig;
 
-      var key = [match.seed, p, field.boardRev, isClearing ? rows.join('.') : '', falling ? falling.start : '', landed.map(function (l) { return l.start; }).join(), S].join('|');
+      var key = [match.seed, p, field.boardRev, isClearing ? rows.join('.') : '', falling ? falling.start : '', landed.map(function (l) { return l.start; }).join(), scared, S].join('|');
       if (key !== stackKey || stackBoard !== field.board) {
         stackKey = key;
         stackBoard = field.board;
-        rebuildStack(field, clearing, skip);
+        rebuildStack(field, clearing, skip, scared);
       }
 
       drawBackground();

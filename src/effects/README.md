@@ -15,6 +15,8 @@ One effect is one file, named by its id, which is the name it is called by. Each
 | `bubbles.js` | `bubbles` | soap bubbles drift up | the album, `burst(el, howMany)` |
 | `fireworks.js` | `fireworks` | three rings of sparks | the album, `burst(el, howMany)` |
 | `lineParty.js` | `lineParty` | paper bursts from a window; for four rows the pet crosses it | `ui/stage/events.js`, `show(el, rows, pet)`, behind `featureLineParty` |
+| `grumpy.js` | `grumpy` | a frowning neighbour pops up over a window | `ui/stage/events.js`, `show(el, portrait)`, behind `featureGrumpy` |
+| `sweat.js` | `sweat` | a drop beside a face on a high stack | `drawing/board.js`, `paint(g, x, y, size, ink)`, behind `featureFear` |
 | `confetti.js` | `confetti` | paper rains from the top of the screen | the album, `rain(howMany)` |
 | `hop.js` | `hop` | a jump with a squash | the same, `start(el)` |
 | `wiggle.js` | `wiggle` | a shake of the head | the same, `start(el)` |

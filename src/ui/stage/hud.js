@@ -145,7 +145,7 @@
       if (mod.dirty || mod.animating || mod.sig !== sig) {
         mod.sig = sig;
         mod.dirty = false;
-        mod.animating = !!mod.board.draw(view, mod.p, now);
+        mod.animating = !!mod.board.draw(view, mod.p, now, { fear: globalThis.RowdyFlags.get('featureFear') });
       }
     });
     if (fx) {

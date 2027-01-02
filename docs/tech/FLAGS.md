@@ -14,6 +14,9 @@ Each link opens the live game with the flag on. Album: open the sticker album fr
 |---|---|---|---|
 | `featureCardsRelief` | `true` | cards and buttons with a light edge, a darker band and uneven corners; `false` gives the plain frame | [off](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureCardsRelief=false) |
 | `featureLineParty` | `false` | cleared rows are celebrated: paper out of the window, more for more rows; four bring the pet across | [on](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureLineParty=true) |
+| `featureFear` | `false` | a high stack: the faces on the board open wide and sweat | [on](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureFear=true) |
+| `featureGrumpy` | `false` | a neighbour who gets junk pops up and huffs, and the window shakes | [on](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureGrumpy=true) |
+| `featureEndShow` | `false` | the end of a game: confetti and fireworks | [on](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureEndShow=true) |
 | `featureHiddenWorlds` | `true` | some worlds and mascots are hidden until won ([rewards](../../src/modules/rewards/README.md)); `false` opens all | [off](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureHiddenWorlds=false) |
 | `demoAllOpen` | `false` | every world and mascot open | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAllOpen=true) |
 | `demoWorldsOpen` | `false` | every world open | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoWorldsOpen=true) |
@@ -27,6 +30,7 @@ Each link opens the live game with the flag on. Album: open the sticker album fr
 | `demoCarouselDeck` | `false` | the choice cards in the carousel style `deck` | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoCarouselDeck=true) |
 | `demoCardsRetro` | `false` | cards and buttons with a light edge, a darker band and square corners | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoCardsRetro=true) |
 | `demoLineParty` | `false` | every piece that lands shows the line party of 1, 2, 3 and 4 rows in turn | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoLineParty=true) |
+| `demoGrumpy` | `false` | every piece that lands makes its window huff | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoGrumpy=true) |
 
 With `demoAllHidden` or `demoStars` nothing of stars and opening is saved: `demoAllHidden` starts like a new player, `demoStars` from what the player has. With one of the album flags the album is made up and nothing is saved. If more than one is `true`: full, then half, then empty. Of the two carousel flags, `edges` wins ([cards](../../src/ui/cards/README.md)). `demoCardsRetro` wins over `featureCardsRelief`.
 

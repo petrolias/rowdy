@@ -73,6 +73,13 @@
     else renderChrome();
   }
 
+  // the last game is over: confetti and fireworks, behind featureEndShow
+  function endShow() {
+    if (!globalThis.RowdyFlags.get('featureEndShow')) return;
+    RowdyFx.get('confetti').rain(120);
+    RowdyFx.get('fireworks').burst($('stage'), 45);
+  }
+
   function endRound() {
     var m = session.match;
     releaseEverything();
@@ -83,6 +90,7 @@
       if (reached > session.best) { session.best = reached; writeBest(key, reached); }
       ui.matchEndAt = ui.wall;
       setScreen('matchEnd');
+      endShow();
       tellModules('finished');
       say(m.shared ? 'Level ' + (m.level + 1) : 'Score ' + points(reached), true);
       Sound.play('win');
@@ -102,6 +110,7 @@
     if (champion) {
       ui.matchEndAt = ui.wall;
       setScreen('matchEnd');
+      endShow();
       say(resultLine(m), true);
       if (m.winner !== null) cheer(m.winner);
     } else {

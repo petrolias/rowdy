@@ -1,4 +1,5 @@
-/* Line party: paper bursts out of a window when rows are cleared, more for more rows; four bring the pet of the theme across.
+/* Line party: paper bursts out of a window when rows are cleared, more for more rows; two add stars,
+ * three hearts, four fireworks and the pet of the theme across.
  * Decoration: it takes no press. */
 (function () {
   'use strict';
@@ -29,6 +30,9 @@
           { transform: 'translate(' + side * 1.6 + 'px,' + -high * 0.55 + 'px) rotate(' + turn + 'deg)', opacity: 0 }
         ], { duration: 600 + size * 100, delay: (i % 6) * 25, easing: 'ease-out', fill: 'backwards' }).onfinish = bit.remove.bind(bit);
       }
+      // each size has its own shape on top of the paper
+      var more = [null, ['stars', 10], ['hearts', 12], ['fireworks', 30]][size - 1];
+      if (more) globalThis.RowdyFx.get(more[0]).burst(over, more[1]);
       if (size < BITS.length || !pet) return;
       var wide = at.width * 0.5;
       var one = add('div', 'fx-party-pet', 'left:' + at.left + 'px;top:' + (at.top + at.height * 0.3) + 'px;width:' + wide + 'px');
