@@ -36,7 +36,7 @@
     if (s.next) host.el('p', 'need', parent, s.next.need.replace('{0}', s.next.games - games));
   }
 
-  // the way to the next step of a sticker: a bar and the count. Nothing at the last step.
+  // the way to the next step of a sticker: a small bar and the count. Nothing at the last step.
   // With words, what is needed is also said
   function progress(host, parent, games, words) {
     var s = A.step(games);
@@ -47,6 +47,20 @@
     if (words) need(host, parent, games);
   }
 
+  // the same on the big card, for a child who does not read: a ring that fills, the next frame in it, and the
+  // two numbers. The words of what is needed are kept for a screen reader. Nothing at the last step
+  function goal(host, parent, games) {
+    var s = A.step(games);
+    if (!s.next) return;
+    var box = host.el('div', 'album-goal', parent), ring = host.el('span', 'ring', box);
+    ring.style.setProperty('--part', games / s.next.games * 100 + '%');
+    host.el('i', s.next.frame ? 'lv-' + s.next.frame : '', ring).textContent = '\u2605';
+    var count = host.el('span', 'goal-count', box);
+    host.el('b', '', count, String(games));
+    host.el('small', '', count, '/ ' + s.next.games);
+    need(host, box, games);
+  }
+
   function gamesOf(host, b, item) { return A.read(host.storage).games[b.id][item.id] || 0; }
 
   // the sign of a special place, on its sticker
@@ -55,7 +69,8 @@
     if (sign) host.el('i', 'mark', parent, sign);
   }
 
-  // opt: { over, title, book, item, missing, line, button, press }. missing: still to be won, so a shadow and no cheering
+  // opt: { over, title, book, item, missing, line, button, quiet, press }. missing: still to be won, so a shadow and no
+  // cheering. quiet: the button is not seen (a tap beside the card closes it), only keys and a screen reader meet it
   function show(host, opt) {
     close();
     card = host.el('div', 'popcard album-card', opt.over);
@@ -69,12 +84,9 @@
     frame(host, art, A.step(games).frame);
     mark(host, box, opt.book, opt.item);
     host.el('b', 'name', box, opt.item.name);
-    progress(host, box, games, true);
-    var n = A.count(A.read(host.storage), opt.book, host.world()), where = host.el('p', 'where', box);
-    host.el('span', '', where, opt.book.title);
-    host.el('span', '', where, n.have + ' / ' + n.of);
+    goal(host, box, games);
     if (opt.line) host.el('p', 'line', box, opt.line);
-    var go = host.button('btn ink wide', box, opt.button);
+    var go = host.button('btn ink wide' + (opt.quiet ? ' quiet' : ''), box, opt.button);
     go.addEventListener('click', function () { opt.press(art); });
     go.focus({ preventScroll: true });
     if (opt.book.effect && !opt.missing) host.effect(opt.book.effect, art, 24);
@@ -200,7 +212,7 @@
     if (fresh) host.popIn(art);
     // a tap opens the big card: a sticker you have, or a shadow with how to win it
     tap.addEventListener('click', function () {
-      show(host, { over: host.over(), book: b, item: item, missing: !got, line: got ? '' : b.how, button: 'Close', press: close });
+      show(host, { over: host.over(), book: b, item: item, missing: !got, line: got ? '' : b.how, button: 'Close', quiet: true, press: close });
       card.addEventListener('click', function (e) { if (e.target === card) close(); });
     });
   }

@@ -47,10 +47,10 @@ await page.reload();
 await startSaved(page);
 await finish();
 await page.locator('.album-card').waitFor();
-ok('a card says what was won and why', /1 \/ 77/.test(await page.locator('.album-card .where').textContent()) && /\S/.test(await page.locator('.album-card .line').textContent()));
+ok('a card says what was won and why', await page.locator('.album-card .album-goal b').textContent() === '5' && /\S/.test(await page.locator('.album-card .line').textContent()));
 if (process.env.SHOTS) { await page.waitForTimeout(1300); await page.screenshot({ path: process.env.SHOTS + '/won.png' }); }
 await page.locator('.album-card .btn').click();
-ok('then the friend, on a card of its own', /1 \/ 24/.test(await page.locator('.album-card .where').textContent()));
+ok('then the friend, on a card of its own', await page.locator('.album-card .album-goal').count() === 1);
 await page.locator('.album-card .btn').click();
 if (process.env.SHOTS) { await page.waitForTimeout(400); await page.screenshot({ path: process.env.SHOTS + '/fly.png' }); }
 ok('and the cards are gone', await page.locator('.album-card').count() === 0);
@@ -79,15 +79,17 @@ ok('its pet is in the book', await page.locator('.album li.stuck').count() === 1
 const shadow = page.locator('.album li.empty').first(), before = await shadow.locator('b').textContent();
 await shadow.locator('.tap').click();
 ok('a shadow opens a card that says how to win it', await page.locator('.album-card .big.missing svg').count() === 1 &&
-  /: \d+$/.test(await page.locator('.album-card .need').textContent()) && await page.locator('.album-card .album-progress').count() === 1);
+  /: \d+$/.test(await page.locator('.album-card .need').textContent()) && await page.locator('.album-card .album-goal .ring').count() === 1);
 ok('and nothing is written under the shadow', await shadow.locator('b').textContent() === before && await shadow.locator('.need').count() === 0);
 if (process.env.SHOTS) { await page.waitForTimeout(600); await page.screenshot({ path: process.env.SHOTS + '/missing.png' }); }
-await page.locator('.album-card .btn').click();
+await page.mouse.click(8, 400);
 await page.locator('.album li.stuck .tap').first().click();
 ok('a sticker you have opens big', await page.locator('.album-card .big svg').count() === 1);
+ok('with no button to see', await page.locator('.album-card .btn').evaluate(e => e.offsetWidth <= 1));
 ok('and its card has its full height', await page.locator('.album-card .album-box').evaluate(e => e.offsetHeight > 250));
 if (process.env.SHOTS) { await page.waitForTimeout(1300); await page.screenshot({ path: process.env.SHOTS + '/big.png' }); }
-await page.locator('.album-card .btn').click();
+await page.mouse.click(8, 400);
+ok('a tap beside the card closes it', await page.locator('.album-card').count() === 0);
 await close();
 
 // during a game the pet walks as rows are cleared, and at the end of the road it is won at once
@@ -139,7 +141,7 @@ for (const [asked, least, most] of [['', 0, 0], ['?demoAlbumHalf=true', 10, 20],
   await page.locator('.album li.stuck .tap').nth(1).click();
   ok('a card says what the next frame needs', /: 15$/.test(await page.locator('.album-card .need').textContent()));
   if (process.env.SHOTS) { await page.waitForTimeout(700); await page.screenshot({ path: process.env.SHOTS + '/card-gold.png' }); }
-  await page.locator('.album-card .btn').click();
+  await page.mouse.click(8, 400);
   await page.locator('.album li.stuck .tap').nth(3).click();
   if (process.env.SHOTS) { await page.waitForTimeout(700); await page.screenshot({ path: process.env.SHOTS + '/card-sparkle.png' }); }
   ok('no errors with the frames: ' + errs.join(' | '), !errs.length);
