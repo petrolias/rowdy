@@ -12,6 +12,7 @@
     // (value: always false). usedIn: the files that ask (npm test checks)
     list: {
       featureCardsRelief: { value: true, about: 'Cards and buttons with a light edge, a darker band and uneven corners.', usedIn: ['ui/base/start-here.js'] },
+      featureSillWalker: { value: false, about: 'The sill to the next level: a character, a snail, a parcel or a flower instead of the pet.', usedIn: ['ui/stage/level-bar.js'] },
       featureHiddenWorlds: { value: true, about: 'Some worlds and mascots are hidden until they are won.', usedIn: ['modules/rewards/main.js'] },
       demoAllOpen: { value: false, about: 'Every world and mascot open.', usedIn: ['modules/rewards/main.js'] },
       demoWorldsOpen: { value: false, about: 'Every world open.', usedIn: ['modules/rewards/main.js'] },

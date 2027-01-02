@@ -76,11 +76,11 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await page.waitForFunction(() => document.querySelector('.sill .lvbar .fill').style.width);
   const first = await left();
   await page.evaluate(() => window.__rowdy.tick(120));
-  await page.waitForFunction(was => parseFloat(document.querySelector('.sill .lvbar .fill').style.width) < was, first);
-  ok(await page.locator('.lvbar .lvpet svg').count() === 1 && await page.locator('.lvpop.up').count() === 0, 'the bar empties, no pop yet');
+  await page.waitForFunction(was => parseFloat(document.querySelector('.sill .lvbar .fill').style.width) > was, first);
+  ok(await page.locator('.lvbar .lvpet svg').count() === 1 && await page.locator('.lvpop.up').count() === 0, 'the bar fills, no pop yet');
   await page.evaluate(() => { const r = window.__rowdy; while (r.state().match.level < 1) r.tick(30); });
   await page.waitForFunction(() => document.querySelector('.lvpop.up b')?.textContent === '2');
-  ok(await left() > 90 && await page.locator('.lvpop.up .lvpet svg').count() === 1, 'a new level: the bar is full again and the mascot pops up');
+  ok(await left() < 10 && await page.locator('.lvpop.up .lvpet svg').count() === 1, 'a new level: the bar starts again and the mascot pops up');
   await ctx.close();
 }
 // the friends: the browser bar of a phone comes and goes without building the card again. In the sheet of a seat only
