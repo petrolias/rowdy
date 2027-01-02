@@ -11,7 +11,8 @@
     var x = closeX(card, title);
     el('p', '', card, 'A falling block game for one to four neighbours on one device.');
     var cast = el('div', 'troupe live', card);
-    (Cast ? pickOrder() : []).forEach(function (c) {
+    // only the main neighbours (group 'brick'), not the others and the mascots
+    (Cast ? pickOrder().filter(function (c) { return c.group === 'brick'; }) : []).forEach(function (c) {
       var b = button('performer', cast);
       b.setAttribute('data-id', c.id);
       ariaLabel(b, c.name);
