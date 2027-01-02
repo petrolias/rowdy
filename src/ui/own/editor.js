@@ -153,7 +153,7 @@
       card.scrollTop = top;
     }
 
-    // a tap on an empty square fills it, on a filled one gives it the face, on the face empties it
+    // a tap fills an empty square (no more than the biggest block has) and empties a filled one; the face places itself
     // old: the own block that is changed; none for a new one
     function piece(old) {
       var cells = {}, color = COLORS[drawn.length % COLORS.length], mouth = Own.MOUTHS[0], eyes = Own.LOOKS[0], face = null;
@@ -198,10 +198,12 @@
             b.appendChild(Gfx.piece(SCRATCH, mask, face === key ? 2 : 0, S, dpr));
           }
           b.addEventListener('click', function () {
-            Sound.play('tick');
-            if (!cells[key]) { cells[key] = true; if (!face) face = key; }
-            else if (face !== key) face = key;
-            else { delete cells[key]; face = Object.keys(cells)[0] || null; }
+            var full = !cells[key] && Object.keys(cells).length >= Math.max.apply(null, Own.SIZES);
+            Sound.play(full ? 'blocked' : 'tick');
+            if (full) return;
+            if (cells[key]) delete cells[key];
+            else cells[key] = true;
+            if (!cells[face]) face = Object.keys(cells)[0] || null;
             draw();
           });
         })(x, y);
@@ -233,6 +235,13 @@
         var done = picButton(foot, 'check', 'Done', 'btn ink');
         done.setAttribute('data-sets', 'made');
         done.disabled = !fine || twice;
+        var count = Object.keys(cells).length;
+        if (count && Own.SIZES.indexOf(count) < 0) { // a child reads the crossed out number
+          var no = el('span', 'nosize', foot);
+          no.textContent = count;
+          no.setAttribute('role', 'img');
+          ariaLabel(no, 'Not this many squares');
+        }
         if (twice) el('p', 'hint', card, 'You already have this shape');
         done.addEventListener('click', function () {
           var store = ownStore();
