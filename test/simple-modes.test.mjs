@@ -24,10 +24,8 @@ function dealt(mode, blocks) {
 for (const mode of ['clock', 'potato']) {
   const simple = mode === 'clock' ? ['bomb', 'clock'] : ['bomb'];
   test(mode + ' with Bricks hands out only ' + simple.join(' and '), () => assert.deepEqual([...dealt(mode, 'plain').seen].sort(), simple));
-  test(mode + ' with Rowdy hands out the other skills too', () => {
-    const { seen } = dealt(mode, 'all');
-    for (const id of ['bomb', 'rush', 'cloud', 'press', 'boomerang', ...(mode === 'clock' ? ['clock'] : [])]) assert.ok(seen.has(id), id);
-  });
+  const rowdy = mode === 'clock' ? ['bomb', 'clock', 'cloud'] : ['bomb', 'cloud'];
+  test(mode + ' with Rowdy hands out ' + rowdy.join(', '), () => assert.deepEqual([...dealt(mode, 'all').seen].sort(), rowdy));
 }
 
 

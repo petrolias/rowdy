@@ -45,7 +45,8 @@
   }
   // the skills some game type uses, in their order
   var SKILLS = Engine.SKILLS.filter(function (s) { return s.games.length; });
-  function skillOf(id) { return SKILLS.filter(function (s) { return s.id === id; })[0]; }
+  // a game saved earlier may still hold a skill that no game hands out now
+  function skillOf(id) { return Engine.SKILLS.filter(function (s) { return s.id === id; })[0]; }
   var BEST = 'rowdy.best';
   var PLACES = Scenes ? Scenes.LIST : [];
   var CAST_IDS = Cast ? Cast.LIST.map(function (c) { return c.id; }) : [];

@@ -32,9 +32,9 @@ for (const [w, h, touch, lang] of [[390, 700, true, 'en'], [1280, 720, false, 'e
   const tag = `${w}x${h} ${lang}`;
   await page.screenshot({ path: `/tmp/h/skills-home-${w}.png` });
   await page.locator('#openHow').click();
-  ok(await page.locator('.how-tiles').last().locator('.pick svg').count() === 6, tag + ' six pictures');
+  ok(await page.locator('.how-tiles').last().locator('.pick svg').count() === 3, tag + ' three pictures');
   await page.screenshot({ path: `/tmp/h/skills-screen-${w}.png` });
-  for (const id of ['bomb', 'rush', 'cloud', 'press', 'boomerang', 'clock']) {
+  for (const id of ['bomb', 'cloud', 'clock']) {
     await page.locator(`[data-how=${id}]`).last().click();
     ok((await page.locator('.how-line').textContent()).trim(), tag + ' a sentence for ' + id);
     await page.locator('#howBack').click();

@@ -26,7 +26,7 @@ await Promise.all([[390, 700, true], [1280, 800, false], [844, 390, true]].map(a
     await page.locator('#sheet [data-act=close]').click();
     out = out.concat(await views());
     await page.click('#openInfo'); out = out.concat(await views()); await page.keyboard.press('Escape');
-    await page.click('#openHow'); out = out.concat(await views()); await page.click('[data-how=boomerang]'); out = out.concat(await views()); await page.keyboard.press('Escape');
+    await page.click('#openHow'); out = out.concat(await views()); await page.click('[data-how=clock]'); out = out.concat(await views()); await page.keyboard.press('Escape');
     await pickWay(page, '#wayCpu'); out = out.concat(await views()); await page.click('#next'); out = out.concat(await views());
     await page.click('.pick[data-place=city]'); await page.click('#next'); out = out.concat(await views()); await choose(page, 'game', 'battle', 'click'); out = out.concat(await views());
     await page.click('#back'); await page.click('#back'); await page.click('#back');
