@@ -16,7 +16,7 @@ Who it is for: children of 4 to 11 and the grown-ups next to them, on one device
 |---|---|
 | **Bricks** | Six simple shapes: a mat (3 in a line), a shelf (a corner of 3), the square, the step and two corners of four. Never anything else. |
 | **Rowdy** | The mat, the shelf, the square, the step, two corners of four, two long stairs (5), and the bath (5), sofa (5) and broom (5). |
-| **My set** | What the player picked: 5 to 12 blocks, from the ones above and own drawings of 1, 2, 3 or 5 squares, joined or apart, no shape twice. A player keeps at most 5 sets. Skills and hot potato as with Rowdy. It gets a funny name. In Link Play everybody plays with the blocks picked by the one who started. |
+| **My set** | What the player picked: 5 to 12 blocks, from the ones above and own drawings of any number of squares on a 5 by 5 grid, joined or apart, no shape twice. A player keeps at most 5 sets. Skills and hot potato as with Rowdy. It gets a funny name. In Link Play everybody plays with the blocks picked by the one who started. |
 
 ## 3. The games
 ### Against each other (2 to 4 players, or 1 against the computer)
