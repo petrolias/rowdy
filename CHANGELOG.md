@@ -2,6 +2,10 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.80.0
+- In Battle the ceiling comes down after a while, one row at a time, instead of the floor rising. It does not go up again, and a pile that it reaches is out.
+- The Battle card shows the ceiling coming down.
+
 ## 4.79.0
 - Speedy and Step Up share one card, called Rowdy, with a picture switch: an hourglass (the level comes with time) or stairs (with rows).
 - Two or more players, also against the computer and in Link Play, can play them as rivals (VS) or together (a heart). One person alone plays as before.

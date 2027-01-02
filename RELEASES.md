@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.80.0 | 2027-01-02 17:08 | v4.80.0 | #418 feat: in Battle the ceiling comes down instead of the floor rising |
 | 4.79.0 | 2027-01-02 16:27 | v4.79.0 | #416 feat: Speedy and Step Up are one card, Rowdy, played as rivals or together |
 | 4.78.0 | 2027-01-02 16:07 | v4.78.0 | #415 feat: only the bomb, the cloud and the clock come in pieces |
 | 4.77.2 | 2027-01-02 15:50 | v4.77.2 | #414 fix: the cloud hides the two bottom rows too |
