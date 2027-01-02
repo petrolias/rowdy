@@ -7,7 +7,9 @@
   function renderCard() {
     var step = view.step, box = $('step');
     var key = [step, view.tab, settings.players, settings.solo, settings.cast.join(), settings.easy.join(), settings.cpu, settings.theme,
-      settings.mode, settings.blocks, newSetAt, JSON.stringify(settings.own), JSON.stringify(settings.choices), settings.kind, window.innerWidth, window.innerHeight, Lang.current()].join('|');
+      settings.mode, settings.blocks, newSetAt, JSON.stringify(settings.own), JSON.stringify(settings.choices), settings.kind,
+      // not the height itself: a phone hides its browser bar while you scroll, and the card must not be built again
+      window.innerWidth, screenName(), step === 0 ? crowdState() : '', Lang.current()].join('|');
     if (view.key === key) return;
     view.key = key;
     // keep the finger's place when the card is drawn again
@@ -68,6 +70,18 @@
     renderSetup();
   }
 
+  // whether everybody's buttons fit on this screen
+  function crowdState() {
+    var size = screenSize();
+    return fitState({ w: size.w, h: size.h, players: oneNoCpu() ? 1 : settings.players, kind: settings.kind, arr: settings.arr,
+      safe: safeArea(), item: settings.skills, long: longSide() });
+  }
+
+  function crowdNote(box) {
+    var state = crowdState();
+    if (state !== 'ok') el('p', 'note strong', box, state === 'rotate' ? 'Turn the screen to fit everybody.' : 'This needs a bigger screen.').id = 'crowdNote';
+  }
+
   function whoCard(box) {
     if (oneNoCpu() && Cast) { soloCard(box); return; }
     var many = wayNow() === 'party' ? el('div', 'picks heads', box) : null;
@@ -79,9 +93,7 @@
       b.classList.add('n' + n);
       ariaLabel(b, n + ' players');
     });
-    var size = screenSize(), state = fitState({ w: size.w, h: size.h, players: oneNoCpu() ? 1 : settings.players, kind: settings.kind, arr: settings.arr,
-      safe: safeArea(), item: settings.skills, long: longSide() });
-    if (state !== 'ok') el('p', 'note strong', box, state === 'rotate' ? 'Turn the screen to fit everybody.' : 'This needs a bigger screen.').id = 'crowdNote';
+    crowdNote(box);
 
     var seatsBox = el('div', 'seats live', box);
     seatsBox.id = 'seats';
@@ -108,9 +120,7 @@
   // one player alone: everybody to choose from, and Easy and Next in reach under them
   function soloCard(box) {
     box.classList.add('one-player');
-    var size = screenSize(), state = fitState({ w: size.w, h: size.h, players: 1, kind: settings.kind, arr: settings.arr,
-      safe: safeArea(), item: settings.skills, long: longSide() });
-    if (state !== 'ok') el('p', 'note strong', box, state === 'rotate' ? 'Turn the screen to fit everybody.' : 'This needs a bigger screen.').id = 'crowdNote';
+    crowdNote(box);
     soloFaces(box);
     var foot = el('div', 'one-foot', box);
     // beside Next, as a small picture: the sleepy face of the easy computer

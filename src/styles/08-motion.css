@@ -8,6 +8,9 @@
 .peek .arm.r { animation: wave-r .2s 4 alternate ease-in-out; }
 .face.land .fig { animation: land .6s both; }
 
+/* out of sight, or while the list scrolls: nothing is painted again */
+.face-pick.away .face *, .scrolling .faces .face:not(.perform) * { animation-play-state: paused !important; }
+
 .face-pick { transition: transform .16s ease-out, opacity .16s ease-out; }
 .faces.chosen .face-pick:not(.star) { opacity: .45; transform: scale(.94); }
 .faces.chosen .face-pick.star { position: relative; z-index: 3; transform: scale(1.12); }
