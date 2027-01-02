@@ -22,7 +22,7 @@ Marks: **ours** (made for this project), **PD** (public domain or generic, free 
 ## Game design
 | Item | Where | Mark |
 |---|---|---|
-| The seven four-cell shapes | `src/core/pieces.js` | **owner**: they are the pieces of the known falling-block game |
+| The seven four-cell shapes | `src/core/pieces.js`; a player may also draw them in the block editor (issue #378) | **owner**: they are the pieces of the known falling-block game |
 
 ## Tunes
 | Item | Where | Mark |

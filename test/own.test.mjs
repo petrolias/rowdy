@@ -10,11 +10,12 @@ const READY = Object.fromEntries(E.READY.map(key => [key, BLOCKS[key].shape]));
 const piece = shape => ({ shape, color: '#F78FC4', mouth: 'smile', sleep: 'o' });
 const three = piece(['..X', 'EX.', '...']), five = piece(['XXXXX', '.....', '.....', '.....', '.....']);
 
-test('own blocks have 1, 2, 3 or 5 squares, joined or apart, never 4', () => {
+test('own blocks have any number of squares on the grid, joined or apart', () => {
   assert.ok(Own.piece(piece(['E'])) && Own.piece(piece(['E.X', '...', '..X'])));
   assert.deepStrictEqual(Own.piece(three).shape, ['..X', 'EX.', '...']);
   assert.ok(Own.piece(five) && Own.piece(piece(['E.', '.X'])));
-  assert.deepStrictEqual([['XXXX', '....', '....', '....'], ['XX', 'XX'], ['.'], ['EX<', '...', '...']].map(s => Own.piece(piece(s))), [null, null, null, null]);
+  assert.ok([['XXXX', '....', '....', '....'], ['XX', 'XX'], ['XXXXX', 'XXXXX', 'XXXXX', 'XXXXX', 'XXXXX']].every(s => Own.piece(piece(s))));
+  assert.deepStrictEqual([['.'], ['EX<', '...', '...'], ['XXXXXX'], ['X', 'X', 'X', 'X', 'X', 'X']].map(s => Own.piece(piece(s))), [null, null, null, null]);
   assert.strictEqual(Own.piece({ ...three, color: 'red' }), null);
 });
 
@@ -90,4 +91,11 @@ test('a single square and squares apart fall, stay and match their own codes', (
   const m = E.createMatch({ mode: 'battle', seed: 9, blocks: 'own', own: { blocks: [piece(['E']), piece(['E.X', '...', '..X']), piece(['E...X', '.....', '.....', '.....', '.....'])] }, players: 2 });
   for (let t = 0; t < 600 && !m.over; t++) E.step(m, [{ held: 0, pressed: t % 7 === 0 ? E.ACTION.SLAM : t % 3 === 0 ? E.ACTION.LEFT : 0, use: null }, { held: 0, pressed: t % 11 === 0 ? E.ACTION.SLAM : 0, use: null }]);
   assert.ok(m.tick > 0);
+});
+
+test('a block 5 squares tall comes on the board, it does not put its player out', () => {
+  const tall = piece(['E....', 'X....', 'X....', 'X....', 'X....']), full = piece(Array(5).fill('XXXXX'));
+  const m = E.createMatch({ mode: 'battle', seed: 2, blocks: 'own', own: { blocks: [tall, full, tall] }, players: 2 });
+  for (let t = 0; t < 300 && !m.players[0].piece; t++) E.step(m, [{ held: 0, pressed: 0, use: null }, { held: 0, pressed: 0, use: null }]);
+  assert.ok(m.players[0].piece && m.players[0].alive && !m.over);
 });
