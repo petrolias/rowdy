@@ -29,7 +29,7 @@
     if (session.toastUntil && ui.wall > session.toastUntil) { session.toastUntil = 0; show($('toast'), false); }
     if (ui.paused) return;
     if (session.skitUntil) {
-      if (ui.wall < session.skitUntil) return;
+      if (ui.wall < session.skitUntil && !(session.versus && versusSkipped())) return;
       stopSkit();
     }
     ui.clock += dt;

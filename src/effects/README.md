@@ -14,6 +14,7 @@ One effect is one file, named by its id, which is the name it is called by. Each
 | `hearts.js` | `hearts` | hearts float up | the album, `burst(el, howMany)` |
 | `bubbles.js` | `bubbles` | soap bubbles drift up | the album, `burst(el, howMany)` |
 | `fireworks.js` | `fireworks` | three rings of sparks | the album, `burst(el, howMany)` |
+| `sillWalker.js` | `sillWalker` | what walks the sill to the next level in place of the pet | `ui/stage/level-bar.js`, behind `featureSillWalker` |
 | `confetti.js` | `confetti` | paper rains from the top of the screen | the album, `rain(howMany)` |
 | `hop.js` | `hop` | a jump with a squash | the same, `start(el)` |
 | `wiggle.js` | `wiggle` | a shake of the head | the same, `start(el)` |
