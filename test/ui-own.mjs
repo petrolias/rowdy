@@ -96,9 +96,9 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   ok(!errs.length, at + ' no errors: ' + errs.join(' | '));
   await ctx.close();
 }
-// a drawn block keeps its colour once it lands (#405)
-{
-  const { ctx, page, errs } = await open(b, 1280, 720);
+// a drawn block keeps its colour once it lands (#405), on a phone and on a desktop
+for (const [w, h] of [[390, 780], [1280, 720]]) {
+  const { ctx, page, errs } = await open(b, w, h);
   const colour = '#F2882E';
   const shapes = [['E'], ['EX', '..'], ['E.', '.X'], ['EXX', '...', '...'], ['EX', 'X.']];
   await page.evaluate(set => localStorage.setItem('rowdy.sets', JSON.stringify({ v: 2, blocks: [], sets: [set] })),
@@ -128,9 +128,9 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
       return '#' + [...d].slice(0, 3).map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
     });
   });
-  ok(seen.every(c => c === colour), 'a landed block of one\'s own keeps its colour: ' + seen.join(' '));
-  if (shots) await page.screenshot({ path: `${shots}/6-landed.png` });
-  ok(!errs.length, 'landed: no errors: ' + errs.join(' | '));
+  ok(seen.every(c => c === colour), `${w}x${h} a landed block of one's own keeps its colour: ` + seen.join(' '));
+  if (shots) await page.screenshot({ path: `${shots}/6-landed-${w}x${h}.png` });
+  ok(!errs.length, `${w}x${h} landed: no errors: ` + errs.join(' | '));
   await ctx.close();
 }
 await b.close();
