@@ -18,7 +18,7 @@
 
 ## The match
 `v: 2, mode, tick, level, over, winner, blocks, skills, squeeze, bomb (the potato; only in a game type with `hotPotato`), players, shared, rows, score`.
-A game that raises the level by rows (`rowLevels`, or `sharedBoard` with `rowsPerLevel`) adds `levelByRows` (rows for each level); `rowLevels` adds `player.times` (what the points of a clear are multiplied by).
+A game that raises the level by rows (`rowLevels`, or `sharedBoard` with `rowsPerLevel`) adds `levelByRows` (rows for each level); `rowLevels` adds `player.times` (what the points of a clear are multiplied by). A game with `timedLevels` adds `timedLevel` (`{ since, ticks, rows, need }`: when the level began, how long it lasts, the rows cleared then and the rows that end it early).
 
 `player.board`, `links`, `goods` are flat arrays, `y * cols + x`. `goods` holds the skill id in that cell or `0`. `piece`: `{ type, rot, x, y, good: {id, cell} | null }`; `nextGoods` the same beside `next`.
 `player.pocket`: skill ids, oldest first, at most 3. `player.clock`: ticks (clock mode; in a race the time left, the same for everybody).

@@ -11,7 +11,7 @@ After a change run `node tools/guard.mjs`, `node --test test/*.test.mjs` and `no
 | `fall` | the falling pieces |
 | `secondsPerRow` | seconds to fall one row at level 1; smaller is faster |
 | `levelTimeFactor` | each level keeps this share of the time of the level before |
-| `secondsPerLevel` | a new level starts after this many seconds (a game that counts rows ignores it) |
+| `secondsPerLevel` | a new level starts after this many seconds (a game that counts rows or has `timedLevels` ignores it) |
 | `fastestSecondsPerRow` | no row falls quicker than this |
 | `lockSeconds` | time a landed piece can still be moved |
 | `lockResetMoves` | this many moves may start the lock time again |
@@ -94,6 +94,8 @@ Every mechanic takes exactly these keys. Lists by player count are `[1 player, 2
 | `hotPotato` | `maxRowsPerBlast` | most rows one blast drops |
 | `floorRise` | `afterSeconds` | the floor starts to rise after this long |
 | `floorRise` | `everySeconds` | once it rises, one row this often |
+| `timedLevels` | `secondsPerLevel` | a new level after this many seconds (these games ignore `fall.secondsPerLevel`) |
+| `timedLevels` | `rowsPerLevel` | rows cleared since the last level that bring the next one at once |
 | `rowLevels` | `rowsPerLevel` | rows for the next level of a game alone; the points of a clear are multiplied by the level |
 | `scoreRace` | `rowsPerLevel` | rows a player clears for their next level |
 | `scoreRace` | `minutes` | how long a race can take: `pick` = the choices before the start, `first` = the one marked |

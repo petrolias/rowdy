@@ -154,7 +154,8 @@
           "rowsPerLevel": 0,  // rows to clear for the next level. 0 = the level comes with time
           "goalRows": 0,  // rows the team clears together to win: the game ends there, and nobody is out. 0 = no goal
           "pointsTimesLevel": false  // the points of a clear are multiplied by the level
-        }
+        },
+        "timedLevels": { "secondsPerLevel": 60, "rowsPerLevel": 10 }  // a level after this long, or at once with these rows
       }
     },
     {
@@ -186,6 +187,7 @@
         "rowdy": { "bomb": {} }
       },
       "mechanics": {
+        "timedLevels": { "secondsPerLevel": 60, "rowsPerLevel": 5 },  // a level after this long, or at once with these rows
         "lastStanding": {}
       }
     },
