@@ -4,6 +4,12 @@
 - Never write the name of the famous falling-block brand or its invented words. The word "classic" is not used either. No other company's characters, logos, songs, fonts or sounds.
 - Every drawing and tune is our own. Heroes, princesses, pirates and monuments are generic or in the public domain.
 
+### A new character, mascot or pet
+It must pass all of these. If you doubt one, do not add it: ask the owner.
+- **Nobody else's:** its name, look (shape with colours and clothes), joke and words do not remind of a character or a mark from a film, series, book, game, toy or brand. "Like X, but different" is not allowed, and an image or style of X is never copied or traced.
+- **No twin in the game:** no other friend, mascot or pet has its name, its animal or thing, or its joke. Search `src/characters/` and `src/themes/` first.
+- **The name is searched:** search the web for it before you add it, then add it to [INVENTORY](../tech/INVENTORY.md#names) with the date and what was found. A web search is not a trademark check: say so.
+
 ## Players
 - Children first: big pictures, few words, one question per screen, nothing scary, nothing to buy.
 - Pictures before words, wherever it can be done: a function is a picture button that does one clear thing. A word is added only when the picture cannot say it (a screen reader still gets a name).

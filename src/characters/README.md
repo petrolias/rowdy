@@ -9,6 +9,9 @@ The neighbours. One folder each: `<number>-<id>/`, the id is the folder's after 
 
 Keyframes that two or more use, the hop and the extra moves stay in `styles/08-motion.css`. Character names are not translated, so there are no words. `_kit.js` holds the pencils, `_template/` a folder to copy that the build never loads.
 
+## Original and one of a kind
+Every new friend is our own and has no twin in the game: [the rule](../../docs/agents/coding.md#a-new-character-mascot-or-pet). It is checked by people, no test can.
+
 ## Add, remove
 Copy `_template/` or the closest neighbour. Give the keyframes a name of their own (`mv-<id>`). To remove one, delete the folder.
 

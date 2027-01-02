@@ -10,6 +10,8 @@ The places a match is played in. One folder each: `<number>-<id>/`, the id is th
 
 `_kit.js` holds the pencils, `_country.js` the frame the countries share, `_template/` a folder to copy that the build never loads.
 
+A new mascot or pet follows the [rule for a new character](../../docs/agents/coding.md#a-new-character-mascot-or-pet).
+
 ## Add, remove
 Copy `40-greece` for a country, `_template/` or the closest neighbour for anything else; how the work is shared is in [THEMES.md](../../docs/game/THEMES.md). To remove one, delete the folder. Nothing else names it (the first by number is what a first visit shows).
 
