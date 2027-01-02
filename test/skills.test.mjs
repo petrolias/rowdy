@@ -549,7 +549,7 @@ test('team step up: rows raise the level and multiply the points; team speedy: t
   const up = Game.createMatch({ mode: 'coop', seed: 3, players: 2 }), fast = Game.createMatch({ mode: 'teamspeedy', seed: 3, players: 2 });
   assert.ok(up.levelByRows > 0);
   assert.strictEqual(fast.levelByRows, undefined);
-  fast.tick = 20 * 60 - 1;
+  fast.tick = 60 * 60 - 1;
   const events = Game.step(fast, idle);
   assert.strictEqual(fast.level, 1);
   assert.ok(events.some(e => e.type === 'levelUp'));

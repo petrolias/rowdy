@@ -24,14 +24,15 @@
     bar.door.innerHTML = bar.kind === 'friend' ? walkers.door(level + 2) : '';
   }
 
-  // the level comes with time (balance.json, common.fall.secondsPerLevel) or with rows (rowLevels)
+  // the level comes with time (common.fall.secondsPerLevel, or timedLevels) or with rows (rowLevels)
   function renderLevelBar(mod) {
     var m = session.match;
     if (!gameOf(m.mode).alone && !m.shared) return;
     var bar = mod.levelBar || (mod.levelBar = buildLevelBar(mod)), c = mod.cache;
-    var ticks = window.RowdyBalance.common.fall.secondsPerLevel * Engine.TICK_HZ;
+    var since = m.levelClock; // timedLevels: its own length, counted from the last level
+    var ticks = since ? since.every : window.RowdyBalance.common.fall.secondsPerLevel * Engine.TICK_HZ;
     // the bar fills towards the next level: with time, or one step a row where the rows raise the level
-    var left = m.levelByRows ? ((m.shared ? m.rows : m.players[0].stats.lines) % m.levelByRows) / m.levelByRows : Math.round(1000 * (m.tick % ticks) / ticks) / 1000;
+    var left = m.levelByRows ? ((m.shared ? m.rows : m.players[0].stats.lines) % m.levelByRows) / m.levelByRows : Math.round(1000 * (since ? m.tick - since.tick : m.tick % ticks) / ticks) / 1000;
     var walk = globalThis.RowdyFlags.get('featureSillWalker'), up = c.lvLevel !== undefined && m.level > c.lvLevel;
     if (c.lvPlace !== session.place) {
       c.lvPlace = session.place;

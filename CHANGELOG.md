@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.72.0
+- In Speedy and Team Speedy a new level comes every 60 seconds (was 20), or at once after 5 rows cleared since the last level (10 in a team). The other games stay as they were.
+
 ## 4.71.0
 - After Start, when neighbours play against each other (Vs Computer and Party Play), a VS card shows them big for under two seconds. A tap or a key skips it. It is off when the funny scenes are off. RULES.md §6 says this.
 
