@@ -44,7 +44,7 @@ Licence text: [00-fonts-OFL.txt](../../src/styles/00-fonts-OFL.txt). The built p
 | Item | Where | Mark |
 |---|---|---|
 | All effects (move, turn, clear, bomb, win and the rest), synthesised by code | `src/core/sound.js`, `look.js` of skills and mechanics | ours |
-| Recorded sound files | none | - |
+| Two "yoohoo" calls and "Rowdy Bricks", recorded voices (small mp3 files in base64), 2027-01-02 | `src/core/voices.js` | ours: recorded by the owner's family, published with the owner's yes |
 
 ## Pictures
 | Item | Where | Mark |

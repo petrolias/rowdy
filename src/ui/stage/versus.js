@@ -19,6 +19,7 @@
     // on Link Play nobody skips: every device starts its countdown at the same time
     box.firstChild.onpointerdown = function (e) { e.preventDefault(); if (!linked) stopSkit(); };
     show(box, true);
+    Sound.voice('announcer');
     session.versus = true;
     session.linked = !!linked;
     session.skitUntil = ui.wall + VERSUS_MS;
