@@ -30,6 +30,10 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 
   await q('.blockbtns > .blockbtn').first().click();
   ok(await own().count() === 2, at + ' the blocks of the old sets are kept');
+  ok(await q('.editblock').count() === 2, at + ' a chosen own block has a pencil');
+  await own().nth(0).locator('.blockbtn').click();
+  ok(await own().nth(0).locator('.editblock').count() === 0 && await q('.editblock').count() === 1, at + ' one that is not chosen has none');
+  await own().nth(0).locator('.blockbtn').click();
   ok(await q('.blockbtn.empty').count() === 1, at + ' one empty square');
   await snap('2-set');
 

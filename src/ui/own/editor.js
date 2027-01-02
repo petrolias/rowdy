@@ -61,10 +61,13 @@
         b.setAttribute('aria-pressed', String(has(block)));
         b.addEventListener('click', function () { Sound.play('tick'); toggle(block); list(); });
         if (typeof block === 'string') return;
-        // an own block stands over its pencil: the one way to change or remove it
+        // a chosen own block has a pencil by its tick: the one way to change or remove it
         var cell = el('div', 'ownblock', box);
         cell.appendChild(b);
-        var edit = picButton(cell, 'pencil', 'Edit', 'btn blockbtn editblock');
+        if (!has(block)) return;
+        var edit = button('editblock', cell);
+        svg(edit, icon('pencil', 13));
+        ariaLabel(edit, 'Edit');
         edit.addEventListener('click', function () { Sound.play('tick'); piece(block); });
       });
       if (extra) extra(box);
