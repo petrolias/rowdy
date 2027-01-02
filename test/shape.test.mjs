@@ -80,7 +80,7 @@ test('the templates are complete and draw', () => {
 
 // pieces turn but never flip, so a mirrored body does not count
 // one exception, the owner's choice (issue #292): Clover is longer than its piece, so ZIG_S has no neighbour of its shape
-// the pairs and the green long stair have none either (issue #296); Clover is the neighbour of the pink long stair
+// Clover is the neighbour of the pink long stair
 test('every piece has one brick neighbour of its shape', () => {
   const { run, win } = load(), bodies = [];
   win.RowdyBlocks = JSON.parse(read('blocks/blocks.json')); // the page has it as a global
@@ -101,7 +101,7 @@ test('every piece has one brick neighbour of its shape', () => {
   const owners = win.RowdyCore.GAME.pieces.map(p => {
     const cells = p.shape.flatMap((row, y) => [...row].flatMap((v, x) => v === 'X' ? [[x, y]] : []));
     const found = bodies.filter(b => turns(cells).includes(b.shape));
-    assert.strictEqual(found.length, ['ZIG_S', 'PAIR_S', 'PAIR_Z', 'STAIR_Z'].includes(p.name) ? 0 : 1, `${p.name}: ${found.length} characters have this shape`);
+    assert.strictEqual(found.length, p.name === 'ZIG_S' ? 0 : 1, `${p.name}: ${found.length} characters have this shape`);
     return found.length ? found[0].id : undefined;
   });
   assert.deepStrictEqual(bodies.filter(b => !owners.includes(b.id)).map(b => b.id), [], 'no brick neighbour without a piece');
