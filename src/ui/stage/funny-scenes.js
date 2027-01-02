@@ -27,6 +27,7 @@
     show($('skit'), false);
     $('skit').textContent = '';
     session.input.flush();
+    if (session.versus) { session.versus = false; if (!ui.paused) celebrate(); }
     if (ui.screen === 'matchEnd') { ui.matchEndAt = ui.wall; renderChrome(); }
   }
 
