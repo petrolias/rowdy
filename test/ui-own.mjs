@@ -36,6 +36,15 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   // the same shape turned is refused
   await q('.blockbtn.empty').click();
   ok(await q('.hint').count() === 0 && await q('.ncount').count() === 0, at + ' no text under an empty drawing');
+  // a tap fills, a second tap empties; 4 squares are refused with a crossed out 4, and there is no sixth
+  const filled = () => q('.cells [aria-pressed=true]').count();
+  for (const xy of ['0,0', '1,0', '2,0', '3,0']) await cell(xy).click();
+  ok(await q('.nosize').textContent() === '4' && await q('[data-sets=made]').isEnabled() === false, at + ' 4 squares are refused, and it shows');
+  await snap('2b-four');
+  for (const xy of ['4,0', '0,1']) await cell(xy).click();
+  ok(await filled() === 5 && await q('.nosize').count() === 0, at + ' no sixth square');
+  for (const xy of ['0,0', '1,0', '2,0', '3,0', '4,0']) await cell(xy).click();
+  ok(await filled() === 0, at + ' a second tap empties');
   for (const xy of ['0,0', '1,1']) await cell(xy).click();
   ok(await q('[data-sets=made]').isEnabled() === false, at + ' a shape that is there cannot be made again');
   await snap('3-twice');
