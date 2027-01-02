@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.65.1 | 2027-01-02 11:14 | v4.65.1 | #371 fix: make the hop of the chosen card smooth |
 | 4.65.0 | 2027-01-02 11:10 | v4.65.0 | #372 feat: letter bar in the album's passport, as for the countries |
 | 4.64.0 | 2027-01-02 11:06 | v4.64.0 | #369 feat: cards and buttons get a hand-made relief look |
 | 4.63.0 | 2027-01-02 11:03 | v4.63.0 | #365 feat: show the chosen theme like the chosen character |
