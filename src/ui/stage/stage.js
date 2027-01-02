@@ -155,7 +155,7 @@
     ariaLabel(mod.canvas, together() ? windowName(s.mode) : who(p) + '’s board');
     mod.board = Art.createBoard(mod.canvas, together() ? session.cols : COLS);
     atMechanics(s.mode, 'inWindow', mod);
-    el('div', 'gametag', mod.win, gameOf(s.mode).name); // which game this is, for as long as it is played
+    nameTag(mod.win, s.mode);
     mod.count = el('div', 'count', mod.win);
     mod.count.hidden = true;
     if (!together()) buildWaiting(mod);
@@ -166,6 +166,13 @@
   }
 
   // the window a player plays in
+  // which game this is, for as long as it is played; games that share a card: its name and the picture of the one
+  function nameTag(parent, mode) {
+    var way = MODES.filter(function (m) { return m.sign && (m.id === mode || m.team === mode); })[0];
+    var tag = el('div', 'gametag', parent, way ? RowdyCards.cards.games.shared : gameOf(mode).name);
+    if (way) el('span', '', tag).innerHTML = way.sign();
+  }
+
   function screenOf(p) { return session.screens[together() ? 0 : p]; }
 
   function buildBar() {

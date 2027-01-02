@@ -365,3 +365,4 @@
   .ways-switch .btn { min-height: 48px; }
   .ways-switch .vs-mark { width: 36px; height: 36px; }
 }
+.ways-switch .btn.ink .vs-mark > svg:not(.burst) { filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff); }

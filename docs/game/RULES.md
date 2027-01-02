@@ -39,7 +39,7 @@ Every player gets their own random bricks, the computer too. Against the compute
 Battle always has everything, with either kind of blocks.
 
 ### Speedy and Step Up (1 to 4 people, or one against the computer)
-Two games, each played alone, as rivals or together. One person alone gets only the solo game, on one card with the switch for the two. Two or more (also against the computer and in Link Play) find one card for the two games, with a switch of pictures for Speedy (an hourglass) or Step Up (stairs) and under it a switch of pictures: **VS** for rivals (first marked) or a **heart** for together (below). The switches stay as they were left. While a game is played, its name stands faint in the corner of every window.
+Two games, each played alone, as rivals or together. One person alone gets only the solo game, on one card with the switch for the two. Two or more (also against the computer and in Link Play) find one card for the two games, called **Rowdy**, with a switch of pictures for Speedy (an hourglass) or Step Up (stairs) and under it a switch of pictures: **VS** for rivals (first marked) or a **heart** for together (below). The switches stay as they were left. While a game is played, its name stands faint in the corner of every window (for these two: Rowdy with the hourglass or the stairs).
 
 **Rivals:** everybody has their own window and the last one in it wins. In Speedy the level comes with time, every 60 seconds, for all; rows do not bring it sooner. In Step Up everybody climbs with their own rows, with their own level, speed and points times level. There is no goal.
 

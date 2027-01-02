@@ -348,7 +348,7 @@
       // the skills this game can hand out with the chosen blocks
       var allowed = SKILLS.filter(function (s) { return (m.skills[Engine.skillSet(settings.blocks)] || []).indexOf(s.id) >= 0; });
       var under = allowed.map(function (s) { return '<span role="img" aria-label="' + Lang.tr(s.name) + '">' + Art.skill(s.id, 30) + '</span>'; }).join('');
-      return { id: m.id, under: under, picture: card.ways.length > 1 ? sharedPicture() : gamePicture(m.id), label: card.way.name, noWord: card.ways.length > 1 || (m.alone && cards.length === 1), add: add }; // the switch says the name; a lone card needs no word
+      return { id: m.id, under: under, picture: card.ways.length > 1 ? sharedPicture() : gamePicture(m.id), label: card.ways.length > 1 ? RowdyCards.cards.games.shared : m.name, noWord: m.alone && cards.length === 1 && card.ways.length === 1, add: add }; // a lone card of one game needs no word
     }), now,
       // a game that only slides to the middle is not explained yet: Start does that
       function (id) { Sound.play('tick'); settings.mode = id; saveSettings(); redraw(); },
