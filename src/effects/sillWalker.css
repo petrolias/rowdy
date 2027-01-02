@@ -1,0 +1,5 @@
+/* Sill walker: the door at the end, the parcel that rolls and the flower that grows (sillWalker.js). */
+.lvbar .lvdoor { position: absolute; right: 0; top: 50%; width: 34px; height: 32px; transform: translateY(-50%); line-height: 0; z-index: 2; }
+.lvbar .lvdoor svg { width: 100%; height: 100%; }
+.lvbar .lvpet.parcel svg { transform: rotate(var(--turn)); }
+.lvpet.flower .grow { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(var(--grow, 1)); }
