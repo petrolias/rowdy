@@ -197,7 +197,7 @@
 
     function advanceTime(match, events) {
       match.tick++;
-      if (match.levelByRows || (match.shared && !match.levelByTime)) return; // there the level comes from the rows
+      if (match.levelClock || match.levelByRows || (match.shared && !match.levelByTime)) return; // there a mechanic counts the level
       var level = Math.floor(match.tick / LEVEL_TICKS) + (match.baseLevel || 0);
       if (level !== match.level) {
         match.level = level;
