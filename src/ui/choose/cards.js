@@ -25,7 +25,14 @@
     var dots = $('dots');
     dots.textContent = '';
     var cards = cardsNow();
-    RowdyParts.dots(dots, cards.length, cards.indexOf(step));
+    // a dot opens its card
+    RowdyParts.dots(dots, cards.length, cards.indexOf(step), function (i) {
+      if (cards[i] === view.step) return;
+      Sound.unlock();
+      Sound.play('ready');
+      go(cards[i]);
+    });
+    [].forEach.call(dots.children, function (b, i) { ariaLabel(b, ASK[cards[i]]); });
     ariaLabel(dots, 'Question ' + (cards.indexOf(step) + 1) + ' of ' + cards.length);
     [whoCard, whereCard, lastCard][step](box);
     var list = box.querySelector('.places, .one-faces');

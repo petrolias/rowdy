@@ -10,6 +10,7 @@ The owner is told before one of these rules changes, and this page changes in th
 | **Close** the big card of one sticker, opened from its book | a tap beside the card; no button is seen | nothing |
 | **Back** from a card opened from another card (Settings to Controls, a Tutorial card to all of them) | the same button, in the same place | an arrow, no word |
 | **Back** on the pages before a game (Who plays? Where? Which game?) | top left, above the question where one is shown (Where? shows none); the dots beside it | an arrow, no word |
+| **Jump** to one of the pages before a game | the dots, top right: a tap on a dot opens its page | dots, no word |
 | **Next** | bottom of the page; stays in sight while it scrolls | "Next" |
 | **Start** | the same place, on the last page only | "Start now" |
 | Turn to another **Tutorial** card | under the card: arrows left and right, dots between, and the keyboard's arrows | arrows |

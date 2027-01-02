@@ -6,6 +6,12 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.77.2 | 2027-01-02 15:50 | v4.77.2 | #414 fix: the cloud hides the two bottom rows too |
+| 4.77.1 | 2027-01-02 15:49 | v4.77.1 | #412 fix: your own blocks keep their colour after they land |
+| 4.77.0 | 2027-01-02 15:42 | v4.77.0 | #409 feat: the yoohoo is heard from two rows and up, set in balance.json |
+| 4.76.0 | 2027-01-02 15:36 | v4.76.0 | #408 feat: the pencil of an own block shows by its tick, only when chosen |
+| 4.75.0 | 2027-01-02 15:29 | v4.75.0 | #404 feat: the three dots over the cards can be tapped (#399) |
+| 4.74.1 | 2027-01-02 15:26 | v4.74.1 | #403 fix: the sparkle sticker card has nothing to scroll |
 | 4.74.0 | 2027-01-02 15:10 | v4.74.0 | #400 feat: Rowdy Bricks before a match, and a yoohoo after three or more rows |
 | 4.73.0 | 2027-01-02 15:04 | v4.73.0 | #398 feat: the card before a match also in Link Play and for a team |
 | 4.72.0 | 2027-01-02 14:39 | v4.72.0 | #390 feat: Speedy gets a level every 60 seconds, or sooner with enough rows |

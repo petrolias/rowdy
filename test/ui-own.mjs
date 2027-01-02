@@ -30,6 +30,10 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 
   await q('.blockbtns > .blockbtn').first().click();
   ok(await own().count() === 2, at + ' the blocks of the old sets are kept');
+  ok(await q('.editblock').count() === 2, at + ' a chosen own block has a pencil');
+  await own().nth(0).locator('.blockbtn').click();
+  ok(await own().nth(0).locator('.editblock').count() === 0 && await q('.editblock').count() === 1, at + ' one that is not chosen has none');
+  await own().nth(0).locator('.blockbtn').click();
   ok(await q('.blockbtn.empty').count() === 1, at + ' one empty square');
   await snap('2-set');
 
@@ -94,6 +98,43 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await snap('5-cards');
 
   ok(!errs.length, at + ' no errors: ' + errs.join(' | '));
+  await ctx.close();
+}
+// a drawn block keeps its colour once it lands (#405), on a phone and on a desktop
+for (const [w, h] of [[390, 780], [1280, 720]]) {
+  const { ctx, page, errs } = await open(b, w, h);
+  const colour = '#F2882E';
+  const shapes = [['E'], ['EX', '..'], ['E.', '.X'], ['EXX', '...', '...'], ['EX', 'X.']];
+  await page.evaluate(set => localStorage.setItem('rowdy.sets', JSON.stringify({ v: 2, blocks: [], sets: [set] })),
+    { name: 0, blocks: shapes.map(shape => ({ ...piece(shape), color: colour })) });
+  await page.reload();
+  await toCards(page, { players: 2, game: 'battle', blocks: 'mine0' });
+  await page.evaluate(() => { window.__rowdy.manual(true); window.__rowdy.start(); });
+  await page.keyboard.press('KeyW');
+  await page.keyboard.press('ArrowUp');
+  await page.evaluate(() => window.__rowdy.tick(181));
+  // both slam until both have a block down: a key is held over some steps, so the game cannot miss it
+  for (let i = 0; i < 4 && await page.evaluate(() => window.__rowdy.state().match.players.some(p => !p.board.some(v => v >= 26))); i++) {
+    for (const key of ['Space', 'Enter']) await page.keyboard.down(key);
+    await page.evaluate(() => window.__rowdy.tick(3));
+    for (const key of ['Space', 'Enter']) await page.keyboard.up(key);
+    await page.evaluate(() => window.__rowdy.tick(40));
+  }
+  await page.waitForTimeout(600);
+  const seen = await page.evaluate(() => {
+    const m = window.__rowdy.state().match;
+    return m.players.map((player, p) => {
+      const at = player.board.findIndex(v => v >= 26);
+      if (at < 0) return 'nothing landed';
+      // the window is the biggest canvas of the player; the others show what comes next
+      const canvas = [...document.querySelectorAll('.mod.p' + p + ' canvas')].sort((a, c) => c.width * c.height - a.width * a.height)[0], S = canvas.width / 9;
+      const d = canvas.getContext('2d').getImageData(Math.floor((at % 9 + 0.25) * S), Math.floor((Math.floor(at / 9) - 4 + 0.25) * S), 1, 1).data;
+      return '#' + [...d].slice(0, 3).map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+    });
+  });
+  ok(seen.every(c => c === colour), `${w}x${h} a landed block of one's own keeps its colour: ` + seen.join(' '));
+  if (shots) await page.screenshot({ path: `${shots}/6-landed-${w}x${h}.png` });
+  ok(!errs.length, `${w}x${h} landed: no errors: ` + errs.join(' | '));
   await ctx.close();
 }
 await b.close();

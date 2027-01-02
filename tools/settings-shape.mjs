@@ -11,6 +11,7 @@ const COMMON = {
   fall: keys('secondsPerRow levelTimeFactor secondsPerLevel fastestSecondsPerRow lockSeconds lockResetMoves'),
   easy: keys('fall lock attacks effects clock'),
   skillsPocket: keys('slots appearAfterPieces'),
+  yoohoo: keys('fromRows secondsApart'),
   junkMaxWidth: true,
   skills: Object.fromEntries(SKILLS.map(s => [s.id, keys(['target', 'weight', ...s.about.keys])])),
   score: keys('rowPoints streakBonusPerClear streakBonusMax fullPocketSkillPoints rivalOutPoints winPoints')

@@ -10,7 +10,7 @@
   }
 
   function fogLayer(make, w, S, t) {
-    var h = 8 * S;
+    var h = 10 * S; // down to the floor: the cloud starts ten rows above it
     var lip = Math.round(S * 0.55);
     var c = make(w, h + lip), g = c.getContext('2d');
     var k = S, i;

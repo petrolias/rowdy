@@ -43,7 +43,7 @@ In the editor the game's blocks are on top and the player's own below; a tap tak
 
 - **Drawing:** a tap fills an empty square and empties a filled one. The face places itself. Any number of squares can be filled.
 - **No shape twice**, whatever its colour, eyes or mouth. A turned shape is the same shape; a mirrored one is not. A drawing cannot repeat a game's block either.
-- **Only own blocks** are changed or removed, with the pencil under each. The change shows in every set; a removed block leaves every set.
+- **Only own blocks** are changed or removed, with the pencil next to the tick of a chosen one: a block that is not in the set shows none. The change shows in every set; a removed block leaves every set.
 - **A set with fewer than 5 blocks is deleted.** Before that the game shows which sets and asks ("Keep it" or "Delete").
 
 | In a new block | Choices |

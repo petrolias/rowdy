@@ -2,6 +2,24 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.77.2
+- The cloud now reaches the floor and hides the two bottom rows too.
+
+## 4.77.1
+- Blocks you drew in "My blocks" keep their colour after they land. They no longer turn grey like the rows a rival sends.
+
+## 4.77.0
+- The "yoohoo" is heard after 2 or more rows, not only after 3. AESTHETICS.md says this. The rows and the pause between two yoohoos are `common.yoohoo` in balance.json.
+
+## 4.76.0
+- In the block editor, the pencil of your own block now shows next to its tick, only when the block is chosen. Tap it to change or delete the block.
+
+## 4.75.0
+- The three dots at the top right of the cards before a game (Who plays? Where? Which game?) can be tapped: each one opens its card. They stand a little further apart, so a finger finds them. New rule in `docs/game/CARDS.md`.
+
+## 4.74.1
+- On a computer, the card of a sticker with the sparkle frame no longer shows a scroll bar.
+
 ## 4.74.0
 - A voice says "Rowdy Bricks" with the card before a match, and a "yoohoo" is heard after 3 or more rows (at most one every 8 seconds). Silent when sounds are off. AESTHETICS.md says this.
 
