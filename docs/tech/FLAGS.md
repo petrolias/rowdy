@@ -13,6 +13,7 @@ Each link opens the live game with the flag on. Album: open the sticker album fr
 | Flag | Value | What `true` does | Try it |
 |---|---|---|---|
 | `featureCardsRelief` | `true` | cards and buttons with a light edge, a darker band and uneven corners; `false` gives the plain frame | [off](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureCardsRelief=false) |
+| `featureSillWalker` | `false` | on the sill to the next level, in place of the pet, one of four at random: your character and a door, a snail, a parcel, a growing flower | [on](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureSillWalker=true) |
 | `featureHiddenWorlds` | `true` | some worlds and mascots are hidden until won ([rewards](../../src/modules/rewards/README.md)); `false` opens all | [off](https://rowdy-bricks.petroliaschristopher.workers.dev/?featureHiddenWorlds=false) |
 | `demoAllOpen` | `false` | every world and mascot open | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoAllOpen=true) |
 | `demoWorldsOpen` | `false` | every world open | [open](https://rowdy-bricks.petroliaschristopher.workers.dev/?demoWorldsOpen=true) |

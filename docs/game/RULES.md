@@ -43,14 +43,14 @@ Two games to choose from. **Speedy:** a new level every 60 seconds, or at once w
 
 - One window, no rival and no computer. Both key sets work.
 - Fill rows for points; the game speeds up with the level. A full window ends the game.
-- The sill under the window shows the way to the next level, with the pet of the place at its end: in Speedy it empties with the time, in Step Up it fills row by row. At a new level the pet pops up with the number of the level.
+- The sill under the window shows the way to the next level, with the pet of the place at its end: it fills from left to right, in Speedy with the time, in Step Up row by row. At a new level the pet pops up with the number of the level.
 - The five best games are shown at the end (see Best scores). One to three stars for the points. The only skill is the bomb.
 
 ### Together: Team Speedy and Team Step Up (2 to 4 people, or one against the computer)
 One piece falls into the shared wide window for each player. Solo does not offer it. Against the computer, you and the computer share the window; its score counts for one person. The score, the rows, the level and the pocket are shared, and anybody may use what is in the pocket. A new level makes the pieces fall faster and the bricks change colour a little. Skill: bomb, in the shared pocket. The game ends when the pile reaches the top. There is no loser: the end screen shows level, score and the best score on this device for that number of people.
 
 Two games to choose from, each with its own best scores:
-- **Team Speedy:** a new level every 60 seconds, or at once when the team clears 10 rows before that. The sill under the window empties until the next one.
+- **Team Speedy:** a new level every 60 seconds, or at once when the team clears 10 rows before that. The sill under the window fills until the next one.
 - **Team Step Up:** a new level every 10 rows, and the points of a clear are multiplied by the level. The sill fills row by row. The team has a goal: 30 rows cleared together. When it is reached the game ends with **"Goal reached!"**; nobody is out and nobody wins alone.
 
 ## 4. Skills
@@ -126,7 +126,7 @@ Then come the other cards, with big pictures and a Back button:
 2. **Where?** (no title on screen) The theme, in groups. A tap marks it and **Next** goes on. The top of the card stays put while the places scroll, and every group has its letters down the side: a letter jumps to its place.
 3. **Which game?** The last card: the game (Beat the clock, Race, Battle, Hot potato, Team Speedy and Team Step Up for two to four people and against the computer; Solo has Speedy and Step Up, shown on the same card), the numbers a game lets the players pick (Race) on its own card: the minutes, and one bar for the start and finish levels, tapped or slid, then the blocks (Bricks or Rowdy, remembered) and **Start now**. The game and the blocks are each a carousel: swipe or arrows, the one in the middle is marked ([cards](../../src/ui/cards/README.md)). A tap only marks; only Start starts.
 
-After Start, confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked (a game alone does not make it forget the game last played with others), and the chosen place is on screen when **Where?** opens. Which blocks fall (Rowdy on a first visit) is chosen there only. The rare options are in the menu of **Settings**, never on the way to the game.
+After Start, when neighbours play against each other (Vs Computer too; not alone, not as a team), a **VS card** shows them big for under two seconds; a tap or a key skips it, and it is off when the funny scenes are. Then confetti flies and **3, 2, 1** starts the game: there is no welcome and nobody is asked whether they are ready. (A match opened again after a reload, or on a screen that has to be turned first, waits with a ready window.) The last choices are remembered and marked (a game alone does not make it forget the game last played with others), and the chosen place is on screen when **Where?** opens. Which blocks fall (Rowdy on a first visit) is chosen there only. The rare options are in the menu of **Settings**, never on the way to the game.
 
 **The menu.** Settings (from Home) and the pause show the same picture buttons, each with one small word: **Sound** and **Music** (on or off), **Controls** and the **language**. Settings has one more, **My blocks** (a paintbrush): the player's own sets, and the editor at once when there is none yet. A button never changes colour: what is off or not chosen is crossed out. The pause has above them a big play button, **Again** and **Home** (both ask first). **Controls** has its own page: touch screen or keyboard (from Home), where the players sit (two or more), the keys or the buttons, and the controllers.
 

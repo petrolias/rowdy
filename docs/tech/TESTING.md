@@ -29,7 +29,7 @@ Never gain time by dropping a check.
 | Flag | Set it | What it does |
 |---|---|---|
 | `__ROWDY_TEST__` | before load (`open()` in `test/ui-lib.mjs` does) | adds the test hook `__rowdy` |
-| `__ROWDY_SKITS__` | before load | keeps the funny scenes, which tests otherwise leave out |
+| `__ROWDY_SKITS__` | before load | keeps the funny scenes and the VS card, which tests otherwise leave out |
 | `?demoAlbumEmpty=true`, `?demoAlbumHalf=true`, `?demoAlbumFull=true` | in the address | a made-up album; nothing is saved |
 
 The test hook: `__rowdy.start(settings)` opens a match, `manual(true)` stops the game's own clock, `tick(n)` moves it `n` steps (60 are one second), `load(match)` puts a changed match back.
