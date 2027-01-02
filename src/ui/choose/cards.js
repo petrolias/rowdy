@@ -223,7 +223,8 @@
       if (lock) lock.dress(b);
     });
     forward(box, 'next', 'Next', function () { go(2); });
-    letterBar(box, grid, tab);
+    var names = placesOf(tab).map(function (s) { return Lang.tr(s.name); });
+    letterBar(box, grid, names, grid.querySelectorAll('.pick:not(.tour)'), box);
     tellModules('places');
   }
 
@@ -237,15 +238,18 @@
 
   // down the right side: a tap or a slide on a letter brings its first place to the top,
   // and the letter we are at is filled in, big beside the finger while it slides
-  function letterBar(box, grid, group) {
-    var firsts = [], mine = [], cards = grid.querySelectorAll('.pick:not(.tour)'), held = null, now = -1;
-    placesOf(group).forEach(function (s, i) {
-      var letter = letterOf(Lang.tr(s.name));
+  // box: gets the room for the bar; scroller: what scrolls; names: as the player reads them, in the order of cards;
+  // holder: where the bar is put; head: what stays on top of the scroller and hides what goes under it
+  function letterBar(box, scroller, names, cards, holder, head) {
+    var firsts = [], mine = [], held = null, now = -1;
+    function edge() { return head ? head.getBoundingClientRect().bottom : scroller.getBoundingClientRect().top; }
+    names.forEach(function (name, i) {
+      var letter = letterOf(name);
       if (!firsts.length || firsts[firsts.length - 1].letter !== letter) firsts.push({ letter: letter, card: cards[i] });
       mine.push(firsts.length - 1);
     });
     box.classList.add('lettered');
-    var bar = el('div', 'abc', box);
+    var bar = el('div', 'abc', holder);
     bar.setAttribute('aria-hidden', 'true');
     // too many letters for this screen: some show as a dot, and every one still answers the finger
     var every = Math.max(1, Math.ceil(14 * firsts.length / (bar.clientHeight || window.innerHeight)));
@@ -264,19 +268,19 @@
     // after a jump it is the letter asked for; after a scroll, that of the first place in sight
     function follow() {
       if (!bar.isConnected) return;
-      if (held && Math.abs(grid.scrollTop - held.top) < 1) { show(held.i); return; }
+      if (held && Math.abs(scroller.scrollTop - held.top) < 1) { show(held.i); return; }
       held = null;
-      var top = grid.getBoundingClientRect().top, i = 0;
+      var top = edge(), i = 0;
       while (i < cards.length - 1 && cards[i].getBoundingClientRect().top + cards[i].offsetHeight / 2 < top) i++;
       show(mine[i]);
     }
-    grid.onscroll = follow;
+    scroller.onscroll = follow;
     follow();
     function jump(e) {
       var r = bar.getBoundingClientRect(), i = Math.floor((e.clientY - r.top) / r.height * firsts.length);
       i = Math.max(0, Math.min(firsts.length - 1, i));
-      grid.scrollTop += firsts[i].card.getBoundingClientRect().top - grid.getBoundingClientRect().top - 8;
-      held = { i: i, top: grid.scrollTop };
+      scroller.scrollTop += firsts[i].card.getBoundingClientRect().top - edge() - 8;
+      held = { i: i, top: scroller.scrollTop };
       show(i);
     }
     bar.addEventListener('pointerdown', function (e) { e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('held'); jump(e); });
