@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.66.3
+- The choice cards are no longer built again when only the height changes (a phone hiding its browser bar), so nothing jumps while you scroll. In the list of friends of a seat, only the friends in sight move, and they hold still while you scroll.
+
 ## 4.66.2
 - With one player, the top (back, stars, dots) and the buttons stay still: only the friends scroll, smoothly. Only the chosen friend keeps moving. Easy is a small button with a sleepy face beside Next.
 
