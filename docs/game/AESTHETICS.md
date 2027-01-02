@@ -67,7 +67,7 @@ The album has its own page of looks: [the album's design](../../src/modules/albu
 - The tune of the chosen theme plays on the menus too, from the first tap or key (a browser allows no sound before it).
 - Music stays under the effects. It gets a little quicker with the levels, waits in pause, has its own switch.
 - Effects are short and round: wood, bells, soft thuds. Nothing shrill, no failure buzzers.
-- Three recorded voices, the only sounds that are not synthesised: "Rowdy Bricks" with the card before a match, and a happy "yoohoo" after 2 or more rows (the two take turns, at most one every 8 seconds). They are silent when the sounds are off.
+- Three recorded voices, the only sounds that are not synthesised: "Rowdy Bricks" with the card before a match, and a happy "yoohoo" after 2 or more rows (the two take turns, at most one every 8 seconds; both numbers are `common.yoohoo` in `src/balance/balance.json`). They are silent when the sounds are off.
 
 ## Where it is kept
 Drawings are code: `src/characters`, `src/themes`, `src/graphics`, `src/drawing` and the `look.js` of skills, modes and mechanics. `node tools/export-art.mjs` writes them as SVG with a colour list to `art/`; run it after changing drawings. See a theme with `node test/theme-shot.mjs <id> out.png`.

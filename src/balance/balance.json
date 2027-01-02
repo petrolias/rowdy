@@ -22,6 +22,7 @@
     // half the junk gets through, effects last half as long, Beat the clock starts with 120
     "easy": { "fall": 1.5, "lock": 0.8, "attacks": 0.5, "effects": 0.5, "clock": 120 },
     "skillsPocket": { "slots": 3, "appearAfterPieces": 5 },
+    "yoohoo": { "fromRows": 2, "secondsApart": 8 },  // the voice after this many rows at once, not again sooner than this
     "junkMaxWidth": 3,  // widest solid part of a junk row, in cells
     // target: self = you, rival = the player you aim at, guard = works by itself.
     // weight: how often it is picked, compared with the other skills the game uses.

@@ -161,7 +161,7 @@
   }
 
   // the recorded voices: each is opened once, the first time it is wanted
-  var opened = {}, YOOHOO_GAP = 8000, lastYoohoo = -YOOHOO_GAP, turnOf = 0;
+  var opened = {}, lastYoohoo = -Infinity, turnOf = 0;
 
   function say(buffer) {
     if (!ctx || !master || muted) return;
@@ -185,9 +185,10 @@
     } catch (e) { /* sound is never worth a crash */ }
   }
 
-  // the two yoohoos take turns, and not one right after the other
-  function yoohoo() {
-    if (clock() - lastYoohoo < YOOHOO_GAP) return;
+  // the two yoohoos take turns; from how many rows and how often: balance.json
+  function yoohoo(rows) {
+    var set = ((globalThis.RowdyBalance || {}).common || {}).yoohoo;
+    if (!set || rows < set.fromRows || clock() - lastYoohoo < set.secondsApart * 1000) return;
     lastYoohoo = clock();
     voice(turnOf++ % 2 ? 'yoohoo2' : 'yoohoo1');
   }
