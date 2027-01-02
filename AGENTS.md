@@ -43,7 +43,7 @@ Git: short branch from `main`, pull request, squash merge. A big story may have 
 
 The Android app holds its own copy of the page. When a change needs something special there (a new APK to try, a difference between the app and the browser), say so in the pull request under "Still doubtful" (`platforms-extra/android/README.md`). Otherwise the app never delays a pull request.
 
-Every pushed branch gets its own Cloudflare preview link. **Whenever you make and push a branch in a chat, give the owner its preview link in the same answer**, without being asked, also before there is a pull request ([deploy.md](docs/agents/deploy.md)). When a flag changes what can be seen, give the link twice: plain, and with the flags on (`?demoAlbumFull=true`, [FLAGS](docs/tech/FLAGS.md)).
+Every pushed branch gets its own Cloudflare preview link. **Whenever you make and push a branch in a chat, give the owner its preview link in the same answer**, without being asked, also before there is a pull request ([deploy.md](docs/agents/deploy.md)). A pull request always comes with it: give the link before you offer to open one, and again in the answer that opens, updates or offers to merge it. When a flag changes what can be seen, give the link twice: plain, and with the flags on (`?demoAlbumFull=true`, [FLAGS](docs/tech/FLAGS.md)).
 
 Each collaborator has their own beta branch, `beta-<github-username>`, with its own Cloudflare address, and publishes tests only there; `beta` itself is the owner's. Work for `main` goes through a `feature/...` or `fix/...` branch and a pull request, where everyone may add.
 
