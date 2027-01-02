@@ -83,6 +83,26 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   ok(await left() > 90 && await page.locator('.lvpop.up .lvpet svg').count() === 1, 'a new level: the bar is full again and the mascot pops up');
   await ctx.close();
 }
+// the friends of one player: the browser bar of a phone comes and goes without building the card again, only the
+// faces in sight move, and they hold still while the list scrolls
+{
+  const { ctx, page, errs } = await open(b, 390, 700, { touch: true });
+  await midWay(page, '#waySolo'); await page.locator('#waySolo').tap();
+  const first = await page.locator('.one-faces .face-pick').first().elementHandle();
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.waitForTimeout(400);
+  ok(await first.evaluate(e => e.isConnected), 'a taller window keeps the same faces');
+  const moving = () => page.evaluate(() => [...document.querySelectorAll('.one-faces .face-pick')].map(f => ({
+    seen: f.getBoundingClientRect().top < innerHeight && f.getBoundingClientRect().bottom > 0,
+    runs: getComputedStyle(f.querySelector('.fig')).animationPlayState === 'running' })));
+  ok((await moving()).every(f => f.seen === f.runs), 'only the faces in sight move');
+  await page.evaluate(() => { document.getElementById('setup').scrollTop = 200; });
+  await page.waitForFunction(() => document.querySelector('.scrolling .faces'));
+  await page.waitForFunction(() => !document.querySelector('.scrolling'));
+  ok((await moving()).some(f => f.runs), 'they move again after the scroll');
+  ok(!errs.length, 'no errors ' + errs);
+  await ctx.close();
+}
 await b.close();
 console.log(`${good} passed, ${bad} failed`);
 process.exit(bad ? 1 : 0);
