@@ -68,7 +68,7 @@
 .fixedtop #step { flex: 1; min-height: 0; }
 .fixedtop .places { flex: 1; min-height: 140px; align-content: start; grid-auto-rows: max-content; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 12px; }
 .places .pick { scroll-margin-block: 8px; }
-#step.lettered { padding-right: 32px; }
+#step.lettered, .card.lettered { padding-right: 32px; }
 .lettered .tabs { gap: 4px; }
 .lettered .tabs .btn { padding: 4px 8px; }
 .abc {
