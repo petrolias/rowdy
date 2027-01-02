@@ -21,4 +21,4 @@ Codes add up. They stay on the device (`localStorage`, key `rowdy.codes`) until 
 | `codes[].faces` | four of: `moon`, `volta`, `clover`, `fish`, `robo`, `octi`, `donut`, `yeti` |
 | `codes[].flags` | the demo flags it switches on ([FLAGS](../../../docs/tech/FLAGS.md)); an empty list switches all codes off |
 
-A change here changes the table above too. Logic: `test/codes.test.mjs`. To take it out: `"enabled": false` in `module.json`.
+A change here changes the table above and the one in the [main README](../../../README.md) too. Logic: `test/codes.test.mjs`. To take it out: `"enabled": false` in `module.json`.

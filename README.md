@@ -63,6 +63,18 @@ Change what the game does or shows without touching code. A change reaches playe
 
 `home.json` and `balance.json` may hold `//` comments; the others are plain JSON.
 
+### Secret codes
+Tapped in Settings, on the lock: four faces of characters. How they work: [the codes module](src/modules/codes/README.md).
+
+| Code | What it does |
+|---|---|
+| Clover, Robo, Octi, Donut | 30 stars |
+| Robo, Donut, Clover, Moon | every character and mascot |
+| Donut, Clover, Fish, Octi | every world |
+| Octi, Moon, Donut, Clover | the sticker album full |
+| Fish, Octi, Volta, Robo | all four |
+| Yeti, Fish, Moon, Volta | switches all codes off |
+
 ## How the code is built
 The core does not know what it will play. It puts a match together from what the folders of `src/` hold and what [balance.json](src/balance/balance.json) asks for.
 
