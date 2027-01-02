@@ -53,7 +53,6 @@
 .album-card .big.missing.shape > svg { filter: brightness(0); opacity: .16; }
 .album-card .big.missing.grey > svg { filter: grayscale(1); opacity: .4; }
 .album-card b.name { display: block; font: 400 24px/1.15 var(--display); }
-.album-card .where { display: flex; justify-content: center; gap: 10px; margin: 4px 0 10px; font-weight: 700; font-size: 14px; }
 .album-card .line { margin: 0 0 12px; }
 /* the album's button, there to catch the sticker */
 .album-chip { position: fixed; z-index: 38; right: 14px; top: max(14px, env(safe-area-inset-top, 0px)); width: 64px; height: 64px; padding: 8px; pointer-events: none; background: #FFFFFF; --lift: 5px; }
@@ -92,10 +91,18 @@
 .album-progress { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-weight: 700; }
 .album-progress .meter { flex: 1; }
 .album-progress small { font-size: 11px; white-space: nowrap; }
-.album-card .album-progress { max-width: 220px; margin: 0 auto 10px; }
-.album-card .album-progress small { font-size: 14px; }
 .need { margin: 4px 0 0; font-size: 12px; font-weight: 700; line-height: 1.25; }
-.album-card .album-box > .need { margin: 0 0 12px; font-size: 15px; }
+.album-goal { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 12px 0 14px; }
+.album-goal .ring { flex: none; width: 96px; height: 96px; display: grid; place-items: center; border: 3px solid var(--bottle); border-radius: 50%; background: conic-gradient(#FFD93D var(--part), #FFFFFF 0); }
+.album-goal .ring > i { box-sizing: border-box; width: 64px; height: 64px; display: grid; place-items: center; font-style: normal; font-size: 22px; line-height: 1; color: #E8AE1F; background: #FFFFFF; border: 3px solid var(--bottle); border-radius: 50%; }
+.album-goal .ring > i[class] { border: 7px solid #E8AE1F; box-shadow: 0 0 0 2px var(--bottle); }
+.album-goal .ring > i.lv-rainbow { border-color: transparent; background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, repeating-conic-gradient(#F4665C 0 15deg, #FFB24D 0 30deg, #FFD93D 0 45deg, #4DD69A 0 60deg, #4DA8FF 0 75deg, #B57BFF 0 90deg) border-box; }
+.album-goal .ring > i.lv-sparkle { border-color: transparent; background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, repeating-conic-gradient(#E8AE1F 0 20deg, #FFE58A 0 30deg, #FF8FC0 0 40deg, #E8AE1F 0 60deg, #FFE58A 0 70deg, #5FD9CC 0 80deg, #E8AE1F 0 90deg) border-box; }
+.album-goal .goal-count { display: flex; align-items: baseline; gap: 5px; direction: ltr; font-family: var(--display); }
+.album-goal b { font-weight: 400; font-size: 52px; line-height: 1; color: #FFD93D; -webkit-text-stroke: 6px var(--bottle); paint-order: stroke fill; }
+.album-goal small { font-size: 30px; white-space: nowrap; }
+.album-goal .need { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-height: 500px) { .album-goal { margin: 4px 0 6px; } .album-goal .ring { width: 56px; height: 56px; } .album-goal .ring > i { width: 38px; height: 38px; font-size: 14px; } .album-goal .ring > i[class] { border-width: 5px; } .album-goal b { font-size: 34px; } .album-goal small { font-size: 20px; } }
 /* the card of what is near */
 .closer { list-style: none; margin: 12px 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .closer li { display: flex; align-items: center; gap: 12px; text-align: left; }

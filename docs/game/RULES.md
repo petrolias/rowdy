@@ -85,7 +85,7 @@ The album is part of the game. It is a card on Home, shaped like a book, with a 
 - **Three books:** the **Passport** (a stamp for every country place), **Pets** (the pet of every other place) and **Friends** (the characters). The album and each book say how many were found out of all.
 - **Winning:** a finished game, won or lost, alone or together, counts one game for its place and for each person's character. 5 games win the sticker. A game type or a place may ask more of a game before it counts.
 - **Frames:** playing on gives a won sticker a frame: gold at 15 games, many-coloured at 30, gold with colours and twinkling stars at 50. The highest one is worn.
-- **What is next:** the cards and the books show how many games are still needed, and for what. After a game a card says so on the first game of a sticker and when the next step is 2 games away or less.
+- **What is next:** the cards and the books show how many games are still needed, and for what. The card of one sticker shows it without words: a ring that fills, the next frame in it, and the games counted out of the games needed. After a game a card says so on the first game of a sticker and when the next step is 2 games away or less.
 - **The road:** while a place's sticker is not won, it walks along a road on the awning, a step for every row the people at this device clear. At 5 rows the game counts for the place there and then (once), and the 5th game wins the sticker on the road.
 - **Who collects:** the computer collects nothing. In Link Play each device collects its own. A game left before the end counts only what the road reached.
 - **A win** is celebrated with a card that says what was won and why, confetti and balloons.
