@@ -83,8 +83,8 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   ok(await left() > 90 && await page.locator('.lvpop.up .lvpet svg').count() === 1, 'a new level: the bar is full again and the mascot pops up');
   await ctx.close();
 }
-// the friends of one player: the browser bar of a phone comes and goes without building the card again, only the
-// faces in sight move, and they hold still while the list scrolls
+// the friends: the browser bar of a phone comes and goes without building the card again. In the sheet of a seat only
+// the faces in sight move, and they hold still while the list scrolls
 {
   const { ctx, page, errs } = await open(b, 390, 700, { touch: true });
   await midWay(page, '#waySolo'); await page.locator('#waySolo').tap();
@@ -92,18 +92,27 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await page.setViewportSize({ width: 390, height: 760 });
   await page.waitForTimeout(400);
   ok(await first.evaluate(e => e.isConnected), 'a taller window keeps the same faces');
+  await page.locator('#back').tap();
+  await midWay(page, '#wayParty'); await page.locator('#wayParty').tap();
+  await page.locator('[data-seat="0"]').tap();
+  await page.locator('#sheetCard .face-pick').first().waitFor();
   // the page settles at its own pace on a busy machine: wait for the state, do not read it at once
   const until = (fn) => page.waitForFunction(fn, null, { timeout: 10000 }).then(() => true, () => false);
-  const inSightMove = () => [...document.querySelectorAll('.one-faces .face-pick')].every(f =>
-    (f.getBoundingClientRect().top < innerHeight && f.getBoundingClientRect().bottom > 0) ===
-    (getComputedStyle(f.querySelector('.fig')).animationPlayState === 'running'));
+  const inSightMove = () => {
+    const box = document.getElementById('sheetCard').getBoundingClientRect();
+    const top = Math.max(0, box.top), bottom = Math.min(innerHeight, box.bottom);
+    return [...document.querySelectorAll('#sheetCard .face-pick')].every(f => {
+      const r = f.getBoundingClientRect(), edge = Math.min(Math.abs(r.top - bottom), Math.abs(r.bottom - top)) < 12;
+      return edge || (r.top < bottom && r.bottom > top) === (getComputedStyle(f.querySelector('.fig')).animationPlayState === 'running');
+    });
+  };
   ok(await until(inSightMove), 'only the faces in sight move');
   // the rest during a scroll is short: note it as it happens
   await page.evaluate(() => {
-    const setup = document.getElementById('setup');
-    new MutationObserver(() => { if (setup.classList.contains('scrolling')) window.__rested =
-      getComputedStyle(setup.querySelector('.face-pick:not(.away) .fig')).animationPlayState; }).observe(setup, { attributeFilter: ['class'] });
-    setup.scrollTop = 200;
+    const card = document.getElementById('sheetCard');
+    new MutationObserver(() => { if (card.classList.contains('scrolling')) window.__rested =
+      getComputedStyle(card.querySelector('.face-pick:not(.away) .fig')).animationPlayState; }).observe(card, { attributeFilter: ['class'] });
+    card.scrollTop = 200;
   });
   ok(await until(() => window.__rested === 'paused'), 'they hold still while the list scrolls');
   ok(await until(() => !document.querySelector('.scrolling')) && await until(inSightMove), 'they move again after the scroll');
