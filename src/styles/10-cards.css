@@ -34,6 +34,21 @@
 .levels .pic { width: 56px; max-width: 100%; }
 .levels b { font-size: 14px; }
 
+/* one player alone: the faces on the card, Easy and Next stay in reach */
+.one-faces { width: 100%; max-width: 720px; }
+.one-faces .faces:first-child { margin-top: 0; }
+.one-faces .face-pick { position: relative; scroll-margin-block: 12px 150px; }
+.one-faces .face-pick.mine { z-index: 2; transform: scale(1.12); box-shadow: 0 0 0 3px var(--button), 0 0 0 7px var(--ink); }
+.one-faces .face-pick.mine::after {
+  content: "\2713"; position: absolute; top: -9px; right: -9px; width: 26px; height: 26px; border-radius: 50%;
+  border: 3px solid var(--ink); background: #1F9D55; color: #FFFFFF; font: 900 18px/26px sans-serif; text-align: center;
+}
+.one-faces .face-pick.mine.hop { animation: pick-hop .6s; }
+@keyframes pick-hop { 25% { transform: scale(1.2, 1.04); } 50% { transform: translateY(-14px) scale(1.1, 1.18); } 75% { transform: scale(1.18, 1.06); } }
+@media (prefers-reduced-motion: reduce) { .one-faces .face-pick.mine.hop { animation: none; } }
+.one-foot { position: sticky; bottom: 0; z-index: 3; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 420px; }
+.one-foot .forward { width: 100%; }
+
 /* where */
 .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .tabs .btn { min-height: 48px; padding: 4px 12px; }
@@ -89,6 +104,12 @@
   #ask { font-size: 24px; margin-top: -46px; line-height: 46px; pointer-events: none; }
   #step { gap: 8px; }
   .step0 { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; justify-items: center; }
+  .step0.one-player { display: flex !important; align-items: center; }
+  .one-faces .faces { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .one-faces .face-pick { scroll-margin-block: 12px 70px; }
+  .one-foot { flex-direction: row; align-items: stretch; max-width: 520px; }
+  .one-foot .easy { flex: 0 0 160px; }
+  .one-foot .forward { flex: 1; width: auto; }
   .step0 .heads { grid-column: 1; }
   .step0 .seats { grid-column: 2; grid-row: 1 / span 2; }
   .step0 .levels { grid-column: 1; }

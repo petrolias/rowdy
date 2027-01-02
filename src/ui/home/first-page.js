@@ -28,8 +28,8 @@
     renderSetup();
     renderMusic();
     $('setup').scrollTop = 0;
-    // the place chosen last time is on screen, however long the list
-    var place = step === 1 && $('step').querySelector('.pick[data-place][aria-pressed=true]');
+    // the place or the neighbour chosen last time is on screen, however long the list
+    var place = step >= 0 && $('step').querySelector('.pick[data-place][aria-pressed=true], .one-faces .mine');
     if (place) place.scrollIntoView({ block: 'nearest' });
     var mark = step < 0 ? $('home').querySelector('[data-middle]') || $(wayButton()) : $('step').querySelector('.forward'); // Enter goes on with what is marked
     if (mark) mark.focus({ preventScroll: true });

@@ -33,7 +33,7 @@ The cards of the games and the blocks. How to set them (`cards.json`, styles): [
 | What | Rule |
 |---|---|
 | Frame | 3px outline in the ink colour, round corners, a flat shadow below; a press moves the card down |
-| Chosen | dark background and a double ring (`aria-pressed=true`); never yellow |
+| Chosen | dark background and a double ring (`aria-pressed=true`); never yellow. The characters on Solo's first card: the chosen one is also bigger, with a green tick, and hops |
 | Size | a touch target is at least 44px, arrows are 48px, cards much bigger |
 | Motion | short; with "reduce motion" on the device, no tilt and no animation |
 | Ways to choose | tap, swipe, the arrows, the left and right keys |

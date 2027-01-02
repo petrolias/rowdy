@@ -95,6 +95,75 @@
     return Cast.LIST.slice().sort(function (a, b) { return at(a) - at(b); });
   }
 
+  // the neighbours, group by group: one for every brick, then the others, then the mascots. `tap` is told which one
+  // was tapped; `busy` says a show is on, so nobody else perks up
+  function faceGrids(box, seat, tap, busy) {
+    var grids = {}, chosen = null, people = oneNoCpu() ? 1 : settings.players;
+    ['brick', 'other', 'mascot'].forEach(function (g) {
+      grids[g] = el('div', 'faces live', box);
+      grids[g].setAttribute('data-group', g);
+    });
+    pickOrder().forEach(function (c, i) {
+      var b = button('face-pick', grids[c.group]);
+      b.setAttribute('data-id', c.id);
+      b.setAttribute('data-at', 'face-' + c.id);
+      var pic = el('span', 'face', b);
+      pic.innerHTML = Cast.portrait(c.id, c.id === settings.cast[seat] ? 'happy' : 'idle');
+      b.style.setProperty('--i', i);
+      var lock = lockOf('friend', c.id);
+      // it perks up when you point at it
+      b.addEventListener('pointerenter', function (e) {
+        if ((busy && busy()) || lock || e.pointerType !== 'mouse') return;
+        pic.innerHTML = Cast.portrait(c.id, 'happy');
+        pic.classList.add('peek');
+      });
+      b.addEventListener('pointerleave', function () {
+        if ((busy && busy()) || !pic.classList.contains('peek')) return;
+        pic.classList.remove('peek');
+        pic.innerHTML = Cast.portrait(c.id, c.id === settings.cast[seat] ? 'happy' : 'idle');
+      });
+      el('b', '', b, c.name);
+      var other = settings.cast.indexOf(c.id);
+      if (other === seat) { b.classList.add('mine'); b.setAttribute('aria-pressed', 'true'); chosen = b; }
+      else if (other >= 0 && other < people) el('small', '', b, 'Player ' + (other + 1));
+      if (lock) lock.dress(b, pic);
+      b.addEventListener('click', function () { tap({ id: c.id, button: b, face: pic, lock: lock }); });
+    });
+    return { grids: grids, mine: chosen };
+  }
+
+  // the seat gets this neighbour; whoever had it gets the seat's old one
+  function take(seat, id) {
+    var mine = settings.cast[seat], at = settings.cast.indexOf(id);
+    if (at >= 0) settings.cast[at] = mine;
+    settings.cast[seat] = id;
+    saveSettings();
+    Sound.unlock(); Sound.play('ready');
+  }
+
+  // one player alone: the faces are on the first card itself. The chosen one grows, gets a tick and hops
+  function soloFaces(box) {
+    var here = el('div', 'one-faces', box);
+    faceGrids(here, 0, function (t) {
+      if (t.lock) { t.lock.tap(function () { closeSheet(); view.key = null; renderSetup(); }); return; }
+      take(0, t.id);
+      Array.prototype.forEach.call(here.querySelectorAll('.face-pick'), function (b) {
+        var on = b === t.button;
+        if (!on && b.classList.contains('mine')) {
+          var id = b.getAttribute('data-id');
+          b.querySelector('.face').innerHTML = Cast.portrait(id, 'idle');
+        }
+        b.classList.toggle('mine', on);
+        b.classList.remove('hop');
+        if (on) b.setAttribute('aria-pressed', 'true'); else b.removeAttribute('aria-pressed');
+      });
+      t.face.innerHTML = Cast.portrait(t.id, 'happy');
+      t.button.getBoundingClientRect(); // so a second tap hops again
+      t.button.classList.add('hop');
+    });
+    tellModules('friends');
+  }
+
   function openPicker(seat, opener) {
     if (!Cast) return;
     openSheet({ type: 'picker', seat: seat, opener: opener });
@@ -103,56 +172,22 @@
     card.className = 'card picker p' + seat;
     var title = sheetTitle(card, 'Player ' + (seat + 1) + ', who are you?', 'sr'); // not seen: the faces need the room
     var x = closeX(card, title);
-    // two sections: one neighbour for every brick, then the other neighbours
-    var grids = {}, chosen = null;
-    ['brick', 'other', 'mascot'].forEach(function (g) {
-      grids[g] = el('div', 'faces live', card);
-      grids[g].setAttribute('data-group', g);
-    });
-    var focus = null;
-    pickOrder().forEach(function (c, i) {
-      var b = button('face-pick', grids[c.group]);
-      b.setAttribute('data-id', c.id);
-      var pic = el('span', 'face', b);
-      pic.innerHTML = Cast.portrait(c.id, c.id === settings.cast[seat] ? 'happy' : 'idle');
-      b.style.setProperty('--i', i);
-      var lock = lockOf('friend', c.id);
-      // it perks up when you point at it
-      b.addEventListener('pointerenter', function (e) {
-        if (chosen || lock || e.pointerType !== 'mouse') return;
-        pic.innerHTML = Cast.portrait(c.id, 'happy');
-        pic.classList.add('peek');
-      });
-      b.addEventListener('pointerleave', function () {
-        if (chosen || !pic.classList.contains('peek')) return;
-        pic.classList.remove('peek');
-        pic.innerHTML = Cast.portrait(c.id, c.id === settings.cast[seat] ? 'happy' : 'idle');
-      });
-      el('b', '', b, c.name);
-      var other = settings.cast.indexOf(c.id);
-      if (other === seat) { b.classList.add('mine'); b.setAttribute('aria-pressed', 'true'); focus = b; }
-      else if (other >= 0 && other < settings.players) el('small', '', b, 'Player ' + (other + 1));
-      if (lock) lock.dress(b, pic);
-      b.addEventListener('click', function () {
-        if (chosen) { chosen(); return; }               // a second tap does not wait for the show
-        if (lock) { lock.tap(function () { closeSheet(); openPicker(seat, opener); }); return; }
-        var mine = settings.cast[seat], at = settings.cast.indexOf(c.id);
-        if (at >= 0) settings.cast[at] = mine;          // somebody has it: swap
-        settings.cast[seat] = c.id;
-        saveSettings();
-        Sound.unlock(); Sound.play('ready');
-        var here = sheet;
-        chosen = function () {
-          if (sheet !== here) return;
-          closeSheet();
-          land(seat);
-        };
-        Object.keys(grids).forEach(function (g) { grids[g].classList.add('chosen'); });
-        b.classList.add('star', 'mine');
-        if (focus && focus !== b) focus.classList.remove('mine');
-        perform(pic, c.id, chosen);
-      });
-    });
+    var chosen = null;
+    var made = faceGrids(card, seat, function (t) {
+      if (chosen) { chosen(); return; }               // a second tap does not wait for the show
+      if (t.lock) { t.lock.tap(function () { closeSheet(); openPicker(seat, opener); }); return; }
+      take(seat, t.id);
+      var here = sheet;
+      chosen = function () {
+        if (sheet !== here) return;
+        closeSheet();
+        land(seat);
+      };
+      Object.keys(made.grids).forEach(function (g) { made.grids[g].classList.add('chosen'); });
+      t.button.classList.add('star', 'mine');
+      if (made.mine && made.mine !== t.button) made.mine.classList.remove('mine');
+      perform(t.face, t.id, chosen);
+    }, function () { return chosen; });
     tellModules('friends');
-    (focus || x).focus();
+    (made.mine || x).focus();
   }

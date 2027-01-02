@@ -66,7 +66,11 @@
       playBadge: function (html) { note(document.getElementById('waySolo'), 'play-badge', html); },
       // the same between back and the dots over the themes, as high as the X where a character is chosen, and on the card of a finished game
       placesNote: function (html) { if (document.querySelector('.places')) note(document.querySelector('.cardtop'), 'top-note', html); },
-      friendsNote: function (html) { var card = $('sheetCard'); if (card.querySelector('.faces')) note(card.parentNode, 'sheet-note', html); },
+      friendsNote: function (html) {
+        var card = $('sheetCard');
+        if (card.querySelector('.faces')) note(card.parentNode, 'sheet-note', html);
+        else if ($('step').querySelector('.faces')) note(document.querySelector('.cardtop'), 'top-note', html);
+      },
       resultNote: function (html) { resultHtml = html; putResultNote(); }
     };
   }

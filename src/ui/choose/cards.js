@@ -17,7 +17,7 @@
     box.className = 'step' + step;
     $('cards').classList.toggle('fixedtop', step === 1); // on Where? only the places scroll
     setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
-    $('ask').classList.toggle('sr', step === 1); // the themes need the room
+    $('ask').classList.toggle('sr', step === 1 || (step === 0 && oneNoCpu())); // the themes and the faces need the room
     var said = document.querySelector('.cardtop > .top-note'); // a module's note belongs to one card only
     if (said) said.remove();
     var dots = $('dots');
@@ -69,6 +69,7 @@
   }
 
   function whoCard(box) {
+    if (oneNoCpu() && Cast) { soloCard(box); return; }
     var many = wayNow() === 'party' ? el('div', 'picks heads', box) : null;
     (many ? [2, 3, 4] : []).forEach(function (n) {
       var heads = '';
@@ -102,6 +103,28 @@
       });
     }
     forward(box, 'next', 'Next', function () { go(1); });
+  }
+
+  // one player alone: everybody to choose from, and Easy and Next in reach under them
+  function soloCard(box) {
+    box.classList.add('one-player');
+    var size = screenSize(), state = fitState({ w: size.w, h: size.h, players: 1, kind: settings.kind, arr: settings.arr,
+      safe: safeArea(), item: settings.skills, long: longSide() });
+    if (state !== 'ok') el('p', 'note strong', box, state === 'rotate' ? 'Turn the screen to fit everybody.' : 'This needs a bigger screen.').id = 'crowdNote';
+    soloFaces(box);
+    var foot = el('div', 'one-foot', box);
+    easyBox(foot, 0);
+    forward(foot, 'next', 'Next', function () { go(1); });
+  }
+
+  function easyBox(parent, p) {
+    var label = el('label', 'easy', parent);
+    var input = el('input', '', label);
+    input.type = 'checkbox'; input.name = 'easy'; input.value = String(p);
+    input.setAttribute('data-at', 'easy' + p);
+    input.checked = settings.easy[p];
+    ariaLabel(input, 'Easy for ' + who(p));
+    el('span', '', label, 'Easy');
   }
 
   function seatCard(parent, p) {
@@ -139,13 +162,7 @@
       ariaLabel(robot, 'Computer');
       return;
     }
-    var label = el('label', 'easy', seat);
-    var input = el('input', '', label);
-    input.type = 'checkbox'; input.name = 'easy'; input.value = String(p);
-    input.setAttribute('data-at', 'easy' + p);
-    input.checked = settings.easy[p];
-    ariaLabel(input, 'Easy for ' + who(p));
-    el('span', '', label, 'Easy');
+    easyBox(seat, p);
   }
 
   function onSeatOption(e) {
