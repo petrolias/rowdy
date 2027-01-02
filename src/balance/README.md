@@ -24,6 +24,9 @@ After a change run `node tools/guard.mjs`, `node --test test/*.test.mjs` and `no
 | `skillsPocket` | the skills a player keeps |
 | `slots` | how many skills fit |
 | `appearAfterPieces` | one in this many pieces carries a skill |
+| `yoohoo` | the "yoohoo" voice |
+| `fromRows` | it is heard when this many rows or more break at once |
+| `secondsApart` | it is not heard again sooner than this; 0: every time |
 | `junkMaxWidth` | widest solid thing in a junk row, in cells |
 
 ### `common.skills`
