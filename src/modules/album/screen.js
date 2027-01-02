@@ -69,7 +69,8 @@
     if (sign) host.el('i', 'mark', parent, sign);
   }
 
-  // opt: { over, title, book, item, missing, line, button, press }. missing: still to be won, so a shadow and no cheering
+  // opt: { over, title, book, item, missing, line, button, quiet, press }. missing: still to be won, so a shadow and no
+  // cheering. quiet: the button is not seen (a tap beside the card closes it), only keys and a screen reader meet it
   function show(host, opt) {
     close();
     card = host.el('div', 'popcard album-card', opt.over);
@@ -85,7 +86,7 @@
     host.el('b', 'name', box, opt.item.name);
     goal(host, box, games);
     if (opt.line) host.el('p', 'line', box, opt.line);
-    var go = host.button('btn ink wide', box, opt.button);
+    var go = host.button('btn ink wide' + (opt.quiet ? ' quiet' : ''), box, opt.button);
     go.addEventListener('click', function () { opt.press(art); });
     go.focus({ preventScroll: true });
     if (opt.book.effect && !opt.missing) host.effect(opt.book.effect, art, 24);
@@ -211,7 +212,7 @@
     if (fresh) host.popIn(art);
     // a tap opens the big card: a sticker you have, or a shadow with how to win it
     tap.addEventListener('click', function () {
-      show(host, { over: host.over(), book: b, item: item, missing: !got, line: got ? '' : b.how, button: 'Close', press: close });
+      show(host, { over: host.over(), book: b, item: item, missing: !got, line: got ? '' : b.how, button: 'Close', quiet: true, press: close });
       card.addEventListener('click', function (e) { if (e.target === card) close(); });
     });
   }

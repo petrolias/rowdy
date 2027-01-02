@@ -82,12 +82,14 @@ ok('a shadow opens a card that says how to win it', await page.locator('.album-c
   /: \d+$/.test(await page.locator('.album-card .need').textContent()) && await page.locator('.album-card .album-goal .ring').count() === 1);
 ok('and nothing is written under the shadow', await shadow.locator('b').textContent() === before && await shadow.locator('.need').count() === 0);
 if (process.env.SHOTS) { await page.waitForTimeout(600); await page.screenshot({ path: process.env.SHOTS + '/missing.png' }); }
-await page.locator('.album-card .btn').click();
+await page.mouse.click(8, 400);
 await page.locator('.album li.stuck .tap').first().click();
 ok('a sticker you have opens big', await page.locator('.album-card .big svg').count() === 1);
+ok('with no button to see', await page.locator('.album-card .btn').evaluate(e => e.offsetWidth <= 1));
 ok('and its card has its full height', await page.locator('.album-card .album-box').evaluate(e => e.offsetHeight > 250));
 if (process.env.SHOTS) { await page.waitForTimeout(1300); await page.screenshot({ path: process.env.SHOTS + '/big.png' }); }
-await page.locator('.album-card .btn').click();
+await page.mouse.click(8, 400);
+ok('a tap beside the card closes it', await page.locator('.album-card').count() === 0);
 await close();
 
 // during a game the pet walks as rows are cleared, and at the end of the road it is won at once
@@ -139,7 +141,7 @@ for (const [asked, least, most] of [['', 0, 0], ['?demoAlbumHalf=true', 10, 20],
   await page.locator('.album li.stuck .tap').nth(1).click();
   ok('a card says what the next frame needs', /: 15$/.test(await page.locator('.album-card .need').textContent()));
   if (process.env.SHOTS) { await page.waitForTimeout(700); await page.screenshot({ path: process.env.SHOTS + '/card-gold.png' }); }
-  await page.locator('.album-card .btn').click();
+  await page.mouse.click(8, 400);
   await page.locator('.album li.stuck .tap').nth(3).click();
   if (process.env.SHOTS) { await page.waitForTimeout(700); await page.screenshot({ path: process.env.SHOTS + '/card-sparkle.png' }); }
   ok('no errors with the frames: ' + errs.join(' | '), !errs.length);

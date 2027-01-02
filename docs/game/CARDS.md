@@ -7,6 +7,7 @@ The owner is told before one of these rules changes, and this page changes in th
 | What | Where | Picture or word |
 |---|---|---|
 | **Close** a card over the game or Home | one round button on the top right corner, half outside the card | an X, no word |
+| **Close** the big card of one sticker, opened from its book | a tap beside the card; no button is seen | nothing |
 | **Back** from a card opened from another card (Settings to Controls, a Tutorial card to all of them) | the same button, in the same place | an arrow, no word |
 | **Back** on the pages before a game (Who plays? Where? Which game?) | top left, above the question where one is shown (Where? shows none); the dots beside it | an arrow, no word |
 | **Next** | bottom of the page; stays in sight while it scrolls | "Next" |
