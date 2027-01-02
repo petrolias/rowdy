@@ -39,7 +39,7 @@ h1 {
   display: flex; align-items: center; justify-content: center; }
 .facade > svg { display: block; flex: none; width: min(100cqw, (100cqh - 5px) * 2.4); height: auto; aspect-ratio: 720 / 300; box-sizing: content-box; border-bottom: 5px solid var(--ink); }
 @container (max-height: 40px) { .facade > svg { display: none; } }
-@media (max-width: 599px) { .facade { align-self: stretch; width: auto; margin: 0 -12px; max-height: 46vw; } }
+@media (max-width: 599px) { .facade { align-self: stretch; width: auto; margin: 0; max-height: 46vw; } }
 .btn.big { width: 100%; max-width: 440px; min-height: 58px; font: 400 28px/1 var(--display); flex: none; }
 /* the last match, one tap away */
 #playAgain { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 440px; min-height: 72px; padding: 8px 12px; flex: none; text-align: left;
