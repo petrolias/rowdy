@@ -2,6 +2,14 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.59.0
+- Solo only:.
+- the first card shows every character at once, with no "Who plays?" title and the stars held at the top;.
+- the chosen one is bigger, has a green tick and hops when tapped;.
+- Easy stays in sight above Next;.
+- no "Player 2" label under a character.
+- Vs Computer and Party Play are as before. RULES.md and CARDS.md say the new rule.
+
 ## 4.58.0
 - The three album books stand one under the other, with big names, a bar and a big count. Their covers show the earth with a plane, a pet and two friends of the game. On Home the little stickers on the album card change every few seconds. Boomerang has a new icon: a boomerang inside a returning arrow.
 

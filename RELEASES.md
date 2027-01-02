@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.59.0 | 2027-01-02 04:17 | v4.59.0 | #343 feat: Solo shows every character on the first card |
 | 4.58.0 | 2027-01-02 04:05 | v4.58.0 | #341 feat: bigger album shelf, changing stickers on Home, new Boomerang icon |
 | 4.57.1 | 2027-01-02 04:01 | v4.57.1 | #339 Phone home: bigger street, bigger Play again, version moved to info |
 | 4.57.0 | 2027-01-02 02:17 | v4.57.0 | #337 feat: secret codes of three faces in Settings |
