@@ -39,6 +39,7 @@ Git: short branch from `main`, pull request, squash merge. A big story may have 
 **After your work, offer the next step as choices** the owner can click (the question tool of your harness; if there is none, a short list at the end of your answer). Offer them only when the checks pass: if one fails, fix it first and ask when it is ready.
 - Work pushed, with a draft pull request or none yet: "Open PR" and "Open PR and merge to main". "Open PR" opens it, or marks the draft ready for review.
 - A pull request already open: "Merge to main".
+- The preview link is written in the text of the answer, before the question: a link inside the question or its choices cannot be opened.
 - A choice that says merge is the owner's word to merge. Before merging, wait for every check of the pull request (the screen tests start only when it is ready). If one fails, do not merge: fix it, and ask again when it is ready.
 
 The Android app holds its own copy of the page. When a change needs something special there (a new APK to try, a difference between the app and the browser), say so in the pull request under "Still doubtful" (`platforms-extra/android/README.md`). Otherwise the app never delays a pull request.
