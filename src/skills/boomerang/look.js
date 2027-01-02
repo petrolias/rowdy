@@ -5,9 +5,9 @@
 
   Looks.add('skill', 'boomerang', {
     line: 'The next skill sent at you flies back.',
-    icon: [['M2.500 15.500L9.500 4Q12 1 15.500 3.500L21.800 11.500Q23 14.500 20.500 15.500Q18.500 16.500 16.800 14.500L12.500 9L7.500 18Q6 20.500 3.500 19.500Q1.500 18.500 2.500 15.500Z', '#F2882E', 1.9],
-      ['M5 15L11.500 5Q12.800 4 14 5L19.500 12', 'none:#FFE3B3', 1.700], ['M4 13.500L9.500 16.500M20.800 11L16.500 14.500', null, 1.500],
-      ['M9.500 21.500Q16 22 21 18.500', null, 1.700]],
+    icon: [['M19.8 8.2A9.3 9.3 0 1 0 21 15.6', null, 2.3],
+      ['M22.8 5.4L21.4 11.4L16.6 8.4Z', D.INK, 1.4],
+      ['M6.6 15.4L10.4 8.8Q12 6.8 13.6 8.8L17.8 15.4Q18.4 17.8 16.2 17.8L11.8 13.6L9 16.8Q7.2 18.2 6.2 16.6Z', '#F2882E', 1.6]],
     picture: function (H) {
       var moving = H.moving, line_ = H.line_, brick = H.brick, id = H.brickIds, INK = D.INK;
       var wood = '<path d="M54 54Q50 50 53 45L73 21Q79 15 86 20L108 40Q112 46 107 50Q102 53 97 49L80 34L65 55Q60 61 54 54Z" fill="#F2882E" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
