@@ -92,14 +92,21 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await page.setViewportSize({ width: 390, height: 760 });
   await page.waitForTimeout(400);
   ok(await first.evaluate(e => e.isConnected), 'a taller window keeps the same faces');
-  const moving = () => page.evaluate(() => [...document.querySelectorAll('.one-faces .face-pick')].map(f => ({
-    seen: f.getBoundingClientRect().top < innerHeight && f.getBoundingClientRect().bottom > 0,
-    runs: getComputedStyle(f.querySelector('.fig')).animationPlayState === 'running' })));
-  ok((await moving()).every(f => f.seen === f.runs), 'only the faces in sight move');
-  await page.evaluate(() => { document.getElementById('setup').scrollTop = 200; });
-  await page.waitForFunction(() => document.querySelector('.scrolling .faces'));
-  await page.waitForFunction(() => !document.querySelector('.scrolling'));
-  ok((await moving()).some(f => f.runs), 'they move again after the scroll');
+  // the page settles at its own pace on a busy machine: wait for the state, do not read it at once
+  const until = (fn) => page.waitForFunction(fn, null, { timeout: 10000 }).then(() => true, () => false);
+  const inSightMove = () => [...document.querySelectorAll('.one-faces .face-pick')].every(f =>
+    (f.getBoundingClientRect().top < innerHeight && f.getBoundingClientRect().bottom > 0) ===
+    (getComputedStyle(f.querySelector('.fig')).animationPlayState === 'running'));
+  ok(await until(inSightMove), 'only the faces in sight move');
+  // the rest during a scroll is short: note it as it happens
+  await page.evaluate(() => {
+    const setup = document.getElementById('setup');
+    new MutationObserver(() => { if (setup.classList.contains('scrolling')) window.__rested =
+      getComputedStyle(setup.querySelector('.face-pick:not(.away) .fig')).animationPlayState; }).observe(setup, { attributeFilter: ['class'] });
+    setup.scrollTop = 200;
+  });
+  ok(await until(() => window.__rested === 'paused'), 'they hold still while the list scrolls');
+  ok(await until(() => !document.querySelector('.scrolling')) && await until(inSightMove), 'they move again after the scroll');
   ok(!errs.length, 'no errors ' + errs);
   await ctx.close();
 }
