@@ -76,8 +76,8 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 
 ### Score and best scores
 - The score is on screen during play in every game. It flashes yellow when points are won. The points are in `common.score` of `balance.json`.
-- **Best scores** is the trophy button on Home, with no words on it. It lists the five best games of each game type with their dates; Team Speedy and Team Step Up have one list for each number of people, and the list of Together from before belongs to Team Step Up for two. A finished game adds one score: in a game against each other, the highest score of a person (never the computer's). A game left early adds nothing.
-- The end screen says **"New best!"** when the game enters that list.
+- **Best scores** is the trophy button on Home, with no words on it. It lists the five best games of each game type with their dates, the character or team who played it, the level where the game has one, stars on the first place of a game that gives them (a gold, silver or bronze cup for the first three, a medal for the fourth and fifth); games with scores come first, and a game not played yet shows an empty cup. Team Speedy and Team Step Up have one list for each number of people, and the list of Together from before belongs to Team Step Up for two. A finished game adds one score: in a game against each other, the highest score of a person (never the computer's). A game left early adds nothing.
+- When the game enters that list, the end screen shows **"New best!"** with the cup or medal of its place, and confetti rains (more for first place; none with reduced motion).
 - The lists are kept in this browser only (`localStorage`, key `rowdy.board`). No names, no account, nothing leaves the device.
 
 ### Sticker album

@@ -104,7 +104,7 @@ const finish = async (p, win) => {
   });
   const listeners = async (expr) => { const { result } = await cdp.send('Runtime.evaluate', { expression: expr }); return (await cdp.send('DOMDebugger.getEventListeners', { objectId: result.objectId })).listeners.length; };
   // a timer of the real clock takes the celebration away: count after it has gone, or a slow machine sees a difference
-  const calm = () => page.waitForFunction(() => !document.querySelector('#cheer').firstChild);
+  const calm = () => page.waitForFunction(() => !document.querySelector('#cheer').firstChild && !document.querySelector('.fx-confetti'));
   const measure = async () => await calm() && ({ win: await listeners('window'), doc: await listeners('document'), veil: await listeners("document.getElementById('veil')"),
     nodes: await page.evaluate(() => document.getElementsByTagName('*').length), intervals: await page.evaluate(() => window.__count.timers) });
   // an album with every sticker at its last step: nothing of it moves on between the two counts

@@ -132,16 +132,41 @@
 .stars { margin: 2px 0 0; font-size: 34px; line-height: 1; letter-spacing: 4px; }
 @media (max-height: 500px) { .stars { font-size: 22px; } }
 
-/* a game that entered the five best */
-.card p.newbest { margin-top: 4px; font: 400 20px/1.2 var(--display); }
-@media (max-height: 500px) { .card p.newbest { margin-top: 0; font-size: 16px; } }
+/* a game that entered the five best: its prize and the words */
+.card p.newbest { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 4px; font: 400 24px/1.2 var(--display); }
+.prize { display: inline-block; flex: none; }
+.prize svg { display: block; width: 100%; height: 100%; }
+.newbest .prize { width: 64px; height: 64px; }
+@media (max-height: 760px) { .card p.newbest { font-size: 20px; } .newbest .prize { width: 44px; height: 44px; } }
+@media (max-height: 500px) { .card p.newbest { margin-top: 0; font-size: 16px; } .newbest .prize { width: 26px; height: 26px; } }
 
-/* best scores: one list for each game */
+/* best scores: one box for each game, its best one large */
 .card.scores { max-width: 720px; }
-.scores .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px 18px; margin: 12px 0 16px; align-items: start; }
-.scores h3 { font-size: 17px; border-bottom: 3px solid var(--ink); }
+.scores .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; margin: 12px 0 16px; align-items: start; }
+.scores section { border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; padding-bottom: 6px; }
+.scores h3 { margin: 0; font-size: 17px; padding: 4px 8px; background: var(--chosen); color: var(--chosen-ink); }
 .scores h4 { margin: 8px 0 2px; font-size: 14px; }
-.scores ol { list-style: none; margin: 0; padding: 0; }
-.scores li { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 8px; align-items: baseline; padding: 2px 2px; text-align: left; font-variant-numeric: tabular-nums; }
-.scores li span { white-space: nowrap; }
-.scores .none { margin-top: 6px; }
+.scores ol { list-style: none; margin: 0; padding: 0 8px; }
+.scores li { display: flex; gap: 8px; align-items: center; padding: 3px 0; text-align: left; font-variant-numeric: tabular-nums; }
+.scores li .prize { width: 30px; height: 30px; }
+.scores .faces-of { display: flex; flex: none; position: relative; }
+.scores .faces-of .face { display: block; width: 32px; height: 40px; }
+.scores .faces-of .face svg { display: block; width: 100%; height: 100%; }
+.scores .faces-of .face + .face { margin-left: -10px; }
+.scores li .what { flex: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.scores li b { order: 2; font: 400 16px/1.2 var(--display); }
+.scores .when { display: flex; flex-wrap: wrap; column-gap: 8px; font-size: 14px; }
+.scores .when span { white-space: nowrap; }
+.scores li.first { padding: 8px 0; gap: 10px; border-bottom: 3px dashed var(--ink); }
+.scores li.first:last-child { border-bottom: 0; }
+.scores li.first > .prize { width: 60px; height: 60px; }
+.scores li.first .face { width: 68px; height: 85px; }
+.scores li.first .n2 .face, .scores li.first .n3 .face, .scores li.first .n4 .face { width: 44px; height: 55px; }
+.scores li.first .faces-of .prize { position: absolute; right: -8px; bottom: -6px; width: 34px; height: 34px; }
+.scores li.first .what { flex-direction: column; align-items: flex-start; gap: 2px; padding-left: 4px; }
+.scores li.first b { order: 0; font-size: 28px; line-height: 1.1; }
+.scores .got { font-size: 22px; line-height: 1; letter-spacing: 2px; }
+.scores section.empty { display: grid; grid-template-columns: 40px 1fr; align-items: center; column-gap: 8px; padding: 0 0 6px; }
+.scores .empty h3 { grid-column: 1 / -1; margin-bottom: 6px; }
+.scores .empty .prize { width: 34px; height: 34px; margin-left: 8px; opacity: 0.55; }
+.scores .none { margin: 0; padding-right: 8px; font-size: 14px; text-align: left; }
