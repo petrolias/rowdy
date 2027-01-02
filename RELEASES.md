@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.77.2 | 2027-01-02 15:50 | v4.77.2 | #414 fix: the cloud hides the two bottom rows too |
 | 4.77.1 | 2027-01-02 15:49 | v4.77.1 | #412 fix: your own blocks keep their colour after they land |
 | 4.77.0 | 2027-01-02 15:42 | v4.77.0 | #409 feat: the yoohoo is heard from two rows and up, set in balance.json |
 | 4.76.0 | 2027-01-02 15:36 | v4.76.0 | #408 feat: the pencil of an own block shows by its tick, only when chosen |
