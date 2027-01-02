@@ -19,8 +19,15 @@
 .card, .frame-window { --line: 4px; --round: 16px; --lift: 8px; background: var(--button); color: var(--button-ink); }
 
 .btn, .pick, .who-card, .face-pick, .slot, .ctl, .easy > span, .plate, .carousel .arrow, .way, #playAgain, .card, .frame-window {
-  border: var(--line) solid var(--ink); border-radius: var(--round); box-shadow: 0 var(--lift) 0 var(--ink);
+  border: var(--line) solid var(--ink); border-radius: var(--shape, var(--round)); box-shadow: var(--bevel,) 0 var(--lift) 0 var(--ink);
 }
+
+/* two other looks to try, behind a demo flag (docs/tech/FLAGS.md). They only set two values that the frame reads,
+   so the pressed and chosen states keep their own shadow */
+.cards-relief, .cards-retro { --bevel: inset 3px 3px 0 rgba(255, 255, 255, .65), inset -5px -6px 0 rgba(14, 59, 50, .2),; }
+.cards-relief { --shape: 20px 11px 23px 13px; }
+.cards-relief .carousel .arrow { --shape: 50%; }
+.cards-retro { --shape: 3px; }
 
 /* a card over the whole screen, for a module: .popcard holds a .popbox.frame-window */
 .popcard { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(14, 59, 50, .75); }
