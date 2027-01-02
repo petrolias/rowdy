@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.78.0 | 2027-01-02 16:07 | v4.78.0 | #415 feat: only the bomb, the cloud and the clock come in pieces |
 | 4.77.2 | 2027-01-02 15:50 | v4.77.2 | #414 fix: the cloud hides the two bottom rows too |
 | 4.77.1 | 2027-01-02 15:49 | v4.77.1 | #412 fix: your own blocks keep their colour after they land |
 | 4.77.0 | 2027-01-02 15:42 | v4.77.0 | #409 feat: the yoohoo is heard from two rows and up, set in balance.json |
