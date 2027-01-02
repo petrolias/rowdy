@@ -76,11 +76,17 @@
       }
     }
 
-    // is this board cell one of the rows being cleared
+    // a cell of a rival's row or of the blast; higher codes are the blocks a player drew
+    function isJunk(v) {
+      var CELL = globalThis.RowdyEngine.CELL;
+      return v >= CELL.JUNK && v <= CELL.BLAST;
+    }
+
+    // the picture of one board cell
     function cellSprite(player, idx, mask, faceState, faces) {
       var v = player.board[idx];
       if (v === 20) return cache.brick(idx % COLS);
-      if (v > 20) return cache.junk(player.links ? player.links[idx] & 10 : 0);
+      if (isJunk(v)) return cache.junk(player.links ? player.links[idx] & 10 : 0);
       return cache.piece(v, mask, faces[idx] ? faceState : 0);
     }
 
@@ -242,7 +248,7 @@
       landed.forEach(function (l) { drawLanded(field, l, now, push); });
       if (falling) falling.cells.forEach(function (c) {
         var at = c[1] * COLS + c[0], deep = c[1] - HID + 1;
-        if (field.board[at] > 20) g.drawImage(cellSprite(field, at, 0, 0, {}), c[0] * S, Math.round((deep * fallT * fallT - 1) * S));
+        if (isJunk(field.board[at])) g.drawImage(cellSprite(field, at, 0, 0, {}), c[0] * S, Math.round((deep * fallT * fallT - 1) * S));
       });
 
       if (isClearing) {
