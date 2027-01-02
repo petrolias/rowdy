@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.70.0 | 2027-01-02 14:23 | v4.70.0 | #392 feat: the sill fills left to right, with four walkers behind a flag |
 | 4.69.0 | 2027-01-02 13:38 | v4.69.0 | #385 feat: the Android app updates itself and still plays offline |
 | 4.68.0 | 2027-01-02 13:28 | v4.68.0 | #384 feat: better Best scores screen, and a cup for a new high score |
 | 4.67.1 | 2027-01-02 13:09 | v4.67.1 | #381 Rename local names in the built page |

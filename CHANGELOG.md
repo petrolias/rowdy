@@ -2,6 +2,10 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.70.0
+- The way to the next level, on the sill under the window, now fills from left to right in every game.
+- Behind `featureSillWalker` (off): in place of the pet, one of four at random on each level: your character and a door, a snail, a parcel, a growing flower.
+
 ## 4.69.0
 - The Android app gets new versions of the game by itself, and still plays with no internet. A newer page is fetched at a start with internet and shown at the next start. Nothing changes on the web.
 
