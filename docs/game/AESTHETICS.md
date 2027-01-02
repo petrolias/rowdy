@@ -24,7 +24,7 @@ Where the X, back and next are, and how choices look: [CARDS](CARDS.md).
 7. Every scene is a street of neighbours with small jokes in the corners. The middle stays calm because the game is played there.
 8. Boards stay pale in every theme, so bricks read the same everywhere.
 9. Letters: Gasoek One for titles, Atkinson Hyperlegible for the rest. Sentence case. Nothing under 13 px.
-10. Buttons are paper white with a thick outline and a hard shadow below, and sink when pressed. Cards, buttons and windows take their frame from `src/styles/01-frames.css`; dots and arrows look the same everywhere.
+10. Buttons are paper white with a thick outline and a hard shadow below, and sink when pressed. Cards, buttons and windows take their frame from `src/styles/01-frames.css`, with a thin light edge at the top left, a flat darker band at the bottom right and four corners that are not equal; dots and arrows look the same everywhere.
 
 **On the stage** the theme must stay recognisable in every layout: names and scores stand directly on it, each letter with a thin hard edge and no panel behind. Yellow behind a word means "something just happened" and goes away.
 
@@ -46,7 +46,7 @@ A folder `src/themes/<nn>-<name>/` with `theme.js`, `music.js` and `words.json` 
 - its **pet**: one lovable creature with its own way of moving. It crosses the screen when the theme is chosen, waits in the window with the player when the game waits (after a reload, or a screen to be turned), and joins in when something big happens;
 - its **own tune**;
 - its **moving world**: behind every funny scene the whole street dances to the beat.
-Themes come in groups: Cute, Fun, Adventure, Countries. Cute is first. In every group the themes are listed from A to Z by the name the player reads. Countries also have a letter bar on the right side of the screen: a tap or a slide on a letter jumps to the first country that starts with it. The letter we are at is filled in, and shows big beside the finger while it slides.
+Themes come in groups: Cute, Fun, Adventure, Countries. Cute is first. In every group the themes are listed from A to Z by the name the player reads. Countries also have a letter bar on the right side of the screen: a tap or a slide on a letter jumps to the first country that starts with it. The letter we are at is filled in, and shows big beside the finger while it slides. The album's Passport has the same bar.
 
 ## Characters
 Each has a personality in one sentence (top of its file) and one signature move that shows it. New characters look like a brick shape if a shape has none yet. In the picker the brick-shaped ones come first.

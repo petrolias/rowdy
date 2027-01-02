@@ -41,7 +41,7 @@
     function host() {
       return {
         storage: fill() ? triedStorage(app.world(), fill()) : app.storage,
-        el: app.el, button: app.button, closeX: app.closeX, sheetTitle: app.sheetTitle, setText: app.setText, compare: app.compare,
+        el: app.el, button: app.button, closeX: app.closeX, sheetTitle: app.sheetTitle, setText: app.setText, compare: app.compare, letterBar: app.letterBar,
         sheet: function (opener) { var card = app.sheet(opener); return card; },
         over: app.over, roadAt: app.awning, world: app.world, sound: app.sound, changed: dot,
         fullBookEffect: set.fullBookEffect,

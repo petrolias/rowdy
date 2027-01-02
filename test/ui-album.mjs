@@ -60,7 +60,14 @@ ok('the computer collects nothing', have.friends.length === 1 && have.countries.
 await page.reload();
 await openBook('countries');
 ok('the stamp is in the book', await page.locator('.album li.stuck').count() === 1 && await page.locator('.album li.fresh').count() === 1);
+await page.locator('.abc span', { hasText: /^N$/ }).click();
+ok('a letter at the side jumps to its first country', await page.evaluate(() => {
+  const li = [...document.querySelectorAll('.stickers li')].find(x => x.querySelector('b').textContent.startsWith('N')), top = li.getBoundingClientRect().top;
+  return top >= document.querySelector('.sheet-head').getBoundingClientRect().bottom - 1 && top < innerHeight / 2 && li.getBoundingClientRect().right <= document.querySelector('.abc').getBoundingClientRect().left;
+}));
+if (process.env.SHOTS) { await page.waitForTimeout(400); await page.screenshot({ path: process.env.SHOTS + '/letters.png' }); }
 await page.locator('#sheet .close-x').click();
+ok('the letters go with the book', await page.locator('.abc').count() === 0);
 await page.locator('.album [data-book="countries"]').click();
 ok('and it is new only once', await page.locator('.album li.fresh').count() === 0);
 await close();

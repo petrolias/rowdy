@@ -11,6 +11,7 @@
     // two kinds, by the name: feature... is a feature of the game (value: what players get), demo... is only for a try
     // (value: always false). usedIn: the files that ask (npm test checks)
     list: {
+      featureCardsRelief: { value: true, about: 'Cards and buttons with a light edge, a darker band and uneven corners.', usedIn: ['ui/base/start-here.js'] },
       featureHiddenWorlds: { value: true, about: 'Some worlds and mascots are hidden until they are won.', usedIn: ['modules/rewards/main.js'] },
       demoAllOpen: { value: false, about: 'Every world and mascot open.', usedIn: ['modules/rewards/main.js'] },
       demoWorldsOpen: { value: false, about: 'Every world open.', usedIn: ['modules/rewards/main.js'] },
@@ -21,7 +22,8 @@
       demoAlbumHalf: { value: false, about: 'The sticker album half full.', usedIn: ['modules/album/main.js'] },
       demoAlbumFull: { value: false, about: 'The sticker album full.', usedIn: ['modules/album/main.js'] },
       demoCarouselEdges: { value: false, about: 'The choice cards in the carousel style "edges".', usedIn: ['ui/choose/cards.js'] },
-      demoCarouselDeck: { value: false, about: 'The choice cards in the carousel style "deck".', usedIn: ['ui/choose/cards.js'] }
+      demoCarouselDeck: { value: false, about: 'The choice cards in the carousel style "deck".', usedIn: ['ui/choose/cards.js'] },
+      demoCardsRetro: { value: false, about: 'Cards and buttons with a light edge, a darker band and square corners.', usedIn: ['ui/base/start-here.js'] }
     },
 
     // the demo flags switched on by a secret code (modules/codes)
