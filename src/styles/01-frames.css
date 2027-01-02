@@ -22,8 +22,8 @@
   border: var(--line) solid var(--ink); border-radius: var(--shape, var(--round)); box-shadow: var(--bevel,) 0 var(--lift) 0 var(--ink);
 }
 
-/* two other looks to try, behind a demo flag (docs/tech/FLAGS.md). They only set two values that the frame reads,
-   so the pressed and chosen states keep their own shadow */
+/* the usual look (relief) and one to try (retro), each behind a flag (docs/tech/FLAGS.md). They only set two values
+   that the frame reads, so the pressed and chosen states keep their own shadow */
 .cards-relief, .cards-retro { --bevel: inset 3px 3px 0 rgba(255, 255, 255, .65), inset -5px -6px 0 rgba(14, 59, 50, .2),; }
 .cards-relief { --shape: 20px 11px 23px 13px; }
 .cards-relief .carousel .arrow { --shape: 50%; }

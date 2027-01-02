@@ -11,8 +11,8 @@
   var ACT = Input.ACTION;
   var TESTING = window.__ROWDY_TEST__ === true;
   var errors = [];
-  // another look of cards and buttons, to try (styles/01-frames.css); of the two, relief wins
-  var cardLook = RowdyFlags.get('demoCardsRelief') ? 'cards-relief' : RowdyFlags.get('demoCardsRetro') ? 'cards-retro' : '';
+  // the look of cards and buttons (styles/01-frames.css); the retro one, to try, wins over the usual one
+  var cardLook = RowdyFlags.get('demoCardsRetro') ? 'cards-retro' : RowdyFlags.get('featureCardsRelief') ? 'cards-relief' : '';
   if (cardLook) document.documentElement.classList.add(cardLook);
   window.addEventListener('error', function (e) { errors.push(String(e.message)); });
   window.addEventListener('unhandledrejection', function (e) { errors.push(String(e.reason)); });
