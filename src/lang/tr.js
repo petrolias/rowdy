@@ -165,5 +165,7 @@ RowdyLang.add('tr', 'Türkçe', {
   'Website': 'Web sitesi',
   'Controls': 'Kontroller',
   'Play again': 'Tekrar oyna',
-  'Again': 'Yeniden'
+  'Again': 'Yeniden',
+  'Rivals': 'Rakip',
+  'Together': 'Birlikte'
 });

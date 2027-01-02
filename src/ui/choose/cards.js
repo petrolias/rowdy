@@ -64,7 +64,6 @@
   function setPlayers(n) {
     settings.solo = false;
     settings.players = n;
-    if (gameOf(settings.mode).alone) settings.mode = settings.rival;
     saveSettings();
     Sound.play('ready');
     renderSetup();
@@ -101,19 +100,6 @@
     seatsBox.style.setProperty('--n', shown);
     for (var p = 0; p < shown; p++) seatCard(seatsBox, p);
 
-    if (wayNow() === 'cpu') {
-      var levels = el('div', 'levels', box);
-      window.RowdyBot.LEVELS.forEach(function (level) {
-        var name = level.charAt(0).toUpperCase() + level.slice(1);
-        var b = pick(levels, 'cpu' + level, settings.cpu === level, levelFace(level), name, function () {
-          settings.cpu = level;
-          if (gameOf(settings.mode).alone) settings.mode = settings.rival;
-          saveSettings();
-          renderSetup();
-        });
-        b.setAttribute('data-cpu', level);
-      });
-    }
     forward(box, 'next', 'Next', function () { go(1); });
   }
 
@@ -212,7 +198,22 @@
     on.classList.add('hop');
   }
 
+  // how tough the computer is: at the top of the card of the places
+  function cpuLevels(box) {
+    var levels = el('div', 'levels', box);
+    window.RowdyBot.LEVELS.forEach(function (level) {
+      var name = level.charAt(0).toUpperCase() + level.slice(1);
+      var b = pick(levels, 'cpu' + level, settings.cpu === level, levelFace(level), name, function () {
+        settings.cpu = level;
+        saveSettings();
+        renderSetup();
+      });
+      b.setAttribute('data-cpu', level);
+    });
+  }
+
   function whereCard(box) {
+    if (wayNow() === 'cpu') cpuLevels(box);
     var groups = (Scenes.GROUPS || []).filter(function (g) { return PLACES.some(function (s) { return s.group === g.id; }); });
     if (!view.tab) view.tab = placeGroup(settings.theme) || groups[0].id;
     var tabs = el('div', 'tabs', box);
@@ -349,13 +350,19 @@
   // the games, their numbers and the blocks: a choice only marks. The last card and Link Play draw it with this
   function matchPicks(box, games, redraw, chosen) {
     var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
-    choiceCards(box, 'games', 'games', 'data-game', games.map(function (m) {
-      // the numbers a game lets the players pick stand on its own card
-      var add = m.choices.length ? function (panel) { choiceBars(panel, m.choices, redraw); } : null;
+    var cards = onCards(games);
+    choiceCards(box, 'games', 'games', 'data-game', cards.map(function (card) {
+      var m = card.game;
+      // the numbers a game lets the players pick stand on its own card, and so does its switch
+      var switched = card.ways.length > 1 || !!card.team;
+      var add = switched || m.choices.length ? function (panel) {
+        if (switched) cardSwitches(panel, card, redraw);
+        if (m.choices.length) choiceBars(panel, m.choices, redraw);
+      } : null;
       // the skills this game can hand out with the chosen blocks
       var allowed = SKILLS.filter(function (s) { return (m.skills[Engine.skillSet(settings.blocks)] || []).indexOf(s.id) >= 0; });
       var under = allowed.map(function (s) { return '<span role="img" aria-label="' + Lang.tr(s.name) + '">' + Art.skill(s.id, 30) + '</span>'; }).join('');
-      return { id: m.id, under: under, picture: gamePicture(m.id), label: m.name, noWord: m.alone && games.length === 1, add: add }; // a lone card needs no word
+      return { id: m.id, under: under, picture: gamePicture(m.id), label: card.way.name, noWord: card.ways.length > 1 || (m.alone && cards.length === 1), add: add }; // the switch says the name; a lone card needs no word
     }), now,
       // a game that only slides to the middle is not explained yet: Start does that
       function (id) { Sound.play('tick'); settings.mode = id; saveSettings(); redraw(); },

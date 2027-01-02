@@ -165,5 +165,7 @@ RowdyLang.add('es', 'Español', {
   'Website': 'Sitio web',
   'Controls': 'Controles',
   'Play again': 'Jugar otra vez',
-  'Again': 'Otra vez'
+  'Again': 'Otra vez',
+  'Rivals': 'Rivales',
+  'Together': 'Juntos'
 });

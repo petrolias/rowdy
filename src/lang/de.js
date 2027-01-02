@@ -165,5 +165,7 @@ RowdyLang.add('de', 'Deutsch', {
   'Website': 'Website',
   'Controls': 'Steuerung',
   'Play again': 'Nochmal spielen',
-  'Again': 'Nochmal'
+  'Again': 'Nochmal',
+  'Rivals': 'Gegner',
+  'Together': 'Zusammen'
 });

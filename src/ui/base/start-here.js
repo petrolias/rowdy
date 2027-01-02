@@ -27,12 +27,12 @@
     var look = Looks.mode[game.id];
     return {
       id: game.id, name: game.name, rule: look.rule, more: look.more, shortRule: look.shortRule, picture: look.picture, oldScores: look.oldScores || {},
-      stars: game.stars, mechanics: game.mechanics, skills: game.skills,
+      stars: game.stars, team: game.team, variantOf: game.variantOf, mechanics: game.mechanics, skills: game.skills,
       choices: game.choices.map(function (c) {
         var by = Looks.mechanic[c.mechanic];
         return { key: c.key, pick: c.pick, first: c.first, label: by.choices[c.key], sign: by.signs[c.key], unit: (by.units || {})[c.key] || '', track: (by.track || []).indexOf(c.key) >= 0 };
       }),
-      alone: game.players[1] === 1,      // one person, no rival
+      alone: game.players[0] === 1 && !game.board, // one person can play it, with no rival
       rivals: game.players[0] > 1,       // only against somebody
       together: game.board               // everybody shares one window
     };

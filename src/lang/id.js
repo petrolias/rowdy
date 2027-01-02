@@ -165,5 +165,7 @@ RowdyLang.add('id', 'Indonesia', {
   'Website': 'Situs web',
   'Controls': 'Kontrol',
   'Play again': 'Main lagi',
-  'Again': 'Lagi'
+  'Again': 'Lagi',
+  'Rivals': 'Lawan',
+  'Together': 'Bersama'
 });

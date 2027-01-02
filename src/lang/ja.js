@@ -165,5 +165,7 @@ RowdyLang.add('ja', '日本語', {
   'Website': 'ウェブサイト',
   'Controls': 'そうさ',
   'Play again': 'もう一度遊ぶ',
-  'Again': 'もう一度'
+  'Again': 'もう一度',
+  'Rivals': '対戦',
+  'Together': 'いっしょ'
 });

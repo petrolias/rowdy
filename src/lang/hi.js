@@ -165,5 +165,7 @@ RowdyLang.add('hi', 'हिन्दी', {
   'Website': 'वेबसाइट',
   'Controls': 'कंट्रोल',
   'Play again': 'फिर से खेलें',
-  'Again': 'फिर से'
+  'Again': 'फिर से',
+  'Rivals': 'मुकाबला',
+  'Together': 'साथ में'
 });

@@ -165,5 +165,7 @@ RowdyLang.add('zh-Hant', '繁體中文', {
   'Website': '網站',
   'Controls': '操作',
   'Play again': '再玩一次',
-  'Again': '再來'
+  'Again': '再來',
+  'Rivals': '對戰',
+  'Together': '合作'
 });

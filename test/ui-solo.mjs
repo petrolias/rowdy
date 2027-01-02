@@ -16,10 +16,13 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   await setKind(page, touch ? 'touch' : 'keys', 'evaluate');
   await midWay(page, '#wayCpu'); await hit('#wayCpu');
   ok(await page.locator('.cpu-tag').count() === 1, tag + ' computer seat');
-  ok(await page.locator('[data-cpu]').count() === 4 && await page.locator('input[name=easy]').count() === 1, tag + ' levels for the computer, easy only for you');
+  ok(await page.locator('input[name=easy]').count() === 1, tag + ' easy only for you');
+  await hit('#next');
+  ok(await page.locator('[data-cpu]').count() === 4, tag + ' levels for the computer with the places');
   await page.locator('[data-cpu=hard]').evaluate(e => e.click());
   ok((await st(page)).settings.cpu === 'hard' && await page.evaluate(() => JSON.stringify(localStorage).includes('hard')), tag + ' level kept');
   if (shots) await page.screenshot({ path: `${shots}/setup-${tag}.png`, fullPage: false });
+  await hit('#back');
   await hit('#back');
   const cards = async () => { await toCards(page, { blocks: 'bricks' }); };
   await page.evaluate(() => window.__rowdy.manual(true));

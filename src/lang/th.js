@@ -165,5 +165,7 @@ RowdyLang.add('th', 'ไทย', {
   'Website': 'เว็บไซต์',
   'Controls': 'การควบคุม',
   'Play again': 'เล่นอีกครั้ง',
-  'Again': 'อีกครั้ง'
+  'Again': 'อีกครั้ง',
+  'Rivals': 'แข่งกัน',
+  'Together': 'ด้วยกัน'
 });

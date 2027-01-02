@@ -165,5 +165,7 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Website': 'Ιστοσελίδα',
   'Controls': 'Χειρισμός',
   'Play again': 'Παίξε ξανά',
-  'Again': 'Ξανά'
+  'Again': 'Ξανά',
+  'Rivals': 'Αντίπαλοι',
+  'Together': 'Μαζί'
 });

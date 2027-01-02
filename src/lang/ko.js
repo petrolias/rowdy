@@ -165,5 +165,7 @@ RowdyLang.add('ko', '한국어', {
   'Website': '웹사이트',
   'Controls': '조작',
   'Play again': '다시 하기',
-  'Again': '다시'
+  'Again': '다시',
+  'Rivals': '대결',
+  'Together': '함께'
 });

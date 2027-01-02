@@ -165,5 +165,7 @@ RowdyLang.add('ru', 'Русский', {
   'Website': 'Сайт',
   'Controls': 'Управление',
   'Play again': 'Играть снова',
-  'Again': 'Заново'
+  'Again': 'Заново',
+  'Rivals': 'Соперники',
+  'Together': 'Вместе'
 });

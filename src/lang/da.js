@@ -165,5 +165,7 @@ RowdyLang.add('da', 'Dansk', {
   'Website': 'Hjemmeside',
   'Controls': 'Styring',
   'Play again': 'Spil igen',
-  'Again': 'Igen'
+  'Again': 'Igen',
+  'Rivals': 'Modstandere',
+  'Together': 'Sammen'
 });

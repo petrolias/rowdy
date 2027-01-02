@@ -165,5 +165,7 @@ RowdyLang.add('ar', 'العربية', {
   'Website': 'الموقع',
   'Controls': 'التحكم',
   'Play again': 'العب مجددًا',
-  'Again': 'مرة أخرى'
+  'Again': 'مرة أخرى',
+  'Rivals': 'منافسون',
+  'Together': 'معًا'
 });

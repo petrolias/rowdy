@@ -165,5 +165,7 @@ RowdyLang.add('nl', 'Nederlands', {
   'Website': 'Website',
   'Controls': 'Besturing',
   'Play again': 'Nog eens spelen',
-  'Again': 'Opnieuw'
+  'Again': 'Opnieuw',
+  'Rivals': 'Tegen',
+  'Together': 'Samen'
 });

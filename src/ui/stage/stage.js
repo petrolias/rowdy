@@ -155,6 +155,7 @@
     ariaLabel(mod.canvas, together() ? windowName(s.mode) : who(p) + '’s board');
     mod.board = Art.createBoard(mod.canvas, together() ? session.cols : COLS);
     atMechanics(s.mode, 'inWindow', mod);
+    el('div', 'gametag', mod.win, gameOf(s.mode).name); // which game this is, for as long as it is played
     mod.count = el('div', 'count', mod.win);
     mod.count.hidden = true;
     if (!together()) buildWaiting(mod);
@@ -251,7 +252,7 @@
     for (var i = 0; i < s.players; i++) { session.wins.push(0); session.scores.push(0); session.ready.push(false); }
     show($('setup'), false);
     show($('stage'), true);
-    $('stage').className = 'kind-' + s.kind + ' mode-' + s.mode + (gameOf(s.mode).alone ? ' alone' : '');
+    $('stage').className = 'kind-' + s.kind + ' mode-' + s.mode + (s.players === 1 && !s.solo && !together() ? ' alone' : '');
     $('backdrop').removeAttribute('data-place');
     applyLook();
     buildBar();

@@ -165,5 +165,7 @@ RowdyLang.add('sv', 'Svenska', {
   'Website': 'Webbplats',
   'Controls': 'Styrning',
   'Play again': 'Spela igen',
-  'Again': 'Igen'
+  'Again': 'Igen',
+  'Rivals': 'Motståndare',
+  'Together': 'Tillsammans'
 });

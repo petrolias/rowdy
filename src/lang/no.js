@@ -165,5 +165,7 @@ RowdyLang.add('no', 'Norsk', {
   'Website': 'Nettside',
   'Controls': 'Styring',
   'Play again': 'Spill igjen',
-  'Again': 'Igjen'
+  'Again': 'Igjen',
+  'Rivals': 'Motstandere',
+  'Together': 'Sammen'
 });

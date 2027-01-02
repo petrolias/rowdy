@@ -165,5 +165,7 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Website': 'Trang web',
   'Controls': 'Điều khiển',
   'Play again': 'Chơi lại nhé',
-  'Again': 'Chơi lại'
+  'Again': 'Chơi lại',
+  'Rivals': 'Đối thủ',
+  'Together': 'Cùng nhau'
 });

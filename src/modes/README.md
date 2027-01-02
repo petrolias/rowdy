@@ -17,7 +17,7 @@ The game types. One folder each; the folder name is the id. What a game type is 
 | `more` | a second sentence |
 | `oldScores` | where older versions kept its scores: `{ list }` or `{ players }` |
 
-The screens never name a game type. They ask what it is: one player only (`players` ends at 1), only against somebody (starts above 1), or one shared window (a mechanic with `board`). The menus keep the order of `gameTypes`.
+The screens never name a game type. They ask what it is: whether one person can play it alone (`players` starts at 1, no shared window), only against somebody (starts above 1), or one shared window (a mechanic with `board`). The menus keep the order of `gameTypes`.
 
 ## Add, remove
 Copy the nearest folder and add an entry to `gameTypes`. To remove one, delete both. Its card appears by itself; its place among the cards is `order` in [cards.json](../ui/cards/README.md).
