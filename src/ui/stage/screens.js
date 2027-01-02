@@ -79,7 +79,8 @@
     if (m.shared || gameOf(m.mode).alone) { // nobody to beat: a score and the best one
       var reached = (m.shared ? m.score : m.players[0].score) || 0;
       var people = peopleOf(session.settings), key = scoreKey(m.mode, people);
-      session.top = recordScore(m.mode, people, m.shared ? { score: reached } : { score: reached, level: m.level + 1, who: session.settings.cast[0] });
+      var team = session.settings.cast.slice(0, people); // who played it, shown with the best scores
+      session.top = recordScore(m.mode, people, { score: reached, level: m.level + 1, who: m.shared ? team : team[0] });
       if (reached > session.best) { session.best = reached; writeBest(key, reached); }
       ui.matchEndAt = ui.wall;
       setScreen('matchEnd');
@@ -94,7 +95,8 @@
     // one game is one run: a draw ends it too, unless several rounds are played
     var champion = session.settings.rounds === 1 || (m.winner !== null && session.wins[m.winner] >= session.settings.rounds);
     if (champion) {
-      session.top = recordScore(session.settings.mode, m.players.length, { score: top });
+      var best = session.settings.solo ? 0 : session.scores.indexOf(top);
+      session.top = recordScore(session.settings.mode, m.players.length, { score: top, who: session.settings.cast[best] });
       tellModules('finished');
     }
     if (top > session.best) { session.best = top; writeBest(session.settings.mode, top); }
@@ -225,7 +227,18 @@
       // face to face: keep it short, so both players can read their own shutter above and below it
       panel.className = 'card match' + (w === null ? '' : ' p' + w) + (layout && layout.seating === 'face' ? ' faceoff' : '');
       var top = session.top || { list: [], at: -1 };
-      var newBest = function () { if (top.at >= 0) el('p', 'newbest', panel, 'New best!'); };
+      // a game that entered the list gets its prize, and confetti the first time it is seen
+      var newBest = function () {
+        if (top.at < 0) return;
+        var line = el('p', 'newbest', panel);
+        var cup = svg(line, prize(top.at + 1));
+        cup.classList.add('prize');
+        el('span', '', line, 'New best!');
+        if (top.cheered || calm()) return;
+        top.cheered = true;
+        RowdyFx.get('confetti').rain(top.at === 0 ? 140 : 60);
+        window.requestAnimationFrame(function () { if (cup.isConnected) RowdyFx.get('popIn').start(cup); });
+      };
       if (gameOf(m.mode).alone) {
         title = el('h2', 'big', panel, 'Score ' + points(m.players[0].score));
         newBest();
