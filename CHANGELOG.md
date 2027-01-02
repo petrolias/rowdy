@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.58.0
+- The three album books stand one under the other, with big names, a bar and a big count. Their covers show the earth with a plane, a pet and two friends of the game. On Home the little stickers on the album card change every few seconds. Boomerang has a new icon: a boomerang inside a returning arrow.
+
 ## 4.57.1
 - On a phone the street with the windows fills the width of the screen, with a small gap on each side. The title has no extra space above it.
 - The yellow "Play again" card is a little bigger.
