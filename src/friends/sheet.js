@@ -41,7 +41,7 @@
   }
 
   function heard(m) {
-    if (m.t === 'rooms') { net.list = m.list; if (net.view === 'join') drawFriends(); }
+    if (m.t === 'rooms') { net.list = m.list; net.listed = true; if (net.view === 'join') drawFriends(); }
     else if (m.t === 'room') { net.seat = m.seat; net.code = m.code; net.view = m.seat ? 'wait' : 'host'; net.note = ''; drawFriends(); }
     else if (m.t === 'peers') { net.seats = m.seats; if (net.playing) seatsChanged(); else drawFriends(); }
     else if (m.t === 'no') {
@@ -141,6 +141,9 @@
       way('Start a game', 'host', startArt(), function () { net.view = 'calling'; connect(hello_('host')); drawFriends(); });
       way('Join a game', 'join', joinArt(), function () { net.view = 'join'; net.note = ''; connect(hello_('look')); drawFriends(); });
       homeCode(card);
+    } else if (net.view === 'calling') {
+      var wait = el('div', 'wait-code', card);
+      for (var w = 0; w < 3; w++) el('i', 'wait-shape', wait);
     } else if (net.view === 'host') {
       el('p', '', card, 'Your friends tap these pictures.');
       var code = codeRow(card, net.code);
@@ -171,6 +174,7 @@
       el('p', '', card, 'Wait for the start.');
     } else if (net.view === 'join') {
       if (!net.list.length) el('p', '', card, 'Looking for games…');
+      if (!net.listed) el('div', 'wait-shape wait-room', card); // no answer yet
       net.list.forEach(function (room) {
         var b = button('btn wide room', card);
         b.setAttribute('data-room', room.code);

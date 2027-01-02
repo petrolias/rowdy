@@ -1,0 +1,23 @@
+/* Empty shapes that fade out and back while something is on its way: Home before the script runs, Link Play before the server answers. */
+.wait-shape { display: block; flex: none; background: rgba(255,255,255,.45); border-radius: 14px; animation: wait-fade 1.4s ease-in-out infinite; }
+@keyframes wait-fade { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .wait-shape { animation: none; } }
+
+/* Home: the title is already in the page; all that the script fills stays away until it takes #loading out */
+#loading ~ * { display: none; }
+#loading { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+#loading > div { display: flex; justify-content: center; align-items: center; gap: 2px; align-self: stretch; }
+#loading .street { align-self: center; width: 100%; max-width: 720px; height: min(40vw, 30vh, 300px); border-radius: 8px; }
+#loading .side { width: 84px; height: 100px; }
+#loading .middle { width: 186px; height: 132px; border-radius: 18px; }
+#loading .pair { gap: 10px; }
+#loading .pair > i { width: min(178px, 45%); height: min(138px, 17vh); }
+#loading .bar { gap: 12px; }
+#loading .bar > i { width: 54px; height: 48px; border-radius: 12px; }
+#loading .bar > i:first-child { width: 128px; }
+
+/* Link Play: three faces for the code, a row for a game */
+.wait-code { display: flex; justify-content: center; gap: 10px; margin: 14px 0; }
+.wait-code > i { width: 64px; height: 64px; }
+.wait-room { height: 64px; margin-top: 10px; }
+.card .wait-shape { background: rgba(14,59,50,.12); } /* white would not show on a white card */

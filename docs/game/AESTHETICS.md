@@ -28,6 +28,8 @@ Where the X, back and next are, and how choices look: [CARDS](CARDS.md).
 
 **On the stage** the theme must stay recognisable in every layout: names and scores stand directly on it, each letter with a thin hard edge and no panel behind. Yellow behind a word means "something just happened" and goes away.
 
+**While something is on its way** (the app opening, Link Play waiting for the server), empty flat shapes stand where things will be and fade out and back: no gradient, no passing light. One style for all, `src/styles/14-loading.css`.
+
 ## The title
 On Home, "Rowdy Bricks" is written one letter to a tilted brick, in flat colours, with Yiayia sitting on the last one.
 Under the title stands the street with its windows, as big as the room allows; it is always there, and everything else gets smaller for it. Its windows shut and open by themselves, one at a time, on different characters.

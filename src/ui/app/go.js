@@ -3,6 +3,8 @@
   /* ================= start ================= */
 
   function start(data) {
+    var waiting = $('loading'); // the empty shapes of Home: gone before anything is measured
+    if (waiting) waiting.remove();
     loadSettings();
     ownFromAddress();
     if (!chosen.kind) {
