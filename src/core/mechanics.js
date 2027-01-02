@@ -36,6 +36,7 @@
       player.piece = null;
       player.clearRows = [];
       player.solidOwed = 0;
+      delete player.ceilingOwed;
       player.state = 'out';
       player.timer = 0;
     };

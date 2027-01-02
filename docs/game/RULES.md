@@ -78,7 +78,7 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 - The pile reaches the ceiling: you are out. The last one in the window wins (in Race the points decide, see above). The end screen says **"Winner: <name>"**. If the last ones go out together, the one with the most rows wins; if that is a draw, nobody wins.
 - The end screen keeps the score of that game, with a button to play again and a button to go Home. Playing again starts the score from zero.
 - **Easy** is a kindness per player: slower pieces, a shadow that shows where the piece will land, and only half of the junk sent at them arrives (rounded up). It is one more exception to the rule above.
-- After a while the floor rises for everybody, so a round ends in about two to three minutes (Race has its own time and no rising floor).
+- After a while the window gets tighter, so a round ends in about two to three minutes (Race has its own time and neither). In **Battle** the ceiling comes down, one row at a time, and does not go up again: a pile that it reaches is out. In the other games the floor rises.
 
 ### Score and best scores
 - The score is on screen during play in every game. It flashes yellow when points are won. The points are in `common.score` of `balance.json`.

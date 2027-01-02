@@ -113,14 +113,14 @@ export function watcher() {
         if (e.type === 'useSkill') got.add('use ' + e.id);
         else if (e.type === 'boomerang') got.add(e.id === 'potato' ? 'boomerang potato' : 'boomerang skill');
         else if (e.type === 'matchEnd') got.add(e.winner === null ? 'tie' : 'win');
-        else if (e.type === 'boom' || e.type === 'squeezeStart') got.add(e.type);
+        else if (e.type === 'boom' || e.type === 'squeezeStart' || e.type === 'ceilingStart') got.add(e.type);
       }
     }
   };
 }
 // only the skills the games hand out; rush, press and boomerang are in no game now (skills.test.mjs still tries them)
 export const WANTED = ['use bomb', 'use cloud', 'use clock', 'boom',
-  'squeezeStart', 'unhook', 'fullPocket', 'win'];
+  'squeezeStart', 'ceilingStart', 'unhook', 'fullPocket', 'win'];
 
 // Replays one stored case. `bot` is true when the computer played it: then it must press the same again.
 export function replay(c) {

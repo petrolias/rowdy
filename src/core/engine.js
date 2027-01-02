@@ -232,6 +232,7 @@
         var risen = player.solidOwed;
         addSolidRows(player, events);
         if (lock.lowest - risen < HIDDEN) K.overflow(player); // the whole piece ended up above the window
+        lowerCeiling(player, events);
         if (!player.motion.doomed) K.dropJunk(match, player, events);
       });
     }
@@ -243,6 +244,17 @@
         for (var x = 0; x < W; x++) row.push(K.SOLID);
         if (K.insertRow(player, H, row, player.stats)) K.overflow(player);
         events.push({ type: 'squeezeRow', p: player.id });
+      }
+    }
+
+    // The rows of ceiling that are due. A pile that it reaches puts the player out.
+    function lowerCeiling(player, events) {
+      while (player.ceilingOwed > 0) {
+        player.ceilingOwed--;
+        player.ceiling = (player.ceiling || 0) + 1;
+        player.boardRev++;
+        if (K.topRow(player) < HIDDEN + player.ceiling) K.overflow(player);
+        events.push({ type: 'ceilingRow', p: player.id });
       }
     }
 
@@ -258,6 +270,7 @@
           player.clearRows = [];
           player.state = 'wait';
           addSolidRows(player, events);
+          lowerCeiling(player, events);
           if (m.doomed) return;
         }
         K.spawn(match, player, events);
