@@ -2,14 +2,16 @@
 (function () {
   'use strict';
   var INK = 'style="stroke:var(--bottle)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+  // the earth, and a plane that has flown round half of it
   var globe = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +
-    '<circle cx="34" cy="38" r="30" fill="#9FC4E8" ' + INK + '/>' +
-    '<path d="M12 22q12-6 20 4t-8 14q-10 2-6 16M52 14q-10 8 0 14t12 6" fill="none" ' + INK + '/>' +
-    '<path d="M54 18l9-2 11-11q5-2 3 3l-9 13 1 11-5 3-5-10-8 3-3-4z" fill="#FF9D86" ' + INK + '/></svg>';
+    '<circle cx="36" cy="44" r="27" fill="#6EC1F2" ' + INK + '/>' +
+    '<path d="M16 28q9-8 18-4t2 9q-9 2-8 9t-8 6q-8-8-4-20zM43 46q11-5 16 1-2 14-14 20-5-5-2-10t0-11z" fill="#6FD08C" ' + INK + '/>' +
+    '<path d="M6 62Q2 14 52 10" fill="none" style="stroke:var(--bottle)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7"/>' +
+    '<path transform="translate(62 17) rotate(62) scale(.82)" d="M0-18q4 0 4 7v6l15 10v5l-15-5v9l5 4v4L0 20l-9 2v-4l5-4V5l-15 5V5L-4-5v-6q0-7 4-7z" fill="#FF9D86" ' + INK + '/></svg>';
   function who(item, n) { return item ? '<i class="who who' + n + '">' + item.art() + '</i>' : ''; }
   // a cover shows characters of the game: it is handed the book's own stickers and one friend, and names none itself
   var covers = {
-    passport: function (items, friend) { return globe + who(friend, 0); },
+    passport: function () { return globe; },
     paw: function (items) { return who(items[0], 1); },
     faces: function (items) { return who(items[0], 2) + who(items[1], 3); }
   };

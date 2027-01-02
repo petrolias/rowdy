@@ -10,7 +10,6 @@
 .album .book .cover > svg { display: block; width: 100%; height: 100%; }
 .album .book .cover .who { position: absolute; }
 .album .book .cover .who > svg { display: block; width: 100%; height: 100%; }
-.album .book .cover .who0 { right: -8%; bottom: -8%; width: 72%; height: 72%; }
 .album .book .cover .who1 { inset: 0; }
 .album .book .cover .who2 { left: -10%; bottom: 0; width: 76%; height: 90%; }
 .album .book .cover .who3 { right: -10%; bottom: -6%; width: 76%; height: 90%; }
