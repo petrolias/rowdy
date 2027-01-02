@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.62.1
+- Nothing. Two other looks of cards and buttons can be tried with `?demoCardsRelief=true` or `?demoCardsRetro=true` in the address.
+
 ## 4.62.0
 - The card of a sticker is made for little children. A ring fills up with the next frame in the middle, and beside it the games played and the games needed are written in big playful digits. The sentence "Games left ..." and the count of the book are gone from the card. The card opened from a book has no Close button: a tap beside it closes it.
 

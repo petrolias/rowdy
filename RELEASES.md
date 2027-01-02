@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.62.1 | 2027-01-02 10:54 | v4.62.1 | #362 Try two other looks for cards and buttons, behind demo flags |
 | 4.62.0 | 2027-01-02 10:43 | v4.62.0 | #359 feat: a ring and playful numbers on the card of a sticker |
 | 4.61.0 | 2027-01-02 10:38 | v4.61.0 | #358 feat: show fading shapes while the app loads and while Link Play waits |
 | 4.60.1 | 2027-01-02 10:29 | v4.60.1 | #354 fix: on phones the street takes almost the whole width |
