@@ -255,6 +255,8 @@
     var grid = host.el('ul', 'stickers' + (b.look ? ' ' + b.look : ''), sheet);
     items.forEach(function (i) { sticker(host, grid, b, i, state.have[b.id].indexOf(i.id) >= 0, fresh.indexOf(i.id) >= 0, state.games[b.id][i.id] || 0); });
     sheet.scrollTop = 0;
+    // a book listed A to Z gets the letters beside it, as the countries of "Where?" do
+    if (b.byName) host.letterBar(sheet, grid.children, items.map(function (i) { return i.name; }));
     x.focus({ preventScroll: true });
   }
 

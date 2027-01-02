@@ -83,6 +83,7 @@ There are no other skills, no cherries, no umbrellas, no extra lives in a piece.
 ### Sticker album
 The album is part of the game. It is a card on Home, shaped like a book, with a few stickers that change every few seconds (won ones in colour, shadows of the others) and how many were found.
 - **Three books:** the **Passport** (a stamp for every country place), **Pets** (the pet of every other place) and **Friends** (the characters). The album and each book say how many were found out of all.
+- **Finding one:** the Passport is listed A to Z by the name the player reads, with the letters down the side, as the countries of "Where?" are: a letter jumps to its place.
 - **Winning:** a finished game, won or lost, alone or together, counts one game for its place and for each person's character. 5 games win the sticker. A game type or a place may ask more of a game before it counts.
 - **Frames:** playing on gives a won sticker a frame: gold at 15 games, many-coloured at 30, gold with colours and twinkling stars at 50. The highest one is worn.
 - **What is next:** the cards and the books show how many games are still needed, and for what. The card of one sticker shows it without words: a ring that fills, the next frame in it, and the games counted out of the games needed. After a game a card says so on the first game of a sticker and when the next step is 2 games away or less.

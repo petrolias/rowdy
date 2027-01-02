@@ -21,6 +21,10 @@
       sound: function (what) { Sound.play(what); },
       fx: function (id) { return window.RowdyFx.get(id); },
       compare: function (a, b) { return Lang.tr(a).localeCompare(Lang.tr(b), Lang.current()); },
+      // the letter bar of "Where?" beside a sheet's card; items: its nodes, in the order of names (A to Z as read)
+      letterBar: function (card, items, names) {
+        letterBar(card, card, names.map(function (n) { return Lang.tr(n); }), items, card.parentNode, card.querySelector(':scope > .sheet-head'));
+      },
       sheet: function (opener) { openSheet({ type: name, opener: opener }); return $('sheetCard'); },
       closeSheet: closeSheet,
       over: function () { return $('sheet'); },
