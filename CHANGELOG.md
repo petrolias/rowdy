@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.66.0
+- Six new friends, 30 in all: Kaltsina (a caterpillar of bricks) and Pik Pok (two dice) are brick shaped and open from the start. Pikilo (a chameleon), Tokso (a rainbow), Sbouro (a hamster) and Fotis (a firefly firefighter) open with stars.
+
 ## 4.65.1
 - The hop of the chosen character and theme is smooth: no jump at the start and no stops on the way.
 
