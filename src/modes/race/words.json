@@ -1,180 +1,180 @@
 {
  "ar": {
-  "Race": "سباق",
+  "Quick match": "مباراة سريعة",
   "Make the most points before the time runs out.": "اجمع أكثر النقاط قبل انتهاء الوقت.",
   "Reach the finish level and the race ends. The most points win.": "من يبلغ مستوى النهاية ينهي السباق. الفوز لأكثر النقاط.",
   "The most points win the race.": "الفوز في السباق لأكثر النقاط."
  },
  "bg": {
-  "Race": "Надпревара",
+  "Quick match": "Бърз мач",
   "Make the most points before the time runs out.": "Събери най-много точки, преди да изтече времето.",
   "Reach the finish level and the race ends. The most points win.": "Стигне ли някой крайното ниво, надпреварата свършва. Печелят най-многото точки.",
   "The most points win the race.": "Най-многото точки печелят надпреварата."
  },
  "cs": {
-  "Race": "Závod",
+  "Quick match": "Rychlý zápas",
   "Make the most points before the time runs out.": "Získej co nejvíc bodů, než vyprší čas.",
   "Reach the finish level and the race ends. The most points win.": "Kdo dosáhne cílové úrovně, ukončí závod. Vyhrává nejvíc bodů.",
   "The most points win the race.": "Závod vyhrává nejvíc bodů."
  },
  "da": {
-  "Race": "Kapløb",
+  "Quick match": "Hurtig kamp",
   "Make the most points before the time runs out.": "Få flest point, før tiden løber ud.",
   "Reach the finish level and the race ends. The most points win.": "Når nogen når målniveauet, slutter kapløbet. Flest point vinder.",
   "The most points win the race.": "Flest point vinder kapløbet."
  },
  "de": {
-  "Race": "Wettrennen",
+  "Quick match": "Schnelles Spiel",
   "Make the most points before the time runs out.": "Hol die meisten Punkte, bevor die Zeit abläuft.",
   "Reach the finish level and the race ends. The most points win.": "Wer das Ziel-Level erreicht, beendet das Rennen. Die meisten Punkte gewinnen.",
   "The most points win the race.": "Die meisten Punkte gewinnen das Rennen."
  },
  "el": {
-  "Race": "Αγώνας",
+  "Quick match": "Γρήγορος αγώνας",
   "Make the most points before the time runs out.": "Μάζεψε τους περισσότερους πόντους πριν τελειώσει ο χρόνος.",
   "Reach the finish level and the race ends. The most points win.": "Όποιος φτάσει στο level τερματισμού τελειώνει τον αγώνα. Κερδίζουν οι περισσότεροι πόντοι.",
   "The most points win the race.": "Οι περισσότεροι πόντοι κερδίζουν τον αγώνα."
  },
  "es": {
-  "Race": "Carrera",
+  "Quick match": "Partida rápida",
   "Make the most points before the time runs out.": "Consigue más puntos antes de que se acabe el tiempo.",
   "Reach the finish level and the race ends. The most points win.": "Quien llegue al nivel de meta termina la carrera. Ganan más puntos.",
   "The most points win the race.": "Quien tenga más puntos gana la carrera."
  },
  "fi": {
-  "Race": "Kisa",
+  "Quick match": "Pikapeli",
   "Make the most points before the time runs out.": "Kerää eniten pisteitä ennen kuin aika loppuu.",
   "Reach the finish level and the race ends. The most points win.": "Kun joku pääsee maalitasolle, kisa päättyy. Eniten pisteitä voittaa.",
   "The most points win the race.": "Eniten pisteitä voittaa kisan."
  },
  "fr": {
-  "Race": "Course",
+  "Quick match": "Partie rapide",
   "Make the most points before the time runs out.": "Marque le plus de points avant la fin du temps.",
   "Reach the finish level and the race ends. The most points win.": "Dès qu’un joueur atteint le niveau d’arrivée, la course s’arrête. Le plus de points gagne.",
   "The most points win the race.": "Le plus de points gagne la course."
  },
  "he": {
-  "Race": "מרוץ",
+  "Quick match": "משחק מהיר",
   "Make the most points before the time runs out.": "צברו הכי הרבה נקודות לפני שהזמן נגמר.",
   "Reach the finish level and the race ends. The most points win.": "מי שמגיע לשלב הסיום מסיים את המרוץ. הכי הרבה נקודות מנצחות.",
   "The most points win the race.": "הכי הרבה נקודות מנצחות במרוץ."
  },
  "hi": {
-  "Race": "दौड़",
+  "Quick match": "झटपट मैच",
   "Make the most points before the time runs out.": "समय खत्म होने से पहले सबसे ज़्यादा अंक बनाओ।",
   "Reach the finish level and the race ends. The most points win.": "कोई आखिरी लेवल पर पहुँचे तो दौड़ खत्म। सबसे ज़्यादा अंक जीतते हैं।",
   "The most points win the race.": "सबसे ज़्यादा अंक दौड़ जीतते हैं।"
  },
  "hu": {
-  "Race": "Verseny",
+  "Quick match": "Gyors meccs",
   "Make the most points before the time runs out.": "Szerezd a legtöbb pontot, mielőtt lejár az idő.",
   "Reach the finish level and the race ends. The most points win.": "Ha valaki eléri a célszintet, a verseny véget ér. A legtöbb pont nyer.",
   "The most points win the race.": "A legtöbb pont nyeri a versenyt."
  },
  "id": {
-  "Race": "Balapan",
+  "Quick match": "Main cepat",
   "Make the most points before the time runs out.": "Kumpulkan poin terbanyak sebelum waktu habis.",
   "Reach the finish level and the race ends. The most points win.": "Jika ada yang mencapai level finis, balapan selesai. Poin terbanyak menang.",
   "The most points win the race.": "Poin terbanyak memenangkan balapan."
  },
  "it": {
-  "Race": "Gara",
+  "Quick match": "Partita veloce",
   "Make the most points before the time runs out.": "Fai più punti prima che scada il tempo.",
   "Reach the finish level and the race ends. The most points win.": "Chi arriva al livello del traguardo chiude la gara. Vincono più punti.",
   "The most points win the race.": "Chi ha più punti vince la gara."
  },
  "ja": {
-  "Race": "レース",
+  "Quick match": "クイックマッチ",
   "Make the most points before the time runs out.": "時間切れまでにいちばん多く点を取ろう。",
   "Reach the finish level and the race ends. The most points win.": "だれかがゴールレベルに着いたらレース終了。点がいちばん多い人の勝ち。",
   "The most points win the race.": "点がいちばん多い人がレースの勝ち。"
  },
  "ko": {
-  "Race": "레이스",
+  "Quick match": "빠른 대전",
   "Make the most points before the time runs out.": "시간이 끝나기 전에 가장 많은 점수를 얻으세요.",
   "Reach the finish level and the race ends. The most points win.": "누군가 결승 레벨에 도달하면 레이스가 끝나요. 점수가 가장 높으면 승리.",
   "The most points win the race.": "점수가 가장 높은 사람이 레이스에서 이겨요."
  },
  "nl": {
-  "Race": "Race",
+  "Quick match": "Snel potje",
   "Make the most points before the time runs out.": "Haal de meeste punten voordat de tijd om is.",
   "Reach the finish level and the race ends. The most points win.": "Wie het finishlevel haalt, beëindigt de race. De meeste punten winnen.",
   "The most points win the race.": "De meeste punten winnen de race."
  },
  "no": {
-  "Race": "Kappløp",
+  "Quick match": "Rask kamp",
   "Make the most points before the time runs out.": "Få flest poeng før tiden går ut.",
   "Reach the finish level and the race ends. The most points win.": "Når noen når målnivået, slutter kappløpet. Flest poeng vinner.",
   "The most points win the race.": "Flest poeng vinner kappløpet."
  },
  "pl": {
-  "Race": "Wyścig",
+  "Quick match": "Szybki mecz",
   "Make the most points before the time runs out.": "Zdobądź najwięcej punktów, zanim skończy się czas.",
   "Reach the finish level and the race ends. The most points win.": "Kto dojdzie do poziomu mety, kończy wyścig. Wygrywa najwięcej punktów.",
   "The most points win the race.": "Najwięcej punktów wygrywa wyścig."
  },
  "pt": {
-  "Race": "Corrida",
+  "Quick match": "Partida rápida",
   "Make the most points before the time runs out.": "Faça mais pontos antes de o tempo acabar.",
   "Reach the finish level and the race ends. The most points win.": "Quem chegar ao nível da meta termina a corrida. Vencem mais pontos.",
   "The most points win the race.": "Quem tiver mais pontos vence a corrida."
  },
  "ro": {
-  "Race": "Cursă",
+  "Quick match": "Meci rapid",
   "Make the most points before the time runs out.": "Fă cele mai multe puncte până expiră timpul.",
   "Reach the finish level and the race ends. The most points win.": "Cine ajunge la nivelul de sosire încheie cursa. Cele mai multe puncte câștigă.",
   "The most points win the race.": "Cele mai multe puncte câștigă cursa."
  },
  "ru": {
-  "Race": "Гонка",
+  "Quick match": "Быстрый матч",
   "Make the most points before the time runs out.": "Набери больше всех очков, пока не вышло время.",
   "Reach the finish level and the race ends. The most points win.": "Кто дойдёт до финишного уровня, заканчивает гонку. Побеждает больше всех очков.",
   "The most points win the race.": "Больше всех очков — победа в гонке."
  },
  "sr": {
-  "Race": "Трка",
+  "Quick match": "Брзи меч",
   "Make the most points before the time runs out.": "Освоји највише поена пре него што истекне време.",
   "Reach the finish level and the race ends. The most points win.": "Ко стигне до циљног нивоа, завршава трку. Највише поена побеђује.",
   "The most points win the race.": "Највише поена побеђује у трци."
  },
  "sv": {
-  "Race": "Kapplöpning",
+  "Quick match": "Snabbmatch",
   "Make the most points before the time runs out.": "Få mest poäng innan tiden tar slut.",
   "Reach the finish level and the race ends. The most points win.": "När någon når målnivån slutar loppet. Flest poäng vinner.",
   "The most points win the race.": "Flest poäng vinner loppet."
  },
  "th": {
-  "Race": "แข่งความเร็ว",
+  "Quick match": "แข่งด่วน",
   "Make the most points before the time runs out.": "ทำคะแนนให้มากที่สุดก่อนหมดเวลา",
   "Reach the finish level and the race ends. The most points win.": "ใครถึงเลเวลเส้นชัย การแข่งจะจบ คะแนนมากที่สุดชนะ",
   "The most points win the race.": "คะแนนมากที่สุดชนะการแข่ง"
  },
  "tr": {
-  "Race": "Yarış",
+  "Quick match": "Hızlı maç",
   "Make the most points before the time runs out.": "Süre bitmeden en çok puanı topla.",
   "Reach the finish level and the race ends. The most points win.": "Biri bitiş seviyesine ulaşınca yarış biter. En çok puan kazanır.",
   "The most points win the race.": "Yarışı en çok puan kazanır."
  },
  "uk": {
-  "Race": "Перегони",
+  "Quick match": "Швидкий матч",
   "Make the most points before the time runs out.": "Набери найбільше очок, поки не вийшов час.",
   "Reach the finish level and the race ends. The most points win.": "Хто дійде до фінішного рівня, завершує перегони. Перемагає найбільше очок.",
   "The most points win the race.": "Найбільше очок — перемога в перегонах."
  },
  "vi": {
-  "Race": "Đua",
+  "Quick match": "Đấu nhanh",
   "Make the most points before the time runs out.": "Ghi nhiều điểm nhất trước khi hết giờ.",
   "Reach the finish level and the race ends. The most points win.": "Ai đạt cấp đích thì cuộc đua kết thúc. Nhiều điểm nhất thắng.",
   "The most points win the race.": "Nhiều điểm nhất thắng cuộc đua."
  },
  "zh": {
-  "Race": "竞速",
+  "Quick match": "快速对局",
   "Make the most points before the time runs out.": "在时间结束前拿到最多分数。",
   "Reach the finish level and the race ends. The most points win.": "有人达到终点级别，比赛就结束。分数最高者获胜。",
   "The most points win the race.": "分数最高者赢得比赛。"
  },
  "zh-Hant": {
-  "Race": "競速",
+  "Quick match": "快速對戰",
   "Make the most points before the time runs out.": "在時間結束前拿到最多分數。",
   "Reach the finish level and the race ends. The most points win.": "有人達到終點級別，比賽就結束。分數最高者獲勝。",
   "The most points win the race.": "分數最高者贏得比賽。"
