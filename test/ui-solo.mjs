@@ -23,6 +23,7 @@ for (const [w, h, touch] of [[1280, 800, false], [390, 700, true], [844, 390, tr
   ok((await st(page)).settings.cpu === 'hard' && await page.evaluate(() => JSON.stringify(localStorage).includes('hard')), tag + ' level kept');
   if (shots) await page.screenshot({ path: `${shots}/setup-${tag}.png`, fullPage: false });
   await hit('#back');
+  await page.waitForTimeout(600); // a second tap at once would count as a double click
   await hit('#back');
   const cards = async () => { await toCards(page, { blocks: 'bricks' }); };
   await page.evaluate(() => window.__rowdy.manual(true));
