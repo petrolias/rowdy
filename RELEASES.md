@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.77.0 | 2027-01-02 15:42 | v4.77.0 | #409 feat: the yoohoo is heard from two rows and up, set in balance.json |
 | 4.76.0 | 2027-01-02 15:36 | v4.76.0 | #408 feat: the pencil of an own block shows by its tick, only when chosen |
 | 4.75.0 | 2027-01-02 15:29 | v4.75.0 | #404 feat: the three dots over the cards can be tapped (#399) |
 | 4.74.1 | 2027-01-02 15:26 | v4.74.1 | #403 fix: the sparkle sticker card has nothing to scroll |

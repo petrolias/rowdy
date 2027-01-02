@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.77.0
+- The "yoohoo" is heard after 2 or more rows, not only after 3. AESTHETICS.md says this. The rows and the pause between two yoohoos are `common.yoohoo` in balance.json.
+
 ## 4.76.0
 - In the block editor, the pencil of your own block now shows next to its tick, only when the block is chosen. Tap it to change or delete the block.
 
