@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.81.0 | 2027-01-02 17:52 | v4.81.0 | #420 feat: Battle is called Falling ceiling |
 | 4.80.0 | 2027-01-02 17:08 | v4.80.0 | #418 feat: in Battle the ceiling comes down instead of the floor rising |
 | 4.79.0 | 2027-01-02 16:27 | v4.79.0 | #416 feat: Speedy and Step Up are one card, Rowdy, played as rivals or together |
 | 4.78.0 | 2027-01-02 16:07 | v4.78.0 | #415 feat: only the bomb, the cloud and the clock come in pieces |

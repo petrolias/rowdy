@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.81.0
+- The game "Battle" is now called "Falling ceiling" (in Greek: «Το ταβάνι πέφτει»), in every language.
+
 ## 4.80.0
 - In Battle the ceiling comes down after a while, one row at a time, instead of the floor rising. It does not go up again, and a pile that it reaches is out.
 - The Battle card shows the ceiling coming down.
