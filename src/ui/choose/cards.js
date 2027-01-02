@@ -3,6 +3,7 @@
   /* ================= the cards ================= */
 
   var ASK = ['Who plays?', 'Where?', 'Which game?'];
+  function question(step) { return step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]; }
 
   function renderCard() {
     var step = view.step, box = $('step');
@@ -18,14 +19,21 @@
     box.textContent = '';
     box.className = 'step' + step;
     $('cards').classList.toggle('fixedtop', step === 1 || (step === 0 && oneNoCpu())); // on Where? and with one player only the list scrolls
-    setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
+    setText($('ask'), question(step));
     $('ask').classList.toggle('sr', step === 1 || (step === 0 && oneNoCpu())); // the themes and the faces need the room
     var said = document.querySelector('.cardtop > .top-note'); // a module's note belongs to one card only
     if (said) said.remove();
     var dots = $('dots');
     dots.textContent = '';
     var cards = cardsNow();
-    RowdyParts.dots(dots, cards.length, cards.indexOf(step));
+    // a dot opens its card
+    RowdyParts.dots(dots, cards.length, cards.indexOf(step), function (i) {
+      if (cards[i] === view.step) return;
+      Sound.unlock();
+      Sound.play('ready');
+      go(cards[i]);
+    });
+    [].forEach.call(dots.children, function (b, i) { ariaLabel(b, question(cards[i])); });
     ariaLabel(dots, 'Question ' + (cards.indexOf(step) + 1) + ' of ' + cards.length);
     [whoCard, whereCard, lastCard][step](box);
     var list = box.querySelector('.places, .one-faces');
