@@ -113,7 +113,8 @@
     if (state !== 'ok') el('p', 'note strong', box, state === 'rotate' ? 'Turn the screen to fit everybody.' : 'This needs a bigger screen.').id = 'crowdNote';
     soloFaces(box);
     var foot = el('div', 'one-foot', box);
-    easyBox(foot, 0);
+    // beside Next, as a small picture: the sleepy face of the easy computer
+    easyBox(foot, 0).querySelector('span').insertAdjacentHTML('afterbegin', levelFace('easy'));
     forward(foot, 'next', 'Next', function () { go(1); });
   }
 
@@ -125,6 +126,7 @@
     input.checked = settings.easy[p];
     ariaLabel(input, 'Easy for ' + who(p));
     el('span', '', label, 'Easy');
+    return label;
   }
 
   function seatCard(parent, p) {
