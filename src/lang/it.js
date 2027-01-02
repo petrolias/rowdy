@@ -161,7 +161,6 @@ RowdyLang.add('it', 'Italiano', {
   'Link Play': 'Gioco collegato',
   'Tutorial': 'Tutorial',
   'Try it': 'Prova',
-  'How tough?': 'Quanto difficile?',
   'Website': 'Sito web',
   'Controls': 'Comandi',
   'Play again': 'Gioca ancora',

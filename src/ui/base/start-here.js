@@ -26,7 +26,7 @@
   var MODES = Engine.GAMES.map(function (game) {
     var look = Looks.mode[game.id];
     return {
-      id: game.id, name: game.name, rule: look.rule, more: look.more, shortRule: look.shortRule, picture: look.picture, oldScores: look.oldScores || {},
+      id: game.id, name: game.name, rule: look.rule, more: look.more, shortRule: look.shortRule, picture: look.picture, oldScores: look.oldScores || {}, sign: look.sign,
       stars: game.stars, team: game.team, variantOf: game.variantOf, mechanics: game.mechanics, skills: game.skills,
       choices: game.choices.map(function (c) {
         var by = Looks.mechanic[c.mechanic];

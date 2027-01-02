@@ -14,6 +14,7 @@ The game types. One folder each; the folder name is the id. What a game type is 
 | `rule` | required: the sentence of How to play |
 | `shortRule` | required: the line in the window before the start; a text, or `function (blockSet)` |
 | `picture(H)` | required: the whole scene on the cards, 160 by 96, starting with `H.street` |
+| `sign(H)` | only a way of a shared card (`variantOf`) and its first one: a small picture for its switch, drawn like `picture` |
 | `more` | a second sentence |
 | `oldScores` | where older versions kept its scores: `{ list }` or `{ players }` |
 

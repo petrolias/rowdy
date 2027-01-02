@@ -41,9 +41,29 @@
     }
     if (card.ways.length > 1) row(card.ways.map(function (way) {
       var id = card.together && way.team ? way.team : way.id;
-      return { id: id, label: way.name, mark: ['data-way', way.id], on: way === card.way, keep: function () { settings.variant[card.base] = way.id; } };
+      return { id: id, label: way.name, picture: way.sign && way.sign(), mark: ['data-way', way.id], on: way === card.way, keep: function () { settings.variant[card.base] = way.id; } };
     }));
     if (card.team) row([[card.way.id, 'Rivals', false], [card.team.id, 'Together', true]].map(function (o) {
       return { id: o[0], label: o[1], picture: versusMark(o[2]), mark: ['data-team', o[2] ? '1' : '0'], on: o[2] === card.together, keep: function () { settings.team[card.base] = o[2]; } };
     }));
+  }
+
+  // against the computer: how tough it is, as faces, on the card of every game
+  function cpuFaces(panel, card, redraw) {
+    var box = el('div', 'ways-switch cpu-switch', panel);
+    window.RowdyBot.LEVELS.forEach(function (level) {
+      var on = settings.cpu === level, b = button('btn' + (on ? '' : ' ink'), box);
+      el('span', 'vs-mark', b).innerHTML = levelFace(level);
+      ariaLabel(b, level.charAt(0).toUpperCase() + level.slice(1));
+      b.setAttribute('data-cpu', level);
+      b.setAttribute('data-at', 'cpu' + level + card.base);
+      b.setAttribute('aria-pressed', String(on));
+      b.addEventListener('click', function () {
+        Sound.unlock();
+        Sound.play('tick');
+        settings.cpu = level;
+        saveSettings();
+        redraw();
+      });
+    });
   }

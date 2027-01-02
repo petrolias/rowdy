@@ -161,7 +161,6 @@ RowdyLang.add('ja', '日本語', {
   'Link Play': 'リンクプレイ',
   'Tutorial': 'チュートリアル',
   'Try it': 'ためす',
-  'How tough?': 'つよさは？',
   'Website': 'ウェブサイト',
   'Controls': 'そうさ',
   'Play again': 'もう一度遊ぶ',

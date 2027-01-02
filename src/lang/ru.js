@@ -161,7 +161,6 @@ RowdyLang.add('ru', 'Русский', {
   'Link Play': 'Игра по сети',
   'Tutorial': 'Обучение',
   'Try it': 'Попробуй',
-  'How tough?': 'Насколько сложно?',
   'Website': 'Сайт',
   'Controls': 'Управление',
   'Play again': 'Играть снова',

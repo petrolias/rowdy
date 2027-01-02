@@ -161,7 +161,6 @@ RowdyLang.add('ro', 'Română', {
   'Link Play': 'Joc conectat',
   'Tutorial': 'Tutorial',
   'Try it': 'Încearcă',
-  'How tough?': 'Cât de greu?',
   'Website': 'Site web',
   'Controls': 'Comenzi',
   'Play again': 'Joacă din nou',

@@ -37,10 +37,6 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await pickWay(page, '#wayCpu');
   ok(await shown(page, '#cards') && await page.locator('[data-players]').count() === 0, tag + ' no count to choose against the computer');
   ok(await page.locator('[data-cpu]').count() === 0 && await page.locator('input[name=easy]').count() === 1, tag + ' no difficulty with who plays, Easy only for you');
-  await page.click('#next');
-  ok(await page.locator('[data-cpu]').count() === 4, tag + ' four faces with the places');
-  await looksRight(page, tag + ' where, against the computer');
-  await page.click('#back');
   await looksRight(page, tag + ' who');
   await page.click('#back'); await pickWay(page, '#wayParty');
   await page.click('[data-players="4"]');
@@ -126,7 +122,10 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await pickWay(page, '#wayCpu'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
   ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-team="1"]').count() === 1, 'Together against the computer');
   await choose(page, 'game', 'coop', 'click'); await page.click('#back'); await page.click('#back');
-  await page.click('#next'); await page.click('[data-cpu=hard]'); await page.click('[data-place=tour]'); await page.click('#next');
+  await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
+  const faces = page.locator('.games-carousel .pick:has(> [aria-pressed=true]) [data-cpu]');
+  ok(await faces.count() === 4, 'four faces on the card of the game');
+  await faces.nth(2).click();
   ok(await page.locator('[data-game=coop]').getAttribute('aria-pressed') === 'true', 'a new level keeps Together');
   await choose(page, 'game', 'coop', 'click'); await page.click('#start');
   let s = await state(page);
@@ -254,7 +253,7 @@ for (const junk of ['{', 'null', '7', '"x"', '[]', '{"players":99,"mode":"x","ro
   ok((await state(page)).screen === 'setup' && await shown(page, '#cards'), 'a double click on Play starts nothing');
   await page.click('#back'); await midWay(page, '#wayCpu'); await page.locator('#wayCpu').focus();
   await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
-  ok(await page.locator('#ask').textContent() === 'How tough?', 'a held Enter goes one card');
+  ok(await page.locator('#ask').textContent() === 'Who plays?', 'a held Enter goes one card');
   ok(!errs.length, 'errors ' + errs);
   await ctx.close();
 }

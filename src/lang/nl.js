@@ -161,7 +161,6 @@ RowdyLang.add('nl', 'Nederlands', {
   'Link Play': 'Verbonden spel',
   'Tutorial': 'Uitleg',
   'Try it': 'Probeer het',
-  'How tough?': 'Hoe moeilijk?',
   'Website': 'Website',
   'Controls': 'Besturing',
   'Play again': 'Nog eens spelen',

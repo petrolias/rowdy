@@ -161,7 +161,6 @@ RowdyLang.add('vi', 'Tiếng Việt', {
   'Link Play': 'Chơi liên kết',
   'Tutorial': 'Hướng dẫn',
   'Try it': 'Thử xem',
-  'How tough?': 'Khó cỡ nào?',
   'Website': 'Trang web',
   'Controls': 'Điều khiển',
   'Play again': 'Chơi lại nhé',

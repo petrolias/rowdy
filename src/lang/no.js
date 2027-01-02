@@ -161,7 +161,6 @@ RowdyLang.add('no', 'Norsk', {
   'Link Play': 'Koblet spill',
   'Tutorial': 'Veiledning',
   'Try it': 'Prøv',
-  'How tough?': 'Hvor vanskelig?',
   'Website': 'Nettside',
   'Controls': 'Styring',
   'Play again': 'Spill igjen',

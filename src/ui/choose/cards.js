@@ -18,8 +18,8 @@
     box.textContent = '';
     box.className = 'step' + step;
     $('cards').classList.toggle('fixedtop', step === 1 || (step === 0 && oneNoCpu())); // on Where? and with one player only the list scrolls
-    setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
-    $('ask').classList.toggle('sr', step === 1 || (step === 0 && oneNoCpu())); // the themes and the faces need the room
+    setText($('ask'), ASK[step]);
+    $('ask').classList.toggle('sr', step > 0 || oneNoCpu()); // the themes, the faces and the games need the room
     var said = document.querySelector('.cardtop > .top-note'); // a module's note belongs to one card only
     if (said) said.remove();
     var dots = $('dots');
@@ -198,22 +198,7 @@
     on.classList.add('hop');
   }
 
-  // how tough the computer is: at the top of the card of the places
-  function cpuLevels(box) {
-    var levels = el('div', 'levels', box);
-    window.RowdyBot.LEVELS.forEach(function (level) {
-      var name = level.charAt(0).toUpperCase() + level.slice(1);
-      var b = pick(levels, 'cpu' + level, settings.cpu === level, levelFace(level), name, function () {
-        settings.cpu = level;
-        saveSettings();
-        renderSetup();
-      });
-      b.setAttribute('data-cpu', level);
-    });
-  }
-
   function whereCard(box) {
-    if (wayNow() === 'cpu') cpuLevels(box);
     var groups = (Scenes.GROUPS || []).filter(function (g) { return PLACES.some(function (s) { return s.group === g.id; }); });
     if (!view.tab) view.tab = placeGroup(settings.theme) || groups[0].id;
     var tabs = el('div', 'tabs', box);
@@ -348,26 +333,27 @@
   }
 
   // the games, their numbers and the blocks: a choice only marks. The last card and Link Play draw it with this
-  function matchPicks(box, games, redraw, chosen) {
+  function matchPicks(box, games, redraw, chosen, bot) {
     var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
     var cards = onCards(games);
     choiceCards(box, 'games', 'games', 'data-game', cards.map(function (card) {
       var m = card.game;
       // the numbers a game lets the players pick stand on its own card, and so does its switch
       var switched = card.ways.length > 1 || !!card.team;
-      var add = switched || m.choices.length ? function (panel) {
+      var add = switched || bot || m.choices.length ? function (panel) {
         if (switched) cardSwitches(panel, card, redraw);
+        if (bot) cpuFaces(panel, card, redraw);
         if (m.choices.length) choiceBars(panel, m.choices, redraw);
       } : null;
       // the skills this game can hand out with the chosen blocks
       var allowed = SKILLS.filter(function (s) { return (m.skills[Engine.skillSet(settings.blocks)] || []).indexOf(s.id) >= 0; });
       var under = allowed.map(function (s) { return '<span role="img" aria-label="' + Lang.tr(s.name) + '">' + Art.skill(s.id, 30) + '</span>'; }).join('');
-      return { id: m.id, under: under, picture: gamePicture(m.id), label: card.way.name, noWord: card.ways.length > 1 || (m.alone && cards.length === 1), add: add }; // the switch says the name; a lone card needs no word
+      return { id: m.id, under: under, picture: card.ways.length > 1 ? sharedPicture() : gamePicture(m.id), label: card.way.name, noWord: card.ways.length > 1 || (m.alone && cards.length === 1), add: add }; // the switch says the name; a lone card needs no word
     }), now,
       // a game that only slides to the middle is not explained yet: Start does that
       function (id) { Sound.play('tick'); settings.mode = id; saveSettings(); redraw(); },
       function (id) { Sound.play('tick'); chosen(id); });
-    el('h3', 'blocksask', box, 'Which blocks?');
+    el('h3', 'blocksask sr', box, 'Which blocks?'); // heard, not seen
     whichBlocks(box, redraw);
   }
 
@@ -377,6 +363,6 @@
       settings.mode = id;
       saveSettings();
       renderSetup();
-    });
+    }, wayNow() === 'cpu');
     forward(box, 'start', 'Start now', playNow);
   }

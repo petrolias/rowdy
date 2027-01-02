@@ -161,7 +161,6 @@ RowdyLang.add('uk', 'Українська', {
   'Link Play': 'Гра по мережі',
   'Tutorial': 'Навчання',
   'Try it': 'Спробуй',
-  'How tough?': 'Наскільки складно?',
   'Website': 'Сайт',
   'Controls': 'Керування',
   'Play again': 'Грати знову',
