@@ -21,7 +21,9 @@
       demoAlbumHalf: { value: false, about: 'The sticker album half full.', usedIn: ['modules/album/main.js'] },
       demoAlbumFull: { value: false, about: 'The sticker album full.', usedIn: ['modules/album/main.js'] },
       demoCarouselEdges: { value: false, about: 'The choice cards in the carousel style "edges".', usedIn: ['ui/choose/cards.js'] },
-      demoCarouselDeck: { value: false, about: 'The choice cards in the carousel style "deck".', usedIn: ['ui/choose/cards.js'] }
+      demoCarouselDeck: { value: false, about: 'The choice cards in the carousel style "deck".', usedIn: ['ui/choose/cards.js'] },
+      demoCardsRelief: { value: false, about: 'Cards and buttons with a light edge, a darker band and uneven corners.', usedIn: ['ui/base/start-here.js'] },
+      demoCardsRetro: { value: false, about: 'Cards and buttons with a light edge, a darker band and square corners.', usedIn: ['ui/base/start-here.js'] }
     },
 
     // the demo flags switched on by a secret code (modules/codes)

@@ -125,7 +125,7 @@
 .places [data-place].album-missing { position: relative; }
 .places [data-place].album-missing::after { content: ''; position: absolute; z-index: 2; top: 4px; right: 4px; width: 28px; height: 28px; box-sizing: border-box; background: rgba(255, 255, 255, .85); border: 3px dashed var(--bottle); border-radius: 50%; }
 /* the card on Home looks like an album: a spine on the left, the edge of its pages on the right, a ribbon */
-.way.album-home { --way: #B79CF0; position: relative; justify-content: center; border-radius: 6px 16px 16px 6px; border-left-width: 16px; margin-right: 8px; box-shadow: 4px 0 0 #FFF4D6, 7px 0 0 var(--ink), 0 6px 0 var(--ink), 7px 6px 0 var(--ink); }
+.way.album-home { --way: #B79CF0; position: relative; justify-content: center; border-radius: 6px 16px 16px 6px; border-left-width: 16px; margin-right: 8px; box-shadow: var(--bevel,) 4px 0 0 #FFF4D6, 7px 0 0 var(--ink), 0 6px 0 var(--ink), 7px 6px 0 var(--ink); }
 .way.album-home .art { height: 64px; }
 @media (max-height: 700px) { .way.album-home .art { height: 44px; } .way.album-home .art i { width: 23%; } }
 .way.album-home::before { content: ''; position: absolute; z-index: 1; right: 18px; top: -3px; width: 16px; height: 30px; background: #F4665C; border: 3px solid var(--ink); border-top: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }

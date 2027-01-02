@@ -11,6 +11,9 @@
   var ACT = Input.ACTION;
   var TESTING = window.__ROWDY_TEST__ === true;
   var errors = [];
+  // another look of cards and buttons, to try (styles/01-frames.css); of the two, relief wins
+  var cardLook = RowdyFlags.get('demoCardsRelief') ? 'cards-relief' : RowdyFlags.get('demoCardsRetro') ? 'cards-retro' : '';
+  if (cardLook) document.documentElement.classList.add(cardLook);
   window.addEventListener('error', function (e) { errors.push(String(e.message)); });
   window.addEventListener('unhandledrejection', function (e) { errors.push(String(e.reason)); });
 
