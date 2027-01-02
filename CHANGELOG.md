@@ -2,6 +2,10 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.67.0
+- A drawn block may have any number of squares, from 1 to all 25 of the grid, joined or apart, the shapes of four included. The crossed out number is gone.
+- A block 5 squares tall no longer puts its player out as it appears.
+
 ## 4.66.3
 - The choice cards are no longer built again when only the height changes (a phone hiding its browser bar), so nothing jumps while you scroll. In the list of friends of a seat, only the friends in sight move, and they hold still while you scroll.
 
