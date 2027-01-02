@@ -207,7 +207,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   const tag = `${w}x${h}`;
   await page.click('#openHow');
   const cards = await page.locator('.how-tiles .pick').count();
-  ok(cards === 11, tag + ' a picture for every game and skill ' + cards);
+  ok(cards === 8, tag + ' a picture for every game and skill, one Rowdy for the four of the shared card ' + cards);
   await page.waitForTimeout(300); await looksRight(page, tag + ' how, all');
   ok(await page.evaluate(() => { const c = document.getElementById('sheetCard'); return c.scrollHeight <= c.clientHeight + 1; }), tag + ' all pictures without scrolling'); await page.screenshot({ path: `/tmp/h/how-all-${w}.png` });
   await page.click('[data-how=bomb]');

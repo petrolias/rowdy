@@ -152,7 +152,7 @@ In Beat the clock a full window puts you out too. In Together, pieces that lock 
 - There is no pause. Only the starter can ask for a rematch. A guest who leaves is left out; if the starter leaves, the match ends for all.
 
 ## 7. Learning
-- **Tutorial** opens one page with a picture of every game and every skill. A tap on one opens its card: a moving picture and one short sentence.
+- **Tutorial** opens one page with a picture of every game and every skill (Speedy and Step Up, alone and together, are one: **Rowdy**). A tap on one opens its card: a moving picture and one short sentence.
 - **Try it** (a button on that page): a short practice window: move, turn, slam, clear a row, use a bomb. It can be left at any time.
 
 ## 8. Fair play

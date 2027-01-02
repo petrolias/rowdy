@@ -3,7 +3,12 @@
   /* ================= how to play ================= */
 
   function howCards() {
-    return MODES.map(function (m) { return { id: m.id, name: m.name, line: m.rule, more: m.more, picture: function () { return gamePicture(m.id); } }; })
+    var together = MODES.map(function (m) { return m.team; });
+    // games that share one card have one here too, under the name of that card
+    return MODES.filter(function (m) { return !m.variantOf && together.indexOf(m.id) < 0; }).map(function (m) {
+      return { id: m.id, name: m.sign ? RowdyCards.cards.games.shared : m.name, line: m.rule, more: m.more,
+        picture: function () { return m.sign ? sharedPicture() : gamePicture(m.id); } };
+    })
       .concat(SKILLS.map(function (s) {
         return { id: s.id, name: s.name, line: Looks.skill[s.id].line, skill: true, picture: function () { return skillPicture(s.id); } };
       }));
