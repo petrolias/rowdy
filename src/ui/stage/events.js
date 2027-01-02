@@ -39,6 +39,13 @@
     mod.moodEnd = setTimeout(function () { mod.face.innerHTML = Cast.portrait(id, 'idle'); }, 1200);
   }
 
+  // paper out of the window for cleared rows (src/effects/lineParty.js)
+  function party(p, rows) {
+    var win = screenOf(p);
+    if (!win || !layout || !layout.ok) return;
+    globalThis.RowdyFx.get('lineParty').show(win.win, rows, Scenes ? Scenes.pet(session.place) : '');
+  }
+
   // a collected skill flies from the window into the pocket
   function flyToPocket(p, id, now) {
     var mod = session.mods[p], win = screenOf(p);
@@ -98,9 +105,12 @@
       switch (ev.type) {
         case 'move': if (ev.dx) Sound.play('move'); break;
         case 'turn': Sound.play('turn'); break;
-        case 'lock': Sound.play('lock'); break;
+        case 'lock':
+          Sound.play('lock');
+          if (globalThis.RowdyFlags.get('demoLineParty')) party(p, (session.partyTry = (session.partyTry || 0) % 4 + 1));
+          break;
         case 'slam': Sound.play('slam'); break;
-        case 'clear': Sound.play('clear', ev.n); tellModules('rows'); if (ev.n >= 3) { cheer(p); if (!m.shared) react(p, 'happy'); } break;
+        case 'clear': Sound.play('clear', ev.n); tellModules('rows'); if (globalThis.RowdyFlags.get('featureLineParty')) party(p, ev.n); if (ev.n >= 3) { cheer(p); if (!m.shared) react(p, 'happy'); } break;
         case 'sentRows':
           session.lastHit[ev.to] = p;
           Sound.play('throw');

@@ -1,0 +1,5 @@
+/* Line party: one bit of paper, and the pet that crosses the window. Started by lineParty.js. */
+.fx-party { position: fixed; z-index: 40; width: 10px; height: 13px; border: 2px solid #0E3B32; pointer-events: none; }
+.fx-party.round { width: 11px; height: 11px; border-radius: 50%; }
+.fx-party-pet { position: fixed; z-index: 41; pointer-events: none; }
+.fx-party-pet svg { display: block; width: 100%; height: auto; }
