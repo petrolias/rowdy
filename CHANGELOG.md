@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.67.1
+- Nothing. The built page is a little harder to read.
+
 ## 4.67.0
 - A drawn block may have any number of squares, from 1 to all 25 of the grid, joined or apart, the shapes of four included. The crossed out number is gone.
 - A block 5 squares tall no longer puts its player out as it appears.
