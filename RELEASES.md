@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.66.2 | 2027-01-02 11:54 | v4.66.2 | #375 fix: only the friends scroll, and Easy is a small button beside Next |
 | 4.66.1 | 2027-01-02 11:51 | v4.66.1 | #376 fix: a tap adds or removes a square in the block editor, and 4 shows why not |
 | 4.66.0 | 2027-01-02 11:27 | v4.66.0 | #364 feat: six new friends, 30 in all |
 | 4.65.1 | 2027-01-02 11:14 | v4.65.1 | #371 fix: make the hop of the chosen card smooth |
