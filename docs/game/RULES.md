@@ -43,14 +43,14 @@ Two games to choose from. **Speedy:** the level comes with time, a new one every
 
 - One window, no rival and no computer. Both key sets work.
 - Fill rows for points; the game speeds up with the level. A full window ends the game.
-- The sill under the window shows the way to the next level, with the pet of the place at its end: in Speedy it empties, in Step Up it fills row by row. At a new level the pet pops up with the number of the level.
+- The sill under the window shows the way to the next level, with the pet of the place at its end: it fills from left to right, in Speedy with time, in Step Up row by row. At a new level the pet pops up with the number of the level.
 - The five best games are shown at the end (see Best scores). One to three stars for the points. The only skill is the bomb.
 
 ### Together: Team Speedy and Team Step Up (2 to 4 people, or one against the computer)
 One piece falls into the shared wide window for each player. Solo does not offer it. Against the computer, you and the computer share the window; its score counts for one person. The score, the rows, the level and the pocket are shared, and anybody may use what is in the pocket. A new level makes the pieces fall faster and the bricks change colour a little. Skill: bomb, in the shared pocket. The game ends when the pile reaches the top. There is no loser: the end screen shows level, score and the best score on this device for that number of people.
 
 Two games to choose from, each with its own best scores:
-- **Team Speedy:** a new level every 20 seconds. The sill under the window empties until the next one.
+- **Team Speedy:** a new level every 20 seconds. The sill under the window fills until the next one.
 - **Team Step Up:** a new level every 10 rows, and the points of a clear are multiplied by the level. The sill fills row by row. The team has a goal: 30 rows cleared together. When it is reached the game ends with **"Goal reached!"**; nobody is out and nobody wins alone.
 
 ## 4. Skills
