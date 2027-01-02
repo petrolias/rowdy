@@ -12,10 +12,10 @@
     view.key = key;
     // keep the finger's place when the card is drawn again
     var at = box.contains(document.activeElement) ? document.activeElement.getAttribute('data-at') : null;
-    var was = box.querySelector('.places'), scrolled = was && was.getAttribute('data-group'), top = was ? was.scrollTop : 0;
+    var was = box.querySelector('.places, .one-faces'), scrolled = was && was.getAttribute('data-group'), top = was ? was.scrollTop : 0;
     box.textContent = '';
     box.className = 'step' + step;
-    $('cards').classList.toggle('fixedtop', step === 1); // on Where? only the places scroll
+    $('cards').classList.toggle('fixedtop', step === 1 || (step === 0 && oneNoCpu())); // on Where? and with one player only the list scrolls
     setText($('ask'), step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]);
     $('ask').classList.toggle('sr', step === 1 || (step === 0 && oneNoCpu())); // the themes and the faces need the room
     var said = document.querySelector('.cardtop > .top-note'); // a module's note belongs to one card only
@@ -26,8 +26,8 @@
     RowdyParts.dots(dots, cards.length, cards.indexOf(step));
     ariaLabel(dots, 'Question ' + (cards.indexOf(step) + 1) + ' of ' + cards.length);
     [whoCard, whereCard, lastCard][step](box);
-    var places = box.querySelector('.places');
-    if (places && places.getAttribute('data-group') === scrolled) places.scrollTop = top;
+    var list = box.querySelector('.places, .one-faces');
+    if (list && list.getAttribute('data-group') === scrolled) list.scrollTop = top;
     if (at) {
       var again = box.querySelector('[data-at="' + at + '"]');
       if (again) again.focus({ preventScroll: true });
