@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.71.0
+- After Start, when neighbours play against each other (Vs Computer and Party Play), a VS card shows them big for under two seconds. A tap or a key skips it. It is off when the funny scenes are off. RULES.md §6 says this.
+
 ## 4.70.0
 - The way to the next level, on the sill under the window, now fills from left to right in every game.
 - Behind `featureSillWalker` (off): in place of the pet, one of four at random on each level: your character and a door, a snail, a parcel, a growing flower.
