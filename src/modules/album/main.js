@@ -16,7 +16,7 @@
       return app.flag('demoAlbumFull') ? 'full' : app.flag('demoAlbumHalf') ? 'half' : app.flag('demoAlbumEmpty') ? 'empty' : '';
     }
     function triedStorage(world, fill) {
-      if (!tried) {
+      if (!tried || tried.fill !== fill) {
         var state = { have: {}, fresh: {}, games: {} }, steps = set.levels;
         var keeps = { empty: function () { return false; }, half: function (item, i) { return i % 2 === 0; }, full: function () { return true; } };
         Album.books().forEach(function (b) {
@@ -28,7 +28,7 @@
           if (fill === 'half') b.items(world).forEach(function (item, i) { if (i % 4 === 1) games[item.id] = steps[0].games - 1; });
         });
         var kept = JSON.stringify(state);
-        tried = { getItem: function (k) { return k === Album.KEY ? kept : null; }, setItem: function (k, v) { kept = v; } };
+        tried = { fill: fill, getItem: function (k) { return k === Album.KEY ? kept : null; }, setItem: function (k, v) { kept = v; } };
       }
       return tried;
     }

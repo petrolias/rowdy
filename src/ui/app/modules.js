@@ -49,6 +49,16 @@
       },
       world: moduleWorld,
       lock: function (fn) { locks.push(fn); },
+      // a button of its own in Settings. opt: { icon, title, press(button) }; its data-act is the module's name
+      menuButton: function (opt) { menuExtras.push({ act: name, icon: opt.icon, title: opt.title, press: opt.press }); },
+      codePad: codePad, faces: FACES,
+      // the demo flags a secret code switches on, and all that shows them is drawn again
+      setCodes: function (flags) {
+        window.RowdyFlags.codes = flags.slice();
+        view.key = null;
+        if (ui.screen === 'setup') renderSetup();
+        tellModules('screen');
+      },
       lang: function () { return Lang.current(); },
       // draws the card where a theme is chosen again, after a module changed what is open
       redraw: function () { view.key = null; if (ui.screen === 'setup') renderSetup(); },

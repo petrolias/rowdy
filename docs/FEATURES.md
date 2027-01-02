@@ -21,6 +21,7 @@ When an ability is added, changed or removed, this page changes in the same pull
 | Home with picture cards, Tutorial and a practice window | [RULES](game/RULES.md) §6, §7 |
 | Play again: the last match, one tap from Home | [RULES](game/RULES.md) §6 |
 | One menu of pictures for Settings and pause: sound, music, controls, language | [CARDS](game/CARDS.md) |
+| Secret codes of three faces in Settings: stars, all characters, all worlds, a full album | [codes](../src/modules/codes/README.md) |
 | Sticker album, with frames for playing on | [album](../src/modules/album/README.md) |
 | Stars, hidden worlds and hidden friends (the mascots) | [rewards](../src/modules/rewards/README.md) |
 | Parts that can be added beside the game, or removed | [modules](../src/modules/README.md) |

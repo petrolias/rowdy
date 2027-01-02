@@ -33,6 +33,6 @@ The mascot characters are made in `src/drawing/mascots.js` from the pet each the
 `localStorage`, key `rowdy.rewards`: `{ "stars": n, "open": [place ids], "friends": [character ids], "plays": { id: games } }`. It stays on the device.
 
 ## Flags
-`featureHiddenWorlds`, `demoAllOpen`, `demoAllHidden`, `demoStars`: [FLAGS](../../../docs/tech/FLAGS.md).
+`featureHiddenWorlds`, `demoAllOpen`, `demoAllHidden`, `demoStars`, `demoWorldsOpen`, `demoFriendsOpen`: [FLAGS](../../../docs/tech/FLAGS.md).
 
 Logic: `test/rewards.test.mjs`. In the page: `test/ui-rewards.mjs`. To take it out: `"enabled": false` in `module.json`, or delete this folder, its tests, its flags and its section of RULES.

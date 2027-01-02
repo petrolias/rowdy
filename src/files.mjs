@@ -42,7 +42,7 @@ export const page = [
   'ui/base/start-here.js', 'ui/base/state.js', 'ui/own/sets.js', 'ui/base/settings.js',
   'ui/home/home.js', 'ui/home/arrange.js', 'ui/home/first-page.js',
   'ui/choose/cards.js', 'ui/choose/choices.js', 'ui/choose/pictures.js',
-  'ui/base/qr.js',
+  'ui/base/qr.js', 'ui/base/face-code.js',
   'ui/sheets/settings-sheet.js', 'ui/sheets/info-sheet.js', 'ui/sheets/how-to.js', 'ui/sheets/tutorial.js', 'ui/sheets/scores.js',
   'ui/app/modules.js',
   'ui/base/sheet.js', 'ui/own/editor.js', 'ui/own/cards.js',

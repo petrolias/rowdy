@@ -168,7 +168,9 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   ok(await page.locator('[data-game=clock]').getAttribute('aria-pressed') === 'true', 'an old game becomes the first one, Beat the clock');
   await page.click('#back'); await page.click('#back'); await page.click('#back');
   await page.click('#openSettings'); await looksRight(page, 'settings');
-  ok((await page.locator('#sheetCard .tile').evaluateAll(all => all.map(e => e.dataset.act))).join() === 'sound,music,sets,controls,languages', 'the five choices of the menu');
+  ok((await page.locator('#sheetCard .tile').evaluateAll(all => all.map(e => e.dataset.act))).join() === 'sound,music,sets,codes,controls,languages', 'the six choices of the menu');
+  await page.click('#sheetCard [data-act=codes]'); await looksRight(page, 'codes');
+  await page.click('.close-x'); // back to Settings
   for (const act of ['music', 'sound']) await page.click(`#sheetCard [data-act=${act}]`);
   await page.click('#sheetCard [data-act=controls]'); await looksRight(page, 'controls');
   for (const sel of ['[data-kind=touch]', '[data-arr=grid]']) await page.click(`#sheetCard ${sel}`);
