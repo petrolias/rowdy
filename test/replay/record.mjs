@@ -118,7 +118,8 @@ export function watcher() {
     }
   };
 }
-export const WANTED = ['use bomb', 'use rush', 'use cloud', 'use press', 'use clock', 'boomerang skill', 'boomerang potato', 'boom',
+// only the skills the games hand out; rush, press and boomerang are in no game now (skills.test.mjs still tries them)
+export const WANTED = ['use bomb', 'use cloud', 'use clock', 'boom',
   'squeezeStart', 'unhook', 'fullPocket', 'win'];
 
 // Replays one stored case. `bot` is true when the computer played it: then it must press the same again.

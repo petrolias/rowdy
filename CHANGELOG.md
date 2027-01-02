@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.78.0
+- Pieces carry only three skills: the bomb in every game, the cloud in every game with a rival (Battle, Beat the clock, Hot potato, Race), with Bricks and with Rowdy, and the clock only in Beat the clock. Rush, press and boomerang no longer come.
+
 ## 4.77.2
 - The cloud now reaches the floor and hides the two bottom rows too.
 

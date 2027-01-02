@@ -24,16 +24,15 @@ Every player gets their own random bricks, the computer too. Against the compute
 
 **One person on a phone or a tablet** (Solo, against the computer, Link Play) has the buttons where two people at one screen have them: the name, the pocket and the arrows on one side, the next pieces, Slam, Down and the turns on the other. The window is in the middle and as big as the screen allows. On an upright phone the arrows and the turns go under the window; on a phone held sideways the window reaches the top and Home, pause and sound move to the top corner above the arrows. **With a keyboard** the window of one person is in the middle of the screen.
 
-1. **Battle.** Every row you clear goes to a rival, one for one, except that four rows cleared at once send only two. It drops on the pile as a row of junk with one gap. Rows removed by a bomb are not sent. Rows waiting to fall on you are cancelled by rows you clear. Skills: bomb, rush, cloud, press, boomerang.
+1. **Battle.** Every row you clear goes to a rival, one for one, except that four rows cleared at once send only two. It drops on the pile as a row of junk with one gap. Rows removed by a bomb are not sent. Rows waiting to fall on you are cancelled by rows you clear. Skills: bomb, cloud.
 2. **Beat the clock.** Everybody has a clock. Every row you clear takes time from a rival. Your clock at zero and you are out.
 3. **Hot potato.** One potato, one fuse. The first potato comes after the first row is cleared, not after a time. Clear a row to throw it: with Bricks to the next player, with Rowdy blocks to a random other player who is still in. The game says which before it starts. Whoever holds it when it goes off gets junk.
 
-**In Beat the clock and Hot potato the rows you clear never fall on a rival: they only take time or throw the potato. Both come in two kinds, chosen with the blocks:**
+**In Beat the clock and Hot potato the rows you clear never fall on a rival: they only take time or throw the potato. Both are played with Bricks or with Rowdy blocks.**
 
-- **Bricks (simple):** only the bomb, and in Beat the clock also the clock.
-- **Rowdy (full):** all skills are in play: bomb, rush, cloud, press, boomerang (it also throws the potato back), and in Beat the clock the clock.
+Both kinds have the same skills: the bomb and the cloud, and in Beat the clock also the clock.
 
-4. **Race.** Nobody can hurt anybody: every row is points, nothing more. The only skill is the bomb. The race ends when the time is up or when somebody reaches the finish level, and **the most points win**; equal points, nobody wins. A player goes up one level for every 5 rows of their own. Who is out keeps their points and can still win. When only one is left and already has the most points, the race ends.
+4. **Race.** Rows never hurt anybody: every row is points, nothing more. The skills are the bomb and the cloud, so a cloud is the one thing that reaches a rival. The race ends when the time is up or when somebody reaches the finish level, and **the most points win**; equal points, nobody wins. A player goes up one level for every 5 rows of their own. Who is out keeps their points and can still win. When only one is left and already has the most points, the race ends.
    Before the start the players may pick, on the last card: **Minutes** 2, 3 or 5 (3), **Start level** 1, 2 or 3 (1; higher = faster pieces from the start) and **Finish level** 5, 7 or 10 (5). The numbers are in `balance.json`.
 
 Battle always has everything, with either kind of blocks.
@@ -69,6 +68,8 @@ A piece sometimes carries a skill in one cell. Clear that row and the skill goes
 | Press | Pushes their ceiling two rows down for a while, then it goes back up. It stops above the pile and never knocks anybody out by itself. | A rival |
 | Boomerang | Works by itself: while it is in your pocket, the next skill sent at you flies back to the sender. Used up once. A skill that has flown back does not fly back again. | Protection |
 | Clock | Adds seconds to your own clock. | You |
+
+Pieces carry only the **Bomb**, the **Cloud** and the **Clock** for now. The bomb is in every game, the cloud in every game with a rival (Battle, Beat the clock, Hot potato, Race), the clock only in Beat the clock. Rush, Press and Boomerang are off in every game: they stay in the code, and how skills are switched on or won comes later (#411).
 
 There are no other skills, no cherries, no umbrellas, no extra lives in a piece. A new skill needs: a row in this table, a folder in `src/skills/` (rules, icon, How to play card, words), a balance entry, tests.
 
