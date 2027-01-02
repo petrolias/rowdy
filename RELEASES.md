@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.60.0 | 2027-01-02 10:23 | v4.60.0 | #350 feat: secret codes of four faces, with new combinations |
 | 4.59.2 | 2027-01-02 10:14 | v4.59.2 | #348 Hearts open a bit wider, with some randomness |
 | 4.59.1 | 2027-01-02 10:08 | v4.59.1 | #349 fix: the album card on Home changes its stickers every 10 seconds |
 | 4.59.0 | 2027-01-02 04:17 | v4.59.0 | #343 feat: Solo shows every character on the first card |
