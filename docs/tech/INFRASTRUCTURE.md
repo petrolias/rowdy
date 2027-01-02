@@ -32,6 +32,13 @@ flowchart LR
 | `platforms-extra/android/release.init.gradle` | signing and version of the Play bundle |
 | `platforms-extra/android/res/`, `assets/` | app icons and the pictures of the Play listing |
 
+## The built page: minified, local names renamed
+Every build (`main`, previews, `beta`, the Android app) is the same in this:
+- `build.mjs` removes spaces and comments, simplifies the code and renames local names (`esbuild`). Top-level names stay as they are, because files use each other through them.
+- This makes the page harder to read. It is not a protection: anyone can still read it.
+- No heavier obfuscator: when tried (issue #380), the page became much bigger and slower to open.
+- `NO_MINIFY=1 node build.mjs` keeps the readable code, for debugging on your computer.
+
 ## Cloudflare
 | What | How it is set | Where it is explained |
 |---|---|---|
