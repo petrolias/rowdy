@@ -23,6 +23,8 @@ A game that raises the level by rows (`rowLevels`, or `sharedBoard` with `rowsPe
 `player.board`, `links`, `goods` are flat arrays, `y * cols + x`. `goods` holds the skill id in that cell or `0`. `piece`: `{ type, rot, x, y, good: {id, cell} | null }`; `nextGoods` the same beside `next`.
 `player.pocket`: skill ids, oldest first, at most 3. `player.clock`: ticks (clock mode; in a race the time left, the same for everybody).
 A race also has `match.race` (`{ end, start, finish }`, `end` in ticks), `match.baseLevel` (levels added to the one from the time) and per player `level` (their own) and `goal`.
+A player under a ceiling that came down (`ceilingDrop`) has `ceiling`, its rows counted from `HIDDEN` (it is a wall), and `ceilingOwed`, rows not yet done; both are absent until then.
+
 `player.effects`: `{ rush, cloud, press }`, each `null` or `{ from, end, total }` in ticks; `press` also has `rows`, how far the ceiling is down now (0..2; row `HIDDEN + rows` is the first free one).
 
 Coop: `match.shared` is `{ cols: 14, board, links, goods, boardRev, pocket, clearRows, timer }`; the players have no board or pocket of their own, only `piece` and `next`. `match.level` (0 first), `match.rows`, `match.score`. `E.collides(match.shared, ...)`, `E.ghostY(match, p)`.
@@ -33,7 +35,7 @@ Coop: `match.shared` is `{ cols: 14, board, links, goods, boardRev, pocket, clea
 - Battle: `sentRows {p, to, n}`, `junkLand {p, rows, from, cells}` (from `null` for a blast).
 - Clock: `attack {p, to, kind: 'time', amount}` (ticks). Potato: `bombNew {p}`, `attack {p, to, kind: 'potato', amount}` (fuse ticks), `fuseCut {p, amount}`, `boom {p, rows}`.
 - `blocked {p, kind: 'junk'|'time'|'potato'|'skill', amount?, id?}`.
-- Rest: `out {p, place}` (in a race `place` is `null`: places come at the end), `raceLevel {p, level}`, `coopLevel {level}`, `levelUp {level}`, `squeezeStart`, `squeezeRow {p}`, `matchEnd {winner|null}` (coop: always `null`).
+- Rest: `out {p, place}` (in a race `place` is `null`: places come at the end), `raceLevel {p, level}`, `coopLevel {level}`, `levelUp {level}`, `squeezeStart`, `squeezeRow {p}`, `ceilingStart`, `ceilingRow {p}`, `matchEnd {winner|null}` (coop: always `null`).
 
 ## Adding a skill, a mechanic or a game
 A skill is a folder in `src/skills/`, a game type an entry of `gameTypes` in `src/balance/balance.json` with a folder in `src/modes/`, a mechanic a file or folder in `src/mechanics/`; each folder's `README.md` gives the interface. The page loads them by itself (`src/files.mjs`). Numbers are explained in `src/balance/README.md`. `player.effects` has one entry per lasting skill, in their order. An event of a guarding skill and of the bomb has the skill's id as its type.

@@ -2,7 +2,7 @@
 
 Every number that decides how the game feels is in `balance.json`, and nowhere else. The build puts the file into the page; the game never fetches it. The file has `//` comments, so it is read with `read.js`, not with plain `JSON.parse`. Every key is also explained here. Times are in seconds. Factors are decimals (0.5 = half). `null` means: off in this game.
 
-After a change run `node tools/guard.mjs`, `node --test test/*.test.mjs` and `node tools/balance.mjs`. Try a number without saving it with `--set`, for example `node tools/balance.mjs --mode battle --set gameTypes.battle.mechanics.floorRise.afterSeconds=120`.
+After a change run `node tools/guard.mjs`, `node --test test/*.test.mjs` and `node tools/balance.mjs`. Try a number without saving it with `--set`, for example `node tools/balance.mjs --mode battle --set gameTypes.battle.mechanics.ceilingDrop.afterSeconds=120`.
 
 ## `common`: for every game
 
@@ -99,6 +99,8 @@ Every mechanic takes exactly these keys. Lists by player count are `[1 player, 2
 | `hotPotato` | `maxRowsPerBlast` | most rows one blast drops |
 | `floorRise` | `afterSeconds` | the floor starts to rise after this long |
 | `floorRise` | `everySeconds` | once it rises, one row this often |
+| `ceilingDrop` | `afterSeconds` | the ceiling starts to come down after this long |
+| `ceilingDrop` | `everySeconds` | once it comes down, one row this often |
 | `timedLevels` | `secondsPerLevel` | a new level after this many seconds (these games ignore `fall.secondsPerLevel`) |
 | `timedLevels` | `rowsPerLevel` | rows cleared since the last level that bring the next one at once |
 | `rowLevels` | `rowsPerLevel` | rows for the next level; the points of a clear are multiplied by the level. With several players everybody has a level, a speed and a multiplier of their own |

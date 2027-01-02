@@ -10,9 +10,10 @@
 
     function collides(field, type, rot, x, y) {
       var cells = K.cellsRef(type, rot), board = field.board, W = colsOf(field);
+      var roof = field.ceiling ? K.HIDDEN + field.ceiling : 0; // a ceiling that came down is a wall
       for (var i = 0; i < cells.length; i++) {
         var cx = x + cells[i][0], cy = y + cells[i][1];
-        if (cx < 0 || cx >= W || cy < 0 || cy >= H || board[cy * W + cx] !== 0) return true;
+        if (cx < 0 || cx >= W || cy < roof || cy >= H || board[cy * W + cx] !== 0) return true;
       }
       return false;
     }

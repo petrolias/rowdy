@@ -269,6 +269,14 @@
         }
       }
 
+      // a ceiling that has come down: rows of the same ledge the risen floor is made of
+      var roof = field.ceiling || 0;
+      for (y = 0; y < roof; y++) for (x = 0; x < COLS; x++) g.drawImage(cache.brick(x), x * S, y * S);
+      if (roof) {
+        g.fillStyle = INK;
+        g.fillRect(0, roof * S - Math.max(2, Math.round(S * 0.14)), COLS * S, Math.max(2, Math.round(S * 0.14)));
+      }
+
       layer('pile');
 
       // danger: stack within four rows of the top of the window

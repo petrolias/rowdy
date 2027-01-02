@@ -302,6 +302,7 @@
       // a piece 5 tall has no room above its bottom in the hidden rows: it starts at the very top instead
       var top = Math.min.apply(null, K.cellsRef(type, 0).map(function (c) { return c[1]; }));
       var y = Math.max(3 - K.bottomRow(type, 0, 0), -top);
+      if (field.ceiling) y = HIDDEN + field.ceiling - top; // right under it
       K.LASTING.forEach(function (skill) {
         if (skill.spawnY && player.effects[skill.id]) y = skill.spawnY(match, player, field, type, x, y);
       });

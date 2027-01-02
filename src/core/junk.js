@@ -39,9 +39,10 @@
     // and never stops above the window: then the pile is over the top.
     function throwThing(player, code, x, width, cells) {
       var W = K.W, y = restRow(player, x, width);
-      while (width > 0 && y >= HIDDEN && wouldFill(player, x, y, width)) y = restRow(player, x, --width);
+      var roof = HIDDEN + (player.ceiling || 0);
+      while (width > 0 && y >= roof && wouldFill(player, x, y, width)) y = restRow(player, x, --width);
       if (!width) return;
-      if (y < HIDDEN) { overflow(player); return; }
+      if (y < roof) { overflow(player); return; }
       for (var i = 0; i < width; i++) {
         var c = y * W + x + i;
         player.board[c] = code;

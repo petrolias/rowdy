@@ -76,7 +76,7 @@
           "junkDropAtOnce": 4,  // most junk rows that fall together
           "junkMaxQueued": 12  // most junk rows that can wait
         },
-        "floorRise": { "afterSeconds": 90, "everySeconds": 8 },  // once the floor rises, one row this often
+        "ceilingDrop": { "afterSeconds": 90, "everySeconds": 8 },  // once the ceiling comes down, one row this often
         "lastStanding": {}
       }
     },

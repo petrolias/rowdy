@@ -60,8 +60,9 @@
   }
 
   // every spot a piece can be dropped into from row y0
-  function spots(E, W, board, type, y0) {
-    var field = { board: board, cols: W }, list = [];
+  function spots(E, W, board, type, y0, ceiling) {
+    var field = { board: board, cols: W, ceiling: ceiling }, list = [];
+    if (ceiling) y0 = Math.max(y0, E.HIDDEN + ceiling); // a lower ceiling leaves no room above
     for (var rot = 0; rot < 4; rot++) {
       var cells = E.cellsOf(type, rot);
       for (var x = -3; x < W; x++) {
@@ -78,7 +79,7 @@
   function choose(E, match, p, level, wobble) {
     var me = match.players[p], piece = me.piece, field = match.shared || me, W = field.cols || E.W;
     var pay = function (rows) { return rows * 7.6 + (rows > 1 ? (rows - 1) * (rows - 1) * level.greed : 0); };
-    var list = spots(E, W, field.board, piece.type, piece.y);
+    var list = spots(E, W, field.board, piece.type, piece.y, field.ceiling);
     list.forEach(function (s) {
       var after = land(E, W, field.board, s.cells, s.x, s.y);
       s.board = after.board;
@@ -90,7 +91,7 @@
       list = list.slice(0, 7);
       list.forEach(function (s) {
         var best = -999;
-        spots(E, W, s.board, me.next[0], 0).forEach(function (t) {
+        spots(E, W, s.board, me.next[0], 0, field.ceiling).forEach(function (t) {
           var after = land(E, W, s.board, t.cells, t.x, t.y);
           best = Math.max(best, pay(after.rows) + judge(E, W, after.board));
         });
