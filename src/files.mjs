@@ -33,6 +33,8 @@ export const drawings = [...characters, ...themes, 'drawing/mascots.js', ...grap
 export const looks = ['drawing/looks.js', ...elements.filter(d => existsSync(new URL(d + '/look.js', here))).map(d => d + '/look.js')];
 // the copy for playing offline is a file of its own beside the page, for the targets that allow it
 export const worker = 'offline/sw.js';
+// the Android app's own updates: a script of its own in the page, before the game (same targets)
+export const updater = 'offline/update.js';
 // the target comes first; build.mjs swaps web.js for the one it is asked for
 export const platforms = all('platforms');
 export const scripts = ['platforms/web.js', ...languages, ...words, ...rules, ...effects, ...drawings, ...looks, 'flags.js', 'ui/cards/cards.json', 'ui/home/home.json', 'ui/cards/parts.js', 'ui/cards/carousel.js', ...moduleScripts, 'core/sound.js', 'core/music.js', 'core/input.js', 'friends/link.js', 'ui/one-layout.js', 'ui/layout.js', 'ui/together-layout.js'];

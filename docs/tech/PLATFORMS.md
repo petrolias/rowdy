@@ -43,17 +43,31 @@ Sources: <https://docs.crazygames.com/requirements/gameplay/>, <https://docs.cra
 - Before submitting *(person)*: tried on a real phone or marked desktop only; someone other than the owner has played a whole match.
 
 ## Mobile apps (Android, Capacitor: issue #127)
-Status: a debug APK is built by the `android-apk` workflow, and the signed release bundle (AAB) for Google Play by the `android-release` workflow; neither is tested on a phone yet. The Android app is a Capacitor shell: `node build.mjs` makes `build/index.html`, and `cap sync` puts that page inside the app. The game works without internet for one phone. A new version of the game needs a new APK or bundle. The project lives in `platforms-extra/android/`; the Android project itself is made fresh in each workflow run and is never committed.
+Status: a debug APK is built by the `android-apk` workflow, and the signed release bundle (AAB) for Google Play by the `android-release` workflow; neither is tested on a phone yet. The Android app is a Capacitor shell: `node build.mjs` makes `build/index.html`, and `cap sync` puts that page inside the app. The game works without internet for one phone, from the first start, and gets new versions by itself (below). The project lives in `platforms-extra/android/`; the Android project itself is made fresh in each workflow run and is never committed.
 The relay for "together" (phones on one Wi-Fi) is still the Cloudflare Worker. In the app, `src/friends/link.js` names it (`APP_RELAY`), and the guard in `tools/guard.mjs` allows only that name.
 
 To build the APK and try it on a phone, follow the owner's steps in `platforms-extra/android/README.md`. The APK is debug-signed. The bundle is signed with the owner's Play upload key, which the workflow reads from GitHub secrets through `platforms-extra/android/release.init.gradle`; that file also stamps the version name (from `package.json`) and the version code (made from that version by `tools/version-code.mjs`). The bundle is built after every release, once the signing secrets are set.
 
-The app holds the page inside the APK, so it needs no offline copy of its own; the web page gets one from `src/offline/` (issue #129). The store rules are below.
+The app holds the page inside the APK, so it plays offline at once; the web page gets its offline copy from `src/offline/sw.js` (issue #129). The store rules are below.
+
+### The app updates itself (issue #383)
+`src/offline/update.js` is a script of its own in the page, before the game. It does nothing in a browser. In the app, at each start:
+1. It reads `version.txt` on the site (written by `build.mjs`). The same version: nothing more.
+2. Otherwise it fetches the page, checks that it is whole and can update itself, and keeps it on the phone.
+3. The next start shows it. The one before stays until then, so nothing changes during a match.
+
+- With no network, or a broken download, the page on the phone stays. Scores and settings stay.
+- The site decides: after a web rollback the app goes back too.
+- A new APK or bundle starts again from its own page.
+- **A new APK or bundle is still needed** for a change in the Android app itself (icon, name, permissions, plugins, Capacitor, the target API level). A page that uses a new plugin must still work in an older app without it.
+- It uses Capacitor's own plugins only (`CapacitorHttp`, `Filesystem`, `Preferences`). No third-party update service.
+- Whatever is merged to `main` reaches the app with no review by Google, so the Families rules hold for every merge.
 
 ### Google Play rules (read 2026-12-29)
 Read again before every submission. Sources are Google's help pages, read through search snippets, not the full pages.
 - **Personal accounts, created after 13 Nov 2023:** a closed test with at least 12 testers, opted in continuously for the 14 days before applying for production access. Open testing does not count. Source: [Google Play help, 14151465](https://support.google.com/googleplay/android-developer/answer/14151465). Organization accounts are generally exempt but need a D-U-N-S number.
 - **Apps that target children:** if the audience is only children, any ads SDK must be self-certified for Families. Mixed audiences: ads shown to children come only from such SDKs. The mediation group must use only those SDKs. Source: [Families Self-Certified Ads SDK Policy, 12918983](https://support.google.com/googleplay/android-developer/answer/12918983).
+- **Code from outside Play:** an app may not download dex, JAR or .so files. The page says this does not apply to JavaScript in a WebView, which the self-update relies on; such code still must follow every Play policy. The same section also says an app may not update itself outside Play. Source: [Device and Network Abuse, 9888379](https://support.google.com/googleplay/android-developer/answer/9888379) (read 2027-01-02).
 - **Unclear:** Google's pages disagree on whether new applicants can join the Families Self-Certified Ads SDK program. Check the Play Console Help Center before relying on it.
 - **Not checked yet:** the full Families policy page (`9900633`) and the current payment and subscription rules.
 
@@ -89,7 +103,7 @@ Marks: **[x]** checked by an agent in the repo, **[ ]** not yet, **(owner)** onl
 - [ ] Closed test running with 12 or more testers opted in, for 14 days before production access is requested. Testers are (owner).
 - [ ] Pre-launch report: no crashes or security warnings.
 - [ ] Tested by hand on two or three phones of different sizes, one low-end, using the rules in [TESTING.md](TESTING.md).
-- [ ] Offline: opens and plays with no connection, and picks up the newest version when online (issue for offline play).
+- [ ] Offline: opens and plays with no connection, and picks up the newest version when online (issue #383).
 - [ ] Store listing: title, short and full description, screenshots for phone and tablet, icon, feature graphic (the last two are ready in `platforms-extra/android/assets/`).
 - [ ] Content rating questionnaire answered.
 - [ ] Data safety form matches the code, including any analytics or ads.

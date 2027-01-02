@@ -120,7 +120,7 @@ The workflow `android-apk` is run by hand, from the branch you choose.
 2. When the run is green, open it and download the APK from Artifacts.
 3. Copy it to the phone and install it. Android asks to allow installs from this source.
 4. Rollback: each run also makes a GitHub Release named `apk-<version>-<run number>` with the APK attached. To go back, download the older APK from its release and install it. Releases are marked as prereleases (debug-signed).
-The APK holds the game itself. A new version of the game needs a new APK, made by running the action again. See [PLATFORMS.md](../tech/PLATFORMS.md).
+The APK holds the game itself, and the app then gets newer pages from the site by itself. A new APK is needed only for a change in the Android app. See [PLATFORMS.md](../tech/PLATFORMS.md).
 
 ## Android release bundle for Google Play (after #128)
 The workflow `android-release` runs by itself after every release: `check.yml` calls it with the new version tag. It can also be run by hand, from `main`. It tests, builds the page, makes the Android project, signs the release bundle with the owner's upload key from GitHub secrets, and keeps the AAB as a download for 30 days. It uploads nothing to Play. Until the four signing secrets are set, the run after a release is skipped. A merge of documents only makes no release, so no bundle.
