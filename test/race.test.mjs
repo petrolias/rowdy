@@ -12,10 +12,10 @@ const step = match => Engine.step(match, idle(match));
 const game = Engine.GAMES.find(g => g.id === 'race');
 const offer = key => game.choices.find(c => c.key === key);
 
-test('race: two to four players, and the only skill is the bomb', () => {
+test('race: two to four players, and the skills are the bomb and the cloud', () => {
   assert.throws(() => race(1));
   assert.equal(race(4).players.length, 4);
-  for (const skills of Object.values(game.skills)) assert.deepEqual(skills, ['bomb']);
+  for (const skills of Object.values(game.skills)) assert.deepEqual(skills, ['bomb', 'cloud']);
 });
 
 test('race: without a choice the marked numbers are used, and a number that is not offered counts as none', () => {
