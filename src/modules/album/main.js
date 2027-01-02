@@ -51,10 +51,26 @@
       };
     }
 
-    // the card on Home: the last stickers won, shadows where there is room for more, how many were found, and a
-    // yellow dot while something in the album was not looked at yet
+    // the card on Home: a few stickers that change now and then (won ones in colour, shadows of the rest), how many
+    // were found, and a yellow dot while something in the album was not looked at yet
+    var got = [], missing = [], turn = 0;
+    function stickers(pop) {
+      home.art.textContent = '';
+      for (var i = 0; i < 3; i++) {
+        // every other place is for a won one, so one is always seen once there is one
+        var k = turn * 3 + i, won = got.length && (k % 2 === 0 || !missing.length), list = won ? got : missing;
+        if (!list.length) continue;
+        var item = list[(got.length && missing.length ? Math.floor(k / 2) : k) % list.length];
+        var slot = app.el('i', won ? 'got' : 'missing', home.art);
+        slot.innerHTML = item.art();
+        var popIn = pop && app.fx('popIn');
+        if (popIn) popIn.start(slot);
+      }
+    }
     function dot() {
-      var h = host(), state = Album.read(h.storage), fresh = state.fresh, world = h.world(), got = [], missing = [], have = 0, of = 0;
+      var h = host(), state = Album.read(h.storage), fresh = state.fresh, world = h.world(), have = 0, of = 0;
+      got = [];
+      missing = [];
       Album.books().forEach(function (b) {
         var n = Album.count(state, b, world), mine = state.have[b.id];
         have += n.have;
@@ -65,12 +81,17 @@
           else if (b.shadow === 'shape') missing.push(item);
         });
       });
-      var shown = got.slice(-2), slots = shown.concat(missing.slice(0, 3 - shown.length));
-      home.art.textContent = '';
-      slots.forEach(function (item, i) { app.el('i', i < shown.length ? 'got' : 'missing', home.art).innerHTML = item.art(); });
+      got.reverse();
+      stickers(false);
       app.setText(home.note, 'Found ' + have + ' of ' + of);
       button.classList.toggle('has-new', Object.keys(fresh).some(function (id) { return fresh[id].length; }));
     }
+    // they change only while Home is looked at, and stand still for a device that asks for less motion
+    setInterval(function () {
+      if (document.hidden || !home.art.offsetParent || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      turn++;
+      stickers(true);
+    }, 3000);
 
     function now(more) {
       var game = { place: last.place, group: last.group, mode: last.mode };
