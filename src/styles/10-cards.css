@@ -364,7 +364,8 @@
 }
 @media (max-height: 500px) {
   .games-carousel .panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
-  .games-carousel .panel > :only-child, .games-carousel .cpu-switch { grid-column: 1 / -1; }
+  .games-carousel .panel > *, .games-carousel .panel > .ways-switch:only-child { grid-column: 1 / -1; }
+  .games-carousel .panel > .ways-switch:not(.cpu-switch) { grid-column: auto; }
   .ways-switch .btn { min-height: 48px; }
   .ways-switch .vs-mark { width: 36px; height: 36px; }
 }
