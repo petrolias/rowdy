@@ -8,14 +8,15 @@
     return { fill: el('i', 'fill', bar), pet: el('span', 'lvpet', bar), pop: pop, popPet: el('span', 'lvpet', pop), popNum: el('b', '', pop) };
   }
 
-  // the level comes with time (balance.json, common.fall.secondsPerLevel) or with rows (rowLevels)
+  // the level comes with time (common.fall.secondsPerLevel, or timedLevels) or with rows (rowLevels)
   function renderLevelBar(mod) {
     var m = session.match;
     if (!gameOf(m.mode).alone && !m.shared) return;
     var bar = mod.levelBar || (mod.levelBar = buildLevelBar(mod)), c = mod.cache;
-    var ticks = window.RowdyBalance.common.fall.secondsPerLevel * Engine.TICK_HZ;
+    var since = m.levelClock; // timedLevels: its own length, counted from the last level
+    var ticks = since ? since.every : window.RowdyBalance.common.fall.secondsPerLevel * Engine.TICK_HZ;
     // with time the bar empties; where the rows raise the level it fills, one step a row
-    var left = m.levelByRows ? ((m.shared ? m.rows : m.players[0].stats.lines) % m.levelByRows) / m.levelByRows : Math.round(1000 * (1 - (m.tick % ticks) / ticks)) / 1000;
+    var left = m.levelByRows ? ((m.shared ? m.rows : m.players[0].stats.lines) % m.levelByRows) / m.levelByRows : Math.round(1000 * (1 - (since ? m.tick - since.tick : m.tick % ticks) / ticks)) / 1000;
     if (c.lvLeft !== left) {
       c.lvLeft = left;
       bar.fill.style.width = left * 100 + '%';

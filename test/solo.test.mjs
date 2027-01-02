@@ -40,3 +40,22 @@ test('climb: rows raise the level, not time, and multiply the points', () => {
   assert.equal(match.players[0].times, 3);
   assert.ok(events.some(e => e.type === 'levelUp' && e.level === 2));
 });
+
+test('speedy: a level after its seconds, or at once after its rows, and both start again', () => {
+  const types = require('../src/balance/read.js').load().gameTypes;
+  for (const [mode, players] of [['solo', 1], ['teamspeedy', 2]]) {
+    const { secondsPerLevel, rowsPerLevel } = types.find(t => t.id === mode).mechanics.timedLevels;
+    const match = Engine.createMatch({ mode, players, seed: 1 }), idle = Array.from({ length: players }, () => ({ held: 0, pressed: 0 }));
+    const rows = n => { if (match.shared) match.rows += n; else match.players[0].stats.lines += n; };
+    const level = () => { Engine.step(match, idle); return match.level; };
+    rows(rowsPerLevel - 1);
+    assert.equal(level(), 0);
+    rows(1);
+    assert.equal(level(), 1, mode + ': rows');
+    match.tick = match.levelClock.tick + secondsPerLevel * 60 - 2;
+    assert.equal(level(), 1, mode + ': not yet');
+    rows(rowsPerLevel - 1);
+    assert.equal(level(), 2, mode + ': time');
+    assert.equal(level(), 2, mode + ': the rows start again');
+  }
+});
