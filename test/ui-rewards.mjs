@@ -57,7 +57,6 @@ const shot = async (page, name) => { if (process.env.SHOTS) { await page.waitFor
   await page.evaluate(() => localStorage.setItem('rowdy.rewards', JSON.stringify({ stars: 5, open: [], friends: [], plays: {} })));
   await page.reload();
   await pickWay(page, '#waySolo');
-  await page.locator('.who-card').first().click();
   await page.locator('.face-pick[data-id="yiayia"]').waitFor();
   ok('the first group is open, the second is locked', await page.locator('.face-pick[data-id="moon"].locked').count() === 0 && await page.locator('.face-pick[data-id="yiayia"].locked').count() === 1);
   await shot(page, 'friends');
@@ -79,7 +78,6 @@ const shot = async (page, name) => { if (process.env.SHOTS) { await page.waitFor
   });
   await page.reload();
   await pickWay(page, '#waySolo');
-  await page.locator('.who-card').first().click();
   await page.locator('.face-pick[data-id="pet-city"]').waitFor();
   ok('the mascot is a shadow', await page.locator('.face-pick[data-id="pet-city"].locked').count() === 1);
   await page.locator('.face-pick[data-id="pet-city"]').click();
@@ -93,10 +91,9 @@ const shot = async (page, name) => { if (process.env.SHOTS) { await page.waitFor
   await shot(page, 'joined');
   await page.reload();
   await pickWay(page, '#waySolo');
-  await page.locator('.who-card').first().click();
   ok('now it is one of the characters', await page.locator('.face-pick[data-id="pet-city"].locked').count() === 0);
   await page.locator('.face-pick[data-id="pet-city"]').click();
-  await page.locator('.card.picker').waitFor({ state: 'hidden' });
+  await page.locator('.face-pick[data-id="pet-city"].mine').waitFor();
   await shot(page, 'chosen');
   await page.reload();
   await startSaved(page);
