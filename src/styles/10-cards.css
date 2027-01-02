@@ -39,7 +39,7 @@
 .one-faces .faces:first-child { margin-top: 0; }
 .one-faces .face-pick { position: relative; scroll-margin-block: 12px 150px; }
 .one-faces .face-pick.mine { z-index: 2; transform: scale(1.12); box-shadow: 0 0 0 3px var(--button), 0 0 0 7px var(--ink); }
-.one-faces .face-pick.mine::after {
+.one-faces .face-pick.mine::after, .places .pick[aria-pressed=true]::before {
   content: "\2713"; position: absolute; top: -9px; right: -9px; width: 26px; height: 26px; border-radius: 50%;
   border: 3px solid var(--ink); background: #1F9D55; color: #FFFFFF; font: 900 18px/26px sans-serif; text-align: center;
 }
@@ -53,6 +53,11 @@
 .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .tabs .btn { min-height: 48px; padding: 4px 12px; }
 .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* the chosen theme is marked like the chosen character: bigger, with the same green tick, and it hops */
+.places .pick { position: relative; }
+.places .pick[aria-pressed=true] { z-index: 2; transform: scale(1.05); box-shadow: 0 0 0 3px var(--button), 0 0 0 7px var(--ink); }
+.places .pick[aria-pressed=true].hop { animation: pick-hop .6s; }
+@media (prefers-reduced-motion: reduce) { .places .pick[aria-pressed=true].hop { animation: none; } }
 .places .pic { aspect-ratio: 160 / 96; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
 .places .pic > svg { height: 100%; }
 .places .tour .pic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; background: var(--ink); }
@@ -61,7 +66,7 @@
 /* the top of Where? stays put: only the places scroll, under the groups */
 #cards.fixedtop { height: 100%; min-height: 0; }
 .fixedtop #step { flex: 1; min-height: 0; }
-.fixedtop .places { flex: 1; min-height: 140px; align-content: start; grid-auto-rows: max-content; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 6px 7px 10px; }
+.fixedtop .places { flex: 1; min-height: 140px; align-content: start; grid-auto-rows: max-content; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 12px; }
 .places .pick { scroll-margin-block: 8px; }
 #step.lettered { padding-right: 32px; }
 .lettered .tabs { gap: 4px; }

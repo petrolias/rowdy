@@ -193,6 +193,11 @@
     parade(id);
     renderMusic();
     renderSetup();
+    var on = document.querySelector('.places .pick[aria-pressed=true]');
+    if (!on) return;
+    on.classList.remove('hop');
+    on.getBoundingClientRect(); // so a second tap hops again
+    on.classList.add('hop');
   }
 
   function whereCard(box) {
