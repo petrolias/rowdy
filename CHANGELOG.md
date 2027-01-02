@@ -2,6 +2,10 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.68.0
+- The Best scores screen is new: one box for each game, games with scores first. The first place is large, with the character or team who made it, the points, the level and the stars. The others have a silver or bronze cup or a medal.
+- A game that enters the best five shows its cup or medal beside "New best!" at the end, and confetti rains (more for first place; none with reduced motion).
+
 ## 4.67.1
 - Nothing. The built page is a little harder to read.
 
