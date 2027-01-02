@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.60.1
+- On a phone, the street with the windows is much wider and keeps a small gap on each side, also when the browser bars are showing. On short phones the title and the cards are a little smaller.
+
 ## 4.60.0
 - The secret codes in Settings now have four faces instead of three, with new mixed combinations. The old codes no longer work; what they had already switched on stays on. Link Play keeps three pictures. Rule changed: "Secret codes" in RULES.md.
 
