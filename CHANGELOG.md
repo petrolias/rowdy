@@ -2,6 +2,9 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.61.0
+- While the app loads, and while Link Play waits for the server, empty shapes stand where things will be and fade out and back in. New look rule in `AESTHETICS.md`: flat shapes, no gradient, no passing light.
+
 ## 4.60.1
 - On a phone, the street with the windows is much wider and keeps a small gap on each side, also when the browser bars are showing. On short phones the title and the cards are a little smaller.
 
