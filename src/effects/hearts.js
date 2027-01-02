@@ -12,8 +12,9 @@
         one.className = 'fx-hearts';
         one.setAttribute('aria-hidden', 'true');
         one.style.cssText = 'left:' + x + 'px;top:' + y + 'px';
-        var side = ((i * 53) % 140) - 70, up = 90 + (i * 31) % 90;
-        one.animate([{ transform: 'scale(.3)' }, { transform: 'translate(' + side / 2 + 'px,' + -up / 2 + 'px) scale(1.2)', offset: 0.5 }, { transform: 'translate(' + side + 'px,' + -up + 'px) scale(.8)', opacity: 0 }], { duration: 1200, easing: 'ease-out', fill: 'backwards' }).onfinish = one.remove.bind(one);
+        // each heart gets its own slice of the width, so they open evenly; chance moves it inside the slice
+        var side = ((i + Math.random()) / howMany - 0.5) * 200, up = 90 + Math.random() * 110;
+        one.animate([{ transform: 'scale(.3)' }, { transform: 'translate(' + side / 2 + 'px,' + -up / 2 + 'px) scale(1.2)', offset: 0.5 }, { transform: 'translate(' + side + 'px,' + -up + 'px) scale(.8)', opacity: 0 }], { duration: 1100 + Math.random() * 300, easing: 'ease-out', fill: 'backwards' }).onfinish = one.remove.bind(one);
       }
     }
   });

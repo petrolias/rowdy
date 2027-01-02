@@ -2,6 +2,12 @@
 
 Every new thing is built in its own `feature/...` branch. It reaches `main`, and so the web, only when the owner approves it. Whatever sits in a `feature/...` branch waits for approval. The version shows at the bottom of the home page and goes up by itself after a merge; test versions also show their branch next to it.
 
+## 4.59.2
+- The hearts open a bit wider, and each burst looks a little different.
+
+## 4.59.1
+- The stickers on the album card on Home change every 10 seconds instead of every 3.
+
 ## 4.59.0
 - Solo only:.
 - the first card shows every character at once, with no "Who plays?" title and the stars held at the top;.
