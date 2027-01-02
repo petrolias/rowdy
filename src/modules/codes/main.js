@@ -1,4 +1,4 @@
-/* The secret codes as a module (src/modules/README.md): a lock in Settings, where three faces switch demo flags on. */
+/* The secret codes as a module (src/modules/README.md): a lock in Settings, where four faces switch demo flags on. */
 (function () {
   'use strict';
 
@@ -13,9 +13,9 @@
       app.codePad(card, typed, function (n) {
         typed += n;
         said = '';
-        if (typed.length === 3) done();
+        if (typed.length === Codes.LENGTH) done();
         draw(card);
-      });
+      }, Codes.LENGTH);
       var line = app.el('p', 'note', card);
       line.setAttribute('role', 'status');
       if (said) app.setText(line, said);
