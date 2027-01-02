@@ -91,7 +91,7 @@
       if (document.hidden || !home.art.offsetParent || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       turn++;
       stickers(true);
-    }, 3000);
+    }, 10000);
 
     function now(more) {
       var game = { place: last.place, group: last.group, mode: last.mode };
