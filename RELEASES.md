@@ -6,6 +6,7 @@ To go back to one of these versions, use the rollback action (see [deploy.md](do
 
 | Version | Released (UTC) | Tag | Pull request |
 |---|---|---|---|
+| 4.66.0 | 2027-01-02 11:27 | v4.66.0 | #364 feat: six new friends, 30 in all |
 | 4.65.1 | 2027-01-02 11:14 | v4.65.1 | #371 fix: make the hop of the chosen card smooth |
 | 4.65.0 | 2027-01-02 11:10 | v4.65.0 | #372 feat: letter bar in the album's passport, as for the countries |
 | 4.64.0 | 2027-01-02 11:06 | v4.64.0 | #369 feat: cards and buttons get a hand-made relief look |
