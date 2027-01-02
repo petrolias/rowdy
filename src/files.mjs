@@ -53,6 +53,7 @@ export const page = [
   'ui/base/languages.js',
   'ui/controls/touch-buttons.js',
   'ui/stage/funny-scenes.js',
+  'ui/stage/versus.js',
   'ui/home/welcome.js',
   'ui/app/music.js',
   'ui/controls/buttons.js',
