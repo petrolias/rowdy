@@ -100,6 +100,11 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
     await page.locator('#start').count() === 1 && await page.locator('#dots i').count() === 3, 'Solo gets the same card, with its two games');
   await page.click('#back');
   ok(await page.locator('[data-place=tour]').count() === 1, 'Back from the last card goes to the places');
+  await page.click('#dots button:nth-child(1)');
+  ok(await page.locator('.one-faces').count() === 1, 'The first dot opens the first card');
+  await page.click('#dots button:nth-child(3)');
+  ok(await page.locator('#start').count() === 1 && await page.locator('#dots button:nth-child(3)[aria-current=true]').count() === 1, 'The last dot opens the last card');
+  await page.click('#dots button:nth-child(2)');
   await page.click('#next'); await page.click('#start');
   let s = await state(page);
   ok(s.screen === 'countdown' && s.match.mode === 'solo' && s.match.players.length === 1, 'Alone starts');

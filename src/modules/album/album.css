@@ -86,6 +86,9 @@
 .sparks > i:nth-child(2) { top: -12%; right: -14%; width: 40%; max-width: 46px; animation-delay: .35s; }
 .sparks > i:nth-child(3) { bottom: -16%; left: -8%; width: 26%; animation-delay: .7s; }
 .sparks > i:nth-child(4) { bottom: -14%; right: -12%; animation-delay: 1.05s; }
+/* on the big card the sides stay inside its box, twinkle and all: nothing to scroll */
+.album-card .sparks > i:nth-child(odd) { left: -4px; }
+.album-card .sparks > i:nth-child(even) { right: -4px; }
 @keyframes album-twinkle { 0%, 100% { transform: scale(.65) rotate(0); } 50% { transform: scale(1.15) rotate(20deg); } }
 @media (prefers-reduced-motion: reduce) { .sparks > i { animation: none; } }
 /* the way to the next step: a bar and the count */
