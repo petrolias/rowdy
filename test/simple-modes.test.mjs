@@ -1,4 +1,4 @@
-// Beat the clock and Hot potato: simple with Bricks (the clock only in its own game), everything with Rowdy.
+// The skills of the games with a rival (the same with both kinds of blocks), and who the potato flies to.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -21,11 +21,11 @@ function dealt(mode, blocks) {
   return { match, seen };
 }
 
-for (const mode of ['clock', 'potato']) {
-  const simple = mode === 'clock' ? ['bomb', 'clock'] : ['bomb'];
-  test(mode + ' with Bricks hands out only ' + simple.join(' and '), () => assert.deepEqual([...dealt(mode, 'plain').seen].sort(), simple));
-  const rowdy = mode === 'clock' ? ['bomb', 'clock', 'cloud'] : ['bomb', 'cloud'];
-  test(mode + ' with Rowdy hands out ' + rowdy.join(', '), () => assert.deepEqual([...dealt(mode, 'all').seen].sort(), rowdy));
+for (const mode of ['battle', 'clock', 'potato', 'race']) {
+  const skills = mode === 'clock' ? ['bomb', 'clock', 'cloud'] : ['bomb', 'cloud'];
+  for (const blocks of ['plain', 'all']) {
+    test(mode + ' ' + blocks + ' hands out ' + skills.join(', '), () => assert.deepEqual([...dealt(mode, blocks).seen].sort(), skills));
+  }
 }
 
 

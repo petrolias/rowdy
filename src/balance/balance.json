@@ -25,7 +25,7 @@
     "junkMaxWidth": 3,  // widest solid part of a junk row, in cells
     // target: self = you, rival = the player you aim at, guard = works by itself.
     // weight: how often it is picked, compared with the other skills the game uses.
-    //   Example (clock, rowdy): bomb 30 + cloud 15 + clock 25 = 70, so 25 of 70 are clocks.
+    //   Example (clock): bomb 30 + cloud 15 + clock 25 = 70, so 25 of 70 are clocks.
     // rush, press and boomerang are in no game now (a skill not listed in a game type is not used).
     "skills": {
       "bomb": { "target": "self", "weight": 30, "rows": 3 },  // clears your 3 bottom rows
@@ -85,7 +85,7 @@
       "players": [2, 4],  // fewest and most players
       "sameBricksForAll": false,  // false = every player gets their own bricks
       "skills": {
-        "bricks": { "bomb": {}, "clock": {} },
+        "bricks": { "bomb": {}, "cloud": {}, "clock": {} },
         "rowdy": { "bomb": {}, "cloud": {}, "clock": {} }
       },
       "mechanics": {
@@ -105,7 +105,7 @@
       "players": [2, 4],  // fewest and most players
       "sameBricksForAll": false,  // false = every player gets their own bricks
       "skills": {
-        "bricks": { "bomb": {} },
+        "bricks": { "bomb": {}, "cloud": {} },
         "rowdy": { "bomb": {}, "cloud": {} }
       },
       "mechanics": {
@@ -128,8 +128,8 @@
       "players": [2, 4],  // fewest and most players
       "sameBricksForAll": false,  // false = every player gets their own bricks
       "skills": {
-        "bricks": { "bomb": {} },
-        "rowdy": { "bomb": {} }
+        "bricks": { "bomb": {}, "cloud": {} },
+        "rowdy": { "bomb": {}, "cloud": {} }
       },
       "mechanics": {
         "scoreRace": {

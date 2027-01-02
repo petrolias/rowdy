@@ -204,7 +204,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   const tag = `${w}x${h}`;
   await page.click('#openHow');
   const cards = await page.locator('.how-tiles .pick').count();
-  ok(cards === 14, tag + ' a picture for every game and skill ' + cards);
+  ok(cards === 11, tag + ' a picture for every game and skill ' + cards);
   await page.waitForTimeout(300); await looksRight(page, tag + ' how, all');
   ok(await page.evaluate(() => { const c = document.getElementById('sheetCard'); return c.scrollHeight <= c.clientHeight + 1; }), tag + ' all pictures without scrolling'); await page.screenshot({ path: `/tmp/h/how-all-${w}.png` });
   await page.click('[data-how=bomb]');
@@ -215,7 +215,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   for (let i = 1; i < cards; i++) { await page.click('.how-turn .right'); await looksRight(page, tag + ' how ' + i); }
   ok(await page.locator('.how-turn .right').isDisabled(), tag + ' the last card');
   await page.keyboard.press('ArrowLeft');
-  ok(await page.locator('#sheetTitle').textContent() === 'Boomerang', tag + ' arrows turn the cards');
+  ok(await page.locator('#sheetTitle').textContent() === 'Cloud', tag + ' arrows turn the cards');
   await page.click('#howBack'); await page.click('#openTutorial'); await page.waitForTimeout(400); await looksRight(page, tag + ' tutorial');
   const says = () => page.locator('.tut-bubble b').textContent();
   const next = async (text, act) => { await act(); await page.waitForFunction(t => document.querySelector('.tut-bubble b').textContent === t, text, { timeout: 8000 }).catch(() => {}); ok(await says() === text, tag + ' lesson: ' + text + ' / ' + await says()); await page.waitForTimeout(500); };
