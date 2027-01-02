@@ -35,9 +35,12 @@
 .levels b { font-size: 14px; }
 
 /* one player alone: the faces on the card, Easy and Next stay in reach */
-.one-faces { width: 100%; max-width: 720px; }
+/* the top and the two buttons stay put: only the faces scroll between them */
+.one-faces { width: 100%; max-width: 720px; flex: 1; min-height: 120px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 24px 16px 14px; }
 .one-faces .faces:first-child { margin-top: 0; }
-.one-faces .face-pick { position: relative; scroll-margin-block: 12px 150px; }
+/* only the chosen one breathes: a long list of moving drawings scrolls badly on a phone */
+.one-faces .face-pick:not(.mine) .face:not(.peek) * { animation: none !important; }
+.one-faces .face-pick { position: relative; scroll-margin-block: 14px; }
 .one-faces .face-pick.mine { z-index: 2; transform: scale(1.12); box-shadow: 0 0 0 3px var(--button), 0 0 0 7px var(--ink); }
 .one-faces .face-pick.mine::after, .places .pick[aria-pressed=true]::before {
   content: "\2713"; position: absolute; top: -9px; right: -9px; width: 26px; height: 26px; border-radius: 50%;
@@ -54,8 +57,17 @@
   100% { translate: 0 0; scale: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .one-faces .face-pick.mine.hop { animation: none; } }
-.one-foot { position: sticky; bottom: 0; z-index: 3; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 420px; }
-.one-foot .forward { width: 100%; }
+.one-foot { display: flex; align-items: stretch; gap: 10px; width: 100%; max-width: 420px; }
+.one-foot .forward { flex: 1; width: auto; }
+.one-foot .easy { flex: 0 0 76px; }
+.one-foot .easy > span { flex-direction: column; gap: 0; width: 100%; font-size: 13px; line-height: 1.1; }
+.one-foot .easy > span::before { display: none; }
+.one-foot .easy svg { width: 36px; height: 36px; }
+.one-foot .easy input:checked + span { background: var(--chosen); color: var(--chosen-ink); }
+.one-foot .easy input:checked + span::after {
+  content: "\2713"; position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%;
+  border: 3px solid var(--ink); background: #1F9D55; color: #FFFFFF; font: 900 15px/22px sans-serif; text-align: center;
+}
 
 /* where */
 .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -119,10 +131,10 @@
   .step0 { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; justify-items: center; }
   .step0.one-player { display: flex !important; align-items: center; }
   .one-faces .faces { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-  .one-faces .face-pick { scroll-margin-block: 12px 70px; }
-  .one-foot { flex-direction: row; align-items: stretch; max-width: 520px; }
-  .one-foot .easy { flex: 0 0 160px; }
-  .one-foot .forward { flex: 1; width: auto; }
+  .one-foot { max-width: 520px; }
+  .one-foot .easy > span { flex-direction: row; gap: 4px; }
+  .one-foot .easy { flex-basis: 120px; }
+  .one-foot .easy svg { width: 30px; height: 30px; }
   .step0 .heads { grid-column: 1; }
   .step0 .seats { grid-column: 2; grid-row: 1 / span 2; }
   .step0 .levels { grid-column: 1; }
